@@ -1,0 +1,71 @@
+form = "it272"
+jurisdiction = "ny"
+year = 2025
+source = "nys.blank.it272.2025"
+pdf = "research/cache/nys.blank.it272.2025.pdf"
+sequence = "27"
+complete = false
+
+[[fields]]
+id = "id.taxpayer.name"
+field = "name as shown on return"
+kind = "text"
+page = 1
+rect = [37.0, 660.0, 433.0, 672.0]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "your ssn"
+kind = "ssn"
+page = 1
+rect = [432.5, 660.0, 575.5, 672.0]
+pii = true
+
+[[fields]]
+id = "id.spouse.name"
+field = "spouses as shown on return"
+kind = "text"
+page = 1
+rect = [37.0, 636.0, 433.0, 648.0]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn"
+field = "spouses ssn"
+kind = "ssn"
+page = 1
+rect = [432.5, 636.0, 575.5, 648.0]
+pii = true
+
+[[fields]]
+id = "ny.it272.l3"
+field = "line 3 dollars27"
+kind = "money-dollars"
+page = 1
+rect = [486.5, 96.0, 563.5, 108.0]
+pii = false
+
+[[fields]]
+id = "ny.it272.l5"
+field = "line 5 dollars"
+kind = "money-dollars"
+page = 2
+rect = [486.5, 672.0, 563.5, 684.0]
+pii = false
+
+[[fields]]
+id = "ny.it272.l6"
+field = "line 6 dollars"
+kind = "money-dollars"
+page = 2
+rect = [486.5, 567.0, 563.5, 579.0]
+pii = false
+
+[[fields]]
+id = "ny.it272.l7"
+field = "line 7 dollars27"
+kind = "money-dollars"
+page = 2
+rect = [486.5, 544.0, 563.5, 556.0]
+pii = false

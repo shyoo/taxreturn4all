@@ -1,0 +1,163 @@
+# California FTB forms and instructions, tax year 2025
+
+[[source]]
+id = "ftb.p540.2025"
+title = "2025 Personal Income Tax Booklet (California Form 540 and Instructions)"
+publisher = "FTB"
+url = "https://www.ftb.ca.gov/forms/2025/2025-540-booklet.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "b48ee24bd2f9b9e74fe9a5bbc548d15bae0bd1ce53306bef1ff33fc76f8078c1"
+notes = "Includes Form 540 instructions, Schedule CA (540) instructions, Tax Table, Tax Rate Schedules, Exemption Credit Worksheet, Nonrefundable Renter's Credit Worksheet, Use Tax, Mental Health Services Tax, and mailing addresses."
+
+[[source]]
+id = "ftb.p1001.2025"
+title = "2025 Publication 1001, Supplemental Guidelines to California Adjustments"
+publisher = "FTB"
+url = "https://www.ftb.ca.gov/forms/2025/2025-1001-publication.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "be15bcaba347f4deb120e85ead4af2dd23500da25fc3056993bf79dd36a47d1d"
+notes = "Supplemental guidance on federal vs California tax law differences for Schedule CA (540)."
+
+[[source]]
+id = "ftb.b3514.2025"
+title = "2025 Form 3514 Booklet, California Earned Income Tax Credit"
+publisher = "FTB"
+url = "https://www.ftb.ca.gov/forms/2025/2025-3514-booklet.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "9096ff0ec8a240717753f3f0345f2fa85a7bfaba4a8bcb194f316394a4e15538"
+notes = "Includes Form 3514 instructions, CalEITC tables, Young Child Tax Credit, and Foster Youth Tax Credit."
+
+[[source]]
+id = "ftb.f3506.2025"
+title = "2025 Form 3506, Child and Dependent Care Expenses Credit"
+publisher = "FTB"
+url = "https://www.ftb.ca.gov/forms/2025/2025-3506.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "7b1c6f970da6cf8f4204741d695754cce0fb91bbd2b1d72d0d4ee0a12651856c"
+notes = "Form 3506 for California child and dependent care credit."
+
+[[source]]
+id = "ftb.i3506.2025"
+title = "2025 Instructions for Form FTB 3506, Child and Dependent Care Expenses Credit"
+publisher = "FTB"
+url = "https://www.ftb.ca.gov/forms/2025/2025-3506-instructions.html"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "b26aeefca910d48fb5ca94cfc9f8bcd9d479d63e326c67669d566b075e53dfee"
+notes = "Instructions and decimal percentage charts for Form FTB 3506 Lines 7 and 9."
+
+[[source]]
+id = "ftb.f5805.2025"
+title = "2025 Form 5805, Underpayment of Estimated Tax by Individuals and Fiduciaries"
+publisher = "FTB"
+url = "https://www.ftb.ca.gov/forms/2025/2025-5805.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "cf9a00556393ef16056d2f84dd2d579f845a8f8978580c75c5df4451fd675467"
+notes = "Four-page Form 5805, including penalty exemption tests and short-method lines. Instructions are separately registered as ftb.i5805.2025."
+
+[[source]]
+id = "ftb.f540es.2025"
+title = "2025 Form 540-ES, Estimated Tax for Individuals"
+publisher = "FTB"
+url = "https://www.ftb.ca.gov/forms/2025/2025-540-es.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "731ebf83dc141094506dbe36871aa205d49b7b3000e8057916165e3d54e30a00"
+notes = "Form 540-ES vouchers and instructions."
+
+[[source]]
+id = "ftb.f3582.2025"
+title = "2025 Form 3582, Payment Voucher for Individual e-filed Returns"
+publisher = "FTB"
+url = "https://www.ftb.ca.gov/forms/2025/2025-3582-e-file.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "b0ac8ae64316dd815c88d40bed25407340a84400bdb46a2bb7696a0962490c9d"
+notes = "Payment voucher used when filing returns with balance due paid by check/money order."
+
+[[source]]
+id = "ftb.f3532.2025"
+title = "2025 Form FTB 3532, Head of Household Filing Status Schedule"
+publisher = "FTB"
+url = "https://www.ftb.ca.gov/forms/2025/2025-3532.pdf"
+revision = "2025"
+retrieved = "2026-11-02"
+sha256 = "3a63e4eed0b8668fcffad9879f0c0f3d46f15f39834b485d2a10cbac3ce679b5"
+notes = "One-page form; Parts I-III, lines 1-5. Footer barcode 8481253."
+
+[[source]]
+id = "ftb.i3532.2025"
+title = "2025 Instructions for Form FTB 3532, Head of Household Filing Status Schedule"
+publisher = "FTB"
+url = "https://www.ftb.ca.gov/forms/2025/2025-3532-instructions.html"
+revision = "2025"
+retrieved = "2026-11-02"
+sha256 = "3e5eb31439fbbdc20e949a35701913b9a8c4264f93c958ae11086c64ad53c3f3"
+notes = "General information (when to attach) and line instructions for Parts I-III, lines 1-5."
+
+[[source]]
+id = "ftb.p1540.2025"
+title = "2025 FTB Publication 1540, California Head of Household Filing Status"
+publisher = "FTB"
+url = "https://www.ftb.ca.gov/forms/2025/2025-1540.pdf"
+revision = "2025"
+retrieved = "2026-11-02"
+sha256 = "f708b29a33197ebc040a8c19a46e093ed65edd828e81e27a812bc0a634f0d059"
+notes = "Qualifying-person, temporary absence and parent rules referenced by the FTB 3532 instructions."
+
+[[source]]
+id = "ftb.f540nr.2025"
+title = "2025 California Nonresident or Part-Year Resident Income Tax Return (Form 540NR)"
+publisher = "FTB"
+url = "https://www.ftb.ca.gov/forms/2025/2025-540nr.pdf"
+revision = "2025"
+retrieved = "2026-11-15"
+sha256 = "00c5c7491e5a1dec521e8ae70b29b47558f1a81325674956319b468631c93c0b"
+notes = "Three-side California Form 540NR for nonresidents and part-year residents."
+
+[[source]]
+id = "ftb.b540nr.2025"
+title = "2025 Nonresident or Part-Year Resident Booklet (California Form 540NR and Instructions)"
+publisher = "FTB"
+url = "https://www.ftb.ca.gov/forms/2025/2025-540nr-booklet.pdf"
+revision = "2025"
+retrieved = "2026-11-15"
+sha256 = "47104d74d7bb4783a8c507243fa4c91ffb31104c51c75bd24ad4d77b853e0e60"
+notes = "Includes Form 540NR instructions, Schedule CA (540NR) instructions, Tax Table, Tax Rate Schedules, and proration rules."
+
+[[source]]
+id = "ftb.schcanr.2025"
+title = "2025 Schedule CA (540NR), California Adjustments — Nonresidents or Part-Year Residents"
+publisher = "FTB"
+url = "https://www.ftb.ca.gov/forms/2025/2025-540nr-ca.pdf"
+revision = "2025"
+retrieved = "2026-11-15"
+sha256 = "b9a0db9f466b80907a9082bc2cae6fde78f60ba065f1d2a782889fa1198b1bad"
+notes = "Four-side Schedule CA (540NR) with Parts I–IV (federal and California source income allocation, adjustments, itemized deductions, and California taxable income proration)."
+
+[[source]]
+id = "ftb.ischcanr.2025"
+title = "2025 Instructions for Schedule CA (540NR), California Adjustments — Nonresidents or Part-Year Residents"
+publisher = "FTB"
+url = "https://www.ftb.ca.gov/forms/2025/2025-540nr-ca-instructions.html"
+format = "html"
+revision = "2025"
+retrieved = "2026-11-15"
+sha256 = "823bf682a852e7aa329b33d78e2964f070edbd772e7c7bdae210d197506b0c61"
+notes = "Line-by-line instructions for Schedule CA (540NR) Parts I–IV."
+
+[[source]]
+id = "ftb.p1006.2025"
+title = "2025 Publication 1006, California Tax Forms and Related Federal Forms"
+publisher = "FTB"
+url = "https://www.ftb.ca.gov/forms/2025/2025-1006-publication.pdf"
+revision = "2025"
+retrieved = "2026-11-26"
+sha256 = "e410b37cedb1ac7e36723791bb728849e036e3d315a2194c05c993edbf174461"
+notes = "Cross-reference table of California and federal tax forms; contains no 2D barcode or substitute-form rules (those live in FTB Pub 1098 under FTA SES LOI per ftb.ca.gov/tax-pros/efile/substitute-forms.html)."
+

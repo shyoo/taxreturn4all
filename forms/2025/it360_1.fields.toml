@@ -1,0 +1,1154 @@
+form = "it360_1"
+jurisdiction = "ny"
+year = 2025
+source = "nys.blank.it360-1.2025"
+pdf = "research/cache/nys.blank.it360-1.2025.pdf"
+sequence = "360"
+complete = true
+
+[[fields]]
+id = "id.taxpayer.name"
+field = "name"
+kind = "text"
+page = 1
+rect = [36.5, 660.0, 433.5, 672.0]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "ss number"
+kind = "ssn"
+page = 1
+rect = [434.0, 660.0, 575.5, 672.0]
+pii = true
+
+[[fields]]
+id = "ny.it360_1.l0.box_a"
+field = "Mark an X in only one box"
+kind = "checkbox"
+on_value = "NYC"
+page = 1
+rect = [162.0, 600.0, 177.0, 615.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l0.box_b"
+field = "Mark an X in only one box"
+kind = "checkbox"
+on_value = "Yonkers"
+page = 1
+rect = [162.0, 576.0, 177.0, 591.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l0.box_c"
+field = "Mark an X in only one box"
+kind = "checkbox"
+on_value = "NYC & Yonkers"
+page = 1
+rect = [162.0, 552.0, 177.0, 567.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l1.col_a"
+field = "1a dollar"
+kind = "money-dollars"
+page = 1
+rect = [234.5, 492.0, 336.5, 502.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l1.col_b"
+field = "1b dollar"
+kind = "money-dollars"
+page = 1
+rect = [349.0, 492.0, 450.5, 502.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l1.col_c"
+field = "1c dollar"
+kind = "money-dollars"
+page = 1
+rect = [463.0, 492.0, 564.5, 502.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l2.col_a"
+field = "2a dollar"
+kind = "money-dollars"
+page = 1
+rect = [234.5, 479.0, 336.5, 489.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l2.col_b"
+field = "2b dollar"
+kind = "money-dollars"
+page = 1
+rect = [349.0, 479.0, 450.5, 489.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l2.col_c"
+field = "2c dollar"
+kind = "money-dollars"
+page = 1
+rect = [463.0, 479.0, 564.5, 489.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l3.col_a"
+field = "3a dollar"
+kind = "money-dollars"
+page = 1
+rect = [234.5, 467.0, 336.5, 477.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l3.col_b"
+field = "3b dollar"
+kind = "money-dollars"
+page = 1
+rect = [349.0, 467.0, 450.5, 477.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l3.col_c"
+field = "3c dollar"
+kind = "money-dollars"
+page = 1
+rect = [463.0, 467.0, 564.5, 477.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l4.col_a"
+field = "4a dollar"
+kind = "money-dollars"
+page = 1
+rect = [234.5, 444.0, 336.5, 454.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l4.col_b"
+field = "4b dollar"
+kind = "money-dollars"
+page = 1
+rect = [349.0, 444.0, 450.5, 454.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l4.col_c"
+field = "4c dollar"
+kind = "money-dollars"
+page = 1
+rect = [463.0, 444.0, 564.5, 454.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l5.col_a"
+field = "5a dollar"
+kind = "money-dollars"
+page = 1
+rect = [234.5, 432.0, 336.5, 442.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l5.col_b"
+field = "5b dollar"
+kind = "money-dollars"
+page = 1
+rect = [349.0, 432.0, 450.5, 442.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l5.col_c"
+field = "5c dollar"
+kind = "money-dollars"
+page = 1
+rect = [463.0, 432.0, 564.5, 442.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l6.col_a"
+field = "6a dollar"
+kind = "money-dollars"
+page = 1
+rect = [234.5, 408.0, 336.5, 418.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l6.col_b"
+field = "6b dollar"
+kind = "money-dollars"
+page = 1
+rect = [349.0, 408.0, 450.5, 418.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l6.col_c"
+field = "6c dollar"
+kind = "money-dollars"
+page = 1
+rect = [463.0, 408.0, 564.5, 418.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l7.col_a"
+field = "7a dollar"
+kind = "money-dollars"
+page = 1
+rect = [234.5, 384.0, 336.5, 394.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l7.col_b"
+field = "7b dollar"
+kind = "money-dollars"
+page = 1
+rect = [349.0, 384.0, 450.5, 394.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l7.col_c"
+field = "7c dollar"
+kind = "money-dollars"
+page = 1
+rect = [463.0, 384.0, 564.5, 394.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l8.col_a"
+field = "8a dollar"
+kind = "money-dollars"
+page = 1
+rect = [234.5, 360.0, 336.5, 370.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l8.col_b"
+field = "8b dollar"
+kind = "money-dollars"
+page = 1
+rect = [349.0, 360.0, 450.5, 370.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l8.col_c"
+field = "8c dollar"
+kind = "money-dollars"
+page = 1
+rect = [463.0, 360.0, 564.5, 370.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l9.col_a"
+field = "9a dollar"
+kind = "money-dollars"
+page = 1
+rect = [234.5, 348.0, 336.5, 358.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l9.col_b"
+field = "9b dollar"
+kind = "money-dollars"
+page = 1
+rect = [349.0, 348.0, 450.5, 358.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l9.col_c"
+field = "9c dollar"
+kind = "money-dollars"
+page = 1
+rect = [463.0, 348.0, 564.5, 358.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l10.col_a"
+field = "10a dollar"
+kind = "money-dollars"
+page = 1
+rect = [234.5, 336.0, 336.5, 346.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l10.col_b"
+field = "10b dollar"
+kind = "money-dollars"
+page = 1
+rect = [349.0, 336.0, 450.5, 346.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l10.col_c"
+field = "10c dollar"
+kind = "money-dollars"
+page = 1
+rect = [463.0, 336.0, 564.5, 346.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l11.col_a"
+field = "11a dollar"
+kind = "money-dollars"
+page = 1
+rect = [234.5, 300.0, 336.5, 310.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l11.col_b"
+field = "11b dollar"
+kind = "money-dollars"
+page = 1
+rect = [349.0, 300.0, 450.5, 310.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l11.col_c"
+field = "11c dollar"
+kind = "money-dollars"
+page = 1
+rect = [463.0, 300.0, 564.5, 310.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l12.col_a"
+field = "12a dollar"
+kind = "money-dollars"
+page = 1
+rect = [234.5, 276.0, 336.5, 286.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l12.col_b"
+field = "12b dollar"
+kind = "money-dollars"
+page = 1
+rect = [349.0, 276.0, 450.5, 286.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l12.col_c"
+field = "12c dollar"
+kind = "money-dollars"
+page = 1
+rect = [463.0, 276.0, 564.5, 286.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l13.col_a"
+field = "13a dollar"
+kind = "money-dollars"
+page = 1
+rect = [234.5, 264.0, 336.5, 274.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l13.col_b"
+field = "13b dollar"
+kind = "money-dollars"
+page = 1
+rect = [349.0, 264.0, 450.5, 274.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l13.col_c"
+field = "13c dollar"
+kind = "money-dollars"
+page = 1
+rect = [463.0, 264.0, 564.5, 274.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l14.col_a"
+field = "14a dollar"
+kind = "money-dollars"
+page = 1
+rect = [234.5, 252.0, 336.5, 262.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l14.col_b"
+field = "14b dollar"
+kind = "money-dollars"
+page = 1
+rect = [349.0, 252.0, 450.5, 262.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l14.col_c"
+field = "14c dollar"
+kind = "money-dollars"
+page = 1
+rect = [463.0, 252.0, 564.5, 262.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l15.desc1"
+field = "15 identify-1"
+kind = "text"
+page = 1
+rect = [84.0, 228.0, 216.0, 240.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l15.desc2"
+field = "15 identify-2"
+kind = "text"
+page = 1
+rect = [51.0, 216.0, 216.0, 228.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l15.col_a"
+field = "15a dollar"
+kind = "money-dollars"
+page = 1
+rect = [234.5, 216.0, 336.5, 226.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l15.col_b"
+field = "15b dollars"
+kind = "money-dollars"
+page = 1
+rect = [349.0, 216.0, 450.5, 226.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l15.col_c"
+field = "15c dollar"
+kind = "money-dollars"
+page = 1
+rect = [463.0, 216.0, 564.5, 226.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l16.col_a"
+field = "16a dollar"
+kind = "money-dollars"
+page = 1
+rect = [234.5, 204.0, 336.5, 214.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l16.col_b"
+field = "16b dollar"
+kind = "money-dollars"
+page = 1
+rect = [349.0, 204.0, 450.5, 214.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l16.col_c"
+field = "16c dollar"
+kind = "money-dollars"
+page = 1
+rect = [463.0, 204.0, 564.5, 214.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l17.desc1"
+field = "17 identify 1"
+kind = "text"
+page = 1
+rect = [84.0, 180.0, 216.0, 192.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l17.desc2"
+field = "17 identify 2"
+kind = "text"
+page = 1
+rect = [51.0, 168.0, 216.0, 180.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l17.col_a"
+field = "17a dollar"
+kind = "money-dollars"
+page = 1
+rect = [234.5, 168.0, 336.5, 178.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l17.col_b"
+field = "17b dollar"
+kind = "money-dollars"
+page = 1
+rect = [349.0, 168.0, 450.5, 178.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l17.col_c"
+field = "17c dollar"
+kind = "money-dollars"
+page = 1
+rect = [463.0, 168.0, 564.5, 178.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l18.col_a"
+field = "18a dollar"
+kind = "money-dollars"
+page = 1
+rect = [234.5, 143.0, 336.5, 153.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l18.col_b"
+field = "18b dollar"
+kind = "money-dollars"
+page = 1
+rect = [349.0, 144.0, 450.5, 154.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l18.col_c"
+field = "18c dollar"
+kind = "money-dollars"
+page = 1
+rect = [463.0, 144.0, 564.5, 154.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l19.col_a"
+field = "19a dollar"
+kind = "money-dollars"
+page = 1
+rect = [234.5, 131.0, 336.5, 141.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l19.col_b"
+field = "19b dollar"
+kind = "money-dollars"
+page = 1
+rect = [349.0, 131.0, 450.5, 141.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l19.col_c"
+field = "19c dollar"
+kind = "money-dollars"
+page = 1
+rect = [463.0, 131.0, 564.5, 141.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l20.col_a"
+field = "20a dollar"
+kind = "money-dollars"
+page = 1
+rect = [234.5, 107.0, 336.5, 117.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l20.col_b"
+field = "20b dollar"
+kind = "money-dollars"
+page = 1
+rect = [349.0, 107.0, 450.5, 117.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l20.col_c"
+field = "20c dollar"
+kind = "money-dollars"
+page = 1
+rect = [463.0, 107.0, 564.5, 117.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l21.col_a"
+field = "21a dollars"
+kind = "money-dollars"
+page = 2
+rect = [336.5, 696.0, 445.5, 706.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l21.col_b"
+field = "21b dollar"
+kind = "money-dollars"
+page = 2
+rect = [457.0, 696.0, 564.5, 706.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l22.col_a"
+field = "22a dollar"
+kind = "money-dollars"
+page = 2
+rect = [336.5, 684.0, 445.5, 694.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l22.col_b"
+field = "22b dollar"
+kind = "money-dollars"
+page = 2
+rect = [457.0, 684.0, 564.5, 694.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l23.col_a"
+field = "23a dollar"
+kind = "money-dollars"
+page = 2
+rect = [336.5, 672.0, 445.5, 682.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l23.col_b"
+field = "23b dollar"
+kind = "money-dollars"
+page = 2
+rect = [457.0, 672.0, 564.5, 682.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l24.col_a"
+field = "24a dollar"
+kind = "money-dollars"
+page = 2
+rect = [336.5, 660.0, 445.5, 670.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l24.col_b"
+field = "24b dollar"
+kind = "money-dollars"
+page = 2
+rect = [457.0, 660.0, 564.5, 670.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l25.col_a"
+field = "25a dollar"
+kind = "money-dollars"
+page = 2
+rect = [336.5, 648.0, 445.5, 658.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l25.col_b"
+field = "25b dollar"
+kind = "money-dollars"
+page = 2
+rect = [457.0, 648.0, 564.5, 658.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l26.col_a"
+field = "26a dollar"
+kind = "money-dollars"
+page = 2
+rect = [336.5, 636.0, 445.5, 646.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l26.col_b"
+field = "26b dollar"
+kind = "money-dollars"
+page = 2
+rect = [457.0, 636.0, 564.5, 646.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l27.col_a"
+field = "27a dollar"
+kind = "money-dollars"
+page = 2
+rect = [336.5, 624.0, 445.5, 634.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l27.col_b"
+field = "27b dollar"
+kind = "money-dollars"
+page = 2
+rect = [457.0, 624.0, 564.5, 634.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l28.col_a"
+field = "28a dollar"
+kind = "money-dollars"
+page = 2
+rect = [336.5, 612.0, 445.5, 622.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l28.col_b"
+field = "28b dollar"
+kind = "money-dollars"
+page = 2
+rect = [457.0, 612.0, 564.5, 622.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l29.col_a"
+field = "29a dollar"
+kind = "money-dollars"
+page = 2
+rect = [336.5, 600.0, 445.5, 610.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l29.col_b"
+field = "29b dollar"
+kind = "money-dollars"
+page = 2
+rect = [457.0, 600.0, 564.5, 610.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l30.col_a"
+field = "30a dollar"
+kind = "money-dollars"
+page = 2
+rect = [336.5, 588.0, 445.5, 598.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l30.col_b"
+field = "30b dollar"
+kind = "money-dollars"
+page = 2
+rect = [457.0, 588.0, 564.5, 598.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l31"
+field = "31 dollars"
+kind = "money-dollars"
+page = 2
+rect = [456.5, 564.0, 564.5, 574.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l32"
+field = "32 dollar"
+kind = "money-dollars"
+page = 2
+rect = [456.5, 552.0, 564.5, 562.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l33"
+field = "33 dollar"
+kind = "money-dollars"
+page = 2
+rect = [456.5, 540.0, 564.5, 550.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l34"
+field = "34 dollar"
+kind = "money-dollars"
+page = 2
+rect = [456.5, 528.0, 564.5, 538.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l35"
+field = "35 dollar"
+kind = "money-dollars"
+page = 2
+rect = [456.5, 504.0, 564.5, 514.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l36"
+field = "36 dollar"
+kind = "money-dollars"
+page = 2
+rect = [456.5, 492.0, 564.5, 502.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l37.from_month"
+field = "from month"
+kind = "text"
+page = 2
+rect = [113.0, 430.0, 143.0, 442.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l37.from_day"
+field = "from day"
+kind = "text"
+page = 2
+rect = [169.0, 430.0, 199.0, 442.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l37.to_month"
+field = "to month"
+kind = "text"
+page = 2
+rect = [284.5, 430.0, 314.5, 442.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l37.to_day"
+field = "to day"
+kind = "text"
+page = 2
+rect = [340.5, 430.0, 370.5, 442.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l39"
+field = "line 39"
+kind = "text"
+page = 2
+rect = [456.5, 396.0, 575.5, 406.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l40"
+field = "line 40"
+kind = "money-dollars"
+page = 2
+rect = [456.5, 384.0, 564.5, 394.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l41"
+field = "line 41"
+kind = "text"
+page = 2
+rect = [456.5, 360.0, 575.5, 370.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l42"
+field = "line 42"
+kind = "money-dollars"
+page = 2
+rect = [456.5, 336.0, 564.5, 346.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l43"
+field = "43 dollars"
+kind = "money-dollars"
+page = 2
+rect = [456.5, 300.0, 564.5, 310.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l44"
+field = "44 dollars"
+kind = "money-dollars"
+page = 2
+rect = [456.5, 276.0, 564.5, 286.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l45"
+field = "45 dollars"
+kind = "money-dollars"
+page = 2
+rect = [456.5, 264.0, 564.5, 274.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l46"
+field = "46 dollars"
+kind = "money-dollars"
+page = 2
+rect = [456.5, 252.0, 564.5, 262.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l47"
+field = "47 dollars"
+kind = "money-dollars"
+page = 2
+rect = [456.5, 240.0, 564.5, 250.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l48"
+field = "48 dollars"
+kind = "money-dollars"
+page = 2
+rect = [456.5, 228.0, 564.5, 238.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l49"
+field = "49 dollars"
+kind = "money-dollars"
+page = 2
+rect = [456.5, 216.0, 564.5, 226.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l50"
+field = "50 dollars"
+kind = "money-dollars"
+page = 2
+rect = [456.5, 204.0, 564.5, 214.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l51"
+field = "51 dollars"
+kind = "money-dollars"
+page = 2
+rect = [456.5, 192.0, 564.5, 202.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l52"
+field = "52 dollars"
+kind = "money-dollars"
+page = 2
+rect = [456.5, 168.0, 564.5, 178.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l53"
+field = "53 dollars"
+kind = "money-dollars"
+page = 2
+rect = [456.5, 156.0, 564.5, 166.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l54"
+field = "54 dollars"
+kind = "money-dollars"
+page = 2
+rect = [456.5, 144.0, 564.5, 154.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l55"
+field = "55 dollars"
+kind = "money-dollars"
+page = 2
+rect = [456.5, 120.0, 564.5, 130.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l56"
+field = "56 dollars"
+kind = "money-dollars"
+page = 3
+rect = [336.5, 678.0, 444.5, 688.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l57"
+field = "57 dollars"
+kind = "money-dollars"
+page = 3
+rect = [336.5, 666.0, 444.5, 676.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l58"
+field = "58 dollars"
+kind = "money-dollars"
+page = 3
+rect = [336.5, 654.0, 444.5, 664.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l59"
+field = "59 dollars"
+kind = "money-dollars"
+page = 3
+rect = [336.5, 642.0, 444.5, 652.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l60"
+field = "60 dollars"
+kind = "money-dollars"
+page = 3
+rect = [336.5, 618.0, 444.5, 628.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l61"
+field = "61 dollars"
+kind = "money-dollars"
+page = 3
+rect = [336.5, 606.0, 444.5, 616.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l61.col_a"
+field = "61a dollars"
+kind = "money-dollars"
+page = 3
+rect = [336.5, 594.0, 444.5, 604.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l62"
+field = "62 dollars"
+kind = "money-dollars"
+page = 3
+rect = [336.5, 582.0, 444.5, 592.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l62.col_a"
+field = "62a dollars"
+kind = "money-dollars"
+page = 3
+rect = [336.5, 570.28, 444.5, 580.28]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l63"
+field = "63 dollars"
+kind = "money-dollars"
+page = 3
+rect = [336.5, 558.0, 444.5, 568.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l64"
+field = "64 dollars"
+kind = "money-dollars"
+page = 3
+rect = [336.5, 546.0, 444.5, 556.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l65"
+field = "65 dollars"
+kind = "money-dollars"
+page = 3
+rect = [336.5, 522.0, 444.5, 532.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l66"
+field = "66 dollars"
+kind = "money-dollars"
+page = 3
+rect = [456.5, 510.0, 564.5, 520.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l67"
+field = "67 dollars"
+kind = "money-dollars"
+page = 3
+rect = [456.5, 498.0, 564.5, 508.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l68"
+field = "68 dollars"
+kind = "money-dollars"
+page = 3
+rect = [456.5, 486.0, 564.5, 496.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l69"
+field = "69 dollars"
+kind = "money-dollars"
+page = 3
+rect = [456.5, 474.0, 564.5, 484.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l70"
+field = "70 dollars"
+kind = "money-dollars"
+page = 3
+rect = [456.5, 462.0, 564.5, 472.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l71"
+field = "71 dollars"
+kind = "money-dollars"
+page = 3
+rect = [456.5, 450.0, 564.5, 460.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l71.col_a"
+field = "71a dollars"
+kind = "money-dollars"
+page = 3
+rect = [456.5, 437.635, 564.5, 447.635]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l71.col_b"
+field = "71b dollars"
+kind = "money-dollars"
+page = 3
+rect = [456.5, 426.0, 564.5, 436.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l71.col_c"
+field = "71c dollars"
+kind = "money-dollars"
+page = 3
+rect = [456.5, 414.0, 564.5, 424.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l72"
+field = "72 dollars"
+kind = "money-dollars"
+page = 3
+rect = [456.5, 402.0, 564.5, 412.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l73.col1"
+field = "73 percent 1"
+kind = "text"
+page = 3
+rect = [336.5, 390.0, 456.0, 400.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l73.col2"
+field = "73 percent 2"
+kind = "text"
+page = 3
+rect = [456.5, 390.0, 575.5, 400.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l74"
+field = "74 dollars"
+kind = "money-dollars"
+page = 3
+rect = [336.5, 366.0, 444.5, 376.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l75"
+field = "75 dollars"
+kind = "money-dollars"
+page = 3
+rect = [456.5, 342.0, 564.5, 352.0]
+pii = false
+
+[[fields]]
+id = "ny.it360_1.l77"
+field = "77 dollars"
+kind = "money-dollars"
+page = 3
+rect = [462.0, 294.0, 564.5, 304.0]
+pii = false

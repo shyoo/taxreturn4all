@@ -1,0 +1,55 @@
+form = "f3885a"
+jurisdiction = "ca"
+year = 2025
+source = "ftb.f3885a.2025"
+pdf = "forms/official/2025/f3885a.pdf"
+sequence = "85"
+complete = false
+
+[[fields]]
+id = "id.taxpayer.name"
+field = "3885A form - 1001"
+kind = "text"
+page = 1
+rect = [39.0, 687.1, 456.6, 702.1]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "3885A form - 1002"
+kind = "ssn"
+page = 1
+rect = [462.6, 687.1, 573.0, 702.1]
+pii = true
+
+[[fields]]
+id = "ca.ftb3885a.0.l6"
+field = "3885A form - 1032"
+kind = "money-dollars"
+page = 1
+rect = [489.6, 457.56, 573.0, 472.56]
+pii = false
+
+[[fields]]
+id = "ca.ftb3885a.0.l7"
+field = "3885A form - 1033"
+kind = "money-dollars"
+page = 1
+rect = [489.6, 441.48, 573.0, 456.48]
+pii = false
+
+[[fields]]
+id = "ca.ftb3885a.0.l8a"
+field = "3885A form - 1034"
+kind = "money-dollars"
+page = 1
+rect = [489.6, 425.4, 573.0, 440.4]
+pii = false
+
+[[fields]]
+id = "ca.ftb3885a.0.l8b"
+field = "3885A form - 1035"
+kind = "money-dollars"
+page = 1
+rect = [489.6, 409.56, 573.0, 424.56]
+pii = false

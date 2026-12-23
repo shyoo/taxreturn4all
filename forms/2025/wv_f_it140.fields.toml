@@ -1,0 +1,240 @@
+form = "f_it140"
+jurisdiction = "wv"
+year = 2025
+source = "wv-tax.i_it140.2025"
+pdf = "research/cache/wv-tax.i_it140.2025.pdf"
+sequence = "0"
+overlay = true
+complete = false
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "id.taxpayer.ssn"
+kind = "ssn"
+page = 3
+rect = [82.00, 697.00, 178.00, 710.00]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn"
+field = "id.spouse.ssn"
+kind = "ssn"
+page = 3
+rect = [362.00, 697.00, 458.00, 710.00]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.last"
+field = "id.taxpayer.name.last"
+kind = "text"
+page = 3
+rect = [82.00, 673.00, 300.00, 686.00]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.first"
+field = "id.taxpayer.name.first"
+kind = "text"
+page = 3
+rect = [392.00, 673.00, 530.00, 686.00]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.middle"
+field = "id.taxpayer.name.middle"
+kind = "text"
+page = 3
+rect = [550.00, 673.00, 574.00, 686.00]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.last"
+field = "id.spouse.name.last"
+kind = "text"
+page = 3
+rect = [82.00, 649.00, 300.00, 662.00]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.first"
+field = "id.spouse.name.first"
+kind = "text"
+page = 3
+rect = [392.00, 649.00, 530.00, 662.00]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.middle"
+field = "id.spouse.name.middle"
+kind = "text"
+page = 3
+rect = [550.00, 649.00, 574.00, 662.00]
+pii = true
+
+[[fields]]
+id = "id.address.street"
+field = "id.address.street"
+kind = "text"
+page = 3
+rect = [82.00, 625.00, 300.00, 638.00]
+pii = true
+
+[[fields]]
+id = "id.address.city"
+field = "id.address.city"
+kind = "text"
+page = 3
+rect = [82.00, 601.00, 290.00, 614.00]
+pii = true
+
+[[fields]]
+id = "id.address.state"
+field = "id.address.state"
+kind = "text"
+page = 3
+rect = [326.00, 601.00, 358.00, 614.00]
+pii = true
+
+[[fields]]
+id = "id.address.zip"
+field = "id.address.zip"
+kind = "text"
+page = 3
+rect = [400.00, 601.00, 485.00, 614.00]
+pii = true
+
+[[fields]]
+id = "wv.f_it140.l1"
+field = "wv.f_it140.l1"
+kind = "money-dollars"
+page = 3
+rect = [436.00, 264.38, 552.00, 279.03]
+pii = false
+
+[[fields]]
+id = "wv.f_it140.l2"
+field = "wv.f_it140.l2"
+kind = "money-dollars"
+page = 3
+rect = [436.00, 240.38, 552.00, 255.03]
+pii = false
+
+[[fields]]
+id = "wv.f_it140.l3"
+field = "wv.f_it140.l3"
+kind = "money-dollars"
+page = 3
+rect = [436.00, 216.38, 552.00, 231.03]
+pii = false
+
+[[fields]]
+id = "wv.f_it140.l4"
+field = "wv.f_it140.l4"
+kind = "money-dollars"
+page = 3
+rect = [436.00, 192.38, 552.00, 207.03]
+pii = false
+
+[[fields]]
+id = "wv.f_it140.l5"
+field = "wv.f_it140.l5"
+kind = "money-dollars"
+page = 3
+rect = [436.00, 168.35, 552.00, 183.00]
+pii = false
+
+[[fields]]
+id = "wv.f_it140.l6"
+field = "wv.f_it140.l6"
+kind = "money-dollars"
+page = 3
+rect = [436.00, 144.36, 552.00, 159.01]
+pii = false
+
+[[fields]]
+id = "wv.f_it140.l7"
+field = "wv.f_it140.l7"
+kind = "money-dollars"
+page = 3
+rect = [436.00, 120.37, 552.00, 135.02]
+pii = false
+
+[[fields]]
+id = "wv.f_it140.l8"
+field = "wv.f_it140.l8"
+kind = "money-dollars"
+page = 3
+rect = [436.00, 98.31, 552.00, 112.96]
+pii = false
+
+[[fields]]
+id = "wv.f_it140.l9"
+field = "wv.f_it140.l9"
+kind = "money-dollars"
+page = 4
+rect = [456.00, 707.69, 542.00, 722.34]
+pii = false
+
+[[fields]]
+id = "wv.f_it140.l10"
+field = "wv.f_it140.l10"
+kind = "money-dollars"
+page = 4
+rect = [456.00, 683.70, 542.00, 698.35]
+pii = false
+
+[[fields]]
+id = "wv.f_it140.l14"
+field = "wv.f_it140.l14"
+kind = "money-dollars"
+page = 4
+rect = [456.00, 588.41, 542.00, 603.06]
+pii = false
+
+[[fields]]
+id = "wv.f_it140.l15"
+field = "wv.f_it140.l15"
+kind = "money-dollars"
+page = 4
+rect = [456.00, 563.69, 542.00, 578.34]
+pii = false
+
+[[fields]]
+id = "wv.f_it140.l16"
+field = "wv.f_it140.l16"
+kind = "money-dollars"
+page = 4
+rect = [456.00, 539.70, 542.00, 554.35]
+pii = false
+
+[[fields]]
+id = "wv.f_it140.l23"
+field = "wv.f_it140.l23"
+kind = "money-dollars"
+page = 4
+rect = [456.00, 359.71, 542.00, 374.36]
+pii = false
+
+[[fields]]
+id = "wv.f_it140.l24"
+field = "wv.f_it140.l24"
+kind = "money-dollars"
+page = 4
+rect = [456.00, 335.72, 542.00, 350.37]
+pii = false
+
+[[fields]]
+id = "wv.f_it140.l25"
+field = "wv.f_it140.l25"
+kind = "money-dollars"
+page = 4
+rect = [456.00, 311.72, 542.00, 326.37]
+pii = false
+
+[[fields]]
+id = "wv.f_it140.l28"
+field = "wv.f_it140.l28"
+kind = "money-dollars"
+page = 4
+rect = [456.00, 228.50, 542.00, 243.15]
+pii = false

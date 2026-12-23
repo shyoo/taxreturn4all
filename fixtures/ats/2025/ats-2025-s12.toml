@@ -1,0 +1,185 @@
+[meta]
+id = "ats-2025-s12"
+tax_year = 2025
+jurisdictions = ["us"]
+provenance = "irs-ats"
+source = "irs.ats-ty2025-1040.s12"
+notes = """
+Source page numbers below are PDF pages, counting the cover. Blank money boxes
+are zero for the supported portion only; they do not waive a missing attachment.
+No identity fields are transcribed. Missing required forms and the specific engine
+boundaries in expected_unsupported must remain Unsupported, never Error. Lines
+depending on those boundaries are deliberately not asserted as computed zero.
+ATS s12 pp.8-12 are the upstream answer key for Sch C/SE/7206; p.15 W-2
+box 12a is DD (health coverage), NOT D (retirement deferral). No 1099-NEC is
+included; gross receipts come from Schedule C itself, not an invented document.
+Sch C: 550+125+1000+2500+6532+200=10907; 35235-10907=24328.
+Final irs.blank.f1040sc.2025 lines 1-31 agrees. Final irs.f1040sse.2025 p.1:
+24328*0.9235=22466.908 ->22467; 176100-105878=70222 wage-base remainder;
+22467*0.124=2785.908 ->2786; *0.029=651.543 ->652; 2786+652=3438;
+half=1719. ATS Sch SE line 9 prints 62722 (old 168600 wage base), dropped
+for final 70222; tax unchanged because 22467 is below both remainders.
+Form 7206 pp.12: premiums1000, profit24328, SE deduction1719;
+24328-1719=22609; min(1000,22609)=1000, unchanged by final form.
+Sch1 adjustments1719+1000=2719; total100836+24328=125164;
+AGI125164-2719=122445. Final irs.i1040gi.2025 pp.6,35 standard15750.
+Final irs.i8995.2025 pp.1-2,4 and irs.blank.f8995.2025 lines 1-15:
+qualified Sch C profit24328-1719-1000=21609; 20%=4321.80 ->4322;
+income limit(122445-15750)*20%=21339, so deduction4322. ATS omitted
+Form 8995 despite positive eligible income: do not adopt its blank QBI line.
+Taxable122445-15750-4322=102373. Final i1040gi p.80 Section A:
+102373*22%-5086=17436.06 ->17436; total17436+3438=20874;
+withholding14444; owed20874-14444=6430. Final 1040 supplies all sums/zeros.
+Printed ATS dropped/replaced: 1040 12e15000->15750; 14 15000->20072;
+15 107445->102373; 16/18/22 18634->17436; 24 22072->20874;
+37 7628->6430. Lines 1a/1z/8/9/10/11a/11b/23/25a/25d/33 retained.
+Form 7217 is Partner's Report of Property Distributed by a Partnership, NOT
+an additional tax. ATS pp.13-14 show gain0: min(10000,4000)=4000;
+4000-4000=0; remaining basis10000-4000=6000. Its informational attachment
+has no registered rules/output; require explicit unsupported rather than pretend
+this tax computation proves a complete paper return.
+Graph coverage: Sch C expense boxes are input-only; line28 tests their sum.
+SE 4b/8d and 7206 lines7-9/11-13 are not exposed nodes; the source arithmetic
+above documents them. Form7206 line5 was a zero placeholder, fixed separately
+against the final form. No invented DOB is needed:
+1040 age/blind boxes are blank and no age-based LTC premium is claimed.
+EIC=0: no qualifying children and AGI122445 exceeds19104 (final i1040gi
+p.40 Step1). No dependent, education or adoption claim gives lines19/28/29/30=0.
+"""
+required_forms = ["us.f7217"]
+expected_unsupported = ["us.f7217"]
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "unmarried"
+"us.schc.0.accounting_method" = "cash"
+"us.schc.0.materially_participated" = true
+"us.schc.0.gross_receipts" = "35235"
+"us.schc.0.exp.l15" = "550"
+"us.schc.0.exp.l17" = "125"
+"us.schc.0.exp.l18" = "1000"
+"us.schc.0.exp.l20b" = "2500"
+"us.schc.0.exp.l22" = "6532"
+"us.schc.0.exp.l23" = "200"
+"us.schc.0.sehi.premiums" = "1000"
+"us.f7217.input.complete_liquidation" = false
+"us.f7217.input.section751b_sale" = false
+"us.f7217.input.distribution_date" = "2025-03-01"
+"us.f7217.input.partnership_basis" = "32507"
+"us.f7217.input.partner_basis" = "10000"
+"us.f7217.input.cash" = "4000"
+"us.f7217.input.recognized_gain" = "0"
+"us.f7217.input.remaining_partner_basis" = "6000"
+"us.f7217.input.allocated_basis" = "6000"
+"us.f7217.input.property_0.partnership_basis" = "32507"
+"us.f7217.input.property_0.partner_basis" = "4000"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "100836.00", "2" = "14444.00", "3" = "105878.00", "4" = "6564.00", "5" = "105878.00", "6" = "1535.00", "12a.code" = "DD", "12a.amount" = "10315.00", "16" = "100836.00", "17" = "3420.00" }
+
+[expected]
+"us.schc.0.l1" = "35235"
+"us.schc.0.l2" = "0"
+"us.schc.0.l3" = "35235"
+"us.schc.0.l4" = "0"
+"us.schc.0.l5" = "35235"
+"us.schc.0.l6" = "0"
+"us.schc.0.l7" = "35235"
+"us.schc.0.l28" = "10907"
+"us.schc.0.l29" = "24328"
+"us.schc.0.l30" = "0"
+"us.schc.0.l31" = "24328"
+"us.schc.l31" = "24328"
+"us.schse.taxpayer.l2" = "24328"
+"us.schse.taxpayer.l3" = "24328"
+"us.schse.taxpayer.l4a" = "22467"
+"us.schse.taxpayer.l4c" = "22467"
+"us.schse.taxpayer.l6" = "22467"
+"us.schse.taxpayer.l7" = "176100"
+"us.schse.taxpayer.l8a" = "105878"
+"us.schse.taxpayer.l9" = "70222"
+"us.schse.taxpayer.l10" = "2786"
+"us.schse.taxpayer.l11" = "652"
+"us.schse.taxpayer.l12" = "3438"
+"us.schse.taxpayer.l13" = "1719"
+"us.sch1.l3" = "24328"
+"us.sch1.l10" = "24328"
+"us.sch1.l15" = "1719"
+"us.sch1.l17" = "1000"
+"us.sch1.l26" = "2719"
+"us.sch2.l3" = "0"
+"us.sch2.l4" = "3438"
+"us.sch2.l21" = "3438"
+"us.f7206.0.l1" = "1000"
+"us.f7206.0.l2" = "0"
+"us.f7206.0.l3" = "1000"
+"us.f7206.0.l4" = "24328"
+"us.f7206.0.l5" = "24328"
+"us.f7206.0.l10" = "22609"
+"us.f7206.0.l14" = "1000"
+"us.f8995.l2" = "21609"
+"us.f8995.l3" = "0"
+"us.f8995.l4" = "21609"
+"us.f8995.l5" = "4322"
+"us.f8995.l6" = "0"
+"us.f8995.l7" = "0"
+"us.f8995.l8" = "0"
+"us.f8995.l9" = "0"
+"us.f8995.l10" = "4322"
+"us.f8995.l11" = "106695"
+"us.f8995.l12" = "0"
+"us.f8995.l13" = "106695"
+"us.f8995.l14" = "21339"
+"us.f8995.l15" = "4322"
+"us.f8995.l16" = "0"
+"us.f8995.l17" = "0"
+"us.f1040.l1a" = "100836"
+"us.f1040.l1z" = "100836"
+"us.f1040.l2a" = "0"
+"us.f1040.l2b" = "0"
+"us.f1040.l3a" = "0"
+"us.f1040.l3b" = "0"
+"us.f1040.l4a" = "0"
+"us.f1040.l4b" = "0"
+"us.f1040.l5a" = "0"
+"us.f1040.l5b" = "0"
+"us.f1040.l6a" = "0"
+"us.f1040.l6b" = "0"
+"us.f1040.l7a" = "0"
+"us.f1040.l8" = "24328"
+"us.f1040.l9" = "125164"
+"us.f1040.l10" = "2719"
+"us.f1040.l11a" = "122445"
+"us.f1040.l11b" = "122445"
+"us.f1040.l12e" = "15750"
+"us.f1040.l13a" = "4322"
+"us.f1040.l13b" = "0"
+"us.f1040.l14" = "20072"
+"us.f1040.l15" = "102373"
+"us.f1040.l16" = "17436"
+"us.f1040.l17" = "0"
+"us.f1040.l18" = "17436"
+"us.f1040.l19" = "0"
+"us.f1040.l20" = "0"
+"us.f1040.l21" = "0"
+"us.f1040.l22" = "17436"
+"us.f1040.l23" = "3438"
+"us.f1040.l24" = "20874"
+"us.f1040.l25a" = "14444"
+"us.f1040.l25b" = "0"
+"us.f1040.l25c" = "0"
+"us.f1040.l25d" = "14444"
+"us.f1040.l26" = "0"
+"us.f1040.l27a" = "0"
+"us.f1040.l28" = "0"
+"us.f1040.l29" = "0"
+"us.f1040.l30" = "0"
+"us.f1040.l31" = "0"
+"us.f1040.l32" = "0"
+"us.f1040.l33" = "14444"
+"us.f1040.l34" = "0"
+"us.f1040.l35a" = "0"
+"us.f1040.l36" = "0"
+"us.f1040.l37" = "6430"

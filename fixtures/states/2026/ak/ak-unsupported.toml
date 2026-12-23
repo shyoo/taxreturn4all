@@ -1,0 +1,28 @@
+[meta]
+id = "ak-unsupported"
+tax_year = 2026
+jurisdictions = ["us", "ak"]
+provenance = "synthetic"
+source = "research/specs/2026/ak/resident.md"
+notes = "Unsupported boundary check for Alaska non-individual tax scope flag ak.unsupported.corporate_income_tax."
+expected_unsupported = ["ak.unsupported.corporate_income_tax"]
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1985-01-10"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ak.residency" = "full_year_resident"
+"ak.unsupported.corporate_income_tax" = true
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "15" = "AK", "16" = "60000.00", "17" = "0.00" }
+
+[expected]
+"us.f1040.l11a" = "60000"
+"ak.summary.agi" = "60000"
+"ak.summary.total_tax" = "0"
+"ak.summary.refund_or_owed" = "0"

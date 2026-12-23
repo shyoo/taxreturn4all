@@ -1,0 +1,37 @@
+[meta]
+id = "ca-single-renter"
+tax_year = 2025
+jurisdictions = ["us", "ca"]
+provenance = "synthetic"
+source = "FTB 540 Booklet (2025) pp.11-16,25-26,69-75; Schedule CA instructions; federal i1040gi (2025)"
+notes = "Federal AGI 40,000. CA AGI 40,000 less standard 5,706 = taxable 34,294. Personal exemption 153; qualifying single renter credit 60 (AGI below 53,994). State withholding 2,000. Published table tax 736 less exemption 153 and renter credit 60 gives total tax 523; withholding 2000 yields refund 1477."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1980-06-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ca.residency" = "full_year_resident"
+"ca.health_coverage.full_year" = true
+"ca.use_tax.method" = "none"
+"ca.ftb3514.opt_out" = true
+"ca.renters.paid_rent_half_year" = true
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "40000.00", "15" = "CA", "16" = "40000.00", "17" = "2000.00" }
+
+[expected]
+"us.f1040.l11a" = "40000"
+"ca.f540.l13" = "40000"
+"ca.f540.l17" = "40000"
+"ca.f540.l18" = "5706"
+"ca.f540.l19" = "34294"
+"ca.f540.l32" = "153"
+"ca.f540.l46" = "60"
+"ca.f540.l71" = "2000"
+"ca.f540.l31" = "736"
+"ca.f540.l64" = "523"
+"ca.f540.l115" = "1477"

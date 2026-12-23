@@ -1,0 +1,41 @@
+[meta]
+id = "eic-investment-income-disqualified"
+tax_year = 2025
+jurisdictions = ["us"]
+provenance = "synthetic"
+source = "irs.i1040gi.2025 p.40 (EIC Step 2); irs.p596.2025 p.6, Rule 6"
+notes = "Same household as eic-hoh-one-child, but wages 20000 and taxable interest 11951. Step 1: AGI 31951 < 50434. Step 2: investment income = line 2b 11951 > 11950 and no Form 4797, so STOP: no EIC, line 27a = 0. With 11950 of interest the credit would be min(table 20000 = 4328, table 31950 = 2950) = 2950 (tests/eic_examples.rs)."
+
+[facts]
+"us.filing_status" = "hoh"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1988-06-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.taxpayer.ssn_valid_for_eic" = true
+"us.taxpayer.is_qualifying_child_of_another" = false
+"us.taxpayer.paid_over_half_home_costs" = true
+"us.eic.prior_disallowance" = "none"
+"us.person.0.relationship" = "son"
+"us.person.0.dob" = "2016-04-20"
+"us.person.0.citizenship" = "us_citizen"
+"us.person.0.ssn_valid_for_employment" = true
+"us.person.0.ssn_valid_for_eic" = true
+"us.person.0.has_valid_tin" = true
+"us.person.0.months_lived_with_taxpayer" = 12
+"us.person.0.eic_home_in_us_confirmed" = true
+"us.person.0.gross_income" = "0.00"
+"us.person.0.taxpayer_provided_over_half_support" = true
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "20000", "2" = "500" }
+[[documents]]
+kind = "1099-int"
+boxes = { "1" = "11951" }
+
+[expected]
+"us.f1040.l11b" = "31951"
+"us.eic.investment_income" = "11951"
+"us.eic.eligible" = "false"
+"us.f1040.l27a" = "0"

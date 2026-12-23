@@ -1,0 +1,45 @@
+[meta]
+id = "ca-2026-phase2-mortgage-mip-hsa"
+tax_year = 2026
+jurisdictions = ["us", "ca"]
+provenance = "synthetic"
+source = "research/specs/2026/ca/f540-phase2.md Example 2; ftb.taxnews-2026-10.2026; ftb.p540.2025 pp.58-68"
+notes = "MFJ $100,000 FAGI itemizing with $18,000 medical + $2,000 HSA medical addback, $12,000 state tax + $40,000 property tax (uncapped for CA), $900,000 acquisition + $120,000 CA home-equity debt ($1M/$100k proration), and $2,400 MIP disallowance (below federal $100k MIP phaseout)."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1984-04-10"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.dob" = "1986-08-20"
+"us.spouse.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.itemizes_deductions" = true
+"us.scha.medical_expenses" = "18000.00"
+"us.scha.salt_real_estate_tax" = "40000.00"
+"us.scha.mortgage_interest_1098" = "28000.00"
+"us.scha.mortgage.older_acquisition_average" = "900000.00"
+"us.scha.mortgage_insurance_premiums" = "2400.00"
+"us.scha.educator_expenses" = "500.00"
+"ca.residency" = "full_year_resident"
+"ca.health_coverage.full_year" = true
+"ca.hsa.medical_expenses" = "2000.00"
+"ca.itemized.home_equity_average" = "120000.00"
+"ca.itemized.home_equity_interest" = "6000.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "100000.00", "2" = "8000.00", "15" = "CA", "16" = "100000.00", "17" = "12000.00" }
+
+[expected]
+"us.f1040.l11b" = "100000"
+"us.scha.l8d" = "2400"
+"ca.schca.s2.l4" = "12500"
+"ca.schca.s2.l5a.b" = "12000"
+"ca.schca.s2.l5e.c" = "11600"
+"ca.schca.s2.l7" = "40000"
+"ca.schca.s2.l8d.b" = "2400"
+"ca.schca.s2.l8e" = "33320"
+"ca.f540.l18" = "85820"
+"ca.f540.l19" = "14180"

@@ -1,0 +1,50 @@
+[meta]
+id = "ct-resident-ostc-ny"
+tax_year = 2026
+jurisdictions = ["us", "ct"]
+provenance = "synthetic"
+source = "ctdrs.f1040.2026 Line 7, Schedule 2 Lines 51-59; ctdrs.i1040.2026 pp.11-14; research/specs/2026/ct/phase2.md"
+notes = "Phase 2 Worked Example 4: Single full-year CT resident with $60,000 CT W-2 ($2,500 CT WH) + $40,000 NY W-2, claiming Schedule 2 credit for $3,000 NY tax paid on $40,000 NY income. CT tax = $4,975, Sch 2 ratio = 0.4000, limit = $1,990, net CT tax = $2,985."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1989-05-14"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ct.residency" = "full_year_resident"
+"ct.other_state_credit_claimed" = true
+"ct.ostc.other_state" = "NY"
+"ct.ostc.qualifying_income" = "40000.00"
+"ct.ostc.tax_paid" = "3000.00"
+"ct.estimated_payments" = "0.00"
+"ct.extension_payment" = "0.00"
+"ct.use_tax.amount" = "0.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "15" = "CT", "16" = "60000.00", "17" = "2500.00" }
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "40000.00", "15" = "NY", "16" = "40000.00" }
+
+[expected]
+"us.f1040.l11a" = "100000"
+"ct.f1040.l5" = "100000"
+"ct.f1040.l6" = "4975"
+"ct.sch2.income_base" = "100000"
+"ct.sch2.qualifying_income" = "40000"
+"ct.sch2.apportioned_tax" = "4975"
+"ct.sch2.limit" = "1990"
+"ct.sch2.allowable_credit" = "1990"
+"ct.f1040.l7" = "1990"
+"ct.f1040.l8" = "2985"
+"ct.f1040.l14" = "2985"
+"ct.f1040.l18" = "2500"
+"ct.f1040.l26" = "485"
+"ct.summary.agi" = "100000"
+"ct.summary.total_tax" = "2985"
+"ct.summary.refund_or_owed" = "-485"

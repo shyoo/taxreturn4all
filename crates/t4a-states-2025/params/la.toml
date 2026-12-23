@@ -1,0 +1,50 @@
+# Louisiana parameters for tax year 2025 (returns filed in 2026).
+#
+# Every group carries `source`: citations into documents registered in
+# research/sources/la-2025.toml (cache them with `cargo xtask fetch-sources`).
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("3" = 3%).
+
+[regime]
+source = "la-ldor.it540i.2025 p.1, What's New; la-leg.act11-2024-3es.2024 (La. R.S. 47:32(A), 47:294)"
+regime = "flat_tax"
+primary_form = "IT-540"
+filing_due_date = "2026-05-15"
+
+[flat_tax]
+source = "la-ldor.it540.2025 p.2, Line 11; la-ldor.it540i.2025 p.1, What's New & p.2, Line 11; la-leg.act11-2024-3es.2024 (La. R.S. 47:32(A))"
+rate = "3"
+
+[standard_deduction]
+source = "la-ldor.it540.2025 p.2, Line 8; la-ldor.it540i.2025 p.1, What's New & p.2, Line 8; la-leg.act11-2024-3es.2024 (La. R.S. 47:294(A))"
+single = "12500"
+mfj = "25000"
+mfs = "12500"
+hoh = "25000"
+qss = "25000"
+
+[exemptions]
+source = "la-ldor.it540i.2025 p.1, What's New (Act 11 of 2024 3rd Ex. Sess. repealed $1,000 personal/dependent/age-65+/blind exemptions)"
+personal = "0"
+dependent = "0"
+age_65_plus = "0"
+blind = "0"
+
+[medical_excess_itemized]
+source = "la-ldor.it540.2025 p.2, Lines 9A-9D; la-ldor.it540i.2025 p.2, Lines 9A-9D"
+single = "15750"
+mfj = "31500"
+mfs = "15750"
+hoh = "23625"
+qss = "31500"
+
+[retirement_exemption]
+source = "la-ldor.it540i.2025 p.1, What's New & p.6, Codes 01E, 06E, 07E; la-leg.act11-2024-3es.2024 (La. R.S. 47:44.1(A))"
+age_65_plus_min_age = 65
+age_65_plus_max_per_person = "12000"
+social_security_exempt_rate = "100"
+us_gov_obligations_exempt_rate = "100"
+
+[credits]
+source = "la-ldor.it540.2025 p.15; la-ldor.it540i.2025 p.3, Line 16 & p.15 (La. R.S. 47:297.8, 47:297.4)"
+la_eic_rate = "5"
+child_care_refundable_agi_cap = "25000"

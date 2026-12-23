@@ -1,0 +1,86 @@
+[meta]
+id = "ats-2025-s08"
+tax_year = 2025
+jurisdictions = ["us"]
+provenance = "irs-ats"
+source = "irs.ats-ty2025-1040.s08"
+notes = """
+Source page numbers below are PDF pages, counting the cover. Blank money boxes
+are zero for the supported portion only; they do not waive a missing attachment.
+No identity fields are transcribed. Missing required forms and the specific engine
+boundaries in expected_unsupported must remain Unsupported, never Error. Lines
+depending on those boundaries are deliberately not asserted as computed zero.
+ATS s08 pp.1-5: lived apart all year, MFS, age 72, no senior deduction.
+Cover's benefit/distribution amounts are represented by amount-only SSA-1099
+and 1099-DIV summaries; the actual packet supplies only the two 1099-R pages.
+1099-R IRA checkbox is unchecked on both; Q denotes qualified Roth IRA, G a
+direct rollover. Preserve gross 35800/20300, stated taxable 0/10300 and
+withholding 0/2555 exactly. Both codes are explicitly unsupported in this
+checkout; do not reinterpret G as fully nontaxable or discard its printed 10300.
+Final irs.i1040gi.2025 pp.32,35: 10300+7500+1000/2=18300 <25000, so
+Social Security taxable=0; 15750+1600 age addition=17350 standard deduction.
+MFS cannot take the Schedule 1-A senior deduction (cover also declines it).
+The source does not check spouse itemizes; false records that blank box, rather
+than assuming the MFS standard deduction is forbidden. Capital gain=7500 and
+withholding=2555 carry unchanged (final 1040 lines 7a/25b). Code-specific IRA
+and pension lines and dependent totals are not asserted while Q/G are unsupported.
+Printed values dropped: none; 1040 is blank and all four old cover-based
+expectations remain. A computed zero pension is not a validated source result.
+EIC=0: no earned income or qualifying children; age72 fails the under65
+test (final i1040gi pp.40-42). No dependent/education/adoption claim gives
+lines28/29/30=0.
+"""
+required_forms = []
+expected_unsupported = ["us.1099-r.0.box7", "us.1099-r.1.box7"]
+
+[facts]
+"us.filing_status" = "mfs"
+"us.taxpayer.dob" = "1953-10-29"
+"us.mfs.lived_apart_last_6_months" = true
+"us.taxpayer.marital_status_dec31" = "married"
+"us.married.lived_apart_all_year" = true
+"us.spouse.itemizes_separate" = false
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "35800.00", "2a" = "0.00", "7" = "Q", "2b.taxable_not_determined" = "false", "7.ira_sep_simple" = "false", "4" = "0" }
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "20300.00", "2a" = "10300.00", "4" = "2555.00", "7" = "G", "7.ira_sep_simple" = "false" }
+
+[[documents]]
+kind = "1099-div"
+owner = "taxpayer"
+boxes = { "2a" = "7500.00" }
+
+[[documents]]
+kind = "ssa-1099"
+owner = "taxpayer"
+boxes = { "5" = "1000" }
+
+[expected]
+"us.f1040.l1a" = "0"
+"us.f1040.l1z" = "0"
+"us.f1040.l2a" = "0"
+"us.f1040.l2b" = "0"
+"us.f1040.l3a" = "0"
+"us.f1040.l3b" = "0"
+"us.f1040.l6a" = "1000"
+"us.f1040.l6b" = "0"
+"us.f1040.l7a" = "7500"
+"us.f1040.l12e" = "17350"
+"us.f1040.l13a" = "0"
+"us.f1040.l13b" = "0"
+"us.f1040.l14" = "17350"
+"us.f1040.l25a" = "0"
+"us.f1040.l25b" = "2555"
+"us.f1040.l25c" = "0"
+"us.f1040.l25d" = "2555"
+"us.f1040.l26" = "0"
+"us.f1040.l27a" = "0"
+"us.f1040.l28" = "0"
+"us.f1040.l29" = "0"
+"us.f1040.l30" = "0"

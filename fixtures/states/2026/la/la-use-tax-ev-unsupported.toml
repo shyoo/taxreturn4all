@@ -1,0 +1,27 @@
+[meta]
+id = "la-use-tax-ev-unsupported"
+tax_year = 2026
+jurisdictions = ["us", "la"]
+provenance = "synthetic"
+source = "research/specs/2026/la/resident.md"
+notes = "Non-LA muni interest, consumer use tax, and EV road usage fee emit unsupported diagnostics."
+expected_unsupported = ["la.sche.other_state_muni_interest", "la.use_tax", "la.ev_road_usage_fee"]
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1991-09-12"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"la.residency" = "full_year_resident"
+"la.sche.other_state_muni_interest" = "200.00"
+"la.use_tax" = "50.00"
+"la.ev_road_usage_fee" = "110.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "48000.00", "15" = "LA", "16" = "48000.00", "17" = "1100.00" }
+
+[expected]
+"la.it540.l8" = "12838"

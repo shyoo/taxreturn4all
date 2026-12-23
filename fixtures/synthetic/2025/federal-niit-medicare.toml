@@ -1,0 +1,34 @@
+[meta]
+id = "federal-niit-medicare"
+tax_year = 2025
+jurisdictions = ["us"]
+provenance = "synthetic"
+source = "IRS i1040gi (2025), Tax Table pp.68-79 and cited form worksheets"
+notes = "210,000 wages+30,000 interest=240,000 AGI; less 15,750 = 224,250 taxable. Tax=224,250*32%-22,937=48,823. NIIT min(30,000,240,000-200,000)*3.8%=1,140. Additional Medicare (210,000-200,000)*0.9%=90. Total=50,053."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1980-06-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.w2.0.box5" = "210000.00"
+"us.w2.0.box6" = "3135.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "210000.00" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "30000.00" }
+
+[expected]
+"us.f1040.l11a" = "240000"
+"us.f1040.l15" = "224250"
+"us.f1040.l16" = "48823"
+"us.f8959.l18" = "90"
+"us.f8960.l17" = "1140"
+"us.f1040.l24" = "50053"

@@ -1,0 +1,62 @@
+[meta]
+id = "al-investor-treasury"
+tax_year = 2025
+jurisdictions = ["us", "al"]
+provenance = "synthetic"
+source = "AL Form 40 (2025) pp.1-2; AL Form 40 Booklet (2025) pp.21, 23, 27, 31"
+notes = "Single full-year AL investor, age 45. W-2 wages $40,000 (AL withheld $2,000), bank interest $3,000, U.S. Treasury interest (1099-INT box 3) $2,000 (AL exempt), ordinary dividends $2,500 ($1,000 qualified), LTCG $10,000 ($25,000 - $15,000). Federal AGI = $57,500; Fed Line 22 = $3,455. AL taxable interest + dividends = $3,000 + $2,500 = $5,500 (Line 6); Part I Line 3 LTCG = $10,000 -> AL AGI = $55,500. Standard deduction $2,500 + fed tax ded $3,455 + personal exemption $1,500 = $7,455 -> taxable income $48,045. Tax Table [48,000, 48,100) Single = $2,363. Balance due = $363."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1980-08-12"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.1099-b.0.records_complete" = true
+"us.1099-b.0.wash_sale_reviewed" = true
+"al.residency" = "full_year_resident"
+"al.other_state_credit_claimed" = false
+"al.local_tax_applicable" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "40000.00", "2" = "5000.00", "3" = "40000.00", "4" = "2480.00", "5" = "40000.00", "6" = "580.00", "15" = "AL", "16" = "40000.00", "17" = "2000.00" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "3000.00", "3" = "2000.00" }
+
+[[documents]]
+kind = "1099-div"
+owner = "taxpayer"
+boxes = { "1a" = "2500.00", "1b" = "1000.00" }
+
+[[documents]]
+kind = "1099-b"
+owner = "taxpayer"
+boxes = { "1d" = "25000.00", "1e" = "15000.00", "2" = "long", "12" = "true" }
+
+[expected]
+"us.f1040.l2b" = "5000"
+"us.f1040.l7a" = "10000"
+"us.f1040.l11a" = "57500"
+"us.f1040.l15" = "41750"
+"us.f1040.l22" = "3455"
+"al.f40.l5b" = "40000"
+"al.f40.l6" = "5500"
+"al.f40.part1.l3" = "10000"
+"al.f40.l7" = "10000"
+"al.f40.l8" = "55500"
+"al.f40.l10" = "55500"
+"al.f40.l11" = "2500"
+"al.f40.l12" = "3455"
+"al.f40.l13" = "1500"
+"al.f40.l15" = "7455"
+"al.f40.l16" = "48045"
+"al.f40.l17" = "2363"
+"al.f40.l21" = "2363"
+"al.f40.l22" = "2000"
+"al.f40.l27" = "2000"
+"al.f40.l30" = "363"

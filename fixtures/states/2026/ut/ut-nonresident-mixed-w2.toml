@@ -1,0 +1,39 @@
+[meta]
+id = "ut-nonresident-mixed-w2"
+tax_year = 2026
+jurisdictions = ["us", "ut"]
+provenance = "synthetic"
+source = "ut-stc.tc40.2026; ut-stc.tc40inst.2026; ut-leg.sb60.2026; research/specs/2026/ut/phase2.md"
+notes = "Phase 2 Worked Example 2: Single Utah nonresident with $40,000 UT W-2 ($1,800 UT withheld) and $60,000 TX W-2. Gross 4.45% tax = $4,450, TTC = $0, TC-40_B L38a = $40,000 / L38b = $100,000 -> L39 = 0.4000 -> L41 / L22 = $1,780; refund $20."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1986-08-22"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ut.residency" = "nonresident"
+"ut.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "40000.00", "15" = "UT", "16" = "40000.00", "17" = "1800.00" }
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "15" = "TX", "16" = "60000.00", "17" = "0.00" }
+
+[expected]
+"ut.tc40.l8" = "4450"
+"ut.tc40.l18" = "0"
+"ut.tc40b.l38a" = "40000"
+"ut.tc40b.l38b" = "100000"
+"ut.tc40b.l40" = "4450"
+"ut.tc40b.l41" = "1780"
+"ut.tc40.l22" = "1780"
+"ut.tc40.l30a" = "1800"
+"ut.summary.agi" = "100000"
+"ut.summary.total_tax" = "1780"
+"ut.summary.refund_or_owed" = "20"

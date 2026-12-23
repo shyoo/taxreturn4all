@@ -1,0 +1,121 @@
+# Connecticut Department of Revenue Services and General Assembly sources, tax year 2026.
+
+[[source]]
+id = "ctdrs.f1040.2026"
+title = "2026 Form CT-1040 — Connecticut Resident Income Tax Return (Rev. 12/26)"
+publisher = "CT-DRS"
+url = "https://portal.ct.gov/-/media/drs/forms/2026/income/ct-1040_1226.pdf"
+revision = "2026 (Rev. 12/26)"
+retrieved = "2026-11-26"
+sha256 = "5e85d22c5a201769f5e6bea379a442a0c7f63da70b24db3fb4c5deaf36ba25ee"
+notes = "Official 2026 Connecticut Resident Income Tax Return (Lines 1-30, Schedules 1-5 Lines 31-70, adding Lines 20e-20g refundable credits)."
+
+[[source]]
+id = "ctdrs.i1040.2026"
+title = "2026 Form CT-1040 Instructions — Connecticut Resident Income Tax Return Instructions (Rev. 12/26)"
+publisher = "CT-DRS"
+url = "https://portal.ct.gov/-/media/drs/forms/2026/income/2026-ct-1040-instructions_1226.pdf"
+revision = "2026 (Rev. 12/26)"
+retrieved = "2026-11-26"
+sha256 = "a6e719b6ecfb6f7404c6e357a2df43efd16807615105d510245c885c2c07858a"
+notes = "Official 2026 Form CT-1040 line-by-line instructions, Social Security worksheet ($75k/$100k), Pension and Annuity Worksheet (100% pension and 100% non-Roth IRA eligibility for TY2026 with $75k-$100k/$100k-$150k phase-out), Property Tax Credit Table ($300 max), and Schedule CT-EITC ($12,200 investment income limit, 40% + $250 expansion)."
+
+[[source]]
+id = "ctdrs.tcs.2026"
+title = "2026 Form CT-1040 TCS — Connecticut Tax Calculation Schedule (Rev. 12/26)"
+publisher = "CT-DRS"
+url = "https://portal.ct.gov/-/media/drs/forms/2026/income/ct-1040-tcs_1226.pdf"
+revision = "2026 (Rev. 12/26)"
+retrieved = "2026-11-26"
+sha256 = "8105ea5960258ccfca3cdb43874cdf71b9146506a2d0f6203ee0712c46bcf369"
+notes = "Official 2026 Tax Calculation Schedule with Table A Personal Exemptions, Table B Initial Tax Calculation (2.00%-6.99%), Table C 2% Phase-Out Add-Back, Table D Tax Recapture, and Table E Personal Tax Credits."
+
+[[source]]
+id = "ctdrs.tables.2026"
+title = "2026 Connecticut Income Tax Tables (Form CT-1040 / CT-1040NR/PY)"
+publisher = "CT-DRS"
+url = "https://portal.ct.gov/-/media/drs/forms/2026/income/2026-income-tax-tables.pdf"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "ffc661b168d76dedbdb91f57b16344af2b2832b672bf987d7640585efa414eb7"
+notes = "Official 2026 Connecticut Income Tax Tables ($50 AGI bands up to $102,000)."
+
+[[source]]
+id = "ctdrs.eitc.2026"
+title = "2026 Schedule CT-EITC — Connecticut Earned Income Tax Credit (Rev. 12/26)"
+publisher = "CT-DRS"
+url = "https://portal.ct.gov/-/media/drs/forms/2026/income/schedule-ct-eitc_1226.pdf"
+revision = "2026 (Rev. 12/26)"
+retrieved = "2026-11-26"
+sha256 = "a735d9b3cf03d1ae197798aa3eb619ec1c6c6e6547fe85ad9ac11cf34203d7fb"
+notes = "Official 2026 Schedule CT-EITC: 40% of federal EIC + $250 qualifying-child expansion bonus (Line 15a) and $12,200 investment income limit (Line 2)."
+
+[[source]]
+id = "ctdrs.dependent.2026"
+title = "2026 Schedule CT-Dependent — Connecticut Dependent Information (Rev. 12/26)"
+publisher = "CT-DRS"
+url = "https://portal.ct.gov/-/media/drs/forms/2026/income/schedule-ct-dependent_1226.pdf"
+revision = "2026 (Rev. 12/26)"
+retrieved = "2026-11-26"
+sha256 = "b42679974d1c5550550fafa5a9620bd3fb88f07def254823c9382446b1fb033c"
+notes = "Official 2026 Schedule CT-Dependent attached when claiming dependents on Form CT-1040."
+
+[[source]]
+id = "ctdrs.nrpy.2026"
+title = "2026 Form CT-1040NR/PY — Connecticut Nonresident and Part-Year Resident Income Tax Return (Rev. 12/26)"
+publisher = "CT-DRS"
+url = "https://portal.ct.gov/-/media/drs/forms/2026/income/ct-1040nrpy_1226.pdf"
+revision = "2026 (Rev. 12/26)"
+retrieved = "2026-11-26"
+sha256 = "816b5917e96203318680d5dd767022702c749b86a511704cb9ae84be75d9f84f"
+notes = "Official 2026 Form CT-1040NR/PY including Schedule 2 Credit for Income Taxes Paid to Qualifying Jurisdictions and Schedule CT-AW."
+
+[[source]]
+id = "ctdrs.i1040nrpy.2026"
+title = "2026 Form CT-1040NR/PY Instructions — Connecticut Nonresident and Part-Year Resident Return Instructions (Rev. 12/26)"
+publisher = "CT-DRS"
+url = "https://portal.ct.gov/-/media/drs/forms/2026/income/2026-ct-1040nrpy-instructions_1226.pdf"
+revision = "2026 (Rev. 12/26)"
+retrieved = "2026-11-30"
+sha256 = "f66189e9cf7551f12c00402fbaec145de8fbd74a98f00f868944c54641bf106a"
+notes = "Official 2026 Form CT-1040NR/PY line-by-line instructions, Schedule 2 Worksheet, and Schedule CT-SI sourcing instructions."
+
+[[source]]
+id = "ctdrs.ctsi.2026"
+title = "2026 Schedule CT-SI — Nonresident or Part-Year Resident Schedule of Income From Connecticut Sources (Rev. 12/26)"
+publisher = "CT-DRS"
+url = "https://portal.ct.gov/-/media/drs/forms/2026/income/schedule-ct-si_1226.pdf"
+revision = "2026 (Rev. 12/26)"
+retrieved = "2026-11-30"
+sha256 = "7f10dbf1f025eedb7dcd08743ccf914e7f4cae039a456c050be9e017b33278fa"
+notes = "Official 2026 Schedule CT-SI for computing Connecticut-source AGI."
+
+[[source]]
+id = "ctdrs.itcredit.2026"
+title = "2026 Schedule CT-IT Credit — Income Tax Credit Summary (Rev. 12/26)"
+publisher = "CT-DRS"
+url = "https://portal.ct.gov/-/media/drs/forms/2026/income/schedule-ct-it-credit_1226.pdf"
+revision = "2026 (Rev. 12/26)"
+retrieved = "2026-11-26"
+sha256 = "b5746c55595f5f1278e66cf67f464219cff9eda892a8bce3a9c1a08ae38bf8cc"
+notes = "Official 2026 Schedule CT-IT Credit summary documenting out-of-scope Line 13 nonrefundable credits."
+
+[[source]]
+id = "ctdrs.ip2026_1.2026"
+title = "IP 2026(1) — Connecticut Employer's Tax Guide, Circular CT (Effective January 1, 2026)"
+publisher = "CT-DRS"
+url = "https://portal.ct.gov/-/media/drs/publications/pubsip/2026/ip-2026-1.pdf"
+revision = "2026 (12/12/2025)"
+retrieved = "2026-11-26"
+sha256 = "1df6a8f3dbdc4403e5c3910eea2bee72904fb3535323b4fc68cb9726afe664a2"
+notes = "Official 2026 Circular CT withholding calculation rules (TPG-211 Tables A-E) and Form CT-W4."
+
+[[source]]
+id = "ctdrs.ip2026_7.2026"
+title = "IP 2026(7) — Is My Connecticut Withholding Correct?"
+publisher = "CT-DRS"
+url = "https://portal.ct.gov/-/media/drs/publications/pubsip/2026/ip-2026-7.pdf"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "351f327c88e58659800034c0110cb091ab07a3e4723e34a76939a702b56a662c"
+notes = "Official 2026 DRS employee withholding verification publication."

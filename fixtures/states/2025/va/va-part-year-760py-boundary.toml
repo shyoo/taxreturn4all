@@ -1,0 +1,24 @@
+[meta]
+id = "va-part-year-760py-boundary"
+tax_year = 2025
+jurisdictions = ["us", "va"]
+provenance = "synthetic"
+source = "va-tax.f760py.2025; va-tax.i760.2025 p. 5; research/specs/2025/va/resident.md"
+notes = "Tier 1 boundary test: Part-year Virginia resident must emit Diagnostic::unsupported with ID 'va.form760py' because Form 760PY part-year proration is out of Tier 1 scope."
+expected_unsupported = ["va.form760py"]
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1990-06-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"va.residency" = "part_year_resident"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "70000.00", "15" = "VA", "16" = "40000.00", "17" = "2200.00" }
+
+[expected]
+"us.f1040.l11a" = "70000"

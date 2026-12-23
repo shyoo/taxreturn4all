@@ -1,0 +1,34 @@
+# South Dakota Department of Revenue & South Dakota constitutional sources, tax year 2026.
+
+[[source]]
+id = "sd-dor.individuals-taxes.2026"
+title = "South Dakota Department of Revenue — Individual Taxes"
+publisher = "SD-DOR"
+url = "https://dor.sd.gov/individuals/taxes/"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "1a5c83cc9694a9f0ded95a8bc07a5f61f08e9abbe8a118afce3babc6a35b3f2a"
+format = "html"
+notes = "Official SD DOR confirmation that South Dakota does not impose an individual state income tax, inheritance tax, or estate tax."
+
+[[source]]
+id = "sd-dor.businesses-taxes.2026"
+title = "South Dakota Department of Revenue — Business Taxes"
+publisher = "SD-DOR"
+url = "https://dor.sd.gov/businesses/taxes/"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "ac7e13628e7fbba2542baaa42abddaf617e58d5ec18d3a31a5693ad9b959608d"
+format = "html"
+notes = "Official SD DOR overview confirming South Dakota imposes no general corporate income tax (aside from specialized bank franchise tax)."
+
+[[source]]
+id = "sd-leg.constitution.2026"
+title = "Constitution of the State of South Dakota (Article XI Revenue and Finance)"
+publisher = "SD-Legislature"
+url = "https://sdsos.gov/general-information/about-state-south-dakota/docs/2024%20South%20Dakota%20Constitution.pdf"
+revision = "2024"
+retrieved = "2026-11-26"
+sha256 = "1293f37c517147d986fae47981012638064fb0402c2dc4ddd520037b9655acb1"
+format = "pdf"
+notes = "Official South Dakota Constitution PDF published by the SD Secretary of State (Article XI Sections 2, 13, 14, and 15)."

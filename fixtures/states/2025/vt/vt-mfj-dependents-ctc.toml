@@ -1,0 +1,73 @@
+[meta]
+id = "vt-mfj-dependents-ctc"
+tax_year = 2025
+jurisdictions = ["us", "vt"]
+provenance = "synthetic"
+source = "vt-tax.in111.2025; vt-tax.in112.2025 Part II; vt-tax.in112-instr.2025 pp.4-5; vt-leg.vsa32-5828b.2025; vt-leg.vsa32-5830f.2025"
+notes = "MFJ full-year Vermont residents with $45,000 W-2 wages ($600 VT withheld), Federal EITC ($4,087), and two dependent children: one born 2021-06-15 (eligible for $1,000 VT Child Tax Credit as born 2019-2025; AGI <= $125,000) and one born 2015-03-10 (over age 6, exemption only). VT std ded $15,300 + 4 exemptions ($21,200) -> VT TI = $8,500; Tax Table [8,500-8,600) = $286. Refundable credits = $1,000 VT CTC + $1,553 VT EITC (38% * $4,087) = $2,553; total refund = $2,867."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1989-04-12"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.taxpayer.ssn_valid_for_eic" = true
+"us.spouse.dob" = "1990-09-25"
+"us.spouse.ssn_valid_for_employment" = true
+"us.spouse.ssn_valid_for_eic" = true
+"us.eic.prior_disallowance" = "none"
+"us.person.0.relationship" = "son"
+"us.person.0.dob" = "2021-06-15"
+"us.person.0.citizenship" = "us_citizen"
+"us.person.0.ssn_valid_for_employment" = true
+"us.person.0.ssn_valid_for_eic" = true
+"us.person.0.has_valid_tin" = true
+"us.person.0.months_lived_with_taxpayer" = 12
+"us.person.0.eic_home_in_us_confirmed" = true
+"us.person.0.gross_income" = "0.00"
+"us.person.0.taxpayer_provided_over_half_support" = true
+"us.person.1.relationship" = "daughter"
+"us.person.1.dob" = "2015-03-10"
+"us.person.1.citizenship" = "us_citizen"
+"us.person.1.ssn_valid_for_employment" = true
+"us.person.1.ssn_valid_for_eic" = true
+"us.person.1.has_valid_tin" = true
+"us.person.1.months_lived_with_taxpayer" = 12
+"us.person.1.eic_home_in_us_confirmed" = true
+"us.person.1.gross_income" = "0.00"
+"us.person.1.taxpayer_provided_over_half_support" = true
+"vt.residency" = "full_year_resident"
+"vt.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "45000.00", "2" = "1000.00", "15" = "VT", "16" = "45000.00", "17" = "600.00" }
+
+[expected]
+"us.f1040.l11a" = "45000"
+"us.f1040.l12e" = "31500"
+"us.f1040.l15" = "13500"
+"us.f1040.l19" = "1353"
+"us.f1040.l27a" = "4087"
+"us.f1040.l28" = "3047"
+"vt.in111.l1" = "45000"
+"vt.in111.l3" = "45000"
+"vt.in111.l4" = "15300"
+"vt.in111.l5d" = "4"
+"vt.in111.l5e" = "21200"
+"vt.in111.l6" = "36500"
+"vt.in111.l7" = "8500"
+"vt.in111.l8" = "286"
+"vt.in111.l25" = "286"
+"vt.in112.ii.l4" = "1000"
+"vt.in112.ii.l7" = "1553"
+"vt.in112.ii.l13" = "2553"
+"vt.in111.l26a" = "600"
+"vt.in111.l26c" = "2553"
+"vt.in111.l26f" = "3153"
+"vt.in111.l29" = "2867"
+"vt.summary.agi" = "45000"
+"vt.summary.taxable_income" = "8500"
+"vt.summary.total_tax" = "286"
+"vt.summary.refund_or_owed" = "2867"

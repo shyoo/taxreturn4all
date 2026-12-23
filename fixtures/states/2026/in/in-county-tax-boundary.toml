@@ -1,0 +1,27 @@
+[meta]
+id = "in-county-tax-boundary"
+tax_year = 2026
+jurisdictions = ["us", "in"]
+provenance = "synthetic"
+source = "in-dor.dn01.2026 p.5; research/specs/2026/in/resident.md"
+notes = "Boundary check: Indiana Schedule CT-40 County Income Tax triggers Unsupported('in.county_tax')."
+expected_unsupported = ["in.county_tax"]
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1985-06-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"in.residency" = "full_year_resident"
+"in.local_tax_applicable" = true
+"in.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "65000.00", "15" = "IN", "16" = "65000.00", "17" = "1900.00" }
+
+[expected]
+"in.it40.l1" = "65000"
+"in.it40.l8" = "1888"

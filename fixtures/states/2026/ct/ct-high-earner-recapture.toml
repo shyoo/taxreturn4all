@@ -1,0 +1,32 @@
+[meta]
+id = "ct-high-earner-recapture"
+tax_year = 2026
+jurisdictions = ["us", "ct"]
+provenance = "synthetic"
+source = "ctdrs.f1040.2026; ctdrs.tcs.2026 pp.1-5; research/specs/2026/ct/resident.md"
+notes = "Spec Example 4: Single high-earner, W-2 $300,000 ($18,000 CT withholding). CT AGI = $300,000 -> Table B = $17,450; Table C 2% addback = $250; Table D recapture = $250 + 20 * $90 = $2,050; CT tax = $19,750; Tax due = $1,750."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1982-09-18"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ct.residency" = "full_year_resident"
+"ct.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "300000.00", "15" = "CT", "16" = "300000.00", "17" = "18000.00" }
+
+[expected]
+"ct.f1040.l5" = "300000"
+"ct.tcs.l4" = "17450"
+"ct.tcs.l5" = "250"
+"ct.tcs.l6" = "2050"
+"ct.tcs.l10" = "19750"
+"ct.f1040.l6" = "19750"
+"ct.f1040.l16" = "19750"
+"ct.f1040.l18" = "18000"
+"ct.f1040.l26" = "1750"

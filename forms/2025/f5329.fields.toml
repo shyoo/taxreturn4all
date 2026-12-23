@@ -1,0 +1,175 @@
+form = "f5329"
+jurisdiction = "us"
+year = 2025
+source = "irs.blank.f5329.2025"
+pdf = "forms/official/2025/f5329.pdf"
+sequence = "29"
+complete = false
+
+[[fields]]
+id = "id.taxpayer.name"
+field = "topmostSubform[0].Page1[0].f1_1[0]"
+kind = "text"
+page = 1
+rect = [36.0, 683.968, 474.45, 697.969]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "topmostSubform[0].Page1[0].f1_2[0]"
+kind = "ssn"
+page = 1
+rect = [475.2, 683.968, 576.0, 697.969]
+pii = true
+
+[[fields]]
+id = "us.f5329.taxpayer.l1"
+field = "topmostSubform[0].Page1[0].f1_9[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 527.969, 576.0, 539.968]
+pii = false
+
+[[fields]]
+id = "us.f5329.taxpayer.l2.code"
+field = "topmostSubform[0].Page1[0].f1_10[0]"
+kind = "text"
+page = 1
+rect = [316.8, 503.968, 352.8, 515.967]
+pii = false
+
+[[fields]]
+id = "us.f5329.taxpayer.l2"
+field = "topmostSubform[0].Page1[0].f1_11[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 503.968, 576.0, 515.967]
+pii = false
+
+[[fields]]
+id = "us.f5329.taxpayer.l3"
+field = "topmostSubform[0].Page1[0].f1_12[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 491.969, 576.0, 503.968]
+pii = false
+
+[[fields]]
+id = "us.f5329.taxpayer.l4"
+field = "topmostSubform[0].Page1[0].f1_13[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 479.97, 576.0, 491.969]
+pii = false
+
+[[fields]]
+id = "us.f5329.taxpayer.l9"
+field = "topmostSubform[0].Page1[0].f1_18[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 323.968, 576.0, 335.967]
+pii = false
+
+[[fields]]
+id = "us.f5329.taxpayer.l10"
+field = "topmostSubform[0].Page1[0].f1_19[0]"
+kind = "money-dollars"
+page = 1
+rect = [410.4, 299.97, 481.65, 311.969]
+pii = false
+
+[[fields]]
+id = "us.f5329.taxpayer.l11"
+field = "topmostSubform[0].Page1[0].f1_20[0]"
+kind = "money-dollars"
+page = 1
+rect = [410.4, 287.968, 481.65, 299.967]
+pii = false
+
+[[fields]]
+id = "us.f5329.taxpayer.l12"
+field = "topmostSubform[0].Page1[0].f1_21[0]"
+kind = "money-dollars"
+page = 1
+rect = [410.4, 263.97, 481.65, 275.969]
+pii = false
+
+[[fields]]
+id = "us.f5329.taxpayer.l15"
+field = "topmostSubform[0].Page1[0].f1_24[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 227.97, 576.0, 239.969]
+pii = false
+
+[[fields]]
+id = "us.f5329.taxpayer.l17"
+field = "topmostSubform[0].Page1[0].f1_26[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 191.97, 576.0, 203.969]
+pii = false
+
+[[fields]]
+id = "us.f5329.taxpayer.l18"
+field = "topmostSubform[0].Page1[0].f1_27[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 143.968, 576.0, 155.967]
+pii = false
+
+[[fields]]
+id = "us.f5329.taxpayer.l20"
+field = "topmostSubform[0].Page1[0].f1_29[0]"
+kind = "money-dollars"
+page = 1
+rect = [410.4, 107.968, 481.65, 119.967]
+pii = false
+
+[[fields]]
+id = "us.f5329.taxpayer.l24"
+field = "topmostSubform[0].Page1[0].f1_33[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 59.969, 576.0, 71.968]
+pii = false
+
+[[fields]]
+id = "us.f5329.taxpayer.l25"
+field = "topmostSubform[0].Page1[0].f1_34[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 35.968, 576.0, 47.967]
+pii = false
+
+[[fields]]
+id = "us.f5329.taxpayer.l42"
+field = "topmostSubform[0].Page2[0].f2_22[0]"
+kind = "money-dollars"
+page = 2
+rect = [504.0, 323.968, 576.0, 335.967]
+pii = false
+
+[[fields]]
+id = "us.f5329.taxpayer.l43"
+field = "topmostSubform[0].Page2[0].f2_23[0]"
+kind = "money-dollars"
+page = 2
+rect = [504.0, 311.969, 576.0, 323.968]
+pii = false
+
+[[fields]]
+id = "us.f5329.taxpayer.l44"
+field = "topmostSubform[0].Page2[0].f2_24[0]"
+kind = "money-dollars"
+page = 2
+rect = [504.0, 287.968, 576.0, 299.967]
+pii = false
+
+[[fields]]
+id = "us.f5329.taxpayer.l49"
+field = "topmostSubform[0].Page2[0].f2_26[0]"
+kind = "money-dollars"
+page = 2
+rect = [504.0, 227.97, 576.0, 239.969]
+pii = false

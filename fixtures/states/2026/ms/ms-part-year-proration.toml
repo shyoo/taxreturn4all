@@ -1,0 +1,54 @@
+[meta]
+id = "ms-part-year-proration"
+tax_year = 2026
+jurisdictions = ["us", "ms"]
+provenance = "synthetic"
+source = "ms-dor.f80-205.2025; ms-leg.hb1.2025; ms-dor.pub89-700.2026; research/specs/2026/ms/phase2.md"
+notes = "MFJ (1 earner) part-year MS resident with 2 dependents, $30,000 MS W-2 ($500 MS WH) and $60,000 GA W-2. 8-decimal ratio 0.33333333 -> prorated std ded $1,533, prorated exemptions $5,000, taxable $23,467; ($23,467 - $10,000) * 4.0% = $539; balance due $39 (refund_or_owed = -39)."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1985-05-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.dob" = "1986-08-20"
+"us.spouse.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.person.0.relationship" = "son"
+"us.person.0.dob" = "2018-04-01"
+"us.person.0.citizenship" = "us_citizen"
+"us.person.0.ssn_valid_for_employment" = true
+"us.person.0.has_valid_tin" = true
+"us.person.0.months_lived_with_taxpayer" = 12
+"us.person.0.gross_income" = "0.00"
+"us.person.0.taxpayer_provided_over_half_support" = true
+"us.person.1.relationship" = "daughter"
+"us.person.1.dob" = "2021-09-12"
+"us.person.1.citizenship" = "us_citizen"
+"us.person.1.ssn_valid_for_employment" = true
+"us.person.1.has_valid_tin" = true
+"us.person.1.months_lived_with_taxpayer" = 12
+"us.person.1.gross_income" = "0.00"
+"us.person.1.taxpayer_provided_over_half_support" = true
+"ms.residency" = "part_year_resident"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "30000.00", "15" = "MS", "16" = "30000.00", "17" = "500.00" }
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "15" = "GA", "16" = "60000.00", "17" = "2500.00" }
+
+[expected]
+"ms.f80205.l13a" = "30000"
+"ms.f80205.l13b" = "90000"
+"ms.f80205.l14b" = "1533"
+"ms.f80205.l15b" = "5000"
+"ms.f80205.l19" = "23467"
+"ms.f80205.l20" = "539"
+"ms.summary.agi" = "30000"
+"ms.summary.total_tax" = "539"
+"ms.summary.refund_or_owed" = "-39"

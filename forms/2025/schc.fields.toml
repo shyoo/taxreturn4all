@@ -1,0 +1,873 @@
+form = "schc"
+jurisdiction = "us"
+year = 2025
+source = "irs.blank.f1040sc.2025"
+pdf = "forms/official/2025/f1040sc.pdf"
+sequence = "9"
+complete = true
+
+[[fields]]
+id = "id.taxpayer.name"
+field = "topmostSubform[0].Page1[0].f1_1[0]"
+kind = "text"
+page = 1
+rect = [36.0, 684.0, 445.65, 698.001]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "topmostSubform[0].Page1[0].f1_2[0]"
+kind = "ssn"
+page = 1
+rect = [446.4, 685.0, 576.0, 698.001]
+pii = true
+
+[[fields]]
+id = "us.schc.l0.business.activity"
+field = "topmostSubform[0].Page1[0].f1_3[0]"
+kind = "text"
+page = 1
+rect = [36.0, 659.999, 444.4, 674.0]
+pii = false
+
+[[fields]]
+id = "us.schc.l0.business.code"
+field = "topmostSubform[0].Page1[0].BComb[0].f1_4[0]"
+kind = "text"
+page = 1
+rect = [460.8, 661.002, 547.2, 672.001]
+pii = false
+
+[[fields]]
+id = "id.business.name"
+field = "topmostSubform[0].Page1[0].f1_5[0]"
+kind = "text"
+page = 1
+rect = [36.0, 635.998, 445.65, 649.999]
+pii = true
+
+[[fields]]
+id = "id.business.ein"
+field = "topmostSubform[0].Page1[0].DComb[0].f1_6[0]"
+kind = "text"
+page = 1
+rect = [446.4, 635.998, 576.0, 649.999]
+pii = true
+
+[[fields]]
+id = "id.business.address.street"
+field = "topmostSubform[0].Page1[0].f1_7[0]"
+kind = "text"
+page = 1
+rect = [230.4, 624.002, 576.0, 636.001]
+pii = true
+
+[[fields]]
+id = "id.business.address.city"
+field = "topmostSubform[0].Page1[0].f1_8[0]"
+kind = "text"
+page = 1
+rect = [230.4, 612.0, 576.0, 623.999]
+pii = true
+
+[[fields]]
+id = "us.schc.l0.accounting.cash"
+field = "topmostSubform[0].Page1[0].c1_1[0]"
+kind = "checkbox"
+page = 1
+rect = [168.8, 601.001, 176.8, 609.001]
+pii = false
+on_value = "1"
+
+[[fields]]
+id = "us.schc.l0.accounting.accrual"
+field = "topmostSubform[0].Page1[0].c1_1[1]"
+kind = "checkbox"
+page = 1
+rect = [233.6, 601.001, 241.6, 609.001]
+pii = false
+on_value = "2"
+
+[[fields]]
+id = "us.schc.l0.accounting.other"
+field = "topmostSubform[0].Page1[0].c1_1[2]"
+kind = "checkbox"
+page = 1
+rect = [305.6, 601.001, 313.6, 609.001]
+pii = false
+on_value = "3"
+
+[[fields]]
+id = "us.schc.l0.accounting.description"
+field = "topmostSubform[0].Page1[0].f1_9[0]"
+kind = "text"
+page = 1
+rect = [374.4, 600.001, 576.0, 612.0]
+pii = false
+
+[[fields]]
+id = "us.schc.l0.participation.yes"
+field = "topmostSubform[0].Page1[0].c1_2[0]"
+kind = "checkbox"
+page = 1
+rect = [514.4, 590.002, 522.4, 598.002]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "us.schc.l0.participation.no"
+field = "topmostSubform[0].Page1[0].c1_2[1]"
+kind = "checkbox"
+page = 1
+rect = [550.4, 590.002, 558.4, 598.002]
+pii = false
+on_value = "No"
+
+[[fields]]
+id = "us.schc.l0.new"
+field = "topmostSubform[0].Page1[0].c1_3[0]"
+kind = "checkbox"
+page = 1
+rect = [514.4, 578.0, 522.4, 586.0]
+pii = false
+on_value = "1"
+
+[[fields]]
+id = "us.schc.l0.payment.yes"
+field = "topmostSubform[0].Page1[0].c1_4[0]"
+kind = "checkbox"
+page = 1
+rect = [514.4, 566.001, 522.4, 574.001]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "us.schc.l0.payment.no"
+field = "topmostSubform[0].Page1[0].c1_4[1]"
+kind = "checkbox"
+page = 1
+rect = [550.4, 566.001, 558.4, 574.001]
+pii = false
+on_value = "No"
+
+[[fields]]
+id = "us.schc.l0.filed.yes"
+field = "topmostSubform[0].Page1[0].c1_5[0]"
+kind = "checkbox"
+page = 1
+rect = [514.4, 554.002, 522.4, 562.002]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "us.schc.l0.filed.no"
+field = "topmostSubform[0].Page1[0].c1_5[1]"
+kind = "checkbox"
+page = 1
+rect = [550.4, 554.002, 558.4, 562.002]
+pii = false
+on_value = "No"
+
+[[fields]]
+id = "us.schc.l1.statutory"
+field = "topmostSubform[0].Page1[0].Line1_ReadOrder[0].c1_6[0]"
+kind = "checkbox"
+page = 1
+rect = [433.999, 518.002, 441.999, 526.002]
+pii = false
+on_value = "1"
+
+[[fields]]
+id = "us.schc.l1"
+field = "topmostSubform[0].Page1[0].f1_10[0]"
+kind = "money-dollars"
+page = 1
+rect = [475.2, 516.002, 576.0, 528.001]
+pii = false
+
+[[fields]]
+id = "us.schc.l2"
+field = "topmostSubform[0].Page1[0].f1_11[0]"
+kind = "money-dollars"
+page = 1
+rect = [475.2, 504.0, 576.0, 515.999]
+pii = false
+
+[[fields]]
+id = "us.schc.l3"
+field = "topmostSubform[0].Page1[0].f1_12[0]"
+kind = "money-dollars"
+page = 1
+rect = [475.2, 492.001, 576.0, 504.0]
+pii = false
+
+[[fields]]
+id = "us.schc.l4"
+field = "topmostSubform[0].Page1[0].f1_13[0]"
+kind = "money-dollars"
+page = 1
+rect = [475.2, 480.002, 576.0, 492.001]
+pii = false
+
+[[fields]]
+id = "us.schc.l5"
+field = "topmostSubform[0].Page1[0].f1_14[0]"
+kind = "money-dollars"
+page = 1
+rect = [475.2, 468.0, 576.0, 479.999]
+pii = false
+
+[[fields]]
+id = "us.schc.l6"
+field = "topmostSubform[0].Page1[0].f1_15[0]"
+kind = "money-dollars"
+page = 1
+rect = [475.2, 456.001, 576.0, 468.0]
+pii = false
+
+[[fields]]
+id = "us.schc.l7"
+field = "topmostSubform[0].Page1[0].f1_16[0]"
+kind = "money-dollars"
+page = 1
+rect = [475.2, 444.002, 576.0, 456.001]
+pii = false
+
+[[fields]]
+id = "us.schc.l8"
+field = "topmostSubform[0].Page1[0].Lines8-17[0].f1_17[0]"
+kind = "money-dollars"
+page = 1
+rect = [194.4, 420.001, 294.45, 432.0]
+pii = false
+
+[[fields]]
+id = "us.schc.l9"
+field = "topmostSubform[0].Page1[0].Lines8-17[0].f1_18[0]"
+kind = "money-dollars"
+page = 1
+rect = [194.4, 396.0, 294.45, 407.999]
+pii = false
+
+[[fields]]
+id = "us.schc.l10"
+field = "topmostSubform[0].Page1[0].Lines8-17[0].f1_19[0]"
+kind = "money-dollars"
+page = 1
+rect = [194.4, 384.001, 294.45, 396.0]
+pii = false
+
+[[fields]]
+id = "us.schc.l11"
+field = "topmostSubform[0].Page1[0].Lines8-17[0].f1_20[0]"
+kind = "money-dollars"
+page = 1
+rect = [194.4, 372.002, 294.45, 384.001]
+pii = false
+
+[[fields]]
+id = "us.schc.l12"
+field = "topmostSubform[0].Page1[0].Lines8-17[0].f1_21[0]"
+kind = "money-dollars"
+page = 1
+rect = [194.4, 360.0, 294.45, 371.999]
+pii = false
+
+[[fields]]
+id = "us.schc.l13"
+field = "topmostSubform[0].Page1[0].Lines8-17[0].f1_22[0]"
+kind = "money-dollars"
+page = 1
+rect = [194.4, 324.0, 294.45, 335.999]
+pii = false
+
+[[fields]]
+id = "us.schc.l14"
+field = "topmostSubform[0].Page1[0].Lines8-17[0].f1_23[0]"
+kind = "money-dollars"
+page = 1
+rect = [194.4, 300.002, 294.45, 312.001]
+pii = false
+
+[[fields]]
+id = "us.schc.l15"
+field = "topmostSubform[0].Page1[0].Lines8-17[0].f1_24[0]"
+kind = "money-dollars"
+page = 1
+rect = [194.4, 288.0, 294.45, 299.999]
+pii = false
+
+[[fields]]
+id = "us.schc.l16a"
+field = "topmostSubform[0].Page1[0].Lines8-17[0].f1_25[0]"
+kind = "money-dollars"
+page = 1
+rect = [194.4, 264.002, 294.45, 276.001]
+pii = false
+
+[[fields]]
+id = "us.schc.l16b"
+field = "topmostSubform[0].Page1[0].Lines8-17[0].f1_26[0]"
+kind = "money-dollars"
+page = 1
+rect = [194.4, 252.0, 294.45, 263.999]
+pii = false
+
+[[fields]]
+id = "us.schc.l17"
+field = "topmostSubform[0].Page1[0].Lines8-17[0].f1_27[0]"
+kind = "money-dollars"
+page = 1
+rect = [194.4, 240.001, 294.45, 252.0]
+pii = false
+
+[[fields]]
+id = "us.schc.l18"
+field = "topmostSubform[0].Page1[0].Lines18-27[0].f1_28[0]"
+kind = "money-dollars"
+page = 1
+rect = [475.2, 420.001, 576.0, 432.0]
+pii = false
+
+[[fields]]
+id = "us.schc.l19"
+field = "topmostSubform[0].Page1[0].Lines18-27[0].f1_29[0]"
+kind = "money-dollars"
+page = 1
+rect = [475.2, 408.002, 576.0, 420.001]
+pii = false
+
+[[fields]]
+id = "us.schc.l20a"
+field = "topmostSubform[0].Page1[0].Lines18-27[0].f1_30[0]"
+kind = "money-dollars"
+page = 1
+rect = [475.2, 384.001, 576.0, 396.0]
+pii = false
+
+[[fields]]
+id = "us.schc.l20b"
+field = "topmostSubform[0].Page1[0].Lines18-27[0].f1_31[0]"
+kind = "money-dollars"
+page = 1
+rect = [475.2, 372.002, 576.0, 384.001]
+pii = false
+
+[[fields]]
+id = "us.schc.l21"
+field = "topmostSubform[0].Page1[0].Lines18-27[0].f1_32[0]"
+kind = "money-dollars"
+page = 1
+rect = [475.2, 360.0, 576.0, 371.999]
+pii = false
+
+[[fields]]
+id = "us.schc.l22"
+field = "topmostSubform[0].Page1[0].Lines18-27[0].f1_33[0]"
+kind = "money-dollars"
+page = 1
+rect = [475.2, 348.001, 576.0, 360.0]
+pii = false
+
+[[fields]]
+id = "us.schc.l23"
+field = "topmostSubform[0].Page1[0].Lines18-27[0].f1_34[0]"
+kind = "money-dollars"
+page = 1
+rect = [475.2, 336.002, 576.0, 348.001]
+pii = false
+
+[[fields]]
+id = "us.schc.l24a"
+field = "topmostSubform[0].Page1[0].Lines18-27[0].f1_35[0]"
+kind = "money-dollars"
+page = 1
+rect = [475.2, 312.001, 576.0, 324.0]
+pii = false
+
+[[fields]]
+id = "us.schc.l24b"
+field = "topmostSubform[0].Page1[0].Lines18-27[0].f1_36[0]"
+kind = "money-dollars"
+page = 1
+rect = [475.2, 300.002, 576.0, 312.001]
+pii = false
+
+[[fields]]
+id = "us.schc.l25"
+field = "topmostSubform[0].Page1[0].Lines18-27[0].f1_37[0]"
+kind = "money-dollars"
+page = 1
+rect = [475.2, 288.0, 576.0, 299.999]
+pii = false
+
+[[fields]]
+id = "us.schc.l26"
+field = "topmostSubform[0].Page1[0].Lines18-27[0].f1_38[0]"
+kind = "money-dollars"
+page = 1
+rect = [475.2, 276.001, 576.0, 288.0]
+pii = false
+
+[[fields]]
+id = "us.schc.l27a"
+field = "topmostSubform[0].Page1[0].Lines18-27[0].f1_40[0]"
+kind = "money-dollars"
+page = 1
+rect = [475.2, 252.0, 576.0, 263.999]
+pii = false
+
+[[fields]]
+id = "us.schc.l27b"
+field = "topmostSubform[0].Page1[0].Lines18-27[0].f1_39[0]"
+kind = "money-dollars"
+page = 1
+rect = [475.2, 240.001, 576.0, 252.0]
+pii = false
+
+[[fields]]
+id = "us.schc.l28"
+field = "topmostSubform[0].Page1[0].f1_41[0]"
+kind = "money-dollars"
+page = 1
+rect = [475.2, 228.002, 576.0, 240.001]
+pii = false
+
+[[fields]]
+id = "us.schc.l29"
+field = "topmostSubform[0].Page1[0].f1_42[0]"
+kind = "money-dollars"
+page = 1
+rect = [475.2, 216.0, 576.0, 227.999]
+pii = false
+
+[[fields]]
+id = "us.schc.l30.area.home"
+field = "topmostSubform[0].Page1[0].Line30_ReadOrder[0].f1_43[0]"
+kind = "text"
+page = 1
+rect = [352.8, 180.0, 446.4, 191.999]
+pii = false
+
+[[fields]]
+id = "us.schc.l30.area.business"
+field = "topmostSubform[0].Page1[0].Line30_ReadOrder[0].f1_44[0]"
+kind = "text"
+page = 1
+rect = [237.6, 168.001, 367.2, 180.0]
+pii = false
+
+[[fields]]
+id = "us.schc.l30"
+field = "topmostSubform[0].Page1[0].f1_45[0]"
+kind = "money-dollars"
+page = 1
+rect = [475.2, 156.002, 576.0, 168.001]
+pii = false
+
+[[fields]]
+id = "us.schc.l31"
+field = "topmostSubform[0].Page1[0].f1_46[0]"
+kind = "money-dollars"
+page = 1
+rect = [475.2, 120.002, 576.0, 132.001]
+pii = false
+
+[[fields]]
+id = "us.schc.l32a"
+field = "topmostSubform[0].Page1[0].c1_7[0]"
+kind = "checkbox"
+page = 1
+rect = [475.2, 73.999, 483.2, 81.999]
+pii = false
+on_value = "1"
+
+[[fields]]
+id = "us.schc.l32b"
+field = "topmostSubform[0].Page1[0].c1_7[1]"
+kind = "checkbox"
+page = 1
+rect = [475.2, 61.5, 483.2, 69.5]
+pii = false
+on_value = "2"
+
+[[fields]]
+id = "us.schc.l33.cost"
+field = "topmostSubform[0].Page2[0].c2_1[0]"
+kind = "checkbox"
+page = 2
+rect = [187.2, 697.502, 195.2, 705.502]
+pii = false
+on_value = "1"
+
+[[fields]]
+id = "us.schc.l33.market"
+field = "topmostSubform[0].Page2[0].c2_2[0]"
+kind = "checkbox"
+page = 2
+rect = [259.2, 697.502, 267.2, 705.502]
+pii = false
+on_value = "1"
+
+[[fields]]
+id = "us.schc.l33.other"
+field = "topmostSubform[0].Page2[0].c2_3[0]"
+kind = "checkbox"
+page = 2
+rect = [396.0, 697.502, 404.0, 705.502]
+pii = false
+on_value = "1"
+
+[[fields]]
+id = "us.schc.l34.yes"
+field = "topmostSubform[0].Page2[0].c2_4[0]"
+kind = "checkbox"
+page = 2
+rect = [482.4, 674.501, 490.4, 682.501]
+pii = false
+on_value = "1"
+
+[[fields]]
+id = "us.schc.l34.no"
+field = "topmostSubform[0].Page2[0].c2_4[1]"
+kind = "checkbox"
+page = 2
+rect = [540.0, 674.501, 548.0, 682.501]
+pii = false
+on_value = "2"
+
+[[fields]]
+id = "us.schc.l35"
+field = "topmostSubform[0].Page2[0].f2_1[0]"
+kind = "money-dollars"
+page = 2
+rect = [468.0, 648.0, 576.0, 659.999]
+pii = false
+
+[[fields]]
+id = "us.schc.l36"
+field = "topmostSubform[0].Page2[0].f2_2[0]"
+kind = "money-dollars"
+page = 2
+rect = [468.0, 624.002, 576.0, 636.001]
+pii = false
+
+[[fields]]
+id = "us.schc.l37"
+field = "topmostSubform[0].Page2[0].f2_3[0]"
+kind = "money-dollars"
+page = 2
+rect = [468.0, 600.001, 576.0, 612.0]
+pii = false
+
+[[fields]]
+id = "us.schc.l38"
+field = "topmostSubform[0].Page2[0].f2_4[0]"
+kind = "money-dollars"
+page = 2
+rect = [468.0, 576.0, 576.0, 587.999]
+pii = false
+
+[[fields]]
+id = "us.schc.l39"
+field = "topmostSubform[0].Page2[0].f2_5[0]"
+kind = "money-dollars"
+page = 2
+rect = [468.0, 552.002, 576.0, 564.001]
+pii = false
+
+[[fields]]
+id = "us.schc.l40"
+field = "topmostSubform[0].Page2[0].f2_6[0]"
+kind = "money-dollars"
+page = 2
+rect = [468.0, 528.001, 576.0, 540.0]
+pii = false
+
+[[fields]]
+id = "us.schc.l41"
+field = "topmostSubform[0].Page2[0].f2_7[0]"
+kind = "money-dollars"
+page = 2
+rect = [468.0, 504.0, 576.0, 515.999]
+pii = false
+
+[[fields]]
+id = "us.schc.l42"
+field = "topmostSubform[0].Page2[0].f2_8[0]"
+kind = "money-dollars"
+page = 2
+rect = [468.0, 480.002, 576.0, 492.001]
+pii = false
+
+[[fields]]
+id = "us.schc.l43.month"
+field = "topmostSubform[0].Page2[0].f2_9[0]"
+kind = "text"
+page = 2
+rect = [374.4, 420.001, 403.2, 432.0]
+pii = false
+
+[[fields]]
+id = "us.schc.l43.day"
+field = "topmostSubform[0].Page2[0].f2_10[0]"
+kind = "text"
+page = 2
+rect = [410.4, 420.001, 439.2, 432.0]
+pii = false
+
+[[fields]]
+id = "us.schc.l43.year"
+field = "topmostSubform[0].Page2[0].f2_11[0]"
+kind = "text"
+page = 2
+rect = [446.4, 420.001, 475.2, 432.0]
+pii = false
+
+[[fields]]
+id = "us.schc.l44.a"
+field = "topmostSubform[0].Page2[0].f2_12[0]"
+kind = "text"
+page = 2
+rect = [100.8, 372.002, 201.6, 384.001]
+pii = false
+
+[[fields]]
+id = "us.schc.l44.b"
+field = "topmostSubform[0].Page2[0].f2_13[0]"
+kind = "text"
+page = 2
+rect = [331.2, 372.002, 424.8, 384.001]
+pii = false
+
+[[fields]]
+id = "us.schc.l44.c"
+field = "topmostSubform[0].Page2[0].f2_14[0]"
+kind = "text"
+page = 2
+rect = [468.0, 372.002, 576.0, 384.001]
+pii = false
+
+[[fields]]
+id = "us.schc.l45.yes"
+field = "topmostSubform[0].Page2[0].c2_5[0]"
+kind = "checkbox"
+page = 2
+rect = [489.6, 349.779, 498.044, 358.223]
+pii = false
+on_value = "1"
+
+[[fields]]
+id = "us.schc.l45.no"
+field = "topmostSubform[0].Page2[0].c2_5[1]"
+kind = "checkbox"
+page = 2
+rect = [540.0, 349.779, 548.444, 358.223]
+pii = false
+on_value = "2"
+
+[[fields]]
+id = "us.schc.l46.yes"
+field = "topmostSubform[0].Page2[0].c2_6[0]"
+kind = "checkbox"
+page = 2
+rect = [489.6, 325.778, 498.044, 334.222]
+pii = false
+on_value = "1"
+
+[[fields]]
+id = "us.schc.l46.no"
+field = "topmostSubform[0].Page2[0].c2_6[1]"
+kind = "checkbox"
+page = 2
+rect = [540.0, 325.778, 548.444, 334.222]
+pii = false
+on_value = "2"
+
+[[fields]]
+id = "us.schc.l47a.yes"
+field = "topmostSubform[0].Page2[0].c2_7[0]"
+kind = "checkbox"
+page = 2
+rect = [489.6, 301.779, 498.045, 310.224]
+pii = false
+on_value = "1"
+
+[[fields]]
+id = "us.schc.l47a.no"
+field = "topmostSubform[0].Page2[0].c2_7[1]"
+kind = "checkbox"
+page = 2
+rect = [540.0, 301.78, 548.444, 310.224]
+pii = false
+on_value = "2"
+
+[[fields]]
+id = "us.schc.l47b.yes"
+field = "topmostSubform[0].Page2[0].c2_8[0]"
+kind = "checkbox"
+page = 2
+rect = [489.6, 277.778, 498.045, 286.223]
+pii = false
+on_value = "1"
+
+[[fields]]
+id = "us.schc.l47b.no"
+field = "topmostSubform[0].Page2[0].c2_8[1]"
+kind = "checkbox"
+page = 2
+rect = [540.0, 277.779, 548.444, 286.223]
+pii = false
+on_value = "2"
+
+[[fields]]
+id = "us.schc.l48.0.description"
+field = "topmostSubform[0].Page2[0].PartVTable[0].Item1[0].f2_15[0]"
+kind = "text"
+page = 2
+rect = [36.0, 239.998, 460.8, 251.999]
+pii = false
+
+[[fields]]
+id = "us.schc.l48.0.amount"
+field = "topmostSubform[0].Page2[0].PartVTable[0].Item1[0].f2_16[0]"
+kind = "money-dollars"
+page = 2
+rect = [468.0, 239.998, 576.0, 251.999]
+pii = false
+
+[[fields]]
+id = "us.schc.l48.1.description"
+field = "topmostSubform[0].Page2[0].PartVTable[0].Item2[0].f2_17[0]"
+kind = "text"
+page = 2
+rect = [36.0, 215.997, 460.8, 227.998]
+pii = false
+
+[[fields]]
+id = "us.schc.l48.1.amount"
+field = "topmostSubform[0].Page2[0].PartVTable[0].Item2[0].f2_18[0]"
+kind = "money-dollars"
+page = 2
+rect = [468.0, 215.997, 576.0, 227.998]
+pii = false
+
+[[fields]]
+id = "us.schc.l48.2.description"
+field = "topmostSubform[0].Page2[0].PartVTable[0].Item3[0].f2_19[0]"
+kind = "text"
+page = 2
+rect = [36.0, 191.996, 460.8, 203.997]
+pii = false
+
+[[fields]]
+id = "us.schc.l48.2.amount"
+field = "topmostSubform[0].Page2[0].PartVTable[0].Item3[0].f2_20[0]"
+kind = "money-dollars"
+page = 2
+rect = [468.0, 191.996, 576.0, 203.997]
+pii = false
+
+[[fields]]
+id = "us.schc.l48.3.description"
+field = "topmostSubform[0].Page2[0].PartVTable[0].Item4[0].f2_21[0]"
+kind = "text"
+page = 2
+rect = [36.0, 167.995, 460.8, 179.996]
+pii = false
+
+[[fields]]
+id = "us.schc.l48.3.amount"
+field = "topmostSubform[0].Page2[0].PartVTable[0].Item4[0].f2_22[0]"
+kind = "money-dollars"
+page = 2
+rect = [468.0, 167.995, 576.0, 179.996]
+pii = false
+
+[[fields]]
+id = "us.schc.l48.4.description"
+field = "topmostSubform[0].Page2[0].PartVTable[0].Item5[0].f2_23[0]"
+kind = "text"
+page = 2
+rect = [36.0, 143.994, 460.8, 155.995]
+pii = false
+
+[[fields]]
+id = "us.schc.l48.4.amount"
+field = "topmostSubform[0].Page2[0].PartVTable[0].Item5[0].f2_24[0]"
+kind = "money-dollars"
+page = 2
+rect = [468.0, 143.994, 576.0, 155.995]
+pii = false
+
+[[fields]]
+id = "us.schc.l48.5.description"
+field = "topmostSubform[0].Page2[0].PartVTable[0].Item6[0].f2_25[0]"
+kind = "text"
+page = 2
+rect = [36.0, 119.993, 460.8, 131.994]
+pii = false
+
+[[fields]]
+id = "us.schc.l48.5.amount"
+field = "topmostSubform[0].Page2[0].PartVTable[0].Item6[0].f2_26[0]"
+kind = "money-dollars"
+page = 2
+rect = [468.0, 119.993, 576.0, 131.994]
+pii = false
+
+[[fields]]
+id = "us.schc.l48.6.description"
+field = "topmostSubform[0].Page2[0].PartVTable[0].Item7[0].f2_27[0]"
+kind = "text"
+page = 2
+rect = [36.0, 95.992, 460.8, 107.993]
+pii = false
+
+[[fields]]
+id = "us.schc.l48.6.amount"
+field = "topmostSubform[0].Page2[0].PartVTable[0].Item7[0].f2_28[0]"
+kind = "money-dollars"
+page = 2
+rect = [468.0, 95.992, 576.0, 107.993]
+pii = false
+
+[[fields]]
+id = "us.schc.l48.7.description"
+field = "topmostSubform[0].Page2[0].PartVTable[0].Item8[0].f2_29[0]"
+kind = "text"
+page = 2
+rect = [36.0, 71.991, 460.8, 83.992]
+pii = false
+
+[[fields]]
+id = "us.schc.l48.7.amount"
+field = "topmostSubform[0].Page2[0].PartVTable[0].Item8[0].f2_30[0]"
+kind = "money-dollars"
+page = 2
+rect = [468.0, 71.991, 576.0, 83.992]
+pii = false
+
+[[fields]]
+id = "us.schc.l48.8.description"
+field = "topmostSubform[0].Page2[0].PartVTable[0].Item9[0].f2_31[0]"
+kind = "text"
+page = 2
+rect = [36.0, 47.99, 460.8, 59.991]
+pii = false
+
+[[fields]]
+id = "us.schc.l48.8.amount"
+field = "topmostSubform[0].Page2[0].PartVTable[0].Item9[0].f2_32[0]"
+kind = "money-dollars"
+page = 2
+rect = [468.0, 47.99, 576.0, 59.991]
+pii = false
+
+[[fields]]
+id = "us.schc.l48"
+field = "topmostSubform[0].Page2[0].f2_33[0]"
+kind = "money-dollars"
+page = 2
+rect = [468.0, 36.0, 576.0, 47.999]
+pii = false

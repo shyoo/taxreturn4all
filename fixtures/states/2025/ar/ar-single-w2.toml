@@ -1,0 +1,44 @@
+[meta]
+id = "ar-single-w2"
+tax_year = 2025
+jurisdictions = ["us", "ar"]
+provenance = "synthetic"
+source = "AR Form AR1000F (2025) pp.1-3; AR1000F Instructions (2025) pp.12-14; AR 2025 Regular Tax Table p.29"
+notes = "Single full-year AR resident, age 35, W-2 wages $75,000, AR withholding $2,200. AR AGI = $75,000; standard deduction = $2,470 -> net taxable income $72,530. Regular Tax Table bucket $72,500-$72,600 (midpoint $72,550): $2,409. Personal credit = $29 -> net tax = $2,380. Balance due = $180."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1990-05-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ar.residency" = "full_year_resident"
+"ar.other_state_credit_claimed" = false
+"ar.border_city_exemption" = false
+"ar.aroi_adjustments_nonzero" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "75000.00", "2" = "8500.00", "3" = "75000.00", "4" = "4650.00", "5" = "75000.00", "6" = "1087.50", "15" = "AR", "16" = "75000.00", "17" = "2200.00" }
+
+[expected]
+"us.f1040.l11a" = "75000"
+"us.f1040.l15" = "59250"
+"ar.f1000f.l7a" = "29"
+"ar.f1000f.l7b" = "0"
+"ar.f1000f.l7c" = "29"
+"ar.f1000f.l8" = "75000"
+"ar.f1000f.l23" = "75000"
+"ar.f1000f.l25" = "75000"
+"ar.f1000f.l27" = "2470"
+"ar.f1000f.l28" = "72530"
+"ar.f1000f.l29" = "2409"
+"ar.f1000f.l30" = "2409"
+"ar.f1000f.l33" = "2409"
+"ar.f1000f.l34" = "29"
+"ar.f1000f.l37" = "29"
+"ar.f1000f.l38" = "2380"
+"ar.f1000f.l39a" = "2200"
+"ar.f1000f.l46" = "2200"
+"ar.f1000f.l51" = "180"

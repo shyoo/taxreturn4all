@@ -1,0 +1,35 @@
+[meta]
+id = "documents-wages-investment"
+tax_year = 2025
+jurisdictions = ["us"]
+provenance = "synthetic"
+source = "irs.fw2.2025 pp.7,9; irs.f1099int.2024 pp.5,7; irs.f1099oid.2024 pp.5,7; irs.f1099div.2024 p.5"
+notes = "Interest 1250+250+100=1600; ordinary dividends 500 include qualified 200; income 50000+1600+500=52100; savings penalty 50 gives AGI 52050. Withholding 4000+100+20+10=4130. W-2 code D 5000 is already excluded from box 1 and is under the i1040 p.24 Line 1h limit 23500, so it adds nothing; code DD 6000 is information only."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1980-06-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+
+[[documents]]
+kind = "w2"
+boxes = { "1" = "50000", "2" = "4000", "12a.code" = "D", "12a.amount" = "5000", "12b.code" = "DD", "12b.amount" = "6000" }
+[[documents]]
+kind = "1099-int"
+boxes = { "1" = "1250", "3" = "250", "2" = "50", "4" = "100" }
+[[documents]]
+kind = "1099-oid"
+boxes = { "1" = "100", "4" = "20" }
+[[documents]]
+kind = "1099-div"
+boxes = { "1a" = "500", "1b" = "200", "4" = "10" }
+
+[expected]
+"us.f1040.l2b" = "1600"
+"us.f1040.l3b" = "500"
+"us.f1040.l3a" = "200"
+"us.sch1.l18" = "50"
+"us.f1040.l11a" = "52050"
+"us.f1040.l25d" = "4130"

@@ -1,0 +1,40 @@
+[meta]
+id = "co-nonresident-mixed-w2"
+tax_year = 2026
+jurisdictions = ["us", "co"]
+provenance = "synthetic"
+source = "CO DR 0104PN (2025) baseline; CO DR 0104EP (2026); research/specs/2026/co/phase2.md"
+notes = "Phase 2 Worked Example 2: Single CO nonresident with $60,000 TX W-2 and $40,000 CO W-2 ($1,500 CO withheld). FAGI $100,000 -> FTI $83,900 -> full-year tax $3,692; DR 0104PN L34 0.400000 -> L36 / L13 $1,477; refund $23."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1988-05-10"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"co.residency" = "nonresident"
+"co.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "15" = "TX", "16" = "60000.00", "17" = "0.00" }
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "40000.00", "15" = "CO", "16" = "40000.00", "17" = "1500.00" }
+
+[expected]
+"us.f1040.l11b" = "100000"
+"us.f1040.l15" = "83900"
+"co.dr0104.l12" = "83900"
+"co.dr0104pn.l32_fed" = "100000"
+"co.dr0104pn.l33_co" = "40000"
+"co.dr0104pn.l35" = "3692"
+"co.dr0104pn.l36" = "1477"
+"co.dr0104.l13" = "1477"
+"co.dr0104.l24" = "1500"
+"co.summary.agi" = "100000"
+"co.summary.total_tax" = "1477"
+"co.summary.refund_or_owed" = "23"

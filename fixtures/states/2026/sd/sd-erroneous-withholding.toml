@@ -1,0 +1,26 @@
+[meta]
+id = "sd-erroneous-withholding"
+tax_year = 2026
+jurisdictions = ["us", "sd"]
+provenance = "synthetic"
+source = "sd-dor.taxes-overview.2026; research/specs/2026/sd/resident.md"
+notes = "Single full-year SD resident whose employer erroneously withheld $750 in W-2 Box 17 for state SD. SD tax is $0 and refund_or_owed reflects the $750 overwithholding with Warning."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1991-09-02"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"sd.residency" = "full_year_resident"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "55000.00", "15" = "SD", "16" = "55000.00", "17" = "750.00" }
+
+[expected]
+"us.f1040.l11a" = "55000"
+"sd.summary.agi" = "55000"
+"sd.summary.total_tax" = "0"
+"sd.summary.refund_or_owed" = "750"

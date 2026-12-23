@@ -1,0 +1,44 @@
+[meta]
+id = "ny-2026-phase2-it196-it225"
+tax_year = 2026
+jurisdictions = ["us", "ny"]
+provenance = "synthetic"
+source = "research/specs/2026/ny/it201-phase2.md Example 1; nys.itemized-info.2026; nys.n-26-1.2026"
+notes = "MFJ $150,000 FAGI with IT-225 addition A-201 ($4,000 -> NYAGI $154,000) and Form IT-196 itemized deductions: uncapped SALT before Sub A removes $18,000 state income tax, plus $3,000 charity decoupled from federal 0.5% AGI floor."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1983-07-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.dob" = "1985-11-03"
+"us.spouse.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.itemizes_deductions" = true
+"us.scha.salt_state_income_tax" = "9500.00"
+"us.scha.salt_real_estate_tax" = "12000.00"
+"us.scha.mortgage_interest_1098" = "16000.00"
+"us.scha.mortgage.newer_acquisition_average" = "400000.00"
+"us.scha.charity_cash" = "3000.00"
+"ny.residency" = "full_year_resident"
+"ny.deduction_choice" = "itemized"
+"ny.sales_use_tax" = "0"
+"ny.it225.add.0.code" = "A-201"
+"ny.it225.add.0.amount" = "4000.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "150000.00", "2" = "19000.00", "15" = "NY", "16" = "150000.00", "17" = "8500.00" }
+
+[expected]
+"us.f1040.l11b" = "150000"
+"us.scha.l13" = "2250"
+"ny.it201.l23" = "4000"
+"ny.it201.l33" = "154000"
+"ny.it196.l16" = "3000"
+"ny.it196.l40" = "49000"
+"ny.it196.l41" = "18000"
+"ny.it196.l46" = "0"
+"ny.it196.l49" = "31000"
+"ny.it201.l34" = "31000"

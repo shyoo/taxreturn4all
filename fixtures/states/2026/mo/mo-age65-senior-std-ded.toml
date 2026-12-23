@@ -1,0 +1,24 @@
+[meta]
+id = "mo-age65-senior-std-ded"
+tax_year = 2026
+jurisdictions = ["us", "mo"]
+provenance = "synthetic"
+source = "research/specs/2026/mo/resident.md"
+notes = "Single taxpayer born 1962-01-01 qualifies for 65+ additional standard deduction ($16,100 + $2,050 = $18,150; no MO OBBBA $6,000 bonus)."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1962-01-01"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"mo.residency" = "full_year_resident"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "45000.00", "15" = "MO", "16" = "45000.00", "17" = "1000.00" }
+
+[expected]
+"mo.f1040.l14" = "18150"
+"mo.f1040.l6" = "45000"

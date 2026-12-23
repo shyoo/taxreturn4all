@@ -1,0 +1,37 @@
+[meta]
+id = "co-mfj-treasury"
+tax_year = 2026
+jurisdictions = ["us", "co"]
+provenance = "synthetic"
+source = "CO DR 0104EP (2026); research/specs/2026/co/resident.md"
+notes = "Spec Example 2: MFJ, FAGI $120,000 ($118,000 wages + $2,000 Treasury interest), TY2026 federal std ded $32,200 -> FTI $87,800; DR 0104AD line 2 $2,000 subtraction -> CO taxable $85,800 * 4.4% = $3,775; CO withholding $4,000 -> refund +$225."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1986-04-12"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.dob" = "1988-09-20"
+"us.spouse.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"co.residency" = "full_year_resident"
+"co.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "118000.00", "15" = "CO", "16" = "118000.00", "17" = "4000.00" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "0.00", "3" = "2000.00" }
+
+[expected]
+"us.f1040.l11b" = "120000"
+"us.f1040.l15" = "87800"
+"co.dr0104ad.l2" = "2000"
+"co.dr0104.l12" = "85800"
+"co.dr0104.l13" = "3775"
+"co.summary.total_tax" = "3775"
+"co.summary.refund_or_owed" = "225"

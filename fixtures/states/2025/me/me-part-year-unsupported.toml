@@ -1,0 +1,27 @@
+[meta]
+id = "me-part-year-unsupported"
+tax_year = 2025
+jurisdictions = ["us", "me"]
+provenance = "synthetic"
+source = "memrs.i1040me.2025 p.3 Schedule NR Part-Year/Nonresident scope boundary"
+required_forms = ["me.f1040me"]
+expected_unsupported = ["me.residency"]
+notes = "Part-year Maine resident boundary scenario. Schedule NR / Schedule NRH part-year, nonresident, and safe-harbor credit apportionment is outside Tier 1 Form 1040ME full-year resident scope, so the engine must emit an Unsupported diagnostic on me.residency."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1991-04-12"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"me.residency" = "part_year_resident"
+"me.estimated_payments" = "0.00"
+"me.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "45000.00", "15" = "ME", "16" = "25000.00", "17" = "1200.00" }
+
+[expected]
+"us.f1040.l11a" = "45000"

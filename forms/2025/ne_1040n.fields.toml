@@ -1,0 +1,518 @@
+form = "f1040n"
+jurisdiction = "ne"
+year = 2025
+source = "nedor.f1040n.2025"
+pdf = "research/cache/nedor.f1040n.2025.pdf"
+sequence = "0"
+complete = false
+
+[[fields]]
+id = "id.taxpayer.name.first"
+field = "Your First Name and Middle Initial"
+kind = "text"
+page = 1
+rect = [32.5327, 707.913, 206.04, 724.233]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.last"
+field = "Last Name"
+kind = "text"
+page = 1
+rect = [207.6, 708.24, 358.44, 724.56]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.first"
+field = "If a Joint Return Spouses First Name and Middle Initial"
+kind = "text"
+page = 1
+rect = [32.5327, 684.24, 206.413, 700.56]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.last"
+field = "Last Name_2"
+kind = "text"
+page = 1
+rect = [207.6, 684.24, 358.44, 700.56]
+pii = true
+
+[[fields]]
+id = "id.address.street"
+field = "Current Mailing Address Number and Street or PO Box"
+kind = "text"
+page = 1
+rect = [32.16, 660.766, 358.44, 677.086]
+pii = true
+
+[[fields]]
+id = "id.address.city"
+field = "City"
+kind = "text"
+page = 1
+rect = [33.1895, 636.36, 184.451, 652.56]
+pii = true
+
+[[fields]]
+id = "id.address.state"
+field = "State"
+kind = "text"
+page = 1
+rect = [188.117, 636.36, 292.332, 652.56]
+pii = true
+
+[[fields]]
+id = "id.address.zip"
+field = "ZIP Code"
+kind = "text"
+page = 1
+rect = [293.565, 635.954, 357.629, 652.154]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.part1"
+field = "Your Social Security Number"
+kind = "text"
+page = 1
+rect = [24.0455, 611.93, 70.1299, 626.203]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.part2"
+field = "Your Social Security Number1"
+kind = "text"
+page = 1
+rect = [71.1154, 611.822, 117.2, 626.095]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.part3"
+field = "Your Social Security Number2"
+kind = "text"
+page = 1
+rect = [117.645, 611.958, 161.101, 626.231]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn.part1"
+field = "Spouses Social Security Number"
+kind = "text"
+page = 1
+rect = [161.556, 612.1, 211.757, 626.373]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn.part2"
+field = "Spouses Social Security Number1"
+kind = "text"
+page = 1
+rect = [212.4, 611.999, 258.528, 626.272]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn.part3"
+field = "Spouses Social Security Number2"
+kind = "text"
+page = 1
+rect = [258.852, 612.249, 306.707, 626.522]
+pii = true
+
+[[fields]]
+id = "ne.f1040n.l0.filing.single"
+field = "Single"
+kind = "checkbox"
+page = 1
+rect = [55.6832, 520.802, 65.4793, 531.114]
+pii = false
+on_value = "Choice1"
+
+[[fields]]
+id = "ne.f1040n.l0.filing.mfj"
+field = "Married, filing jointly"
+kind = "checkbox"
+page = 1
+rect = [55.6832, 509.459, 64.9637, 517.709]
+pii = false
+on_value = "Choice2"
+
+[[fields]]
+id = "ne.f1040n.l0.filing.mfs"
+field = "Married, filing separately"
+kind = "checkbox"
+page = 1
+rect = [160.862, 520.802, 169.627, 530.083]
+pii = false
+on_value = "Choice3"
+
+[[fields]]
+id = "ne.f1040n.l0.filing.hoh"
+field = "Head of Household"
+kind = "checkbox"
+page = 1
+rect = [436.7, 521.833, 444.434, 530.598]
+pii = false
+on_value = "Choice4"
+
+[[fields]]
+id = "ne.f1040n.l0.filing.qss"
+field = "Qualifying surviving spouse (QSS)"
+kind = "checkbox"
+page = 1
+rect = [436.185, 509.975, 446.497, 518.224]
+pii = false
+on_value = "Choice5"
+
+[[fields]]
+id = "ne.f1040n.l2a.taxpayer_65"
+field = "2a_65 or older"
+kind = "checkbox"
+page = 1
+rect = [160.347, 497.601, 169.627, 506.366]
+pii = false
+on_value = "Choice6"
+
+[[fields]]
+id = "ne.f1040n.l2a.taxpayer_blind"
+field = "2a_Blind"
+kind = "checkbox"
+page = 1
+rect = [250.059, 496.57, 258.308, 505.85]
+pii = false
+on_value = "Choice7"
+
+[[fields]]
+id = "ne.f1040n.l2a.spouse_65"
+field = "2a_Spouse_65 or older"
+kind = "checkbox"
+page = 1
+rect = [160.347, 485.227, 169.627, 494.507]
+pii = false
+on_value = "Choice8"
+
+[[fields]]
+id = "ne.f1040n.l2a.spouse_blind"
+field = "2a_Spouse_Blind"
+kind = "checkbox"
+page = 1
+rect = [249.543, 484.711, 258.824, 494.507]
+pii = false
+on_value = "Choice9"
+
+[[fields]]
+id = "ne.f1040n.l2b.taxpayer"
+field = "2b_You"
+kind = "checkbox"
+page = 1
+rect = [455.777, 484.711, 465.573, 495.539]
+pii = false
+on_value = "Choice10"
+
+[[fields]]
+id = "ne.f1040n.l2b.spouse"
+field = "2b_Spouse"
+kind = "checkbox"
+page = 1
+rect = [520.225, 485.227, 531.052, 496.57]
+pii = false
+on_value = "Choice11"
+
+[[fields]]
+id = "ne.f1040n.l3.resident"
+field = "3_Resident"
+kind = "checkbox"
+page = 1
+rect = [55.6832, 460.994, 67.026, 470.791]
+pii = false
+on_value = "Choice12"
+
+[[fields]]
+id = "ne.f1040n.l3.part_year"
+field = "3_Partial-year resident"
+kind = "checkbox"
+page = 1
+rect = [158.285, 461.51, 169.627, 470.791]
+pii = false
+on_value = "Choice13"
+
+[[fields]]
+id = "ne.f1040n.l3.nonresident"
+field = "3 Type of Return"
+kind = "checkbox"
+page = 1
+rect = [160.347, 448.62, 170.659, 457.385]
+pii = false
+on_value = "Choice14"
+
+[[fields]]
+id = "ne.f1040n.l4a"
+field = "4a"
+kind = "text"
+page = 1
+rect = [500.117, 423.357, 530.021, 434.184]
+pii = false
+
+[[fields]]
+id = "ne.f1040n.l4b"
+field = "4b"
+kind = "text"
+page = 1
+rect = [499.602, 412.014, 530.021, 421.81]
+pii = false
+
+[[fields]]
+id = "ne.f1040n.l4c"
+field = "4c"
+kind = "text"
+page = 1
+rect = [501.664, 351.722, 530.021, 363.03]
+pii = false
+
+[[fields]]
+id = "ne.f1040n.l4"
+field = "4"
+kind = "text"
+page = 1
+rect = [550.165, 337.698, 588.282, 348.871]
+pii = false
+
+[[fields]]
+id = "ne.f1040n.l5"
+field = "5"
+kind = "money-dollars"
+page = 1
+rect = [495.513, 336.95, 566.112, 325.777]
+pii = false
+
+[[fields]]
+id = "ne.f1040n.l6"
+field = "6"
+kind = "money-dollars"
+page = 1
+rect = [387.493, 289.307, 458.184, 278.134]
+pii = false
+
+[[fields]]
+id = "ne.f1040n.l7"
+field = "7"
+kind = "money-dollars"
+page = 1
+rect = [387.493, 264.727, 458.184, 275.899]
+pii = false
+
+[[fields]]
+id = "ne.f1040n.l8"
+field = "8"
+kind = "money-dollars"
+page = 1
+rect = [387.493, 252.868, 458.184, 264.041]
+pii = false
+
+[[fields]]
+id = "ne.f1040n.l9"
+field = "9"
+kind = "money-dollars"
+page = 1
+rect = [387.493, 242.557, 458.184, 253.729]
+pii = false
+
+[[fields]]
+id = "ne.f1040n.l10"
+field = "10"
+kind = "money-dollars"
+page = 1
+rect = [495.513, 228.667, 566.112, 239.84]
+pii = false
+
+[[fields]]
+id = "ne.f1040n.l11"
+field = "11"
+kind = "money-dollars"
+page = 1
+rect = [495.513, 215.355, 566.112, 226.528]
+pii = false
+
+[[fields]]
+id = "ne.f1040n.l12"
+field = "12"
+kind = "money-dollars"
+page = 1
+rect = [386.977, 204.403, 457.668, 215.576]
+pii = false
+
+[[fields]]
+id = "ne.f1040n.l13"
+field = "13"
+kind = "money-dollars"
+page = 1
+rect = [387.493, 192.029, 458.184, 203.202]
+pii = false
+
+[[fields]]
+id = "ne.f1040n.l14"
+field = "14"
+kind = "money-dollars"
+page = 1
+rect = [495.513, 167.859, 566.112, 179.032]
+pii = false
+
+[[fields]]
+id = "ne.f1040n.l15"
+field = "15"
+kind = "money-dollars"
+page = 1
+rect = [387.493, 133.737, 458.184, 144.91]
+pii = false
+
+[[fields]]
+id = "ne.f1040n.l16"
+field = "16"
+kind = "money-dollars"
+page = 1
+rect = [387.493, 47.7278, 458.184, 58.9006]
+pii = false
+
+[[fields]]
+id = "ne.f1040n.l17"
+field = "17"
+kind = "money-dollars"
+page = 1
+rect = [495.513, 36.6681, 566.112, 25.4954]
+pii = false
+
+[[fields]]
+id = "ne.f1040n.l18"
+field = "18"
+kind = "money-dollars"
+page = 2
+rect = [389.782, 756.425, 461.448, 766.736]
+pii = false
+
+[[fields]]
+id = "ne.f1040n.l19"
+field = "19"
+kind = "money-dollars"
+page = 2
+rect = [389.782, 731.161, 461.448, 741.473]
+pii = false
+
+[[fields]]
+id = "ne.f1040n.l34"
+field = "34"
+kind = "money-dollars"
+page = 2
+rect = [499.382, 488.122, 567.994, 500.179]
+pii = false
+
+[[fields]]
+id = "ne.f1040n.l35.federal_tax_used"
+field = "If entereing federal tax, check box"
+kind = "checkbox"
+page = 2
+rect = [445.093, 469.308, 455.566, 477.817]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "ne.f1040n.l35"
+field = "35"
+kind = "money-dollars"
+page = 2
+rect = [499.382, 466.983, 567.994, 479.04]
+pii = false
+
+[[fields]]
+id = "ne.f1040n.l36"
+field = "36"
+kind = "money-dollars"
+page = 2
+rect = [388.813, 443.465, 460.48, 453.776]
+pii = false
+
+[[fields]]
+id = "ne.f1040n.l37"
+field = "37"
+kind = "money-dollars"
+page = 2
+rect = [388.813, 419.748, 460.48, 430.059]
+pii = false
+
+[[fields]]
+id = "ne.f1040n.l40"
+field = "40"
+kind = "money-dollars"
+page = 2
+rect = [388.813, 321.786, 460.48, 332.098]
+pii = false
+
+[[fields]]
+id = "ne.f1040n.l44"
+field = "44"
+kind = "money-dollars"
+page = 2
+rect = [388.813, 250.667, 460.48, 260.979]
+pii = false
+
+[[fields]]
+id = "ne.f1040n.l53"
+field = "53"
+kind = "money-dollars"
+page = 2
+rect = [499.382, 66.1188, 567.994, 76.4305]
+pii = false
+
+[[fields]]
+id = "ne.f1040n.l55"
+field = "55"
+kind = "money-dollars"
+page = 2
+rect = [390.813, 29.9655, 462.48, 40.2772]
+pii = false
+
+[[fields]]
+id = "ne.f1040n.l57"
+field = "57"
+kind = "money-dollars"
+page = 3
+rect = [498.091, 731.815, 566.628, 744.535]
+pii = false
+
+[[fields]]
+id = "ne.f1040n.l58"
+field = "58"
+kind = "money-dollars"
+page = 3
+rect = [498.091, 671.976, 566.628, 684.696]
+pii = false
+
+[[fields]]
+id = "ne.f1040n.l59"
+field = "59"
+kind = "money-dollars"
+page = 3
+rect = [498.091, 659.15, 566.628, 671.869]
+pii = false
+
+[[fields]]
+id = "ne.f1040n.l60"
+field = "60"
+kind = "money-dollars"
+page = 3
+rect = [498.091, 634.401, 566.628, 647.121]
+pii = false
+
+[[fields]]
+id = "ne.f1040n.l61"
+field = "61"
+kind = "money-dollars"
+page = 3
+rect = [387.091, 621.511, 459.555, 633.795]
+pii = false
+
+[[fields]]
+id = "ne.f1040n.l63"
+field = "63"
+kind = "money-dollars"
+page = 3
+rect = [497.607, 576.078, 566.143, 588.797]
+pii = false

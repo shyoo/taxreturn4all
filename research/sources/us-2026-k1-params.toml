@@ -1,0 +1,63 @@
+# IRS TY2026 Schedule K-1 primary & early-release draft sources (Forms 1065, 1120-S, and 1041).
+# Schedule E instructions (`irs.i1040se.2025`, `irs.dft.f1040se.2026`) are pinned in
+# `fed-rental-2025.toml` and `us-2026-params.toml`.
+
+[[source]]
+id = "irs.dft.i1065sk1.2026"
+title = "2026 Partner's Instructions for Schedule K-1 (Form 1065) (Early Release Draft)"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-dft/i1065sk1--dft.pdf"
+revision = "2026 draft"
+retrieved = "2026-12-02"
+sha256 = "344bfb50a62bbf83415f7aa20a5c760e80c5ec0c6d28896867789171e02ff0e2"
+notes = "2026 Partner's Instructions for Schedule K-1 (Form 1065) routing Boxes 1-21 to Form 1040 Schedules B, D, E Part II, SE Box 14A, Form 8995/8995-A QBI Box 20Z, and passive/nonpassive loss & basis/at-risk limits."
+
+[[source]]
+id = "irs.dft.i1120ssk.2026"
+title = "2026 Shareholder's Instructions for Schedule K-1 (Form 1120-S) (Early Release Draft)"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-dft/i1120ssk--dft.pdf"
+revision = "2026 draft"
+retrieved = "2026-12-02"
+sha256 = "84672f21aa3c896f1d5c9a71f39a7d68e766c41f449b6dd0dfc4a9679b3e4651"
+notes = "2026 Shareholder's Instructions for Schedule K-1 (Form 1120-S) routing Boxes 1-17 to Form 1040 Schedules B, D, E Part II, Form 8995/8995-A QBI Box 17V, and Form 8960 passive NII."
+
+[[source]]
+id = "irs.dft.i1041sk1.2026"
+title = "2026 Instructions for Schedule K-1 (Form 1041) for a Beneficiary Filing Form 1040 or 1040-SR (Early Release Draft)"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-dft/i1041sk1--dft.pdf"
+revision = "2026 draft"
+retrieved = "2026-12-02"
+sha256 = "c8d1555d3e182154096729e88e4ce9b78de5dcadd6720b8565c4825f63f3f7a7"
+notes = "2026 Beneficiary Instructions for Schedule K-1 (Form 1041) routing Boxes 1-14 to Form 1040 Schedules B, D, E Part III, and Box 14I QBI / Box 14H NIIT."
+
+[[source]]
+id = "irs.i1065sk1.2025"
+title = "2025 Partner's Instructions for Schedule K-1 (Form 1065)"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/i1065sk1--2025.pdf"
+revision = "2025 final"
+retrieved = "2026-12-02"
+sha256 = "659063e0aaa36e445cc58409c164c3376054eeb05f9184ef142392942bf2cfbb"
+notes = "Immutable 2025 Partner's Instructions for Schedule K-1 (Form 1065) baseline reference."
+
+[[source]]
+id = "irs.i1120ssk.2025"
+title = "2025 Shareholder's Instructions for Schedule K-1 (Form 1120-S)"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/i1120ssk--2025.pdf"
+revision = "2025 final"
+retrieved = "2026-12-02"
+sha256 = "fb6194da1d1f9e898385f4a5b3df1355f04c478f9422d969b182d4dc04f2a355"
+notes = "Immutable 2025 Shareholder's Instructions for Schedule K-1 (Form 1120-S) baseline reference."
+
+[[source]]
+id = "irs.i1041sk1.2025"
+title = "2025 Instructions for Schedule K-1 (Form 1041) for a Beneficiary Filing Form 1040 or 1040-SR"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/i1041sk1--2025.pdf"
+revision = "2025 final"
+retrieved = "2026-12-02"
+sha256 = "516ed87ce8108a138c8b978512e50bf8af500ba0ea1ea1aa6462991ddca9f6f4"
+notes = "Immutable 2025 Beneficiary Instructions for Schedule K-1 (Form 1041) baseline reference."

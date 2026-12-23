@@ -1,0 +1,143 @@
+form = "schm"
+jurisdiction = "ri"
+year = 2025
+source = "ri-dot.sch-m.2025"
+pdf = "research/cache/ri-dot.sch-m.2025.pdf"
+sequence = "1"
+complete = false
+
+[[fields]]
+id = "id.taxpayer.name.first"
+field = "topmostSubform[0].Page1[0].PrimFirstName[0]"
+kind = "text"
+page = 1
+rect = [36.422, 672.338, 216.422, 684.34]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.last"
+field = "topmostSubform[0].Page1[0].PrimLastName[0]"
+kind = "text"
+page = 1
+rect = [223.305, 672.338, 410.505, 684.34]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "topmostSubform[0].Page1[0].PrimTaxpayerSSN[0]"
+kind = "ssn"
+page = 1
+rect = [425.279, 672.338, 547.679, 684.34]
+pii = true
+
+[[fields]]
+id = "ri.schm.l1a"
+field = "topmostSubform[0].Page1[0].ObligationsUSGov[0]"
+kind = "money-dollars"
+page = 1
+rect = [460.8, 623.988, 532.8, 635.99]
+pii = false
+
+[[fields]]
+id = "ri.schm.l1d"
+field = "topmostSubform[0].Page1[0].RailroadRetirement[0]"
+kind = "money-dollars"
+page = 1
+rect = [460.8, 552.118, 532.8, 564.12]
+pii = false
+
+[[fields]]
+id = "ri.schm.l1s"
+field = "topmostSubform[0].Page1[0].TaxableSS[0]"
+kind = "money-dollars"
+page = 1
+rect = [460.8, 191.917, 532.8, 203.919]
+pii = false
+
+[[fields]]
+id = "ri.schm.l1t"
+field = "topmostSubform[0].Page1[0].TaxableRetirementIncome[0]"
+kind = "money-dollars"
+page = 1
+rect = [460.8, 168.058, 532.8, 180.06]
+pii = false
+
+[[fields]]
+id = "ri.schm.l1v"
+field = "topmostSubform[0].Page1[0].MilitaryPensions[0]"
+kind = "money-dollars"
+page = 1
+rect = [460.8, 119.951, 532.8, 131.953]
+pii = false
+
+[[fields]]
+id = "ri.schm.l1y"
+field = "topmostSubform[0].Page1[0].NetDecreasing[0]"
+kind = "money-dollars"
+page = 1
+rect = [417.6, 47.823, 511.2, 59.825]
+pii = false
+
+[[fields]]
+id = "id.taxpayer.name.first.page2"
+field = "topmostSubform[0].Page2[0].PrimFirstName[0]"
+kind = "text"
+page = 2
+rect = [43.2, 672.174, 223.2, 684.176]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.last.page2"
+field = "topmostSubform[0].Page2[0].PrimLastName[0]"
+kind = "text"
+page = 2
+rect = [223.2, 672.174, 410.4, 684.176]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page2"
+field = "topmostSubform[0].Page2[0].PrimTaxpayerSSN[0]"
+kind = "ssn"
+page = 2
+rect = [439.2, 672.174, 561.6, 684.176]
+pii = true
+
+[[fields]]
+id = "ri.schm.l2a"
+field = "topmostSubform[0].Page2[0].ObligationsotherState[0]"
+kind = "money-dollars"
+page = 2
+rect = [460.8, 504.303, 532.8, 516.305]
+pii = false
+
+[[fields]]
+id = "ri.schm.l2m"
+field = "topmostSubform[0].Page2[0].NetIncreasing[0]"
+kind = "money-dollars"
+page = 2
+rect = [460.8, 215.592, 532.8, 227.594]
+pii = false
+
+[[fields]]
+id = "ri.schm.l1y.page2"
+field = "topmostSubform[0].Page2[0].DecreasingMod[0]"
+kind = "money-dollars"
+page = 2
+rect = [460.8, 143.43, 532.8, 155.432]
+pii = false
+
+[[fields]]
+id = "ri.schm.l2m.page2"
+field = "topmostSubform[0].Page2[0].IncreasingMod[0]"
+kind = "money-dollars"
+page = 2
+rect = [460.8, 119.758, 532.8, 131.76]
+pii = false
+
+[[fields]]
+id = "ri.schm.l3"
+field = "topmostSubform[0].Page2[0].NetModFedAGI[0]"
+kind = "money-dollars"
+page = 2
+rect = [460.8, 95.899, 532.8, 107.901]
+pii = false

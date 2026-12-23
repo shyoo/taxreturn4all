@@ -1,0 +1,37 @@
+[meta]
+id = "in-senior-social-security"
+tax_year = 2026
+jurisdictions = ["us", "in"]
+provenance = "synthetic"
+source = "in-dor.dn01.2026; in-dor.ib117.2025 pp.5-6; research/specs/2026/in/resident.md"
+notes = "Spec Example 3: Senior Single (dob 1959-08-01), FAGI $28,000 ($20,000 wages + $8,000 taxable SS), $550 IN withholding. SS deduction $8,000 -> $20,000; exemptions $1,000 personal + $1,000 age 65+ + $500 low-income 65+ = $2,500 -> IN taxable $17,500 * 2.95% = $516; refund +$34. Also confirms federal senior deduction (us.sch1a.l37) does not trigger in.sch1a_deductions_2026."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1959-08-01"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"in.residency" = "full_year_resident"
+"in.local_tax_applicable" = false
+"in.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "20000.00", "15" = "IN", "16" = "20000.00", "17" = "550.00" }
+
+[[documents]]
+kind = "ssa-1099"
+owner = "taxpayer"
+boxes = { "5" = "36235.29" }
+
+[expected]
+"us.f1040.l6b" = "8000"
+"in.it40.l1" = "28000"
+"in.sch2.l5" = "8000"
+"in.sch3.l7" = "2500"
+"in.it40.l7" = "17500"
+"in.it40.l8" = "516"
+"in.summary.total_tax" = "516"
+"in.summary.refund_or_owed" = "34"

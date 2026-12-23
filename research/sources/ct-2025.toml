@@ -1,0 +1,112 @@
+# Connecticut Department of Revenue Services forms, instructions, and statutes, tax year 2025.
+
+[[source]]
+id = "ctdrs.f1040.2025"
+title = "2025 Form CT-1040, Connecticut Resident Income Tax Return"
+publisher = "CT-DRS"
+url = "https://portal.ct.gov/-/media/drs/forms/2025/income/ct-1040_1225.pdf"
+revision = "2025 (Rev. 12/25)"
+retrieved = "2026-11-21"
+sha256 = "fadbe2acfd629a61c59266fd5d5f80cb0f717da556203b8cd73f6ae49d538b9b"
+notes = "Official TY2025 Connecticut Resident Income Tax Return including Schedules 1, 2, and 3."
+
+[[source]]
+id = "ctdrs.i1040.2025"
+title = "2025 Form CT-1040 Connecticut Resident Income Tax Return Line Instructions"
+publisher = "CT-DRS"
+url = "https://portal.ct.gov/-/media/drs/forms/2025/income/2025-ct-1040-instructions_1225.pdf"
+revision = "2025 (Rev. 12/25)"
+retrieved = "2026-11-21"
+sha256 = "0e2cabf0fd48b9fa86d926adfb9e3c6dad3cbf17badfcf11321d8e4bceb24386"
+notes = "Official TY2025 Form CT-1040 line instructions, filing thresholds, Schedule 1 modifications, Property Tax Credit worksheet, and tax calculation guidance."
+
+[[source]]
+id = "ctdrs.tcs.2025"
+title = "2025 Form CT-1040 TCS, Connecticut Tax Calculation Schedule"
+publisher = "CT-DRS"
+url = "https://portal.ct.gov/-/media/drs/forms/2025/income/ct-1040-tcs_1225.pdf"
+revision = "2025 (Rev. 12/25)"
+retrieved = "2026-11-21"
+sha256 = "d09ac1fdea41cfb0b2ac6fcac88046096d47c1632e2d09b5d7253d7d206503bb"
+notes = "Official TY2025 Tax Calculation Schedule including Tables A (Personal Exemptions), B (Initial Tax Calculation), C (2% Rate Phase-Out Add-Back), D (Tax Recapture), and E (Personal Tax Credits)."
+
+[[source]]
+id = "ctdrs.tables.2025"
+title = "2025 Connecticut Income Tax Tables"
+publisher = "CT-DRS"
+url = "https://portal.ct.gov/-/media/drs/forms/2025/income/2025-income-tax-tables.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "529e23f1a3af9bf19b8e35fb4f77edb13a180fdf4b695bd9661810b5696da9ba"
+notes = "Official TY2025 Connecticut Income Tax Tables (incorporating exemption, progressive rates, and personal tax credit for CT AGI <= $102,000 / $144,000)."
+
+[[source]]
+id = "ctdrs.eitc.2025"
+title = "2025 Schedule CT-EITC, Connecticut Earned Income Tax Credit"
+publisher = "CT-DRS"
+url = "https://portal.ct.gov/-/media/drs/forms/2025/income/schedule-ct-eitc_1225.pdf"
+revision = "2025 (Rev. 12/25)"
+retrieved = "2026-11-21"
+sha256 = "79d54adb622d36651adee69d0148cc98d1b3c1a463b0b5b86b4553737a7d3c45"
+notes = "Official TY2025 Schedule CT-EITC (40% of federal EITC)."
+
+[[source]]
+id = "ctdrs.dependent.2025"
+title = "2025 Schedule CT-Dependent"
+publisher = "CT-DRS"
+url = "https://portal.ct.gov/-/media/drs/forms/2025/income/schedule-ct-dependent_1225.pdf"
+revision = "2025 (Rev. 12/25)"
+retrieved = "2026-11-21"
+sha256 = "2278c6c621c6dd84caeb80b9e7fd2d7118a9c69189bd758f739049af38274ca0"
+notes = "Official TY2025 Schedule CT-Dependent for reporting dependents."
+
+[[source]]
+id = "ctdrs.nrpy.2025"
+title = "2025 Form CT-1040NR/PY, Connecticut Nonresident and Part-Year Resident Income Tax Return"
+publisher = "CT-DRS"
+url = "https://portal.ct.gov/-/media/drs/forms/2025/income/ct-1040nrpy_1225.pdf"
+revision = "2025 (Rev. 12/25)"
+retrieved = "2026-11-21"
+sha256 = "abddac561c4471ec08b0d27c537ced1a820716d7ea535d6a8a944b963b13846a"
+notes = "Official TY2025 nonresident and part-year resident return (for Tier 1 residency scope boundary)."
+
+[[source]]
+id = "ctdrs.ct6251.2025"
+title = "2025 Form CT-6251, Connecticut Alternative Minimum Tax Return — Individuals"
+publisher = "CT-DRS"
+url = "https://portal.ct.gov/-/media/drs/forms/2025/income/ct-6251_1225.pdf"
+revision = "2025 (Rev. 12/25)"
+retrieved = "2026-11-21"
+sha256 = "3d4594262f292ccf1a6a9bf017dc401ecd67d40ad9d26370b183e93ec8a3b2ae"
+notes = "Official TY2025 Form CT-6251 (for Tier 1 AMT scope boundary)."
+
+[[source]]
+id = "ctdrs.itcredit.2025"
+title = "2025 Schedule CT-IT Credit, Income Tax Credit Summary"
+publisher = "CT-DRS"
+url = "https://portal.ct.gov/-/media/drs/forms/2025/income/schedule-ct-it-credit_1225.pdf"
+revision = "2025 (Rev. 12/25)"
+retrieved = "2026-11-21"
+sha256 = "4ff64cd659e7d141ca2c922ae6b35a2ee6520843e3359f8fc74286a68392e213"
+notes = "Official TY2025 Schedule CT-IT Credit summary (for Tier 1 business/other credit scope boundary)."
+
+[[source]]
+id = "ctdrs.pe.2025"
+title = "2025 Schedule CT-PE, Pass-Through Entity Tax Credit"
+publisher = "CT-DRS"
+url = "https://portal.ct.gov/-/media/drs/forms/2025/income/schedule-ct-pe_1225.pdf"
+revision = "2025 (Rev. 12/25)"
+retrieved = "2026-11-21"
+sha256 = "a3252c43b77064556e31a7ed75719f82f8983e6429a76534bfb03baee579e77c"
+notes = "Official TY2025 Schedule CT-PE (for Tier 1 PE/PTE credit scope boundary)."
+
+[[source]]
+id = "ctleg.chap229.2025"
+title = "Connecticut General Statutes Chapter 229 — Income Tax (§§ 12-700 to 12-746)"
+publisher = "CT-Legislature"
+url = "https://www.cga.ct.gov/current/pub/chap_229.htm"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "9bda4ecdbbe3937466237f934178f2d1d478b74f586d49cafdca262844467d8a"
+format = "html"
+notes = "Statutory Connecticut income tax rates, phaseout/recapture (§ 12-700), personal exemptions (§ 12-702), personal tax credits (§ 12-703), property tax credit (§ 12-704c), CT EITC (§ 12-704e), and AGI modifications (§ 12-701(a)(20))."

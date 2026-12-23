@@ -1,0 +1,140 @@
+[meta]
+id = "ats-2025-s05"
+tax_year = 2025
+jurisdictions = ["us"]
+provenance = "irs-ats"
+source = "irs.ats-ty2025-1040.s05"
+notes = """
+Credit eligibility confirmations are not established by the printed claim alone;
+false confirmations preserve these additional Unsupported evidence boundaries.
+Source page numbers below are PDF pages, counting the cover. Blank money boxes
+are zero for the supported portion only; they do not waive a missing attachment.
+No identity fields are transcribed. Missing required forms and the specific engine
+boundaries in expected_unsupported must remain Unsupported, never Error. Lines
+depending on those boundaries are deliberately not asserted as computed zero.
+ATS s05 pp.1-4: HOH, blind, wages 31232, withholding 1754; son and daughter
+born 2015 and 2016, resident 12 months (Schedule EIC p.15). Dependent eligibility
+and household facts encode the checked HOH/CTC/EIC claims, without identities.
+Final irs.i1040gi.2025 pp.6,35 HOH 23625 + blind increment 2000 =25625.
+ACTC explicitly declined on cover, so final line 28=0 (irs.f1040s8.2025 line 16a).
+ATS p.8 care expenses 1300+520=1820, allocated one amount per child.
+ATS pp.1,14: taxpayer is full-time/half-time student, qualified education
+expenses 980, no four prior AOTC years, no completed four years, no felony drug
+conviction. These raw eligibility/expense inputs are retained for Form 8863.
+Form 8862 is included (recertification); it must not silently disappear.
+Moving expenses 1475 are stated, but Armed Forces eligibility/orders are NOT.
+Final irs.i1040gi.2025 Schedule 1 line 14 instructions and Form 3903 require
+that eligibility. Do not assume military status or turn 1475 into a deduction.
+Required Form 3903 is an unresolved eligibility boundary; do not assert AGI,
+line 16, credit limits or net refund under an invented military answer.
+Credits are asserted only up to the first line that needs AGI/MAGI, because
+the Form 3903 boundary leaves AGI unresolved. Form 2441 (irs.f2441.2025 lines
+3-6; irs.i2441.2025): two qualifying persons, line 3 = min(1820, 6000) = 1820;
+line 4 = earned income 31232; line 5 (not MFJ) = line 4; line 6 = smallest of
+3-5 = 1820. Line 7 onward needs AGI and is not asserted. Form 8863 Part III
+(irs.f8863.2025 lines 23-30): lines 23-26 answered No/Yes/No/No from ATS p.14;
+line 27 = min(980, 4000) = 980; line 28 = max(0, 980 - 2000) = 0; line 29 =
+25% of 0 = 0; line 30 = line 27 because line 28 is zero = 980; Part I line 1
+= 980. Lines 2-8 need MAGI and are not asserted. EIC (irs.i1040gi.2025 pp.41-45;
+irs.f1040sei.2025): both children lived in the U.S. 12 months and have SSNs
+(Schedule EIC p.15), so 2 qualifying children; earned income = wages 31232.
+The credit amount needs AGI and is not asserted. ATS Form 8862 (pp.10-11) names
+both children in Part II Section A (EIC) and Part III (CTC), so EIC is a
+recertification claim: us.eic.prior_disallowance = 8862_required stays
+Unsupported until Form 8862 has rules. Part IV (AOTC) carries no legible
+entries, so no AOTC disallowance is recorded.
+Printed values dropped: none (1040 amounts blank). No provisional zero EIC or
+education credit is blessed as an answer. There is no taxpayer EIC opt-out.
+"""
+required_forms = ["us.f2441", "us.f8862", "us.f8863", "us.scheic", "us.f3903"]
+expected_unsupported = ["us.f8862", "us.f3903", "us.eic.prior_disallowance", "us.dcare.qualifying_persons_confirmed", "us.dcare.providers_eligible_confirmed", "us.dcare.work_related_confirmed", "us.edu.filer_not_claimed_confirmed", "us.edu.residency_confirmed", "us.edu.filer_tin_confirmed", "us.edu.student.0.eligible_person_confirmed", "us.edu.student.0.tin_by_due_date_confirmed", "us.edu.student.0.institution_eligible_confirmed", "us.edu.student.0.form_1098t_requirement_confirmed", "us.edu.student.0.aotc_ein_confirmed"]
+
+[facts]
+"us.dcare.qualifying_persons_confirmed" = false
+"us.dcare.providers_eligible_confirmed" = false
+"us.dcare.work_related_confirmed" = false
+"us.edu.filer_not_claimed_confirmed" = false
+"us.edu.residency_confirmed" = false
+"us.edu.filer_tin_confirmed" = false
+"us.edu.student.0.eligible_person_confirmed" = false
+"us.edu.student.0.tin_by_due_date_confirmed" = false
+"us.edu.student.0.institution_eligible_confirmed" = false
+"us.edu.student.0.form_1098t_requirement_confirmed" = false
+"us.edu.student.0.aotc_ein_confirmed" = false
+"us.filing_status" = "hoh"
+"us.taxpayer.dob" = "1990-02-05"
+"us.taxpayer.is_blind" = "true"
+"us.taxpayer.marital_status_dec31" = "unmarried"
+"us.taxpayer.paid_over_half_home_costs" = true
+"us.taxpayer.is_full_time_student" = true
+"us.actc.opt_out" = true
+"us.f3903.input.expenses" = "1475"
+"us.edu.student.0.qee_paid_2025" = "980"
+"us.edu.student.0.aotc_prior_years" = 0
+"us.edu.student.0.half_time_degree" = true
+"us.edu.student.0.completed_4_years_before_2025" = false
+"us.edu.student.0.felony_drug" = false
+"us.dcare.qualifying_persons_count" = 2
+"us.dcare.expenses_paid_2025" = "1820"
+"us.f8862.input.required" = true
+"us.eic.prior_disallowance" = "8862_required"
+"us.person.0.relationship" = "son"
+"us.person.0.dob" = "2015-07-04"
+"us.person.0.months_lived_with_taxpayer" = 12
+"us.person.0.lived_with_taxpayer_more_than_half_year" = true
+"us.person.0.citizenship" = "us_citizen"
+"us.person.0.ssn_valid_for_employment" = true
+"us.person.0.has_valid_tin" = true
+"us.person.0.eic_home_in_us_confirmed" = true
+"us.person.0.ssn_valid_for_eic" = true
+"us.person.1.relationship" = "daughter"
+"us.person.1.dob" = "2016-01-23"
+"us.person.1.months_lived_with_taxpayer" = 12
+"us.person.1.lived_with_taxpayer_more_than_half_year" = true
+"us.person.1.citizenship" = "us_citizen"
+"us.person.1.ssn_valid_for_employment" = true
+"us.person.1.has_valid_tin" = true
+"us.person.1.eic_home_in_us_confirmed" = true
+"us.person.1.ssn_valid_for_eic" = true
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "31232.00", "2" = "1754.00", "3" = "31232.00", "4" = "1936.00", "5" = "31232.00", "6" = "453.00" }
+
+[expected]
+"us.f1040.l1a" = "31232"
+"us.f1040.l1z" = "31232"
+"us.f1040.l2a" = "0"
+"us.f1040.l2b" = "0"
+"us.f1040.l3a" = "0"
+"us.f1040.l3b" = "0"
+"us.f1040.l4a" = "0"
+"us.f1040.l4b" = "0"
+"us.f1040.l5a" = "0"
+"us.f1040.l5b" = "0"
+"us.f1040.l6a" = "0"
+"us.f1040.l6b" = "0"
+"us.f1040.l7a" = "0"
+"us.f1040.l8" = "0"
+"us.f1040.l12e" = "25625"
+"us.f1040.l13a" = "0"
+"us.f1040.l13b" = "0"
+"us.f1040.l14" = "25625"
+"us.f1040.l25a" = "1754"
+"us.f1040.l25b" = "0"
+"us.f1040.l25c" = "0"
+"us.f1040.l25d" = "1754"
+"us.f1040.l26" = "0"
+"us.f1040.l28" = "0"
+"us.f2441.l3" = "1820"
+"us.f2441.l4" = "31232"
+"us.f2441.l5" = "31232"
+"us.f2441.l6" = "1820"
+"us.f8863.0.l27" = "980"
+"us.f8863.0.l28" = "0"
+"us.f8863.0.l29" = "0"
+"us.f8863.0.l30" = "980"
+"us.f8863.l1" = "980"
+"us.eic.qualifying_children" = "2"
+"us.eic.earned_income" = "31232"

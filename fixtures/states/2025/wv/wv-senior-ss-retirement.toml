@@ -1,0 +1,50 @@
+[meta]
+id = "wv-senior-ss-retirement"
+tax_year = 2025
+jurisdictions = ["us", "wv"]
+provenance = "synthetic"
+source = "wv-tax.i_it140.2025 pp. 15, 26-28, 35; wv-tax.sch_m.2025 Lines 33, 34, 47"
+notes = "MFJ West Virginia residents both age 65+ (born 1957 and 1958). Taxpayer has $72,000 pension (including $5,000 WV PERS -> $2,000 Line 33a exclusion) and $24,000 Social Security ($20,400 federally taxable); spouse has $18,000 pension. FAGI = $110,400 > $100,000 MFJ threshold -> TY2025 Social Security subtraction is 65% of $20,400 = $13,260 (Schedule M Line 34). Line 47 Senior Citizen Deduction ($8,000/spouse offset by Lines 29-34): taxpayer $0 (offset by $15,260), spouse $8,000 ($0 offset). Total subtractions $23,260, WVAGI $87,140, exemptions $4,000, taxable income $83,140, tax $3,169, balance due $1,669."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1957-04-01"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.dob" = "1958-11-15"
+"us.spouse.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"wv.residency" = "full_year_resident"
+"wv.sch_m.wv_trs_pers_retirement.taxpayer" = "5000.00"
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "72000.00", "2a" = "72000.00", "7" = "7", "7.ira_sep_simple" = "false", "14" = "1500.00", "15" = "WV" }
+
+[[documents]]
+kind = "1099-r"
+owner = "spouse"
+boxes = { "1" = "18000.00", "2a" = "18000.00", "7" = "7", "7.ira_sep_simple" = "false", "14" = "0.00", "15" = "WV" }
+
+[[documents]]
+kind = "ssa-1099"
+owner = "taxpayer"
+boxes = { "5" = "24000.00" }
+
+[expected]
+"us.f1040.l6b" = "20400"
+"us.f1040.l11a" = "110400"
+"wv.sch_m.l33" = "2000"
+"wv.sch_m.l34" = "13260"
+"wv.sch_m.l47" = "8000"
+"wv.sch_m.l50" = "23260"
+"wv.f_it140.l4" = "87140"
+"wv.f_it140.l6" = "4000"
+"wv.f_it140.l7" = "83140"
+"wv.f_it140.l8" = "3169"
+"wv.f_it140.l10" = "3169"
+"wv.f_it140.l24" = "1669"
+"wv.summary.agi" = "87140"
+"wv.summary.total_tax" = "3169"
+"wv.summary.refund_or_owed" = "-1669"

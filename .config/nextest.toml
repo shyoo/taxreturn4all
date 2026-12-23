@@ -1,0 +1,10 @@
+[test-groups.conformance]
+max-threads = 2
+
+[profile.default]
+status-level = "pass"
+final-status-level = "flaky"
+
+[[profile.default.overrides]]
+filter = 'package(t4a-testkit) and binary(all_states_conformance)'
+test-group = 'conformance'

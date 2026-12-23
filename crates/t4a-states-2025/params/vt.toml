@@ -1,0 +1,105 @@
+# Vermont parameters for tax year 2025 (returns filed in 2026).
+#
+# Every group carries `source`: citations into documents registered in
+# research/sources/vt-2025.toml (cache them with `cargo xtask fetch-sources`).
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("8.75" = 8.75%).
+# Filing-status keys: single | mfj | mfs | hoh | qss.
+
+[regime]
+source = "vt-tax.in111.2025 p.1; vt-tax.in111-instr.2025 p.3; vt-leg.vsa32-5822.2025"
+regime = "progressive_brackets"
+starting_point = "federal_agi"
+primary_form = "Form IN-111"
+filing_due_date = "2026-04-15"
+
+[tax_brackets]
+source = "vt-tax.rate-sched.2025 p.1 (2025 Vermont Tax Rate Schedules X, Y-1, Y-2, Z); vt-tax.tax-tables.2025; vt-leg.vsa32-5822.2025"
+note = "Indexed TY2025 Vermont brackets (3.35% / 6.60% / 7.60% / 8.75%). For Federal AGI > $150,000, Form IN-111 Line 8 is max(bracket tax, 3% of (Federal AGI - U.S. obligations interest))."
+single = [
+    { over = "0", rate = "3.35" },
+    { over = "49400", rate = "6.60" },
+    { over = "119700", rate = "7.60" },
+    { over = "249700", rate = "8.75" },
+]
+mfj = [
+    { over = "0", rate = "3.35" },
+    { over = "82500", rate = "6.60" },
+    { over = "199450", rate = "7.60" },
+    { over = "304000", rate = "8.75" },
+]
+mfs = [
+    { over = "0", rate = "3.35" },
+    { over = "41250", rate = "6.60" },
+    { over = "99725", rate = "7.60" },
+    { over = "152000", rate = "8.75" },
+]
+hoh = [
+    { over = "0", rate = "3.35" },
+    { over = "66200", rate = "6.60" },
+    { over = "171000", rate = "7.60" },
+    { over = "276850", rate = "8.75" },
+]
+qss = [
+    { over = "0", rate = "3.35" },
+    { over = "82500", rate = "6.60" },
+    { over = "199450", rate = "7.60" },
+    { over = "304000", rate = "8.75" },
+]
+
+[minimum_tax]
+source = "vt-tax.in111.2025 p.1 Line 8; vt-tax.in111-instr.2025 p.7 Line 8; vt-tax.rate-sched.2025 p.1; vt-leg.vsa32-5822.2025 (32 V.S.A. § 5822(a)(6))"
+agi_threshold = "150000"
+rate = "3"
+
+[standard_deduction]
+source = "vt-tax.in111.2025 p.1; vt-tax.in111-instr.2025 p.7 Line 4"
+note = "Plus $1,250 for each federal Form 1040 age 65+ (born before Jan 2, 1961) or blind box checked."
+single = "7650"
+mfj = "15300"
+mfs = "7650"
+hoh = "11450"
+qss = "15300"
+additional_65_or_blind = "1250"
+aged_born_before = "1961-01-02"
+
+[exemptions]
+source = "vt-tax.in111.2025 p.1 Lines 5a-5e; vt-tax.in111-instr.2025 p.7 Lines 5a-5e"
+per_exemption = "5300"
+
+[modifications]
+source = "vt-tax.in112.2025 p.1; vt-tax.in112-instr.2025 pp.1-4; vt-tax.in153.2025 pp.1-2; vt-tax.in153-instr.2025 p.1; vt-leg.vsa32-5830e.2025"
+note = "Under 32 V.S.A. § 5830e, taxpayer may choose either Social Security exemption OR contributory non-SS-covered government pension exemption (max $10,000). Act 71 (2025) adds a separate Military Retirement Exemption (Line 13) with full exclusion <= $125,000 AGI phasing out to $0 at $175,000 AGI. Schedule IN-153 allows a $5,000 flat capital gains exclusion (capped at 40% of Federal Taxable Income)."
+us_govt_interest_exempt = true
+railroad_retirement_exempt = true
+capital_gains_flat_exclusion_max = "5000"
+capital_gains_fti_cap_rate = "40"
+capital_gains_percentage_rate = "40"
+capital_gains_percentage_cap = "350000"
+ss_full_threshold_mfj = "70000"
+ss_zero_threshold_mfj = "80000"
+ss_full_threshold_other = "55000"
+ss_zero_threshold_other = "65000"
+ss_phaseout_width = "10000"
+govt_pension_non_ss_max = "10000"
+military_retirement_full_agi = "125000"
+military_retirement_zero_agi = "175000"
+
+[credits]
+source = "vt-tax.in111-instr.2025 p.7 Lines 11-13; vt-tax.in112-instr.2025 pp.4-5; vt-leg.vsa32-5828b.2025; vt-leg.vsa32-5830f.2025"
+note = "Charitable credit is nonrefundable 5% of first $20,000 (max $1,000). Refundable credits (Schedule IN-112 Part II): 72% fed Child & Dependent Care Credit; VT Child Tax Credit $1,000 per child born 2019-2025 (phased out by $20 per $1,000 or fraction over $125,000 AGI, $0 above $174,000); VT EITC is 38% of fed EITC with >=1 qualifying child and 100% of fed EITC with 0 qualifying children; Veteran Tax Credit $250 (AGI <= $25,000, phasing out to $0 at $30,000)."
+charitable_credit_rate = "5"
+charitable_eligible_cap = "20000"
+charitable_credit_cap = "1000"
+child_care_rate = "72"
+ctc_per_child = "1000"
+ctc_born_min_year = 2019
+ctc_born_max_year = 2025
+ctc_phaseout_start = "125000"
+ctc_phaseout_step = "1000"
+ctc_phaseout_reduction_per_step = "20"
+ctc_phaseout_zero_above = "174000"
+vt_eitc_rate_with_children = "38"
+vt_eitc_rate_no_children = "100"
+veteran_credit_max = "250"
+veteran_agi_full = "25000"
+veteran_agi_zero = "30000"

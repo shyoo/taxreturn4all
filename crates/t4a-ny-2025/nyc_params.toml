@@ -1,0 +1,111 @@
+# New York City parameters for tax year 2025 (returns filed in 2026).
+#
+# Every group carries `source`: citations into documents registered in
+# research/sources/ny-2025.toml.
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("3.078" = 3.078%).
+# Filing-status keys: single | mfj | mfs | hoh | qss.
+
+# --- Tax rate schedules ----------------------------------------------------------------------
+[tax_brackets]
+source = "IT-201-I (2025) p.40"
+single = [
+    { over = "0", base = "0", rate = "3.078" },
+    { over = "12000", base = "369", rate = "3.762" },
+    { over = "25000", base = "858", rate = "3.819" },
+    { over = "50000", base = "1813", rate = "3.876" },
+]
+mfj = [
+    { over = "0", base = "0", rate = "3.078" },
+    { over = "21600", base = "665", rate = "3.762" },
+    { over = "45000", base = "1545", rate = "3.819" },
+    { over = "90000", base = "3264", rate = "3.876" },
+]
+mfs = [
+    { over = "0", base = "0", rate = "3.078" },
+    { over = "12000", base = "369", rate = "3.762" },
+    { over = "25000", base = "858", rate = "3.819" },
+    { over = "50000", base = "1813", rate = "3.876" },
+]
+hoh = [
+    { over = "0", base = "0", rate = "3.078" },
+    { over = "14400", base = "443", rate = "3.762" },
+    { over = "30000", base = "1030", rate = "3.819" },
+    { over = "60000", base = "2176", rate = "3.876" },
+]
+qss = [
+    { over = "0", base = "0", rate = "3.078" },
+    { over = "21600", base = "665", rate = "3.762" },
+    { over = "45000", base = "1545", rate = "3.819" },
+    { over = "90000", base = "3264", rate = "3.876" },
+]
+
+# --- Tax table limits and parameters ---------------------------------------------------------
+[tax_table]
+source = "IT-201-I (2025) pp.13, 40; 2025 NYC Tax Table (nys.taxtables-it201.2025)"
+taxable_income_limit = "65000"
+bracket_width = "50"
+single_rounded_bases = ["369", "858", "1813"]
+mfj_rounded_bases = ["665", "1545"]
+hoh_rounded_bases = ["443", "1030", "2176"]
+
+# --- NYC Household credit (Tables 4, 5, and 6) ------------------------------------------------
+[household_credit]
+source = "IT-201-I (2025) p.14"
+
+# Table 4: Single (Status 1)
+table4 = [
+    { limit = "10000", amount = "15" },
+    { limit = "12500", amount = "10" },
+]
+
+# Table 5: MFJ, HOH, QSS (Statuses 2, 4, 5)
+table5 = [
+    { limit = "15000", base_1 = "30", base_2 = "60", base_3 = "90", base_4 = "120", base_5 = "150", base_6 = "180", base_7 = "210", per_addl = "30" },
+    { limit = "17500", base_1 = "25", base_2 = "50", base_3 = "75", base_4 = "100", base_5 = "125", base_6 = "150", base_7 = "175", per_addl = "25" },
+    { limit = "20000", base_1 = "15", base_2 = "30", base_3 = "45", base_4 = "60", base_5 = "75", base_6 = "90", base_7 = "105", per_addl = "15" },
+    { limit = "22500", base_1 = "10", base_2 = "20", base_3 = "30", base_4 = "40", base_5 = "50", base_6 = "60", base_7 = "70", per_addl = "10" },
+]
+
+# Table 6: MFS (Status 3)
+table6 = [
+    { limit = "15000", base_1 = "15", base_2 = "30", base_3 = "45", base_4 = "60", base_5 = "75", base_6 = "90", base_7 = "105", per_addl = "15" },
+    { limit = "17500", base_1 = "13", base_2 = "25", base_3 = "38", base_4 = "50", base_5 = "63", base_6 = "75", base_7 = "88", per_addl = "13" },
+    { limit = "20000", base_1 = "8", base_2 = "15", base_3 = "23", base_4 = "30", base_5 = "38", base_6 = "45", base_7 = "53", per_addl = "8" },
+    { limit = "22500", base_1 = "5", base_2 = "10", base_3 = "15", base_4 = "20", base_5 = "25", base_6 = "30", base_7 = "35", per_addl = "5" },
+]
+
+# --- NYC School Tax Credit Fixed Amount (Line 69) ---------------------------------------------
+[school_tax_credit_fixed]
+source = "IT-201-I (2025) p.20"
+income_ceiling = "250000"
+table1_single = "63"
+table1_mfj = "125"
+table1_mfs = "63"
+table1_hoh = "63"
+table1_qss = "125"
+
+# Table 2: Part-year proration table (months 1 through 12)
+table2_single = ["5", "10", "16", "21", "26", "31", "36", "42", "47", "52", "57", "63"]
+table2_mfj = ["10", "21", "31", "42", "52", "63", "73", "83", "94", "104", "115", "125"]
+
+# --- NYC School Tax Credit Rate Reduction Amount (Line 69a) -----------------------------------
+[school_tax_credit_rate_reduction]
+source = "IT-201-I (2025) pp.20–21"
+income_ceiling = "500000"
+rate_initial = "0.171"
+rate_excess = "0.228"
+
+single_threshold = "12000"
+single_base = "21"
+
+mfj_threshold = "21600"
+mfj_base = "37"
+
+mfs_threshold = "12000"
+mfs_base = "21"
+
+hoh_threshold = "14400"
+hoh_base = "25"
+
+qss_threshold = "21600"
+qss_base = "37"

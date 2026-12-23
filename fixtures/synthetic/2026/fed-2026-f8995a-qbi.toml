@@ -1,0 +1,42 @@
+[meta]
+id = "fed-2026-f8995a-qbi"
+tax_year = 2026
+jurisdictions = ["us"]
+provenance = "synthetic"
+source = "research/specs/2026/us/phase7-forms.md Section 1.3; irs.dft.f8995a.2026; irs.dft.i8995a.2026; irs.rp-25-32.2025 § 4.26"
+notes = "MFJ above lower threshold ($463,500 pre-QBI TI = $495,700 W-2 - $32,200 std ded) in phase-in range with non-SSTB QBI $100,000, W-2 wages $20,000, UBIA $0 -> Form 8995-A Line 24 ratio 0.4000, Line 25 reduction $4,000, Line 41 QBI deduction $16,000."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1980-03-10"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.dob" = "1982-06-15"
+"us.spouse.ssn_valid_for_employment" = true
+"us.f8995a.biz.0.qbi_input" = "100000.00"
+"us.f8995a.biz.0.is_sstb" = false
+"us.f8995a.biz.0.w2_wages" = "20000.00"
+"us.f8995a.biz.0.ubia" = "0.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "495700.00", "2" = "90000.00" }
+
+[expected]
+"us.f1040.l11b" = "495700"
+"us.f8995a.l33" = "463500"
+"us.f8995a.biz.0.l3" = "20000"
+"us.f8995a.biz.0.l5" = "10000"
+"us.f8995a.biz.0.l9" = "5000"
+"us.f8995a.biz.0.l10" = "10000"
+"us.f8995a.biz.0.l11" = "10000"
+"us.f8995a.biz.0.l12" = "16000"
+"us.f8995a.biz.0.l13" = "16000"
+"us.f8995a.biz.0.l15" = "16000"
+"us.f8995a.l16" = "16000"
+"us.f8995a.l32" = "16000"
+"us.f8995a.l36" = "92700"
+"us.f8995a.l41" = "16000"
+"us.f8995.l15" = "16000"
+"us.f1040.l13a" = "16000"

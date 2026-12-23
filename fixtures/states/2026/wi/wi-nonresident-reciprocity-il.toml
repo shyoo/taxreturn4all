@@ -1,0 +1,42 @@
+[meta]
+id = "wi-nonresident-reciprocity-il"
+tax_year = 2026
+jurisdictions = ["us", "wi"]
+provenance = "synthetic"
+source = "wi-dor.form1npr.2026 pp.1-2; wi-dor.form1npr-inst.2026 pp.17, 26; research/specs/2026/wi/phase2.md"
+notes = "Phase 2 Worked Example 3: Single WI nonresident domiciled in IL with $50,000 WI W-2 ($1,600 WI withheld) and $30,000 IL W-2. Reciprocity excludes WI wages from 1NPR Line 1 Col B -> L30 = $0, L32 = 1.0000, L33 = $0, L39 / Form 1 L12 = $0; refund = $1,600."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1989-08-12"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"wi.residency" = "nonresident"
+"wi.nr.domicile_state" = "IL"
+"wi.estimated_payments" = "0.00"
+"wi.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "50000.00", "15" = "WI", "16" = "50000.00", "17" = "1600.00" }
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "30000.00", "15" = "IL", "16" = "30000.00", "17" = "1485.00" }
+
+[expected]
+"us.f1040.l11a" = "80000"
+"wi.form1npr.l1b" = "0"
+"wi.form1npr.l30" = "0"
+"wi.form1npr.l31" = "80000"
+"wi.form1npr.l33" = "0"
+"wi.form1npr.l38" = "0"
+"wi.form1npr.l39" = "0"
+"wi.form1.l12" = "0"
+"wi.form1.l29" = "1600"
+"wi.summary.agi" = "0"
+"wi.summary.total_tax" = "0"
+"wi.summary.refund_or_owed" = "1600"

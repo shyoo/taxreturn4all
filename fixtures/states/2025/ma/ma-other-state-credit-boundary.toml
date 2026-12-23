@@ -1,0 +1,27 @@
+[meta]
+id = "ma-other-state-credit-boundary"
+tax_year = 2025
+jurisdictions = ["us", "ma"]
+provenance = "synthetic"
+source = "2025 Form 1 Instructions pp.14-15, Line 30; 2025 Schedule OJC"
+notes = "Tier 1 boundary test: Full-year MA resident with out-of-state wages claiming Schedule OJC credit (ma.other_state_credit_claimed = true). Tier 1 does not implement Schedule OJC and must emit Diagnostic::unsupported with ID 'ma.other_state_credit'."
+expected_unsupported = ["ma.other_state_credit"]
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1987-02-20"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ma.residency" = "full_year_resident"
+"ma.other_state_credit_claimed" = true
+"ma.health_coverage.mcc_full_year" = true
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "95000.00", "4" = "5890.00", "6" = "1377.50", "15" = "NH", "16" = "95000.00", "17" = "0.00" }
+
+[expected]
+"us.f1040.l11a" = "95000"
+"ma.summary.agi" = "95000"

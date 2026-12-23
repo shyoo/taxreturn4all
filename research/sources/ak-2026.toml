@@ -1,0 +1,23 @@
+# Alaska Department of Revenue and Alaska Legislature sources, tax year 2026.
+
+[[source]]
+id = "ak-dor.spring-forecast.2026"
+title = "Alaska Department of Revenue, Spring 2026 Revenue Forecast Press Release (26-003)"
+publisher = "AK-DOR"
+url = "https://dor.alaska.gov/docs/default-source/press-releases/2026-003-dor-press-release-spring-2026-revenue-forecast.pdf"
+revision = "2026-03-13"
+retrieved = "2026-11-26"
+sha256 = "d8dccc3ea6e9cfb8a25b3d5055ac65c89bbbcd3bacae51a1bc953b17ef607e36"
+format = "pdf"
+notes = "Official Alaska DOR Spring 2026 Revenue Forecast release (March 13, 2026) summarizing state unrestricted general fund revenue sources (Permanent Fund POMV and oil/gas/corporate/excise revenues) with no individual income tax."
+
+[[source]]
+id = "ak-leg.as43-20.2026"
+title = "Alaska Statutes Title 43, Chapter 20, Sections 43.20.010-43.20.015 (Alaska Net Income Tax Act)"
+publisher = "AK-Legislature"
+url = "https://www.akleg.gov/basis/statutes.asp?media=print&secStart=43.20.010&secEnd=43.20.015"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "f3188ee7d2e0bdfdf0a5a52807c1efd8b6bf9dfe0ae819686c58123ba5f892aa"
+format = "html"
+notes = "Current Alaska Statutes confirming AS 43.20.010 repealed (1975), AS 43.20.011 individual rate subsections repealed (1980), and AS 43.20.012(a)(1)-(2) excluding individuals and fiduciaries from net income tax."

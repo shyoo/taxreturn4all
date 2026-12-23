@@ -1,0 +1,121 @@
+# Rhode Island Division of Taxation sources, tax year 2025.
+
+[[source]]
+id = "ri-dot.ri1040.2025"
+title = "2025 Form RI-1040, Resident Individual Income Tax Return (with Schedules I, II, EIC, W, E)"
+publisher = "RI-DOT"
+url = "https://tax.ri.gov/sites/g/files/xkgbur541/files/2026-01/2025_1040WE_w.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "ac024a0d865fd08ca8cc6a907ae78b0aa74a3f3bd3b6c35d845f4294ba4d9f52"
+notes = "Official TY2025 Form RI-1040 resident return (rev. 07/2025) including Schedule I (25% federal child care credit), Schedule II (other state tax credit), Schedule EIC (16% RI EIC), Schedule W, and Schedule E."
+
+[[source]]
+id = "ri-dot.i1040.2025"
+title = "2025 Instructions for Filing Form RI-1040 (Full Year Rhode Island Residents)"
+publisher = "RI-DOT"
+url = "https://tax.ri.gov/sites/g/files/xkgbur541/files/2025-12/2025%201040R%20Instructions%20122025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "17c4d5abe85fe61e69da5daa349865576b5a66425a147dd5686a922b0c208336"
+notes = "Official TY2025 RI-1040 Resident Instructions (rev. 11/2025), including Schedule M instructions ($50,000 pension modification, AGI limits), Schedule HR1 add-backs, and Tax Computation Worksheet."
+
+[[source]]
+id = "ri-dot.rate-ws.2025"
+title = "2025 Rhode Island Tax Rate Schedule, Standard Deduction Worksheet, and Exemption Worksheet"
+publisher = "RI-DOT"
+url = "https://tax.ri.gov/sites/g/files/xkgbur541/files/2026-01/2025%20Tax%20Rate%20and%20Worksheets.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "1d33746ace050d28a83e3d96bca6f515049b41d2aeaff80e5347325125309a60"
+notes = "Official TY2025 indexed brackets (3.75%/4.75%/5.99%), standard deduction ($10,900/$21,800/$16,350), exemption ($5,100), and $254,250-$283,250 phaseout worksheets."
+
+[[source]]
+id = "ri-dot.tax-tables.2025"
+title = "2025 Rhode Island Personal Income Tax Tables and Tax Computation Worksheet"
+publisher = "RI-DOT"
+url = "https://tax.ri.gov/sites/g/files/xkgbur541/files/2026-01/2025%20RI%20Tax%20Tables_Full.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "a7a6f399885411d31291898c5c9e2607c6321262057c494520cd8226739429b2"
+notes = "Official TY2025 RI Tax Tables (<$100,000) and Tax Computation Worksheet (>=$100,000)."
+
+[[source]]
+id = "ri-dot.sch-m.2025"
+title = "2025 RI Schedule M, Rhode Island Modifications to Federal AGI"
+publisher = "RI-DOT"
+url = "https://tax.ri.gov/sites/g/files/xkgbur541/files/2026-01/2025%20RI%20Schedule%20M_w.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "6a744d347930e67c445b6c81022851a993b0808f157aa6ad7d99a7b25eea0e06"
+notes = "Official TY2025 RI Schedule M for decreasing and increasing modifications under R.I. Gen. Laws § 44-30-12."
+
+[[source]]
+id = "ri-dot.ss-ws.2025"
+title = "2025 Rhode Island Modification for Taxable Social Security Income Worksheet"
+publisher = "RI-DOT"
+url = "https://tax.ri.gov/sites/g/files/xkgbur541/files/2026-01/Social%20Security%20Worksheet_b.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "a839cab443f371964eff75e543317b5bd74ef261c847e8600673329062d6c429"
+notes = "Official TY2025 Social Security Modification Worksheet for Schedule M line 1s (born on/before 03/01/1959; Federal AGI < $107,000 / $133,750)."
+
+[[source]]
+id = "ri-dot.ind-health.2025"
+title = "2025 Form IND-HEALTH, Individual Health Insurance Mandate Form"
+publisher = "RI-DOT"
+url = "https://tax.ri.gov/sites/g/files/xkgbur541/files/2026-01/2025%20IndMan_w.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "ff11a1e105a0f4340f22f0536f8ba7298aababce7d5a12898ece136e49eaa315"
+notes = "Official TY2025 Form IND-HEALTH for RI Individual Health Insurance Mandate (R.I. Gen. Laws § 44-30-101)."
+
+[[source]]
+id = "ri-dot.ind-health-instr.2025"
+title = "2025 Instructions for Individual Health Insurance Mandate for Rhode Island Residents"
+publisher = "RI-DOT"
+url = "https://tax.ri.gov/sites/g/files/xkgbur541/files/2026-01/2025%20Ind%20Mandate%20Instructions.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "532355ab88a77cde3566114575876a255bb97ccafd9d00739e78f90db5816762"
+notes = "Official TY2025 instructions and Shared Responsibility Worksheet ($57.92/adult, $28.96/child, $357/mo Bronze cap)."
+
+[[source]]
+id = "ri-dot.i1040nr.2025"
+title = "2025 Instructions for Filing Form RI-1040NR (Nonresidents and Part-Year Residents)"
+publisher = "RI-DOT"
+url = "https://tax.ri.gov/sites/g/files/xkgbur541/files/2025-12/2025%201040NR%20Instructions%20122025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "0de4dad2f410f27e3ed20b279286c6d38680454427604812ade148e97e9c0015"
+notes = "Official TY2025 RI-1040NR instructions for nonresident/part-year boundary citation."
+
+[[source]]
+id = "ri-dot.ri1040nr.2025"
+title = "2025 Form RI-1040NR, Nonresident Individual Income Tax Return (with Schedules W and E)"
+publisher = "RI-DOT"
+url = "https://tax.ri.gov/sites/g/files/xkgbur541/files/2026-01/2025_1040NRWE_w.pdf"
+revision = "2025"
+retrieved = "2026-12-02"
+sha256 = "f02af7292b26d926211d586099f19df777ab0c4bb43c46b63fd01dd243143d60"
+notes = "Official TY2025 Form RI-1040NR Nonresident / Part-Year Resident return."
+
+[[source]]
+id = "ri-dot.ri1040nr-sch2.2025"
+title = "2025 RI-1040NR Schedule II — Allocation and Modification of Income for Nonresidents"
+publisher = "RI-DOT"
+url = "https://tax.ri.gov/sites/g/files/xkgbur541/files/2026-01/2025%20RI-1040NR%20Schedule%20II_w.pdf"
+revision = "2025"
+retrieved = "2026-12-02"
+sha256 = "7431ecdb5c5ebe139609b2b1fc9dc2ba09e707425887fefeff6871bbe870ee23"
+notes = "Official TY2025 RI-1040NR Schedule II nonresident income allocation and tax percentage worksheet."
+
+[[source]]
+id = "ri-dot.ri1040nr-sch3.2025"
+title = "2025 RI-1040NR Schedule III — Part-Year Resident Tax Calculation"
+publisher = "RI-DOT"
+url = "https://tax.ri.gov/sites/g/files/xkgbur541/files/2026-01/2025%20RI-1040NR%20Schedule%20III_w.pdf"
+revision = "2025"
+retrieved = "2026-12-02"
+sha256 = "09beb754f7f2821b35edde2e8b4ef5a69136916992f4034603e7ae412e6d3b1e"
+notes = "Official TY2025 RI-1040NR Schedule III part-year resident income allocation, credit for taxes paid to other states, and EIC rules."

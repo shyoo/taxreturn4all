@@ -1,0 +1,126 @@
+# Kentucky Department of Revenue and Kentucky Legislature sources, tax year 2025.
+
+[[source]]
+id = "ky-dor.f740-instructions.2025"
+title = "2025 Kentucky Form 740 Packet Instructions (42A740(PKT))"
+publisher = "KY-DOR"
+url = "https://revenue.ky.gov/Forms/740%20Packet%20Instructions.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "cdb8e571c09f306961d5cb62154f8b57bd67f6ee50376b443647376b5667f421"
+notes = "Official KY DOR Form 740 packet instructions."
+
+[[source]]
+id = "ky-dor.f740.2025"
+title = "2025 Kentucky Form 740 Individual Income Tax Return"
+publisher = "KY-DOR"
+url = "https://revenue.ky.gov/Forms/740%20(2025).pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "cb68242eb8351dcd909425cd8edc032ef3169f7eaa86f17fa3ac6c1cb4136ca2"
+notes = "Official TY2025 Kentucky Form 740 return (4.0% flat rate, $3,270 standard deduction)."
+
+[[source]]
+id = "ky-dor.sch-m.2025"
+title = "2025 Kentucky Form 740 Schedule M (Kentucky Federal Adjusted Gross Income Modifications)"
+publisher = "KY-DOR"
+url = "https://revenue.ky.gov/Forms/Schedule%20M%20(2025).pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "bb5c6adda7bb43dd2a00c2bb97a36980b95b08cdb3f51296ab7fc5333bb113ee"
+notes = "Official TY2025 Kentucky Schedule M for additions and subtractions from Federal AGI."
+
+[[source]]
+id = "ky-dor.sch-p.2025"
+title = "2025 Kentucky Form 740 Schedule P (Kentucky Pension Income Exclusion)"
+publisher = "KY-DOR"
+url = "https://revenue.ky.gov/Forms/Schedule%20P%20(2025).pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "d2f45bc66d512da8234f8459225099a3f009d5a43d1c7ac6145bdce8118b75c6"
+notes = "Official TY2025 Kentucky Schedule P ($31,110 pension income exclusion)."
+
+[[source]]
+id = "ky-dor.sch-itc.2025"
+title = "2025 Kentucky Form 740 Schedule ITC (Kentucky Individual Tax Credits)"
+publisher = "KY-DOR"
+url = "https://revenue.ky.gov/Forms/Schedule%20ITC%20(2025).pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "48b763b31d57bd601b475633a7f6780983311070ec107129b1fd13abfc98919b"
+notes = "Official TY2025 Kentucky Schedule ITC (personal tax credits and Family Size Tax Credit)."
+
+[[source]]
+id = "ky-dor.f740-np-instructions.2025"
+title = "2025 Kentucky Form 740-NP Packet Instructions (Nonresidents and Part-Year Residents)"
+publisher = "KY-DOR"
+url = "https://revenue.ky.gov/Forms/740-NP%20Packet%20Instructions%20(2025).pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "b1ef413f0e37e2b49a1d2a4033173f2a719213dcd0eaecf33b5436a3bb77ada0"
+notes = "Official TY2025 Kentucky Form 740-NP packet instructions covering nonresident/part-year percentage proration and Schedule ITC Worksheet A/B."
+
+[[source]]
+id = "ky-dor.f740-np-r.2025"
+title = "2025 Kentucky Form 740-NP-R — Kentucky Income Tax Return Nonresident — Reciprocal State"
+publisher = "KY-DOR"
+url = "https://revenue.ky.gov/Forms/740-NP-R%20(2025).pdf"
+revision = "2025"
+retrieved = "2026-11-30"
+sha256 = "91887367d2f2ff74158b3845288e7673c5360557c6b3d626dfed96a2152490e1"
+notes = "Official TY2025 Form 740-NP-R documenting the seven Kentucky reciprocal states (IL, IN, MI, OH, VA, WI, WV)."
+
+[[source]]
+id = "ky-dor.std-deduction.2025"
+title = "Kentucky DOR Announces 2025 Standard Deduction ($3,270)"
+publisher = "KY-DOR"
+url = "https://revenue.ky.gov/News/Pages/Kentucky-DOR-Announces-2025-Standard-Deduction.aspx"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "725a06ae8c0e5c588d4a016c15424cd49edff5935c3895a3642598b6e7518509"
+format = "html"
+notes = "Official KY DOR announcement establishing the TY2025 Kentucky standard deduction of $3,270."
+
+[[source]]
+id = "ky-leg.krs141-019.2025"
+title = "Kentucky Revised Statutes § 141.019 — Calculation of Adjusted Gross Income and Net Income"
+publisher = "KY-Legislature"
+url = "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=57914"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "4e32b8f85a44b58afeb41b06f8377c0f663c15a10903aff6cf7b200e3e2fb577"
+format = "pdf"
+notes = "Official KRS 141.019 defining Kentucky AGI modifications, Social Security exclusion, U.S. government interest subtraction, and $31,110 pension exclusion."
+
+[[source]]
+id = "ky-leg.krs141-020.2025"
+title = "Kentucky Revised Statutes § 141.020 — Levy of Income Tax on Individuals (4% Rate and Personal Tax Credits)"
+publisher = "KY-Legislature"
+url = "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=56339"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "ba8f7b25f40ff55012f8e1713d4b4b58fcee9ac5a14b116e7b77c9c6a27b6777"
+format = "pdf"
+notes = "Official KRS 141.020 setting the 4% flat individual income tax rate for TY2025 and personal tax credits."
+
+[[source]]
+id = "ky-leg.krs141-066.2025"
+title = "Kentucky Revised Statutes § 141.066 — Family Size Tax Credit"
+publisher = "KY-Legislature"
+url = "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=49188"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "464e352f471bc9af1ee9f52a5165ac102768b429e1601f56c4a0063be1da09d9"
+format = "pdf"
+notes = "Official KRS 141.066 governing the Family Size Tax Credit."
+
+[[source]]
+id = "ky-leg.krs141-081.2025"
+title = "Kentucky Revised Statutes § 141.081 — Optional Standard Deduction for Individuals"
+publisher = "KY-Legislature"
+url = "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=29067"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "15191d4bb195e64d4d318dc09da270f4cb09cbcaeea997a1a72afd8d2db67084"
+format = "pdf"
+notes = "Official KRS 141.081 governing the indexed Kentucky standard deduction."

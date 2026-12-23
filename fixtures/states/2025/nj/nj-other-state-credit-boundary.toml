@@ -1,0 +1,26 @@
+[meta]
+id = "nj-other-state-credit-boundary"
+tax_year = 2025
+jurisdictions = ["us", "nj"]
+provenance = "synthetic"
+source = "NJ-1040 Instructions (2025) p.31, Line 44; Schedule NJ-COJ (2025)"
+notes = "Tier 1 boundary test: Single NJ full-year resident commuting to New York with NJ-COJ credit claimed (nj.other_state_credit_claimed = true). Tier 1 does not implement Schedule NJ-COJ / Worksheet I and must emit Diagnostic::unsupported with ID 'nj.other_state_credit'."
+expected_unsupported = ["nj.other_state_credit"]
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1989-10-05"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"nj.residency" = "full_year_resident"
+"nj.other_state_credit_claimed" = true
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "110000.00", "15" = "NY", "16" = "110000.00", "17" = "5500.00" }
+
+[expected]
+"us.f1040.l11a" = "110000"
+"nj.summary.agi" = "110000"

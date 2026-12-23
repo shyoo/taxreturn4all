@@ -1,0 +1,51 @@
+# New Jersey Division of Taxation sources, tax year 2025
+
+[[source]]
+id = "nj-dot.nj1040.2025"
+title = "Form NJ-1040, New Jersey Resident Income Tax Return (2025)"
+publisher = "NJ-DOT"
+url = "https://www.nj.gov/treasury/taxation/pdf/current/1040.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "3d15ad99f3ced62a38eb53c25bd53830a0b9e3927abcb75030ef06ec4c7eb6a3"
+notes = "Official 2025 Form NJ-1040 resident return PDF."
+
+[[source]]
+id = "nj-dot.nj1040i.2025"
+title = "2025 New Jersey Resident Return NJ-1040 Instructions"
+publisher = "NJ-DOT"
+url = "https://www.nj.gov/treasury/taxation/pdf/current/1040i.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "fe7977419b70d0c3dcc392c328adc5f58f3b99937e0d2f79aecf6ac368872c31"
+notes = "Official 2025 NJ-1040 instructions booklet including exemptions, exclusions, deductions, credits, tax table, and tax rate schedules."
+
+[[source]]
+id = "nj-dot.schedulenjcoj.2025"
+title = "Schedule NJ-COJ, Credit for Income or Wage Taxes Paid to Other Jurisdiction (2025)"
+publisher = "NJ-DOT"
+url = "https://www.nj.gov/treasury/taxation/pdf/current/schedulenjcoj.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "33da250759b41423063093fa18f563f9438b67ce6c8dc074cb8a7a9aa525f0f5"
+notes = "Official 2025 Schedule NJ-COJ for credit for taxes paid to another jurisdiction (out-of-scope boundary in Tier 1)."
+
+[[source]]
+id = "nj-dot.nj1040nr.2025"
+title = "Form NJ-1040NR, New Jersey Nonresident Income Tax Return (2025)"
+publisher = "NJ-DOT"
+url = "https://www.nj.gov/treasury/taxation/pdf/current/1040nr.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "09f8c9fa377114fec32222120d3b4897407e37760c2a905d9f66c7fa66e88222"
+notes = "Official 2025 Form NJ-1040NR nonresident return (out-of-scope boundary in Tier 1)."
+
+[[source]]
+id = "nj-dot.nj1040nri.2025"
+title = "2025 New Jersey Nonresident Return NJ-1040NR Instructions"
+publisher = "NJ-DOT"
+url = "https://www.nj.gov/treasury/taxation/pdf/current/1040nri.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "53c2f31419964229e5f26eb8ba862de79a4562f46b2e8665447a3d6f5bd8f806"
+notes = "Official 2025 Form NJ-1040NR instructions (nonresident / part-year boundary reference)."

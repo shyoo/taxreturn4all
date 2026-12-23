@@ -1,0 +1,92 @@
+# Rhode Island parameters for tax year 2025 (returns filed in 2026).
+#
+# Every group carries `source`: citations into documents registered in
+# research/sources/ri-2025.toml (cache them with `cargo xtask fetch-sources`).
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("5.99" = 5.99%).
+# Filing-status keys: single | mfj | mfs | hoh | qss.
+
+[regime]
+source = "ri-dot.ri1040.2025 p.1; ri-dot.i1040.2025 pp.I-1..I-4"
+regime = "progressive_brackets"
+starting_point = "federal_agi"
+primary_form = "Form RI-1040"
+filing_due_date = "2026-04-15"
+
+[tax_brackets]
+source = "ri-dot.rate-ws.2025 p.1 (2025 Tax Rate Schedule); ri-dot.tax-tables.2025 pp.T-1..T-7; ri-dot.i1040.2025 p.I-13"
+note = "Indexed TY2025 Rhode Island brackets (3.75% / 4.75% / 5.99%) apply uniformly to all filing status types."
+single = [
+    { over = "0", rate = "3.75" },
+    { over = "79900", rate = "4.75" },
+    { over = "181650", rate = "5.99" },
+]
+mfj = [
+    { over = "0", rate = "3.75" },
+    { over = "79900", rate = "4.75" },
+    { over = "181650", rate = "5.99" },
+]
+mfs = [
+    { over = "0", rate = "3.75" },
+    { over = "79900", rate = "4.75" },
+    { over = "181650", rate = "5.99" },
+]
+hoh = [
+    { over = "0", rate = "3.75" },
+    { over = "79900", rate = "4.75" },
+    { over = "181650", rate = "5.99" },
+]
+qss = [
+    { over = "0", rate = "3.75" },
+    { over = "79900", rate = "4.75" },
+    { over = "181650", rate = "5.99" },
+]
+
+[standard_deduction]
+source = "ri-dot.ri1040.2025 p.1; ri-dot.i1040.2025 p.I-4; ri-dot.rate-ws.2025 p.1 (Standard Deduction Worksheet)"
+note = "Indexed TY2025 standard deduction (federal itemized deductions are not allowed). Phased out in 20% increments per $7,250 (or fraction thereof) of Modified Federal AGI above $254,250, reaching $0 above $283,250."
+single = "10900"
+mfj = "21800"
+mfs = "10900"
+hoh = "16350"
+qss = "21800"
+phaseout_start = "254250"
+phaseout_step = "7250"
+phaseout_max_excess = "29000"
+
+[exemptions]
+source = "ri-dot.ri1040.2025 p.1 Line 6, p.5 Schedule E; ri-dot.i1040.2025 pp.I-5, I-7; ri-dot.rate-ws.2025 p.1 (Exemption Worksheet)"
+note = "Indexed TY2025 exemption of $5,100 per person (0 if taxpayer can be claimed as dependent). Same 20% step-down phaseout above $254,250 Modified Federal AGI as the standard deduction."
+per_exemption = "5100"
+phaseout_start = "254250"
+phaseout_step = "7250"
+phaseout_max_excess = "29000"
+
+[modifications]
+source = "ri-dot.sch-m.2025 pp.1-2; ri-dot.i1040.2025 pp.I-9..I-12; ri-dot.ss-ws.2025 p.1"
+note = "TY2025 Schedule M line 1t increased pension/annuity exclusion to $50,000 per eligible person (born on/before 1959-03-01, Federal AGI <= $107,000 single/mfs/hoh or <= $133,750 mfj/qss; applies to 1040 line 5b pensions/annuities only, NOT IRAs on line 4b). Social Security modification (line 1s) requires Federal AGI strictly < $107,000 / $133,750."
+us_govt_interest_exempt = true
+railroad_retirement_exempt = true
+military_pension_exempt = true
+full_retirement_age_born_on_or_before = "1959-03-01"
+ss_and_pension_agi_limit = { single = "107000", mfs = "107000", hoh = "107000", mfj = "133750", qss = "133750" }
+pension_annuity_max_per_person = "50000"
+tuition_529_limit_single = "500"
+tuition_529_limit_mfj = "1000"
+
+[credits]
+source = "ri-dot.ri1040.2025 p.3 Schedules I & EIC; ri-dot.i1040.2025 pp.I-6..I-7"
+child_care_rate = "25"
+ri_eic_rate = "16"
+
+[health_mandate]
+source = "ri-dot.ind-health-instr.2025 pp.IND-7..IND-8"
+adult_monthly_penalty = "57.92"
+child_monthly_penalty = "28.96"
+flat_fee_max_cap = "2085"
+percentage_of_income_rate = "2.5"
+bronze_plan_monthly_cap = "357"
+
+[payment_thresholds]
+source = "ri-dot.i1040.2025 p.I-3"
+min_payment = "5"
+min_refund = "5"

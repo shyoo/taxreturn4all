@@ -1,0 +1,89 @@
+# Massachusetts parameters for tax year 2025 (returns filed in 2026).
+#
+# Every group carries `source`: citations into documents registered in
+# research/sources/ma-2025.toml.
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("8.5" = 8.5%).
+# Filing-status keys: single | mfj | mfs | hoh (Massachusetts Form 1 has no separate QSS box; surviving spouses file MFJ or HOH/Single per Form 1 Instructions p.9).
+
+[flat_tax]
+source = "M.G.L. c. 62, § 4(b)-(c) (ma-leg.mgl-c62-s4.2025); 2025 Form 1 Instructions pp.12-13, Lines 22, 24"
+note = "Base 5.0% flat rate on Part B taxable ordinary income, Part A interest/dividends, and Part C long-term capital gains. Short-term capital gains are taxed at 8.5% (see [rates]), and taxable income above $1,083,150 is subject to an additional 4% surtax (see [surtax])."
+rate = "5"
+exemption = "0"
+
+[rates]
+source = "M.G.L. c. 62, § 4 (ma-leg.mgl-c62-s4.2025); 2025 Form 1 Instructions pp.12-13, 24-29; 2025 Schedule B; 2025 Schedule D"
+part_b_rate = "5"
+part_b_optional_rate = "5.85"
+part_a_interest_dividends_rate = "5"
+part_a_short_term_gains_rate = "8.5"
+part_a_collectibles_rate = "12"
+part_a_collectibles_long_term_deduction_rate = "50"
+part_c_long_term_gains_rate = "5"
+tax_table_below = "24000"
+tax_table_min_income = "9"
+tax_table_bin_size = "50"
+
+[surtax]
+source = "2025 Schedule 4% Surtax, Line 5; 2025 Form 1 Instructions pp.3, 14, Line 28b; M.G.L. c. 62, § 4(d)"
+threshold = "1083150"
+rate = "4"
+
+[filing_threshold]
+source = "2025 Form 1 Instructions p.5, Filing Your Massachusetts Return"
+gross_income = "8000"
+
+[exemptions]
+source = "2025 Form 1 p.1, Lines 2a-2f; 2025 Form 1 Instructions p.10; M.G.L. c. 62, § 3(B)(b)"
+personal = { single = "4400", mfj = "8800", mfs = "4400", hoh = "6800" }
+dependent = "1000"
+age_65_plus = "700"
+blindness = "2200"
+
+[deductions]
+source = "2025 Form 1 p.2, Lines 11a-15; 2025 Form 1 Instructions pp.11-12, 22-27; 2025 Schedule B; 2025 Schedule D; 2025 Schedule Y"
+fica_medicare_cap_per_spouse = "2000"
+rental_rate = "50"
+rental_max = { single = "4000", mfj = "4000", mfs = "2000", hoh = "4000" }
+student_loan_interest_max = "2500"
+commuter_floor_per_person = "150"
+commuter_max_per_person = "750"
+college_tuition_agi_floor_rate = "25"
+ma_529_max_single_mfs_hoh = "1000"
+ma_529_max_mfj = "2000"
+capital_loss_against_interest_dividends_max = "2000"
+ma_bank_interest_exemption_repealed = true
+
+[no_tax_status]
+source = "2025 Form 1 Instructions pp.13-14, Line 27 and Massachusetts AGI Worksheet"
+single = "8000"
+mfj_base = "16400"
+hoh_base = "14400"
+per_dependent = "1000"
+
+[limited_income_credit]
+source = "2025 Form 1 Instructions p.14, Line 29 and Limited Income Credit Worksheet"
+single_max = "14000"
+mfj_base_max = "28700"
+hoh_base_max = "25200"
+per_dependent_max = "1750"
+excess_rate = "10"
+
+[child_and_family_credit]
+source = "2025 Form 1 p.4, Line 46; 2025 Form 1 Instructions p.17; M.G.L. c. 62, § 6(x)"
+amount_per_qualifying_individual = "440"
+max_qualifying_child_age_dec31 = 12
+
+[ma_eitc]
+source = "2025 Form 1 Instructions p.17, Line 43 (Tier 1 Unsupported boundary)"
+tier1_supported = false
+federal_eic_rate = "40"
+
+[senior_circuit_breaker]
+source = "2025 Form 1 Instructions pp.3, 17, Line 44 (Tier 1 Unsupported boundary)"
+tier1_supported = false
+max_credit = "2820"
+max_assessed_value = "1298000"
+income_limit_single = "75000"
+income_limit_hoh = "94000"
+income_limit_mfj = "112000"

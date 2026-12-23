@@ -1,0 +1,102 @@
+# Maine parameters for tax year 2025 (returns filed in 2026).
+#
+# Every group carries `source` citing documents registered in
+# `research/sources/me-2025.toml` (cache them with `cargo xtask fetch-sources`).
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("5.8" = 5.8%).
+# Filing-status keys: single | mfj | mfs | hoh | qss.
+
+[tax_brackets]
+source = "memrs.ratesched.2025 p.1; memrs.i1040me.2025 p.13, 2025 Tax Rate Schedules; 36 M.R.S. § 5111"
+note = "Marginal brackets for Form 1040ME Line 20 (paper/published Tax Table uses $100 interval midpoints up to $100,000; exact piecewise schedule above or in electronic calculation)."
+single = [
+    { over = "0", rate = "5.8" },
+    { over = "26800", rate = "6.75" },
+    { over = "63450", rate = "7.15" },
+]
+mfs = [
+    { over = "0", rate = "5.8" },
+    { over = "26800", rate = "6.75" },
+    { over = "63450", rate = "7.15" },
+]
+hoh = [
+    { over = "0", rate = "5.8" },
+    { over = "40200", rate = "6.75" },
+    { over = "95150", rate = "7.15" },
+]
+mfj = [
+    { over = "0", rate = "5.8" },
+    { over = "53600", rate = "6.75" },
+    { over = "126900", rate = "7.15" },
+]
+qss = [
+    { over = "0", rate = "5.8" },
+    { over = "53600", rate = "6.75" },
+    { over = "126900", rate = "7.15" },
+]
+
+[standard_deduction]
+source = "memrs.ratesched.2025 p.1; memrs.i1040me.2025 p.4 Maine Standard Deduction Chart and Worksheet; memrs.std_ded_phaseout.2025 p.1; 36 M.R.S. § 5124-C"
+note = "Base standard deduction plus $2,000 (single/hoh) or $1,600 (mfj/mfs/qss) per checked age 65+ or blind box, phased out linearly over phaseout_range above phaseout_threshold of Maine AGI (Form 1040ME Line 16)."
+basic = { single = "15000", mfj = "30000", mfs = "15000", hoh = "22500", qss = "30000" }
+additional_unmarried = "2000"
+additional_married = "1600"
+aged_born_before = "1961-01-02"
+phaseout_threshold = { single = "100000", mfs = "100000", hoh = "150000", mfj = "200050", qss = "200050" }
+phaseout_range = { single = "75000", mfs = "75000", hoh = "112500", mfj = "150000", qss = "150000" }
+
+[itemized_deductions]
+source = "memrs.sch2.2025 pp.1-2; memrs.i1040me.2025 p.10; 36 M.R.S. § 5125"
+note = "Schedule 2 caps non-medical Maine itemized deductions at $36,300 (medical and dental expenses are uncapped), then subjects total to the same Maine AGI phaseout as standard deduction."
+non_medical_cap = "36300"
+phaseout_threshold = { single = "100000", mfs = "100000", hoh = "150000", mfj = "200050", qss = "200050" }
+phaseout_range = { single = "75000", mfs = "75000", hoh = "112500", mfj = "150000", qss = "150000" }
+
+[personal_exemption]
+source = "memrs.ratesched.2025 p.1; memrs.i1040me.2025 pp.4-5 Line 13 and Line 18 Worksheet; memrs.pers_exempt_phaseout.2025 p.1; 36 M.R.S. § 5126-A"
+note = "$5,150 per non-dependent taxpayer (and joint/exempt spouse), phased out linearly over phaseout_range above phaseout_threshold of Maine AGI (Form 1040ME Line 16)."
+amount = "5150"
+phaseout_threshold = { single = "333450", hoh = "366750", mfj = "400100", qss = "400100", mfs = "200050" }
+phaseout_range = { single = "125000", hoh = "125000", mfj = "125000", qss = "125000", mfs = "62500" }
+
+[pension_deduction]
+source = "memrs.i1040me.2025 pp.2, 7; memrs.sch1s.2025 p.2 Worksheet for Pension Income Deduction; 36 M.R.S. § 5122(2)(M-2)"
+note = "TY2025 maximum non-military pension deduction is $48,216 per spouse, reduced by total SS/RRB benefits (taxable or not), and phased out linearly over phaseout_range above federal AGI (Form 1040ME Line 14) threshold."
+max_per_spouse = "48216"
+min_age_early_distribution_exception = 55
+military_retirement_exempt_rate = "100"
+phaseout_threshold = { single = "125000", mfs = "125000", hoh = "187500", mfj = "250000", qss = "250000" }
+phaseout_range = { single = "100000", hoh = "100000", mfj = "100000", qss = "100000", mfs = "50000" }
+
+[dependent_exemption_tax_credit]
+source = "memrs.dep_tax_cr.2025 pp.1-2; memrs.i1040me.2025 pp.2, 9-10; 36 M.R.S. § 5219-SS"
+note = "Refundable for Maine residents: $305 per qualifying child/dependent age 6+ and $610 per qualifying child under age 6, reduced by $20 per $500 (or fraction thereof) of Maine AGI above threshold."
+age_6_and_older = "305"
+under_age_6 = "610"
+phaseout_threshold = { single = "100000", hoh = "125000", mfj = "150000", qss = "150000", mfs = "75000" }
+phaseout_step = "500"
+phaseout_reduction_per_step = "20"
+
+[eitc]
+source = "memrs.eitc.2025 p.1; memrs.i1040me.2025 p.9; 36 M.R.S. § 5219-S"
+note = "Refundable for Maine residents: 25% of federal EIC with qualifying child(ren), 50% of federal EIC with no qualifying child(ren)."
+with_qualifying_child_rate = "25"
+without_qualifying_child_rate = "50"
+
+[conformity]
+source = "memrs.i1040me.2025 pp.1, 6-7; memrs.sch1s.2025 p.1; 36 M.R.S. § 5122"
+irc_conformity_date = "2024-12-31"
+social_security_exempt_rate = "100"
+us_obligations_interest_exempt_rate = "100"
+college_529_limit_per_beneficiary = "1000"
+college_529_agi_limit_single_mfs = "100000"
+college_529_agi_limit_other = "200000"
+
+[use_tax]
+source = "memrs.i1040me.2025 p.5 Line 30"
+rate = "5.5"
+safe_harbor_magi_rate = "0.04"
+
+[payment_thresholds]
+source = "memrs.i1040me.2025 p.5 Lines 34b, 35"
+min_payment = "1"
+min_refund = "1"

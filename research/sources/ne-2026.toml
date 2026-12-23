@@ -1,0 +1,106 @@
+# Nebraska Department of Revenue and Nebraska Legislature sources, tax year 2026.
+
+[[source]]
+id = "nedor.f1040n.2026"
+title = "2026 Nebraska Individual Income Tax Return (Form 1040N)"
+publisher = "NE-DOR"
+url = "https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2026/f_1040n.pdf"
+revision = "2026 (8-417-2026)"
+retrieved = "2026-11-26"
+sha256 = "691ff9ba25574ffa0a55911a8114ba23efbb735f2b96882f730113bcb3cfcece"
+notes = "Official 2026 Form 1040N establishing TY2026 line numbering (Lines 1-65), standard deductions ($8,850 Single/MFS, $17,700 MFJ/QSS, $12,950 HoH), $176 personal exemption credit (Line 18), and Schedule A Line 18 reference (Line 7)."
+
+[[source]]
+id = "nedor.schs.2026"
+title = "2026 Nebraska Schedules I, II, and III (Form 1040N)"
+publisher = "NE-DOR"
+url = "https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2026/f_1040n_schs.pdf"
+revision = "2026 (8-418-2026)"
+retrieved = "2026-11-26"
+sha256 = "eeaec4a4a380a362d45dcd2dc7a51b2d49affdb0dd0ca9149c951f1a27bb133c"
+notes = "Official 2026 Nebraska Schedule I (renumbered Part A Lines 1-15, Part B Lines 16-49, including new OBBBA decoupling Lines 13-14 and 47-48), Schedule II (out-of-scope other-state credit), and Schedule III (partial-year/nonresident, $176 credit)."
+
+[[source]]
+id = "nedor.taxcalc.2026"
+title = "2026 Nebraska Tax Calculation Schedule for Individual Income Tax"
+publisher = "NE-DOR"
+url = "https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2026/2026_tax_calculation_schedule.pdf"
+revision = "2026 (8-460-2026)"
+retrieved = "2026-11-26"
+sha256 = "7e280bed2aa212045b469aa3f392a6ebc5da26f7351878542913eb87d2c3498f"
+notes = "Official 2026 Nebraska Tax Calculation Schedule implementing LB 754 TY2026 rate reduction to 2.46% / 3.51% / 4.55% top rate across all filing statuses."
+
+[[source]]
+id = "nedor.f1040nes.2026"
+title = "2026 Nebraska Individual Estimated Income Tax Payment Vouchers and Instructions (Form 1040N-ES)"
+publisher = "NE-DOR"
+url = "https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2025/f_1040N-ES.pdf"
+revision = "2026 (8-014-2025 Rev. 11-2025)"
+retrieved = "2026-11-26"
+sha256 = "456e8d651addfb9f3056f996d195e0ae428b87a1e84727c8038a208fb6d880d5"
+notes = "Official 2026 Form 1040N-ES confirming TY2026 basic standard deduction ($8,850/$17,700/$12,950), age 65+/blind additional standard deduction ($2,050 single/HoH; $1,700 married/QSS), $176 personal exemption credit, and 4.55% rate schedule."
+
+[[source]]
+id = "nedor.ciren.2026"
+title = "2026 Nebraska Circular EN — Withholding Tax Booklet"
+publisher = "NE-DOR"
+url = "https://revenue.nebraska.gov/sites/default/files/doc/business/Cir_En_2025/2026cir_en_whole.pdf"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "b6a3985ee03873aa1d16c1e9267c6de0acd8598a6e59db6b388dce649c1f3991"
+notes = "Official 2026 Nebraska withholding booklet corroborating TY2026 rate and allowance changes."
+
+[[source]]
+id = "ne-leg.nrs77-2715.2026"
+title = "Neb. Rev. Stat. § 77-2715 — Income tax; rate; federal tax liability cap; refund minimum"
+publisher = "NE-Legislature"
+url = "https://nebraskalegislature.gov/laws/statutes.php?statute=77-2715"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "1841a756829628ab7ba685c00cfec3ff34db6a09a43dfed4ae4f877e6d2e0e41"
+format = "html"
+notes = "Nebraska Revised Statutes § 77-2715 establishing the Line 35 Federal Tax Liability cap when additions < $5,000, 29.6% rate on lump-sum/early distributions, and $2 refund minimum."
+
+[[source]]
+id = "ne-leg.nrs77-2715-03.2026"
+title = "Neb. Rev. Stat. § 77-2715.03 — Individual income tax brackets and rates (LB 754)"
+publisher = "NE-Legislature"
+url = "https://nebraskalegislature.gov/laws/statutes.php?statute=77-2715.03"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "c23607e167c6274fd0f15bf6565258b32ed3ee187e660555f6777a39cbf61446"
+format = "html"
+notes = "Nebraska Revised Statutes § 77-2715.03(2)(b)(ii) & (c)(v) reducing Rate 3 and Rate 4 to 4.55% for TY2026."
+
+[[source]]
+id = "ne-leg.nrs77-2715-07.2026"
+title = "Neb. Rev. Stat. § 77-2715.07 — Income tax credits (10% refundable NE EIC, Child Care, etc.)"
+publisher = "NE-Legislature"
+url = "https://nebraskalegislature.gov/laws/statutes.php?statute=77-2715.07"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "50f57422b44a4b302d5a1874ef511794f32291f0d50aec10be0190a33a63deb8"
+format = "html"
+notes = "Nebraska Revised Statutes § 77-2715.07(2)(e) establishing 10% refundable Nebraska EIC and out-of-scope refundable/nonrefundable credits."
+
+[[source]]
+id = "ne-leg.nrs77-2716.2026"
+title = "Neb. Rev. Stat. § 77-2716 — Adjustments to federal adjusted gross income"
+publisher = "NE-Legislature"
+url = "https://nebraskalegislature.gov/laws/statutes.php?statute=77-2716"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "74dc6b489b001a6766012c3d5f400bf3f684705f7053407b552d55e167e4963a"
+format = "html"
+notes = "Nebraska Revised Statutes § 77-2716 governing U.S. government interest subtraction, non-NE municipal bond addition, state refund deduction, and 100% Social Security exemption."
+
+[[source]]
+id = "ne-leg.nrs77-2716-01.2026"
+title = "Neb. Rev. Stat. § 77-2716.01 — Personal exemptions and standard deduction"
+publisher = "NE-Legislature"
+url = "https://nebraskalegislature.gov/laws/statutes.php?statute=77-2716.01"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "05ff6edfd9c64b14806f9d383283a27565c7dbddfc91be5cb9c95df63417f79b"
+format = "html"
+notes = "Nebraska Revised Statutes § 77-2716.01 governing indexed personal exemption credit, standard deduction (capped at federal standard deduction allowed), and max(NE std, NE itemized excl. SALT)."

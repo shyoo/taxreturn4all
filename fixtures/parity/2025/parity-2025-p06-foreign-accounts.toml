@@ -1,0 +1,43 @@
+[meta]
+id = "parity-2025-p06-foreign-accounts"
+tax_year = 2025
+jurisdictions = ["us"]
+provenance = "synthetic"
+source = "Synthetic parity scenario; FinCEN FBAR instructions (v1.4); Treasury Reporting Rates of Exchange 2025-12-31 (Korea-Won 1443.75); f1040sb and i1040sb (2025) Part III; i8938 (Rev. 11-2021)"
+notes = "Single filer, age 37, U.S. citizen, federal only. One job (W-2) and a U.S. bank account (1099-INT, 640, under the Schedule B interest threshold). Two Korean accounts the taxpayer owns alone, with invented institutions (identity facts): KRW savings 12,000,000 / 1,443.75 = 8,311.69 -> 8,312 and KRW brokerage 3,000,000 -> 2,077.92 -> 2,078; aggregate 10,390 > 10,000, so an FBAR is required. Schedule B is required only because of the foreign accounts: line 7a Yes / Yes, line 7b Korea, line 8 No. Form 8938: 10,390 is under the single last-day threshold, so not required."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1988-04-20"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.foreign.has_accounts" = true
+"us.foreign.taxpayer.is_us_person" = true
+"us.f8938.has_other_assets" = false
+"us.f8938.lives_abroad" = false
+"us.foreign_account.0.owner" = "taxpayer"
+"us.foreign_account.0.interest" = "financial_interest"
+"us.foreign_account.0.account_type" = "bank"
+"us.foreign_account.0.country" = "Korea"
+"us.foreign_account.0.country_code" = "KR"
+"us.foreign_account.0.currency" = "Korea-Won"
+"us.foreign_account.0.max_value" = "12000000"
+"us.foreign_account.1.owner" = "taxpayer"
+"us.foreign_account.1.interest" = "financial_interest"
+"us.foreign_account.1.account_type" = "securities"
+"us.foreign_account.1.country" = "Korea"
+"us.foreign_account.1.country_code" = "KR"
+"us.foreign_account.1.currency" = "Korea-Won"
+"us.foreign_account.1.max_value" = "3000000"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "68000.00", "2" = "7300.00", "3" = "68000.00", "4" = "4216.00", "5" = "68000.00", "6" = "986.00", "15" = "CA", "16" = "68000.00", "17" = "2900.00" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "640.00" }
+

@@ -1,0 +1,322 @@
+form = "it227"
+jurisdiction = "ny"
+year = 2025
+source = "nys.blank.it227.2025"
+pdf = "research/cache/nys.blank.it227.2025.pdf"
+sequence = "227"
+complete = true
+
+# Header
+[[fields]]
+id = "id.taxpayer.name"
+field = "Name"
+kind = "text"
+page = 1
+rect = [36.0, 659.0, 432.0, 671.0]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "SSN"
+kind = "ssn"
+page = 1
+rect = [432.0, 659.0, 576.0, 671.0]
+pii = true
+
+# Part 1 - Voluntary contributions (Lines 1 through 36)
+[[fields]]
+id = "ny.it227.l1"
+field = "Contrbution line 1"
+kind = "money-dollars"
+page = 1
+rect = [198.0, 594.0, 288.0, 604.0]
+pii = false
+
+[[fields]]
+id = "ny.it227.l2"
+field = "Contrbution line 2"
+kind = "money-dollars"
+page = 1
+rect = [198.0, 575.0, 288.0, 585.0]
+pii = false
+
+[[fields]]
+id = "ny.it227.l3"
+field = "Contrbution line 3"
+kind = "money-dollars"
+page = 1
+rect = [198.0, 558.0, 288.0, 568.0]
+pii = false
+
+[[fields]]
+id = "ny.it227.l4"
+field = "Contrbution line 4"
+kind = "money-dollars"
+page = 1
+rect = [198.0, 540.0, 288.0, 550.0]
+pii = false
+
+[[fields]]
+id = "ny.it227.l5"
+field = "Contrbution line 5"
+kind = "money-dollars"
+page = 1
+rect = [198.0, 522.0, 288.0, 532.0]
+pii = false
+
+[[fields]]
+id = "ny.it227.l6"
+field = "Contrbution line 6"
+kind = "money-dollars"
+page = 1
+rect = [198.0, 504.0, 288.0, 514.0]
+pii = false
+
+[[fields]]
+id = "ny.it227.l7"
+field = "Contrbution line 7"
+kind = "money-dollars"
+page = 1
+rect = [198.0, 486.0, 288.0, 496.0]
+pii = false
+
+[[fields]]
+id = "ny.it227.l8"
+field = "Contrbution line 8"
+kind = "money-dollars"
+page = 1
+rect = [198.0, 468.0, 288.0, 478.0]
+pii = false
+
+[[fields]]
+id = "ny.it227.l9"
+field = "Contrbution line 9"
+kind = "money-dollars"
+page = 1
+rect = [198.0, 450.0, 288.0, 460.0]
+pii = false
+
+[[fields]]
+id = "ny.it227.l10"
+field = "Contrbution line 10"
+kind = "money-dollars"
+page = 1
+rect = [198.0, 432.0, 288.0, 442.0]
+pii = false
+
+[[fields]]
+id = "ny.it227.l11"
+field = "Contrbution line 11"
+kind = "money-dollars"
+page = 1
+rect = [198.412, 413.588, 288.412, 423.588]
+pii = false
+
+[[fields]]
+id = "ny.it227.l12"
+field = "Contrbution line 12"
+kind = "money-dollars"
+page = 1
+rect = [198.0, 396.0, 288.0, 406.0]
+pii = false
+
+[[fields]]
+id = "ny.it227.l13"
+field = "Contrbution line 13"
+kind = "money-dollars"
+page = 1
+rect = [198.0, 378.0, 288.0, 388.0]
+pii = false
+
+[[fields]]
+id = "ny.it227.l14"
+field = "Contrbution line 14"
+kind = "money-dollars"
+page = 1
+rect = [198.0, 360.0, 288.0, 370.0]
+pii = false
+
+[[fields]]
+id = "ny.it227.l15"
+field = "Contrbution line 15"
+kind = "money-dollars"
+page = 1
+rect = [198.412, 341.588, 288.412, 351.588]
+pii = false
+
+[[fields]]
+id = "ny.it227.l16"
+field = "Contrbution line 16"
+kind = "money-dollars"
+page = 1
+rect = [198.0, 324.0, 288.0, 334.0]
+pii = false
+
+[[fields]]
+id = "ny.it227.l17"
+field = "Contrbution line 17"
+kind = "money-dollars"
+page = 1
+rect = [198.0, 306.0, 288.0, 316.0]
+pii = false
+
+[[fields]]
+id = "ny.it227.l18"
+field = "Contrbution line 18"
+kind = "money-dollars"
+page = 1
+rect = [198.0, 288.0, 288.0, 298.0]
+pii = false
+
+[[fields]]
+id = "ny.it227.l19"
+field = "Contrbution line 19"
+kind = "money-dollars"
+page = 1
+rect = [198.0, 269.0, 288.0, 279.0]
+pii = false
+
+[[fields]]
+id = "ny.it227.l20"
+field = "Contrbution line 20"
+kind = "money-dollars"
+page = 1
+rect = [198.0, 252.0, 288.0, 262.0]
+pii = false
+
+[[fields]]
+id = "ny.it227.l21"
+field = "Contrbution line 21"
+kind = "money-dollars"
+page = 1
+rect = [198.0, 233.412, 288.0, 243.412]
+pii = false
+
+[[fields]]
+id = "ny.it227.l22"
+field = "Contrbution line 22"
+kind = "money-dollars"
+page = 1
+rect = [198.0, 216.0, 288.0, 226.0]
+pii = false
+
+[[fields]]
+id = "ny.it227.l23"
+field = "Contrbution line 23"
+kind = "money-dollars"
+page = 1
+rect = [198.0, 197.0, 288.0, 207.0]
+pii = false
+
+[[fields]]
+id = "ny.it227.l24"
+field = "Contrbution line 24"
+kind = "money-dollars"
+page = 1
+rect = [198.0, 168.0, 288.0, 178.0]
+pii = false
+
+[[fields]]
+id = "ny.it227.l25"
+field = "Contrbution line 25"
+kind = "money-dollars"
+page = 1
+rect = [198.0, 150.0, 288.0, 160.0]
+pii = false
+
+[[fields]]
+id = "ny.it227.l26"
+field = "Contrbution line 26"
+kind = "money-dollars"
+page = 1
+rect = [474.0, 582.0, 564.0, 592.0]
+pii = false
+
+[[fields]]
+id = "ny.it227.l27"
+field = "Contrbution line 27"
+kind = "money-dollars"
+page = 1
+rect = [473.59, 552.0, 563.59, 562.0]
+pii = false
+
+[[fields]]
+id = "ny.it227.l28"
+field = "Contrbution line 28"
+kind = "money-dollars"
+page = 1
+rect = [474.0, 509.848, 564.0, 519.848]
+pii = false
+
+[[fields]]
+id = "ny.it227.l29"
+field = "Contrbution line 29"
+kind = "money-dollars"
+page = 1
+rect = [474.0, 478.848, 564.0, 488.848]
+pii = false
+
+[[fields]]
+id = "ny.it227.l30"
+field = "Contrbution line 30"
+kind = "money-dollars"
+page = 1
+rect = [474.0, 443.848, 564.0, 453.848]
+pii = false
+
+[[fields]]
+id = "ny.it227.l31"
+field = "Contrbution line 31"
+kind = "money-dollars"
+page = 1
+rect = [474.0, 407.601, 564.0, 417.601]
+pii = false
+
+[[fields]]
+id = "ny.it227.l32"
+field = "Contrbution line 32"
+kind = "money-dollars"
+page = 1
+rect = [474.0, 371.299, 564.0, 381.299]
+pii = false
+
+[[fields]]
+id = "ny.it227.l33"
+field = "Contrbution line 33"
+kind = "money-dollars"
+page = 1
+rect = [474.0, 341.003, 564.0, 351.003]
+pii = false
+
+[[fields]]
+id = "ny.it227.l34"
+field = "Contrbution line 34"
+kind = "money-dollars"
+page = 1
+rect = [474.0, 305.47, 564.0, 315.47]
+pii = false
+
+[[fields]]
+id = "ny.it227.l35"
+field = "Contrbution line 35"
+kind = "money-dollars"
+page = 1
+rect = [474.0, 282.0, 564.0, 292.0]
+pii = false
+
+[[fields]]
+id = "ny.it227.l36"
+field = "Contrbution line 36"
+kind = "money-dollars"
+page = 1
+rect = [474.0, 258.0, 564.0, 268.0]
+pii = false
+
+# Part 2 - Total voluntary contributions (Line 1)
+[[fields]]
+id = "ny.it227.p2.l1"
+field = "Line1"
+kind = "money-dollars"
+page = 1
+rect = [450.0, 71.9999, 564.0, 81.9999]
+pii = false

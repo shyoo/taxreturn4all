@@ -1,0 +1,56 @@
+# Federal Phase-4 Parameters — Tax Year 2026
+# Every constant cites primary IRS / statutory sources registered in research/sources/*.toml.
+
+[home_office_simplified]
+source = "irs.rp-13-13.2013 §§ 4.01, 4.08; irs.f1040sc.2026, Line 30; irs.dft.i1040sc.2026, pp. 11-13"
+rate_per_sqft = "5"
+max_sqft = 300
+months_per_year = 12
+min_days_in_month = 15
+
+[f8829]
+source = "irs.f8829.2026, Lines 1-44; irs.dft.i8829.2026, pp. 1-7; congress.pl119-21.2025 §§ 70108, 70120; irs.p946.2025, Table A-7a"
+hours_per_day = 24
+days_in_year = 365
+hours_in_year = 8760
+prior_year_39yr_rate = "0.02564"
+earliest_39yr_macrs_date = "1993-05-13"
+macrs_39yr_y1_rates = ["0.02461", "0.02247", "0.02033", "0.01819", "0.01605", "0.01391", "0.01177", "0.00963", "0.00749", "0.00535", "0.00321", "0.00107"]
+iteration_tolerance = "1"
+max_iterations = 20
+
+[schh]
+source = "irs.dft.f1040sh.2026, pp. 1-2; irs.dft.i1040sh.2026, pp. 1-10; irs.p926.2026, pp. 1-9; irs.p15.2026, p. 2; irs.dft.f1040s2.2026, Line 17a"
+cash_wage_threshold = "3000"
+ss_wage_base = "184500"
+ss_rate = "0.124"
+medicare_rate = "0.029"
+addl_medicare_threshold = "200000"
+addl_medicare_rate = "0.009"
+futa_quarterly_threshold = "1000"
+futa_wage_base = "7000"
+futa_gross_rate = "0.060"
+futa_max_credit_rate = "0.054"
+futa_net_rate = "0.006"
+transit_parking_monthly_limit = "340"
+credit_reduction_states = ["CA"]
+ca_credit_reduction_rate = "0.015"
+suta_timely_due_date = "2027-04-15"
+household_child_under_age = 21
+household_minor_under_age = 18
+
+[f5695]
+source = "irs.dft.f5695.2026, Lines 1-4; irs.dft.i5695.2026, p. 1; congress.pl119-21.2025 §§ 70505-70506, p. 181; congress.usc26.2026 §§ 25C, 25D(c),(h); irs.dft.f1040s3.2026, Lines 5a-5b"
+sec25c_termination_date = "2025-12-31"
+sec25d_termination_date = "2025-12-31"
+
+[sch_ai]
+source = "irs.dft.f2210.2026, p. 3; irs.p505.2026, pp. 27, 30, 33-43; irs.i2210.2025, pp. 8-10; irs.rp-25-32.2025 § 4.01"
+period_months = [3, 5, 8, 12]
+annualization_factors_num = [4, 12, 12, 1]
+annualization_factors_den = [1, 5, 8, 1]
+applicable_pcts = ["0.225", "0.45", "0.675", "0.90"]
+ss_limits = ["46125", "76875", "123000", "184500"]
+se_ss_rates = ["0.496", "0.2976", "0.186", "0.124"]
+se_medicare_rates = ["0.116", "0.0696", "0.0435", "0.029"]
+regular_installment_pct = "0.25"

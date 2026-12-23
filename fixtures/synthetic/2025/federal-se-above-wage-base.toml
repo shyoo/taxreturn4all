@@ -1,0 +1,34 @@
+[meta]
+id = "federal-se-above-wage-base"
+tax_year = 2025
+jurisdictions = ["us"]
+provenance = "synthetic"
+source = "IRS Form 1040, Schedule C, Schedule SE, Form 8959, Form 8995 instructions (2025)"
+notes = "Schedule C gross $240,000 minus other expenses $20,000 = $220,000 net profit. Schedule SE: $220,000 * 0.9235 = $203,170 net earnings, which exceeds the $176,100 SS wage base. SS tax is capped at $176,100 * 12.4% = $21,836; Medicare tax is $203,170 * 2.9% = $5,892; total SE tax $27,728 (Sch 2 line 4); 50% deduction $13,864 (Sch 1 line 15). Form 8959 Additional Medicare Tax on ($203,170 - $200,000) * 0.9% = $29 (Sch 2 line 8 / line 21 = $27,757). AGI = $220,000 - $13,864 = $206,136. Standard deduction $15,750. Taxable income before QBI = $190,386 (under $197,300 Form 8995 threshold). QBI = $206,136; 20% = $41,227; limited by 20% * $190,386 = $38,077 deduction. Taxable income = $190,386 - $38,077 = $152,309. Regular tax = $29,401. Total tax = $29,401 + $27,757 = $57,158."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1980-06-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.schc.0.gross_receipts" = "240000.00"
+"us.schc.0.other_expenses" = "20000.00"
+
+[expected]
+"us.schc.0.l31" = "220000"
+"us.schc.l31" = "220000"
+"us.schse.taxpayer.l4c" = "203170"
+"us.schse.taxpayer.l10" = "21836"
+"us.schse.taxpayer.l11" = "5892"
+"us.schse.taxpayer.l12" = "27728"
+"us.sch1.l15" = "13864"
+"us.f8959.l18" = "29"
+"us.sch2.l4" = "27728"
+"us.f1040.l11a" = "206136"
+"us.f1040.l12e" = "15750"
+"us.f8995.l15" = "38077"
+"us.f1040.l13a" = "38077"
+"us.f1040.l15" = "152309"
+"us.f1040.l16" = "29401"
+"us.f1040.l24" = "57158"

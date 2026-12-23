@@ -1,0 +1,60 @@
+[meta]
+id = "il-senior-retirement-exclusion"
+tax_year = 2025
+jurisdictions = ["us", "il"]
+provenance = "synthetic"
+source = "ildor.il1040.2025 Lines 5, 10b, 12; ildor.il1040i.2025 pp.7-8; ildor.pub120.2025 pp.2-3; IRS Pub 915 (2025)"
+notes = "Single senior (age 67, DOB 1958-05-15) with $30,000 qualified 401(k)/pension ($200 IL withholding), $10,000 IRA distribution, $20,000 Social Security, and $10,000 bank interest. Federal provisional income = 50,000 + 10,000 = 60,000 -> taxable SS = min(4,500 + 0.85*(60,000 - 34,000), 0.85*20,000) = $17,000; federal AGI = $67,000. Illinois Line 5 subtracts all federally taxed retirement and SS ($10,000 + $30,000 + $17,000 = $57,000) -> IL base income = $10,000. Exemptions: Line 10a = $2,850; Line 10b (age 65+) = $1,000; Line 10 = $3,850. Net income = $6,150. Tax = round(6,150 * 4.95%) = round(304.425) = $304. Withholding $200 -> amount owed $104."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1958-05-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.ira.taxpayer.prior_basis" = "0.00"
+"us.ira.taxpayer.year_end_value" = "0.00"
+"il.residency" = "full_year_resident"
+"il.estimated_payments" = "0.00"
+"il.other_state_credit_claimed" = false
+"il.use_tax.method" = "none"
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "30000.00", "2a" = "30000.00", "7" = "7", "7.ira_sep_simple" = "false", "15" = "IL", "14" = "200.00" }
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "10000.00", "2a" = "10000.00", "7" = "7", "7.ira_sep_simple" = "true" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "10000.00" }
+
+[[documents]]
+kind = "ssa-1099"
+owner = "taxpayer"
+boxes = { "5" = "20000.00", "6" = "0.00" }
+
+[expected]
+"us.f1040.l4b" = "10000"
+"us.f1040.l5b" = "30000"
+"us.f1040.l6b" = "17000"
+"us.f1040.l11a" = "67000"
+"il.il1040.l1" = "67000"
+"il.il1040.l5" = "57000"
+"il.il1040.l8" = "57000"
+"il.il1040.l9" = "10000"
+"il.il1040.l10a" = "2850"
+"il.il1040.l10b" = "1000"
+"il.il1040.l10" = "3850"
+"il.il1040.l11" = "6150"
+"il.il1040.l12" = "304"
+"il.il1040.l23" = "304"
+"il.il1040.l24" = "304"
+"il.il1040.l25" = "200"
+"il.il1040.l33" = "104"
+"il.il1040.l41" = "104"

@@ -1,0 +1,37 @@
+[meta]
+id = "ca-caleitc-young-child"
+tax_year = 2025
+jurisdictions = ["us", "ca"]
+provenance = "synthetic"
+source = "FTB 540 Booklet (2025) pp.11-16,25-26,69-75; Schedule CA instructions; federal i1040gi (2025)"
+notes = "Federal and CA AGI 10,000; standard 5,706 yields CA taxable 4,294. Personal plus one dependent exemption is 628, exceeding table tax, so regular income tax is zero. Qualifying child under age 6; full Young Child Tax Credit 1,189 because earned income is below 27,425; CalEITC published 3514 p.24 row 9,951 through 10,000 with one child is 1,162. Refund = withholding 1,000 + CalEITC 1,162 + YCTC 1,189 = 3,351."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1980-06-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ca.residency" = "full_year_resident"
+"ca.health_coverage.full_year" = true
+"ca.use_tax.method" = "none"
+"ca.dependents.count" = 1
+"ca.ftb3514.eligibility_confirmed" = true
+"ca.ftb3514.investment_income" = "0.00"
+"ca.ftb3514.qualifying_children_count" = 1
+"ca.ftb3514.young_child_qualifies" = true
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "10000.00", "15" = "CA", "16" = "10000.00", "17" = "1000.00" }
+
+[expected]
+"us.f1040.l11a" = "10000"
+"ca.f540.l17" = "10000"
+"ca.f540.l19" = "4294"
+"ca.f540.l48" = "0"
+"ca.f540.l76" = "1189"
+"ca.f540.l75" = "1162"
+"ca.f540.l78" = "3351"
+"ca.f540.l115" = "3351"

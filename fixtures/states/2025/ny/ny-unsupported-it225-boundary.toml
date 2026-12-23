@@ -1,0 +1,39 @@
+[meta]
+id = "ny-unsupported-it225-boundary"
+tax_year = 2025
+jurisdictions = ["us", "ny"]
+provenance = "synthetic"
+source = "nys.it201i.2025 p.8; nys.it225i.2025"
+notes = "Boundary test: Single full-year NY resident reporting a direct Form IT-201 Line 23 lump-sum Form IT-225 addition (ny.other_additions_it225 = $500) instead of itemized IT-225 schedule codes, triggering an explicit Unsupported diagnostic on ny.other_additions_it225."
+expected_unsupported = ["ny.other_additions_it225"]
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1992-01-14"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.taxpayer.can_be_claimed_as_dependent" = false
+"us.eic.opt_out" = true
+"ny.filing_status" = "single"
+"ny.residency" = "full_year_resident"
+"ny.county" = "Erie"
+"ny.school_district.name" = "Buffalo City School District"
+"ny.school_district.code" = "076"
+"ny.deduction_choice" = "standard"
+"ny.foreign_financial_account" = false
+"ny.nyc.living_quarters" = false
+"ny.yonkers.living_quarters" = false
+"ny.sales_use_tax" = "0.00"
+"ny.other_additions_it225" = "500.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "50000.00", "2" = "4200.00", "15" = "NY", "16" = "50000.00", "17" = "2200.00" }
+
+[expected]
+"us.f1040.l11a" = "50000"
+"ny.it201.l19" = "50000"
+"ny.it201.l23" = "500"
+"ny.it201.l24" = "50500"
+"ny.it201.l33" = "50500"

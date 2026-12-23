@@ -1,0 +1,33 @@
+# New York State Form IT-2105.9 Part 3 Regular Method statutory parameters for TY2025.
+# Zero floats: all rates and factors are parsed via exact integer/decimal rationals (t4a_money::Rate).
+
+[regular]
+source = "nys.it2105-9i.2025 pp. 1, 3-4; nys.blank.it2105-9.2025 pp. 1-2"
+note = "Statutory 9.5% interest rate across 2025-2026 rate periods with 365-day denominator and two-step 4-dec / 5-dec truncation."
+installment_fraction = "1/4"
+due_dates = ["2025-04-15", "2025-06-15", "2025-09-15", "2026-01-15"]
+june_sunday_grace_date = "2025-06-16"
+return_due_date = "2026-04-15"
+early_return_cutoff = "2026-01-31"
+year_boundary_end_2025 = "2025-12-31"
+denominator_days = 365
+
+rate_periods = [
+    { start = "2025-04-15", end = "2025-06-30", rate_pct = "9.5" },
+    { start = "2025-07-01", end = "2025-09-30", rate_pct = "9.5" },
+    { start = "2025-10-01", end = "2025-12-31", rate_pct = "9.5" },
+    { start = "2026-01-01", end = "2026-04-15", rate_pct = "9.5" },
+]
+
+# Printed full-period factors on Form IT-2105.9 (2025) Page 2 Lines 31, 33, 35, 37
+period1_days = 61
+period1_factor = "0.01587"
+period2_days = 92
+period2_factor = "0.02394"
+period3_2025_days = 107
+period3_2025_factor = "0.02784"
+period3_2026_days = 15
+period3_2026_factor = "0.00389"
+period3_total_factor = "0.03173"
+period4_days = 90
+period4_factor = "0.02341"

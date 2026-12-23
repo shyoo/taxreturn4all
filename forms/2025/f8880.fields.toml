@@ -1,0 +1,191 @@
+form = "f8880"
+jurisdiction = "us"
+year = 2025
+source = "irs.blank.f8880.2025"
+pdf = "forms/official/2025/f8880.pdf"
+sequence = "54"
+complete = true
+
+[[fields]]
+id = "id.taxpayer.name"
+field = "topmostSubform[0].Page1[0].f1_1[0]"
+kind = "text"
+page = 1
+rect = [36.0, 683.968, 460.05, 697.969]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "topmostSubform[0].Page1[0].f1_2[0]"
+kind = "ssn"
+page = 1
+rect = [460.8, 683.968, 576.0, 697.969]
+pii = true
+
+[[fields]]
+id = "us.f8880.l1.a"
+field = "topmostSubform[0].Page1[0].Table_Ln1-6[0].BodyRow1[0].f1_3[0]"
+kind = "money-dollars"
+page = 1
+rect = [432.0, 587.967, 503.25, 599.968]
+pii = false
+
+[[fields]]
+id = "us.f8880.l1.b"
+field = "topmostSubform[0].Page1[0].Table_Ln1-6[0].BodyRow1[0].f1_4[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 587.967, 576.0, 599.968]
+pii = false
+
+[[fields]]
+id = "us.f8880.l2.a"
+field = "topmostSubform[0].Page1[0].Table_Ln1-6[0].BodyRow2[0].f1_5[0]"
+kind = "money-dollars"
+page = 1
+rect = [432.0, 563.966, 503.25, 575.967]
+pii = false
+
+[[fields]]
+id = "us.f8880.l2.b"
+field = "topmostSubform[0].Page1[0].Table_Ln1-6[0].BodyRow2[0].f1_6[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 563.966, 576.0, 575.967]
+pii = false
+
+[[fields]]
+id = "us.f8880.l3.a"
+field = "topmostSubform[0].Page1[0].Table_Ln1-6[0].BodyRow3[0].f1_7[0]"
+kind = "money-dollars"
+page = 1
+rect = [432.0, 551.967, 503.25, 563.966]
+pii = false
+
+[[fields]]
+id = "us.f8880.l3.b"
+field = "topmostSubform[0].Page1[0].Table_Ln1-6[0].BodyRow3[0].f1_8[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 551.967, 576.0, 563.966]
+pii = false
+
+[[fields]]
+id = "us.f8880.l4.a"
+field = "topmostSubform[0].Page1[0].Table_Ln1-6[0].BodyRow4[0].f1_9[0]"
+kind = "money-dollars"
+page = 1
+rect = [432.0, 515.967, 503.25, 527.967]
+pii = false
+
+[[fields]]
+id = "us.f8880.l4.b"
+field = "topmostSubform[0].Page1[0].Table_Ln1-6[0].BodyRow4[0].f1_10[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 515.967, 576.0, 527.967]
+pii = false
+
+[[fields]]
+id = "us.f8880.l5.a"
+field = "topmostSubform[0].Page1[0].Table_Ln1-6[0].BodyRow5[0].f1_11[0]"
+kind = "money-dollars"
+page = 1
+rect = [432.0, 503.968, 503.25, 515.967]
+pii = false
+
+[[fields]]
+id = "us.f8880.l5.b"
+field = "topmostSubform[0].Page1[0].Table_Ln1-6[0].BodyRow5[0].f1_12[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 503.968, 576.0, 515.967]
+pii = false
+
+[[fields]]
+id = "us.f8880.l6.a"
+field = "topmostSubform[0].Page1[0].Table_Ln1-6[0].BodyRow6[0].f1_13[0]"
+kind = "money-dollars"
+page = 1
+rect = [432.0, 491.969, 503.25, 503.968]
+pii = false
+
+[[fields]]
+id = "us.f8880.l6.b"
+field = "topmostSubform[0].Page1[0].Table_Ln1-6[0].BodyRow6[0].f1_14[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 491.969, 576.0, 503.968]
+pii = false
+
+[[fields]]
+id = "us.f8880.l7"
+field = "topmostSubform[0].Page1[0].f1_15[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 479.97, 576.0, 491.969]
+pii = false
+
+[[fields]]
+id = "us.f8880.l8"
+field = "topmostSubform[0].Page1[0].f1_16[0]"
+kind = "money-dollars"
+page = 1
+rect = [410.4, 467.968, 481.65, 479.967]
+pii = false
+
+[[fields]]
+id = "us.f8880.l9"
+field = "topmostSubform[0].Page1[0].f1_17[0]"
+kind = "text"
+page = 1
+rect = [554.4, 359.968, 576.0, 371.967]
+pii = false
+
+[[fields]]
+id = "us.f8880.l10"
+field = "topmostSubform[0].Page1[0].f1_18[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 251.968, 576.0, 263.967]
+pii = false
+
+[[fields]]
+id = "us.f8880.l11"
+field = "topmostSubform[0].Page1[0].f1_19[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 239.969, 576.0, 251.968]
+pii = false
+
+[[fields]]
+id = "us.f8880.l14"
+field = "topmostSubform[0].Page1[0].f1_20[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 215.968, 576.0, 227.967]
+pii = false
+
+[[fields]]
+id = "us.f8880.l11.ws1"
+field = "topmostSubform[0].Page2[0].Col2[0].Pg2Worksheet[0].f2_1[0]"
+kind = "money-dollars"
+page = 2
+rect = [518.4, 138.971, 576.0, 150.97]
+pii = false
+
+[[fields]]
+id = "us.f8880.l11.ws2"
+field = "topmostSubform[0].Page2[0].Col2[0].Pg2Worksheet[0].f2_2[0]"
+kind = "money-dollars"
+page = 2
+rect = [518.4, 112.969, 576.0, 124.968]
+pii = false
+
+[[fields]]
+id = "us.f8880.l11.ws3"
+field = "topmostSubform[0].Page2[0].Col2[0].Pg2Worksheet[0].f2_3[0]"
+kind = "money-dollars"
+page = 2
+rect = [518.4, 76.969, 576.0, 88.968]
+pii = false

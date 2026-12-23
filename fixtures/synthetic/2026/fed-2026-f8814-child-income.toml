@@ -1,0 +1,36 @@
+[meta]
+id = "fed-2026-f8814-child-income"
+tax_year = 2026
+jurisdictions = ["us"]
+provenance = "synthetic"
+source = "research/specs/2026/us/phase6-forms.md Section 3.4; irs.dft.f8814.2026; irs.dft.i8814.2026 pp. 4-5; irs.rp-25-32.2025 § 4.02"
+notes = "MFJ parents electing Form 8814 for 1 child ($2,190 qualified dividends + $610 capital gain distributions = $2,800 gross): $78 qualified dividends (1040 lines 3a/3b), $22 CGD (1040 line 7a), and $135 Form 8814 tax added to Form 1040 line 16."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1982-01-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.dob" = "1984-02-20"
+"us.spouse.ssn_valid_for_employment" = true
+"us.f8814.child.0.elected" = true
+"us.f8814.child.0.l2a" = "2190.00"
+"us.f8814.child.0.l2b" = "2190.00"
+"us.f8814.child.0.l3" = "610.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "100000.00", "2" = "10000.00" }
+
+[expected]
+"us.f8814.child.0.l4" = "2800"
+"us.f8814.child.0.l6" = "100"
+"us.f8814.total_l9" = "78"
+"us.f8814.total_l10" = "22"
+"us.f8814.total_l12" = "0"
+"us.f8814.total_l15" = "135"
+"us.f1040.l3a" = "78"
+"us.f1040.l3b" = "78"
+"us.f1040.l7a" = "22"
+"us.f1040.l11b" = "100100"

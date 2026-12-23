@@ -1,0 +1,89 @@
+# Arizona parameters for tax year 2026 (returns filed in 2027).
+#
+# Every group carries `source`: citations into documents registered in
+# research/sources/az-2026.toml (and baseline 2025 Form 140 structural references).
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("2.5" = 2.5%).
+# Filing-status keys: single | mfj | mfs | hoh | qss.
+
+[tax_rate]
+source = "AZ Form 140ES (2026) (azdor.f140es.2026); A.R.S. § 43-1011 (azleg.ars43_1011.2026)"
+note = "Flat individual income tax rate on Arizona taxable income."
+flat_rate = "2.5"
+
+[flat_tax]
+source = "AZ Form 140ES (2026) (azdor.f140es.2026); A.R.S. § 43-1011 (azleg.ars43_1011.2026)"
+rate = "2.5"
+over = "0"
+
+[standard_deduction]
+source = "A.R.S. § 43-1041(A),(H),(I)(2) (azleg.ars43_1041.2026); H.B. 4168 § 16 (azleg.hb4168.2026); Rev. Proc. 2025-32 § 4.14 (irs.rp-25-32.2025)"
+note = "TY2026 standard deduction indexed under IRC § 63 ($16,100 / $24,150 / $32,200). Charitable increase under A.R.S. § 43-1041(I)(2) is 100% capped at $1,000 (Single/MFS) or $2,000 (MFJ); HOH/QSS with charitable gifts > $0 is guarded Unsupported pending 2026 Form 140."
+single = "16100"
+mfj = "32200"
+mfs = "16100"
+hoh = "24150"
+qss = "24150"
+charitable_increase_rate = "100"
+charitable_cap_single_mfs = "1000"
+charitable_cap_mfj = "2000"
+
+[itemized_deductions]
+source = "A.R.S. § 43-1042(D) (azleg.ars43_1042.2026); H.B. 4168 § 17 (azleg.hb4168.2026)"
+note = "H.B. 4168 caps AZ itemized SALT deduction at $10,000 for TY2026+, diverging from federal $40,000 cap; guarded Unsupported when us.scha.l5d > $10,000."
+salt_cap = "10000"
+
+[exemptions]
+source = "A.R.S. § 43-1023 (azleg.ars43_1023.2026); AZ Form 140 Instructions (2025) pp.6, 20-21 (+1 yr)"
+note = "Age 65+ (dob <= 1962-01-01, i.e., born before 1962-01-02) and Blind exemptions apply per qualifying individual; Other and Parent/Grandparent exemptions are outside Tier 1."
+age_65_born_before = "1962-01-02"
+age_65 = "2100"
+blind = "1500"
+other = "2300"
+parent_grandparent = "10000"
+
+[subtractions]
+source = "A.R.S. § 43-1022 (azleg.ars43_1022.2026); AZ Form 140 Instructions (2025) pp.13-16 baseline"
+note = "25% post-2011 LTCG subtraction, $2,500 per taxpayer public pension exclusion, 529/ABLE per-beneficiary caps. New A.R.S. § 43-1022(31)-(35) subtractions (tips, overtime, senior deduction, etc.) are guarded Unsupported pending 2026 Form 140."
+post_2011_ltcg_rate = "25"
+public_pension_max_per_taxpayer = "2500"
+college_529_limit_single = "2000"
+college_529_limit_mfj = "4000"
+able_limit_single = "2000"
+able_limit_mfj = "4000"
+
+[dependent_tax_credit]
+source = "A.R.S. § 43-1073.01 (azleg.ars43_1073_01.2026); H.B. 4168 § 18 pp.31-32 (azleg.hb4168.2026)"
+note = "Nonrefundable credit: raised by H.B. 4168 to $125 per dependent under age 17; $25 per dependent age 17+, phased out by 5% per $1,000 of Federal AGI above $200,000 ($400,000 MFJ)."
+under_17 = "125"
+age_17_and_over = "25"
+phaseout_threshold = { single = "200000", mfj = "400000", mfs = "200000", hoh = "200000", qss = "200000" }
+phaseout_step = "1000"
+phaseout_max_excess = "19000"
+phaseout_reduction_rate_per_step = "5"
+
+[family_income_tax_credit]
+source = "A.R.S. § 43-1073 (azleg.ars43_1073.2026); AZ Form 140 Instructions (2025) pp.22-23 baseline"
+note = "Nonrefundable credit of $40 per household member (taxpayer + spouse if MFJ + dependents), capped at $240 (MFJ/HOH) or $120 (Single/MFS) if AZ AGI + exemptions + SBI <= threshold."
+per_person = "40"
+max_credit = { single = "120", mfs = "120", mfj = "240", hoh = "240", qss = "240" }
+single_mfs_max_income = "10000"
+mfj_max_income_by_dependents = [
+    { max_dependents = 1, income = "20000" },
+    { max_dependents = 2, income = "23600" },
+    { max_dependents = 3, income = "27300" },
+    { max_dependents = 999, income = "31000" },
+]
+hoh_max_income_by_dependents = [
+    { max_dependents = 1, income = "20000" },
+    { max_dependents = 2, income = "20135" },
+    { max_dependents = 3, income = "23800" },
+    { max_dependents = 4, income = "25200" },
+    { max_dependents = 999, income = "26575" },
+]
+
+[increased_excise_tax_credit]
+source = "A.R.S. § 43-1072.01 (azleg.ars43_1072_01.2026); AZ Form 140 Instructions (2025) pp.25-26 baseline"
+note = "Refundable $25 per person (max $100 per household) if Federal AGI <= $25,000 (MFJ/HOH) or <= $12,500 (Single/MFS), valid employment SSN, not claimed as dependent, and not incarcerated >= 60 days."
+per_person = "25"
+max_credit = "100"
+agi_limit = { single = "12500", mfs = "12500", mfj = "25000", hoh = "25000", qss = "25000" }

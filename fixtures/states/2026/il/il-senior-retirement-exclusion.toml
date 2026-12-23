@@ -1,0 +1,56 @@
+[meta]
+id = "il-senior-retirement-exclusion"
+tax_year = 2026
+jurisdictions = ["us", "il"]
+provenance = "synthetic"
+source = "ildor.il1040.2025; ildor.ca2125.2026; ildor.pub120.2025; research/specs/2026/il/resident.md"
+notes = "Single senior (DOB 1958-05-15, before 1962-01-01) with $30,000 pension ($200 IL withheld), $10,000 IRA, $20,000 Social Security ($17,000 Fed taxable), and $10,000 bank interest. Fed AGI $67,000; IL Line 5 subtraction $57,000 -> base income $10,000. Exemptions: Line 10a $2,925 + Line 10b $1,000 = $3,925 -> net income $6,075 * 4.95% = $300.71 -> $301; owed $101."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1958-05-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.1099-r.1.ira_sep_simple" = true
+"il.residency" = "full_year_resident"
+"il.estimated_payments" = "0.00"
+"il.other_state_credit_claimed" = false
+"il.use_tax.method" = "none"
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "30000.00", "2a" = "30000.00", "7" = "7", "15" = "IL", "14" = "200.00" }
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "10000.00", "2a" = "10000.00", "7" = "7" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "10000.00" }
+
+[[documents]]
+kind = "ssa-1099"
+owner = "taxpayer"
+boxes = { "5" = "20000.00", "6" = "0.00" }
+
+[expected]
+"us.f1040.l4b" = "10000"
+"us.f1040.l5b" = "30000"
+"us.f1040.l6b" = "17000"
+"us.f1040.l11a" = "67000"
+"il.il1040.l5" = "57000"
+"il.il1040.l9" = "10000"
+"il.il1040.l10a" = "2925"
+"il.il1040.l10b" = "1000"
+"il.il1040.l10" = "3925"
+"il.il1040.l11" = "6075"
+"il.il1040.l12" = "301"
+"il.il1040.l25" = "200"
+"il.summary.agi" = "10000"
+"il.summary.total_tax" = "301"
+"il.summary.refund_or_owed" = "-101"

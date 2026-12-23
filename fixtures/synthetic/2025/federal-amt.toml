@@ -1,0 +1,32 @@
+[meta]
+id = "federal-amt"
+tax_year = 2025
+jurisdictions = ["us"]
+provenance = "synthetic"
+source = "IRS i1040gi (2025), Tax Table pp.68-79 and cited form worksheets"
+notes = "300,000-15,750=284,250 taxable; regular tax 284,250*35%-30,452.75=69,034.75 ->69,035. AMTI: taxable 284,250+standard addback 15,750+ISO spread 200,000=500,000. Less exemption 88,100=411,900. AMT tax=411,900*28%-4,782=110,550. AMT=41,515; Additional Medicare 900; total=111,450."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1980-06-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.amt.iso_spread" = "200000.00"
+"us.w2.0.box5" = "300000.00"
+"us.w2.0.box6" = "5250.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "300000.00" }
+
+[expected]
+"us.f1040.l16" = "69035"
+"us.f6251.l4" = "500000"
+"us.f6251.l5" = "88100"
+"us.f6251.l6" = "411900"
+"us.f6251.l7" = "110550"
+"us.f6251.l11" = "41515"
+"us.f6251.must_file" = "true"
+"us.f1040.l24" = "111450"

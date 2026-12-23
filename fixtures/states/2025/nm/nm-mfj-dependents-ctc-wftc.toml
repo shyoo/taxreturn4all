@@ -1,0 +1,78 @@
+[meta]
+id = "nm-mfj-dependents-ctc-wftc"
+tax_year = 2025
+jurisdictions = ["us", "nm"]
+provenance = "synthetic"
+source = "nm-trd.pit1.2025; nm-trd.pit1-ins.2025 pp.PIT-1-25 to 29; nm-trd.pit-rc-ins.2025 pp.RC-10 to 11; IRS i1040gi (2025)"
+notes = "MFJ full-year New Mexico residents with $45,030 combined W-2 wages ($500 NM withholding) and 2 qualifying children (ages 12 and 6). PIT-1 Line 5 = 4 exemptions. Line 12 = $31,500 federal std deduction. Line 13 Deduction for Certain Dependents = (2 - 1) * $4,000 = $4,000. Line 14 Low/Middle-Income Exemption = (2,500 - (45,030 - 30,000)*0.10) * 4 = 997 * 4 = $3,988. Taxable income = 45,030 - 31,500 - 4,000 - 3,988 = $5,542 -> Tax = round(5,542 * 1.5%) = $83 (matches Tax Rate Table row 5,500-5,600). Refundable credits: NM Child Tax Credit (PIT-RC Line 25, $25,001-$50,000 tier = $424/child) = 2 * $424 = $848 -> PIT-1 Line 24; Working Families Tax Credit (Line 25) = round(25% * $4,087 fed EIC) = $1,022. Total payments & credits = 848 + 1,022 + 500 = $2,370 -> $2,287 refund."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1986-03-10"
+"us.spouse.dob" = "1987-09-22"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.ssn_valid_for_employment" = true
+"us.taxpayer.ssn_valid_for_eic" = true
+"us.spouse.ssn_valid_for_eic" = true
+"us.eic.prior_disallowance" = "none"
+"us.person.0.relationship" = "son"
+"us.person.0.dob" = "2013-04-05"
+"us.person.0.citizenship" = "us_citizen"
+"us.person.0.ssn_valid_for_employment" = true
+"us.person.0.ssn_valid_for_eic" = true
+"us.person.0.has_valid_tin" = true
+"us.person.0.months_lived_with_taxpayer" = 12
+"us.person.0.eic_home_in_us_confirmed" = true
+"us.person.0.gross_income" = "0.00"
+"us.person.0.taxpayer_provided_over_half_support" = true
+"us.person.1.relationship" = "daughter"
+"us.person.1.dob" = "2019-11-12"
+"us.person.1.citizenship" = "us_citizen"
+"us.person.1.ssn_valid_for_employment" = true
+"us.person.1.ssn_valid_for_eic" = true
+"us.person.1.has_valid_tin" = true
+"us.person.1.months_lived_with_taxpayer" = 12
+"us.person.1.eic_home_in_us_confirmed" = true
+"us.person.1.gross_income" = "0.00"
+"us.person.1.taxpayer_provided_over_half_support" = true
+"nm.residency" = "full_year_resident"
+"nm.estimated_payments" = "0.00"
+"nm.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "27030.00", "2" = "800.00", "15" = "NM", "16" = "27030.00", "17" = "300.00" }
+
+[[documents]]
+kind = "w2"
+owner = "spouse"
+boxes = { "1" = "18000.00", "2" = "400.00", "15" = "NM", "16" = "18000.00", "17" = "200.00" }
+
+[expected]
+"us.f1040.l11a" = "45030"
+"us.f1040.l12e" = "31500"
+"us.f1040.l15" = "13530"
+"us.f1040.l27a" = "4087"
+"nm.pit1.l5" = "4"
+"nm.pit1.l9" = "45030"
+"nm.pit1.l12" = "31500"
+"nm.pit1.l13" = "4000"
+"nm.pit1.l14" = "3988"
+"nm.pit1.l17" = "5542"
+"nm.pit1.l18" = "83"
+"nm.pit1.l22" = "83"
+"nm.pitrc.l25" = "848"
+"nm.pitrc.l26" = "848"
+"nm.pit1.l24" = "848"
+"nm.pit1.l25a" = "4087"
+"nm.pit1.l25" = "1022"
+"nm.pit1.l27" = "500"
+"nm.pit1.l32" = "2370"
+"nm.pit1.l39" = "2287"
+"nm.pit1.l42" = "2287"
+"nm.summary.agi" = "45030"
+"nm.summary.taxable_income" = "5542"
+"nm.summary.total_tax" = "83"
+"nm.summary.refund_or_owed" = "2287"

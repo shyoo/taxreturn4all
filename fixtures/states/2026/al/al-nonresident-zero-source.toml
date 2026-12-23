@@ -1,0 +1,32 @@
+[meta]
+id = "al-nonresident-zero-source"
+tax_year = 2026
+jurisdictions = ["us", "al"]
+provenance = "synthetic"
+source = "aldor.f40nr.2025; aldor.f40nrbk.2025; research/specs/2026/al/phase2.md"
+notes = "Phase 2 Worked Example 1: Single AL nonresident with $100,000 TX W-2 and zero Alabama-source income. Form 40NR Line 9b $100,000, Line 9c $0, Line 10 0.0000 -> $0 Alabama tax."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1989-04-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"al.residency" = "nonresident"
+"al.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "100000.00", "15" = "TX", "16" = "100000.00", "17" = "0.00" }
+
+[expected]
+"us.f1040.l11b" = "100000"
+"al.f40nr.l9b" = "100000"
+"al.f40nr.l9c" = "0"
+"al.f40.l10" = "0"
+"al.f40.l16" = "0"
+"al.f40.l17" = "0"
+"al.summary.agi" = "0"
+"al.summary.total_tax" = "0"
+"al.summary.refund_or_owed" = "0"

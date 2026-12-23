@@ -1,0 +1,55 @@
+# Kentucky parameters for tax year 2025 (returns filed in 2026).
+#
+# Every group carries `source`: citations into documents registered in
+# research/sources/ky-2025.toml (cache them with `cargo xtask fetch-sources`).
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("4" = 4%).
+
+[regime]
+source = "ky-dor.f740.2025; ky-dor.f740-instructions.2025 pp.1, 11; ky-leg.krs141-019.2025"
+regime = "flat_tax"
+starting_point = "federal_agi"
+filing_required = true
+
+[flat_tax]
+source = "ky-dor.f740.2025 line 12; ky-dor.f740-instructions.2025 pp.1, 11; ky-leg.krs141-020.2025 (KRS 141.020(2))"
+rate = "4"
+
+[standard_deduction]
+source = "ky-dor.f740.2025 line 10; ky-dor.f740-instructions.2025 pp.1, 11; ky-dor.std-deduction.2025; ky-leg.krs141-081.2025"
+amount_per_column = "3270"
+
+[modifications]
+source = "ky-dor.sch-m.2025 lines 8-10; ky-dor.sch-p.2025; ky-leg.krs141-019.2025 (KRS 141.019(1)(a), (e), (g))"
+pension_exclusion_per_taxpayer = "31110"
+social_security_exempt = true
+us_govt_interest_exempt = true
+
+[personal_tax_credits]
+source = "ky-dor.sch-itc.2025 Section B lines 1-12; ky-leg.krs141-020.2025 (KRS 141.020(3))"
+base_personal_credit = "0"
+age_65_plus = "40"
+blind = "40"
+ky_national_guard = "20"
+per_person_cap = "100"
+mfj_cap = "200"
+
+[family_size_tax_credit]
+source = "ky-dor.sch-itc.2025 Section C p.2, p.8; ky-dor.f740-instructions.2025 p.1; ky-leg.krs141-066.2025"
+fpl_size_1 = "15650"
+fpl_size_2 = "21150"
+fpl_size_3 = "26650"
+fpl_size_4_plus = "32150"
+max_mgi_size_1 = "20815"
+max_mgi_size_2 = "28130"
+max_mgi_size_3 = "35445"
+max_mgi_size_4_plus = "42760"
+# Upper MGI bounds (inclusive) for 100%, 90%, 80%, 70%, 60%, 50%, 40%, 30%, 20%, 10% credit:
+brackets_size_1 = ["15650", "16276", "16902", "17528", "18154", "18780", "19406", "19876", "20345", "20815"]
+brackets_size_2 = ["21150", "21996", "22842", "23688", "24534", "25380", "26226", "26861", "27495", "28130"]
+brackets_size_3 = ["26650", "27716", "28782", "29848", "30914", "31980", "33046", "33846", "34645", "35445"]
+brackets_size_4_plus = ["32150", "33436", "34722", "36008", "37294", "38580", "39866", "40831", "41795", "42760"]
+percentages = ["100", "90", "80", "70", "60", "50", "40", "30", "20", "10"]
+
+[local_tax]
+source = "ky-dor.f740-instructions.2025 p.14"
+tier1_supported = false

@@ -1,0 +1,54 @@
+[meta]
+id = "fed-2026-itemized-salt-charity-floor"
+tax_year = 2026
+jurisdictions = ["us"]
+provenance = "synthetic"
+source = "research/specs/2026/us/phase2-forms.md Example 2A; congress.pl119-21.2025 §§ 70111, 70114, 70120, 70425; irs.dft.f1040sa.2026; irs.dft.f6251.2026"
+notes = "High-income Single filer itemizing deductions: SALT phased down to $10,000 floor, 0.5% AGI charity floor, 90% wagering loss cap, IRC § 68 2/37 overall cap, Form 6251 SALT & § 56(b)(1)(E) adjustments, and Additional Medicare Tax."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1982-09-10"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.itemizes_deductions" = true
+"us.sch1.other_income" = "10000.00"
+"us.scha.gambling_winnings" = "10000.00"
+"us.scha.medical_expenses" = "12000.00"
+"us.scha.salt_state_income_tax" = "48000.00"
+"us.scha.salt_real_estate_tax" = "14000.00"
+"us.scha.mortgage_interest_1098" = "22000.00"
+"us.scha.mortgage.newer_acquisition_average" = "600000.00"
+"us.scha.charity_cash" = "18000.00"
+"us.scha.gambling_losses" = "10000.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "720000.00", "3" = "184500.00", "4" = "11439.00", "5" = "720000.00", "6" = "10440.00" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "15000.00" }
+
+[expected]
+"us.f1040.l11b" = "745000"
+"us.scha.l4" = "0"
+"us.scha.l5e" = "10000"
+"us.scha.l7" = "10000"
+"us.scha.l10" = "22000"
+"us.scha.l13" = "14275"
+"us.scha.l15" = "14275"
+"us.scha.l17a" = "9000"
+"us.scha.l18" = "52287"
+"us.f1040.l12e" = "52287"
+"us.f1040.charity_non_itemizer" = "0"
+"us.f1040.l15" = "692713"
+"us.f1040.l16" = "212261"
+"us.f6251.l2a" = "10000"
+"us.f6251.l3" = "-2988"
+"us.f6251.l11" = "0"
+"us.f8959.l18" = "4680"
+"us.f8960.l17" = "570"
+"us.f1040.l24" = "217511"

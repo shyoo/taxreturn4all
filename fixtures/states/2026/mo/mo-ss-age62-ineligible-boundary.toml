@@ -1,0 +1,29 @@
+[meta]
+id = "mo-ss-age62-ineligible-boundary"
+tax_year = 2026
+jurisdictions = ["us", "mo"]
+provenance = "synthetic"
+source = "research/specs/2026/mo/resident.md"
+notes = "DOB boundary: taxpayer born 1965-01-01 is age 61 on 2026-12-31 and ineligible for MO Social Security exemption."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1965-01-01"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"mo.residency" = "full_year_resident"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "40000.00", "15" = "MO", "16" = "40000.00", "17" = "1200.00" }
+
+[[documents]]
+kind = "ssa-1099"
+owner = "taxpayer"
+boxes = { "5" = "20000.00" }
+
+[expected]
+"mo.moa.p3.c.l3y" = "0"
+"mo.f1040.l14" = "16100"

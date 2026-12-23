@@ -1,0 +1,304 @@
+form = "pit1"
+jurisdiction = "nm"
+year = 2025
+source = "nm-trd.pit1.2025"
+pdf = "research/cache/nm-trd.pit1.2025.pdf"
+sequence = "0"
+overlay = true
+complete = false
+
+[[fields]]
+id = "id.taxpayer.name.first"
+field = "id.taxpayer.name.first"
+kind = "text"
+page = 1
+rect = [45.00, 602.50, 297.00, 616.00]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "id.taxpayer.ssn"
+kind = "ssn"
+page = 1
+rect = [311.50, 602.50, 403.00, 615.50]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.first"
+field = "id.spouse.name.first"
+kind = "text"
+page = 1
+rect = [45.00, 577.00, 297.00, 590.50]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn"
+field = "id.spouse.ssn"
+kind = "ssn"
+page = 1
+rect = [311.50, 577.00, 403.00, 590.50]
+pii = true
+
+[[fields]]
+id = "id.address.street"
+field = "id.address.street"
+kind = "text"
+page = 1
+rect = [45.00, 540.00, 297.00, 552.50]
+pii = true
+
+[[fields]]
+id = "id.address.city"
+field = "id.address.city"
+kind = "text"
+page = 1
+rect = [45.00, 517.50, 175.00, 529.50]
+pii = true
+
+[[fields]]
+id = "id.address.state"
+field = "id.address.state"
+kind = "text"
+page = 1
+rect = [178.00, 517.50, 208.00, 529.50]
+pii = true
+
+[[fields]]
+id = "id.address.zip"
+field = "id.address.zip"
+kind = "text"
+page = 1
+rect = [224.00, 517.50, 297.00, 529.50]
+pii = true
+
+[[fields]]
+id = "nm.pit1.l5"
+field = "nm.pit1.l5"
+kind = "text"
+page = 1
+rect = [44.50, 456.50, 72.00, 472.00]
+pii = false
+
+[[fields]]
+id = "nm.pit1.l9"
+field = "nm.pit1.l9"
+kind = "money-dollars"
+page = 1
+rect = [483.00, 312.51, 575.00, 324.43]
+pii = false
+
+[[fields]]
+id = "nm.pit1.l10"
+field = "nm.pit1.l10"
+kind = "money-dollars"
+page = 1
+rect = [483.00, 294.87, 575.00, 306.79]
+pii = false
+
+[[fields]]
+id = "nm.pit1.l11"
+field = "nm.pit1.l11"
+kind = "money-dollars"
+page = 1
+rect = [483.00, 277.23, 575.00, 289.15]
+pii = false
+
+[[fields]]
+id = "nm.pit1.l12"
+field = "nm.pit1.l12"
+kind = "money-dollars"
+page = 1
+rect = [483.00, 264.27, 575.00, 276.19]
+pii = false
+
+[[fields]]
+id = "nm.pit1.l13"
+field = "nm.pit1.l13"
+kind = "money-dollars"
+page = 1
+rect = [483.00, 238.71, 575.00, 250.63]
+pii = false
+
+[[fields]]
+id = "nm.pit1.l14"
+field = "nm.pit1.l14"
+kind = "money-dollars"
+page = 1
+rect = [483.00, 226.69, 575.00, 238.61]
+pii = false
+
+[[fields]]
+id = "nm.pit1.l15"
+field = "nm.pit1.l15"
+kind = "money-dollars"
+page = 1
+rect = [483.00, 214.67, 575.00, 226.59]
+pii = false
+
+[[fields]]
+id = "nm.pit1.l17"
+field = "nm.pit1.l17"
+kind = "money-dollars"
+page = 1
+rect = [483.00, 163.21, 575.00, 175.13]
+pii = false
+
+[[fields]]
+id = "nm.pit1.l18"
+field = "nm.pit1.l18"
+kind = "money-dollars"
+page = 1
+rect = [483.00, 145.44, 575.00, 157.36]
+pii = false
+
+[[fields]]
+id = "nm.pit1.l19"
+field = "nm.pit1.l19"
+kind = "money-dollars"
+page = 1
+rect = [483.00, 119.69, 575.00, 131.61]
+pii = false
+
+[[fields]]
+id = "nm.pit1.l20"
+field = "nm.pit1.l20"
+kind = "money-dollars"
+page = 1
+rect = [483.00, 102.23, 575.00, 114.15]
+pii = false
+
+[[fields]]
+id = "nm.pit1.l21"
+field = "nm.pit1.l21"
+kind = "money-dollars"
+page = 1
+rect = [483.00, 84.77, 575.00, 96.69]
+pii = false
+
+[[fields]]
+id = "nm.pit1.l22"
+field = "nm.pit1.l22"
+kind = "money-dollars"
+page = 1
+rect = [483.00, 66.41, 575.00, 78.33]
+pii = false
+
+[[fields]]
+id = "nm.pit1.l24"
+field = "nm.pit1.l24"
+kind = "money-dollars"
+page = 2
+rect = [483.00, 623.77, 575.00, 635.69]
+pii = false
+
+[[fields]]
+id = "nm.pit1.l25"
+field = "nm.pit1.l25"
+kind = "money-dollars"
+page = 2
+rect = [483.00, 609.95, 575.00, 621.87]
+pii = false
+
+[[fields]]
+id = "nm.pit1.l26"
+field = "nm.pit1.l26"
+kind = "money-dollars"
+page = 2
+rect = [483.00, 563.22, 575.00, 575.14]
+pii = false
+
+[[fields]]
+id = "nm.pit1.l27"
+field = "nm.pit1.l27"
+kind = "money-dollars"
+page = 2
+rect = [483.00, 550.98, 575.00, 562.90]
+pii = false
+
+[[fields]]
+id = "nm.pit1.l28"
+field = "nm.pit1.l28"
+kind = "money-dollars"
+page = 2
+rect = [483.00, 538.74, 575.00, 550.66]
+pii = false
+
+[[fields]]
+id = "nm.pit1.l29"
+field = "nm.pit1.l29"
+kind = "money-dollars"
+page = 2
+rect = [483.00, 521.28, 575.00, 533.20]
+pii = false
+
+[[fields]]
+id = "nm.pit1.l30"
+field = "nm.pit1.l30"
+kind = "money-dollars"
+page = 2
+rect = [483.00, 503.48, 575.00, 515.40]
+pii = false
+
+[[fields]]
+id = "nm.pit1.l31"
+field = "nm.pit1.l31"
+kind = "money-dollars"
+page = 2
+rect = [483.00, 490.91, 575.00, 502.83]
+pii = false
+
+[[fields]]
+id = "nm.pit1.l32"
+field = "nm.pit1.l32"
+kind = "money-dollars"
+page = 2
+rect = [483.00, 478.92, 575.00, 490.84]
+pii = false
+
+[[fields]]
+id = "nm.pit1.l33"
+field = "nm.pit1.l33"
+kind = "money-dollars"
+page = 2
+rect = [483.00, 466.18, 575.00, 478.10]
+pii = false
+
+[[fields]]
+id = "nm.pit1.l38"
+field = "nm.pit1.l38"
+kind = "money-dollars"
+page = 2
+rect = [483.00, 395.40, 575.00, 407.32]
+pii = false
+
+[[fields]]
+id = "nm.pit1.l39"
+field = "nm.pit1.l39"
+kind = "money-dollars"
+page = 2
+rect = [483.00, 382.66, 575.00, 394.58]
+pii = false
+
+[[fields]]
+id = "nm.pit1.l41"
+field = "nm.pit1.l41"
+kind = "money-dollars"
+page = 2
+rect = [483.00, 358.43, 575.00, 370.35]
+pii = false
+
+[[fields]]
+id = "nm.pit1.l42"
+field = "nm.pit1.l42"
+kind = "money-dollars"
+page = 2
+rect = [483.00, 346.44, 575.00, 358.36]
+pii = false
+
+[[fields]]
+id = "nm.pit1.l25a"
+field = "nm.pit1.l25a"
+kind = "money-dollars"
+page = 2
+rect = [365.00, 593.10, 450.00, 605.02]
+pii = false

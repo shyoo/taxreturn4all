@@ -1,0 +1,53 @@
+[meta]
+id = "ok-senior-retirement-ss"
+tax_year = 2025
+jurisdictions = ["us", "ok"]
+provenance = "synthetic"
+source = "ok-otc.f511-pkt.2025 pp.9-10, 16-17, 28, 45"
+notes = "Single full-year Oklahoma resident age 68 with $28,000 non-IRA 1099-R pension ($800 OK withheld) and $24,000 gross Social Security ($9,600 federally taxable; Federal AGI = $37,600). Schedule 511-A subtracts $9,600 SS (line 2) and $10,000 retirement exclusion (line 6) -> OK AGI = $18,000. Special age 65+ exemption does not apply because Federal AGI $37,600 > $15,000. OK TI = $18,000 - $6,350 - $1,000 = $10,650; Tax Table [10,650-10,700) = $319; refund = $481. Gross household income $52,000 exceeds $50,000 Form 538-S cap."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1957-04-10"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ok.residency" = "full_year_resident"
+"ok.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "28000.00", "2a" = "28000.00", "7" = "7", "7.ira_sep_simple" = "false", "14" = "800.00", "15" = "OK" }
+
+[[documents]]
+kind = "ssa-1099"
+owner = "taxpayer"
+boxes = { "5" = "24000.00" }
+
+[expected]
+"us.f1040.l5b" = "28000"
+"us.f1040.l6a" = "24000"
+"us.f1040.l6b" = "9600"
+"us.f1040.l11a" = "37600"
+"us.f1040.l12e" = "17750"
+"us.sch1a.l37" = "6000"
+"us.f1040.l15" = "13850"
+"ok.f511.l1" = "37600"
+"ok.sch511a.l2" = "9600"
+"ok.sch511a.l6" = "10000"
+"ok.sch511a.l18" = "19600"
+"ok.f511.l2" = "19600"
+"ok.f511.l7" = "18000"
+"ok.f511.l10" = "6350"
+"ok.f511.l11" = "1000"
+"ok.f511.l13" = "10650"
+"ok.f511.l14a" = "319"
+"ok.f511.l20" = "319"
+"ok.f511.l21" = "800"
+"ok.f511.l33" = "800"
+"ok.f511.l38" = "481"
+"ok.summary.agi" = "18000"
+"ok.summary.taxable_income" = "10650"
+"ok.summary.total_tax" = "319"
+"ok.summary.refund_or_owed" = "481"

@@ -1,0 +1,589 @@
+form = "il1040"
+jurisdiction = "il"
+year = 2025
+source = "ildor.il1040.2025"
+pdf = "research/cache/ildor.il1040.2025.pdf"
+sequence = "0"
+complete = false
+
+[[fields]]
+id = "id.taxpayer.name.first"
+field = "step1-A-firstnamemi"
+kind = "text"
+page = 1
+rect = [26.04, 666.96, 190.8, 681.36]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.last"
+field = "step1-A-lastname"
+kind = "text"
+page = 1
+rect = [192.6, 666.96, 384.96, 681.36]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "step1-A-ssn"
+kind = "ssn"
+page = 1
+rect = [468.96, 666.96, 586.32, 681.36]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.first"
+field = "step1-A-spousefirstnamemi"
+kind = "text"
+page = 1
+rect = [26.04, 639.84, 190.8, 654.24]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.last"
+field = "step1-A-spouselastname"
+kind = "text"
+page = 1
+rect = [192.6, 639.84, 384.96, 654.24]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn"
+field = "step1-A-spousessn"
+kind = "ssn"
+page = 1
+rect = [468.96, 639.84, 586.32, 654.24]
+pii = true
+
+[[fields]]
+id = "id.address.street"
+field = "step1-A-mailingaddress"
+kind = "text"
+page = 1
+rect = [26.04, 610.32, 237.6, 624.72]
+pii = true
+
+[[fields]]
+id = "id.address.apartment"
+field = "step1-A-aptno"
+kind = "text"
+page = 1
+rect = [239.4, 610.32, 320.04, 624.72]
+pii = true
+
+[[fields]]
+id = "id.address.city"
+field = "step1-A-city"
+kind = "text"
+page = 1
+rect = [321.84, 610.32, 442.92, 624.72]
+pii = true
+
+[[fields]]
+id = "id.address.state"
+field = "step1-A-state"
+kind = "text"
+page = 1
+rect = [444.72, 610.32, 504.96, 624.72]
+pii = true
+
+[[fields]]
+id = "id.address.zip"
+field = "step1-A-zip"
+kind = "text"
+page = 1
+rect = [506.76, 610.32, 586.32, 624.72]
+pii = true
+
+[[fields]]
+id = "id.address.country"
+field = "step1-A-foreignnation"
+kind = "text"
+page = 1
+rect = [26.04, 581.28, 237.6, 595.68]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.email"
+field = "step1-A-email"
+kind = "text"
+page = 1
+rect = [343.68, 581.28, 586.32, 595.68]
+pii = true
+
+[[fields]]
+id = "il.il1040.l0.filing.single"
+field = "filing_status"
+kind = "checkbox"
+page = 1
+rect = [97.8, 567.6, 108.84, 578.64]
+pii = false
+on_value = "single"
+
+[[fields]]
+id = "il.il1040.l0.filing.mfj"
+field = "filing_status"
+kind = "checkbox"
+page = 1
+rect = [146.28, 567.6, 157.32, 578.64]
+pii = false
+on_value = "married filing jointly"
+
+[[fields]]
+id = "il.il1040.l0.filing.mfs"
+field = "filing_status"
+kind = "checkbox"
+page = 1
+rect = [244.32, 567.6, 255.36, 578.64]
+pii = false
+on_value = "married filing separately"
+
+[[fields]]
+id = "il.il1040.l0.filing.qss"
+field = "filing_status"
+kind = "checkbox"
+page = 1
+rect = [360.84, 567.6, 371.88, 578.64]
+pii = false
+on_value = "widowed"
+
+[[fields]]
+id = "il.il1040.l0.filing.hoh"
+field = "filing_status"
+kind = "checkbox"
+page = 1
+rect = [418.92, 567.6, 429.84, 578.64]
+pii = false
+on_value = "head of household"
+
+[[fields]]
+id = "il.il1040.l0.dependent.taxpayer"
+field = "dependent_you"
+kind = "checkbox"
+page = 1
+rect = [418.44, 550.44, 429.48, 561.48]
+pii = false
+on_value = "you"
+
+[[fields]]
+id = "il.il1040.l0.dependent.spouse"
+field = "dependent_status"
+kind = "checkbox"
+page = 1
+rect = [454.44, 550.44, 465.48, 561.48]
+pii = false
+on_value = "spouse"
+
+[[fields]]
+id = "il.il1040.l0.nonresident"
+field = "residency"
+kind = "checkbox"
+page = 1
+rect = [238.92, 533.4, 249.96, 544.44]
+pii = false
+on_value = "nonresident"
+
+[[fields]]
+id = "il.il1040.l0.part_year"
+field = "residency"
+kind = "checkbox"
+page = 1
+rect = [378.0, 533.4, 389.04, 544.44]
+pii = false
+on_value = "part year resident"
+
+[[fields]]
+id = "il.il1040.l1"
+field = "Federally adjusted income"
+kind = "money-dollars"
+page = 1
+rect = [491.498, 504.446, 564.938, 515.246]
+pii = false
+
+[[fields]]
+id = "il.il1040.l2"
+field = "Federally tax-exempt interest"
+kind = "money-dollars"
+page = 1
+rect = [491.498, 493.248, 564.938, 504.048]
+pii = false
+
+[[fields]]
+id = "il.il1040.l3"
+field = "Other additions"
+kind = "money-dollars"
+page = 1
+rect = [491.498, 482.376, 564.938, 493.176]
+pii = false
+
+[[fields]]
+id = "il.il1040.l4"
+field = "Total income"
+kind = "money-dollars"
+page = 1
+rect = [491.498, 471.617, 564.938, 482.417]
+pii = false
+
+[[fields]]
+id = "il.il1040.l5"
+field = "step3-5"
+kind = "money-dollars"
+page = 1
+rect = [413.692, 433.27, 486.412, 444.79]
+pii = false
+
+[[fields]]
+id = "il.il1040.l6"
+field = "step3-6"
+kind = "money-dollars"
+page = 1
+rect = [414.303, 411.758, 487.023, 423.278]
+pii = false
+
+[[fields]]
+id = "il.il1040.l7"
+field = "step3-7"
+kind = "money-dollars"
+page = 1
+rect = [414.303, 399.232, 487.023, 410.752]
+pii = false
+
+[[fields]]
+id = "il.il1040.l8"
+field = "Total of your subtractions"
+kind = "money-dollars"
+page = 1
+rect = [491.908, 389.96, 565.348, 401.48]
+pii = false
+
+[[fields]]
+id = "il.il1040.l9"
+field = "Illinois base income"
+kind = "money-dollars"
+page = 1
+rect = [491.908, 378.009, 565.348, 389.529]
+pii = false
+
+[[fields]]
+id = "il.il1040.l10a"
+field = "Exemption amount"
+kind = "money-dollars"
+page = 1
+rect = [418.623, 352.062, 487.023, 363.582]
+pii = false
+
+[[fields]]
+id = "il.il1040.l10b.you"
+field = "over_65_you"
+kind = "checkbox"
+page = 1
+rect = [163.08, 341.64, 172.08, 350.64]
+pii = false
+on_value = "you"
+
+[[fields]]
+id = "il.il1040.l10b.spouse"
+field = "over_65_spouse"
+kind = "checkbox"
+page = 1
+rect = [210.72, 341.64, 219.72, 350.64]
+pii = false
+on_value = "spouse"
+
+[[fields]]
+id = "il.il1040.l10b"
+field = "65 or older exemption amount"
+kind = "money-dollars"
+page = 1
+rect = [418.623, 339.551, 487.023, 351.071]
+pii = false
+
+[[fields]]
+id = "il.il1040.l10c.you"
+field = "blind_you"
+kind = "checkbox"
+page = 1
+rect = [163.08, 329.64, 172.08, 338.64]
+pii = false
+on_value = "you"
+
+[[fields]]
+id = "il.il1040.l10c.spouse"
+field = "blind"
+kind = "checkbox"
+page = 1
+rect = [210.72, 329.64, 219.72, 338.64]
+pii = false
+on_value = "spouse"
+
+[[fields]]
+id = "il.il1040.l10c"
+field = "Legally blind exemption amount"
+kind = "money-dollars"
+page = 1
+rect = [418.623, 329.845, 487.023, 341.365]
+pii = false
+
+[[fields]]
+id = "il.il1040.l10d"
+field = "Claiming dependents"
+kind = "money-dollars"
+page = 1
+rect = [418.623, 308.349, 487.023, 319.869]
+pii = false
+
+[[fields]]
+id = "il.il1040.l10"
+field = "Exemption allowance"
+kind = "money-dollars"
+page = 1
+rect = [498.471, 296.163, 566.871, 307.683]
+pii = false
+
+[[fields]]
+id = "il.il1040.l11"
+field = "Illinois net income from Schedule NR"
+kind = "money-dollars"
+page = 1
+rect = [496.49, 257.221, 564.89, 268.741]
+pii = false
+
+[[fields]]
+id = "il.il1040.l12"
+field = "Multiply residency rate"
+kind = "money-dollars"
+page = 1
+rect = [496.49, 236.786, 564.89, 248.306]
+pii = false
+
+[[fields]]
+id = "il.il1040.l13"
+field = "Recapture of investment tax credits"
+kind = "money-dollars"
+page = 1
+rect = [496.49, 224.494, 564.89, 236.014]
+pii = false
+
+[[fields]]
+id = "il.il1040.l14"
+field = "Income tax"
+kind = "money-dollars"
+page = 1
+rect = [496.49, 213.186, 564.89, 224.706]
+pii = false
+
+[[fields]]
+id = "il.il1040.l15"
+field = "Income tax paid to another state"
+kind = "money-dollars"
+page = 1
+rect = [418.667, 186.669, 487.067, 198.189]
+pii = false
+
+[[fields]]
+id = "il.il1040.l16"
+field = "Schedule ICR"
+kind = "money-dollars"
+page = 1
+rect = [418.667, 164.406, 487.067, 175.926]
+pii = false
+
+[[fields]]
+id = "il.il1040.l17"
+field = "Credit amount from Schedule 1299-C"
+kind = "money-dollars"
+page = 1
+rect = [418.667, 154.107, 487.067, 165.627]
+pii = false
+
+[[fields]]
+id = "il.il1040.l18"
+field = "Total of your credits"
+kind = "money-dollars"
+page = 1
+rect = [496.18, 142.824, 564.58, 154.344]
+pii = false
+
+[[fields]]
+id = "il.il1040.l19"
+field = "Tax after nonrefundable credits"
+kind = "money-dollars"
+page = 1
+rect = [496.18, 131.697, 564.58, 143.217]
+pii = false
+
+[[fields]]
+id = "il.il1040.l20"
+field = "Household employment tax"
+kind = "money-dollars"
+page = 1
+rect = [496.489, 104.024, 564.889, 115.544]
+pii = false
+
+[[fields]]
+id = "il.il1040.l21"
+field = "Use tax"
+kind = "money-dollars"
+page = 1
+rect = [496.489, 82.4242, 564.889, 93.9442]
+pii = false
+
+[[fields]]
+id = "il.il1040.l22"
+field = "Compassionate Use of Medical Cannabis Program Act"
+kind = "money-dollars"
+page = 1
+rect = [496.489, 71.3332, 564.889, 82.8532]
+pii = false
+
+[[fields]]
+id = "il.il1040.l23"
+field = "Total Tax"
+kind = "money-dollars"
+page = 1
+rect = [496.489, 58.9332, 564.889, 70.4532]
+pii = false
+
+[[fields]]
+id = "il.il1040.l24"
+field = "Total tax from Page 1"
+kind = "money-dollars"
+page = 2
+rect = [495.252, 734.665, 561.997, 747.625]
+pii = false
+
+[[fields]]
+id = "il.il1040.l25"
+field = "Illinois Income Tax withheld"
+kind = "money-dollars"
+page = 2
+rect = [413.286, 705.846, 485.286, 717.366]
+pii = false
+
+[[fields]]
+id = "il.il1040.l26"
+field = "Estimated payments"
+kind = "money-dollars"
+page = 2
+rect = [413.286, 680.701, 485.286, 692.221]
+pii = false
+
+[[fields]]
+id = "il.il1040.l27"
+field = "Pass-through withholding"
+kind = "money-dollars"
+page = 2
+rect = [413.286, 667.273, 485.286, 678.793]
+pii = false
+
+[[fields]]
+id = "il.il1040.l28"
+field = "Pass-through entity tax credit"
+kind = "money-dollars"
+page = 2
+rect = [413.286, 655.313, 485.286, 666.833]
+pii = false
+
+[[fields]]
+id = "il.il1040.l29"
+field = "Earned Income Tax Credit from Schedule IL-E/EIC"
+kind = "money-dollars"
+page = 2
+rect = [413.286, 642.716, 485.286, 654.236]
+pii = false
+
+[[fields]]
+id = "il.il1040.l30"
+field = "Child Tax credit from Sch.IL-EITC"
+kind = "money-dollars"
+page = 2
+rect = [413.286, 630.497, 485.286, 642.017]
+pii = false
+
+[[fields]]
+id = "il.il1040.l31"
+field = "Total payments and refundable credit"
+kind = "money-dollars"
+page = 2
+rect = [495.978, 618.415, 561.997, 631.375]
+pii = false
+
+[[fields]]
+id = "il.il1040.l32"
+field = "If Line 31 is greater"
+kind = "money-dollars"
+page = 2
+rect = [495.978, 588.295, 561.997, 601.255]
+pii = false
+
+[[fields]]
+id = "il.il1040.l33"
+field = "If Line 24 is greater"
+kind = "money-dollars"
+page = 2
+rect = [495.978, 575.188, 561.997, 588.148]
+pii = false
+
+[[fields]]
+id = "il.il1040.l34"
+field = "Late-payment penalty for underpayment"
+kind = "money-dollars"
+page = 2
+rect = [413.286, 548.204, 485.286, 561.164]
+pii = false
+
+[[fields]]
+id = "il.il1040.l35"
+field = "Voluntary charitable donations"
+kind = "money-dollars"
+page = 2
+rect = [412.286, 472.673, 484.286, 485.633]
+pii = false
+
+[[fields]]
+id = "il.il1040.l36"
+field = "Total penalty and donations"
+kind = "money-dollars"
+page = 2
+rect = [495.324, 460.659, 561.997, 473.619]
+pii = false
+
+[[fields]]
+id = "il.il1040.l37"
+field = "Overpayment amount"
+kind = "money-dollars"
+page = 2
+rect = [495.324, 420.422, 561.997, 433.382]
+pii = false
+
+[[fields]]
+id = "il.il1040.l38"
+field = "Refunded to you"
+kind = "money-dollars"
+page = 2
+rect = [495.324, 408.004, 561.997, 420.964]
+pii = false
+
+[[fields]]
+id = "il.il1040.l39b.paper_check"
+field = "refund"
+kind = "checkbox"
+page = 2
+rect = [63.72, 324.12, 72.6, 333.12]
+pii = false
+on_value = "paper check"
+
+[[fields]]
+id = "il.il1040.l40"
+field = "Amount to be credited forwarded"
+kind = "money-dollars"
+page = 2
+rect = [495.323, 311.522, 561.997, 324.482]
+pii = false
+
+[[fields]]
+id = "il.il1040.l41"
+field = "Amount you owe"
+kind = "money-dollars"
+page = 2
+rect = [495.324, 270.903, 561.997, 283.863]
+pii = false

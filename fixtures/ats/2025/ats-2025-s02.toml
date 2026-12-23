@@ -1,0 +1,125 @@
+[meta]
+id = "ats-2025-s02"
+tax_year = 2025
+jurisdictions = ["us"]
+provenance = "irs-ats"
+source = "irs.ats-ty2025-1040.s02"
+notes = """
+Source page numbers below are PDF pages, counting the cover. Blank money boxes
+are zero for the supported portion only; they do not waive a missing attachment.
+No identity fields are transcribed. Missing required forms and the specific engine
+boundaries in expected_unsupported must remain Unsupported, never Error. Lines
+depending on those boundaries are deliberately not asserted as computed zero.
+ATS s02 pp.1-5: MFJ permitted in spouse's year of death, no remarriage;
+son is age 19 and a full-time high-school student, resident all year (1040).
+No citizenship classification is supplied for the son; the recorded dependent
+data does not establish an other-dependent-credit claim. Primary W-2 box 13
+statutory employee is checked (p.4), as is
+Schedule C line 1 (p.9). Its 29513 belongs to Schedule C, not 1040 line 1a;
+only spouse's 8513 is ordinary wages. This routing is explicitly unsupported in
+this checkout: do not assert its provisional 1040 income, SE tax, or credits.
+ATS p.9 expenses: 850+466+550+610+58=2534; 29513-2534=26979.
+Use printed car expense 466, not a second mileage deduction (665 miles p.10).
+irs.blank.f1040sc.2025 lines 1-31 supports the Schedule C arithmetic above.
+ATS p.8 SALT: 927+101=1028 withholding; +8972 real estate=10000;
+final irs.i1040sca.2025 p.7 cap 40000 does not bind this amount.
+ATS p.1 states 250 cash gifts (200 on dotted line); p.11 donated property
+cost 3470, claimed deduction 700. Mortgage interest 11000 and points 251
+are preserved as raw inputs: ATS gives no loan balance/vintage or points term.
+Do not invent those facts to satisfy the mortgage worksheets. The source elects
+itemization even below the standard deduction (Sch A line 18). Form 8283 output,
+statutory employee routing, and cooperative patron QBI remain unsupported.
+Withholding 1003+161=1164; line 26=300 from cover (irs.f1040.2025 p.2).
+Printed values dropped: none; 1040 amounts are blank. Expense lines
+8/19/22/23 are input-only graph fields; their sum is tested at line28.
+Standard deduction31500 is tested separately (irs.i1040gi.2025 pp.6,35), not claimed as line 12e.
+The son's Schedule EIC residence and SSN facts are not legible in the flattened
+ATS PDF, and EIC is not asserted; us.eic.opt_out keeps that unknown out of the oracle.
+"""
+required_forms = ["us.f8283"]
+expected_unsupported = ["us.f8283", "us.w2.0.box13.statutory", "us.qbi.coop_patron"]
+# ATS interview amounts with no balance or vintage to route through Schedule A, and
+# Form 4562 Part V vehicle facts no rule reads yet.
+recorded_only = [
+    "us.schc.0.vehicle.0.miles_commuting",
+    "us.schc.0.vehicle.0.miles_other",
+    "us.schc.0.vehicle.0.in_service",
+    "us.scha.input.mortgage_interest_reported",
+    "us.scha.input.points_unreported",
+    "us.scha.input.cash_gifts",
+    "us.scha.input.qualified_cash_gifts_dotted",
+]
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.dob" = "1965-08-02"
+"us.spouse.dob" = "1966-03-19"
+"us.spouse.date_of_death" = "2025-09-11"
+"us.taxpayer.marital_status_dec31" = "widowed"
+"us.taxpayer.spouse_date_of_death" = "2025-09-11"
+"us.taxpayer.remarried_before_end_of_year" = false
+"us.estimated_payments_made" = "300"
+"us.qbi.coop_patron" = true
+"us.schc.0.accounting_method" = "cash"
+"us.schc.0.materially_participated" = true
+"us.schc.0.gross_receipts" = "29513"
+"us.schc.0.exp.l8" = "850"
+"us.schc.0.exp.l9" = "466"
+"us.schc.0.exp.l19" = "550"
+"us.schc.0.exp.l22" = "610"
+"us.schc.0.exp.l23" = "58"
+"us.schc.0.vehicle.0.miles_business" = 665
+"us.schc.0.vehicle.0.miles_commuting" = 710
+"us.schc.0.vehicle.0.miles_other" = 15151
+"us.schc.0.vehicle.0.in_service" = "2023-08-22"
+"us.person.0.relationship" = "son"
+"us.person.0.dob" = "2006-07-20"
+"us.person.0.is_full_time_student" = true
+"us.person.0.months_lived_with_taxpayer" = 12
+"us.eic.opt_out" = true
+"us.scha.taxes.real_estate" = "8972"
+"us.scha.itemize_election" = true
+"us.scha.input.mortgage_interest_reported" = "11000"
+"us.scha.input.points_unreported" = "251"
+"us.scha.input.cash_gifts" = "250"
+"us.scha.input.qualified_cash_gifts_dotted" = "200"
+"us.f8283.input.cost" = "3470"
+"us.f8283.input.deduction" = "700"
+"us.f8283.input.donated" = "2025-11-13"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "29513.00", "2" = "1003.00", "3" = "29513.00", "4" = "1830.00", "5" = "29513.00", "6" = "428.00", "13.statutory" = "true", "16" = "29513", "17" = "927" }
+
+[[documents]]
+kind = "w2"
+owner = "spouse"
+boxes = { "1" = "8513.00", "2" = "161.00", "3" = "8513.00", "4" = "528.00", "5" = "8513.00", "6" = "123.00", "16" = "8513.00", "17" = "101.00" }
+
+[expected]
+"us.schc.0.l1" = "29513"
+"us.schc.0.l2" = "0"
+"us.schc.0.l3" = "29513"
+"us.schc.0.l4" = "0"
+"us.schc.0.l5" = "29513"
+"us.schc.0.l6" = "0"
+"us.schc.0.l7" = "29513"
+"us.schc.0.l9" = "466"
+"us.schc.0.l28" = "2534"
+"us.schc.0.l29" = "26979"
+"us.schc.0.l30" = "0"
+"us.schc.0.l31" = "26979"
+"us.scha.l5a" = "1028"
+"us.scha.l5b" = "8972"
+"us.scha.l5c" = "0"
+"us.scha.l5d" = "10000"
+"us.scha.l5e" = "10000"
+"us.scha.l6" = "0"
+"us.scha.l7" = "10000"
+"us.f1040.l25a" = "1164"
+"us.f1040.l25b" = "0"
+"us.f1040.l25c" = "0"
+"us.f1040.l25d" = "1164"
+"us.f1040.l26" = "300"
+"us.std_ded.basic_amount" = "31500"

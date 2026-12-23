@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg-grad" x1="128" y1="64" x2="896" y2="960" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0284c7" />
+      <stop offset="55%" stop-color="#0369a1" />
+      <stop offset="100%" stop-color="#0c4a6e" />
+    </linearGradient>
+    <linearGradient id="paper-grad" x1="244" y1="192" x2="696" y2="784" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#f1f5f9" />
+    </linearGradient>
+    <linearGradient id="fold-grad" x1="564" y1="192" x2="696" y2="324" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e0f2fe" />
+      <stop offset="100%" stop-color="#bae6fd" />
+    </linearGradient>
+    <linearGradient id="seal-grad" x1="588" y1="580" x2="788" y2="780" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+    <clipPath id="badge-clip">
+      <rect x="64" y="64" width="896" height="896" rx="200" />
+    </clipPath>
+  </defs>
+
+  <rect x="64" y="64" width="896" height="896" rx="200" fill="url(#bg-grad)" />
+  <circle cx="240" cy="200" r="420" fill="#38bdf8" opacity="0.14" clip-path="url(#badge-clip)" />
+  <rect x="68" y="68" width="888" height="888" rx="196" fill="none" stroke="#ffffff" stroke-width="8" opacity="0.18" />
+
+  <path d="M 280 212 L 564 212 L 696 344 L 696 768 Q 696 804 660 804 L 280 804 Q 244 804 244 768 L 244 248 Q 244 212 280 212 Z" fill="#082f49" opacity="0.26" />
+  <path d="M 280 192 L 564 192 L 696 324 L 696 748 Q 696 784 660 784 L 280 784 Q 244 784 244 748 L 244 228 Q 244 192 280 192 Z" fill="url(#paper-grad)" />
+  <path d="M 564 192 L 564 296 Q 564 324 592 324 L 696 324 Z" fill="url(#fold-grad)" />
+
+  <rect x="308" y="274" width="212" height="44" rx="14" fill="#0284c7" />
+  <rect x="308" y="372" width="188" height="32" rx="12" fill="#94a3b8" />
+  <rect x="524" y="372" width="108" height="32" rx="12" fill="#0284c7" />
+  <rect x="308" y="446" width="220" height="32" rx="12" fill="#cbd5e1" />
+  <rect x="548" y="446" width="84" height="32" rx="12" fill="#94a3b8" />
+  <rect x="308" y="520" width="164" height="32" rx="12" fill="#cbd5e1" />
+  <rect x="308" y="616" width="180" height="32" rx="12" fill="#e2e8f0" />
+
+  <circle cx="688" cy="696" r="168" fill="#082f49" opacity="0.28" />
+  <circle cx="688" cy="680" r="168" fill="#ffffff" />
+  <circle cx="688" cy="680" r="142" fill="url(#seal-grad)" />
+  <path d="M 618 682 L 666 730 L 762 630" fill="none" stroke="#ffffff" stroke-width="38" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

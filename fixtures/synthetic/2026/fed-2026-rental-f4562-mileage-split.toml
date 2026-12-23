@@ -1,0 +1,64 @@
+[meta]
+id = "fed-2026-rental-f4562-mileage-split"
+tax_year = 2026
+jurisdictions = ["us"]
+provenance = "synthetic"
+source = "research/specs/2026/us/phase2-forms.md Examples 1 & 4; irs.n-26-10.2026; irs.irb-26-29.2026; irs.dft.f1040se.2026; irs.dft.f8582.2026; irs.dft.f4562.2026"
+notes = "Single taxpayer with Schedule C split-year H1 ($0.725) / H2 ($0.76) mileage + parking, residential rental property with 27.5-yr GDS ($10,000) + 100% § 168(k) appliance bonus ($3,000) + $4,000 prior unallowed passive loss + Form 8582 phaseout."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1988-04-12"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+
+"us.schc.0.owner" = "taxpayer"
+"us.schc.0.gross_receipts" = "110000.00"
+"us.schc.0.vehicle.0.miles_h1" = 6125
+"us.schc.0.vehicle.0.miles_h2" = 8333
+"us.schc.0.vehicle.0.parking_tolls" = "245.00"
+"us.schc.0.exp.supplies" = "3200.00"
+"us.schc.0.exp.insurance" = "2000.00"
+"us.schc.0.materially_participated" = true
+
+"us.rental.property.0.property_type" = 1
+"us.rental.property.0.fair_rental_days" = 365
+"us.rental.property.0.personal_use_days" = 0
+"us.rental.property.0.active_participation" = true
+"us.rental.property.0.prior_unallowed_loss" = "4000.00"
+"us.rental.property.0.building_basis" = "275000.00"
+"us.rental.property.0.placed_in_service_year" = 2022
+"us.rental.property.0.placed_in_service_month" = 6
+"us.f4562.sche.0.l17.prior_year_macrs" = "10000.00"
+"us.f4562.sche.0.l14a.qualified_property_basis" = "3000.00"
+"us.rental.property.0.l3" = "24000.00"
+"us.rental.property.0.l9" = "2000.00"
+"us.rental.property.0.l12" = "18000.00"
+"us.rental.property.0.l14" = "4000.00"
+"us.rental.property.0.l16" = "6000.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "47845.00" }
+
+[expected]
+"us.schc.0.l9" = "11019"
+"us.schc.0.l31" = "93781"
+"us.schse.l12" = "13251"
+"us.schse.l13" = "6626"
+"us.f4562.sche.0.l22" = "13000"
+"us.rental.property.0.l18" = "13000"
+"us.rental.property.0.l21" = "-19000"
+"us.f8582.l6" = "135000"
+"us.f8582.l9" = "7500"
+"us.rental.property.0.l22" = "7500"
+"us.rental.property.0.unallowed_loss_carryforward" = "15500"
+"us.sche.l26" = "-7500"
+"us.sch1.l5" = "-7500"
+"us.f1040.l11b" = "127500"
+"us.f8995.l15" = "17431"
+"us.f1040.l15" = "93969"
+"us.f1040.l16" = "15385"
+"us.f1040.l24" = "28636"

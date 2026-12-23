@@ -1,0 +1,29 @@
+[meta]
+id = "ok-single-w2"
+tax_year = 2026
+jurisdictions = ["us", "ok"]
+provenance = "synthetic"
+source = "research/specs/2026/ok/resident.md"
+notes = "Single resident under 65 with $55,000 W-2 under HB 2764 4-bracket schedule ($6,350 std ded, $1,000 exemption)."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1989-05-10"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ok.residency" = "full_year_resident"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "55000.00", "15" = "OK", "16" = "55000.00", "17" = "2100.00" }
+
+[expected]
+"ok.f511.l1" = "55000"
+"ok.f511.l7" = "55000"
+"ok.f511.l10" = "6350"
+"ok.f511.l11" = "1000"
+"ok.f511.l13" = "47650"
+"ok.f511.l14" = "1931"
+"ok.summary.total_tax" = "1931"

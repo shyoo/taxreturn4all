@@ -1,0 +1,80 @@
+# Form N-11: Hawaii Resident Individual Income Tax Return — TY2026
+
+**Status**: verified (independent review, 2026-11-26)
+
+| | |
+|---|---|
+| Form | `n11` (Form N-11, full-year resident) |
+| Sources | **2026 Primary:** `hidotax.ann2026_06.2026`, `hileg.hrs235_51.2026`, `hileg.hrs235_2_4.2026`, `hileg.hrs235_2_3.2026`, `hileg.hrs235_54.2026`, `hileg.hrs235_7.2026`, `hileg.hb2329.2026`, `treasury.eo14368.2026`<br>**Baseline Structural Reference (pending 2026 Form N-11 release):** `hidotax.n11.2025`, `hidotax.n11ins.2025` |
+| Author | Antigravity (Wave 3B Sources & Specs Author), 2026-11-26 |
+| Verifier | Independent Wave 3B Specs Verifier, 2026-11-26 |
+| Scope | Full-year Hawaii resident monetary core on Form N-11 (Tier 1): federal AGI starting point (`us.f1040.l11a`), Hawaii additions (`Line 8` COLA/ERS wage difference, `Line 9` out-of-state municipal bond interest), Hawaii subtractions (`Line 13` qualifying employer-funded and government retirement pensions, `Line 14` 100% Social Security / Tier 1 RRB benefits, `Line 15` up to **`$9,030`** military reserve / Hawaii National Guard duty pay per `HRS § 235-7(a)(7)` + `EO 14368` Schedule 8 `E-5 > 8 yrs = $4,299.90/mo`, and `Line 18` U.S. government obligations interest), **TY2026 statutory standard deduction increase under `HRS § 235-2.4(a)(2)(F)` (`$8,000` Single/MFS; `$12,000` HoH; `$16,000` MFJ/QSS; dependent floor `min(std, max($500, earned_income))`)**, Hawaii personal/dependent/age-65+ exemptions (`$1,144` each) and certified disability exemption (`$7,000` in lieu of regular/age/dependent exemptions), 12-bracket progressive tax schedule (`1.40%`–`11.00%` under `HRS § 235-51` for taxable years beginning after Dec. 31, 2024; Tax Table `$50` bands `< $100,000` and Tax Rate Schedules `>= $100,000`), `7.25%` alternative maximum net capital gains rate (`Line 27a`), Hawaii income tax withheld (`Line 37`), estimated/prior-year/extension payments (`Lines 38–40`), voluntary contributions (`Lines 43a–43c`), and overpayment / refund / apply-to-2027 / balance due (`Lines 42–49`). **Explicitly unsupported (must emit `Unsupported` diagnostic):** nonresident or part-year resident (`Form N-15`), credit for income taxes paid to other states/foreign countries (`Schedule CR` Line 12), Hawaii itemized deductions (`Lines 21a–22`, including Pease phaseout `HRS § 235-2.4(c)` and restored `IRC §§ 67/165(h)(5)/274` conformity under Act 35), Schedule X credits (`Lines 29–30`), Form N-311 (`Line 28`), Child Passenger Restraint Credit (`Line 31`), Schedule CR credits including Hawaii EITC (`Form N-356`), Individual Housing Account (`Line 16`), Exceptional Trees (`Line 17`), **Act 35 SLH 2026 (`hidotax.ann2026_06.2026`) OBBBA conformity/decoupling items entering return computation when non-zero** (`IRC § 139K` scholarship exclusion add-back, `IRC § 224` qualified tips deduction below FAGI, and `IRC § 170(p)` non-itemizer charitable deduction below FAGI, pending 2026 Form N-11 line placement), complex `Line 10` / `Line 18` worksheets, special tax computation forms (`N-2`, `N-103`, `N-152`, `N-168`, `N-615`, `N-814`), and `Form N-210` penalty (`Line 50`). |
+
+## Inputs
+
+| Fact id | Type | Meaning | Source |
+|---|---|---|---|
+| `us.filing_status` | Enum | `single`, `mfj`, `mfs`, `hoh`, `qss` (`Form N-11` Boxes 1–5) | `hileg.hrs235_51.2026`; `hidotax.n11.2025` p.1 |
+| `us.taxpayer.dob`, `us.spouse.dob` | Date | Age `>= 65` on `2027-01-01` (`dob < 1962-01-02`) for extra `$1,144` exemption | `hileg.hrs235_54.2026`; `hidotax.n11ins.2025` p.9 (+1 yr) |
+| `us.taxpayer.can_be_claimed_as_dependent`, `us.spouse.can_be_claimed_as_dependent` | Boolean | Disallows Line 6a/6b exemptions (`HRS § 235-54`) and limits Line 23 std. ded. (`HRS § 235-2.4(a)(3)`) | `hileg.hrs235_54.2026`; `hileg.hrs235_2_4.2026` |
+| `us.spouse.itemizes_separate` | Boolean | MFS spouse itemizes (forces mandatory HI itemizing) | `hileg.hrs235_2_4.2026`; `hidotax.n11ins.2025` p.15 |
+| `us.dependents.count` | Integer | Total qualifying dependents (`6c + 6d`) | `hileg.hrs235_54.2026`; `hidotax.n11.2025` p.1 |
+| `us.f1040.l1z`, `l6b`, `l7a`, `l11a` | Money | Federal wages (earned income check), taxable SS/Tier 1 RRB (`Line 14`), capital gain, Federal AGI (`Line 7`) | `hidotax.n11.2025` p.2; `hileg.hrs235_2_3.2026` |
+| `us.schd.l15`, `us.schd.l16`, `us.f8815.l14` | Money | Net LTCG, combined Schedule D gain (`7.25%` alt CG), Form 8815 excluded savings bond int. | `hileg.hrs235_51.2026` (f); `hileg.hrs235_7.2026` |
+| `us.f1040.charity_non_itemizer`, `us.sch1a.l13` (`us.sch1a.*`), `us.f1040.irc139k_scholarship` | Money | Federal `§ 170(p)` charity, `§ 224` tips, and `§ 139K` scholarships (`Act 35` conformity/decoupling items guarded pending 2026 Form N-11 line) | `hidotax.ann2026_06.2026` pp.2–3 |
+| `us.w2.*.box1`, `.box15`..`.box17`, `us.1099-int.*.box3`, `us.1099-oid.*.box8`, `us.1099-*` | Money / String | HI wages & `"HI"` withholding, U.S. govt interest/OID | `hidotax.n11ins.2025` pp.11, 14, 22 |
+| `hi.residency` | Choice | `full_year_resident` / `part_year_resident` / `nonresident` | `hidotax.n11ins.2025` p.5 |
+| `hi.estimated_payments`, `hi.prior_year_overpayment_applied`, `hi.extension_payments`, `hi.refund.apply_to_estimated_tax` | Money | 2026 N-200V estimated/extension payments, 2025 credit carryforward, 2027 carryforward | `hidotax.n11.2025` pp.3–4 |
+| `hi.other_state_credit_claimed`, `hi.oos_muni_interest`, `hi.exempt_pension`, `hi.military_reserve_guard_pay` | Bool / Money | Out-of-state credit flag, non-HI muni interest (`Line 9`), qualifying exempt pension (`Line 13`), military reserve/HI Guard pay (`Line 15`, max `$9,030`) | `hileg.hrs235_7.2026`; `treasury.eo14368.2026` |
+| `hi.taxpayer.is_disabled_n172`, `hi.spouse.is_disabled_n172` | Boolean | Form N-172 certified disability (`$7,000` exemption in lieu of `$1,144`) | `hileg.hrs235_54.2026` (c) |
+| `hi.donations.*`, `hi.itemized_deductions`, `hi.n11.itemizes`, `hi.other_additions`, `hi.iha_deduction`, `hi.exceptional_trees_deduction`, `hi.other_subtractions`, `hi.refundable_credits_claimed`, `hi.nonrefundable_credits_claimed`, `hi.unsupported.*` | Any | Voluntary checkoffs (`Lines 43a–43c`); Tier 1 out-of-scope guards (`hi.scope`) | `hidotax.n11.2025` pp.2–3 |
+
+## Lines
+
+Form N-11 structure follows `hidotax.n11.2025` baseline with TY2026 statutory figures from `hileg.hrs235_*`, `hidotax.ann2026_06.2026`, and `treasury.eo14368.2026`:
+
+| Line id | Label (abbreviated) | Formula / rule | Rounding | Citation |
+|---|---|---|---|---|
+| `hi.n11.l6a`..`l6e` | Regular, 65+, Dependent exemptions | `l6a = 0` if dependent else `1 + (1 if tp_dob < 1962-01-02)`; `l6b = 0` if not `mfj` or sp_dep else `1 + (1 if sp_dob < 1962-01-02)`; `l6c + l6d = us.dependents.count`; `l6e = l6a + l6b + l6c + l6d` | integer | `hileg.hrs235_54.2026` (a); `hidotax.n11.2025` p.1 |
+| `hi.n11.l7`..`l12` | Federal AGI + Additions | `l7 = us.f1040.l11a`, `l8 = sum_hi_w2(max(0, box16 - box1))`, `l9 = hi.oos_muni_interest`, `l10 = $0` (`Unsupported` if > 0 or `§ 139K`), `l11 = l8 + l9 + l10`, `l12 = l7 + l11` | whole dollars | `hileg.hrs235_7.2026` (b); `hidotax.n11.2025` p.2 |
+| `hi.n11.l13` | Exempt pensions | `hi.exempt_pension` (qualifying employer-funded / government pensions) | whole dollars | `hileg.hrs235_7.2026` (a)(2)–(3) |
+| `hi.n11.l14` | Social Security & Tier 1 RRB | `us.f1040.l6b` (100% excluded) | whole dollars | `hileg.hrs235_2_3.2026` (b)(3) |
+| `hi.n11.l15` | Military reserve / HI National Guard | `min($9,030, hi.military_reserve_guard_pay)` per qualifying member (`63/30 * $4,299.90 = $9,029.79 -> $9,030`) | whole dollars | `hileg.hrs235_7.2026` (a)(7)(E); `treasury.eo14368.2026` Sch. 8 |
+| `hi.n11.l16`..`l18` | Housing, Trees, Other Subtractions | `l16 = l17 = $0` (`Unsupported` if > 0); `l18 = max(0, sum(1099-int.*.box3) + sum(1099-oid.*.box8) - us.f8815.l14)` (`Unsupported` if Act 35 `§ 224` tips or `§ 170(p)` charity > 0) | whole dollars | `hileg.hrs235_7.2026` (a)(1); `hidotax.ann2026_06.2026` pp.2–3 |
+| `hi.n11.l19`, `l20` | Total Subtractions & HI AGI | `l19 = sum(l13..l18)`; `l20 = l12 - l19` (`Unsupported` if `< 0` NOL) | whole dollars | `hidotax.n11.2025` p.2 Lines 19–20 |
+| `hi.n11.l22` | Itemized deductions | `$0` in Tier 1 (`Unsupported` if itemizing or `us.spouse.itemizes_separate`) | whole dollars | `hileg.hrs235_2_4.2026`; `hidotax.n11.2025` p.2 Line 22 |
+| `hi.n11.l23` | Standard Deduction (TY2026 increase) | **`$8,000` (`single`/`mfs`), `$12,000` (`hoh`), `$16,000` (`mfj`/`qss`)**; if dependent: `min(status_std, max($500, earned_income))` | whole dollars | `hileg.hrs235_2_4.2026` (a)(2)(F), (a)(3) |
+| `hi.n11.l24`, `l25` | Balance & Exemptions | `l24 = l20 - l23`; `l25 = l6e * $1,144` (or Form N-172 disability `$7,000` / `$8,144` / `$9,288` / `$14,000`) | whole dollars | `hileg.hrs235_54.2026`; `hidotax.n11.2025` p.2–3 |
+| `hi.n11.l26` | Hawaii Taxable Income | `max(0, l24 - l25)` | whole dollars | `hidotax.n11.2025` p.3 Line 26 |
+| `hi.n11.l27a`, `l27` | Alt CG & Hawaii Tax | Regular tax (`Tax Table` `$50` midpoint `< $100k`, `Tax Rate Schedule` `>= $100k` under `HRS § 235-51`), or `min(regular_tax, tax(max(l26 - hawaii_net_cg, floor)) + (l26 - floor_ti) * 7.25%)` | whole dollars | `hileg.hrs235_51.2026` (a)–(c), (f); `hidotax.n11ins.2025` pp.33, 36–48 |
+| `hi.n11.l28`..`l41` | Credits, Balance & Payments | `l28..l32 = l35 = $0` (`Unsupported` if claimed); `l34 = l36 = l27`; `l37 = sum("HI" wh)`; `l38..l40 = est/prior/ext`; `l41 = sum(l37..l40)` | whole dollars | `hidotax.n11.2025` p.3 Lines 28–41 |
+| `hi.n11.l42`..`l48` | Overpayment / Refund / Owed | `l42 = max(0, l41 - l36)`, `l44 = sum(l43a..l43c)`, `l45 = max(0, l42 - l44)`, `l46 = min(l45, apply_to_2027)`, `l47a = l45 - l46` (if `>= $1`), `l48 = max(0, l36 - l41)` | whole dollars | `hidotax.n11.2025` pp.3–4 Lines 42–48 |
+
+## Conditions and edge cases
+
+1. **TY2026 Standard Deduction Step-Up (`hileg.hrs235_2_4.2026` § 235-2.4(a)(2)(F)):** Effective for taxable years beginning after Dec. 31, 2025 (`TY2026`), Hawaii's standard deduction nearly doubles from `$4,400/$6,424/$8,800` to **`$8,000` (`single`/`mfs`), `$12,000` (`hoh`), and `$16,000` (`mfj`/`qss`)**. Dependent limitation stays `max($500, earned_income)` (`§ 235-2.4(a)(3)`).
+2. **Tax Brackets Unchanged in TY2026 & Printed-Base Rounding Note (`hileg.hrs235_51.2026`, `hidotax.ann2026_06.2026` pp. 1–2):** `Act 46, SLH 2024` widened brackets apply for taxable years beginning *after Dec. 31, 2024* (`TY2025` and `TY2026`: e.g., `1.40%` up to `$9,600/$19,200/$14,400`; `11.00%` above `$325,000/$650,000/$487,500`). The next bracket widening (`$14,400/$28,800/$21,600` etc.) and `Act 24, SLH 2026` adjustments (`13%` top bracket) take effect beginning **TY2027** (`after Dec. 31, 2026`). `7.25%` alternative net capital gain maximum tax rate (`HRS § 235-51(f)`, floors `$24k/$36k/$48k`) remains in effect. **Rounding convention:** `HRS § 235-51(a)–(c)` and the DOTAX Tax Table / Tax Rate Schedules (`hidotax.n11ins.2025` pp. 43, 48) print cumulative base tax amounts rounded to whole dollars (e.g., `$1,675` vs exact `$1,675.20`; `$5,078` vs exact `$5,078.40`), causing up to a `$1` delta versus continuous `eval_brackets` used in `t4a-states-2025/src/hi.rs` (e.g., Ex 2 `$6,098` printed-base vs `$6,099` continuous `eval_brackets`; Ex 3 `$2,238` printed DOTAX Tax Table vs `$2,239` continuous `eval_brackets`). Both values are continuous/monotone across brackets; if `params/hi.toml` for TY2026 encodes statutory rounded `base` amounts instead of continuous brackets, register `[[printed_base_rounding]]` in `formal/z3/known_cliffs.toml`.
+3. **Military Reserve / Hawaii National Guard Cap (`hileg.hrs235_7.2026` § 235-7(a)(7)(E); `treasury.eo14368.2026` Schedule 8):** Statutory exclusion equals `48 drills + 15 annual duty days = 63/30` months at 2026 `E-5 over 8 years` basic pay (`$4,299.90/mo` under `EO 14368`, effective Jan. 1, 2026): `63 / 30 * $4,299.90 = $9,029.79 -> $9,030` (up from `$8,636` in TY2025).
+4. **Act 35, SLH 2026 OBBBA IRC Conformity (`hidotax.ann2026_06.2026` pp. 2–3, `hileg.hb2329.2026`):** Act 35 updates `HRS § 235-2.3(a)` to Dec. 31, 2025 effective for TY2026:
+   - *Above-FAGI items*: conforms to `IRC §§ 128/139J` (Trump accounts, excluded in FAGI) and **decouples from `IRC § 139K`** (SGO scholarship gross income exclusion -> triggers `Unsupported` if non-zero).
+   - *Below-FAGI items*: **conforms to `IRC § 224` (qualified tips up to `$25,000`) and `IRC § 170` (including non-itemizer charitable deduction)**, while **decoupling from `IRC § 225` (overtime), `§ 163(h)` (car loan interest), and OBBBA senior deduction** (`§ 235-2.4` also overrides `§ 63(f)`). Because `Form N-11` starts from FAGI (`Line 7`) and DOTAX has not yet released the 2026 `Form N-11` showing which line receives `§ 224` tips or `§ 170(p)` non-itemizer charity, Tier 1 leaves `§ 225` overtime / `§ 163(h)` auto interest / senior deduction cleanly ignored (they do not affect FAGI or HI tax) and emits `Unsupported` if `§ 224` qualified tips, `§ 170(p)` non-itemizer charity, or `§ 139K` scholarships are non-zero.
+5. **`$0`-Income Readiness & `hi.scope`:** Setting `hi.residency = "full_year_resident"` with `$0` income leaves all optional flags `false` / money `$0` and yields `hi.n11.l27 = $0` with zero `Error`/`Unsupported` diagnostics. `hi.scope` emits `Unsupported` on `hi.residency != "full_year_resident"`, `hi.other_state_credit_claimed`, itemizing (`hi.n11.itemizes`, `hi.itemized_deductions > 0`, `us.spouse.itemizes_separate`), negative `hi.n11.l20` (NOL), `hi.other_additions`, `hi.iha_deduction`, `hi.exceptional_trees_deduction`, `hi.other_subtractions`, `hi.refundable_credits_claimed`, `hi.nonrefundable_credits_claimed`, Act 35 unmapped items (`us.sch1a.l13 > 0` `§ 224` tips -> `hi.n11.l18`, `us.f1040.charity_non_itemizer > 0` `§ 170(p)` -> `hi.n11.l18`, `us.f1040.irc139k_scholarship > 0` `§ 139K` -> `hi.n11.l10`), or any active `hi.unsupported.*`.
+
+## Worked examples (become tests)
+
+| Scenario | Key Inputs | Expected (Python `Decimal` verified) |
+|---|---|---|
+| Single W-2 | Single, W-2 `$63,619` (`HI`, wh `$3,000`) | `l7 = $63,619`, `l23 = $8,000`, `l25 = $1,144`, `l26 = $54,475`, `l27 = $3,031` (`$54,450–$54,500` band), `l48 = $31` |
+| MFJ + 2 Dependents | MFJ, W-2 `$130,000` (`HI`, wh `$5,200`), 2 children | `l6e = 4`, `l23 = $16,000`, `l25 = $4,576`, `l26 = $109,424`, `l27 = $6,099` (`eval_brackets`; `$6,098` using HRS § 235-51 printed `$5,078` base), `l48 = $899` (`$898` printed-base) |
+| Single Military Reserve / HI Guard (`$9,030` cap) | Single, civilian W-2 `$50,000`, HI Guard drill pay `$12,000` (`HI`, total wh `$2,500`) | `l7 = $62,000`, `l15 = $9,030`, `l20 = $52,970`, `l23 = $8,000`, `l25 = $1,144`, `l26 = $43,826`, `l27 = $2,239` (`eval_brackets` `$43,800–$43,850` mid `$43,825`; `$2,238` printed DOTAX Tax Table using `$1,675` base), `l47a = $261` (`$262` printed-base) |
+| Single Investor + Treasury + 7.25% CG | Single, W-2 `$53,619` (`HI`, wh `$2,500`), U.S. Treasury int `$4,000`, LTCG `$30,000` | `l7 = $87,619`, `l18 = $4,000`, `l20 = $83,619`, `l23 = $8,000`, `l25 = $1,144`, `l26 = $74,475`, `l27a = $30,000`, `l27 = $4,460` (saves `$91` vs regular `$4,551`), `l48 = $1,960` |
+
+## Changes from prior year
+
+- **Standard Deduction Nearly Doubled (`hileg.hrs235_2_4.2026` § 235-2.4(a)(2)(F)):** TY2026 standard deduction increases from `$4,400/$6,424/$8,800` to **`$8,000` (Single/MFS), `$12,000` (HoH), and `$16,000` (MFJ/QSS)**.
+- **Military Reserve / Guard Exclusion (`hileg.hrs235_7.2026`; `treasury.eo14368.2026`):** Increases from `$8,636` to **`$9,030`** (`63/30 * $4,299.90`).
+- **Act 35, SLH 2026 IRC Conformity (`hidotax.ann2026_06.2026` pp. 2–3):** Updates IRC conformity to Dec. 31, 2025 for TY2026 (conforms to `§§ 128/139J/170/224`, decouples from `§§ 139K/163(h)/225`).
+
+## Open questions
+
+- DOTAX has not yet released the TY2026 `Form N-11` / `N-11 Instructions` PDFs; confirm exact Form N-11 line placement for Act 35 `§ 224` tips, `§ 170(p)` non-itemizer charity, and `§ 139K` addback upon release (guarded via `Unsupported` whenever non-zero in the interim).

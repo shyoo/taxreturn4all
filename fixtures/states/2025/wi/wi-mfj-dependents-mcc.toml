@@ -1,0 +1,62 @@
+[meta]
+id = "wi-mfj-dependents-mcc"
+tax_year = 2025
+jurisdictions = ["us", "wi"]
+provenance = "synthetic"
+source = "2025 Wis. Act 15 §226 (Wis. Stat. §71.06(2)(k)); Form 1 Instructions (2025) pp.15, 20–21, 36, 44; Form 1 p.4 (Schedule 2)"
+notes = "MFJ Wisconsin full-year residents with 2 qualifying child dependents, both spouses employed (taxpayer W-2 $80,000, WI wh $3,800; spouse W-2 $40,000, WI wh $1,800), and $3,200 homeowner property taxes paid. WI income = $120,000; Standard Deduction Table [120,000, 120,500) MFJ = $6,906; 4 exemptions * $700 = $2,800 -> WI taxable income = $110,294. Tax Computation Worksheet Section B: $110,294 * 5.3% - $781.92 = $5,063.662 -> $5,064. Homeowner School Property Tax Credit = $300; Married Couple Credit (Schedule 2) = 3% * min($16,000, $40,000) = $480. Net tax = $5,064 - $300 - $480 = $4,284. Refund = $5,600 - $4,284 = $1,316."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1983-04-20"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.dob" = "1984-10-08"
+"us.spouse.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.person.0.relationship" = "son"
+"us.person.0.dob" = "2016-05-10"
+"us.person.0.citizenship" = "us_citizen"
+"us.person.0.ssn_valid_for_employment" = true
+"us.person.0.has_valid_tin" = true
+"us.person.0.months_lived_with_taxpayer" = 12
+"us.person.0.gross_income" = "0.00"
+"us.person.0.taxpayer_provided_over_half_support" = true
+"us.person.1.relationship" = "daughter"
+"us.person.1.dob" = "2018-09-12"
+"us.person.1.citizenship" = "us_citizen"
+"us.person.1.ssn_valid_for_employment" = true
+"us.person.1.has_valid_tin" = true
+"us.person.1.months_lived_with_taxpayer" = 12
+"us.person.1.gross_income" = "0.00"
+"us.person.1.taxpayer_provided_over_half_support" = true
+"wi.residency" = "full_year_resident"
+"wi.estimated_payments" = "0.00"
+"wi.other_state_credit_claimed" = false
+"wi.property_taxes_paid" = "3200.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "80000.00", "15" = "WI", "16" = "80000.00", "17" = "3800.00" }
+
+[[documents]]
+kind = "w2"
+owner = "spouse"
+boxes = { "1" = "40000.00", "15" = "WI", "16" = "40000.00", "17" = "1800.00" }
+
+[expected]
+"us.f1040.l11a" = "120000"
+"wi.form1.l1" = "120000"
+"wi.form1.l7" = "120000"
+"wi.form1.l8" = "6906"
+"wi.form1.l10c" = "2800"
+"wi.form1.l11" = "110294"
+"wi.form1.l12" = "5064"
+"wi.form1.l16b" = "300"
+"wi.form1.l18" = "480"
+"wi.form1.l22" = "4284"
+"wi.form1.l40" = "1316"
+"wi.summary.agi" = "120000"
+"wi.summary.total_tax" = "4284"
+"wi.summary.refund_or_owed" = "1316"

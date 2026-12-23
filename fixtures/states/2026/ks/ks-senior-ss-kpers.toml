@@ -1,0 +1,61 @@
+[meta]
+id = "ks-senior-ss-kpers"
+tax_year = 2026
+jurisdictions = ["us", "ks"]
+provenance = "synthetic"
+source = "ksleg.ksa79_32_117.2026 (c); ksleg.ksa79_32_119.2026; ksdor.notice26_11.2026; research/specs/2026/ks/resident.md"
+notes = "Single senior (age 69, DOB 1957-04-10) full-year KS resident with $35,000 KPERS pension (exempt via ks.exempt_pension), $20,000 private pension ($600 KS wh), $29,990 bank interest, and $25,000 Social Security (l6b = $21,250, FAGI = $106,240). Sch S subtracts $21,250 SS + $35,000 KPERS -> KAGI $49,990; std ded $4,455 ($3,605 + $850); exemption $9,160; taxable = $36,375; tax = $1,942; balance due = $1,342."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1957-04-10"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ks.residency" = "full_year_resident"
+"ks.estimated_payments" = "0.00"
+"ks.other_state_credit_claimed" = false
+"ks.local_tax_applicable" = false
+"ks.exempt_pension" = "35000.00"
+"us.1099-r.0.ira_sep_simple" = false
+"us.1099-r.1.ira_sep_simple" = false
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "35000.00", "2a" = "35000.00", "7" = "7" }
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "20000.00", "2a" = "20000.00", "7" = "7", "15" = "KS", "14" = "600.00" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "29990.00" }
+
+[[documents]]
+kind = "ssa-1099"
+owner = "taxpayer"
+boxes = { "5" = "25000.00", "6" = "0.00" }
+
+[expected]
+"us.f1040.l6b" = "21250"
+"us.f1040.l11a" = "106240"
+"ks.k40.l1" = "106240"
+"ks.schs.a10" = "21250"
+"ks.schs.a14" = "35000"
+"ks.schs.a26" = "56250"
+"ks.schs.a27" = "-56250"
+"ks.k40.l3" = "49990"
+"ks.k40.l4" = "4455"
+"ks.k40.l5" = "9160"
+"ks.k40.l7" = "36375"
+"ks.k40.l8" = "1942"
+"ks.k40.l18" = "1942"
+"ks.k40.l19" = "600"
+"ks.k40.l28" = "1342"
+"ks.summary.agi" = "49990"
+"ks.summary.total_tax" = "1942"
+"ks.summary.refund_or_owed" = "-1342"

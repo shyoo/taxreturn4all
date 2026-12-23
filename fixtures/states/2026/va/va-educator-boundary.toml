@@ -1,0 +1,25 @@
+[meta]
+id = "va-educator-boundary"
+tax_year = 2026
+jurisdictions = ["us", "va"]
+provenance = "synthetic"
+source = "va-tax.leg-summary.2026; research/specs/2026/va/resident.md"
+notes = "Boundary check: TY2026 Virginia Eligible Educator Expenses Deduction triggers Unsupported('va.educator_expenses') pending 2026 Schedule ADJ line placement."
+expected_unsupported = ["va.educator_expenses"]
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1987-03-21"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.taxpayer.educator_expenses" = "350.00"
+"us.eic.opt_out" = true
+"va.residency" = "full_year_resident"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "50000.00", "15" = "VA", "16" = "50000.00", "17" = "2300.00" }
+
+[expected]
+"va.f760.l9" = "49650"

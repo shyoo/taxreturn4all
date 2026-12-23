@@ -1,0 +1,39 @@
+[meta]
+id = "fed-2026-f8962-401-cliff-repay"
+tax_year = 2026
+jurisdictions = ["us"]
+provenance = "synthetic"
+source = "research/specs/2026/us/f8962.md Section 5 Example 2; irs.dft.f8962.2026; irs.dft.i8962.2026 pp. 2, 10"
+notes = "MFJ family size 2 with $85,000 household income (> 4 * $21,150 = $84,600) hits the restored TY2026 400% FPL cliff (Line 5 = 401): $0 allowable PTC and uncapped $4,800 excess APTC repayment on Line 27 -> Schedule 2 Line 1a -> Form 1040 Line 17."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1985-03-14"
+"us.spouse.dob" = "1986-07-22"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.1095a.0.annual.a" = "12000.00"
+"us.1095a.0.annual.b" = "11400.00"
+"us.1095a.0.annual.c" = "4800.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "85000.00" }
+
+[expected]
+"us.f8962.l1" = "2"
+"us.f8962.l3" = "85000"
+"us.f8962.l4" = "21150"
+"us.f8962.l5" = "401"
+"us.f8962.l6" = "true"
+"us.f8962.eligible" = "false"
+"us.f8962.l24" = "0"
+"us.f8962.l25" = "4800"
+"us.f8962.l26" = "0"
+"us.f8962.l27" = "4800"
+"us.sch2.l1a" = "4800"
+"us.sch2.l3" = "4800"
+"us.f1040.l17" = "4800"

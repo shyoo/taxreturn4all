@@ -1,0 +1,215 @@
+form = "f3506"
+jurisdiction = "ca"
+year = 2025
+source = "ftb.blank.f3506.2025"
+pdf = "forms/official/2025/f3506.pdf"
+sequence = "4"
+complete = false
+
+[[fields]]
+id = "id.taxpayer.name"
+field = "3506 - 1000"
+kind = "text"
+page = 1
+rect = [36.0, 684.0, 414.0, 699.0]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "3506 - 1001"
+kind = "ssn"
+page = 1
+rect = [415.0, 684.0, 576.0, 699.0]
+pii = true
+
+[[fields]]
+id = "ca.f3506.l4"
+field = "3506 - 1050"
+kind = "money-dollars"
+page = 1
+rect = [481.5, 263.4, 562.32, 277.4]
+pii = false
+
+[[fields]]
+id = "ca.f3506.l5"
+field = "3506 - 1051"
+kind = "money-dollars"
+page = 1
+rect = [481.5, 203.4, 562.32, 217.4]
+pii = false
+
+[[fields]]
+id = "ca.f3506.l6"
+field = "3506 - 1052"
+kind = "money-dollars"
+page = 1
+rect = [481.5, 139.0, 562.32, 152.0]
+pii = false
+
+[[fields]]
+id = "ca.f3506.l8"
+field = "3506 - 1054"
+kind = "money-dollars"
+page = 1
+rect = [481.5, 114.6, 562.32, 126.08]
+pii = false
+
+[[fields]]
+id = "ca.f3506.l12"
+field = "3506 - 1058"
+kind = "money-dollars"
+page = 1
+rect = [481.5, 65.28, 562.32, 77.28]
+pii = false
+
+[[fields]]
+id = "ca.f3506.l13"
+field = "3506 - 2001"
+kind = "money-dollars"
+page = 2
+rect = [474.0, 678.0, 562.0, 690.0]
+pii = false
+
+[[fields]]
+id = "ca.f3506.l14"
+field = "3506 - 2002"
+kind = "money-dollars"
+page = 2
+rect = [474.0, 665.0, 562.0, 677.0]
+pii = false
+
+[[fields]]
+id = "ca.f3506.l16"
+field = "3506 - 2004"
+kind = "money-dollars"
+page = 2
+rect = [474.0, 639.0, 562.0, 651.0]
+pii = false
+
+[[fields]]
+id = "ca.f3506.l17"
+field = "3506 - 2005"
+kind = "money-dollars"
+page = 2
+rect = [354.4, 616.0, 441.4, 628.0]
+pii = false
+
+[[fields]]
+id = "ca.f3506.l18"
+field = "3506 - 2006"
+kind = "money-dollars"
+page = 2
+rect = [354.4, 603.0, 441.4, 615.0]
+pii = false
+
+[[fields]]
+id = "ca.f3506.l19"
+field = "3506 - 2007"
+kind = "money-dollars"
+page = 2
+rect = [354.4, 590.0, 441.4, 602.0]
+pii = false
+
+[[fields]]
+id = "ca.f3506.l20"
+field = "3506 - 2008"
+kind = "money-dollars"
+page = 2
+rect = [354.4, 544.0, 441.4, 556.0]
+pii = false
+
+[[fields]]
+id = "ca.f3506.l21"
+field = "3506 - 2009"
+kind = "money-dollars"
+page = 2
+rect = [354.4, 531.0, 441.4, 543.0]
+pii = false
+
+[[fields]]
+id = "ca.f3506.l22"
+field = "3506 - 2010"
+kind = "money-dollars"
+page = 2
+rect = [354.4, 496.0, 441.4, 508.0]
+pii = false
+
+[[fields]]
+id = "ca.f3506.l24"
+field = "3506 - 2012"
+kind = "money-dollars"
+page = 2
+rect = [354.4, 460.0, 441.4, 472.0]
+pii = false
+
+[[fields]]
+id = "ca.f3506.l25"
+field = "3506 - 2013"
+kind = "money-dollars"
+page = 2
+rect = [474.0, 447.0, 562.0, 459.0]
+pii = false
+
+[[fields]]
+id = "ca.f3506.l26"
+field = "3506 - 2014"
+kind = "money-dollars"
+page = 2
+rect = [474.0, 435.0, 562.0, 447.0]
+pii = false
+
+[[fields]]
+id = "ca.f3506.l27"
+field = "3506 - 2015"
+kind = "money-dollars"
+page = 2
+rect = [474.0, 423.0, 562.0, 435.0]
+pii = false
+
+[[fields]]
+id = "ca.f3506.l28"
+field = "3506 - 2016"
+kind = "money-dollars"
+page = 2
+rect = [474.0, 411.0, 562.0, 423.0]
+pii = false
+
+[[fields]]
+id = "ca.f3506.l29"
+field = "3506 - 2017"
+kind = "money-dollars"
+page = 2
+rect = [474.0, 399.0, 562.0, 411.0]
+pii = false
+
+[[fields]]
+id = "ca.f3506.l30"
+field = "3506 - 2018"
+kind = "money-dollars"
+page = 2
+rect = [474.0, 376.0, 562.0, 388.0]
+pii = false
+
+[[fields]]
+id = "ca.f3506.l31"
+field = "3506 - 2019"
+kind = "money-dollars"
+page = 2
+rect = [474.0, 364.0, 562.0, 376.0]
+pii = false
+
+[[fields]]
+id = "ca.f3506.l32"
+field = "3506 - 2020"
+kind = "money-dollars"
+page = 2
+rect = [474.0, 352.0, 562.0, 364.0]
+pii = false
+
+[[fields]]
+id = "ca.f3506.l33"
+field = "3506 - 2021"
+kind = "money-dollars"
+page = 2
+rect = [474.0, 329.0, 562.0, 341.0]
+pii = false

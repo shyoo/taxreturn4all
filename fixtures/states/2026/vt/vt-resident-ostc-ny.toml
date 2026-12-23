@@ -1,0 +1,60 @@
+[meta]
+id = "vt-resident-ostc-ny"
+tax_year = 2026
+jurisdictions = ["us", "vt"]
+provenance = "synthetic"
+source = "research/specs/2026/vt/phase2.md Example 4; vt-tax.in117.2025; vt-tax.fall-symposium.2026 pp.36-40, 134"
+notes = "Spec Phase 2 Example 4: Single full-year VT resident with $60,000 VT W-2 ($2,400 VT wh), $40,000 NY W-2, and $500 U.S. Treasury interest (FAGI = $100,500). IN-112 Line 7 = $500 -> IN-111 Line 3 = $100,000 -> VT TI = $86,750 -> Line 8 = $4,076. Schedule IN-117: Line 9 = $40,000, Line 17 = $100,000, Line 19 = $1,630 (< $2,500 NY tax paid) -> IN-111 Line 17 = $1,630 -> Line 20 = $2,446; balance due = $46."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1989-11-04"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"vt.residency" = "full_year_resident"
+"vt.other_state_credit_claimed" = true
+"vt.ostc.other_state" = "NY"
+"vt.ostc.qualifying_income" = "40000.00"
+"vt.ostc.tax_paid" = "2500.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "2" = "8000.00", "15" = "VT", "16" = "60000.00", "17" = "2400.00" }
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "40000.00", "2" = "5000.00", "15" = "NY", "16" = "40000.00", "17" = "2500.00" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "3" = "500.00" }
+
+[expected]
+"us.f1040.l11b" = "100500"
+"vt.in111.l1" = "100500"
+"vt.in112.l7" = "500"
+"vt.in111.l3" = "100000"
+"vt.in111.l7" = "86750"
+"vt.in111.l8" = "4076"
+"vt.in111.l14" = "4076"
+"vt.in111.l16" = "4076"
+"vt.in117.l2" = "40000"
+"vt.in117.l9" = "40000"
+"vt.in117.l17" = "100000"
+"vt.in117.l18" = "4076"
+"vt.in117.l19" = "1630"
+"vt.in117.l20" = "2500"
+"vt.in117.l21" = "1630"
+"vt.in117.l26" = "1630"
+"vt.in111.l17" = "1630"
+"vt.in111.l20" = "2446"
+"vt.in111.l25" = "2446"
+"vt.in111.l30" = "46"
+"vt.summary.agi" = "100000"
+"vt.summary.taxable_income" = "86750"
+"vt.summary.total_tax" = "2446"
+"vt.summary.refund_or_owed" = "-46"

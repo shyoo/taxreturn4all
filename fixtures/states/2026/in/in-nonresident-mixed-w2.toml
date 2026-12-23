@@ -1,0 +1,42 @@
+[meta]
+id = "in-nonresident-mixed-w2"
+tax_year = 2026
+jurisdictions = ["us", "in"]
+provenance = "synthetic"
+source = "in-dor.dn01.2026; in-dor.it40pnr.2025; in-dor.it40pnr-scha.2025; in-dor.it40pnr-booklet.2025; research/specs/2026/in/phase2.md"
+notes = "Phase 2 Worked Example 2: Single nonresident with TX W-2 ($60,000) and IN W-2 ($40,000, $1,000 IN withheld). Sch A Box 21D = 40000 / 100000 = 0.400; Sch D Line 9 prorated exemption = $400; IN taxable AGI = $39,600 * 2.95% = $1,168; amount owed = $168."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1985-06-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"in.residency" = "nonresident"
+"in.local_tax_applicable" = false
+"in.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "15" = "TX", "16" = "60000.00" }
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "40000.00", "15" = "IN", "16" = "40000.00", "17" = "1000.00" }
+
+[expected]
+"in.it40pnr.scha.l21_a" = "100000"
+"in.it40pnr.scha.l21_b" = "40000"
+"in.it40pnr.scha.l36_b" = "40000"
+"in.it40pnr.l1" = "40000"
+"in.it40pnr.schd.l9" = "400"
+"in.it40pnr.l6" = "400"
+"in.it40.l7" = "39600"
+"in.it40.l8" = "1168"
+"in.sch5.l1" = "1000"
+"in.summary.agi" = "100000"
+"in.summary.taxable_income" = "39600"
+"in.summary.total_tax" = "1168"
+"in.summary.refund_or_owed" = "-168"

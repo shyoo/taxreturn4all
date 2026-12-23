@@ -1,0 +1,41 @@
+# Yonkers and MCTMT parameters for tax year 2025 (returns filed in 2026).
+#
+# Every group carries `source`: citations into documents registered in
+# research/sources/ny-2025.toml.
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("16.75" = 16.75%).
+
+[yonkers_resident]
+source = "nys.it201i.2025 p. 18"
+rate = "16.75"
+
+[yonkers_nonresident]
+source = "nys.y203i.2025 p. 4; nys.blank.y203.2025 p. 1"
+rate = "0.50"
+tier1_limit = "10000"
+tier2_limit = "20000"
+tier3_limit = "30000"
+# All 36 cells of the Form Y-203 Exclusion Table:
+# Months 1..=12:
+# Tier 1: $0 to $10,000
+# Tier 2: $10,001 to $20,000
+# Tier 3: $20,001 to $30,000
+exclusion_table = [
+    { months = 1, tier1 = "250", tier2 = "167", tier3 = "83" },
+    { months = 2, tier1 = "500", tier2 = "333", tier3 = "167" },
+    { months = 3, tier1 = "750", tier2 = "500", tier3 = "250" },
+    { months = 4, tier1 = "1000", tier2 = "667", tier3 = "333" },
+    { months = 5, tier1 = "1250", tier2 = "833", tier3 = "417" },
+    { months = 6, tier1 = "1500", tier2 = "1000", tier3 = "500" },
+    { months = 7, tier1 = "1750", tier2 = "1167", tier3 = "583" },
+    { months = 8, tier1 = "2000", tier2 = "1333", tier3 = "667" },
+    { months = 9, tier1 = "2250", tier2 = "1500", tier3 = "750" },
+    { months = 10, tier1 = "2500", tier2 = "1667", tier3 = "833" },
+    { months = 11, tier1 = "2750", tier2 = "1833", tier3 = "917" },
+    { months = 12, tier1 = "3000", tier2 = "2000", tier3 = "1000" },
+]
+
+[mctmt]
+source = "nys.it201i.2025 pp. 15–17"
+net_earnings_threshold = "50000"
+zone1_rate = "0.60"
+zone2_rate = "0.34"

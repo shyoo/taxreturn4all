@@ -1,0 +1,22 @@
+# Texas tax sources, tax year 2025
+
+[[source]]
+id = "tx-leg.txconst.2025"
+title = "The Constitution of the State of Texas (Texas Legislative Council), Article VIII, Sections 24-a and 24-b"
+publisher = "TX-Legislature"
+url = "https://tlc.texas.gov/docs/legref/TxConst.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "2cbc36d37808fdb9488cd15de971c850a9a366e3bc9f0a925ca8d9b4e3601ce4"
+notes = "Official Texas Legislative Council PDF of the Texas Constitution; Article VIII, Section 24-a prohibits taxing the net incomes of individuals, and Section 24-b (added Nov. 4, 2025) prohibits taxing realized or unrealized capital gains of an individual, family, estate, or trust."
+
+[[source]]
+id = "tx-comptroller.taxes.2025"
+title = "Texas Comptroller of Public Accounts — Texas Taxes"
+publisher = "TX-Comptroller"
+url = "https://comptroller.texas.gov/taxes/"
+format = "html"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "21ac13c93ccf2cf0f7b45e0db51b0196998cb9ed8c88c35be773180f6f3f9e61"
+notes = "Official directory of taxes administered by the Texas Comptroller of Public Accounts (confirming no state individual income tax)."

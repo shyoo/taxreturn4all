@@ -1,0 +1,56 @@
+[meta]
+id = "hi-part-year-ostc-ltcg-split"
+tax_year = 2026
+jurisdictions = ["us", "hi"]
+provenance = "synthetic"
+source = "hidotax.n15ins.2025 p.41 (OSTC Worksheet Lines 1-20); hileg.hrs235_51.2026 (f); research/specs/2026/hi/phase2.md"
+notes = "Single part-year HI resident with $60,000 HI W-2 ($3,500 HI wh) and $30,000 LTCG ($20,000 while HI resident, incl. $10,000 taxed by OR; $10,000 non-HI nonresident period). Line 37 = 80k/90k = 0.89; N-15 taxable = $71,862 (alt CG $20,000 at 7.25%); tax = $4,284; OSTC = $725; balance = $3,559; due = $59."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1982-09-14"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.capital_sales.0.proceeds" = "80000.00"
+"us.capital_sales.0.basis" = "50000.00"
+"us.capital_sales.0.term" = "long"
+"us.capital_sales.0.records_complete" = true
+"us.capital_sales.0.wash_sale_reviewed" = true
+"hi.residency" = "part_year_resident"
+"hi.n15.hi_other_income" = "20000.00"
+"hi.n15.hi_capital_gain" = "20000.00"
+"hi.estimated_payments" = "0.00"
+"hi.other_state_credit_claimed" = true
+"hi.ostc.other_state" = "OR"
+"hi.ostc.qualifying_income" = "10000.00"
+"hi.ostc.qualifying_ltcg" = "10000.00"
+"hi.ostc.tax_paid" = "900.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "15" = "HI", "16" = "60000.00", "17" = "3500.00" }
+
+[expected]
+"us.f1040.l11a" = "90000"
+"hi.n15.l35_a" = "90000"
+"hi.n15.l35_b" = "80000"
+"hi.n15.l40b" = "7120"
+"hi.n15.l42b" = "1018"
+"hi.n15.l43" = "71862"
+"hi.n15.l44a" = "20000"
+"hi.n15.l44" = "4284"
+"hi.ostc.ws.l11" = "10000"
+"hi.ostc.ws.l12" = "51862"
+"hi.ostc.ws.l14" = "2834"
+"hi.ostc.ws.l15" = "725"
+"hi.ostc.ws.l17" = "725"
+"hi.ostc.ws.l20" = "725"
+"hi.schcr.l12" = "725"
+"hi.n15.l52" = "725"
+"hi.n15.l53" = "3559"
+"hi.n15.l65" = "59"
+"hi.summary.agi" = "80000"
+"hi.summary.total_tax" = "3559"
+"hi.summary.refund_or_owed" = "-59"

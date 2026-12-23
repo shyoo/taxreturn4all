@@ -1,0 +1,23 @@
+# Alaska Department of Revenue and Alaska Legislature sources, tax year 2025
+
+[[source]]
+id = "ak.dor.revenue_forecast.2025"
+title = "Alaska Department of Revenue, Fall 2025 Revenue Forecast Summary Tables"
+publisher = "AK-DOR"
+url = "https://tax.alaska.gov/programs/documentviewer/viewer.aspx?1980r"
+revision = "2025-12-11"
+retrieved = "2026-11-21"
+sha256 = "39f4c71469e0284f3c789be8dedef8a7ecf01f913483f9825979daf1925971a1"
+format = "pdf"
+notes = "Tax Division summary tables assuming tax laws in place as of December 2025; enumerates Alaska state taxes (corporate income, petroleum, excise, fisheries, mining, gaming) with no individual income tax."
+
+[[source]]
+id = "ak.statutes.as43_20.2025"
+title = "Alaska Statutes Title 43, Chapter 20, Sections 43.20.010-43.20.015 (Alaska Net Income Tax Act)"
+publisher = "AK-Legislature"
+url = "https://www.akleg.gov/basis/statutes.asp?media=print&secStart=43.20.010&secEnd=43.20.015"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "f3188ee7d2e0bdfdf0a5a52807c1efd8b6bf9dfe0ae819686c58123ba5f892aa"
+format = "html"
+notes = "AS 43.20.010 repealed (1975); AS 43.20.011 individual subsections (a)-(d), (f) repealed (1 SSSLA 1980); AS 43.20.012(a)(1)-(2) excludes individuals and fiduciaries from the net income tax."

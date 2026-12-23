@@ -1,0 +1,28 @@
+[meta]
+id = "il-part-year-unsupported"
+tax_year = 2025
+jurisdictions = ["us", "il"]
+provenance = "synthetic"
+source = "ildor.il1040.2025 Step 1 Line D; ildor.il1040i.2025 pp.3, 6 Schedule NR scope boundary"
+required_forms = ["il.il1040"]
+expected_unsupported = ["il.residency"]
+notes = "Part-year Illinois resident boundary scenario. Schedule NR part-year and nonresident apportionment is outside Tier 1 Form IL-1040 full-year resident scope, so the engine must emit an Unsupported diagnostic on il.residency rather than silently computing resident tax."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1990-07-01"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"il.residency" = "part_year_resident"
+"il.estimated_payments" = "0.00"
+"il.other_state_credit_claimed" = false
+"il.use_tax.method" = "none"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "45000.00", "15" = "IL", "16" = "25000.00", "17" = "1100.00" }
+
+[expected]
+"us.f1040.l11a" = "45000"

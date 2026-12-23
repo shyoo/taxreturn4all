@@ -1,0 +1,94 @@
+[meta]
+id = "ats-2025-s03"
+tax_year = 2025
+jurisdictions = ["us"]
+provenance = "irs-ats"
+source = "irs.ats-ty2025-1040.s03"
+notes = """
+Source page numbers below are PDF pages, counting the cover. Blank money boxes
+are zero for the supported portion only; they do not waive a missing attachment.
+No identity fields are transcribed. Missing required forms and the specific engine
+boundaries in expected_unsupported must remain Unsupported, never Error. Lines
+depending on those boundaries are deliberately not asserted as computed zero.
+ATS s03 p.1 taxable refund 3110 is preserved as a raw interview amount;
+there is no 1099-G or prior-year tax-benefit worksheet in the package. Do not
+fabricate a 1099-G or assert the engine's provisional Schedule 1 line 1=0.
+Pension p.4: gross 53778, taxable 43100, withholding 3405, code 7, IRA box
+unchecked. These amounts carry to final 1040 lines 5a/5b/25b unchanged.
+ATS p.9 Schedule D summaries: 14222-12234=1988 short-term;
+14211-4486=9725 long-term; 1988+9725=11713 (irs.blank.f1040sd.2025).
+Summary records represent the printed no-adjustment Schedule D rows, not
+invented individual brokerage forms or acquisition dates.
+Farm p.13: expenses 750+890+250+2970=4860; 8111-4860=3251.
+Farm rental p.17: expenses 879+350+690+1355+2700=5974;
+17035-5974=11061. Schedule E is otherwise blank. Raw entries are retained;
+Schedule F, E, 4835 and elected farm optional SE method are unsupported.
+No final AGI/tax/refund or downstream schedule totals are asserted. The optional
+method cannot be replaced with ordinary Schedule SE to manufacture a pass.
+Printed values dropped: old expected Schedule 1 line 1=3110 is not a dropped
+source value; it remains an input, but its unsupported tax-benefit path is not
+an engine oracle. Single standard deduction 15750: irs.i1040gi.2025 pp.6,35.
+"""
+required_forms = ["us.sche", "us.schf", "us.f4835"]
+expected_unsupported = ["us.sche", "us.schf", "us.f4835", "us.taxpayer.se.optional_method"]
+# The ATS taxable refund, kept as given; Schedule 1 line 1 figures its own.
+recorded_only = ["us.ats.taxable_state_refund"]
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.dob" = "1965-10-29"
+"us.taxpayer.marital_status_dec31" = "unmarried"
+"us.taxpayer.se.optional_method" = true
+"us.qbi.coop_patron" = true
+"us.ats.taxable_state_refund" = "3110"
+"us.schf.input.l1a" = "8111"
+"us.schf.input.l1b" = "0"
+"us.schf.input.l11" = "750"
+"us.schf.input.l16" = "890"
+"us.schf.input.l17" = "250"
+"us.schf.input.l26" = "2970"
+"us.f4835.input.l1" = "17035"
+"us.f4835.input.l9" = "879"
+"us.f4835.input.l14" = "350"
+"us.f4835.input.l15" = "690"
+"us.f4835.input.l23" = "1355"
+"us.f4835.input.l26" = "2700"
+"us.schf.input.accounting_method" = "cash"
+"us.schf.input.materially_participated" = true
+"us.capital_sales.0.proceeds" = "14222"
+"us.capital_sales.0.basis" = "12234"
+"us.capital_sales.0.term" = "short"
+"us.capital_sales.0.records_complete" = true
+"us.capital_sales.0.wash_sale_reviewed" = true
+"us.capital_sales.0.basis_reported_to_irs" = true
+"us.capital_sales.1.proceeds" = "14211"
+"us.capital_sales.1.basis" = "4486"
+"us.capital_sales.1.term" = "long"
+"us.capital_sales.1.records_complete" = true
+"us.capital_sales.1.wash_sale_reviewed" = true
+"us.capital_sales.1.basis_reported_to_irs" = true
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "53778.00", "2a" = "43100.00", "4" = "3405.00", "7" = "7", "7.ira_sep_simple" = "false" }
+
+[expected]
+"us.schd.l7" = "1988"
+"us.schd.l15" = "9725"
+"us.schd.l16" = "11713"
+"us.f1040.l1a" = "0"
+"us.f1040.l1z" = "0"
+"us.f1040.l4a" = "0"
+"us.f1040.l4b" = "0"
+"us.f1040.l5a" = "53778"
+"us.f1040.l5b" = "43100"
+"us.f1040.l6a" = "0"
+"us.f1040.l6b" = "0"
+"us.f1040.l7a" = "11713"
+"us.f1040.l12e" = "15750"
+"us.f1040.l25a" = "0"
+"us.f1040.l25b" = "3405"
+"us.f1040.l25c" = "0"
+"us.f1040.l25d" = "3405"
+"us.f1040.l26" = "0"

@@ -1,0 +1,8 @@
+source = "irs.p505.2026, Worksheet 2-7, line 13b, pp. 38-39; irs.rp-25-32.2025 § 4.01, pp. 10-12; irs.i1040sd.2025, pp. 11-16"
+loss_limit = "3000"
+loss_limit_mfs = "1500"
+ordinary_ceiling_single = "201775"
+ordinary_ceiling_mfj = "403550"
+ordinary_ceiling_mfs = "201775"
+ordinary_ceiling_hoh = "201750"
+ordinary_ceiling_qss = "403550"

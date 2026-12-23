@@ -1,0 +1,46 @@
+[meta]
+id = "sc-senior-retirement"
+tax_year = 2025
+jurisdictions = ["us", "sc"]
+provenance = "synthetic"
+source = "SC1040 (2025) pp.1-3; SC1040 Instructions (2025) pp.8-11, Lines o, p-1, q-1; SC IL #26-4"
+notes = "Single full-year SC senior age 68 (born 1957-03-10), 1099-R pension $30,000 (SC wh $800), SSA-1099 $24,000. Federal: taxable SS $11,300, AGI $41,300, std ded $17,750, Sch 1-A senior deduction $6,000, federal taxable $17,550. SC: Line e adds back $750 (OBBBA std ded increment) + $6,000 (OBBBA senior deduction) = $6,750 -> Line 3 $24,300. Subtractions: Line o $11,300 (SS), Line p-1 $10,000 (65+ retirement deduction), Line q-1 $5,000 ($15,000 - $10,000) -> Line 4 $26,300 -> Line 5 $0. Tax $0; 1099-R withholding $800 yields refund $800."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1957-03-10"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"sc.residency" = "full_year_resident"
+"sc.other_state_credit_claimed" = false
+"sc.retirement.taxpayer_qualified" = "30000.00"
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "30000.00", "2a" = "30000.00", "4" = "2000.00", "7" = "7", "7.ira_sep_simple" = "false", "14" = "800.00", "15" = "SC" }
+
+[[documents]]
+kind = "ssa-1099"
+owner = "taxpayer"
+boxes = { "5" = "24000.00" }
+
+[expected]
+"us.f1040.l6b" = "11300"
+"us.f1040.l11a" = "41300"
+"us.f1040.l12e" = "17750"
+"us.f1040.l13b" = "6000"
+"us.f1040.l15" = "17550"
+"sc.sc1040.l1" = "17550"
+"sc.sc1040.le" = "6750"
+"sc.sc1040.l3" = "24300"
+"sc.sc1040.lo" = "11300"
+"sc.sc1040.lp1" = "10000"
+"sc.sc1040.lq1" = "5000"
+"sc.sc1040.l4" = "26300"
+"sc.sc1040.l5" = "0"
+"sc.sc1040.l6" = "0"
+"sc.sc1040.l20" = "800"
+"sc.sc1040.l24" = "800"
+"sc.sc1040.l30" = "800"

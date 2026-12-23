@@ -1,0 +1,45 @@
+# Georgia Department of Revenue and Georgia Legislature sources, tax year 2026.
+
+[[source]]
+id = "ga-dor.emp-guide.2026"
+title = "2026 Georgia Employer's Withholding Tax Guide (Revised September 2026)"
+publisher = "GA-DOR"
+url = "https://dor.georgia.gov/document/document/2026-employers-tax-guide-updated-september-2026/download"
+revision = "2026-09"
+retrieved = "2026-11-26"
+sha256 = "d63c2828c91a0aaa0d3c80e9e97b13f173aee00573d77c2e3cb54895c481ea58"
+format = "pdf"
+notes = "Official TY2026 Georgia DOR Withholding Tax Guide reflecting HB 463 (May 11, 2026): 4.99% flat rate, $30,000 MFJ / $15,000 Single/HOH/MFS standard deductions, and $5,000 dependent deduction."
+
+[[source]]
+id = "ga-dor.f500es.2026"
+title = "2026 Georgia Form 500-ES Estimated Tax for Individuals and Fiduciaries"
+publisher = "GA-DOR"
+url = "https://dor.georgia.gov/document/document/2026-500-es-estimated-tax-individuals-and-fiduciaries/download"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "dbc270b3be6196d680af4a91fa1cf628813b1c9a37e6ad7b52a51ed8fe9e0b45"
+format = "pdf"
+notes = "Official TY2026 Georgia Form 500-ES estimated tax voucher and instructions."
+
+[[source]]
+id = "ga-dor.tax-updates.2026"
+title = "Georgia Department of Revenue — Important Tax Updates (2026 Income Tax Changes)"
+publisher = "GA-DOR"
+url = "https://dor.georgia.gov/taxes/important-tax-updates"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "f7675133a10bea347a65a00cde0f47142a20d9c6c754a36631a19acb40d05634"
+format = "html"
+notes = "Official GA DOR summary of 2026 income tax changes: 4.99% flat rate, $15,000/$30,000 standard deduction, Farmer Bridge/Specialty Crop exclusion, and up to $1,750 overtime/cash tips exclusions."
+
+[[source]]
+id = "ga-leg.hb463.2026"
+title = "Georgia House Bill 463 (2026) — Georgia Economic Growth and Tax Relief Act of 2026 (Signed Act)"
+publisher = "GA-Legislature"
+url = "https://gov.georgia.gov/document/2026-signed-legislation/hb-463/download"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "1c5fa7abcb2ab99964c09144384d774bceea9a1531ea235c7e637925459f6066"
+format = "pdf"
+notes = "Enacted HB 463 (applicable TY2026+) amending O.C.G.A. ss. 48-7-20(a.1) (4.99% flat rate), 48-7-26(b) ($5,000 dependent exemption), 48-7-27(a)(1) ($30,000/$15,000 std deduction), 48-7-27(a)(5)(A)(xiii) ($35k/$65k retirement exclusion in TY2026), and 48-7-27(a)(16)-(17) ($1,750 overtime & cash tips)."

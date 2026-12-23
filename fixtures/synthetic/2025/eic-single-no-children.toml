@@ -1,0 +1,32 @@
+[meta]
+id = "eic-single-no-children"
+tax_year = 2025
+jurisdictions = ["us"]
+provenance = "synthetic"
+source = "irs.i1040gi.2025 pp.40-46 (EIC Steps 1-5, Worksheet A) and pp.49-60 EIC Table; irs.p596.2025 Rules 11-14"
+notes = "Single, age 30, no qualifying child. Step 1: AGI 12000 < 19104. Step 2: no investment income. Step 4: age 25-64, main home in U.S., not a dependent or another person's qualifying child. Step 5 earned income = line 1z 12000 < 19104. Worksheet A: line 1 12000; line 2 EIC Table row 12000-12050, single/0 children = 542; line 3 AGI 12000 equals line 1, so line 5 is blank and line 6 = 542 = Form 1040 line 27a. Taxable income 12000 - 15750 standard deduction = 0."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1995-03-10"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.taxpayer.ssn_valid_for_eic" = true
+"us.main_home_in_us_over_half_year" = true
+"us.taxpayer.can_be_claimed_as_dependent" = false
+"us.taxpayer.is_qualifying_child_of_another" = false
+"us.eic.prior_disallowance" = "none"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "12000", "2" = "300" }
+
+[expected]
+"us.f1040.l11b" = "12000"
+"us.f1040.l15" = "0"
+"us.eic.earned_income" = "12000"
+"us.f1040.ws.eic_a.l1" = "12000"
+"us.f1040.ws.eic_a.l2" = "542"
+"us.f1040.ws.eic_a.l6" = "542"
+"us.f1040.l27a" = "542"

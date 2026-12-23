@@ -1,0 +1,182 @@
+# Alabama parameters for tax year 2026 (returns filed in 2027).
+#
+# Every group carries `source`: citations into documents registered in
+# research/sources/al-2026.toml (and baseline 2025 Form 40 structural references).
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("5" = 5%).
+# Filing-status keys in [tax_brackets]: single | mfj | mfs | hoh | qss.
+
+[regime]
+source = "aldor.f40es.2026; aldor.filing_info.2026; aldor.f40.2025 & aldor.f40bk.2025 pp.6-10, 25-31 baseline"
+regime = "progressive"
+starting_point = "al_gross_income"
+filing_required = true
+
+[tax_brackets]
+source = "aldor.f40es.2026; aldor.filing_info.2026; aldor.f40bk.2025 pp.25-30 & aldor.f40taxtable.2025 baseline; Code of Ala. § 40-18-5"
+single = [
+    { over = "0", rate = "2" },
+    { over = "500", rate = "4" },
+    { over = "3000", rate = "5" },
+]
+mfj = [
+    { over = "0", rate = "2" },
+    { over = "1000", rate = "4" },
+    { over = "6000", rate = "5" },
+]
+mfs = [
+    { over = "0", rate = "2" },
+    { over = "500", rate = "4" },
+    { over = "3000", rate = "5" },
+]
+hoh = [
+    { over = "0", rate = "2" },
+    { over = "500", rate = "4" },
+    { over = "3000", rate = "5" },
+]
+# Alabama Form 40 has no separate QSS filing status; Head of Family excludes surviving spouses
+# (aldor.f40bk.2025 p.6; aldor.filing_info.2026), so QSS maps to Single unless MFJ applies for year of spouse's death.
+qss = [
+    { over = "0", rate = "2" },
+    { over = "500", rate = "4" },
+    { over = "3000", rate = "5" },
+]
+
+[tax_table]
+source = "aldor.f40es.2026; aldor.f40bk.2025 pp.25-30 & aldor.f40taxtable.2025 baseline"
+table_ceiling = "100000"
+over_100k_base_single_mfs_hof = "4958"
+over_100k_base_mfj = "4918"
+over_100k_rate = "5"
+
+[standard_deduction]
+source = "aldor.filing_info.2026; aldor.f40bk.2025 p.9 & aldor.stdded40.2025 baseline; Code of Ala. § 40-18-15"
+# Sliding-scale Optional Standard Deduction based on Alabama AGI (Form 40 Line 10; non-indexed).
+# Each tier lists inclusive upper AL AGI bound (`up_to`) and deduction (`amount`);
+# above the final `up_to`, the floor amount applies.
+single = [
+    { up_to = "25999", amount = "3000" },
+    { up_to = "26499", amount = "2975" },
+    { up_to = "26999", amount = "2950" },
+    { up_to = "27499", amount = "2925" },
+    { up_to = "27999", amount = "2900" },
+    { up_to = "28499", amount = "2875" },
+    { up_to = "28999", amount = "2850" },
+    { up_to = "29499", amount = "2825" },
+    { up_to = "29999", amount = "2800" },
+    { up_to = "30499", amount = "2775" },
+    { up_to = "30999", amount = "2750" },
+    { up_to = "31499", amount = "2725" },
+    { up_to = "31999", amount = "2700" },
+    { up_to = "32499", amount = "2675" },
+    { up_to = "32999", amount = "2650" },
+    { up_to = "33499", amount = "2625" },
+    { up_to = "33999", amount = "2600" },
+    { up_to = "34499", amount = "2575" },
+    { up_to = "34999", amount = "2550" },
+    { up_to = "35499", amount = "2525" },
+]
+single_floor = "2500"
+
+mfj = [
+    { up_to = "25999", amount = "8500" },
+    { up_to = "26499", amount = "8325" },
+    { up_to = "26999", amount = "8150" },
+    { up_to = "27499", amount = "7975" },
+    { up_to = "27999", amount = "7800" },
+    { up_to = "28499", amount = "7625" },
+    { up_to = "28999", amount = "7450" },
+    { up_to = "29499", amount = "7275" },
+    { up_to = "29999", amount = "7100" },
+    { up_to = "30499", amount = "6925" },
+    { up_to = "30999", amount = "6750" },
+    { up_to = "31499", amount = "6575" },
+    { up_to = "31999", amount = "6400" },
+    { up_to = "32499", amount = "6225" },
+    { up_to = "32999", amount = "6050" },
+    { up_to = "33499", amount = "5875" },
+    { up_to = "33999", amount = "5700" },
+    { up_to = "34499", amount = "5525" },
+    { up_to = "34999", amount = "5350" },
+    { up_to = "35499", amount = "5175" },
+]
+mfj_floor = "5000"
+
+mfs = [
+    { up_to = "12999", amount = "4250" },
+    { up_to = "13249", amount = "4162" },
+    { up_to = "13499", amount = "4074" },
+    { up_to = "13749", amount = "3986" },
+    { up_to = "13999", amount = "3898" },
+    { up_to = "14249", amount = "3810" },
+    { up_to = "14499", amount = "3722" },
+    { up_to = "14749", amount = "3634" },
+    { up_to = "14999", amount = "3546" },
+    { up_to = "15249", amount = "3458" },
+    { up_to = "15499", amount = "3370" },
+    { up_to = "15749", amount = "3282" },
+    { up_to = "15999", amount = "3194" },
+    { up_to = "16249", amount = "3106" },
+    { up_to = "16499", amount = "3018" },
+    { up_to = "16749", amount = "2930" },
+    { up_to = "16999", amount = "2842" },
+    { up_to = "17249", amount = "2754" },
+    { up_to = "17499", amount = "2666" },
+    { up_to = "17749", amount = "2578" },
+]
+mfs_floor = "2500"
+
+hoh = [
+    { up_to = "25999", amount = "5200" },
+    { up_to = "26499", amount = "5065" },
+    { up_to = "26999", amount = "4930" },
+    { up_to = "27499", amount = "4795" },
+    { up_to = "27999", amount = "4660" },
+    { up_to = "28499", amount = "4525" },
+    { up_to = "28999", amount = "4390" },
+    { up_to = "29499", amount = "4255" },
+    { up_to = "29999", amount = "4120" },
+    { up_to = "30499", amount = "3985" },
+    { up_to = "30999", amount = "3850" },
+    { up_to = "31499", amount = "3715" },
+    { up_to = "31999", amount = "3580" },
+    { up_to = "32499", amount = "3445" },
+    { up_to = "32999", amount = "3310" },
+    { up_to = "33499", amount = "3175" },
+    { up_to = "33999", amount = "3040" },
+    { up_to = "34499", amount = "2905" },
+    { up_to = "34999", amount = "2770" },
+    { up_to = "35499", amount = "2635" },
+]
+hoh_floor = "2500"
+
+[exemptions]
+source = "aldor.filing_info.2026; aldor.f40.2025 Lines 1-4, 13-14 & aldor.f40bk.2025 pp.6, 8, 10 baseline"
+personal_single = "1500"
+personal_mfj = "3000"
+personal_mfs = "1500"
+personal_hoh = "3000"
+dependent_agi_tier_1_max = "50000"
+dependent_tier_1_amount = "1000"
+dependent_agi_tier_2_max = "100000"
+dependent_tier_2_amount = "500"
+dependent_tier_3_amount = "300"
+
+[modifications]
+source = "aldor.schrs.2025 & aldor.f40bk.2025 pp.7, 13-16, 21-22 baseline; Code of Ala. § 40-18-19(a)(13)"
+social_security_exempt_rate = "100"
+defined_benefit_pension_exempt_rate = "100"
+military_retirement_exempt_rate = "100"
+us_obligations_interest_exempt_rate = "100"
+al_municipal_interest_exempt_rate = "100"
+unemployment_exempt_rate = "100"
+retirement_dc_exclusion_age_min = 65
+retirement_dc_exclusion_per_taxpayer = "6000"
+college_counts_529_max_single = "5000"
+college_counts_529_max_mfj = "10000"
+
+[filing_thresholds]
+source = "aldor.filing_info.2026; aldor.f40bk.2025 p.5 baseline"
+single = "4500"
+hoh = "8200"
+mfj = "11500"
+mfs = "5750"

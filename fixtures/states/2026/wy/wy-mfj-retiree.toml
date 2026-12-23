@@ -1,0 +1,39 @@
+[meta]
+id = "wy-mfj-retiree"
+tax_year = 2026
+jurisdictions = ["us", "wy"]
+provenance = "synthetic"
+source = "wy-const.art15-sec18.2026; wy-dor.taxes-overview.2026"
+notes = "MFJ full-year Wyoming retirees with $60,000 pension, $36,000 Social Security, and $5,000 bank interest. Wyoming imposes no personal income tax."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1958-10-12"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.dob" = "1959-06-03"
+"us.spouse.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"wy.residency" = "full_year_resident"
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "2a" = "60000.00", "7" = "7" }
+
+[[documents]]
+kind = "ssa-1099"
+owner = "taxpayer"
+boxes = { "5" = "36000.00", "6" = "0.00" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "5000.00" }
+
+[expected]
+"us.f1040.l6b" = "30600"
+"us.f1040.l11a" = "95600"
+"wy.summary.agi" = "95600"
+"wy.summary.total_tax" = "0"
+"wy.summary.refund_or_owed" = "0"

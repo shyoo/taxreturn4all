@@ -1,0 +1,253 @@
+# New York State parameters for tax year 2025 (returns filed in 2026).
+#
+# Every group carries `source`: citations into documents registered in
+# research/sources/ny-2025.toml.
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("5.5" = 5.5%).
+# Filing-status keys: single | mfj | mfs | hoh | qss.
+
+# --- Standard deduction ----------------------------------------------------------------------
+[standard_deduction]
+source = "IT-201-I (2025) p.11"
+single = "8000"
+single_dependent = "3100"
+mfj = "16050"
+mfs = "8000"
+hoh = "11200"
+qss = "16050"
+
+# --- Dependent exemption ---------------------------------------------------------------------
+[dependent_exemption]
+source = "IT-201-I (2025) p.11"
+amount_per_dependent = "1000"
+
+# --- Tax table limits and parameters ---------------------------------------------------------
+[tax_table]
+source = "IT-201-I (2025) p.12; 2025 NYS Tax Table (nys.taxtables-it201.2025)"
+ny_agi_threshold = "107650"
+taxable_income_limit = "65000"
+mfj_bracket_23600_unrounded_base = "976.25"
+
+# --- Regular tax rate schedules --------------------------------------------------------------
+[tax_brackets]
+source = "IT-201-I (2025) p.33"
+single = [
+    { over = "0", base = "0", rate = "4.00" },
+    { over = "8500", base = "340", rate = "4.50" },
+    { over = "11700", base = "484", rate = "5.25" },
+    { over = "13900", base = "600", rate = "5.50" },
+    { over = "80650", base = "4271", rate = "6.00" },
+    { over = "215400", base = "12356", rate = "6.85" },
+    { over = "1077550", base = "71413", rate = "9.65" },
+    { over = "5000000", base = "449929", rate = "10.30" },
+    { over = "25000000", base = "2509929", rate = "10.90" },
+]
+mfj = [
+    { over = "0", base = "0", rate = "4.00" },
+    { over = "17150", base = "686", rate = "4.50" },
+    { over = "23600", base = "976", rate = "5.25" },
+    { over = "27900", base = "1202", rate = "5.50" },
+    { over = "161550", base = "8553", rate = "6.00" },
+    { over = "323200", base = "18252", rate = "6.85" },
+    { over = "2155350", base = "143754", rate = "9.65" },
+    { over = "5000000", base = "418263", rate = "10.30" },
+    { over = "25000000", base = "2478263", rate = "10.90" },
+]
+mfs = [
+    { over = "0", base = "0", rate = "4.00" },
+    { over = "8500", base = "340", rate = "4.50" },
+    { over = "11700", base = "484", rate = "5.25" },
+    { over = "13900", base = "600", rate = "5.50" },
+    { over = "80650", base = "4271", rate = "6.00" },
+    { over = "215400", base = "12356", rate = "6.85" },
+    { over = "1077550", base = "71413", rate = "9.65" },
+    { over = "5000000", base = "449929", rate = "10.30" },
+    { over = "25000000", base = "2509929", rate = "10.90" },
+]
+hoh = [
+    { over = "0", base = "0", rate = "4.00" },
+    { over = "12800", base = "512", rate = "4.50" },
+    { over = "17650", base = "730", rate = "5.25" },
+    { over = "20900", base = "901", rate = "5.50" },
+    { over = "107650", base = "5672", rate = "6.00" },
+    { over = "269300", base = "15371", rate = "6.85" },
+    { over = "1616450", base = "107651", rate = "9.65" },
+    { over = "5000000", base = "434163", rate = "10.30" },
+    { over = "25000000", base = "2494163", rate = "10.90" },
+]
+qss = [
+    { over = "0", base = "0", rate = "4.00" },
+    { over = "17150", base = "686", rate = "4.50" },
+    { over = "23600", base = "976", rate = "5.25" },
+    { over = "27900", base = "1202", rate = "5.50" },
+    { over = "161550", base = "8553", rate = "6.00" },
+    { over = "323200", base = "18252", rate = "6.85" },
+    { over = "2155350", base = "143754", rate = "9.65" },
+    { over = "5000000", base = "418263", rate = "10.30" },
+    { over = "25000000", base = "2478263", rate = "10.90" },
+]
+
+# --- Tax computation worksheets 1 through 16 -------------------------------------------------
+[tax_computation_worksheets]
+source = "IT-201-I (2025) pp.34–39"
+phase_in_divisor = "50000"
+recapture_threshold = "107650"
+super_rich_threshold = "25000000"
+super_rich_rate = "10.90"
+
+# MFJ / QSS worksheets (1 through 6)
+mfj_ws1_rate = "5.50"
+mfj_ws1_stop_threshold = "157650"
+mfj_ws2_ti_limit = "323200"
+mfj_ws2_recapture_base = "333"
+mfj_ws2_incremental_benefit = "807"
+mfj_ws2_phase_in_base = "161550"
+mfj_ws3_ti_limit = "2155350"
+mfj_ws3_recapture_base = "1140"
+mfj_ws3_incremental_benefit = "2747"
+mfj_ws3_phase_in_base = "323200"
+mfj_ws4_ti_limit = "5000000"
+mfj_ws4_recapture_base = "3887"
+mfj_ws4_incremental_benefit = "60350"
+mfj_ws4_phase_in_base = "2155350"
+mfj_ws5_recapture_base = "64237"
+mfj_ws5_incremental_benefit = "32500"
+mfj_ws5_phase_in_base = "5000000"
+
+# Single / MFS worksheets (7 through 11)
+single_ws7_rate = "6.00"
+single_ws7_stop_threshold = "157650"
+single_ws8_ti_limit = "1077550"
+single_ws8_recapture_base = "568"
+single_ws8_incremental_benefit = "1831"
+single_ws8_phase_in_base = "215400"
+single_ws9_ti_limit = "5000000"
+single_ws9_recapture_base = "2399"
+single_ws9_incremental_benefit = "30172"
+single_ws9_phase_in_base = "1077550"
+single_ws10_recapture_base = "32571"
+single_ws10_incremental_benefit = "32500"
+single_ws10_phase_in_base = "5000000"
+
+# HOH worksheets (12 through 16)
+hoh_ws12_rate = "6.00"
+hoh_ws12_stop_threshold = "157650"
+hoh_ws13_ti_limit = "1616450"
+hoh_ws13_recapture_base = "787"
+hoh_ws13_incremental_benefit = "2289"
+hoh_ws13_phase_in_base = "269300"
+hoh_ws14_ti_limit = "5000000"
+hoh_ws14_recapture_base = "3076"
+hoh_ws14_incremental_benefit = "45261"
+hoh_ws14_phase_in_base = "1616450"
+hoh_ws15_recapture_base = "48337"
+hoh_ws15_incremental_benefit = "32500"
+hoh_ws15_phase_in_base = "5000000"
+
+# --- Household credit (Tables 1, 2, and 3) ---------------------------------------------------
+[household_credit]
+source = "IT-201-I (2025) pp.12–13"
+
+# Table 1: Single (Status 1)
+table1 = [
+    { limit = "5000", amount = "75" },
+    { limit = "6000", amount = "60" },
+    { limit = "7000", amount = "50" },
+    { limit = "20000", amount = "45" },
+    { limit = "25000", amount = "40" },
+    { limit = "28000", amount = "20" },
+]
+
+# Table 2: MFJ, HOH, QSS (Statuses 2, 4, 5)
+table2 = [
+    { limit = "5000", base_1 = "90", base_2 = "105", base_3 = "120", base_4 = "135", base_5 = "150", base_6 = "165", base_7 = "180", per_addl = "15" },
+    { limit = "6000", base_1 = "75", base_2 = "90", base_3 = "105", base_4 = "120", base_5 = "135", base_6 = "150", base_7 = "165", per_addl = "15" },
+    { limit = "7000", base_1 = "65", base_2 = "80", base_3 = "95", base_4 = "110", base_5 = "125", base_6 = "140", base_7 = "155", per_addl = "15" },
+    { limit = "20000", base_1 = "60", base_2 = "75", base_3 = "90", base_4 = "105", base_5 = "120", base_6 = "135", base_7 = "150", per_addl = "15" },
+    { limit = "22000", base_1 = "60", base_2 = "70", base_3 = "80", base_4 = "90", base_5 = "100", base_6 = "110", base_7 = "120", per_addl = "10" },
+    { limit = "25000", base_1 = "50", base_2 = "60", base_3 = "70", base_4 = "80", base_5 = "90", base_6 = "100", base_7 = "110", per_addl = "10" },
+    { limit = "28000", base_1 = "40", base_2 = "45", base_3 = "50", base_4 = "55", base_5 = "60", base_6 = "65", base_7 = "70", per_addl = "5" },
+    { limit = "32000", base_1 = "20", base_2 = "25", base_3 = "30", base_4 = "35", base_5 = "40", base_6 = "45", base_7 = "50", per_addl = "5" },
+]
+
+# Table 3: MFS (Status 3)
+table3 = [
+    { limit = "5000", base_1 = "45", base_2 = "53", base_3 = "60", base_4 = "68", base_5 = "75", base_6 = "83", base_7 = "90", per_addl = "8" },
+    { limit = "6000", base_1 = "38", base_2 = "45", base_3 = "53", base_4 = "60", base_5 = "68", base_6 = "75", base_7 = "83", per_addl = "8" },
+    { limit = "7000", base_1 = "33", base_2 = "40", base_3 = "48", base_4 = "55", base_5 = "63", base_6 = "70", base_7 = "78", per_addl = "8" },
+    { limit = "20000", base_1 = "30", base_2 = "38", base_3 = "45", base_4 = "53", base_5 = "60", base_6 = "68", base_7 = "75", per_addl = "8" },
+    { limit = "22000", base_1 = "30", base_2 = "35", base_3 = "40", base_4 = "45", base_5 = "50", base_6 = "55", base_7 = "60", per_addl = "5" },
+    { limit = "25000", base_1 = "25", base_2 = "30", base_3 = "35", base_4 = "40", base_5 = "45", base_6 = "50", base_7 = "55", per_addl = "5" },
+    { limit = "28000", base_1 = "20", base_2 = "23", base_3 = "25", base_4 = "28", base_5 = "30", base_6 = "33", base_7 = "35", per_addl = "3" },
+    { limit = "32000", base_1 = "10", base_2 = "13", base_3 = "15", base_4 = "18", base_5 = "20", base_6 = "23", base_7 = "25", per_addl = "3" },
+]
+
+# --- Modifications ---------------------------------------------------------------------------
+[modifications]
+source = "IT-201-I (2025) pp.9–10"
+pension_exclusion_cap = "20000"
+nys_529_deduction_cap_single = "5000"
+nys_529_deduction_cap_mfj = "10000"
+
+# --- Form IT-2105.9 (Underpayment of Estimated Tax) ------------------------------------------
+[it2105_9]
+source = "IT-2105.9 (2025) Part 1 lines 1-17, Part 2 lines 18-24; IT-2105.9-I (2025) pp.1-4"
+min_tax_threshold = "300"
+current_year_factor = "0.90"
+prior_year_base_factor = "1.00"
+prior_year_high_income_factor = "1.10"
+high_income_nyagi_threshold = "150000"
+high_income_nyagi_threshold_mfs = "75000"
+short_method_factor = "0.06313"
+early_payment_daily_factor = "0.00026"
+
+# --- Form IT-209 (Noncustodial Parent NYS Earned Income Credit) ------------------------------
+[it209]
+source = "NYS Tax Law § 606(d-1); IT-209 (2025) lines 1-47; IT-209-I (2025) pp.1-10"
+min_age = 18
+fagi_limit = "50434"
+investment_income_limit = "11950"
+one_child_fagi_phaseout_threshold = "23350"
+childless_fagi_phaseout_threshold_other = "10650"
+childless_fagi_phaseout_threshold_mfj = "17750"
+one_child_credit_rate = "0.20"
+childless_credit_multiplier = "2.50"
+nys_eic_rate = "0.30"
+eic_table_step = "50"
+eic_table_midpoint_offset = "25"
+
+[it209.one_child_eic]
+source = "IT-209-I (2025) pp.5-10, 2025 EIC Table Column a"
+earned_income_amount = "12730"
+table_max_credit_start = "12700"
+max_credit = "4328"
+phase_in_rate = "0.34"
+phaseout_rate = "0.1598"
+phaseout_start = "23350"
+phaseout_end = "50434"
+terminal_band_start = "50400"
+terminal_band_credit = "3"
+
+[it209.childless_eic]
+source = "IT-209-I (2025) pp.5-10, 2025 EIC Table Columns b and c"
+earned_income_amount = "8490"
+table_max_credit_start = "8450"
+max_credit = "649"
+phase_in_rate = "0.0765"
+phaseout_rate = "0.0765"
+phaseout_start_other = "10620"
+phaseout_table_start_other = "10650"
+phaseout_end_other = "19104"
+table_zero_start_other = "19100"
+phaseout_start_mfj = "17730"
+phaseout_table_start_mfj = "17750"
+phaseout_end_mfj = "26214"
+terminal_band_start_mfj = "26200"
+terminal_band_credit_mfj = "1"
+
+# --- Form IT-227 (New York State Voluntary Contributions) ------------------------------------
+[it227]
+source = "IT-227 (2025) pp.1-2"
+olympic_fund_max_single = "2"
+olympic_fund_max_mfj = "4"
+campaign_finance_fund_max_single = "40"
+campaign_finance_fund_max_mfj = "80"

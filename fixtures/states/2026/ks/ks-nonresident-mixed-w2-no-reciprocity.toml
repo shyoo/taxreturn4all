@@ -1,0 +1,46 @@
+[meta]
+id = "ks-nonresident-mixed-w2-no-reciprocity"
+tax_year = 2026
+jurisdictions = ["us", "ks"]
+provenance = "synthetic"
+source = "ksleg.ksa79_32_110.2026 (b); ksdor.schs.2025 Part B; ksdor.k40.2025 Lines 9-12; ksdor.ip25.2025 pp.7, 13-14; research/specs/2026/ks/phase2.md"
+notes = "Phase 2 Worked Example 2: Single KS nonresident with MO W-2 ($60,000) and KS W-2 ($40,000, $1,500 KS withholding). No wage reciprocity; full unprorated std ded ($3,605) & exemption ($9,160); taxable = $87,235; Line 8 = $4,780; Sch S B21 = $40,000; B23 = 0.400000; Line 10/12 = $1,912; balance due = $412."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1988-06-20"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ks.residency" = "nonresident"
+"ks.estimated_payments" = "0.00"
+"ks.other_state_credit_claimed" = false
+"ks.local_tax_applicable" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "15" = "MO", "16" = "60000.00", "17" = "2500.00" }
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "40000.00", "15" = "KS", "16" = "40000.00", "17" = "1500.00" }
+
+[expected]
+"ks.k40.l3" = "100000"
+"ks.k40.l4" = "3605"
+"ks.k40.l5" = "9160"
+"ks.k40.l7" = "87235"
+"ks.k40.l8" = "4780"
+"ks.schs.b12" = "40000"
+"ks.schs.b21" = "40000"
+"ks.schs.b22" = "100000"
+"ks.k40.l10" = "1912"
+"ks.k40.l12" = "1912"
+"ks.k40.l18" = "1912"
+"ks.k40.l19" = "1500"
+"ks.k40.l28" = "412"
+"ks.summary.agi" = "100000"
+"ks.summary.total_tax" = "1912"
+"ks.summary.refund_or_owed" = "-412"

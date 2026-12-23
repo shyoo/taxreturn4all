@@ -1,0 +1,136 @@
+# Missouri Department of Revenue forms, instructions, and statutes, tax year 2025.
+
+[[source]]
+id = "modor.f1040.2025"
+title = "2025 Form MO-1040, Missouri Individual Income Tax Return"
+publisher = "MO-DOR"
+url = "https://dor.mo.gov/forms/MO-1040%20Print%20Only_2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "c92027c7f6245b67ecee1b626163b3e51a8fea03562d08d5342aaad4491fa6d6"
+notes = "Official TY2025 Missouri Individual Income Tax Return (Form MO-1040)."
+
+[[source]]
+id = "modor.i1040.2025"
+title = "2025 Form MO-1040 Individual Income Tax Instructions"
+publisher = "MO-DOR"
+url = "https://dor.mo.gov/forms/MO-1040%20Instructions_2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "99b1d607e1c9c7623ecf3cd7a8f6fba2a732861dcb54164cc7e7e3a82c5df540"
+notes = "Official TY2025 Form MO-1040 Long Form Instructions including filing thresholds, standard deduction, federal income tax deduction worksheet, MO-A instructions, and tax calculation."
+
+[[source]]
+id = "modor.moa.2025"
+title = "2025 Form MO-A, Missouri Individual Income Tax Adjustments"
+publisher = "MO-DOR"
+url = "https://dor.mo.gov/forms/MO-A_2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "2d52de8d4b29c28f0b9f2228a22ae644fb3b23bc1117e23e154f7090c61a481a"
+notes = "Official TY2025 Form MO-A (Part 1 additions/subtractions, Part 2 itemized deductions, Part 3 pension/Social Security/disability exemption)."
+
+[[source]]
+id = "modor.taxchart.2025"
+title = "2025 Missouri Income Tax Chart"
+publisher = "MO-DOR"
+url = "https://dor.mo.gov/forms/2025%20Tax%20Chart_2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "39c947384d320d7a3cd95478ea264dea33596fc9bf086988cbcdee6c80b8b528"
+notes = "Official TY2025 Missouri Income Tax Chart / Rate Schedule (progressive brackets up to 4.7%)."
+
+[[source]]
+id = "modor.mocr.2025"
+title = "2025 Form MO-CR, Credit for Income Taxes Paid to Other States or Political Subdivisions"
+publisher = "MO-DOR"
+url = "https://dor.mo.gov/forms/MO-CR_2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "6aa06119a2a064c26c4e9065139148017713206d1977fd3a44e6a4a83fbd5350"
+notes = "Official TY2025 Form MO-CR (for Tier 1 other-state credit scope boundary)."
+
+[[source]]
+id = "modor.monri.2025"
+title = "2025 Form MO-NRI, Missouri Income Percentage"
+publisher = "MO-DOR"
+url = "https://dor.mo.gov/forms/MO-NRI_2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "1e435732c9544f422cca792059c47f939ea67b5e7cc49baefebb727b7aeb793d"
+notes = "Official TY2025 Form MO-NRI (for Tier 1 nonresident/part-year resident scope boundary)."
+
+[[source]]
+id = "modor.moptc.2025"
+title = "2025 Form MO-PTC, Missouri Property Tax Credit Claim"
+publisher = "MO-DOR"
+url = "https://dor.mo.gov/forms/MO-PTC%20Print%20Only_2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "049e2f0ba14be816c2ff3a4fce3cec8404f2e0529a7191d49c452202bfd78b82"
+notes = "Official TY2025 Form MO-PTC (for Tier 1 property tax credit scope boundary)."
+
+[[source]]
+id = "modor.mowftc.2025"
+title = "2025 Form MO-WFTC, Missouri Working Family Tax Credit"
+publisher = "MO-DOR"
+url = "https://dor.mo.gov/forms/MO-WFTC_2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "ba3e734f74517386cbbac1c3447d389ad975f27ea342475305350275f183c9e4"
+notes = "Official TY2025 Form MO-WFTC (for Tier 1 Working Family Tax Credit / scope boundary)."
+
+[[source]]
+id = "moleg.rsmo143_011.2025"
+title = "Missouri Revised Statutes § 143.011 — Resident individuals, tax rates"
+publisher = "MO-Legislature"
+url = "https://revisor.mo.gov/main/OneSection.aspx?section=143.011"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "10f94e0542a61df5f1cc53e44b7d54001d9460b8ba3f6a91e04bb928e22148e6"
+format = "html"
+notes = "Statutory Missouri individual income tax rate schedule and top-rate reductions."
+
+[[source]]
+id = "moleg.rsmo143_121.2025"
+title = "Missouri Revised Statutes § 143.121 — Missouri adjusted gross income"
+publisher = "MO-Legislature"
+url = "https://revisor.mo.gov/main/OneSection.aspx?section=143.121"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "09e69f6c08231bf157b41b85ed1d923d844d15bf2a8b5c0cbdcff54677f8d655"
+format = "html"
+notes = "Statutory Missouri adjusted gross income additions and subtractions (including U.S. obligation interest, state tax refund, and capital gains subtraction)."
+
+[[source]]
+id = "moleg.rsmo143_124.2025"
+title = "Missouri Revised Statutes § 143.124 — Retirement, pension, and Social Security exemptions"
+publisher = "MO-Legislature"
+url = "https://revisor.mo.gov/main/OneSection.aspx?section=143.124"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "e1b46aa20a373bf96f655969272d34e3f35694dde64a669b701b15e2952e1402"
+format = "html"
+notes = "Statutory Missouri public/private pension and Social Security benefit exemptions and MAGI phaseout thresholds."
+
+[[source]]
+id = "moleg.rsmo143_131.2025"
+title = "Missouri Revised Statutes § 143.131 — Missouri standard deduction"
+publisher = "MO-Legislature"
+url = "https://revisor.mo.gov/main/OneSection.aspx?section=143.131"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "2ad83551288aace9897766f48c8ed657baa4f88f5b230350ba7fe81706545826"
+format = "html"
+notes = "Statutory Missouri standard deduction conformity to IRC § 63."
+
+[[source]]
+id = "moleg.rsmo143_171.2025"
+title = "Missouri Revised Statutes § 143.171 — Federal income tax deduction"
+publisher = "MO-Legislature"
+url = "https://revisor.mo.gov/main/OneSection.aspx?section=143.171"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "572049d25bc941c3c4c4c80e5cd8d2495e3d3991767997070d975739cb2b5bb3"
+format = "html"
+notes = "Statutory Missouri deduction for federal income tax liability (percentage phaseout and $5,000/$10,000 cap)."

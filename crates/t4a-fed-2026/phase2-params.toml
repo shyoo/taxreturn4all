@@ -1,0 +1,193 @@
+# Federal Phase-2 Parameters — Tax Year 2026
+# Every constant cites primary IRS / statutory sources registered in research/sources/*.toml.
+
+[mileage]
+source = "irs.n-26-10.2026 §§ 3-6, pp. 3-5; irs.irb-26-29.2026, Ann. 2026-11, p. 49; congress.usc26.2026 § 170(i)"
+business_h1 = "0.725"
+business_h2 = "0.76"
+medical_h1 = "0.205"
+medical_h2 = "0.235"
+charitable = "0.14"
+business_depreciation_basis_reduction = "0.35"
+favr_max_fmv = "61700"
+
+[medical]
+source = "irs.dft.f1040sa.2026, Line 3; congress.usc26.2026 § 213(a)"
+agi_floor_rate = "0.075"
+
+[salt]
+source = "congress.pl119-21.2025 § 70120, pp. 99-100; irs.p505.2026, pp. 3, 27; irs.dft.f1040sa.2026, Line 5e"
+cap = "40400"
+floor = "10000"
+mfs_divisor = 2
+phase_down_rate = "0.30"
+threshold_other = "505000"
+threshold_mfs = "252500"
+
+[mortgage]
+source = "irs.dft.f1040sa.2026, Lines 8a-8c; congress.usc26.2026 § 163(h)(3)(F); irs.p936.2025, pp. 14-16"
+older_cap = "1000000"
+newer_cap = "750000"
+mfs_divisor = 2
+months_per_year = 12
+
+[mip]
+source = "congress.pl119-21.2025 § 70108(a)(1)(D), p. 93; congress.usc26.2026 § 163(h)(3)(E),(F)(i)(III); irs.dft.f1040sa.2026, Line 8d; irs.p505.2026, p. 2"
+threshold_other = "100000"
+threshold_mfs = "50000"
+step_other = "1000"
+step_mfs = "500"
+phaseout_rate_per_step = "0.10"
+
+[charity]
+source = "congress.pl119-21.2025 § 70425(a), pp. 165-167; congress.usc26.2026 §§ 170(b)(1)(A)-(I), 170(d)(1); irs.dft.f1040sa.2026, Lines 11-15; irs.p505.2026, Worksheet 2-5, p. 36; irs.p526.2025, pp. 27-34"
+agi_floor_rate = "0.005"
+cash_rate = "0.60"
+ordinary_rate = "0.50"
+other_rate = "0.30"
+capital_gain_other_rate = "0.20"
+acknowledgment = "250"
+form8283 = "500"
+appraisal = "5000"
+carryover_years = 5
+
+[gambling]
+source = "congress.pl119-21.2025 § 70114, p. 96; congress.usc26.2026 § 165(d)(1); irs.p505.2026, p. 2; irs.dft.f1040sa.2026, Line 17a"
+loss_rate = "0.90"
+
+[sec68]
+source = "congress.pl119-21.2025 § 70111, pp. 94-95; congress.usc26.2026 § 68(a),(b); irs.dft.f1040sa.2026, Line 18; irs.p505.2026, Worksheet 2-6, p. 37"
+reduction_rate_num = 2
+reduction_rate_den = 37
+threshold_mfj = "768700"
+threshold_other = "640600"
+threshold_mfs = "384350"
+
+[dependent_care]
+source = "congress.pl119-21.2025 §§ 70404-70405, pp. 144-145; congress.usc26.2026 §§ 21(a)(2), 129(a)(2)(A); irs.dft.f2441.2026; irs.dft.i2441.2026, pp. 2-6; irs.rp-25-32.2025 § 4.23"
+benefit_exclusion_other = "7500"
+benefit_exclusion_mfs = "3750"
+expense_limit_one = "3000"
+expense_limit_two_or_more = "6000"
+deemed_monthly_income_one = "250"
+deemed_monthly_income_two_or_more = "500"
+qp_gross_income_limit = "5300"
+tier1_table = [
+    { agi_up_to = "15000", rate = "0.50" },
+    { agi_up_to = "17000", rate = "0.49" },
+    { agi_up_to = "19000", rate = "0.48" },
+    { agi_up_to = "21000", rate = "0.47" },
+    { agi_up_to = "23000", rate = "0.46" },
+    { agi_up_to = "25000", rate = "0.45" },
+    { agi_up_to = "27000", rate = "0.44" },
+    { agi_up_to = "29000", rate = "0.43" },
+    { agi_up_to = "31000", rate = "0.42" },
+    { agi_up_to = "33000", rate = "0.41" },
+    { agi_up_to = "35000", rate = "0.40" },
+    { agi_up_to = "37000", rate = "0.39" },
+    { agi_up_to = "39000", rate = "0.38" },
+    { agi_up_to = "41000", rate = "0.37" },
+    { agi_up_to = "43000", rate = "0.36" },
+]
+mfj_tier2_table = [
+    { agi_up_to = "150000", rate = "0.35" },
+    { agi_up_to = "154000", rate = "0.34" },
+    { agi_up_to = "158000", rate = "0.33" },
+    { agi_up_to = "162000", rate = "0.32" },
+    { agi_up_to = "166000", rate = "0.31" },
+    { agi_up_to = "170000", rate = "0.30" },
+    { agi_up_to = "174000", rate = "0.29" },
+    { agi_up_to = "178000", rate = "0.28" },
+    { agi_up_to = "182000", rate = "0.27" },
+    { agi_up_to = "186000", rate = "0.26" },
+    { agi_up_to = "190000", rate = "0.25" },
+    { agi_up_to = "194000", rate = "0.24" },
+    { agi_up_to = "198000", rate = "0.23" },
+    { agi_up_to = "202000", rate = "0.22" },
+    { agi_up_to = "206000", rate = "0.21" },
+    { rate = "0.20" },
+]
+other_tier2_table = [
+    { agi_up_to = "75000", rate = "0.35" },
+    { agi_up_to = "77000", rate = "0.34" },
+    { agi_up_to = "79000", rate = "0.33" },
+    { agi_up_to = "81000", rate = "0.32" },
+    { agi_up_to = "83000", rate = "0.31" },
+    { agi_up_to = "85000", rate = "0.30" },
+    { agi_up_to = "87000", rate = "0.29" },
+    { agi_up_to = "89000", rate = "0.28" },
+    { agi_up_to = "91000", rate = "0.27" },
+    { agi_up_to = "93000", rate = "0.26" },
+    { agi_up_to = "95000", rate = "0.25" },
+    { agi_up_to = "97000", rate = "0.24" },
+    { agi_up_to = "99000", rate = "0.23" },
+    { agi_up_to = "101000", rate = "0.22" },
+    { agi_up_to = "103000", rate = "0.21" },
+    { rate = "0.20" },
+]
+
+[education_credits]
+source = "congress.pl119-21.2025 § 70606, p. 219; congress.usc26.2026 § 25A; irs.dft.f8863.2026; irs.dft.i8863.2026, pp. 2-10"
+magi_limit_mfj = "180000"
+magi_limit_other = "90000"
+phaseout_range_mfj = "20000"
+phaseout_range_other = "10000"
+aotc_full_rate_expenses = "2000"
+aotc_max_expenses = "4000"
+aotc_second_tier_rate = "0.25"
+aotc_refundable_rate = "0.40"
+aotc_max_years = 4
+llc_max_expenses = "10000"
+llc_rate = "0.20"
+
+[rental_passive_loss]
+source = "congress.usc26.2026 § 469(i); irs.dft.f1040se.2026; irs.dft.f8582.2026; irs.p527.2025, p. 14; irs.p925.2025; irs.p946.2025, pp. 33, 40-41"
+special_allowance_max = "25000"
+special_allowance_mfs_apart = "12500"
+special_allowance_mfs_together = "0"
+phaseout_start = "100000"
+phaseout_start_mfs_apart = "50000"
+phaseout_ceiling = "150000"
+phaseout_ceiling_mfs_apart = "75000"
+phaseout_rate = "0.50"
+domestic_gds_recovery_years = "27.5"
+foreign_ads_recovery_years = 30
+foreign_earliest_service_year = 2018
+foreign_pre_tcja_ads_recovery_years = 40
+foreign_pre_tcja_earliest_service_year = 1987
+
+[form_4562]
+source = "irs.rp-25-32.2025 § 4.24, p. 21; congress.pl119-21.2025 §§ 70301, 70306, pp. 118, 127; congress.usc26.2026 §§ 168(k), 179; irs.dft.f4562.2026; irs.p946.2025, Tables A-1..A-18"
+sec179_max = "2560000"
+sec179_phaseout_threshold = "4090000"
+sec179_suv_cap = "32000"
+sec179_mfs_default_rate = "0.50"
+bonus_rate = "1.00"
+listed_min_business_use_rate = "0.50"
+gds_200db_hy_y1_3yr = "0.3333"
+gds_200db_hy_y1_5yr = "0.20"
+gds_200db_hy_y1_7yr = "0.1429"
+gds_200db_hy_y1_10yr = "0.10"
+gds_150db_hy_y1_3yr = "0.25"
+gds_150db_hy_y1_5yr = "0.15"
+gds_150db_hy_y1_7yr = "0.1071"
+gds_150db_hy_y1_10yr = "0.075"
+gds_150db_hy_y1_15yr = "0.05"
+gds_150db_hy_y1_20yr = "0.0375"
+sl_hy_y1_3yr = "0.1667"
+sl_hy_y1_5yr = "0.10"
+sl_hy_y1_7yr = "0.0714"
+sl_hy_y1_10yr = "0.05"
+sl_hy_y1_12yr = "0.0417"
+sl_hy_y1_15yr = "0.0333"
+sl_hy_y1_20yr = "0.025"
+sl_hy_y1_25yr = "0.02"
+gds_200db_mq_y1_3yr = ["0.5833", "0.4167", "0.25", "0.0833"]
+gds_200db_mq_y1_5yr = ["0.35", "0.25", "0.15", "0.05"]
+gds_200db_mq_y1_7yr = ["0.25", "0.1785", "0.1071", "0.0357"]
+gds_200db_mq_y1_10yr = ["0.175", "0.125", "0.075", "0.025"]
+gds_150db_mq_y1_15yr = ["0.0875", "0.0625", "0.0375", "0.0125"]
+gds_150db_mq_y1_20yr = ["0.06563", "0.04688", "0.02813", "0.00938"]
+gds_27_5yr_mm_y1 = ["0.03485", "0.03182", "0.02879", "0.02576", "0.02273", "0.01970", "0.01667", "0.01364", "0.01061", "0.00758", "0.00455", "0.00152"]
+gds_39yr_mm_y1 = ["0.02461", "0.02247", "0.02033", "0.01819", "0.01605", "0.01391", "0.01177", "0.00963", "0.00749", "0.00535", "0.00321", "0.00107"]
+ads_30yr_mm_y1 = ["0.03204", "0.02926", "0.02649", "0.02371", "0.02093", "0.01815", "0.01528", "0.01250", "0.00972", "0.00694", "0.00417", "0.00139"]

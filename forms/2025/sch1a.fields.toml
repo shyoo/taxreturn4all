@@ -1,0 +1,439 @@
+form = "sch1a"
+jurisdiction = "us"
+year = 2025
+source = "irs.blank.f1040s1a.2025"
+pdf = "forms/official/2025/f1040s1a.pdf"
+sequence = "1A"
+complete = true
+
+[[fields]]
+id = "id.taxpayer.name"
+field = "form1[0].Page1[0].f1_01[0]"
+kind = "text"
+page = 1
+rect = [36.0, 684.0, 445.65, 698.001]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "form1[0].Page1[0].f1_02[0]"
+kind = "ssn"
+page = 1
+rect = [447.4, 684.0, 576.0, 698.001]
+pii = true
+
+[[fields]]
+id = "us.sch1a.l1"
+field = "form1[0].Page1[0].f1_03[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 660.002, 576.0, 672.001]
+pii = false
+
+[[fields]]
+id = "us.sch1a.l2a"
+field = "form1[0].Page1[0].f1_04[0]"
+kind = "money-dollars"
+page = 1
+rect = [410.4, 648.0, 481.65, 659.999]
+pii = false
+
+[[fields]]
+id = "us.sch1a.l2b"
+field = "form1[0].Page1[0].f1_05[0]"
+kind = "money-dollars"
+page = 1
+rect = [410.4, 636.001, 481.65, 648.0]
+pii = false
+
+[[fields]]
+id = "us.sch1a.l2c"
+field = "form1[0].Page1[0].f1_06[0]"
+kind = "money-dollars"
+page = 1
+rect = [410.4, 624.002, 481.65, 636.001]
+pii = false
+
+[[fields]]
+id = "us.sch1a.l2d"
+field = "form1[0].Page1[0].f1_07[0]"
+kind = "money-dollars"
+page = 1
+rect = [410.4, 612.0, 481.65, 623.999]
+pii = false
+
+[[fields]]
+id = "us.sch1a.l2e"
+field = "form1[0].Page1[0].f1_08[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 600.001, 576.0, 612.0]
+pii = false
+
+[[fields]]
+id = "us.sch1a.l3"
+field = "form1[0].Page1[0].f1_09[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 588.002, 576.0, 600.001]
+pii = false
+
+[[fields]]
+id = "us.sch1a.l4a"
+field = "form1[0].Page1[0].f1_10[0]"
+kind = "money-dollars"
+page = 1
+rect = [410.4, 456.001, 481.65, 468.0]
+pii = false
+
+[[fields]]
+id = "us.sch1a.l4b"
+field = "form1[0].Page1[0].f1_11[0]"
+kind = "money-dollars"
+page = 1
+rect = [410.4, 432.0, 481.65, 443.999]
+pii = false
+
+[[fields]]
+id = "us.sch1a.l4c"
+field = "form1[0].Page1[0].f1_12[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 396.0, 576.0, 407.999]
+pii = false
+
+[[fields]]
+id = "us.sch1a.l5"
+field = "form1[0].Page1[0].f1_13[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 348.001, 576.0, 360.0]
+pii = false
+
+[[fields]]
+id = "us.sch1a.l6"
+field = "form1[0].Page1[0].f1_14[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 336.002, 576.0, 348.001]
+pii = false
+
+[[fields]]
+id = "us.sch1a.l7"
+field = "form1[0].Page1[0].f1_15[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 324.0, 576.0, 335.999]
+pii = false
+
+[[fields]]
+id = "us.sch1a.l8"
+field = "form1[0].Page1[0].f1_16[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 312.001, 576.0, 324.0]
+pii = false
+
+[[fields]]
+id = "us.sch1a.l9"
+field = "form1[0].Page1[0].f1_17[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 300.002, 576.0, 312.001]
+pii = false
+
+[[fields]]
+id = "us.sch1a.l10"
+field = "form1[0].Page1[0].f1_18[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 288.0, 576.0, 299.999]
+pii = false
+
+[[fields]]
+id = "us.sch1a.l11"
+field = "form1[0].Page1[0].f1_19[0]"
+kind = "text"
+page = 1
+rect = [504.0, 264.002, 576.0, 276.001]
+pii = false
+
+[[fields]]
+id = "us.sch1a.l12"
+field = "form1[0].Page1[0].f1_20[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 252.0, 576.0, 263.999]
+pii = false
+
+[[fields]]
+id = "us.sch1a.l13"
+field = "form1[0].Page1[0].f1_21[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 240.001, 576.0, 252.0]
+pii = false
+
+[[fields]]
+id = "us.sch1a.l14a"
+field = "form1[0].Page1[0].f1_22[0]"
+kind = "money-dollars"
+page = 1
+rect = [410.4, 168.001, 481.65, 180.0]
+pii = false
+
+[[fields]]
+id = "us.sch1a.l14b"
+field = "form1[0].Page1[0].f1_23[0]"
+kind = "money-dollars"
+page = 1
+rect = [410.4, 144.0, 481.65, 155.999]
+pii = false
+
+[[fields]]
+id = "us.sch1a.l14c"
+field = "form1[0].Page1[0].f1_24[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 132.001, 576.0, 144.0]
+pii = false
+
+[[fields]]
+id = "us.sch1a.l15"
+field = "form1[0].Page1[0].f1_25[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 120.002, 576.0, 132.001]
+pii = false
+
+[[fields]]
+id = "us.sch1a.l16"
+field = "form1[0].Page1[0].f1_26[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 108.0, 576.0, 119.999]
+pii = false
+
+[[fields]]
+id = "us.sch1a.l17"
+field = "form1[0].Page1[0].f1_27[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 96.001, 576.0, 108.0]
+pii = false
+
+[[fields]]
+id = "us.sch1a.l18"
+field = "form1[0].Page1[0].f1_28[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 84.002, 576.0, 96.001]
+pii = false
+
+[[fields]]
+id = "us.sch1a.l19"
+field = "form1[0].Page1[0].f1_29[0]"
+kind = "text"
+page = 1
+rect = [504.0, 60.001, 576.0, 72.0]
+pii = false
+
+[[fields]]
+id = "us.sch1a.l20"
+field = "form1[0].Page1[0].f1_30[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 48.002, 576.0, 60.001]
+pii = false
+
+[[fields]]
+id = "us.sch1a.l21"
+field = "form1[0].Page1[0].f1_31[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 36.0, 576.0, 47.999]
+pii = false
+
+[[fields]]
+id = "id.vehicle.0.vin"
+field = "form1[0].Page2[0].Table_Line22[0].Line22a[0].VIN-1_Comb[0].f2_01[0]"
+kind = "text"
+page = 2
+rect = [108.0, 620.998, 380.001, 632.998]
+pii = true
+
+[[fields]]
+id = "us.sch1a.l22a.ii"
+field = "form1[0].Page2[0].Table_Line22[0].Line22a[0].f2_02[0]"
+kind = "money-dollars"
+page = 2
+rect = [432.0, 617.998, 503.25, 629.998]
+pii = false
+
+[[fields]]
+id = "us.sch1a.l22a.iii"
+field = "form1[0].Page2[0].Table_Line22[0].Line22a[0].f2_03[0]"
+kind = "money-dollars"
+page = 2
+rect = [504.0, 617.998, 576.0, 629.998]
+pii = false
+
+[[fields]]
+id = "id.vehicle.1.vin"
+field = "form1[0].Page2[0].Table_Line22[0].Line22b[0].VIN-2_Comb[0].f2_04[0]"
+kind = "text"
+page = 2
+rect = [108.0, 602.998, 380.001, 614.998]
+pii = true
+
+[[fields]]
+id = "us.sch1a.l22b.ii"
+field = "form1[0].Page2[0].Table_Line22[0].Line22b[0].f2_05[0]"
+kind = "money-dollars"
+page = 2
+rect = [432.0, 599.998, 503.25, 611.998]
+pii = false
+
+[[fields]]
+id = "us.sch1a.l22b.iii"
+field = "form1[0].Page2[0].Table_Line22[0].Line22b[0].f2_06[0]"
+kind = "money-dollars"
+page = 2
+rect = [504.0, 599.998, 576.0, 611.998]
+pii = false
+
+[[fields]]
+id = "us.sch1a.l23"
+field = "form1[0].Page2[0].f2_07[0]"
+kind = "money-dollars"
+page = 2
+rect = [504.0, 588.002, 576.0, 600.001]
+pii = false
+
+[[fields]]
+id = "us.sch1a.l24"
+field = "form1[0].Page2[0].f2_08[0]"
+kind = "money-dollars"
+page = 2
+rect = [504.0, 576.0, 576.0, 587.999]
+pii = false
+
+[[fields]]
+id = "us.sch1a.l25"
+field = "form1[0].Page2[0].f2_09[0]"
+kind = "money-dollars"
+page = 2
+rect = [504.0, 564.001, 576.0, 576.0]
+pii = false
+
+[[fields]]
+id = "us.sch1a.l26"
+field = "form1[0].Page2[0].f2_10[0]"
+kind = "money-dollars"
+page = 2
+rect = [504.0, 552.002, 576.0, 564.001]
+pii = false
+
+[[fields]]
+id = "us.sch1a.l27"
+field = "form1[0].Page2[0].f2_11[0]"
+kind = "money-dollars"
+page = 2
+rect = [504.0, 540.0, 576.0, 551.999]
+pii = false
+
+[[fields]]
+id = "us.sch1a.l28"
+field = "form1[0].Page2[0].f2_12[0]"
+kind = "text"
+page = 2
+rect = [504.0, 516.002, 576.0, 528.001]
+pii = false
+
+[[fields]]
+id = "us.sch1a.l29"
+field = "form1[0].Page2[0].f2_13[0]"
+kind = "money-dollars"
+page = 2
+rect = [504.0, 504.0, 576.0, 515.999]
+pii = false
+
+[[fields]]
+id = "us.sch1a.l30"
+field = "form1[0].Page2[0].f2_14[0]"
+kind = "money-dollars"
+page = 2
+rect = [504.0, 480.002, 576.0, 492.001]
+pii = false
+
+[[fields]]
+id = "us.sch1a.l31"
+field = "form1[0].Page2[0].f2_15[0]"
+kind = "money-dollars"
+page = 2
+rect = [504.0, 432.0, 576.0, 443.999]
+pii = false
+
+[[fields]]
+id = "us.sch1a.l32"
+field = "form1[0].Page2[0].f2_16[0]"
+kind = "money-dollars"
+page = 2
+rect = [504.0, 420.001, 576.0, 432.0]
+pii = false
+
+[[fields]]
+id = "us.sch1a.l33"
+field = "form1[0].Page2[0].f2_17[0]"
+kind = "money-dollars"
+page = 2
+rect = [504.0, 408.002, 576.0, 420.001]
+pii = false
+
+[[fields]]
+id = "us.sch1a.l34"
+field = "form1[0].Page2[0].f2_18[0]"
+kind = "money-dollars"
+page = 2
+rect = [504.0, 396.0, 576.0, 407.999]
+pii = false
+
+[[fields]]
+id = "us.sch1a.l35"
+field = "form1[0].Page2[0].f2_19[0]"
+kind = "money-dollars"
+page = 2
+rect = [504.0, 384.001, 576.0, 396.0]
+pii = false
+
+[[fields]]
+id = "us.sch1a.l36a"
+field = "form1[0].Page2[0].f2_20[0]"
+kind = "money-dollars"
+page = 2
+rect = [504.0, 360.0, 576.0, 371.999]
+pii = false
+
+[[fields]]
+id = "us.sch1a.l36b"
+field = "form1[0].Page2[0].f2_21[0]"
+kind = "money-dollars"
+page = 2
+rect = [504.0, 336.002, 576.0, 348.001]
+pii = false
+
+[[fields]]
+id = "us.sch1a.l37"
+field = "form1[0].Page2[0].f2_22[0]"
+kind = "money-dollars"
+page = 2
+rect = [504.0, 324.0, 576.0, 335.999]
+pii = false
+
+[[fields]]
+id = "us.sch1a.l38"
+field = "form1[0].Page2[0].f2_23[0]"
+kind = "money-dollars"
+page = 2
+rect = [504.0, 288.0, 576.0, 299.999]
+pii = false

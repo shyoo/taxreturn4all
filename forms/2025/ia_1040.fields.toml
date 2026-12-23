@@ -1,0 +1,571 @@
+form = "ia1040"
+jurisdiction = "ia"
+year = 2025
+source = "ia-dor.ia1040_fillable.2025"
+pdf = "research/cache/ia-dor.ia1040_fillable.2025.pdf"
+sequence = "0"
+complete = false
+
+# ---------------------------------------------------------------------------
+# Page 1 — Identity, Address & Date of Birth
+# ---------------------------------------------------------------------------
+
+[[fields]]
+id = "id.taxpayer.name.last"
+field = "Last Name"
+kind = "text"
+page = 1
+rect = [62.2461, 566.747, 227.663, 584.747]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.first"
+field = "First Name"
+kind = "text"
+page = 1
+rect = [242.563, 566.747, 386.755, 584.747]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.middle"
+field = "Middle Initial"
+kind = "text"
+page = 1
+rect = [394.342, 566.747, 414.409, 584.747]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "Social Security Number (SSN)"
+kind = "ssn"
+page = 1
+rect = [438.533, 566.747, 559.194, 584.281]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.last"
+field = "Spouse's Last Name"
+kind = "text"
+page = 1
+rect = [62.5763, 521.292, 227.993, 539.292]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.first"
+field = "Spouse's First Name"
+kind = "text"
+page = 1
+rect = [242.894, 521.292, 387.085, 539.292]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.middle"
+field = "Spouse's Middle Initial"
+kind = "text"
+page = 1
+rect = [394.672, 521.292, 414.739, 539.292]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn"
+field = "Spouse's Social Security Number (SSN)"
+kind = "ssn"
+page = 1
+rect = [438.863, 521.292, 559.524, 538.825]
+pii = true
+
+[[fields]]
+id = "id.address.street"
+field = "Current mailing address"
+kind = "text"
+page = 1
+rect = [61.5724, 486.845, 557.788, 504.845]
+pii = true
+
+[[fields]]
+id = "id.address.city"
+field = "City"
+kind = "text"
+page = 1
+rect = [62.7535, 450.622, 264.412, 468.622]
+pii = true
+
+[[fields]]
+id = "id.address.state"
+field = "State"
+kind = "text"
+page = 1
+rect = [278.711, 450.622, 304.211, 468.622]
+pii = true
+
+[[fields]]
+id = "id.address.zip"
+field = "ZIP"
+kind = "text"
+page = 1
+rect = [323.223, 450.622, 387.713, 468.156]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.dob"
+field = "Date of Birth MMDDYYYY"
+kind = "date"
+page = 1
+rect = [440.001, 450.476, 550.608, 468.01]
+pii = true
+
+[[fields]]
+id = "id.spouse.dob"
+field = "Spouse Date of Birth MMDDYYYY"
+kind = "date"
+page = 1
+rect = [439.487, 414.139, 550.094, 431.673]
+pii = true
+
+# ---------------------------------------------------------------------------
+# Page 2 — Dependents, Federal Starting Point, Iowa Taxable Income & Tax
+# ---------------------------------------------------------------------------
+
+[[fields]]
+id = "id.taxpayer.name.page2"
+field = "Taxpayers Name"
+kind = "text"
+page = 2
+rect = [53.1386, 702.344, 404.267, 720.344]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page2"
+field = "Social Security Number (SSN)"
+kind = "ssn"
+page = 2
+rect = [428.133, 702.344, 548.793, 719.878]
+pii = true
+
+[[fields]]
+id = "id.dependent.0.name.first"
+field = "1 Dependents first name"
+kind = "text"
+page = 2
+rect = [59.9936, 611.828, 173.573, 629.828]
+pii = true
+
+[[fields]]
+id = "id.dependent.0.name.last"
+field = "1 Dependents last name"
+kind = "text"
+page = 2
+rect = [185.042, 611.828, 298.547, 629.828]
+pii = true
+
+[[fields]]
+id = "id.dependent.0.ssn"
+field = "1 Dependents SSN"
+kind = "ssn"
+page = 2
+rect = [313.002, 611.828, 433.663, 629.362]
+pii = true
+
+[[fields]]
+id = "id.dependent.0.relationship"
+field = "1 Relationship"
+kind = "text"
+page = 2
+rect = [455.9, 611.828, 563.387, 629.828]
+pii = true
+
+[[fields]]
+id = "id.dependent.1.name.first"
+field = "2 Dependents first name"
+kind = "text"
+page = 2
+rect = [59.9932, 590.801, 173.573, 608.801]
+pii = true
+
+[[fields]]
+id = "id.dependent.1.name.last"
+field = "2 Dependents last name"
+kind = "text"
+page = 2
+rect = [185.043, 590.801, 298.547, 608.801]
+pii = true
+
+[[fields]]
+id = "id.dependent.1.ssn"
+field = "2 Dependents SSN"
+kind = "ssn"
+page = 2
+rect = [313.002, 590.801, 433.663, 608.335]
+pii = true
+
+[[fields]]
+id = "id.dependent.1.relationship"
+field = "2 Relationship"
+kind = "text"
+page = 2
+rect = [455.9, 590.801, 563.387, 608.801]
+pii = true
+
+[[fields]]
+id = "id.dependent.2.name.first"
+field = "3 Dependents first name"
+kind = "text"
+page = 2
+rect = [59.9933, 569.996, 173.573, 587.996]
+pii = true
+
+[[fields]]
+id = "id.dependent.2.name.last"
+field = "3 Dependents last name"
+kind = "text"
+page = 2
+rect = [185.043, 569.996, 298.547, 587.996]
+pii = true
+
+[[fields]]
+id = "id.dependent.2.ssn"
+field = "3 Dependents SSN"
+kind = "ssn"
+page = 2
+rect = [313.002, 569.996, 433.663, 587.53]
+pii = true
+
+[[fields]]
+id = "id.dependent.2.relationship"
+field = "3 Relationship"
+kind = "text"
+page = 2
+rect = [455.9, 569.996, 563.187, 587.996]
+pii = true
+
+[[fields]]
+id = "id.dependent.3.name.first"
+field = "4 Dependents first name"
+kind = "text"
+page = 2
+rect = [59.8684, 548.972, 173.448, 566.972]
+pii = true
+
+[[fields]]
+id = "id.dependent.3.name.last"
+field = "4 Dependents last name"
+kind = "text"
+page = 2
+rect = [184.918, 548.972, 298.422, 566.972]
+pii = true
+
+[[fields]]
+id = "id.dependent.3.ssn"
+field = "4 Dependents SSN"
+kind = "ssn"
+page = 2
+rect = [312.877, 548.972, 433.538, 566.506]
+pii = true
+
+[[fields]]
+id = "id.dependent.3.relationship"
+field = "4 Relationship"
+kind = "text"
+page = 2
+rect = [455.775, 548.972, 563.062, 566.972]
+pii = true
+
+[[fields]]
+id = "ia.ia1040.l1a"
+field = "1a Federal total income from federal 1040, line 9"
+kind = "money-dollars"
+page = 2
+rect = [458.903, 503.927, 548.01, 521.927]
+pii = false
+
+[[fields]]
+id = "ia.ia1040.l1b"
+field = "1b Federal adjustments to income from federal 1040, line 10"
+kind = "money-dollars"
+page = 2
+rect = [458.903, 484.825, 548.01, 502.825]
+pii = false
+
+[[fields]]
+id = "ia.ia1040.l1c"
+field = "1c Federal adjusted gross income from federal 1040, line 11"
+kind = "money-dollars"
+page = 2
+rect = [458.903, 465.964, 548.01, 483.964]
+pii = false
+
+[[fields]]
+id = "ia.ia1040.l1d"
+field = "1d Standard deduction or itemized deductions from federal 1040, line 12"
+kind = "money-dollars"
+page = 2
+rect = [458.903, 446.961, 548.01, 464.961]
+pii = false
+
+[[fields]]
+id = "ia.ia1040.l1e"
+field = "1e Qualified business income deduction from federal 1040, line 13"
+kind = "money-dollars"
+page = 2
+rect = [458.903, 427.528, 548.01, 445.528]
+pii = false
+
+[[fields]]
+id = "ia.ia1040.l1f"
+field = "1f Enhanced Deduction for Seniors from federal Schedule 1-A, line 37"
+kind = "money-dollars"
+page = 2
+rect = [458.996, 408.214, 548.103, 426.214]
+pii = false
+
+[[fields]]
+id = "ia.ia1040.l2"
+field = "2 Federal taxable income"
+kind = "money-dollars"
+page = 2
+rect = [450.81, 388.972, 548.01, 406.972]
+pii = false
+
+[[fields]]
+id = "ia.ia1040.l3"
+field = "3 Net Iowa modifications from IA 1040 Schedule 1, line 22"
+kind = "money-dollars"
+page = 2
+rect = [450.81, 369.704, 548.01, 387.704]
+pii = false
+
+[[fields]]
+id = "ia.ia1040.l4"
+field = "4 Iowa taxable income. Add lines 2 and 3"
+kind = "money-dollars"
+page = 2
+rect = [450.81, 350.749, 548.01, 368.749]
+pii = false
+
+[[fields]]
+id = "ia.ia1040.l5"
+field = "5 Iowa Tax from tables or alternate tax"
+kind = "money-dollars"
+page = 2
+rect = [450.81, 277.905, 548.01, 295.905]
+pii = false
+
+[[fields]]
+id = "ia.ia1040.l6"
+field = "6 Iowa lump-sum tax"
+kind = "money-dollars"
+page = 2
+rect = [450.81, 258.148, 548.01, 276.148]
+pii = false
+
+[[fields]]
+id = "ia.ia1040.l7"
+field = "7 Total Tax. Add lines 5 and 6"
+kind = "money-dollars"
+page = 2
+rect = [450.81, 238.483, 548.01, 256.483]
+pii = false
+
+[[fields]]
+id = "ia.ia1040.l8"
+field = "8 Total exemption credit amount from Step 3"
+kind = "money-dollars"
+page = 2
+rect = [450.81, 218.727, 548.01, 236.727]
+pii = false
+
+[[fields]]
+id = "ia.ia1040.l9"
+field = "9 Tuition and textbook credit for dependents K-12"
+kind = "money-dollars"
+page = 2
+rect = [450.81, 198.486, 548.01, 216.486]
+pii = false
+
+[[fields]]
+id = "ia.ia1040.l10"
+field = "10 Volunteer firefighter/EMS/reserve peace officer credit"
+kind = "money-dollars"
+page = 2
+rect = [450.81, 179.276, 548.01, 197.276]
+pii = false
+
+[[fields]]
+id = "ia.ia1040.l11"
+field = "11 Total Credits. Add lines 8, 9, and 10"
+kind = "money-dollars"
+page = 2
+rect = [450.81, 160.065, 548.01, 178.065]
+pii = false
+
+[[fields]]
+id = "ia.ia1040.l12"
+field = "12 BALANCE. Subtract line 11 from line 7"
+kind = "money-dollars"
+page = 2
+rect = [450.81, 139.968, 548.01, 157.968]
+pii = false
+
+# ---------------------------------------------------------------------------
+# Page 3 — Credits, Payments & Overpayment / Refund
+# ---------------------------------------------------------------------------
+
+[[fields]]
+id = "id.taxpayer.name.page3"
+field = "Taxpayers Name"
+kind = "text"
+page = 3
+rect = [52.4609, 702.005, 403.59, 720.005]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page3"
+field = "Social Security Number (SSN)"
+kind = "ssn"
+page = 3
+rect = [428.748, 702.005, 549.409, 719.539]
+pii = true
+
+[[fields]]
+id = "ia.ia1040.l18"
+field = "18 BALANCE. Subtract line 17 from line 16"
+kind = "money-dollars"
+page = 3
+rect = [441.461, 607.763, 538.661, 625.763]
+pii = false
+
+[[fields]]
+id = "ia.ia1040.l19"
+field = "19 School district surtax or EMS surtax"
+kind = "money-dollars"
+page = 3
+rect = [441.461, 587.326, 538.661, 605.326]
+pii = false
+
+[[fields]]
+id = "ia.ia1040.l20"
+field = "20 Total state and local tax. Add lines 18 and 19"
+kind = "money-dollars"
+page = 3
+rect = [441.461, 567.342, 538.661, 585.342]
+pii = false
+
+[[fields]]
+id = "ia.ia1040.l21"
+field = "21 Enter total here"
+kind = "money-dollars"
+page = 3
+rect = [441.461, 498.126, 538.661, 516.126]
+pii = false
+
+[[fields]]
+id = "ia.ia1040.l22"
+field = "22 Total contributions. Add lines 20 and 21"
+kind = "money-dollars"
+page = 3
+rect = [441.461, 477.37, 538.661, 495.37]
+pii = false
+
+[[fields]]
+id = "ia.ia1040.l28"
+field = "28 Iowa income tax withheld"
+kind = "money-dollars"
+page = 3
+rect = [441.461, 309.47, 538.661, 327.47]
+pii = false
+
+[[fields]]
+id = "ia.ia1040.l29"
+field = "29 Estimated and voucher payments"
+kind = "money-dollars"
+page = 3
+rect = [441.461, 289.359, 538.661, 307.359]
+pii = false
+
+[[fields]]
+id = "ia.ia1040.l30"
+field = "30 TOTAL. Add lines 23 through 29"
+kind = "money-dollars"
+page = 3
+rect = [441.461, 269.376, 538.661, 287.376]
+pii = false
+
+[[fields]]
+id = "ia.ia1040.l31a"
+field = "31a If line 30 is more than line 22, subtract line 22 from line 30"
+kind = "money-dollars"
+page = 3
+rect = [449.213, 225.171, 538.661, 243.171]
+pii = false
+
+[[fields]]
+id = "ia.ia1040.l32"
+field = "32 Amount of line 31 to be REFUNDED"
+kind = "money-dollars"
+page = 3
+rect = [441.461, 178.188, 538.661, 196.188]
+pii = false
+
+# ---------------------------------------------------------------------------
+# Page 4 — Tax Due
+# ---------------------------------------------------------------------------
+
+[[fields]]
+id = "id.taxpayer.name.page4"
+field = "Taxpayers Name"
+kind = "text"
+page = 4
+rect = [63.0386, 701.933, 414.167, 719.933]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page4"
+field = "Social Security Number (SSN)"
+kind = "ssn"
+page = 4
+rect = [439.326, 701.933, 559.986, 719.467]
+pii = true
+
+[[fields]]
+id = "ia.ia1040.l34"
+field = "34 If line 30 is less than line 22, subtract line 30 from line 22"
+kind = "money-dollars"
+page = 4
+rect = [448.48, 647.722, 539.069, 665.722]
+pii = false
+
+# ---------------------------------------------------------------------------
+# Pages 5 & 6 — Schedule 1 & Signature Headers
+# ---------------------------------------------------------------------------
+
+[[fields]]
+id = "id.taxpayer.name.page5"
+field = "Taxpayers Name"
+kind = "text"
+page = 5
+rect = [62.0941, 702.539, 413.223, 720.539]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page5"
+field = "Social Security Number (SSN)"
+kind = "ssn"
+page = 5
+rect = [438.381, 702.539, 559.042, 720.073]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.page6"
+field = "Taxpayers Name"
+kind = "text"
+page = 6
+rect = [63.1276, 701.909, 414.257, 719.909]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page6"
+field = "Social Security Number (SSN)"
+kind = "ssn"
+page = 6
+rect = [439.415, 701.909, 560.076, 719.443]
+pii = true

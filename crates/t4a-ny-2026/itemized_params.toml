@@ -1,0 +1,43 @@
+# New York State TY2026 Form IT-196 itemized deduction parameters (Phase 2).
+# Primary sources: nys.itemized-info.2026, nys.it196i.2025, NY Tax Law § 615.
+
+[floors]
+source = "nys.it196i.2025; nys.itemized-info.2026"
+medical_rate = "10.0"
+misc_rate = "2.0"
+
+[mortgage]
+source = "NY Tax Law § 615; nys.it196i.2025; nys.itemized-info.2026"
+acq_limit = "1000000"
+he_limit = "100000"
+mfs_divisor = 2
+
+[pease]
+source = "nys.it196i.2025; nys.itemized-info.2026"
+fagi_check_threshold = "204400"
+single = "340700"
+mfj = "408850"
+mfs = "204400"
+hoh = "374800"
+qss = "408850"
+cap_rate = "80.0"
+excess_rate = "3.0"
+
+[line_46_adjustment]
+source = "nys.it196i.2025; NY Tax Law § 615(g)"
+single_mfs = "100000"
+hoh = "150000"
+mfj_qss = "200000"
+phase_in_window = "50000"
+max_worksheet_3_rate = "25.0"
+worksheet_4_start = "475000"
+worksheet_4_end = "525000"
+flat_cap_limit = "1000000"
+flat_cap_rate = "50.0"
+
+[line_47_millionaire]
+source = "nys.it196i.2025; NY Tax Law § 615(g)"
+tier1_threshold = "1000000"
+tier2_threshold = "10000000"
+tier1_rate = "50.0"
+tier2_rate = "25.0"

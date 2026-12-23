@@ -1,0 +1,91 @@
+# Delaware Division of Revenue forms, instructions, tax tables, and Delaware Code Title 30 Chapter 11, tax year 2025.
+
+[[source]]
+id = "dedor.pitres.2025"
+title = "2025 Delaware Form PIT-RES, Individual Resident Income Tax Return"
+publisher = "DE-DOR"
+url = "https://revenuefiles.delaware.gov/2025/PITForms_Instructions/PIT-RES_2025-01_PaperInteractiveIPM.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "7b7ae51e2ede914167ced0c7278c4896e02612f40913545aa722befe078145da"
+notes = "Official TY2025 Delaware Form PIT-RES Individual Resident Income Tax Return."
+
+[[source]]
+id = "dedor.ipitres.2025"
+title = "2025 Delaware Form PIT-RES Instructions, Individual Resident Income Tax Return"
+publisher = "DE-DOR"
+url = "https://revenuefiles.delaware.gov/2025/PITForms_Instructions/Instructions/PIT-RES_Instructions_2025-01.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "b8b1dc59b9ce12b406e12a21533de0b72e5adde33f4a672859914660b08768b8"
+notes = "Official TY2025 Delaware Form PIT-RES instruction booklet."
+
+[[source]]
+id = "dedor.taxtable.2025"
+title = "2025 Delaware Personal Income Tax Table"
+publisher = "DE-DOR"
+url = "https://revenuefiles.delaware.gov/2025/TY25_taxtable.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "d5e710def827ba5d8504e512113ff1aeb08557e685fa394a7dbaf9d0941b70ee"
+notes = "Official TY2025 Delaware Tax Table and Rate Schedule."
+
+[[source]]
+id = "dedor.pitrss.2025"
+title = "2025 Delaware Form PIT-RSS, Individual Resident Income Tax Return Schedule"
+publisher = "DE-DOR"
+url = "https://revenuefiles.delaware.gov/2025/PITForms_Instructions/PIT-RSS_2025-01_PaperInteractiveIPM.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "21ae137e29a014c98d73afb822957d0b902ea7c38bccabc2c49c06fd882175ae"
+notes = "Official TY2025 Delaware Form PIT-RSS supplemental schedule (Schedule I/II/III)."
+
+[[source]]
+id = "dedor.pitrsa.2025"
+title = "2025 Delaware Form PIT-RSA, Individual Resident Schedule A (Itemized Deductions)"
+publisher = "DE-DOR"
+url = "https://revenuefiles.delaware.gov/2025/PITForms_Instructions/PIT-RSA_2025-01_PaperInteractiveIPM.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "78bef437d29f622b001f35ce5fdc4ab0eec9b4197358641601c56d761f893605"
+notes = "Official TY2025 Delaware Form PIT-RSA Schedule A itemized deductions."
+
+[[source]]
+id = "dedor.pitcrs.2025"
+title = "2025 Delaware Form PIT-CRS, Personal Income Tax Credits Schedule"
+publisher = "DE-DOR"
+url = "https://revenuefiles.delaware.gov/2025/PITForms_Instructions/PIT-CRS_2025-01_PaperInteractiveIPM.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "4c7f8c82dbdfe02c1ead342f1b4cd924e523952a2410bb33a934be5e02af6f23"
+notes = "Official TY2025 Delaware Form PIT-CRS credits schedule."
+
+[[source]]
+id = "deleg.title30_c11_sc02.2025"
+title = "Delaware Code Title 30, Chapter 11, Subchapter II — Resident Individuals"
+publisher = "DE-Legislature"
+url = "https://delcode.delaware.gov/title30/c011/sc02/index.html"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "3cedf1a6ba1d0393b2006859bad5c92a2dbad64e4c3ffb2248ec168b2d0cd20c"
+notes = "Official Delaware Code Title 30 Chapter 11 Subchapter II (§§ 1102–1117)."
+
+[[source]]
+id = "dedor.pitnon.2025"
+title = "2025 Delaware Form PIT-NON, Individual Non-Resident Income Tax Return"
+publisher = "DE-DOR"
+url = "https://revenuefiles.delaware.gov/2025/PITForms_Instructions/PIT-NON_2025-01_PaperInteractiveIPM.pdf"
+revision = "2025"
+retrieved = "2026-12-02"
+sha256 = "67ab63aa8f554972cf747d8fe50410d0971d00798e2bba7cada66d048597d7f5"
+notes = "Official TY2025 Delaware Form PIT-NON Non-Resident and Part-Year Resident Individual Income Tax Return."
+
+[[source]]
+id = "dedor.ipitnon.2025"
+title = "2025 Delaware Form PIT-NON Instructions, Individual Non-Resident Income Tax Return"
+publisher = "DE-DOR"
+url = "https://revenuefiles.delaware.gov/2025/PITForms_Instructions/Instructions/PIT-NON_Instructions_2025-01.pdf"
+revision = "2025"
+retrieved = "2026-12-02"
+sha256 = "00d725d4629cc8177f313ef1a8e61f932a6fc0d94c16f76fb8856628e24a2399"
+notes = "Official TY2025 Delaware Form PIT-NON instructions covering Line 42 proration percentage and part-year option rules."

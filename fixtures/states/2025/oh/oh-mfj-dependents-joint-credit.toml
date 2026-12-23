@@ -1,0 +1,62 @@
+[meta]
+id = "oh-mfj-dependents-joint-credit"
+tax_year = 2025
+jurisdictions = ["us", "oh"]
+provenance = "synthetic"
+source = "IT 1040 / SD 100 Booklet (2025) pp.16-18, 29; ORC §5747.02, §5747.025, §5747.05(E); research/specs/2025/oh/resident.md"
+notes = "MFJ full-year Ohio residents with two earners ($50,000 + $25,000 W-2 wages, $1,500 total OH withholding) and 2 dependent children. MAGI $75,000 -> 4 exemptions * $2,150 = $8,600; taxable $66,400 -> pre-credit tax $342 + 2.75% * $40,350 = $1,451.625 -> $1,452. Both spouses have >= $500 qualifying income and MAGI less exemptions $66,400 is in $50,001-$75,000 tier -> 10% Joint Filing Credit = $145; tax after credit = $1,307; refund = $193."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1984-03-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.dob" = "1985-08-20"
+"us.spouse.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.person.0.relationship" = "son"
+"us.person.0.dob" = "2016-04-12"
+"us.person.0.citizenship" = "us_citizen"
+"us.person.0.ssn_valid_for_employment" = true
+"us.person.0.has_valid_tin" = true
+"us.person.0.months_lived_with_taxpayer" = 12
+"us.person.0.gross_income" = "0.00"
+"us.person.0.taxpayer_provided_over_half_support" = true
+"us.person.1.relationship" = "daughter"
+"us.person.1.dob" = "2019-11-02"
+"us.person.1.citizenship" = "us_citizen"
+"us.person.1.ssn_valid_for_employment" = true
+"us.person.1.has_valid_tin" = true
+"us.person.1.months_lived_with_taxpayer" = 12
+"us.person.1.gross_income" = "0.00"
+"us.person.1.taxpayer_provided_over_half_support" = true
+"oh.residency" = "full_year_resident"
+"oh.estimated_payments" = "0.00"
+"oh.other_state_credit_claimed" = false
+"oh.local_tax_applicable" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "50000.00", "15" = "OH", "16" = "50000.00", "17" = "1100.00" }
+
+[[documents]]
+kind = "w2"
+owner = "spouse"
+boxes = { "1" = "25000.00", "15" = "OH", "16" = "25000.00", "17" = "400.00" }
+
+[expected]
+"us.f1040.l11a" = "75000"
+"oh.it1040.l3" = "75000"
+"oh.it1040.l4" = "8600"
+"oh.it1040.l7" = "66400"
+"oh.it1040.l8a" = "1452"
+"oh.schcr.l12" = "145"
+"oh.it1040.l9" = "145"
+"oh.it1040.l10" = "1307"
+"oh.it1040.l13" = "1307"
+"oh.it1040.l14" = "1500"
+"oh.it1040.l26" = "193"
+"oh.summary.agi" = "75000"
+"oh.summary.total_tax" = "1307"
+"oh.summary.refund_or_owed" = "193"

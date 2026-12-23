@@ -1,0 +1,50 @@
+# Louisiana parameters for tax year 2026 (returns filed in 2027).
+#
+# Every group carries `source`: citations into documents registered in
+# research/sources/la-2026.toml (and baseline 2025 IT-540 structural references).
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("3" = 3%).
+
+[regime]
+source = "la-ldor.rib26-019.2026; la-ldor.it540esi.2026; la-leg.rs47-32.2026; la-ldor.it540.2025 & la-ldor.it540i.2025 baseline"
+regime = "flat_tax"
+primary_form = "IT-540"
+filing_due_date = "2027-05-15"
+
+[flat_tax]
+source = "la-leg.rs47-32.2026 (La. R.S. 47:32(A)); la-ldor.it540esi.2026; la-ldor.r1306.2026"
+rate = "3"
+
+[standard_deduction]
+source = "la-ldor.rib26-019.2026 (RIB 26-019, Sept. 28, 2026 — 2.7% CPI-U adjustment)"
+single = "12838"
+mfj = "25676"
+mfs = "12838"
+hoh = "25676"
+qss = "25676"
+
+[exemptions]
+source = "la-ldor.it540i.2025 p.1 & la-leg.act11-2024-3es.2024 baseline (repealed $1,000 personal/dependent/age-65+/blind exemptions)"
+personal = "0"
+dependent = "0"
+age_65_plus = "0"
+blind = "0"
+
+[medical_excess_itemized]
+source = "irs.rp-25-32.2025; la-ldor.it540.2025 & la-ldor.it540i.2025 p.2, Lines 9A-9D baseline"
+single = "16100"
+mfj = "32200"
+mfs = "16100"
+hoh = "24150"
+qss = "32200"
+
+[retirement_exemption]
+source = "la-ldor.rib26-019.2026 ($12,324); la-leg.rs47-44-1.2026 (La. R.S. 47:44.1(A)); la-ldor.it540i.2025 p.6 Codes 01E, 06E, 07E baseline"
+age_65_plus_min_age = 65
+age_65_plus_max_per_person = "12324"
+social_security_exempt_rate = "100"
+us_gov_obligations_exempt_rate = "100"
+
+[credits]
+source = "la-leg.rs47-297-8.2026 (La. R.S. 47:297.8, 5% refundable EIC); la-ldor.it540.2025 p.15 & la-ldor.it540i.2025 p.3 Line 16 baseline"
+la_eic_rate = "5"
+child_care_refundable_agi_cap = "25000"

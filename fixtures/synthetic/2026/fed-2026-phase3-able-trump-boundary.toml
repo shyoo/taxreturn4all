@@ -1,0 +1,41 @@
+[meta]
+id = "fed-2026-phase3-able-trump-boundary"
+tax_year = 2026
+jurisdictions = ["us"]
+provenance = "synthetic"
+source = "research/specs/2026/us/phase3-forms.md; irs.f5329.2026 Parts VIII, X-XI; irs.rp-25-32.2025; congress.pl119-21.2025 § 530A"
+notes = "MFJ § 904(j) direct foreign tax credit ($500 <= $600) plus ABLE $20k excess ($120 excise) gated cleanly alongside explicit Form 5329 Part X Trump account § 530A boundary."
+expected_unsupported = ["us.f5329.taxpayer.l57"]
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1990-02-14"
+"us.spouse.dob" = "1991-08-20"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.ssn_valid_for_employment" = true
+"us.able.taxpayer.contributions" = "22000.00"
+"us.able.taxpayer.year_end_value" = "25000.00"
+"us.f5329.taxpayer.l57" = "500.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "110000.00", "2" = "10000.00" }
+
+[[documents]]
+kind = "1099-div"
+owner = "taxpayer"
+boxes = { "1a" = "4000.00", "1b" = "4000.00", "7" = "320.00" }
+
+[[documents]]
+kind = "1099-int"
+owner = "spouse"
+boxes = { "1" = "2000.00", "6" = "180.00" }
+
+[expected]
+"us.sch3.l1" = "500"
+"us.f6251.l8" = "500"
+"us.f5329.taxpayer.l50" = "2000"
+"us.f5329.taxpayer.l51" = "120"
+"us.sch2.l18" = "120"

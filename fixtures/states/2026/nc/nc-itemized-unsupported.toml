@@ -1,0 +1,26 @@
+[meta]
+id = "nc-itemized-unsupported"
+tax_year = 2026
+jurisdictions = ["us", "nc"]
+provenance = "synthetic"
+source = "nc-dor.d401.2025; research/specs/2026/nc/resident.md"
+notes = "Boundary check: claiming North Carolina itemized deductions emits Unsupported('nc.itemized_deductions')."
+expected_unsupported = ["nc.itemized_deductions"]
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1983-10-08"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"nc.residency" = "full_year_resident"
+"nc.itemized.property_taxes" = "12000.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "110000.00", "15" = "NC", "16" = "110000.00", "17" = "4200.00" }
+
+[expected]
+"us.f1040.l11a" = "110000"
+"nc.d400.l6" = "110000"

@@ -1,0 +1,496 @@
+# Federal parameters for tax year 2025 (returns filed in 2026).
+#
+# Every group carries `source`: citations into documents registered in
+# research/sources/us-2025-params.toml (cache them with `cargo xtask fetch-sources`).
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("22" = 22%).
+# Filing-status keys: single | mfj | mfs | hoh | qss. Where a deduction or credit is not allowed
+# for a filing status, that key is absent (documented in the group's `note`).
+#
+# Page numbers are the page printed on the document (for the IRS instructions used here the
+# printed page and the PDF page coincide); Rev. Procs and Notices are cited by section.
+#
+# Where P.L. 119-21 changed a Rev. Proc. 2024-40 figure for 2025, both are cited and the value is
+# the law's, as printed in the 2025 forms and instructions. See research/params-2025-us.md.
+
+# --- Regular tax -----------------------------------------------------------------------------
+
+[tax_brackets]
+source = "Rev. Proc. 2024-40 §2.01 Tables 1-4 (p.5-6); i1040 (2025) p.80, 2025 Tax Computation Worksheet--Line 16; P.L. 119-21 §70101 (rate changes apply to taxable years beginning after 2025)"
+note = "Each row is the bottom of a bracket ('over') and its marginal rate. Taxable income under $100,000 uses the Tax Table (see tax_table)."
+single = [
+    { over = "0", rate = "10" },
+    { over = "11925", rate = "12" },
+    { over = "48475", rate = "22" },
+    { over = "103350", rate = "24" },
+    { over = "197300", rate = "32" },
+    { over = "250525", rate = "35" },
+    { over = "626350", rate = "37" },
+]
+mfj = [
+    { over = "0", rate = "10" },
+    { over = "23850", rate = "12" },
+    { over = "96950", rate = "22" },
+    { over = "206700", rate = "24" },
+    { over = "394600", rate = "32" },
+    { over = "501050", rate = "35" },
+    { over = "751600", rate = "37" },
+]
+mfs = [
+    { over = "0", rate = "10" },
+    { over = "11925", rate = "12" },
+    { over = "48475", rate = "22" },
+    { over = "103350", rate = "24" },
+    { over = "197300", rate = "32" },
+    { over = "250525", rate = "35" },
+    { over = "375800", rate = "37" },
+]
+hoh = [
+    { over = "0", rate = "10" },
+    { over = "17000", rate = "12" },
+    { over = "64850", rate = "22" },
+    { over = "103350", rate = "24" },
+    { over = "197300", rate = "32" },
+    { over = "250500", rate = "35" },
+    { over = "626350", rate = "37" },
+]
+qss = [
+    { over = "0", rate = "10" },
+    { over = "23850", rate = "12" },
+    { over = "96950", rate = "22" },
+    { over = "206700", rate = "24" },
+    { over = "394600", rate = "32" },
+    { over = "501050", rate = "35" },
+    { over = "751600", rate = "37" },
+]
+
+[tax_table]
+source = "i1040 (2025) p.38, Qualified Dividends and Capital Gain Tax Worksheet lines 22 and 24"
+note = "Below this taxable income the tax comes from the 2025 Tax Table (irregular initial rows, $25 rows below $3,000, then $50 rows below $100,000), at or above it from the Tax Computation Worksheet."
+use_table_below = "100000"
+small_rows = ["0", "5", "15", "25"]
+narrow_rows_below = "3000"
+narrow_width = "25"
+regular_width = "50"
+
+[core]
+source = "i1040 (2025) pp.68-79 Tax Table, p.94 educator expenses, p.98 IRA worksheet, p.112 early distributions, p.117 Social Security; IRC §3101(a),(b)(1) (congress.usc26.2026); Pub 501 (2025) pp.12,20; Schedule 8812 (2025) lines 4,20; Form 8959 (2025) line 21"
+educator_limit = "300"
+dependent_gross_income_limit = "5200"
+child_age_limit = 19
+student_age_limit = 24
+ctc_age_limit = 17
+ira_catchup_age = 50
+ira_round_step = "10"
+ira_minimum = "200"
+employee_ss_rate = "6.2"
+employee_medicare_rate = "1.45"
+early_distribution_rate = "10"
+actc_alternative_children = 3
+
+[capital_gains]
+source = "Rev. Proc. 2024-40 §2.03 (p.7); i1040 (2025) p.38, Qualified Dividends and Capital Gain Tax Worksheet lines 6 and 13; Form 6251 (2025) line 37"
+note = "zero_rate_max: top of the 0% band (QDCGT ws line 6). fifteen_rate_max: top of the 15% band (QDCGT ws line 13). Above it, 20%."
+rate_zero = "0"
+rate_fifteen = "15"
+rate_twenty = "20"
+rate_twenty_five = "25" # Form 6251 (2025) line 37, unrecaptured section 1250 gain
+zero_rate_max = { single = "48350", mfj = "96700", mfs = "48350", hoh = "64750", qss = "96700" }
+fifteen_rate_max = { single = "533400", mfj = "600050", mfs = "300000", hoh = "566700", qss = "600050" }
+
+[capital_loss]
+source = "i1040sd (2025) p.3, Capital Losses; IRC §1211(b)"
+note = "Net capital loss deductible against other income per year."
+limit = { single = "3000", mfj = "3000", mfs = "1500", hoh = "3000", qss = "3000" }
+
+[kiddie_tax]
+source = "i8615 (2025) p.1, Who Must File; i1040 (2025) p.36, Form 8615; Rev. Proc. 2024-40 §2.02 (p.7)"
+note = "Form 8615 is required when the child's unearned income exceeds unearned_income_threshold. Form 8814 parental election requires child gross income above election_min and below election_max."
+unearned_income_threshold = "2700"
+election_min = "1350"
+election_max = "13500"
+under_age = 18
+student_under_age = 24
+
+# --- Deductions ------------------------------------------------------------------------------
+
+[standard_deduction]
+source = "f1040 (2025) p.1, Standard deduction margin; i1040 (2025) p.35, Standard Deduction Worksheet for Dependents--Line 12e and Standard Deduction Chart for People Who Were Born Before January 2, 1961, or Were Blind; P.L. 119-21 §70102 (supersedes Rev. Proc. 2024-40 §2.15(1) basic amounts); Rev. Proc. 2024-40 §2.15(2)-(3) (p.12)"
+note = "Additional amount is per box checked (65+ or blind, for each spouse): additional_married for mfj/mfs/qss, additional_unmarried for single/hoh. Aged means born before aged_born_before. A dependent's basic amount is the larger of dependent_min or earned income + dependent_earned_add, capped at the basic amount."
+basic = { single = "15750", mfj = "31500", mfs = "15750", hoh = "23625", qss = "31500" }
+additional_married = "1600"
+additional_unmarried = "2000"
+aged_born_before = "1961-01-02"
+dependent_min = "1350"
+dependent_earned_add = "450"
+
+[salt]
+source = "i1040sca (2025) p.1, What's New; i1040sca (2025) p.7, Line 5e and State and Local Tax Deduction Worksheet; P.L. 119-21 §70120"
+note = "Worksheet shape: limit = max(cap - phase_down_rate * (MAGI - phase_down_threshold), floor); for mfs the worksheet then halves the result (cap and floor below are pre-halving, as printed on worksheet lines 1 and 9)."
+cap = "40000"
+floor = "10000"
+mfs_divisor = 2
+phase_down_rate = "30"
+phase_down_threshold = { single = "500000", mfj = "500000", mfs = "250000", hoh = "500000", qss = "500000" }
+
+[medical]
+source = "i1040sca (2025) p.1, Medical and Dental Expenses"
+agi_floor_rate = "7.5"
+
+[student_loan_interest]
+source = "i1040 (2025) p.98, Line 21; i1040 (2025) p.99, Student Loan Interest Deduction Worksheet--Schedule 1, Line 21; Rev. Proc. 2024-40 §2.30 (p.16)"
+note = "Not allowed if married filing separately (mfs absent). Reduction = max_deduction * (MAGI - phaseout_start) / phaseout_range, ratio rounded to at least 3 places and capped at 1."
+max_deduction = "2500"
+phaseout_start = { single = "85000", mfj = "170000", hoh = "85000", qss = "85000" }
+phaseout_range = { single = "15000", mfj = "30000", hoh = "15000", qss = "15000" }
+
+[qbi]
+source = "i8995 (2025) p.2; i8995a (2025) p.1; Rev. Proc. 2024-40 §2.27 (p.15); P.L. 119-21 §70105 (phase-in changes apply to taxable years beginning after 2025)"
+note = "threshold: taxable income (before QBI deduction) at or below which the simplified Form 8995 applies; phase_in_end: end of the SSTB / W-2 wage limitation phase-in range."
+rate = "20"
+threshold = { single = "197300", mfj = "394600", mfs = "197300", hoh = "197300", qss = "197300" }
+phase_in_end = { single = "247300", mfj = "494600", mfs = "247300", hoh = "247300", qss = "247300" }
+
+# --- Schedule 1-A (new for 2025, P.L. 119-21) ------------------------------------------------
+
+[tips_deduction]
+source = "f1040s1a (2025) Part II, lines 7-13; i1040 (2025) p.101, Instructions for Schedule 1-A, No Tax on Tips; P.L. 119-21 §70201"
+note = "Married taxpayers must file jointly (mfs absent). Cap is per return, not per spouse. Reduction = reduction_per_step * floor((MAGI - phaseout_start) / step)."
+max_deduction = "25000"
+phaseout_start = { single = "150000", mfj = "300000", hoh = "150000", qss = "150000" }
+step = "1000"
+reduction_per_step = "100"
+
+[overtime_deduction]
+source = "f1040s1a (2025) Part III, lines 15-21; i1040 (2025) p.106, Instructions for Schedule 1-A, No Tax on Overtime; P.L. 119-21 §70202"
+note = "Married taxpayers must file jointly (mfs absent). Reduction = reduction_per_step * floor((MAGI - phaseout_start) / step)."
+max_deduction = { single = "12500", mfj = "25000", hoh = "12500", qss = "12500" }
+phaseout_start = { single = "150000", mfj = "300000", hoh = "150000", qss = "150000" }
+step = "1000"
+reduction_per_step = "100"
+
+[car_loan_interest_deduction]
+source = "f1040s1a (2025) Part IV, lines 24-30; i1040 (2025) p.109, Instructions for Schedule 1-A, No Tax on Car Loan Interest; P.L. 119-21 §70203"
+note = "Allowed for every filing status. Reduction = reduction_per_step * ceil((MAGI - phaseout_start) / step) (rounded UP, unlike tips/overtime)."
+max_deduction = "10000"
+phaseout_start = { single = "100000", mfj = "200000", mfs = "100000", hoh = "100000", qss = "100000" }
+step = "1000"
+reduction_per_step = "200"
+
+[senior_deduction]
+source = "f1040s1a (2025) Part V, lines 31-37; i1040 (2025) p.110, Instructions for Schedule 1-A, Enhanced Deduction for Seniors; P.L. 119-21 §70103"
+note = "Per qualifying person born before born_before with a valid SSN; married taxpayers must file jointly (mfs absent). Per-person amount = max(0, amount - phaseout_rate * (MAGI - phaseout_start))."
+amount = "6000"
+born_before = "1961-01-02"
+phaseout_rate = "6"
+phaseout_start = { single = "75000", mfj = "150000", hoh = "75000", qss = "75000" }
+
+# --- Credits ---------------------------------------------------------------------------------
+
+[child_tax_credit]
+source = "f1040s8 (2025) Part I lines 5-11 and Part II-A lines 16b-20; i1040s8 (2025) p.1, What's New and Reminders; i1040s8 (2025) p.2; P.L. 119-21 §70104; Rev. Proc. 2024-40 §2.05 (p.8)"
+note = "Phase-out: phaseout_rate times (MAGI - phaseout_start) rounded UP to a multiple of phaseout_step. ACTC: refundable up to actc_max_per_child per qualifying child, limited to actc_rate of earned income above actc_earned_income_threshold."
+per_child = "2200"
+per_other_dependent = "500"
+phaseout_start = { single = "200000", mfj = "400000", mfs = "200000", hoh = "200000", qss = "200000" }
+phaseout_step = "1000"
+phaseout_rate = "5"
+actc_max_per_child = "1700"
+actc_earned_income_threshold = "2500"
+actc_rate = "15"
+
+[eitc]
+# i1040gi (2025) pp.41-42; Pub 596 (2025) p.17: age 25 through 64.
+no_child_min_age = 25
+no_child_max_age = 65
+source = "Rev. Proc. 2024-40 §2.06 (p.8-9); IRC §32(b)(1) (congress.usc26.2026); Pub 596 (2025) p.2, Table 1; Pub 596 (2025) EIC Table"
+note = "One schedule row per number of qualifying children (3 = three or more). Credit = min(credit_rate * earned income, max_credit) - phaseout_rate * (greater of AGI or earned income - phaseout_start). Investment income above investment_income_limit disqualifies."
+investment_income_limit = "11950"
+schedule = [
+    { children = 0, earned_income_amount = "8490", max_credit = "649", credit_rate = "7.65", phaseout_rate = "7.65", phaseout_start_mfj = "17730", phaseout_end_mfj = "26214", phaseout_start_other = "10620", phaseout_end_other = "19104" },
+    { children = 1, earned_income_amount = "12730", max_credit = "4328", credit_rate = "34", phaseout_rate = "15.98", phaseout_start_mfj = "30470", phaseout_end_mfj = "57554", phaseout_start_other = "23350", phaseout_end_other = "50434" },
+    { children = 2, earned_income_amount = "17880", max_credit = "7152", credit_rate = "40", phaseout_rate = "21.06", phaseout_start_mfj = "30470", phaseout_end_mfj = "64430", phaseout_start_other = "23350", phaseout_end_other = "57310" },
+    { children = 3, earned_income_amount = "17880", max_credit = "8046", credit_rate = "45", phaseout_rate = "21.06", phaseout_start_mfj = "30470", phaseout_end_mfj = "68675", phaseout_start_other = "23350", phaseout_end_other = "61555" },
+]
+
+[dependent_care]
+source = "f2441 (2025) lines 3, 8 and 21; i2441 (2025) p.4, If You or Your Spouse Was a Student or Disabled; P.L. 119-21 §70405 (changes apply to taxable years beginning after 2025)"
+note = "benefit_exclusion mfs applies only when the spouse's earned income was required on line 19 (f2441 line 21). Credit rate is looked up by AGI (Form 2441 line 7): the rate of the first row whose agi_up_to is >= AGI; the last row has no upper limit."
+expense_limit_one = "3000"
+expense_limit_two_or_more = "6000"
+deemed_monthly_income_one = "250"
+deemed_monthly_income_two_or_more = "500"
+benefit_exclusion = { single = "5000", mfj = "5000", mfs = "2500", hoh = "5000", qss = "5000" }
+rate_table = [
+    { agi_up_to = "15000", rate = "35" },
+    { agi_up_to = "17000", rate = "34" },
+    { agi_up_to = "19000", rate = "33" },
+    { agi_up_to = "21000", rate = "32" },
+    { agi_up_to = "23000", rate = "31" },
+    { agi_up_to = "25000", rate = "30" },
+    { agi_up_to = "27000", rate = "29" },
+    { agi_up_to = "29000", rate = "28" },
+    { agi_up_to = "31000", rate = "27" },
+    { agi_up_to = "33000", rate = "26" },
+    { agi_up_to = "35000", rate = "25" },
+    { agi_up_to = "37000", rate = "24" },
+    { agi_up_to = "39000", rate = "23" },
+    { agi_up_to = "41000", rate = "22" },
+    { agi_up_to = "43000", rate = "21" },
+    { rate = "20" },
+]
+[education_credits]
+source = "f8863 (2025) lines 2, 5, 8, 11-12, 27-29; i8863 (2025) p.3-4, p.6-8"
+note = "MFS is omitted because married taxpayers filing separately cannot claim education credits (IRC § 25A(g)(6); i8863 p.3). MAGI limits and phaseout ranges apply to both AOTC and LLC. AOTC figures 100% of first $2,000 + 25% of next $2,000 (max credit $2,500), 40% refundable. LLC is 20% of up to $10,000 expenses (max credit $2,000)."
+magi_limit = { single = "90000", mfj = "180000", hoh = "90000", qss = "90000" }
+phaseout_range = { single = "10000", mfj = "20000", hoh = "10000", qss = "10000" }
+aotc_full_rate_expenses = "2000"
+aotc_max_expenses = "4000"
+aotc_second_tier_rate = "25"
+aotc_refundable_rate = "40"
+aotc_max_years = 4
+llc_max_expenses = "10000"
+llc_rate = "20"
+
+
+# --- Other taxes -----------------------------------------------------------------------------
+
+[amt]
+source = "i6251 (2025) p.1, What's New; i6251 (2025) p.9, Line 4 and Exemption Worksheet--Line 5; Rev. Proc. 2024-40 §2.11-2.12 (p.10-11); P.L. 119-21 §70107 (changes apply to taxable years beginning after 2025)"
+note = "Exemption reduced by phaseout_rate of AMTI over phaseout_start. Tax is rate_low up to rate_breakpoint, rate_high above. For mfs, AMTI above mfs_addback_start gets phaseout_rate of the excess added back, up to the mfs exemption. A kiddie-tax child's exemption is capped at earned income + child_exemption_add."
+exemption = { single = "88100", mfj = "137000", mfs = "68500", hoh = "88100", qss = "137000" }
+phaseout_start = { single = "626350", mfj = "1252700", mfs = "626350", hoh = "626350", qss = "1252700" }
+phaseout_rate = "25"
+rate_low = "26"
+rate_high = "28"
+rate_breakpoint = { single = "239100", mfj = "239100", mfs = "119550", hoh = "239100", qss = "239100" }
+mfs_addback_start = "900350"
+child_exemption_add = "9550"
+
+[self_employment]
+source = "f1040sse (2025) lines 4a, 7, 10, 11 and 13; i1040sse (2025) p.1, What's New"
+note = "Net earnings = net_earnings_factor * SE income; no SE tax if under min_net_earnings. Social Security part applies up to ss_wage_base less W-2 SS wages."
+net_earnings_factor = "92.35"
+min_net_earnings = "400"
+ss_wage_base = "176100"
+ss_rate = "12.4"
+medicare_rate = "2.9"
+deduction_rate = "50"
+
+[additional_medicare]
+source = "i8959 (2025) p.1, threshold table"
+rate = "0.9"
+threshold = { single = "200000", mfj = "250000", mfs = "125000", hoh = "200000", qss = "200000" }
+
+[niit]
+source = "i8960 (2025) p.2, threshold amounts; i8960 (2025) p.23, threshold table"
+note = "qss uses the joint threshold for NIIT (unlike Additional Medicare Tax)."
+rate = "3.8"
+threshold = { single = "200000", mfj = "250000", mfs = "125000", hoh = "200000", qss = "250000" }
+
+[estimated_tax]
+source = "i2210 (2025) p.1, Who Must Pay the Underpayment Penalty and Who Doesn't Have To Pay the Penalty"
+note = "Required annual payment = smaller of current_year_pct of 2025 tax or prior_year_pct of 2024 tax (prior_year_pct_high_agi if 2024 AGI exceeded high_agi_threshold). Farmers/fishers substitute current_year_fraction_farm_fish (66 2/3%, an exact fraction) for current_year_pct. No penalty if 2025 tax less withholding is under min_balance_due."
+current_year_pct = "90"
+current_year_fraction_farm_fish = "2/3"
+prior_year_pct = "100"
+prior_year_pct_high_agi = "110"
+high_agi_threshold = { single = "150000", mfj = "150000", mfs = "75000", hoh = "150000", qss = "150000" }
+min_balance_due = "1000"
+
+# --- Accounts --------------------------------------------------------------------------------
+
+[hsa]
+source = "Rev. Proc. 2024-25 §2.01(1); i8889 (2025) p.4, Line 3 and Line 7 (age 55 catch-up); p.2 (20% distribution and 10% testing-period additional taxes); p.9, Lines 17a-17b"
+note = "catch_up applies to an account beneficiary age 55 or older at the end of 2025."
+catch_up_age = 55
+distribution_additional_rate = "20"
+testing_additional_rate = "10"
+self_only = "4300"
+family = "8550"
+catch_up = "1000"
+
+[ira]
+source = "Notice 2024-80 (p.4-5), §219(b)(5), §219(g), §408A(c)(3); i1040 (2025) p.97, IRA Deduction Worksheet--Schedule 1, Line 20"
+note = "Phase-out ranges are MAGI start/end. covered: taxpayer is an active participant. spouse_covered: taxpayer is not covered but spouse is (mfj; mfs uses 0-10,000). mfs who lived apart from the spouse all year is treated as single (i1040 p.97)."
+contribution_limit = "7000"
+catch_up = "1000"
+covered_phaseout = { single = { start = "79000", end = "89000" }, mfj = { start = "126000", end = "146000" }, mfs = { start = "0", end = "10000" }, hoh = { start = "79000", end = "89000" }, qss = { start = "126000", end = "146000" } }
+spouse_covered_phaseout = { mfj = { start = "236000", end = "246000" }, mfs = { start = "0", end = "10000" } }
+roth_phaseout = { single = { start = "150000", end = "165000" }, mfj = { start = "236000", end = "246000" }, mfs = { start = "0", end = "10000" }, hoh = { start = "150000", end = "165000" }, qss = { start = "236000", end = "246000" } }
+
+[mileage]
+source = "Notice 2025-5 §3 (p.2-3)"
+note = "Dollars per mile."
+business = "0.70"
+medical_moving = "0.21"
+charitable = "0.14"
+
+[social_security]
+source = "irs.i1040gi.2025 p.32 Social Security Benefits Worksheet; irs.p915.2025 p.16 Worksheet 1"
+half_rate = "50"
+taxable_rate = "85"
+base = { single = "25000", mfj = "32000", mfs = "25000", hoh = "25000", qss = "25000" }
+band = { single = "9000", mfj = "12000", mfs = "9000", hoh = "9000", qss = "9000" }
+
+[schedule_b]
+source = "irs.i1040sb.2025 p.1 Who Must File"
+filing_threshold = "1500"
+
+[elective_deferral]
+source = "irs.i1040gi.2025 p.24, Line 1h, Excess elective deferrals"
+note = "limit: all plans, excluding catch-up contributions. simple_only_limit: only SIMPLE plans. The 403(b) 15-year rule and catch-ups are not modeled; totals above these stay unsupported."
+limit = "23500"
+simple_only_limit = "16500"
+
+# --- Schedule C / Form 7206 / Estimated Tax 2026 -----------------------------
+
+[home_office_simplified]
+source = "i1040sc (2025) p.10 and p.12 SMW lines 2-3a"
+note = "Simplified method: $5 per sq ft up to 300 sq ft."
+rate_per_sqft = "5"
+max_sqft = 300
+
+[business_meals]
+source = "i1040sc (2025) p.9, Line 24b"
+note = "Deductible business meal percentage (50 percent in most cases)."
+rate = "50"
+
+[ltc_premium_limit]
+source = "Rev. Proc. 2024-40 §2.28 (p.15-16); f7206 (2025) line 2"
+note = "Eligible long-term care premium limit by attained age at year end."
+age_40_or_under = "480"
+age_41_50 = "900"
+age_51_60 = "1800"
+age_61_70 = "4810"
+age_71_plus = "6020"
+
+[es_2026]
+source = "f1040es (2026) p.2, p.9, p.10; Pub 505 (2026) p.2"
+note = "Tax year 2026 parameters for the 2026 Form 1040-ES worksheets and vouchers."
+ss_wage_base = "184500"
+net_earnings_factor = "92.35"
+ss_rate = "12.4"
+medicare_rate = "2.9"
+deduction_rate = "50"
+standard_deduction = { single = "16100", mfj = "32200", mfs = "16100", hoh = "24150", qss = "32200" }
+additional_married = "1650"
+additional_unmarried = "2050"
+charity_non_itemizer = { mfj = "2000", other = "1000" }
+rate_schedule = { single = [
+    { over = "0", rate = "10" },
+    { over = "12400", rate = "12" },
+    { over = "50400", rate = "22" },
+    { over = "105700", rate = "24" },
+    { over = "201775", rate = "32" },
+    { over = "256225", rate = "35" },
+    { over = "640600", rate = "37" },
+], mfj = [
+    { over = "0", rate = "10" },
+    { over = "24800", rate = "12" },
+    { over = "100800", rate = "22" },
+    { over = "211400", rate = "24" },
+    { over = "403550", rate = "32" },
+    { over = "512450", rate = "35" },
+    { over = "768700", rate = "37" },
+], mfs = [
+    { over = "0", rate = "10" },
+    { over = "12400", rate = "12" },
+    { over = "50400", rate = "22" },
+    { over = "105700", rate = "24" },
+    { over = "201775", rate = "32" },
+    { over = "256225", rate = "35" },
+    { over = "384350", rate = "37" },
+], hoh = [
+    { over = "0", rate = "10" },
+    { over = "17700", rate = "12" },
+    { over = "67450", rate = "22" },
+    { over = "105700", rate = "24" },
+    { over = "201750", rate = "32" },
+    { over = "256200", rate = "35" },
+    { over = "640600", rate = "37" },
+], qss = [
+    { over = "0", rate = "10" },
+    { over = "24800", rate = "12" },
+    { over = "100800", rate = "22" },
+    { over = "211400", rate = "24" },
+    { over = "403550", rate = "32" },
+    { over = "512450", rate = "35" },
+    { over = "768700", rate = "37" },
+] }
+
+[savers_credit]
+source = "irs.f8880.2025 p.1 Caution and lines 6,9"
+max_contribution = "2000"
+latest_birth_date = "2008-01-01"
+half_rate = "50"
+fifth_rate = "20"
+tenth_rate = "10"
+half_limit = { single = "23750", mfs = "23750", qss = "23750", hoh = "35625", mfj = "47500" }
+fifth_limit = { single = "25500", mfs = "25500", qss = "25500", hoh = "38250", mfj = "51000" }
+tenth_limit = { single = "39500", mfs = "39500", qss = "39500", hoh = "59250", mfj = "79000" }
+
+[foreign_rental_ads]
+source = "Pub 946 (2025) p.25 (MACRS post-1986), p.33 Recovery Periods Under ADS residential rental property row and footnote 1; Pub 527 (2025) p.14 Table 2-1 footnote 1"
+recovery_years = 30
+earliest_service_year = 2018
+pre_tcja_recovery_years = 40
+pre_tcja_earliest_service_year = 1987
+
+[rental_passive_loss]
+source = "irs.i1040se.2025 p.4; irs.i8582.2025 pp.10-13; IRC § 469(i)"
+special_allowance_max = "25000"
+special_allowance_mfs_apart = "12500"
+special_allowance_mfs_together = "0"
+phaseout_start = "100000"
+phaseout_start_mfs_apart = "50000"
+phaseout_ceiling = "150000"
+phaseout_ceiling_mfs_apart = "75000"
+phaseout_rate = "50"
+domestic_gds_recovery_years = "27.5"
+foreign_ads_recovery_years = 30
+
+[form_4562]
+source = "irs.f4562.2025; irs.i4562.2025 pp.2-19,22; irs.p946.2025 pp.68-78 Tables A-1..A-18; congress.pl119-21.2025 §§ 70101, 70107; IRC §§ 168, 179, 280F"
+note = "TY2025 Form 4562 Section 179 limits ($2.5M/$4.0M/$31,300 SUV), § 168(k) 100% post-Jan 19 / 40% pre-Jan 20 bonus depreciation, Pub 946 MACRS GDS/ADS Year 1 tables, and § 280F passenger automobile limits."
+sec179_max = "2500000"
+sec179_phaseout_threshold = "4000000"
+sec179_suv_cap = "31300"
+sec179_mfs_default_rate = "50"
+bonus_post_jan19_rate = "100"
+bonus_pre_jan20_rate = "40"
+bonus_long_prod_rate = "60"
+listed_min_business_use_rate = "50"
+auto_year1_with_bonus = "20200"
+auto_year1_no_bonus = "12200"
+auto_year2 = "19600"
+auto_year3 = "11800"
+auto_year4_plus = "7060"
+gds_200db_hy_y1_3yr = "33.33"
+gds_200db_hy_y1_5yr = "20"
+gds_200db_hy_y1_7yr = "14.29"
+gds_200db_hy_y1_10yr = "10"
+gds_150db_hy_y1_3yr = "25"
+gds_150db_hy_y1_5yr = "15"
+gds_150db_hy_y1_7yr = "10.71"
+gds_150db_hy_y1_10yr = "7.5"
+gds_150db_hy_y1_15yr = "5"
+gds_150db_hy_y1_20yr = "3.75"
+sl_hy_y1_3yr = "16.67"
+sl_hy_y1_5yr = "10"
+sl_hy_y1_7yr = "7.14"
+sl_hy_y1_10yr = "5"
+sl_hy_y1_12yr = "4.17"
+sl_hy_y1_15yr = "3.33"
+sl_hy_y1_20yr = "2.5"
+sl_hy_y1_25yr = "2"
+gds_200db_mq_y1_3yr = ["58.33", "41.67", "25", "8.33"]
+gds_200db_mq_y1_5yr = ["35", "25", "15", "5"]
+gds_200db_mq_y1_7yr = ["25", "17.85", "10.71", "3.57"]
+gds_200db_mq_y1_10yr = ["17.5", "12.5", "7.5", "2.5"]
+gds_150db_mq_y1_15yr = ["8.75", "6.25", "3.75", "1.25"]
+gds_150db_mq_y1_20yr = ["6.563", "4.688", "2.813", "0.938"]
+gds_27_5yr_mm_y1 = ["3.485", "3.182", "2.879", "2.576", "2.273", "1.97", "1.667", "1.364", "1.061", "0.758", "0.455", "0.152"]
+gds_39yr_mm_y1 = ["2.461", "2.247", "2.033", "1.819", "1.605", "1.391", "1.177", "0.963", "0.749", "0.535", "0.321", "0.107"]
+ads_30yr_mm_y1 = ["3.204", "2.926", "2.649", "2.371", "2.093", "1.815", "1.528", "1.25", "0.972", "0.694", "0.417", "0.139"]
+
+

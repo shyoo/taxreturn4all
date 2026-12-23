@@ -1,0 +1,54 @@
+[meta]
+id = "fed-2026-mfj-family-ctc-nonitemizer-charity"
+tax_year = 2026
+jurisdictions = ["us"]
+provenance = "synthetic"
+source = "research/specs/2026/us/f1040-core.md Example 2; irs.rp-25-32.2025 §§ 4.01, 4.05, 4.14; congress.pl119-21.2025 §§ 70104, 70202, 70424"
+notes = "MFJ family with 2 CTC children (including 2010-01-01 Rev. Rul. 2003-72 boundary) and 1 ODC child (2009-12-31), W-2 code TT qualified overtime $6,000, W-2 code D $2,000 Saver's Credit $200, and § 170(p) $2,000 capped non-itemizer cash charity."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1988-03-10"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.dob" = "1990-09-22"
+"us.spouse.ssn_valid_for_employment" = true
+"us.charity.non_itemizer_cash" = "2500.00"
+"us.person.0.relationship" = "daughter"
+"us.person.0.dob" = "2011-05-01"
+"us.person.0.citizenship" = "us_citizen"
+"us.person.0.ssn_valid_for_employment" = true
+"us.person.0.has_valid_tin" = true
+"us.person.0.months_lived_with_taxpayer" = 12
+"us.person.0.taxpayer_provided_over_half_support" = true
+"us.person.1.relationship" = "son"
+"us.person.1.dob" = "2010-01-01"
+"us.person.1.citizenship" = "us_citizen"
+"us.person.1.ssn_valid_for_employment" = true
+"us.person.1.has_valid_tin" = true
+"us.person.1.months_lived_with_taxpayer" = 12
+"us.person.1.taxpayer_provided_over_half_support" = true
+"us.person.2.relationship" = "son"
+"us.person.2.dob" = "2009-12-31"
+"us.person.2.citizenship" = "us_citizen"
+"us.person.2.ssn_valid_for_employment" = true
+"us.person.2.has_valid_tin" = true
+"us.person.2.months_lived_with_taxpayer" = 12
+"us.person.2.taxpayer_provided_over_half_support" = true
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "76000.00", "2" = "3500.00", "12a.code" = "D", "12a.amount" = "2000.00", "12b.code" = "TT", "12b.amount" = "6000.00" }
+
+[expected]
+"us.f1040.l11b" = "76000"
+"us.f1040.l12e" = "32200"
+"us.f1040.charity_non_itemizer" = "2000"
+"us.sch1a.l21" = "6000"
+"us.f1040.l15" = "35800"
+"us.f1040.l16" = "3800"
+"us.f8880.l12" = "200"
+"us.sch8812.l14" = "3600"
+"us.sch8812.l27" = "1300"
+"us.f1040.l35a" = "4800"

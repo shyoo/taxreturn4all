@@ -1,0 +1,39 @@
+[meta]
+id = "mi-tier3-senior-ss"
+tax_year = 2026
+jurisdictions = ["us", "mi"]
+provenance = "synthetic"
+source = "mi-leg.mcl206-30.2026 (9)(e) (2025 PA 24); mi-treasury.rab2026-1.2026 Issue 11; research/specs/2026/mi/resident.md"
+notes = "Spec Example 4: Tier 3 Senior MFJ (dob 1958-04-10, age 68), FAGI $65,000 ($20,000 taxable SS + $45,000 wages, $0 pension). Tests 2025 PA 24 SS non-reduction: Tier 3 = $40,000 - 2 * $5,900 = $28,200; l14 = $16,800; l16 = $5,000; tax = $213."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1958-04-10"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.dob" = "1958-09-12"
+"us.spouse.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"mi.residency" = "full_year_resident"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "45000.00", "15" = "MI", "16" = "45000.00", "17" = "300.00" }
+
+[[documents]]
+kind = "ssa-1099"
+owner = "taxpayer"
+boxes = { "5" = "30941.18" }
+
+[expected]
+"us.f1040.l6b" = "20000"
+"us.f1040.l11b" = "65000"
+"mi.sch1.l14" = "20000"
+"mi.sch1.l26" = "28200"
+"mi.mi1040.l14" = "16800"
+"mi.mi1040.l15" = "11800"
+"mi.mi1040.l16" = "5000"
+"mi.mi1040.l17" = "213"
+"mi.summary.total_tax" = "213"
+"mi.summary.refund_or_owed" = "87"

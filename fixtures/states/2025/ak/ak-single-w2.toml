@@ -1,0 +1,27 @@
+[meta]
+id = "ak-single-w2"
+tax_year = 2025
+jurisdictions = ["us", "ak"]
+provenance = "synthetic"
+source = "AS 43.20.012(a)(1); ak.dor.revenue_forecast.2025; research/specs/2025/ak/resident.md"
+notes = "Single full-year Alaska resident with one AK W-2 ($75,000 wages, $0 AK withholding). Alaska levies no individual income tax; ak.summary.total_tax = 0 and ak.summary.refund_or_owed = 0."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1985-04-12"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ak.residency" = "full_year_resident"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "75000.00", "2" = "8500.00", "15" = "AK", "16" = "75000.00", "17" = "0.00" }
+
+[expected]
+"us.f1040.l11a" = "75000"
+"us.f1040.l11b" = "75000"
+"ak.summary.agi" = "75000"
+"ak.summary.total_tax" = "0"
+"ak.summary.refund_or_owed" = "0"

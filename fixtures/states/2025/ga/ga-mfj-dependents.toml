@@ -1,0 +1,62 @@
+[meta]
+id = "ga-mfj-dependents"
+tax_year = 2025
+jurisdictions = ["us", "ga"]
+provenance = "synthetic"
+source = "GA Form 500 (2025) pp.1-5; GA IT-511 Booklet (2025) pp.9, 16-19"
+notes = "MFJ full-year GA residents, W-2 wages $80,000 + $40,000 = $120,000, GA withholding $4,500, two dependents ($4,000 each = $8,000 on Line 14; personal exemptions repealed). GA AGI $120,000 less standard deduction $24,000 less dependent exemption $8,000 = GA taxable income $88,000. Tax at 5.19%: $88,000 * 5.19% = $4,567.20 -> $4,567. Balance due after $4,500 withholding = $67."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1987-04-12"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.dob" = "1989-09-20"
+"us.spouse.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.person.0.relationship" = "daughter"
+"us.person.0.dob" = "2015-03-10"
+"us.person.0.citizenship" = "us_citizen"
+"us.person.0.ssn_valid_for_employment" = true
+"us.person.0.has_valid_tin" = true
+"us.person.0.months_lived_with_taxpayer" = 12
+"us.person.0.gross_income" = "0.00"
+"us.person.0.taxpayer_provided_over_half_support" = true
+"us.person.1.relationship" = "son"
+"us.person.1.dob" = "2007-06-20"
+"us.person.1.citizenship" = "us_citizen"
+"us.person.1.ssn_valid_for_employment" = true
+"us.person.1.has_valid_tin" = true
+"us.person.1.months_lived_with_taxpayer" = 12
+"us.person.1.gross_income" = "0.00"
+"us.person.1.taxpayer_provided_over_half_support" = true
+"ga.residency" = "full_year_resident"
+"ga.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "80000.00", "2" = "6500.00", "3" = "80000.00", "4" = "4960.00", "5" = "80000.00", "6" = "1160.00", "15" = "GA", "16" = "80000.00", "17" = "3000.00" }
+
+[[documents]]
+kind = "w2"
+owner = "spouse"
+boxes = { "1" = "40000.00", "2" = "3000.00", "3" = "40000.00", "4" = "2480.00", "5" = "40000.00", "6" = "580.00", "15" = "GA", "16" = "40000.00", "17" = "1500.00" }
+
+[expected]
+"us.f1040.l11a" = "120000"
+"us.f1040.l15" = "88500"
+"ga.f500.l7a" = "2"
+"ga.f500.l7c" = "2"
+"ga.f500.l8" = "120000"
+"ga.f500.l10" = "120000"
+"ga.f500.l11" = "24000"
+"ga.f500.l13" = "96000"
+"ga.f500.l14" = "8000"
+"ga.f500.l15a" = "88000"
+"ga.f500.l15c" = "88000"
+"ga.f500.l16" = "4567"
+"ga.f500.l23" = "4567"
+"ga.f500.l24" = "4500"
+"ga.f500.l29" = "67"
+"ga.f500.l45" = "67"

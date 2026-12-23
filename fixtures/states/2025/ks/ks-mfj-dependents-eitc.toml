@@ -1,0 +1,67 @@
+[meta]
+id = "ks-mfj-dependents-eitc"
+tax_year = 2025
+jurisdictions = ["us", "ks"]
+provenance = "synthetic"
+source = "ksdor.k40.2025; ksdor.ip25.2025 pp.6-9, 27; ksleg.ksa79_32_121.2025; ksleg.ksa79_32_205.2025"
+notes = "MFJ full-year Kansas residents with $32,275 W-2 wages ($400 KS withholding), 2 qualifying children (ages 10 and 7), and federal EITC $6,772. Kansas standard deduction $8,240; exemption allowance = $18,320 + 2 * $2,320 = $22,960; total deductions $31,200; Kansas taxable income $1,075. Tax Table [1,051, 1,100] and 5.20% ($55.90) both yield $56. Kansas EITC = round(17% * $6,772) = $1,151: $56 nonrefundable on Line 17 reduces tax balance (Line 18) to $0, and $1,095 refundable excess on Line 22 plus $400 withholding = $1,495 refund."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1986-03-14"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.taxpayer.ssn_valid_for_eic" = true
+"us.spouse.dob" = "1988-07-21"
+"us.spouse.ssn_valid_for_employment" = true
+"us.spouse.ssn_valid_for_eic" = true
+"us.person.0.relationship" = "son"
+"us.person.0.dob" = "2015-04-01"
+"us.person.0.citizenship" = "us_citizen"
+"us.person.0.ssn_valid_for_employment" = true
+"us.person.0.has_valid_tin" = true
+"us.person.0.months_lived_with_taxpayer" = 12
+"us.person.0.lived_with_taxpayer_more_than_half_year" = true
+"us.person.0.eic_home_in_us_confirmed" = true
+"us.person.0.ssn_valid_for_eic" = true
+"us.person.0.gross_income" = "0.00"
+"us.person.0.taxpayer_provided_over_half_support" = true
+"us.person.1.relationship" = "daughter"
+"us.person.1.dob" = "2018-11-12"
+"us.person.1.citizenship" = "us_citizen"
+"us.person.1.ssn_valid_for_employment" = true
+"us.person.1.has_valid_tin" = true
+"us.person.1.months_lived_with_taxpayer" = 12
+"us.person.1.lived_with_taxpayer_more_than_half_year" = true
+"us.person.1.eic_home_in_us_confirmed" = true
+"us.person.1.ssn_valid_for_eic" = true
+"us.person.1.gross_income" = "0.00"
+"us.person.1.taxpayer_provided_over_half_support" = true
+"ks.residency" = "full_year_resident"
+"ks.estimated_payments" = "0.00"
+"ks.other_state_credit_claimed" = false
+"ks.local_tax_applicable" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "32275.00", "15" = "KS", "16" = "32275.00", "17" = "400.00" }
+
+[expected]
+"us.f1040.l11a" = "32275"
+"us.f1040.l27a" = "6772"
+"ks.k40.l3" = "32275"
+"ks.k40.l4" = "8240"
+"ks.k40.l5" = "22960"
+"ks.k40.l6" = "31200"
+"ks.k40.l7" = "1075"
+"ks.k40.l8" = "56"
+"ks.k40.l12" = "56"
+"ks.k40.l16" = "56"
+"ks.k40.l17" = "56"
+"ks.k40.l18" = "0"
+"ks.k40.l19" = "400"
+"ks.k40.l22" = "1095"
+"ks.k40.l27" = "1495"
+"ks.k40.l33" = "1495"
+"ks.k40.l43" = "1495"

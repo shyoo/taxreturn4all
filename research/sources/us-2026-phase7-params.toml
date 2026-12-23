@@ -1,0 +1,65 @@
+# IRS TY2026 Phase-7 primary and draft sources:
+# Form 8995-A (Qualified Business Income Deduction), Form 8615 (Tax for Certain Children Who
+# Have Unearned Income), and Form 2555 (Foreign Earned Income).
+# Shared TY2026 statutory and inflation sources (`irs.rp-25-32.2025`, `congress.pl119-21.2025`,
+# `irs.dft.f1040.2026`, `irs.dft.f1040s1.2026`) remain in us-2026-params.toml.
+
+[[source]]
+id = "irs.dft.f8995a.2026"
+title = "2026 Form 8995-A (Early Release Draft), Qualified Business Income Deduction"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-dft/f8995a--dft.pdf"
+revision = "2026 draft (Created 5/26/26)"
+retrieved = "2026-11-27"
+sha256 = "ab37e54f8be99cbc3a2e3c338324b9450e51c4ea8ebbd8fc9a752ce7fab43a49"
+notes = "Early-release draft TY2026 Form 8995-A implementing Rev. Proc. 2025-32 § 4.26 thresholds ($403,500 MFJ / $201,775 MFS / $201,750 Other; $150,000 / $75,000 phase-in) and P.L. 119-21 § 70105 minimum deduction lines 39-41."
+
+[[source]]
+id = "irs.dft.i8995a.2026"
+title = "2026 Instructions for Form 8995-A (Early Release Draft), Qualified Business Income Deduction"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-dft/i8995a--dft.pdf"
+revision = "2026 draft (Nov 23, 2026)"
+retrieved = "2026-11-27"
+sha256 = "1f546f38ae4650ab4026ed8c8a61dfd93a457d52d0c429c0a8eefeebae8f97df"
+notes = "Early-release draft TY2026 Instructions for Form 8995-A including Schedules A/C rules, Part II/III W-2 wage & UBIA phase-in worksheets, and § 199A(i) active QBI minimum deduction."
+
+[[source]]
+id = "irs.dft.f8615.2026"
+title = "2026 Form 8615 (Early Release Draft), Tax for Certain Children Who Have Unearned Income"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-dft/f8615--dft.pdf"
+revision = "2026 draft (Created 5/7/26)"
+retrieved = "2026-11-27"
+sha256 = "11db7889385b13ea63d2f05cd0bbb4e92afe34523917a7b9f9fc4ddecd7996d7"
+notes = "Early-release draft TY2026 Form 8615 implementing $2,700 Line 2 deduction base (Rev. Proc. 2025-32 § 4.02) and Parts I-III parent-rate stacking."
+
+[[source]]
+id = "irs.dft.i8615.2026"
+title = "2026 Instructions for Form 8615 (Early Release Draft), Tax for Certain Children Who Have Unearned Income"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-dft/i8615--dft.pdf"
+revision = "2026 draft (Jun 11, 2026)"
+retrieved = "2026-11-27"
+sha256 = "ac1ec51a5367dfa8187ea9fef43fb6cbf87b4ca1324bf3084c5557407a03160f"
+notes = "Early-release draft TY2026 Instructions for Form 8615 detailing applicability tests ($2,700 threshold), Line 2 itemized deduction alternative, sibling proration (Lines 12a-12b), and QDCG/Form 2555 interactions."
+
+[[source]]
+id = "irs.dft.f2555.2026"
+title = "2026 Form 2555 (Early Release Draft), Foreign Earned Income"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-dft/f2555--dft.pdf"
+revision = "2026 draft (Created 9/18/26)"
+retrieved = "2026-11-27"
+sha256 = "4057a14f7d9ed31a328c6a7ccb4e17d127addd4d3b0be05cf85a78320eb7e775"
+notes = "Early-release draft TY2026 Form 2555 implementing $132,900 FEIE cap (Line 37, Rev. Proc. 2025-32 § 4.39) and $58.26/day ($21,264/yr) housing base (Line 32)."
+
+[[source]]
+id = "irs.dft.i2555.2026"
+title = "2026 Instructions for Form 2555 (Early Release Draft), Foreign Earned Income"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-dft/i2555--dft.pdf"
+revision = "2026 draft (Jun 23, 2026)"
+retrieved = "2026-11-27"
+sha256 = "b4809eba2b16c4f00d009cf733874f9ec51f853a5b9c4daf1660f6e0a0790482"
+notes = "Early-release draft TY2026 Instructions for Form 2555 including Line 29b $39,870 ($109.23/day) general housing limit, Schedule 1 lines 8d/24j routing, and 1-year housing deduction carryover."

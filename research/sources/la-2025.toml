@@ -1,0 +1,52 @@
+# Louisiana Department of Revenue and Legislature sources, tax year 2025.
+
+[[source]]
+id = "la-ldor.it540.2025"
+title = "2025 Louisiana Resident Income Tax Return (Form IT-540)"
+publisher = "LA-LDOR"
+url = "https://dam.ldr.la.gov/taxforms/IT540WEB-BC-2025-F.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "e6b029c3a113b55f308c4b58fc1d67b5f4eb26079b2247290483fa9673a0cd09"
+notes = "Official 2025 Form IT-540 resident individual income tax return."
+
+[[source]]
+id = "la-ldor.it540i.2025"
+title = "2025 Louisiana Resident Income Tax Return (Form IT-540) Instructions"
+publisher = "LA-LDOR"
+url = "https://dam.ldr.la.gov/taxforms/IT540i-WEB-2025-Revised-7-26.pdf"
+revision = "2025 (Revised 7-26)"
+retrieved = "2026-11-21"
+sha256 = "b301af5be15b42c50f92c8849f36ab251ed84ca509858927775857f84967fbe2"
+notes = "Official 2025 Form IT-540 line-by-line instructions, reflecting Act 11 of 2024 3rd Extraordinary Session."
+
+[[source]]
+id = "la-ldor.it540b.2025"
+title = "2025 Louisiana Nonresident and Part-Year Resident Income Tax Return (Form IT-540B)"
+publisher = "LA-LDOR"
+url = "https://dam.ldr.la.gov/taxforms/IT540B(2025)WEB-BC-F.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "6308b16c06c49cf677a7cc8e1de40fef7ed5629154276f0756f02d337e00aab2"
+notes = "Official 2025 Form IT-540B nonresident/part-year resident return (Tier 1 Unsupported boundary)."
+
+[[source]]
+id = "la-ldor.it540bi.2025"
+title = "2025 Louisiana Nonresident and Part-Year Resident (Form IT-540B) Instructions"
+publisher = "LA-LDOR"
+url = "https://dam.ldr.la.gov/taxforms/IT540Bi-2025-Revised-7-26.pdf"
+revision = "2025 (Revised 7-26)"
+retrieved = "2026-11-21"
+sha256 = "759fa664cbf1eaae23910dc27583b45185bef334a8dd97ae62b2844d37f8395d"
+notes = "Official 2025 Form IT-540B instructions."
+
+[[source]]
+id = "la-leg.act11-2024-3es.2024"
+title = "Louisiana Act No. 11 (HB 10, 2024 Third Extraordinary Session)"
+publisher = "LA-Legislature"
+url = "https://www.legis.la.gov/legis/ViewDocument.aspx?d=1391656"
+revision = "2024 3rd Ex. Sess."
+retrieved = "2026-11-21"
+sha256 = "637e00003a4737a4e5884c20042d8f40e93b10aae808f46270d2e55b0f7d1dcc"
+format = "pdf"
+notes = "Enacted Act 11 of 2024 3rd Ex. Sess. establishing the 3% flat individual income tax rate, tripled standard deduction, and retirement exemption changes effective Jan. 1, 2025."

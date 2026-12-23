@@ -1,0 +1,27 @@
+[meta]
+id = "documents-early-retirement"
+tax_year = 2025
+jurisdictions = ["us"]
+provenance = "synthetic"
+source = "irs.i1099r.2025 Table 1 p.18; irs.f5329.2025 lines 1-4"
+notes = "Code 1 pension distribution taxable 10000; no exceptions claimed. Additional tax .10*10000=1000. Income 50000+10000=60000."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1980-06-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+
+[[documents]]
+kind = "w2"
+boxes = { "1" = "50000" }
+[[documents]]
+kind = "1099-r"
+boxes = { "1" = "10000", "2a" = "10000", "7" = "1", "7.ira_sep_simple" = "false" }
+
+[expected]
+"us.f1040.l5a" = "0" # fully taxable: line 5b only (i1040gi (2025) p.28)
+"us.f1040.l5b" = "10000"
+"us.sch2.l8" = "1000"
+"us.f1040.l11a" = "60000"

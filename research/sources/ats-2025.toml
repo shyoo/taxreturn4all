@@ -1,0 +1,115 @@
+# IRS ATS (Assurance Testing System) sources for Tax Year 2025
+# Retrieved 2026-10-21 from the IRS Modernized e-File ATS information page.
+# Source URL for the index page:
+#   https://www.irs.gov/e-file-providers/tax-year-2025-form-1040-series-and-extensions-modernized-e-file-mef-assurance-testing-system-ats-information
+
+[[source]]
+id = "irs.p1436.2026"
+title = "Publication 1436 (Rev. 10-2026), ATS Guidelines for MeF Individual Tax Returns TY2026"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-pdf/p1436.pdf"
+revision = "10-2026"
+retrieved = "2026-10-21"
+sha256 = "cf856032c7104b5ad1765b07a1769642b24e771c4fe87089d85c613331d2ce3a"
+
+[[source]]
+id = "irs.mef-ats-ty2025-1040.info"
+title = "Tax Year 2025 Form 1040 Series and Extensions MeF ATS Information page"
+publisher = "IRS"
+url = "https://www.irs.gov/e-file-providers/tax-year-2025-form-1040-series-and-extensions-modernized-e-file-mef-assurance-testing-system-ats-information"
+revision = "2025"
+retrieved = "2026-10-21"
+# Re-reviewed 2026-10-22: index opening date and registered scenario links unchanged.
+# Display dates are index update dates; scenario revisions remain pinned separately.
+sha256 = "01ed937406dec2ff77df296d1475dec5793cbf47fd70c16d2c31be60f0e4f9e7"
+notes = "Rechecked the newly served index twice during the ATS fixture audit, 2026-10-22 (identical raw hashes): TY2025 ATS opening date October 14, 2025 and scenario links cited by research/ats-2025.md remain present. No tax computation uses this index. Individual PDF hashes remain pinned separately."
+
+[[source]]
+id = "irs.ats-ty2025-1040.s01"
+title = "TY2025 1040 MeF ATS Scenario 1 (Form 1040) — Single, W-2 wages, Sch 2/3/H, Form 5695"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-efile/ty25-1040-mef-ats-scenario-1-12012025.pdf"
+revision = "2025-12-01"
+retrieved = "2026-10-21"
+sha256 = "fb6054bf4417094f0c102bd47b7d021596143929d6789f1971912994e3738cd3"
+
+[[source]]
+id = "irs.ats-ty2025-1040.s02"
+title = "TY2025 1040 MeF ATS Scenario 2 (Form 1040) — MFJ deceased spouse, Sch 1/A/C, W-2"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-efile/1040-mef-ats-scenario-2-12012025.pdf"
+revision = "2025-12-01"
+retrieved = "2026-10-21"
+sha256 = "1d94fce66edb816fe780e532a88d998617eb20d9edc3cf9a36355fa0c5236689"
+
+[[source]]
+id = "irs.ats-ty2025-1040.s03"
+title = "TY2025 1040 MeF ATS Scenario 3 (Form 1040) — Single, 1099-R, Sch 1/2/D/E/F/SE, Form 4835"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-efile/ty25-1040-mef-ats-scenario-3-10202025.pdf"
+revision = "2025-10-20"
+retrieved = "2026-10-21"
+sha256 = "29fb04a95cb926bf9157c9e8f5b4c35c806ec83dfa995412866da3394a8715ce"
+
+[[source]]
+id = "irs.ats-ty2025-1040.s04"
+title = "TY2025 1040 MeF ATS Scenario 4 (Form 1040) — Single, W-2, Sch 3, Form 30/35/36"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-efile/ty25-1040-mef-ats-scenario-4-10212025.pdf"
+revision = "2025-10-21"
+retrieved = "2026-10-21"
+sha256 = "190429244b03144c5952cfdac0df812e87bfcc16872b55c10f2d766b2d09faba"
+
+[[source]]
+id = "irs.ats-ty2025-1040.s05"
+title = "TY2025 1040 MeF ATS Scenario 5 (Form 1040) — HOH, W-2, Sch 1/3/EIC/12, Form 2441/62/63"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-efile/ty25-1040-mef-ats-scenario-5-10202025.pdf"
+revision = "2025-10-20"
+retrieved = "2026-10-21"
+sha256 = "2ecfd873224b8d1e0912caa68682f3b06a8887565205808e0ed8777cc408c779"
+
+[[source]]
+id = "irs.ats-ty2025-1040ss.s06"
+title = "TY2025 1040 MeF ATS Scenario 6 (Form 1040-SS) — Bona fide PR resident"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-efile/1040ss-mef-ats-scenario-6-10202025.pdf"
+revision = "2025-10-20"
+retrieved = "2026-10-21"
+sha256 = "b99885908b5980b675ed5a2f64c20fc5efdb5099ad579ae750d45f38aa97a165"
+
+[[source]]
+id = "irs.ats-ty2025-4868.s07"
+title = "TY2025 1040 MeF ATS Scenario 7 (Form 4868 Extension)"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-efile/1040_mef_ats_scenario_7_09152025.pdf"
+revision = "2025-09-15"
+retrieved = "2026-10-21"
+sha256 = "49cdacb1f08b34eb27c616e4cb530f35cc8fdd7907ebeb9d4d43bcf117447374"
+
+[[source]]
+id = "irs.ats-ty2025-1040.s08"
+title = "TY2025 1040 MeF ATS Scenario 8 (Form 1040) — MFS, 1099-R x2, SS benefits, cap-gain dist"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-efile/1040-mef-ats-scenario-8-10212025.pdf"
+revision = "2025-10-21"
+retrieved = "2026-10-21"
+sha256 = "3016890611382ee3ae9876b7cd8c81260bcf8e1b611920aac82611fd52e02fae"
+
+[[source]]
+id = "irs.ats-ty2025-1040.s12"
+title = "TY2025 1040 MeF ATS Scenario 12 (Form 1040) — Single, W-2, Sch 1/2/C/SE, Form 7206/7217"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-efile/1040-mef-ats-scenario-12-10292025.pdf"
+revision = "2025-10-29"
+retrieved = "2026-10-21"
+sha256 = "f0bfcfda3c29e216687ba74c78a5c73f33d11487f82aab0808ee9cd128146c83"
+
+[[source]]
+id = "irs.ats-ty2025-1040.s13"
+title = "TY2025 1040 MeF ATS Scenario 13 (Form 1040) — MFJ, W-2, Form 6251/8911"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-efile/1040-mef-ats-scenario-13.pdf"
+revision = "2026-01-23"
+retrieved = "2026-10-21"
+sha256 = "254ae93adb93791c3ac7257bf7de404d4b962bfa2e56da9d49d19c33fba265c1"

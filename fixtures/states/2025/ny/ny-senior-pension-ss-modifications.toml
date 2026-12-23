@@ -1,0 +1,69 @@
+[meta]
+id = "ny-senior-pension-ss-modifications"
+tax_year = 2025
+jurisdictions = ["us", "ny"]
+provenance = "synthetic"
+source = "nys.it201i.2025 pp.9-10; nys.taxtables-it201.2025; IRS Pub. 915 (2025)"
+notes = "Single full-year NY resident (Monroe County), age 68, with $32,000 private pension (1099-R; $400 NY withholding), $24,000 Social Security (SSA-1099), and $2,000 taxable interest. Taxable SS = $14,700 -> FAGI $48,700. NY subtractions: Line 27 SS $14,700 + Line 29 pension/annuity exclusion $20,000 = $34,700 -> NYAGI $14,000. Std ded $8,000 -> TI $6,000 -> Tax Table $241 -> $159 refund."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1957-03-10"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.taxpayer.can_be_claimed_as_dependent" = false
+"us.eic.opt_out" = true
+"ny.filing_status" = "single"
+"ny.residency" = "full_year_resident"
+"ny.county" = "Monroe"
+"ny.school_district.name" = "Pittsford Central School District"
+"ny.school_district.code" = "496"
+"ny.deduction_choice" = "standard"
+"ny.foreign_financial_account" = false
+"ny.nyc.living_quarters" = false
+"ny.yonkers.living_quarters" = false
+"ny.sales_use_tax" = "0.00"
+"ny.pension_exclusion_taxpayer" = "20000.00"
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "32000.00", "2a" = "32000.00", "7" = "7", "7.ira_sep_simple" = "false", "14" = "400.00", "15" = "NY" }
+
+[[documents]]
+kind = "ssa-1099"
+owner = "taxpayer"
+boxes = { "5" = "24000.00" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "2000.00" }
+
+[expected]
+"us.f1040.l5b" = "32000"
+"us.f1040.l6a" = "24000"
+"us.f1040.l6b" = "14700"
+"us.f1040.l11a" = "48700"
+"ny.it201.l2" = "2000"
+"ny.it201.l10" = "32000"
+"ny.it201.l15" = "14700"
+"ny.it201.l19" = "48700"
+"ny.it201.l27" = "14700"
+"ny.it201.l29" = "20000"
+"ny.it201.l32" = "34700"
+"ny.it201.l33" = "14000"
+"ny.it201.l34" = "8000"
+"ny.it201.l35" = "6000"
+"ny.it201.l37" = "6000"
+"ny.it201.l38" = "6000"
+"ny.it201.l39" = "241"
+"ny.it201.l40" = "0"
+"ny.it201.l44" = "241"
+"ny.it201.l61" = "241"
+"ny.it201.l62" = "241"
+"ny.it201.l72" = "400"
+"ny.it201.l76" = "400"
+"ny.it201.l77" = "159"
+"ny.it201.l78" = "159"
+"ny.it201.l80" = "0"

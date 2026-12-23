@@ -1,0 +1,27 @@
+[meta]
+id = "co-charity-170p-boundary"
+tax_year = 2026
+jurisdictions = ["us", "co"]
+provenance = "synthetic"
+source = "research/specs/2026/co/resident.md; IRC § 170(p)"
+notes = "Boundary check: TY2026 federal IRC § 170(p) non-itemizer charitable deduction > $0 triggers Unsupported('co.charitable_subtraction_2026_pending') pending DR 0104AD (2026)."
+expected_unsupported = ["co.charitable_subtraction_2026_pending"]
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1989-11-04"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.charity.non_itemizer_cash" = "800.00"
+"co.residency" = "full_year_resident"
+"co.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "70000.00", "15" = "CO", "16" = "70000.00", "17" = "2200.00" }
+
+[expected]
+"us.f1040.charity_non_itemizer" = "800"
+"co.dr0104ad.l12" = "0"

@@ -1,0 +1,40 @@
+[meta]
+id = "wy-mfj-retiree"
+tax_year = 2025
+jurisdictions = ["us", "wy"]
+provenance = "synthetic"
+source = "Wyo. Const. art. 15, § 18 (wy-leg.const-title97.2025, PDF p. 60); WY DOR Home (wy-dor.home.2025); IRS Pub 915 (2025)"
+notes = "MFJ Wyoming retirees with $60,000 1099-R pension, $5,000 1099-INT interest, and $36,000 SSA-1099 Social Security. Provisional income = 65,000 + 18,000 = 83,000; MFJ upper threshold 44,000 -> excess 39,000; Tier 1 = min(18,000, 6,000, 25,500) = 6,000; taxable SS = min(85% * 36,000, 6,000 + 85% * 39,000) = 30,600. Federal AGI = 95,600; wy.summary.total_tax = 0."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1958-04-10"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.dob" = "1959-09-20"
+"us.spouse.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"wy.residency" = "full_year_resident"
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "2a" = "60000.00", "7" = "7", "7.ira_sep_simple" = "false" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "5000.00" }
+
+[[documents]]
+kind = "ssa-1099"
+owner = "taxpayer"
+boxes = { "5" = "36000.00", "6" = "0.00" }
+
+[expected]
+"us.f1040.l6a" = "36000"
+"us.f1040.l6b" = "30600"
+"us.f1040.l11a" = "95600"
+"wy.summary.agi" = "95600"
+"wy.summary.total_tax" = "0"
+"wy.summary.refund_or_owed" = "0"

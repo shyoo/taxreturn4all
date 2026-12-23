@@ -1,0 +1,36 @@
+[meta]
+id = "ky-nonresident-reciprocity-oh"
+tax_year = 2026
+jurisdictions = ["us", "ky"]
+provenance = "synthetic"
+source = "ky-dor.f740-np-r.2025; ky-dor.f740-np-instructions.2025; research/specs/2026/ky/phase2.md"
+notes = "Worked Example 2: Single Ohio domiciliary working in Kentucky with $60,000 KY W-2 wages and $2,400 KY withholding. Under 7-state reciprocity (Form 740-NP-R), KY wages are exempt -> KY AGI = $0, tax = $0, refund = $2,400."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1990-06-20"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ky.residency" = "nonresident"
+"ky.nr.domicile_state" = "OH"
+"ky.nr.more_than_183_days" = false
+"ky.local_tax_applicable" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "15" = "KY", "16" = "60000.00", "17" = "2400.00" }
+
+[expected]
+"us.f1040.l11b" = "60000"
+"ky.f740np.ky_agi" = "0"
+"ky.f740.l9" = "0"
+"ky.f740.l10" = "3360"
+"ky.f740.l11" = "0"
+"ky.f740.l12" = "0"
+"ky.f740.l31a" = "2400"
+"ky.f740.l41" = "2400"
+"ky.summary.agi" = "0"
+"ky.summary.total_tax" = "0"
+"ky.summary.refund_or_owed" = "2400"

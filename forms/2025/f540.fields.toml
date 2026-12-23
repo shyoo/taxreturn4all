@@ -1,0 +1,752 @@
+form = "f540"
+jurisdiction = "ca"
+year = 2025
+source = "ftb.blank.f540.2025"
+pdf = "forms/official/2025/f540.pdf"
+sequence = "0"
+complete = false
+
+[[fields]]
+id = "id.taxpayer.name.first"
+field = "540_form_1003"
+kind = "text"
+page = 1
+rect = [36.25, 666.25, 176.25, 683.75]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.middle"
+field = "540_form_1004"
+kind = "text"
+page = 1
+rect = [180.25, 666.25, 197.75, 683.75]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.last"
+field = "540_form_1005"
+kind = "text"
+page = 1
+rect = [203.0, 666.25, 380.5, 683.75]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.suffix"
+field = "540_form_1006"
+kind = "text"
+page = 1
+rect = [385.25, 666.25, 427.75, 683.75]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "540_form_1007"
+kind = "ssn"
+page = 1
+rect = [432.25, 666.25, 539.75, 683.75]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.first"
+field = "540_form_1008"
+kind = "text"
+page = 1
+rect = [36.25, 638.25, 176.25, 655.75]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.middle"
+field = "540_form_1009"
+kind = "text"
+page = 1
+rect = [180.25, 638.25, 197.75, 655.75]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.last"
+field = "540_form_1010"
+kind = "text"
+page = 1
+rect = [203.0, 638.25, 380.5, 655.75]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.suffix"
+field = "540_form_1011"
+kind = "text"
+page = 1
+rect = [385.25, 638.25, 427.75, 655.75]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn"
+field = "540_form_1012"
+kind = "ssn"
+page = 1
+rect = [432.25, 638.25, 539.75, 655.75]
+pii = true
+
+[[fields]]
+id = "id.address.street"
+field = "540_form_1015"
+kind = "text"
+page = 1
+rect = [36.25, 581.25, 383.75, 598.75]
+pii = true
+
+[[fields]]
+id = "id.address.apartment"
+field = "540_form_1016"
+kind = "text"
+page = 1
+rect = [388.25, 581.25, 460.75, 598.75]
+pii = true
+
+[[fields]]
+id = "id.address.mailbox"
+field = "540_form_1017"
+kind = "text"
+page = 1
+rect = [466.25, 581.25, 539.25, 598.75]
+pii = true
+
+[[fields]]
+id = "id.address.city"
+field = "540_form_1018"
+kind = "text"
+page = 1
+rect = [36.25, 553.25, 396.75, 570.75]
+pii = true
+
+[[fields]]
+id = "id.address.state"
+field = "540_form_1019"
+kind = "text"
+page = 1
+rect = [401.25, 553.25, 425.87, 570.75]
+pii = true
+
+[[fields]]
+id = "id.address.zip"
+field = "540_form_1020"
+kind = "text"
+page = 1
+rect = [430.25, 553.25, 539.75, 570.75]
+pii = true
+
+[[fields]]
+id = "id.address.country"
+field = "540_form_1021"
+kind = "text"
+page = 1
+rect = [36.25, 525.25, 248.75, 542.75]
+pii = true
+
+[[fields]]
+id = "id.address.province"
+field = "540_form_1022"
+kind = "text"
+page = 1
+rect = [254.25, 525.25, 456.75, 542.75]
+pii = true
+
+[[fields]]
+id = "id.address.postal"
+field = "540_form_1023"
+kind = "text"
+page = 1
+rect = [462.25, 524.25, 576.33, 541.75]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.dob"
+field = "540_form_1024"
+kind = "date"
+page = 1
+rect = [69.68, 476.88, 132.08, 494.28]
+pii = true
+
+[[fields]]
+id = "id.spouse.dob"
+field = "540_form_1025"
+kind = "date"
+page = 1
+rect = [321.831, 476.88, 384.23, 494.28]
+pii = true
+
+[[fields]]
+id = "ca.f540.l1.single"
+field = "540_form_1036 RB"
+kind = "checkbox"
+page = 1
+rect = [74.5, 261.5, 91.14, 278.52]
+pii = false
+on_value = "1 . Single."
+
+[[fields]]
+id = "ca.f540.l2.joint"
+field = "540_form_1036 RB"
+kind = "checkbox"
+page = 1
+rect = [74.5, 237.5, 91.14, 254.52]
+pii = false
+on_value = "2 . Married/R D P filing jointly (even if only one spouse / R D P had income). See instructions."
+
+[[fields]]
+id = "ca.f540.l3.separate"
+field = "540_form_1036 RB"
+kind = "checkbox"
+page = 1
+rect = [74.5, 189.38, 91.14, 206.4]
+pii = false
+on_value = "3 . Married or R D P filing separately."
+
+[[fields]]
+id = "ca.f540.l4.hoh"
+field = "540_form_1036 RB"
+kind = "checkbox"
+page = 1
+rect = [247.188, 261.49, 263.828, 278.51]
+pii = false
+on_value = "4 . Head of household (with qualifying person). See instructions."
+
+[[fields]]
+id = "ca.f540.l5.survivor"
+field = "540_form_1036 RB"
+kind = "checkbox"
+page = 1
+rect = [247.188, 237.5, 263.828, 254.52]
+pii = false
+on_value = "5 . Qualifying surviving spouse or R D P ."
+
+[[fields]]
+id = "ca.f540.l6"
+field = "540_form_1040 CB"
+kind = "checkbox"
+page = 1
+rect = [463.32, 165.6, 480.0, 182.5]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "ca.f540.l7.count"
+field = "540_form_1041"
+kind = "text"
+page = 1
+rect = [379.08, 117.48, 391.32, 134.46]
+pii = false
+
+[[fields]]
+id = "ca.f540.l7"
+field = "540_form_1042"
+kind = "money-dollars"
+page = 1
+rect = [458.34, 117.3, 571.44, 134.7]
+pii = false
+
+[[fields]]
+id = "ca.f540.l8.count"
+field = "540_form_1043"
+kind = "text"
+page = 1
+rect = [379.08, 93.52, 391.32, 110.5]
+pii = false
+
+[[fields]]
+id = "ca.f540.l8"
+field = "540_form_1044"
+kind = "money-dollars"
+page = 1
+rect = [458.34, 92.9261, 571.44, 110.326]
+pii = false
+
+[[fields]]
+id = "ca.f540.l9.count"
+field = "540_form_1045"
+kind = "text"
+page = 1
+rect = [379.08, 69.52, 391.32, 86.5]
+pii = false
+
+[[fields]]
+id = "ca.f540.l9"
+field = "540_form_1046"
+kind = "money-dollars"
+page = 1
+rect = [458.34, 68.9261, 571.44, 86.3261]
+pii = false
+
+[[fields]]
+id = "id.dependent.0.name.first"
+field = "540_form_2003"
+kind = "text"
+page = 2
+rect = [134.4, 681.6, 261.36, 698.4]
+pii = true
+
+[[fields]]
+id = "id.dependent.0.name.last"
+field = "540_form_2004"
+kind = "text"
+page = 2
+rect = [134.4, 657.6, 261.84, 674.4]
+pii = true
+
+[[fields]]
+id = "id.dependent.0.ssn"
+field = "540_form_2005"
+kind = "ssn"
+page = 2
+rect = [134.4, 633.6, 261.84, 650.4]
+pii = true
+
+[[fields]]
+id = "id.dependent.0.relationship"
+field = "540_form_2006"
+kind = "text"
+page = 2
+rect = [134.4, 609.6, 261.84, 626.4]
+pii = true
+
+[[fields]]
+id = "id.dependent.1.name.first"
+field = "540_form_2007"
+kind = "text"
+page = 2
+rect = [285.6, 681.6, 412.8, 698.4]
+pii = true
+
+[[fields]]
+id = "id.dependent.1.name.last"
+field = "540_form_2008"
+kind = "text"
+page = 2
+rect = [285.6, 657.6, 412.8, 674.4]
+pii = true
+
+[[fields]]
+id = "id.dependent.1.ssn"
+field = "540_form_2009"
+kind = "ssn"
+page = 2
+rect = [285.6, 633.6, 412.8, 650.4]
+pii = true
+
+[[fields]]
+id = "id.dependent.1.relationship"
+field = "540_form_2010"
+kind = "text"
+page = 2
+rect = [285.6, 609.6, 412.8, 626.4]
+pii = true
+
+[[fields]]
+id = "id.dependent.2.name.first"
+field = "540_form_2011"
+kind = "text"
+page = 2
+rect = [436.75, 681.66, 564.0, 698.46]
+pii = true
+
+[[fields]]
+id = "id.dependent.2.name.last"
+field = "540_form_2012"
+kind = "text"
+page = 2
+rect = [436.75, 657.6, 564.24, 674.4]
+pii = true
+
+[[fields]]
+id = "id.dependent.2.ssn"
+field = "540_form_2013"
+kind = "ssn"
+page = 2
+rect = [436.75, 633.6, 564.24, 650.4]
+pii = true
+
+[[fields]]
+id = "id.dependent.2.relationship"
+field = "540_form_2014"
+kind = "text"
+page = 2
+rect = [436.75, 609.6, 564.0, 626.4]
+pii = true
+
+[[fields]]
+id = "ca.f540.l10.count"
+field = "540_form_2015"
+kind = "text"
+page = 2
+rect = [357.6, 585.6, 377.0, 602.6]
+pii = false
+
+[[fields]]
+id = "ca.f540.l10"
+field = "540_form_2016"
+kind = "money-dollars"
+page = 2
+rect = [451.2, 585.6, 564.0, 602.4]
+pii = false
+
+[[fields]]
+id = "ca.f540.l11"
+field = "540_form_2017"
+kind = "money-dollars"
+page = 2
+rect = [451.2, 561.588, 564.0, 578.4]
+pii = false
+
+[[fields]]
+id = "ca.f540.l12"
+field = "540_form_2018"
+kind = "money-dollars"
+page = 2
+rect = [278.904, 525.718, 390.624, 543.118]
+pii = false
+
+[[fields]]
+id = "ca.f540.l13"
+field = "540_form_2019"
+kind = "money-dollars"
+page = 2
+rect = [436.56, 501.618, 549.6, 518.4]
+pii = false
+
+[[fields]]
+id = "ca.f540.l14"
+field = "540_form_2020"
+kind = "money-dollars"
+page = 2
+rect = [436.56, 477.606, 549.6, 494.64]
+pii = false
+
+[[fields]]
+id = "ca.f540.l15"
+field = "540_form_2021"
+kind = "money-dollars"
+page = 2
+rect = [436.56, 453.63, 549.6, 470.4]
+pii = false
+negative = "parentheses"
+
+[[fields]]
+id = "ca.f540.l16"
+field = "540_form_2022"
+kind = "money-dollars"
+page = 2
+rect = [436.56, 429.606, 549.6, 446.4]
+pii = false
+
+[[fields]]
+id = "ca.f540.l17"
+field = "540_form_2023"
+kind = "money-dollars"
+page = 2
+rect = [436.56, 405.606, 549.6, 422.4]
+pii = false
+negative = "parentheses"
+
+[[fields]]
+id = "ca.f540.l18"
+field = "540_form_2024"
+kind = "money-dollars"
+page = 2
+rect = [436.56, 333.498, 549.6, 350.4]
+pii = false
+negative = "parentheses"
+
+[[fields]]
+id = "ca.f540.l19"
+field = "540_form_2025"
+kind = "money-dollars"
+page = 2
+rect = [436.56, 309.498, 549.6, 326.4]
+pii = false
+
+[[fields]]
+id = "ca.f540.l31"
+field = "540_form_2030"
+kind = "money-dollars"
+page = 2
+rect = [436.56, 249.6, 549.6, 266.4]
+pii = false
+
+[[fields]]
+id = "ca.f540.l32"
+field = "540_form_2031"
+kind = "money-dollars"
+page = 2
+rect = [436.56, 225.618, 549.6, 242.64]
+pii = false
+
+[[fields]]
+id = "ca.f540.l33"
+field = "540_form_2032"
+kind = "money-dollars"
+page = 2
+rect = [436.56, 201.618, 549.6, 218.4]
+pii = false
+
+[[fields]]
+id = "ca.f540.l34"
+field = "540_form_2035"
+kind = "money-dollars"
+page = 2
+rect = [436.56, 177.618, 549.6, 194.4]
+pii = false
+
+[[fields]]
+id = "ca.f540.l35"
+field = "540_form_2036"
+kind = "money-dollars"
+page = 2
+rect = [436.56, 153.618, 549.6, 170.64]
+pii = false
+
+[[fields]]
+id = "ca.f540.l40"
+field = "540_form_2037"
+kind = "money-dollars"
+page = 2
+rect = [436.56, 117.6, 549.6, 134.526]
+pii = false
+
+[[fields]]
+id = "ca.f540.l43"
+field = "540_form_2040"
+kind = "money-dollars"
+page = 2
+rect = [436.56, 93.6, 549.6, 110.526]
+pii = false
+
+[[fields]]
+id = "ca.f540.l44"
+field = "540_form_2043"
+kind = "money-dollars"
+page = 2
+rect = [436.56, 69.48, 549.6, 86.4]
+pii = false
+
+[[fields]]
+id = "ca.f540.l45"
+field = "540_form_3003"
+kind = "money-dollars"
+page = 3
+rect = [436.56, 705.48, 549.84, 722.88]
+pii = false
+
+[[fields]]
+id = "ca.f540.l46"
+field = "540_form_3004"
+kind = "money-dollars"
+page = 3
+rect = [436.56, 681.492, 549.84, 698.892]
+pii = false
+
+[[fields]]
+id = "ca.f540.l47"
+field = "540_form_3005"
+kind = "money-dollars"
+page = 3
+rect = [436.56, 657.492, 549.84, 674.892]
+pii = false
+
+[[fields]]
+id = "ca.f540.l48"
+field = "540_form_3006"
+kind = "money-dollars"
+page = 3
+rect = [436.56, 633.492, 549.84, 650.892]
+pii = false
+
+[[fields]]
+id = "ca.f540.l61"
+field = "540_form_3007"
+kind = "money-dollars"
+page = 3
+rect = [436.8, 597.04, 549.84, 614.44]
+pii = false
+
+[[fields]]
+id = "ca.f540.l62"
+field = "540_form_3008"
+kind = "money-dollars"
+page = 3
+rect = [436.8, 573.04, 549.84, 590.44]
+pii = false
+
+[[fields]]
+id = "ca.f540.l63"
+field = "540_form_3009"
+kind = "money-dollars"
+page = 3
+rect = [436.8, 548.884, 549.84, 566.284]
+pii = false
+
+[[fields]]
+id = "ca.f540.l64"
+field = "540_form_3010"
+kind = "money-dollars"
+page = 3
+rect = [436.8, 525.0, 549.84, 542.4]
+pii = false
+
+[[fields]]
+id = "ca.f540.l71"
+field = "540_form_3011"
+kind = "money-dollars"
+page = 3
+rect = [436.8, 489.0, 549.6, 506.4]
+pii = false
+
+[[fields]]
+id = "ca.f540.l72"
+field = "540_form_3012"
+kind = "money-dollars"
+page = 3
+rect = [436.8, 464.94, 549.6, 482.34]
+pii = false
+
+[[fields]]
+id = "ca.f540.l73"
+field = "540_form_3013"
+kind = "money-dollars"
+page = 3
+rect = [436.8, 440.964, 549.6, 458.364]
+pii = false
+
+[[fields]]
+id = "ca.f540.l74"
+field = "540_form_3014"
+kind = "money-dollars"
+page = 3
+rect = [436.8, 416.94, 549.6, 434.34]
+pii = false
+
+[[fields]]
+id = "ca.f540.l75"
+field = "540_form_3015"
+kind = "money-dollars"
+page = 3
+rect = [436.8, 392.928, 549.6, 410.328]
+pii = false
+
+[[fields]]
+id = "ca.f540.l76"
+field = "540_form_3016"
+kind = "money-dollars"
+page = 3
+rect = [436.8, 369.0, 548.52, 386.4]
+pii = false
+
+[[fields]]
+id = "ca.f540.l77"
+field = "540_form_3017"
+kind = "money-dollars"
+page = 3
+rect = [436.8, 344.76, 548.52, 362.16]
+pii = false
+
+[[fields]]
+id = "ca.f540.l78"
+field = "540_form_3018"
+kind = "money-dollars"
+page = 3
+rect = [436.8, 321.0, 548.52, 338.4]
+pii = false
+
+[[fields]]
+id = "ca.f540.l91"
+field = "540_form_3019"
+kind = "money-dollars"
+page = 3
+rect = [372.48, 285.0, 485.52, 302.4]
+pii = false
+
+[[fields]]
+id = "ca.f540.l94"
+field = "540_form_3024"
+kind = "money-dollars"
+page = 3
+rect = [436.8, 141.196, 549.84, 158.596]
+pii = false
+
+[[fields]]
+id = "ca.f540.l96"
+field = "540_form_3026"
+kind = "money-dollars"
+page = 3
+rect = [436.8, 92.9081, 549.84, 110.308]
+pii = false
+
+[[fields]]
+id = "ca.f540.l97"
+field = "540_form_3027"
+kind = "money-dollars"
+page = 3
+rect = [436.8, 69.024, 549.84, 86.424]
+pii = false
+
+[[fields]]
+id = "ca.f540.l98"
+field = "540_form_4003"
+kind = "money-dollars"
+page = 4
+rect = [436.78, 705.0, 549.75, 722.4]
+pii = false
+
+[[fields]]
+id = "ca.f540.l99"
+field = "540_form_4004"
+kind = "money-dollars"
+page = 4
+rect = [436.78, 680.88, 549.75, 698.28]
+pii = false
+
+[[fields]]
+id = "ca.f540.l100"
+field = "540_form_4005"
+kind = "money-dollars"
+page = 4
+rect = [436.78, 657.12, 549.75, 674.52]
+pii = false
+
+[[fields]]
+id = "ca.f540.l110"
+field = "540_form_4024"
+kind = "money-dollars"
+page = 4
+rect = [436.56, 189.24, 549.5, 206.64]
+pii = false
+
+[[fields]]
+id = "ca.f540.l111"
+field = "540_form_5002"
+kind = "money-dollars"
+page = 5
+rect = [436.66, 693.761, 549.72, 710.88]
+pii = false
+
+[[fields]]
+id = "ca.f540.l112"
+field = "540_form_5003"
+kind = "money-dollars"
+page = 5
+rect = [436.8, 658.56, 549.582, 675.6]
+pii = false
+
+[[fields]]
+id = "ca.f540.l114"
+field = "540_form_5006"
+kind = "money-dollars"
+page = 5
+rect = [436.8, 598.56, 549.582, 615.64]
+pii = false
+
+[[fields]]
+id = "ca.f540.l115"
+field = "540_form_5007"
+kind = "money-dollars"
+page = 5
+rect = [436.56, 550.56, 549.84, 567.4]
+pii = false

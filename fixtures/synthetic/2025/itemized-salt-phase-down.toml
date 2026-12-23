@@ -1,0 +1,31 @@
+[meta]
+id = "itemized-salt-phase-down"
+tax_year = 2025
+jurisdictions = ["us"]
+provenance = "synthetic"
+source = "irs.i1040sca.2025 p.7 State and Local Tax Deduction Worksheet"
+notes = "Wages/AGI 550000. SALT paid 60000 income + 10000 property = 70000. Worksheet MAGI excess 550000 - 500000 = 50000; 30% reduction = 15000; cap 40000 - 15000 = 25000, above 10000 floor. Deduct min(70000,25000)=25000, exceeding single standard 15750. Taxable income 550000-25000=525000. All data synthetic."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1980-06-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.scha.taxes.income" = "60000"
+"us.scha.taxes.real_estate" = "10000"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "550000" }
+
+[expected]
+"us.scha.ws.salt.l6" = "50000"
+"us.scha.ws.salt.l7" = "15000"
+"us.scha.ws.salt.l9" = "25000"
+"us.scha.l5d" = "70000"
+"us.scha.l5e" = "25000"
+"us.scha.l17" = "25000"
+"us.f1040.l12e" = "25000"
+"us.f1040.l15" = "525000"

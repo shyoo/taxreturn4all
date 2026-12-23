@@ -1,0 +1,18 @@
+# Tennessee parameters for tax year 2025 (returns filed in 2026).
+#
+# Every group carries `source`: citations into documents registered in
+# research/sources/tn-2025.toml (cache them with `cargo xtask fetch-sources`).
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("0" = 0%).
+
+[regime]
+source = "tn-leg.sjr1-108.2014 (Tenn. Const. art. II, § 28); tn-leg.hb534-110-sa0402.2017 (Public Chapter 181, IMPROVE Act, §§ 13, 15)"
+regime = "no_income_tax"
+filing_required = false
+
+[individual_income_tax]
+source = "tn-leg.sjr1-108.2014 p.2 (Tenn. Const. art. II, § 28); tn-leg.hb534-110-sa0402.2017 pp.6-7 (T.C.A. §§ 67-2-102, 67-2-124(c)); tn-leg.hb534-110-fm1477.2017 p.3"
+earned_income_rate = "0"
+hall_income_tax_rate = "0"
+hall_income_tax_repeal_effective_date = "2021-01-01"
+standard_deduction = "0"
+personal_exemption = "0"

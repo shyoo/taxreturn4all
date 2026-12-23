@@ -1,0 +1,327 @@
+# IRS TY2026 inflation-adjusted parameters and retirement/HSA limits.
+# Existing TY2026 sources (irs.f1040es.2026, irs.p505.2026, congress.pl119-21.2025,
+# congress.usc26.2026) remain registered in fed-se-credits-2025.toml and us-2025-params.toml.
+
+[[source]]
+id = "irs.rp-25-32.2025"
+title = "Rev. Proc. 2025-32, 2026 inflation-adjusted items (tax brackets, standard deduction, CTC, EITC, AMT, QBI, capital gains)"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+revision = "Rev. Proc. 2025-32"
+retrieved = "2026-11-23"
+sha256 = "e9ada115fb43a4af5ea326ca91edd40ab0bf29b9be01d2c13d7b8fa96214635b"
+notes = "Official IRS inflation adjustments for taxable years beginning in 2026, including P.L. 119-21 (OBBBA) updates."
+
+[[source]]
+id = "irs.rp-25-19.2025"
+title = "Rev. Proc. 2025-19, 2026 HSA inflation-adjusted amounts"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-drop/rp-25-19.pdf"
+revision = "Rev. Proc. 2025-19"
+retrieved = "2026-11-23"
+sha256 = "ff2ba4bac62ef6940c57578d70f8be88ff3898ac806e921ad52787c11da35bf4"
+notes = "Official TY2026 HSA contribution limits ($4,400 self-only / $8,750 family) and HDHP minimum deductible / OOP limits."
+
+[[source]]
+id = "irs.n-25-67.2025"
+title = "Notice 2025-67, 2026 amounts relating to retirement plans and IRAs"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-drop/n-25-67.pdf"
+revision = "Notice 2025-67"
+retrieved = "2026-11-23"
+sha256 = "1eea8f141b0cddd182f9f09b3bc8ffad683d27ceb806dfc6da126811dc0a1f8d"
+notes = "Official TY2026 IRA contribution/catch-up limits, Traditional/Roth IRA MAGI phaseouts, Saver's Credit thresholds, and elective deferral limits."
+
+
+[[source]]
+id = "irs.n-26-10.2026"
+title = "Notice 2026-10, 2026 Standard Mileage Rates"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-drop/n-26-10.pdf"
+revision = "Notice 2026-10"
+retrieved = "2026-11-23"
+sha256 = "8fdda8f02245c38134e08fca50238732c74b0ae693c408252dedf96623d4977a"
+notes = "2026 standard mileage rates effective Jan 1, 2026 (prior to mid-year adjustment in IRB 2026-29)."
+
+[[source]]
+id = "irs.irb-26-29.2026"
+title = "Internal Revenue Bulletin 2026-29, Announcement 2026-11 Mid-Year 2026 Standard Mileage Adjustment"
+publisher = "IRS"
+url = "https://www.irs.gov/irb/2026-29_irb"
+revision = "IRB 2026-29"
+retrieved = "2026-11-23"
+sha256 = "de8e02242f058f66ee7093e030dfe6c1e0b1cb5e4a96c3b619e3d30e6044fa94"
+format = "html"
+notes = "Publishes Announcement 2026-11 mid-year 2026 standard mileage rate increase effective July 1, 2026."
+
+[[source]]
+id = "irs.dft.f1040.2026"
+title = "2026 Form 1040 (Early Release Draft), U.S. Individual Income Tax Return"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-dft/f1040--dft.pdf"
+revision = "2026 draft"
+retrieved = "2026-11-23"
+sha256 = "e044e765ace334c76bda7910bd3193fc813c7789d06340124359b885c98d58d0"
+notes = "Early-release draft TY2026 Form 1040 line layout."
+
+[[source]]
+id = "irs.dft.f1040s1.2026"
+title = "2026 Schedule 1 (Form 1040) (Early Release Draft), Additional Income and Adjustments to Income"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-dft/f1040s1--dft.pdf"
+revision = "2026 draft"
+retrieved = "2026-11-23"
+sha256 = "a017a1b717d1c70ff8d831ef8b73c730e5b24f147c394c37f792035a9df22fad"
+notes = "Early-release draft TY2026 Schedule 1."
+
+[[source]]
+id = "irs.dft.f1040s1a.2026"
+title = "2026 Schedule 1-A (Form 1040) (Early Release Draft), Additional Deductions"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-dft/f1040s1a--dft.pdf"
+revision = "2026 draft"
+retrieved = "2026-11-23"
+sha256 = "e22aec7feb2f5b734e16ee74d70acfdfdc0d66a5292f69cf0ced3b87543d95ac"
+notes = "Early-release draft TY2026 Schedule 1-A (tips, overtime, car loan interest, enhanced senior deduction)."
+
+[[source]]
+id = "irs.dft.f1040sa.2026"
+title = "2026 Schedule A (Form 1040) (Early Release Draft), Itemized Deductions"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-dft/f1040sa--dft.pdf"
+revision = "2026 draft"
+retrieved = "2026-11-23"
+sha256 = "d49acff9afc2faa178b7bf1f70d826d03c2c6def43700880f8ae5bb8bb5a0ffa"
+notes = "Early-release draft TY2026 Schedule A implementing P.L. 119-21 SALT, charity floor, and Section 68 2/37 cap lines."
+
+[[source]]
+id = "irs.dft.f2441.2026"
+title = "2026 Form 2441 (Early Release Draft), Child and Dependent Care Expenses"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-dft/f2441--dft.pdf"
+revision = "2026 draft"
+retrieved = "2026-11-23"
+sha256 = "67eca7567ce5ff06e72d40a07db487f406da33139e664c0c0d9c67a4e31e9385"
+notes = "Early-release draft TY2026 Form 2441 implementing P.L. 119-21 Section 70405/70404 updates."
+
+[[source]]
+id = "irs.dft.i2441.2026"
+title = "2026 Instructions for Form 2441 (Early Release Draft), Child and Dependent Care Expenses"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-dft/i2441--dft.pdf"
+revision = "2026 draft"
+retrieved = "2026-11-23"
+sha256 = "7fdecfe193df435542bb452ba108bee011bef7032fda8abe972d6fbd5de233e7"
+notes = "Early-release draft TY2026 Form 2441 instructions."
+
+[[source]]
+id = "irs.dft.f8863.2026"
+title = "2026 Form 8863 (Early Release Draft), Education Credits (AOTC and LLC)"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-dft/f8863--dft.pdf"
+revision = "2026 draft"
+retrieved = "2026-11-23"
+sha256 = "b037225d76b74a73740398c3ea757d2cde892d4fc1cfe65da35659de8bbddd90"
+notes = "Early-release draft TY2026 Form 8863."
+
+[[source]]
+id = "irs.dft.i8863.2026"
+title = "2026 Instructions for Form 8863 (Early Release Draft), Education Credits"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-dft/i8863--dft.pdf"
+revision = "2026 draft"
+retrieved = "2026-11-23"
+sha256 = "9e6bc190a572a4d2b131f493a55405297359d05fdc96eb8b698bc4937be6c745"
+notes = "Early-release draft TY2026 Form 8863 instructions."
+
+[[source]]
+id = "irs.dft.f4562.2026"
+title = "2026 Form 4562 (Early Release Draft), Depreciation and Amortization"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-dft/f4562--dft.pdf"
+revision = "2026 draft"
+retrieved = "2026-11-23"
+sha256 = "c76264c1ecc0792abc12315eed87802cd934dc18d072c2d72e94180591ca94ef"
+notes = "Early-release draft TY2026 Form 4562."
+
+[[source]]
+id = "irs.dft.f1040se.2026"
+title = "2026 Schedule E (Form 1040) (Early Release Draft), Supplemental Income and Loss"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-dft/f1040se--dft.pdf"
+revision = "2026 draft"
+retrieved = "2026-11-23"
+sha256 = "0bee231f1ecb2470fb884b1f9cee7707eddee8994ce479fc563850b2dd3c5aed"
+notes = "Early-release draft TY2026 Schedule E."
+
+[[source]]
+id = "irs.dft.f8582.2026"
+title = "2026 Form 8582 (Early Release Draft), Passive Activity Loss Limitations"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-dft/f8582--dft.pdf"
+revision = "2026 draft"
+retrieved = "2026-11-23"
+sha256 = "4329950c160bc4e72b545166728e317a80802d1eae5c626deb66520ba42b4f89"
+notes = "Early-release draft TY2026 Form 8582."
+
+[[source]]
+id = "irs.dft.f8995.2026"
+title = "2026 Form 8995 (Early Release Draft), Qualified Business Income Deduction Simplified Computation"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-dft/f8995--dft.pdf"
+revision = "2026 draft"
+retrieved = "2026-11-23"
+sha256 = "d698390e2990de21b8df9ccb485f9309b817707d4871581118337bf7c1b14fd8"
+notes = "Early-release draft TY2026 Form 8995."
+
+[[source]]
+id = "irs.dft.f6251.2026"
+title = "2026 Form 6251 (Early Release Draft), Alternative Minimum Tax - Individuals"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-dft/f6251--dft.pdf"
+revision = "2026 draft"
+retrieved = "2026-11-23"
+sha256 = "a547fc9d629e1f04bdc30e088214c716667b88cb1b45447c580c0ae33095b5cc"
+notes = "Early-release draft TY2026 Form 6251."
+
+[[source]]
+id = "irs.f5329.2026"
+title = "2026 Form 5329, Additional Taxes on Qualified Plans (Including IRAs) and Other Tax-Favored Accounts"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-pdf/f5329.pdf"
+revision = "2026 (Created 11/12/26)"
+retrieved = "2026-11-26"
+sha256 = "ebc438f7a940285815d43980a59c6cd5fed3ac76c4aab0e85ce0895df53fca2e"
+notes = "Official TY2026 Form 5329 (Parts I-XI including Trump Accounts Part X/XI and Schedule 2 lines 5 and 18)."
+
+[[source]]
+id = "irs.dft.f5329.2026"
+title = "2026 Form 5329 (Early Release Draft), Additional Taxes on Qualified Plans (Including IRAs) and Other Tax-Favored Accounts"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-dft/f5329--dft.pdf"
+revision = "2026 draft (Created 7/31/26)"
+retrieved = "2026-11-26"
+sha256 = "f8822ccc8d14eca9424255d3b9606a8c210143ad8a317018f50222d03740edbe"
+notes = "Early-release draft TY2026 Form 5329 (note final f5329.pdf added December 31, 2026 FMV cap to Line 61)."
+
+[[source]]
+id = "irs.dft.i5329.2026"
+title = "2026 Instructions for Form 5329 (Early Release Draft), Additional Taxes on Qualified Plans (Including IRAs) and Other Tax-Favored Accounts"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-dft/i5329--dft.pdf"
+revision = "2026 draft (Nov 6, 2026)"
+retrieved = "2026-11-26"
+sha256 = "ab42258bd93b9be6ef504e0c33db8c3d919830d9a0fe9262f5ac0aa1c1244c9c"
+notes = "Early-release draft TY2026 Instructions for Form 5329 (Parts I-XI, Exception 24 LTC, ABLE $20,000 limit, Trump Accounts § 530A)."
+
+[[source]]
+id = "irs.dft.f2210.2026"
+title = "2026 Form 2210 (Early Release Draft), Underpayment of Estimated Tax by Individuals, Estates, and Trusts"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-dft/f2210--dft.pdf"
+revision = "2026 draft (Created 4/16/26)"
+retrieved = "2026-11-26"
+sha256 = "d195d1eb96f53224cf37cd19c542d85365cf9d76be9e6479b404cbb66445aad2"
+notes = "Early-release draft TY2026 Form 2210 (payment due dates 4/15/26, 6/15/26, 9/15/26, 1/15/27; Schedule AI $184,500 SS base)."
+
+[[source]]
+id = "irs.dft.f1116.2026"
+title = "2026 Form 1116 (Early Release Draft), Foreign Tax Credit"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-dft/f1116--dft.pdf"
+revision = "2026 draft (Created 7/1/26)"
+retrieved = "2026-11-26"
+sha256 = "9899d7fbd5401ca26d5677cbc87e221c983c86f8f43130347e8f2329cc6c9779"
+notes = "Early-release draft TY2026 Form 1116 (adds Line 18 Schedule 1-A senior deduction addback under IRC § 904(b)(6) and reformatted Part II)."
+
+[[source]]
+id = "irs.dft.i1116.2026"
+title = "2026 Instructions for Form 1116 (Early Release Draft), Foreign Tax Credit"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-dft/i1116--dft.pdf"
+revision = "2026 draft (Sep 28, 2026)"
+retrieved = "2026-11-26"
+sha256 = "7581530b8d131747ebf8a04913d794e51780173263167711fc0a15891e9f9e99"
+notes = "Early-release draft TY2026 Instructions for Form 1116 (QDCG $20,000 exception thresholds, § 68 reduction rule, § 904(b)(6), § 904(j))."
+
+[[source]]
+id = "irs.dft.f1040s2.2026"
+title = "2026 Schedule 2 (Form 1040) (Early Release Draft), Additional Taxes"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-dft/f1040s2--dft.pdf"
+revision = "2026 draft (Created 4/27/26)"
+retrieved = "2026-11-26"
+sha256 = "0e3d4faa4b96f692bc31119d2c86189c3d8b9263e8f3aaaf7c3da371887ebc56"
+notes = "Early-release draft TY2026 Schedule 2 (line 5 Form 5329 Parts I/II/XI; line 6 NIIT; line 11 Add'l Medicare; line 13c HSA; line 18 Form 5329 Parts III-X; line 21 total)."
+
+[[source]]
+id = "irs.dft.f1040s3.2026"
+title = "2026 Schedule 3 (Form 1040) (Early Release Draft), Additional Credits and Payments"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-dft/f1040s3--dft.pdf"
+revision = "2026 draft (Created 4/27/26)"
+retrieved = "2026-11-26"
+sha256 = "5feb6f8d0f08191a2da153573d195fc354f385e26915b99b57d4588893b7cef0"
+notes = "Early-release draft TY2026 Schedule 3 (line 1 Foreign Tax Credit, line 8 total nonrefundable, line 11 excess SS, line 15 total)."
+
+[[source]]
+id = "irs.irb-26-08.2026"
+title = "Internal Revenue Bulletin 2026-08, Rev. Rul. 2026-5 (IRC § 6621 Interest Rates Q2 2026)"
+publisher = "IRS"
+url = "https://www.irs.gov/irb/2026-08_IRB"
+revision = "2026-08 I.R.B."
+retrieved = "2026-11-26"
+sha256 = "bf03fb72392a0a9ee96e5356cccdbf4749b0a3e1201f7da25f74b823532a3f20"
+format = "html"
+notes = "Publishes Rev. Rul. 2026-5 (p. 542) establishing 6% IRC § 6621 underpayment rate for calendar quarter beginning April 1, 2026."
+
+[[source]]
+id = "irs.irb-26-22.2026"
+title = "Internal Revenue Bulletin 2026-22, Rev. Rul. 2026-10 (IRC § 6621 Interest Rates Q3 2026)"
+publisher = "IRS"
+url = "https://www.irs.gov/irb/2026-22_IRB"
+revision = "2026-22 I.R.B."
+retrieved = "2026-11-26"
+sha256 = "184da8cd1ec3fb81190734aa2730cc8f63052b2ae2c5315e29f202ebc26765c6"
+format = "html"
+notes = "Publishes Rev. Rul. 2026-10 (p. 1515) establishing 7% IRC § 6621 underpayment rate for calendar quarter beginning July 1, 2026."
+
+[[source]]
+id = "irs.rr-26-15.2026"
+title = "Rev. Rul. 2026-15, IRC § 6621 Quarterly Interest Rates (Q4 2026)"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-drop/rr-26-15.pdf"
+revision = "Rev. Rul. 2026-15"
+retrieved = "2026-11-26"
+sha256 = "025d2ab1cc5bfddfc4d3e17a0bffbbf79fe13f28026d852c36356f8d91a307f1"
+notes = "Establishes 7% IRC § 6621 underpayment interest rate for calendar quarter beginning October 1, 2026."
+
+[[source]]
+id = "irs.rr-26-25.2026"
+title = "Rev. Rul. 2026-25, IRC § 6621 Quarterly Interest Rates (Q1 2027 & April 1-15, 2027 under § 6621(b)(2)(B))"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-drop/rr-26-25.pdf"
+revision = "Rev. Rul. 2026-25"
+retrieved = "2026-11-26"
+sha256 = "6047c4d17424532cf32ac6c731d77f7e1815923df2da2145d201e20f74a17329"
+notes = "Establishes 8% IRC § 6621 underpayment interest rate for Q1 2027 and through April 15, 2027 for individual § 6654 estimated tax underpayments (§ 6621(b)(2)(B))."
+
+[[source]]
+id = "irs.rp-26-35.2026"
+title = "Rev. Proc. 2026-35, 2027 Inflation-Adjusted Items"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf"
+revision = "Rev. Proc. 2026-35"
+retrieved = "2026-11-26"
+sha256 = "87b383c6ce6e616fd006a61f5eed46fe67099b9c23fb1e1c42ff5359474513b8"
+notes = "Official TY2027 IRS inflation adjustments (brackets, standard deduction, CTC, EITC, AMT, QBI, § 179, ABLE $20,000)."
+
+[[source]]
+id = "irs.n-26-66.2026"
+title = "Notice 2026-66, 2027 Amounts Relating to Retirement Plans and IRAs"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-drop/n-26-66.pdf"
+revision = "Notice 2026-66"
+retrieved = "2026-11-26"
+sha256 = "d36060fae77e49760073db883f048abb3076ac5d9cf73772977b4cd4aca46aba"
+notes = "Official TY2027 retirement/IRA/401(k)/Saver's Credit inflation-adjusted limits."

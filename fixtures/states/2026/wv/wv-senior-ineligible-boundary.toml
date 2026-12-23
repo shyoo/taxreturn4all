@@ -1,0 +1,31 @@
+[meta]
+id = "wv-senior-ineligible-boundary"
+tax_year = 2026
+jurisdictions = ["us", "wv"]
+provenance = "synthetic"
+source = "research/specs/2026/wv/resident.md"
+notes = "DOB boundary: taxpayer born 1962-01-01 is age 64 on 2026-12-31 and ineligible for Schedule M Line 47 $8,000 senior modification."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1962-01-01"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"wv.residency" = "full_year_resident"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "40000.00", "15" = "WV", "16" = "40000.00", "17" = "1400.00" }
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "10000.00", "2a" = "10000.00", "7" = "7" }
+
+[expected]
+"wv.sch_m.l47" = "0"
+"wv.f_it140.l4" = "50000"
+"wv.f_it140.l6" = "2000"
+"wv.f_it140.l7" = "48000"

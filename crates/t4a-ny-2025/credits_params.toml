@@ -1,0 +1,1204 @@
+# New York State refundable credits parameters for TY2025 (NY-3 increment).
+# Populated per research/specs/2025/ny/ny-credits.md citing research/sources/ny-2025.toml.
+
+[empire_state_child_credit]
+source = "nys.it213i.2025 p. 1; Tax Law § 606(c-1)"
+credit_per_child_under_4 = "1000"
+credit_per_child_age_4_to_16 = "330"
+phaseout_rate = "0.0165"
+fagi_rounding_divisor = "1000"
+
+[empire_state_child_credit.thresholds]
+mfj = "110000"
+single = "75000"
+hoh = "75000"
+qss = "75000"
+mfs = "55000"
+
+[child_care_credit]
+source = "nys.it216i.2025 pp. 1, 4, 5, 7; Tax Law § 606(c)"
+max_expenses_1_person = "3000"
+max_expenses_2_persons = "6000"
+max_expenses_3_persons = "7500"
+max_expenses_4_persons = "8500"
+max_expenses_5_plus_persons = "9000"
+deemed_earned_income_1_person_monthly = "250"
+deemed_earned_income_2_plus_persons_monthly = "500"
+employer_plan_max_exclusion_single_mfj_hoh = "5000"
+employer_plan_max_exclusion_mfs = "2500"
+nyc_fagi_eligibility_ceiling = "30000"
+nyc_qualifying_child_max_age = 3
+
+[[child_care_credit.line_10_table]]
+over = "0"
+up_to = "15000"
+decimal = "0.35"
+
+[[child_care_credit.line_10_table]]
+over = "15000"
+up_to = "17000"
+decimal = "0.34"
+
+[[child_care_credit.line_10_table]]
+over = "17000"
+up_to = "19000"
+decimal = "0.33"
+
+[[child_care_credit.line_10_table]]
+over = "19000"
+up_to = "21000"
+decimal = "0.32"
+
+[[child_care_credit.line_10_table]]
+over = "21000"
+up_to = "23000"
+decimal = "0.31"
+
+[[child_care_credit.line_10_table]]
+over = "23000"
+up_to = "25000"
+decimal = "0.30"
+
+[[child_care_credit.line_10_table]]
+over = "25000"
+up_to = "27000"
+decimal = "0.29"
+
+[[child_care_credit.line_10_table]]
+over = "27000"
+up_to = "29000"
+decimal = "0.28"
+
+[[child_care_credit.line_10_table]]
+over = "29000"
+up_to = "31000"
+decimal = "0.27"
+
+[[child_care_credit.line_10_table]]
+over = "31000"
+up_to = "33000"
+decimal = "0.26"
+
+[[child_care_credit.line_10_table]]
+over = "33000"
+up_to = "35000"
+decimal = "0.25"
+
+[[child_care_credit.line_10_table]]
+over = "35000"
+up_to = "37000"
+decimal = "0.24"
+
+[[child_care_credit.line_10_table]]
+over = "37000"
+up_to = "39000"
+decimal = "0.23"
+
+[[child_care_credit.line_10_table]]
+over = "39000"
+up_to = "41000"
+decimal = "0.22"
+
+[[child_care_credit.line_10_table]]
+over = "41000"
+up_to = "43000"
+decimal = "0.21"
+
+[[child_care_credit.line_10_table]]
+over = "43000"
+# no upper limit
+decimal = "0.20"
+
+[[child_care_credit.nys_limitation_table]]
+over = "0"
+up_to = "25000"
+decimal = "1.100"
+
+[[child_care_credit.nys_limitation_table]]
+over = "25000"
+up_to = "25200"
+decimal = "1.099"
+
+[[child_care_credit.nys_limitation_table]]
+over = "25200"
+up_to = "25400"
+decimal = "1.098"
+
+[[child_care_credit.nys_limitation_table]]
+over = "25400"
+up_to = "25600"
+decimal = "1.097"
+
+[[child_care_credit.nys_limitation_table]]
+over = "25600"
+up_to = "25800"
+decimal = "1.095"
+
+[[child_care_credit.nys_limitation_table]]
+over = "25800"
+up_to = "26000"
+decimal = "1.094"
+
+[[child_care_credit.nys_limitation_table]]
+over = "26000"
+up_to = "26200"
+decimal = "1.093"
+
+[[child_care_credit.nys_limitation_table]]
+over = "26200"
+up_to = "26400"
+decimal = "1.091"
+
+[[child_care_credit.nys_limitation_table]]
+over = "26400"
+up_to = "26600"
+decimal = "1.090"
+
+[[child_care_credit.nys_limitation_table]]
+over = "26600"
+up_to = "26800"
+decimal = "1.089"
+
+[[child_care_credit.nys_limitation_table]]
+over = "26800"
+up_to = "27000"
+decimal = "1.087"
+
+[[child_care_credit.nys_limitation_table]]
+over = "27000"
+up_to = "27200"
+decimal = "1.086"
+
+[[child_care_credit.nys_limitation_table]]
+over = "27200"
+up_to = "27400"
+decimal = "1.085"
+
+[[child_care_credit.nys_limitation_table]]
+over = "27400"
+up_to = "27600"
+decimal = "1.083"
+
+[[child_care_credit.nys_limitation_table]]
+over = "27600"
+up_to = "27800"
+decimal = "1.082"
+
+[[child_care_credit.nys_limitation_table]]
+over = "27800"
+up_to = "28000"
+decimal = "1.081"
+
+[[child_care_credit.nys_limitation_table]]
+over = "28000"
+up_to = "28200"
+decimal = "1.079"
+
+[[child_care_credit.nys_limitation_table]]
+over = "28200"
+up_to = "28400"
+decimal = "1.078"
+
+[[child_care_credit.nys_limitation_table]]
+over = "28400"
+up_to = "28600"
+decimal = "1.077"
+
+[[child_care_credit.nys_limitation_table]]
+over = "28600"
+up_to = "28800"
+decimal = "1.075"
+
+[[child_care_credit.nys_limitation_table]]
+over = "28800"
+up_to = "29000"
+decimal = "1.074"
+
+[[child_care_credit.nys_limitation_table]]
+over = "29000"
+up_to = "29200"
+decimal = "1.073"
+
+[[child_care_credit.nys_limitation_table]]
+over = "29200"
+up_to = "29400"
+decimal = "1.071"
+
+[[child_care_credit.nys_limitation_table]]
+over = "29400"
+up_to = "29600"
+decimal = "1.070"
+
+[[child_care_credit.nys_limitation_table]]
+over = "29600"
+up_to = "29800"
+decimal = "1.069"
+
+[[child_care_credit.nys_limitation_table]]
+over = "29800"
+up_to = "30000"
+decimal = "1.067"
+
+[[child_care_credit.nys_limitation_table]]
+over = "30000"
+up_to = "30200"
+decimal = "1.066"
+
+[[child_care_credit.nys_limitation_table]]
+over = "30200"
+up_to = "30400"
+decimal = "1.065"
+
+[[child_care_credit.nys_limitation_table]]
+over = "30400"
+up_to = "30600"
+decimal = "1.063"
+
+[[child_care_credit.nys_limitation_table]]
+over = "30600"
+up_to = "30800"
+decimal = "1.062"
+
+[[child_care_credit.nys_limitation_table]]
+over = "30800"
+up_to = "31000"
+decimal = "1.061"
+
+[[child_care_credit.nys_limitation_table]]
+over = "31000"
+up_to = "31200"
+decimal = "1.059"
+
+[[child_care_credit.nys_limitation_table]]
+over = "31200"
+up_to = "31400"
+decimal = "1.058"
+
+[[child_care_credit.nys_limitation_table]]
+over = "31400"
+up_to = "31600"
+decimal = "1.057"
+
+[[child_care_credit.nys_limitation_table]]
+over = "31600"
+up_to = "31800"
+decimal = "1.055"
+
+[[child_care_credit.nys_limitation_table]]
+over = "31800"
+up_to = "32000"
+decimal = "1.054"
+
+[[child_care_credit.nys_limitation_table]]
+over = "32000"
+up_to = "32200"
+decimal = "1.053"
+
+[[child_care_credit.nys_limitation_table]]
+over = "32200"
+up_to = "32400"
+decimal = "1.051"
+
+[[child_care_credit.nys_limitation_table]]
+over = "32400"
+up_to = "32600"
+decimal = "1.050"
+
+[[child_care_credit.nys_limitation_table]]
+over = "32600"
+up_to = "32800"
+decimal = "1.049"
+
+[[child_care_credit.nys_limitation_table]]
+over = "32800"
+up_to = "33000"
+decimal = "1.047"
+
+[[child_care_credit.nys_limitation_table]]
+over = "33000"
+up_to = "33200"
+decimal = "1.046"
+
+[[child_care_credit.nys_limitation_table]]
+over = "33200"
+up_to = "33400"
+decimal = "1.045"
+
+[[child_care_credit.nys_limitation_table]]
+over = "33400"
+up_to = "33600"
+decimal = "1.043"
+
+[[child_care_credit.nys_limitation_table]]
+over = "33600"
+up_to = "33800"
+decimal = "1.042"
+
+[[child_care_credit.nys_limitation_table]]
+over = "33800"
+up_to = "34000"
+decimal = "1.041"
+
+[[child_care_credit.nys_limitation_table]]
+over = "34000"
+up_to = "34200"
+decimal = "1.039"
+
+[[child_care_credit.nys_limitation_table]]
+over = "34200"
+up_to = "34400"
+decimal = "1.038"
+
+[[child_care_credit.nys_limitation_table]]
+over = "34400"
+up_to = "34600"
+decimal = "1.037"
+
+[[child_care_credit.nys_limitation_table]]
+over = "34600"
+up_to = "34800"
+decimal = "1.035"
+
+[[child_care_credit.nys_limitation_table]]
+over = "34800"
+up_to = "35000"
+decimal = "1.034"
+
+[[child_care_credit.nys_limitation_table]]
+over = "35000"
+up_to = "35200"
+decimal = "1.033"
+
+[[child_care_credit.nys_limitation_table]]
+over = "35200"
+up_to = "35400"
+decimal = "1.031"
+
+[[child_care_credit.nys_limitation_table]]
+over = "35400"
+up_to = "35600"
+decimal = "1.030"
+
+[[child_care_credit.nys_limitation_table]]
+over = "35600"
+up_to = "35800"
+decimal = "1.029"
+
+[[child_care_credit.nys_limitation_table]]
+over = "35800"
+up_to = "36000"
+decimal = "1.027"
+
+[[child_care_credit.nys_limitation_table]]
+over = "36000"
+up_to = "36200"
+decimal = "1.026"
+
+[[child_care_credit.nys_limitation_table]]
+over = "36200"
+up_to = "36400"
+decimal = "1.025"
+
+[[child_care_credit.nys_limitation_table]]
+over = "36400"
+up_to = "36600"
+decimal = "1.023"
+
+[[child_care_credit.nys_limitation_table]]
+over = "36600"
+up_to = "36800"
+decimal = "1.022"
+
+[[child_care_credit.nys_limitation_table]]
+over = "36800"
+up_to = "37000"
+decimal = "1.021"
+
+[[child_care_credit.nys_limitation_table]]
+over = "37000"
+up_to = "37200"
+decimal = "1.019"
+
+[[child_care_credit.nys_limitation_table]]
+over = "37200"
+up_to = "37400"
+decimal = "1.018"
+
+[[child_care_credit.nys_limitation_table]]
+over = "37400"
+up_to = "37600"
+decimal = "1.017"
+
+[[child_care_credit.nys_limitation_table]]
+over = "37600"
+up_to = "37800"
+decimal = "1.015"
+
+[[child_care_credit.nys_limitation_table]]
+over = "37800"
+up_to = "38000"
+decimal = "1.014"
+
+[[child_care_credit.nys_limitation_table]]
+over = "38000"
+up_to = "38200"
+decimal = "1.013"
+
+[[child_care_credit.nys_limitation_table]]
+over = "38200"
+up_to = "38400"
+decimal = "1.011"
+
+[[child_care_credit.nys_limitation_table]]
+over = "38400"
+up_to = "38600"
+decimal = "1.010"
+
+[[child_care_credit.nys_limitation_table]]
+over = "38600"
+up_to = "38800"
+decimal = "1.009"
+
+[[child_care_credit.nys_limitation_table]]
+over = "38800"
+up_to = "39000"
+decimal = "1.007"
+
+[[child_care_credit.nys_limitation_table]]
+over = "39000"
+up_to = "39200"
+decimal = "1.006"
+
+[[child_care_credit.nys_limitation_table]]
+over = "39200"
+up_to = "39400"
+decimal = "1.005"
+
+[[child_care_credit.nys_limitation_table]]
+over = "39400"
+up_to = "39600"
+decimal = "1.003"
+
+[[child_care_credit.nys_limitation_table]]
+over = "39600"
+up_to = "39800"
+decimal = "1.002"
+
+[[child_care_credit.nys_limitation_table]]
+over = "39800"
+up_to = "40000"
+decimal = "1.001"
+
+[[child_care_credit.nys_limitation_table]]
+over = "40000"
+up_to = "50000"
+decimal = "1.000"
+
+[[child_care_credit.nys_limitation_table]]
+over = "50000"
+up_to = "50200"
+decimal = "1.162"
+
+[[child_care_credit.nys_limitation_table]]
+over = "50200"
+up_to = "50400"
+decimal = "1.150"
+
+[[child_care_credit.nys_limitation_table]]
+over = "50400"
+up_to = "50600"
+decimal = "1.137"
+
+[[child_care_credit.nys_limitation_table]]
+over = "50600"
+up_to = "50800"
+decimal = "1.125"
+
+[[child_care_credit.nys_limitation_table]]
+over = "50800"
+up_to = "51000"
+decimal = "1.112"
+
+[[child_care_credit.nys_limitation_table]]
+over = "51000"
+up_to = "51200"
+decimal = "1.099"
+
+[[child_care_credit.nys_limitation_table]]
+over = "51200"
+up_to = "51400"
+decimal = "1.088"
+
+[[child_care_credit.nys_limitation_table]]
+over = "51400"
+up_to = "51600"
+decimal = "1.075"
+
+[[child_care_credit.nys_limitation_table]]
+over = "51600"
+up_to = "51800"
+decimal = "1.062"
+
+[[child_care_credit.nys_limitation_table]]
+over = "51800"
+up_to = "52000"
+decimal = "1.050"
+
+[[child_care_credit.nys_limitation_table]]
+over = "52000"
+up_to = "52200"
+decimal = "1.037"
+
+[[child_care_credit.nys_limitation_table]]
+over = "52200"
+up_to = "52400"
+decimal = "1.025"
+
+[[child_care_credit.nys_limitation_table]]
+over = "52400"
+up_to = "52600"
+decimal = "1.013"
+
+[[child_care_credit.nys_limitation_table]]
+over = "52600"
+up_to = "52800"
+decimal = "1.000"
+
+[[child_care_credit.nys_limitation_table]]
+over = "52800"
+up_to = "53000"
+decimal = "0.987"
+
+[[child_care_credit.nys_limitation_table]]
+over = "53000"
+up_to = "53200"
+decimal = "0.975"
+
+[[child_care_credit.nys_limitation_table]]
+over = "53200"
+up_to = "53400"
+decimal = "0.963"
+
+[[child_care_credit.nys_limitation_table]]
+over = "53400"
+up_to = "53600"
+decimal = "0.950"
+
+[[child_care_credit.nys_limitation_table]]
+over = "53600"
+up_to = "53800"
+decimal = "0.938"
+
+[[child_care_credit.nys_limitation_table]]
+over = "53800"
+up_to = "54000"
+decimal = "0.925"
+
+[[child_care_credit.nys_limitation_table]]
+over = "54000"
+up_to = "54200"
+decimal = "0.912"
+
+[[child_care_credit.nys_limitation_table]]
+over = "54200"
+up_to = "54400"
+decimal = "0.901"
+
+[[child_care_credit.nys_limitation_table]]
+over = "54400"
+up_to = "54600"
+decimal = "0.888"
+
+[[child_care_credit.nys_limitation_table]]
+over = "54600"
+up_to = "54800"
+decimal = "0.875"
+
+[[child_care_credit.nys_limitation_table]]
+over = "54800"
+up_to = "55000"
+decimal = "0.863"
+
+[[child_care_credit.nys_limitation_table]]
+over = "55000"
+up_to = "55200"
+decimal = "0.927"
+
+[[child_care_credit.nys_limitation_table]]
+over = "55200"
+up_to = "55400"
+decimal = "0.913"
+
+[[child_care_credit.nys_limitation_table]]
+over = "55400"
+up_to = "55600"
+decimal = "0.900"
+
+[[child_care_credit.nys_limitation_table]]
+over = "55600"
+up_to = "55800"
+decimal = "0.886"
+
+[[child_care_credit.nys_limitation_table]]
+over = "55800"
+up_to = "56000"
+decimal = "0.872"
+
+[[child_care_credit.nys_limitation_table]]
+over = "56000"
+up_to = "56200"
+decimal = "0.859"
+
+[[child_care_credit.nys_limitation_table]]
+over = "56200"
+up_to = "56400"
+decimal = "0.845"
+
+[[child_care_credit.nys_limitation_table]]
+over = "56400"
+up_to = "56600"
+decimal = "0.831"
+
+[[child_care_credit.nys_limitation_table]]
+over = "56600"
+up_to = "56800"
+decimal = "0.819"
+
+[[child_care_credit.nys_limitation_table]]
+over = "56800"
+up_to = "57000"
+decimal = "0.805"
+
+[[child_care_credit.nys_limitation_table]]
+over = "57000"
+up_to = "57200"
+decimal = "0.791"
+
+[[child_care_credit.nys_limitation_table]]
+over = "57200"
+up_to = "57400"
+decimal = "0.778"
+
+[[child_care_credit.nys_limitation_table]]
+over = "57400"
+up_to = "57600"
+decimal = "0.764"
+
+[[child_care_credit.nys_limitation_table]]
+over = "57600"
+up_to = "57800"
+decimal = "0.750"
+
+[[child_care_credit.nys_limitation_table]]
+over = "57800"
+up_to = "58000"
+decimal = "0.737"
+
+[[child_care_credit.nys_limitation_table]]
+over = "58000"
+up_to = "58200"
+decimal = "0.723"
+
+[[child_care_credit.nys_limitation_table]]
+over = "58200"
+up_to = "58400"
+decimal = "0.709"
+
+[[child_care_credit.nys_limitation_table]]
+over = "58400"
+up_to = "58600"
+decimal = "0.696"
+
+[[child_care_credit.nys_limitation_table]]
+over = "58600"
+up_to = "58800"
+decimal = "0.682"
+
+[[child_care_credit.nys_limitation_table]]
+over = "58800"
+up_to = "59000"
+decimal = "0.668"
+
+[[child_care_credit.nys_limitation_table]]
+over = "59000"
+up_to = "59200"
+decimal = "0.656"
+
+[[child_care_credit.nys_limitation_table]]
+over = "59200"
+up_to = "59400"
+decimal = "0.642"
+
+[[child_care_credit.nys_limitation_table]]
+over = "59400"
+up_to = "59600"
+decimal = "0.628"
+
+[[child_care_credit.nys_limitation_table]]
+over = "59600"
+up_to = "59800"
+decimal = "0.615"
+
+[[child_care_credit.nys_limitation_table]]
+over = "59800"
+up_to = "60000"
+decimal = "0.601"
+
+[[child_care_credit.nys_limitation_table]]
+over = "60000"
+up_to = "60200"
+decimal = "1.070"
+
+[[child_care_credit.nys_limitation_table]]
+over = "60200"
+up_to = "60400"
+decimal = "1.047"
+
+[[child_care_credit.nys_limitation_table]]
+over = "60400"
+up_to = "60600"
+decimal = "1.022"
+
+[[child_care_credit.nys_limitation_table]]
+over = "60600"
+up_to = "60800"
+decimal = "0.996"
+
+[[child_care_credit.nys_limitation_table]]
+over = "60800"
+up_to = "61000"
+decimal = "0.973"
+
+[[child_care_credit.nys_limitation_table]]
+over = "61000"
+up_to = "61200"
+decimal = "0.947"
+
+[[child_care_credit.nys_limitation_table]]
+over = "61200"
+up_to = "61400"
+decimal = "0.922"
+
+[[child_care_credit.nys_limitation_table]]
+over = "61400"
+up_to = "61600"
+decimal = "0.899"
+
+[[child_care_credit.nys_limitation_table]]
+over = "61600"
+up_to = "61800"
+decimal = "0.873"
+
+[[child_care_credit.nys_limitation_table]]
+over = "61800"
+up_to = "62000"
+decimal = "0.848"
+
+[[child_care_credit.nys_limitation_table]]
+over = "62000"
+up_to = "62200"
+decimal = "0.824"
+
+[[child_care_credit.nys_limitation_table]]
+over = "62200"
+up_to = "62400"
+decimal = "0.799"
+
+[[child_care_credit.nys_limitation_table]]
+over = "62400"
+up_to = "62600"
+decimal = "0.773"
+
+[[child_care_credit.nys_limitation_table]]
+over = "62600"
+up_to = "62800"
+decimal = "0.750"
+
+[[child_care_credit.nys_limitation_table]]
+over = "62800"
+up_to = "63000"
+decimal = "0.724"
+
+[[child_care_credit.nys_limitation_table]]
+over = "63000"
+up_to = "63200"
+decimal = "0.699"
+
+[[child_care_credit.nys_limitation_table]]
+over = "63200"
+up_to = "63400"
+decimal = "0.676"
+
+[[child_care_credit.nys_limitation_table]]
+over = "63400"
+up_to = "63600"
+decimal = "0.650"
+
+[[child_care_credit.nys_limitation_table]]
+over = "63600"
+up_to = "63800"
+decimal = "0.625"
+
+[[child_care_credit.nys_limitation_table]]
+over = "63800"
+up_to = "64000"
+decimal = "0.601"
+
+[[child_care_credit.nys_limitation_table]]
+over = "64000"
+up_to = "64200"
+decimal = "0.576"
+
+[[child_care_credit.nys_limitation_table]]
+over = "64200"
+up_to = "64400"
+decimal = "0.550"
+
+[[child_care_credit.nys_limitation_table]]
+over = "64400"
+up_to = "64600"
+decimal = "0.527"
+
+[[child_care_credit.nys_limitation_table]]
+over = "64600"
+up_to = "64800"
+decimal = "0.502"
+
+[[child_care_credit.nys_limitation_table]]
+over = "64800"
+up_to = "65000"
+decimal = "0.476"
+
+[[child_care_credit.nys_limitation_table]]
+over = "65000"
+up_to = "150000"
+decimal = "0.600"
+
+[[child_care_credit.nys_limitation_table]]
+over = "150000"
+# no upper limit
+decimal = "0.200"
+
+[[child_care_credit.nyc_limitation_table]]
+over = "0"
+up_to = "25000"
+decimal = "0.750"
+
+[[child_care_credit.nyc_limitation_table]]
+over = "25000"
+up_to = "25200"
+decimal = "0.735"
+
+[[child_care_credit.nyc_limitation_table]]
+over = "25200"
+up_to = "25400"
+decimal = "0.705"
+
+[[child_care_credit.nyc_limitation_table]]
+over = "25400"
+up_to = "25600"
+decimal = "0.675"
+
+[[child_care_credit.nyc_limitation_table]]
+over = "25600"
+up_to = "25800"
+decimal = "0.645"
+
+[[child_care_credit.nyc_limitation_table]]
+over = "25800"
+up_to = "26000"
+decimal = "0.615"
+
+[[child_care_credit.nyc_limitation_table]]
+over = "26000"
+up_to = "26200"
+decimal = "0.585"
+
+[[child_care_credit.nyc_limitation_table]]
+over = "26200"
+up_to = "26400"
+decimal = "0.555"
+
+[[child_care_credit.nyc_limitation_table]]
+over = "26400"
+up_to = "26600"
+decimal = "0.525"
+
+[[child_care_credit.nyc_limitation_table]]
+over = "26600"
+up_to = "26800"
+decimal = "0.495"
+
+[[child_care_credit.nyc_limitation_table]]
+over = "26800"
+up_to = "27000"
+decimal = "0.465"
+
+[[child_care_credit.nyc_limitation_table]]
+over = "27000"
+up_to = "27200"
+decimal = "0.435"
+
+[[child_care_credit.nyc_limitation_table]]
+over = "27200"
+up_to = "27400"
+decimal = "0.405"
+
+[[child_care_credit.nyc_limitation_table]]
+over = "27400"
+up_to = "27600"
+decimal = "0.375"
+
+[[child_care_credit.nyc_limitation_table]]
+over = "27600"
+up_to = "27800"
+decimal = "0.345"
+
+[[child_care_credit.nyc_limitation_table]]
+over = "27800"
+up_to = "28000"
+decimal = "0.315"
+
+[[child_care_credit.nyc_limitation_table]]
+over = "28000"
+up_to = "28200"
+decimal = "0.285"
+
+[[child_care_credit.nyc_limitation_table]]
+over = "28200"
+up_to = "28400"
+decimal = "0.255"
+
+[[child_care_credit.nyc_limitation_table]]
+over = "28400"
+up_to = "28600"
+decimal = "0.225"
+
+[[child_care_credit.nyc_limitation_table]]
+over = "28600"
+up_to = "28800"
+decimal = "0.195"
+
+[[child_care_credit.nyc_limitation_table]]
+over = "28800"
+up_to = "29000"
+decimal = "0.165"
+
+[[child_care_credit.nyc_limitation_table]]
+over = "29000"
+up_to = "29200"
+decimal = "0.135"
+
+[[child_care_credit.nyc_limitation_table]]
+over = "29200"
+up_to = "29400"
+decimal = "0.105"
+
+[[child_care_credit.nyc_limitation_table]]
+over = "29400"
+up_to = "29600"
+decimal = "0.075"
+
+[[child_care_credit.nyc_limitation_table]]
+over = "29600"
+up_to = "29800"
+decimal = "0.045"
+
+[[child_care_credit.nyc_limitation_table]]
+over = "29800"
+up_to = "30000"
+decimal = "0.015"
+
+[[child_care_credit.nyc_limitation_table]]
+over = "30000"
+# no upper limit
+decimal = "0.000"
+
+[earned_income_credit]
+source = "nys.it215i.2025 pp. 1–3; Tax Law §§ 606(d), 1310(f)"
+max_investment_income = "11950"
+nys_eic_rate = "0.30"
+nyc_eic_slope = "0.00002"
+
+[[earned_income_credit.nyc_rate_table]]
+over = "0"
+under = "5000"
+is_transition = false
+subtrahend = "0"
+base_rate = "0.30"
+rate = "0.30"
+
+[[earned_income_credit.nyc_rate_table]]
+over = "5000"
+under = "7500"
+is_transition = true
+subtrahend = "4999"
+base_rate = "0.30"
+rate = "0.00"
+
+[[earned_income_credit.nyc_rate_table]]
+over = "7500"
+under = "15000"
+is_transition = false
+subtrahend = "0"
+base_rate = "0.25"
+rate = "0.25"
+
+[[earned_income_credit.nyc_rate_table]]
+over = "15000"
+under = "17500"
+is_transition = true
+subtrahend = "14999"
+base_rate = "0.25"
+rate = "0.00"
+
+[[earned_income_credit.nyc_rate_table]]
+over = "17500"
+under = "20000"
+is_transition = false
+subtrahend = "0"
+base_rate = "0.20"
+rate = "0.20"
+
+[[earned_income_credit.nyc_rate_table]]
+over = "20000"
+under = "22500"
+is_transition = true
+subtrahend = "19999"
+base_rate = "0.20"
+rate = "0.00"
+
+[[earned_income_credit.nyc_rate_table]]
+over = "22500"
+under = "40000"
+is_transition = false
+subtrahend = "0"
+base_rate = "0.15"
+rate = "0.15"
+
+[[earned_income_credit.nyc_rate_table]]
+over = "40000"
+under = "42500"
+is_transition = true
+subtrahend = "39999"
+base_rate = "0.15"
+rate = "0.00"
+
+[[earned_income_credit.nyc_rate_table]]
+over = "42500"
+# no upper limit
+is_transition = false
+subtrahend = "0"
+base_rate = "0.10"
+rate = "0.10"
+
+[real_property_tax_credit]
+source = "nys.it214i.2025 pp. 1–3; Tax Law § 606(e)"
+max_fagi = "18000"
+max_market_value = "85000"
+max_monthly_adjusted_rent = "450"
+min_occupancy_months = 6
+rent_to_tax_percentage = "0.25"
+utility_factor_none = "1.00"
+utility_factor_heat_only = "0.85"
+utility_factor_heat_gas_electric = "0.80"
+utility_factor_heat_gas_electric_furnishings = "0.75"
+utility_factor_all_including_board = "0.50"
+
+[[real_property_tax_credit.table_1]]
+over = "0"
+up_to = "3000"
+rate = "0.035"
+
+[[real_property_tax_credit.table_1]]
+over = "3000"
+up_to = "5000"
+rate = "0.040"
+
+[[real_property_tax_credit.table_1]]
+over = "5000"
+up_to = "7000"
+rate = "0.045"
+
+[[real_property_tax_credit.table_1]]
+over = "7000"
+up_to = "9000"
+rate = "0.050"
+
+[[real_property_tax_credit.table_1]]
+over = "9000"
+up_to = "11000"
+rate = "0.055"
+
+[[real_property_tax_credit.table_1]]
+over = "11000"
+up_to = "14000"
+rate = "0.060"
+
+[[real_property_tax_credit.table_1]]
+over = "14000"
+up_to = "18000"
+rate = "0.065"
+
+[[real_property_tax_credit.table_a]]
+over = "0"
+up_to = "3000"
+credit = "375"
+
+[[real_property_tax_credit.table_a]]
+over = "3000"
+up_to = "5000"
+credit = "330"
+
+[[real_property_tax_credit.table_a]]
+over = "5000"
+up_to = "7000"
+credit = "300"
+
+[[real_property_tax_credit.table_a]]
+over = "7000"
+up_to = "9000"
+credit = "260"
+
+[[real_property_tax_credit.table_a]]
+over = "9000"
+up_to = "11000"
+credit = "230"
+
+[[real_property_tax_credit.table_a]]
+over = "11000"
+up_to = "14000"
+credit = "200"
+
+[[real_property_tax_credit.table_a]]
+over = "14000"
+up_to = "18000"
+credit = "150"
+
+[[real_property_tax_credit.table_b]]
+over = "0"
+up_to = "5000"
+credit = "75"
+
+[[real_property_tax_credit.table_b]]
+over = "5000"
+up_to = "9000"
+credit = "70"
+
+[[real_property_tax_credit.table_b]]
+over = "9000"
+up_to = "14000"
+credit = "60"
+
+[[real_property_tax_credit.table_b]]
+over = "14000"
+up_to = "18000"
+credit = "50"
+
+[college_tuition_credit]
+source = "nys.it272i.2025 pp. 1–2; Tax Law § 606(t)"
+max_tuition_per_student = "10000"
+part2_low_tuition_threshold = "5000"
+part2_fixed_credit_limit = "200"
+part3_credit_rate = "0.04"
+max_credit_per_student = "400"

@@ -1,0 +1,37 @@
+# Primary IRS sources for Form 1040-X (Amended U.S. Individual Income Tax Return), TY2025 & TY2026.
+
+[[source]]
+id = "irs.f1040x.2025"
+title = "Form 1040-X, Amended U.S. Individual Income Tax Return"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-pdf/f1040x.pdf"
+revision = "2025"
+retrieved = "2026-12-04"
+sha256 = "e4d8d7df37209218d0d63d06e988004306365354873481726e93916accf3013e"
+
+[[source]]
+id = "irs.i1040x.2025"
+title = "Instructions for Form 1040-X, Amended U.S. Individual Income Tax Return"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-pdf/i1040x.pdf"
+revision = "2025"
+retrieved = "2026-12-04"
+sha256 = "eed8685fbdbfe362d2a25f3b1992aea1cef0aa12141c1caf1c0e47997e3474a6"
+
+[[source]]
+id = "irs.dft.f1040x.2026"
+title = "Draft Form 1040-X, Amended U.S. Individual Income Tax Return"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-dft/f1040x--dft.pdf"
+revision = "2026-draft"
+retrieved = "2026-12-04"
+sha256 = "efbdbd1070b300ba9a243f9be9f128cc6ee987f8ce39a4aaa9096eef27ff890a"
+
+[[source]]
+id = "irs.dft.i1040x.2026"
+title = "Draft Instructions for Form 1040-X"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-dft/i1040x--dft.pdf"
+revision = "2026-draft"
+retrieved = "2026-12-04"
+sha256 = "f21531ce45bccb4994c26d5894a9c3b7ecd242a39044828505c4b86d1a03fd16"

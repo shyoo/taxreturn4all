@@ -1,0 +1,131 @@
+# Hawaii parameters for tax year 2025 (returns filed in 2026).
+#
+# Every group carries `source`: citations into documents registered in
+# research/sources/hi-2025.toml (cache them with `cargo xtask fetch-sources`).
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("1.4" = 1.4%).
+# Filing-status keys: single | mfj | mfs | hoh | qss.
+
+[tax_brackets]
+source = "hidotax.n11ins.2025 p.2, p.48 (2025 Tax Rate Schedules I, II, III); hileg.hrs235_51.2025 (HRS § 235-51; Act 46, SLH 2024)"
+note = "Widened TY2025 progressive rate schedules (Act 46, SLH 2024; n11ins p.2 prints Act 45). Taxable income under $100,000 uses the Tax Table (see tax_table)."
+single = [
+    { over = "0", rate = "1.4" },
+    { over = "9600", rate = "3.2" },
+    { over = "14400", rate = "5.5" },
+    { over = "19200", rate = "6.4" },
+    { over = "24000", rate = "6.8" },
+    { over = "36000", rate = "7.2" },
+    { over = "48000", rate = "7.6" },
+    { over = "125000", rate = "7.9" },
+    { over = "175000", rate = "8.25" },
+    { over = "225000", rate = "9" },
+    { over = "275000", rate = "10" },
+    { over = "325000", rate = "11" },
+]
+mfj = [
+    { over = "0", rate = "1.4" },
+    { over = "19200", rate = "3.2" },
+    { over = "28800", rate = "5.5" },
+    { over = "38400", rate = "6.4" },
+    { over = "48000", rate = "6.8" },
+    { over = "72000", rate = "7.2" },
+    { over = "96000", rate = "7.6" },
+    { over = "250000", rate = "7.9" },
+    { over = "350000", rate = "8.25" },
+    { over = "450000", rate = "9" },
+    { over = "550000", rate = "10" },
+    { over = "650000", rate = "11" },
+]
+mfs = [
+    { over = "0", rate = "1.4" },
+    { over = "9600", rate = "3.2" },
+    { over = "14400", rate = "5.5" },
+    { over = "19200", rate = "6.4" },
+    { over = "24000", rate = "6.8" },
+    { over = "36000", rate = "7.2" },
+    { over = "48000", rate = "7.6" },
+    { over = "125000", rate = "7.9" },
+    { over = "175000", rate = "8.25" },
+    { over = "225000", rate = "9" },
+    { over = "275000", rate = "10" },
+    { over = "325000", rate = "11" },
+]
+hoh = [
+    { over = "0", rate = "1.4" },
+    { over = "14400", rate = "3.2" },
+    { over = "21600", rate = "5.5" },
+    { over = "28800", rate = "6.4" },
+    { over = "36000", rate = "6.8" },
+    { over = "54000", rate = "7.2" },
+    { over = "72000", rate = "7.6" },
+    { over = "187500", rate = "7.9" },
+    { over = "262500", rate = "8.25" },
+    { over = "337500", rate = "9" },
+    { over = "412500", rate = "10" },
+    { over = "487500", rate = "11" },
+]
+qss = [
+    { over = "0", rate = "1.4" },
+    { over = "19200", rate = "3.2" },
+    { over = "28800", rate = "5.5" },
+    { over = "38400", rate = "6.4" },
+    { over = "48000", rate = "6.8" },
+    { over = "72000", rate = "7.2" },
+    { over = "96000", rate = "7.6" },
+    { over = "250000", rate = "7.9" },
+    { over = "350000", rate = "8.25" },
+    { over = "450000", rate = "9" },
+    { over = "550000", rate = "10" },
+    { over = "650000", rate = "11" },
+]
+
+[tax_table]
+source = "hidotax.n11ins.2025 p.21, pp.36-47 (Hawaii Tax Table)"
+note = "Taxable income less than $100,000 uses $50-wide bands [lo, lo+50) evaluated at midpoint lo+25 (using printed schedule base) and rounded to nearest dollar."
+use_table_below = "100000"
+band_width = "50"
+
+[capital_gains]
+source = "hidotax.n11ins.2025 p.21, p.33 (Tax on Capital Gains Worksheet); hileg.hrs235_51.2025 (HRS § 235-51(f))"
+note = "Alternative maximum 7.25% tax rate on Hawaii net capital gain above the ordinary-income floor (7.2% bracket top: $24k Single/MFS, $36k HoH, $48k MFJ/QSS)."
+alt_rate = "7.25"
+ordinary_floor = { single = "24000", mfs = "24000", hoh = "36000", mfj = "48000", qss = "48000" }
+
+[standard_deduction]
+source = "hidotax.n11.2025 p.2 Line 23; hidotax.n11ins.2025 p.20 (Line 23 & Standard Deduction for Dependents); hileg.hrs235_2_4.2025 (HRS § 235-2.4(a)(2)-(3))"
+note = "Hawaii does not adopt federal TCJA standard deductions or federal 65+/blind additional standard deductions. Dependent filers are limited to min(status_std, max($500, earned_income))."
+single = "4400"
+mfj = "8800"
+mfs = "4400"
+hoh = "6424"
+qss = "8800"
+dependent_min = "500"
+
+[exemptions]
+source = "hidotax.n11.2025 p.1 Lines 6a-6e, p.3 Line 25; hidotax.n11ins.2025 p.9, p.20; hileg.hrs235_54.2025 (HRS § 235-54)"
+note = "$1,144 per personal/spouse/dependent exemption plus extra $1,144 for taxpayer or spouse age 65+ as of Jan. 1, 2026. Certified blind/deaf/totally disabled exemption is $7,000 per qualifying taxpayer/spouse in lieu of regular and dependent/age exemptions."
+personal = "1144"
+age_65_plus = "1144"
+dependent = "1144"
+disability = "7000"
+aged_born_before = "1961-01-02"
+
+[exclusions]
+source = "hidotax.n11.2025 p.2 Lines 13-18; hidotax.n11ins.2025 pp.2, 13-14, 31; hileg.hrs235_7.2025 (HRS § 235-7)"
+military_reserve_guard_max = "8636"
+social_security_exempt_rate = "100"
+us_obligations_exempt_rate = "100"
+
+[filing_requirements]
+source = "hidotax.n11ins.2025 p.4 (Who Must File)"
+single_under_65 = "5544"
+single_65_plus = "6688"
+mfs_under_65 = "5544"
+mfs_65_plus = "6688"
+hoh_under_65 = "7568"
+hoh_65_plus = "8712"
+qss_under_65 = "9944"
+qss_65_plus = "11088"
+mfj_under_65 = "11088"
+mfj_one_65_plus = "12232"
+mfj_both_65_plus = "13376"

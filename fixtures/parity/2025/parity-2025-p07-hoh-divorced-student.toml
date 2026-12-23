@@ -1,0 +1,126 @@
+[meta]
+id = "parity-2025-p07-hoh-divorced-student"
+tax_year = 2025
+jurisdictions = ["us", "ca"]
+provenance = "synthetic"
+source = "research/P07-HOUSEHOLD-2025.md; independently derived from registered TY2025 IRS/FTB sources"
+notes = "Synthetic FTB 3532 variation: final divorce decree before 2025, former spouse absent all year. Son born 2004-03-01 is a full-time student for at least five months, not disabled, unmarried, with no income, resident in the home all year and fully supported by the filer. Daughter born 2016-02-17 otherwise unchanged from P03. No education expenses or education credit claim. No child under six. FTB 3532 (2025) lines 1d, 2a, 3a Yes, 3b No, 4 zero and 5 365; ftb.i3532.2025 Parts I-III; federal eligibility uses the registered filing-status/dependents and credit sources."
+
+[facts]
+"us.filing_status" = "hoh"
+"us.taxpayer.marital_status_dec31" = "divorced"
+"ca.ftb3532.marital_status" = "final_decree"
+"us.taxpayer.dob" = "1991-07-30"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.taxpayer.ssn_valid_for_eic" = true
+"us.taxpayer.is_qualifying_child_of_another" = false
+"us.taxpayer.can_be_claimed_as_dependent" = false
+"us.taxpayer.paid_over_half_home_costs" = true
+"us.eic.prior_disallowance" = "none"
+"us.person.0.relationship" = "son"
+"us.person.0.dob" = "2004-03-01"
+"us.person.0.is_full_time_student" = true
+"us.person.0.is_permanently_totally_disabled" = false
+"us.person.0.citizenship" = "us_citizen"
+"us.person.0.ssn_valid_for_employment" = true
+"us.person.0.ssn_valid_for_eic" = true
+"us.person.0.has_valid_tin" = true
+"us.person.0.months_lived_with_taxpayer" = 12
+"us.person.0.eic_home_in_us_confirmed" = true
+"us.person.0.gross_income" = "0.00"
+"us.person.0.taxpayer_provided_over_half_support" = true
+"us.person.0.provided_over_half_own_support" = false
+"us.person.0.files_joint_return" = false
+"us.person.0.is_married" = false
+"us.person.0.has_competing_claim" = false
+"us.person.0.custodial_parent_released_claim" = false
+"us.person.1.relationship" = "daughter"
+"us.person.1.dob" = "2016-02-17"
+"us.person.1.is_full_time_student" = false
+"us.person.1.is_permanently_totally_disabled" = false
+"us.person.1.citizenship" = "us_citizen"
+"us.person.1.ssn_valid_for_employment" = true
+"us.person.1.ssn_valid_for_eic" = true
+"us.person.1.has_valid_tin" = true
+"us.person.1.months_lived_with_taxpayer" = 12
+"us.person.1.eic_home_in_us_confirmed" = true
+"us.person.1.gross_income" = "0.00"
+"us.person.1.taxpayer_provided_over_half_support" = true
+"us.person.1.provided_over_half_own_support" = false
+"us.person.1.files_joint_return" = false
+"us.person.1.is_married" = false
+"us.person.1.has_competing_claim" = false
+"us.person.1.custodial_parent_released_claim" = false
+"ca.residency" = "full_year_resident"
+"ca.health_coverage.full_year" = true
+"ca.use_tax.method" = "none"
+"ca.dependents.count" = 2
+"ca.ftb3514.eligibility_confirmed" = true
+"ca.ftb3514.investment_income" = "85.00"
+"ca.ftb3514.prior_disallowance" = false
+"ca.ftb3514.qualifying_children_count" = 2
+"ca.ftb3514.young_child_qualifies" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "24500.00", "2" = "300.00", "3" = "24500.00", "4" = "1519.00", "5" = "24500.00", "6" = "355.25", "15" = "CA", "16" = "24500.00", "17" = "120.00" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "85.00" }
+
+# Independent TY2025 derivation: research/P07-HOUSEHOLD-2025.md.
+# These expectations were written from registered sources before checking engine totals.
+# IRS 1040/8812 and i1040gi pp.46,52,68; FTB 540 pp.13,69 and 3514 pp.8,28.
+# Source-derived form answers.
+# ftb.f3532.2025 Parts I-III, lines 1d, 2a, 3a-3b, 4-5;
+# ftb.i3532.2025 Part III Line 3 (adult student under 24) and Line 5 (365 days).
+[expected]
+"ca.f3532.l1a" = "false"
+"ca.f3532.l1d" = "true"
+"ca.f3532.l2a" = "true"
+"ca.f3532.l3a.yes" = "true"
+"ca.f3532.l3a.no" = "false"
+"ca.f3532.l3b.yes" = "false"
+"ca.f3532.l3b.no" = "true"
+"ca.f3532.l4" = "0"
+"ca.f3532.l5" = "365"
+
+"us.dependents.count" = "2"
+"us.dependents.ctc_count" = "1"
+"us.dependents.odc_count" = "1"
+"us.f1040.l1a" = "24500"
+"us.f1040.l2b" = "85"
+"us.f1040.l9" = "24585"
+"us.f1040.l11b" = "24585"
+"us.f1040.l12e" = "23625"
+"us.f1040.l15" = "960"
+"us.f1040.l16" = "96"
+"us.f1040.l19" = "96"
+"us.f1040.l24" = "0"
+"us.f1040.l25a" = "300"
+"us.f1040.ws.eic_a.l2" = "6905"
+"us.f1040.ws.eic_a.l5" = "6894"
+"us.f1040.l27a" = "6894"
+"us.f1040.l28" = "1700"
+"us.f1040.l32" = "8594"
+"us.f1040.l33" = "8894"
+"us.f1040.l34" = "8894"
+"us.f1040.l35a" = "8894"
+"ca.f540.l13" = "24585"
+"ca.f540.l17" = "24585"
+"ca.f540.l18" = "11412"
+"ca.f540.l19" = "13173"
+"ca.f540.l31" = "132"
+"ca.f540.l35" = "0"
+"ca.f540.l64" = "0"
+"ca.f540.l71" = "120"
+"ca.f540.l75" = "349"
+"ca.f540.l76" = "0"
+"ca.f540.l78" = "469"
+"ca.f540.l91" = "0"
+"ca.f540.l97" = "469"
+"ca.f540.l115" = "469"
+"ca.f540.l99" = "469"

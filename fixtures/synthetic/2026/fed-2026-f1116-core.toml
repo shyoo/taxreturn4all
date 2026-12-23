@@ -1,0 +1,46 @@
+[meta]
+id = "fed-2026-f1116-core"
+tax_year = 2026
+jurisdictions = ["us"]
+provenance = "synthetic"
+source = "research/specs/2026/us/phase3-forms.md Example 4; irs.dft.f1116.2026; congress.usc26.2026 § 904(b)(6)"
+notes = "Age-66 Single filer with U.S. wages ($50k), foreign general wages ($20k, $5k tax), foreign passive interest ($10k, $1.5k tax, QDCG=0), Schedule 1-A senior deduction ($5,700), § 904(b)(6) Line 18 addback ($61,850), and Form 1116 credit $2,649 -> Schedule 3 line 1."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1960-05-01"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.f1116.general.gross_foreign_income" = "20000.00"
+"us.f1116.general.tax_paid" = "5000.00"
+"us.f1116.passive.gross_foreign_income" = "10000.00"
+"us.f1116.passive.foreign_qdcg_confirmed_zero" = true
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "50000.00", "2" = "5000.00" }
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "20000.00" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "10000.00", "6" = "1500.00" }
+
+[expected]
+"us.f1040.l11b" = "80000"
+"us.sch1a.l37" = "5700"
+"us.f1040.l14" = "23850"
+"us.f1040.l15" = "56150"
+"us.f1040.l16" = "7065"
+"us.f1116.l18" = "61850"
+"us.f1116.passive.l24" = "883"
+"us.f1116.general.l24" = "1766"
+"us.f1116.l35" = "2649"
+"us.sch3.l1" = "2649"
+"us.f1040.l22" = "4416"
+"us.f1040.l35a" = "584"

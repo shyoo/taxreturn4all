@@ -1,0 +1,28 @@
+[meta]
+id = "ne-high-earner-unsupported"
+tax_year = 2025
+jurisdictions = ["us", "ne"]
+provenance = "synthetic"
+source = "nedor.f1040n.2025 Line 19; nedor.schs.2025 p.2 Schedule II Credit for Tax Paid to Another State"
+required_forms = ["ne.f1040n"]
+expected_unsupported = ["ne.other_state_credit_claimed"]
+notes = "High-earner ($400,000 wages, $18,000 NE withholding -> triggers federal Schedule A itemizing at $18,000 under OBBBA $40k SALT cap) Nebraska resident claiming credit for tax paid to another state (Form 1040N Line 19 / Schedule II), which is outside Tier 1 scope and must emit Unsupported on ne.other_state_credit_claimed."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1975-08-08"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ne.residency" = "full_year_resident"
+"ne.estimated_payments" = "0.00"
+"ne.other_state_credit_claimed" = true
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "400000.00", "15" = "NE", "16" = "400000.00", "17" = "18000.00" }
+
+[expected]
+"us.f1040.l11a" = "400000"
+"us.f1040.l12e" = "18000"

@@ -1,0 +1,56 @@
+[meta]
+id = "ks-mfj-dependents-eitc"
+tax_year = 2026
+jurisdictions = ["us", "ks"]
+provenance = "synthetic"
+source = "ksleg.ksa79_32_205.2026; ksdor.k40es.2026; ksleg.ksa79_32_119.2026; ksleg.ksa79_32_121.2026; research/specs/2026/ks/resident.md"
+notes = "Spec Example 2 (adapted with exact TY2026 statutory Fed EITC $7,081): MFJ + 2 qualifying children, $32,275 W-2 ($400 KS withholding). KAGI = $32,275; std ded = $8,240; exemption = $22,960; taxable = $1,075; KS tax = $56; KS EITC = 17% * $7,081 = $1,204 ($56 nonrefundable Line 17 + $1,148 refundable Line 22); total payments = $1,548; refund = $1,548."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1988-03-14"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.dob" = "1989-09-20"
+"us.spouse.ssn_valid_for_employment" = true
+"us.person.0.relationship" = "son"
+"us.person.0.dob" = "2016-05-01"
+"us.person.0.citizenship" = "us_citizen"
+"us.person.0.ssn_valid_for_employment" = true
+"us.person.0.has_valid_tin" = true
+"us.person.0.months_lived_with_taxpayer" = 12
+"us.person.0.gross_income" = "0.00"
+"us.person.0.taxpayer_provided_over_half_support" = true
+"us.person.1.relationship" = "daughter"
+"us.person.1.dob" = "2019-08-15"
+"us.person.1.citizenship" = "us_citizen"
+"us.person.1.ssn_valid_for_employment" = true
+"us.person.1.has_valid_tin" = true
+"us.person.1.months_lived_with_taxpayer" = 12
+"us.person.1.gross_income" = "0.00"
+"us.person.1.taxpayer_provided_over_half_support" = true
+"ks.residency" = "full_year_resident"
+"ks.estimated_payments" = "0.00"
+"ks.other_state_credit_claimed" = false
+"ks.local_tax_applicable" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "32275.00", "15" = "KS", "16" = "32275.00", "17" = "400.00" }
+
+[expected]
+"us.f1040.l27a" = "7081"
+"ks.k40.l3" = "32275"
+"ks.k40.l4" = "8240"
+"ks.k40.l5" = "22960"
+"ks.k40.l7" = "1075"
+"ks.k40.l8" = "56"
+"ks.k40.l17" = "56"
+"ks.k40.l18" = "0"
+"ks.k40.l22" = "1148"
+"ks.k40.l27" = "1548"
+"ks.k40.l43" = "1548"
+"ks.summary.agi" = "32275"
+"ks.summary.total_tax" = "0"
+"ks.summary.refund_or_owed" = "1548"

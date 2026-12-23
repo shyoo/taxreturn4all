@@ -1,0 +1,100 @@
+# West Virginia parameters for tax year 2025 (returns filed in 2026).
+#
+# Every group carries `source`: citations into documents registered in
+# research/sources/wv-2025.toml (cache them with `cargo xtask fetch-sources`).
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("4.82" = 4.82%).
+# Filing-status keys: single | mfj | mfs | hoh | qss.
+
+[regime]
+source = "wv-tax.i_it140.2025 (Form IT-140, p. 1, 17, 19); wv-tax.tax_rate_schedules.2025 p. 35; W. Va. Code § 11-21-4h"
+regime = "progressive"
+filing_required = true
+
+[tax_brackets]
+source = "wv-tax.tax_rate_schedules.2025 p. 35 (2025 Tax Rate Schedules I and II); wv-tax.i_it140.2025 p. 35; W. Va. Code § 11-21-4h"
+note = "Reflects TY2025 2% statutory rate reduction (effective Jan. 1, 2025): Rate Schedule I applies to Single, HOH, MFJ, and Surviving Spouse (QSS); Rate Schedule II applies to MFS (thresholds halved)."
+single = [
+    { over = "0", rate = "2.22" },
+    { over = "10000", rate = "2.96" },
+    { over = "25000", rate = "3.33" },
+    { over = "40000", rate = "4.44" },
+    { over = "60000", rate = "4.82" },
+]
+mfj = [
+    { over = "0", rate = "2.22" },
+    { over = "10000", rate = "2.96" },
+    { over = "25000", rate = "3.33" },
+    { over = "40000", rate = "4.44" },
+    { over = "60000", rate = "4.82" },
+]
+mfs = [
+    { over = "0", rate = "2.22" },
+    { over = "5000", rate = "2.96" },
+    { over = "12500", rate = "3.33" },
+    { over = "20000", rate = "4.44" },
+    { over = "30000", rate = "4.82" },
+]
+hoh = [
+    { over = "0", rate = "2.22" },
+    { over = "10000", rate = "2.96" },
+    { over = "25000", rate = "3.33" },
+    { over = "40000", rate = "4.44" },
+    { over = "60000", rate = "4.82" },
+]
+qss = [
+    { over = "0", rate = "2.22" },
+    { over = "10000", rate = "2.96" },
+    { over = "25000", rate = "3.33" },
+    { over = "40000", rate = "4.44" },
+    { over = "60000", rate = "4.82" },
+]
+
+[exemptions]
+source = "wv-tax.i_it140.2025 p. 1, 24 (Exemptions / Line 6); W. Va. Code § 11-21-16"
+note = "$2,000 per exemption (taxpayer if not dependent, spouse if MFJ and not dependent, each qualifying dependent, surviving spouse within 2 years). If total exemptions Box (e) is zero (taxpayer claimed as dependent), Line 6 is $500."
+per_exemption = "2000"
+zero_exemption_amount = "500"
+
+[social_security]
+source = "wv-tax.i_it140.2025 p. 15, 26 (Important Information / Schedule M Line 34); wv-tax.sch_m.2025 Line 34; W. Va. Code § 11-21-12"
+note = "For TY2025, 100% of federally taxable Social Security benefits is subtracted when FAGI <= $50,000 (Single, HOH, QSS, MFS) or <= $100,000 (MFJ); 65% is subtracted when FAGI exceeds those thresholds."
+fagi_threshold_single = "50000"
+fagi_threshold_mfj = "100000"
+fagi_threshold_mfs = "50000"
+fagi_threshold_hoh = "50000"
+fagi_threshold_qss = "50000"
+below_threshold_subtraction_rate = "100"
+above_threshold_subtraction_rate = "65"
+
+[retirement_and_senior]
+source = "wv-tax.i_it140.2025 p. 26, 27-28 (Schedule M Lines 33, 47, 48); wv-tax.sch_m.2025 Lines 33, 47, 48; W. Va. Code § 11-21-12"
+note = "Line 33: WV TRS/PERS + federal retirement (4 U.S.C. § 111) capped at $2,000 per spouse. Line 47: Age 65+ (born on or before 1960-12-31) or disabled deduction up to $8,000 per eligible spouse, reduced dollar-for-dollar by Schedule M Lines 29-34."
+other_retirement_cap_per_spouse = "2000"
+senior_or_disability_cap_per_spouse = "8000"
+senior_born_on_or_before = "1960-12-31"
+surviving_spouse_cap = "8000"
+
+[low_income_earned_income_exclusion]
+source = "wv-tax.i_it140.2025 p. 24, 29 (Form IT-140 Line 5 / Low-Income Earned Income Exclusion Worksheet); W. Va. Code § 11-21-12"
+note = "Allowed when FAGI <= $10,000 ($5,000 MFS); exclusion equals min(FAGI, earned_income, max_exclusion)."
+single_fagi_cap = "10000"
+mfj_fagi_cap = "10000"
+mfs_fagi_cap = "5000"
+hoh_fagi_cap = "10000"
+qss_fagi_cap = "10000"
+single_max_exclusion = "10000"
+mfj_max_exclusion = "10000"
+mfs_max_exclusion = "5000"
+hoh_max_exclusion = "10000"
+qss_max_exclusion = "10000"
+
+[family_tax_credit]
+source = "wv-tax.ftc1.2025 (Schedule FTC-1); wv-tax.i_it140.2025 p. 12 (2025 Family Tax Credit Tables 1 & 2); W. Va. Code § 11-21-22"
+note = "Nonrefundable credit for filers with >= 1 exemption and zero federal AMT. Table 1 (Single/HOH/QSS/MFJ) starts at 100% up to poverty guideline and drops 10% per $300 band; Table 2 (MFS) uses half thresholds and $150 bands."
+table1_base_1 = "15650"
+table1_base_step = "5500"
+table1_band_width = "300"
+table2_base_1 = "7825"
+table2_base_step = "2750"
+table2_band_width = "150"
+max_family_size = 8

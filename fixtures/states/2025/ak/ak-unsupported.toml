@@ -1,0 +1,29 @@
+[meta]
+id = "ak-unsupported"
+tax_year = 2025
+jurisdictions = ["us", "ak"]
+provenance = "synthetic"
+source = "AS 43.20.011(e); AS 43.20.012(a)(1); research/specs/2025/ak/resident.md"
+notes = "Boundary trigger scenario asserting ak.unsupported.corporate_income_tax. Alaska levies corporate net income tax under AS 43.20.011(e) but not individual income tax; ak.scope emits an Unsupported diagnostic for ak.unsupported.corporate_income_tax while individual summary lines remain $0."
+expected_unsupported = ["ak.unsupported.corporate_income_tax"]
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1988-09-20"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ak.residency" = "full_year_resident"
+"ak.unsupported.corporate_income_tax" = true
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "2" = "6000.00", "15" = "AK", "16" = "60000.00", "17" = "0.00" }
+
+[expected]
+"us.f1040.l11a" = "60000"
+"us.f1040.l11b" = "60000"
+"ak.summary.agi" = "60000"
+"ak.summary.total_tax" = "0"
+"ak.summary.refund_or_owed" = "0"

@@ -1,0 +1,38 @@
+[meta]
+id = "la-nonresident-mixed-w2"
+tax_year = 2026
+jurisdictions = ["us", "la"]
+provenance = "synthetic"
+source = "LA Form IT-540B (2025) baseline; RIB 26-019 (2026); La. R.S. 47:32; research/specs/2026/la/phase2.md"
+notes = "Phase 2 Worked Example 2: Single LA nonresident with $40,000 LA W-2 ($900 LA withheld) and $60,000 TX W-2. Full $12,838 standard deduction applies on IT-540B Line 10 -> taxable $27,162 -> 3% tax $815 -> refund $85."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1988-06-20"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"la.residency" = "nonresident"
+"la.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "40000.00", "15" = "LA", "16" = "40000.00", "17" = "900.00" }
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "15" = "TX", "16" = "60000.00", "17" = "0.00" }
+
+[expected]
+"la.it540b.l7" = "100000"
+"la.it540b.l8" = "40000"
+"la.it540.l7" = "40000"
+"la.it540.l8" = "12838"
+"la.it540.l10" = "27162"
+"la.it540.l11" = "815"
+"la.it540.l27" = "900"
+"la.summary.agi" = "40000"
+"la.summary.total_tax" = "815"
+"la.summary.refund_or_owed" = "85"

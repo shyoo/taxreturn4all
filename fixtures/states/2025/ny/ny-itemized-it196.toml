@@ -1,0 +1,65 @@
+[meta]
+id = "ny-itemized-it196"
+tax_year = 2025
+jurisdictions = ["us", "ny"]
+provenance = "synthetic"
+source = "nys.blank.it196.2025; nys.it196i.2025 pp.1-21; nys.it201i.2025 pp.11, 34"
+notes = "MFJ full-year NY residents (Westchester County) with $180,000 combined W-2 wages ($9,500 NY withholding) electing Form IT-196 itemized deductions. IT-196 tentative itemized $49,500 minus $9,500 NYS/local income tax = $40,000 allowed NY itemized deduction (exceeding $16,050 MFJ standard deduction). NYAGI $180,000; TI $140,000; Worksheet 1 tax 5.5% = $7,700 -> $1,800 refund."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1982-07-19"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.taxpayer.can_be_claimed_as_dependent" = false
+"us.spouse.dob" = "1983-10-08"
+"us.spouse.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ny.filing_status" = "mfj"
+"ny.residency" = "full_year_resident"
+"ny.county" = "Westchester"
+"ny.school_district.name" = "White Plains City School District"
+"ny.school_district.code" = "698"
+"ny.deduction_choice" = "itemized"
+"ny.foreign_financial_account" = false
+"ny.nyc.living_quarters" = false
+"ny.yonkers.living_quarters" = false
+"ny.sales_use_tax" = "0.00"
+"ny.it196.l5.tax_type" = "income_tax"
+"ny.it196.l5" = "9500.00"
+"ny.it196.l6" = "18000.00"
+"ny.it196.l10" = "16000.00"
+"ny.it196.l16" = "6000.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "100000.00", "2" = "9000.00", "15" = "NY", "16" = "100000.00", "17" = "5000.00" }
+
+[[documents]]
+kind = "w2"
+owner = "spouse"
+boxes = { "1" = "80000.00", "2" = "7200.00", "15" = "NY", "16" = "80000.00", "17" = "4500.00" }
+
+[expected]
+"us.f1040.l11a" = "180000"
+"ny.it196.l9" = "27500"
+"ny.it196.l15" = "16000"
+"ny.it196.l19" = "6000"
+"ny.it196.l40" = "49500"
+"ny.it196.l41" = "9500"
+"ny.it196.l42" = "40000"
+"ny.it196.l49" = "40000"
+"ny.it201.l19" = "180000"
+"ny.it201.l33" = "180000"
+"ny.it201.l34" = "40000"
+"ny.it201.l35" = "140000"
+"ny.it201.l37" = "140000"
+"ny.it201.l39" = "7700"
+"ny.it201.l46" = "7700"
+"ny.it201.l62" = "7700"
+"ny.it201.l72" = "9500"
+"ny.it201.l76" = "9500"
+"ny.it201.l77" = "1800"
+"ny.it201.l78" = "1800"
+"ny.it201.l80" = "0"

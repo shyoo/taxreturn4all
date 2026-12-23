@@ -1,0 +1,37 @@
+[meta]
+id = "mo-nonresident-sub-half-pct"
+tax_year = 2026
+jurisdictions = ["us", "mo"]
+provenance = "synthetic"
+source = "modor.monri.2025; modor.mo1040es.2026; research/specs/2026/mo/phase2.md"
+notes = "Phase 2 Worked Example 3: Single MO nonresident with $250,000 TX W-2 and $1,000 MO W-2 (1,000 / 251,000 = 0.003984 < 0.5%). Tests Missouri exact-percentage rule below 0.5% instead of rounding to 0%: L29Y $234,900, L30Y $10,860, L32Y 0.003984, L33Y / total tax $43."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1985-07-22"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"mo.residency" = "nonresident"
+"mo.other_state_credit_claimed" = false
+"mo.local_tax_applicable" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "250000.00", "15" = "TX", "16" = "250000.00", "17" = "0.00" }
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "1000.00", "15" = "MO", "16" = "1000.00", "17" = "0.00" }
+
+[expected]
+"us.f1040.l11b" = "251000"
+"mo.f1040.l6" = "251000"
+"mo.f1040.l29y" = "234900"
+"mo.f1040.l30y" = "10860"
+"mo.monri.l1y" = "1000"
+"mo.f1040.l33y" = "43"
+"mo.summary.agi" = "251000"
+"mo.summary.total_tax" = "43"

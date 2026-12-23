@@ -1,0 +1,443 @@
+form = "d40"
+jurisdiction = "dc"
+year = 2025
+source = "dc-otr.d40_fillable.2025"
+pdf = "research/cache/dc-otr.d40_fillable.2025.pdf"
+sequence = "0"
+complete = false
+
+# ---------------------------------------------------------------------------
+# Page 1 — Identity, Address & Income
+# ---------------------------------------------------------------------------
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "TAX ID_NUM_1"
+kind = "ssn"
+page = 1
+rect = [68.9795, 676.846, 201.321, 693.944]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.dob"
+field = "Primary_DOB"
+kind = "date"
+page = 1
+rect = [204.741, 677.126, 322.622, 694.223]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn"
+field = "TAX ID NUMBER_2"
+kind = "ssn"
+page = 1
+rect = [325.703, 676.865, 458.684, 693.985]
+pii = true
+
+[[fields]]
+id = "id.spouse.dob"
+field = "Spouse_DOB"
+kind = "date"
+page = 1
+rect = [461.472, 676.739, 580.668, 693.838]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.first"
+field = "fIRST_NAME"
+kind = "text"
+page = 1
+rect = [68.859, 648.15, 251.798, 667.209]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.middle"
+field = "MI"
+kind = "text"
+page = 1
+rect = [255.228, 648.145, 271.242, 665.994]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.last"
+field = "LAST_NAME"
+kind = "text"
+page = 1
+rect = [278.508, 647.155, 534.342, 666.215]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.first"
+field = "SPOUSE_FIRST_NAME"
+kind = "text"
+page = 1
+rect = [68.7517, 620.006, 251.691, 639.065]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.middle"
+field = "SPOUSE_MI"
+kind = "text"
+page = 1
+rect = [255.104, 620.222, 272.427, 636.96]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.last"
+field = "SPOUSE_LAST_NAME"
+kind = "text"
+page = 1
+rect = [278.85, 620.222, 535.338, 638.057]
+pii = true
+
+[[fields]]
+id = "id.address.street"
+field = "ADDRESS_1"
+kind = "text"
+page = 1
+rect = [67.4638, 591.577, 522.152, 610.637]
+pii = true
+
+[[fields]]
+id = "id.address.apartment"
+field = "ADDRESS_2"
+kind = "text"
+page = 1
+rect = [68.1403, 568.835, 522.17, 587.895]
+pii = true
+
+[[fields]]
+id = "id.address.city"
+field = "CITY_1"
+kind = "text"
+page = 1
+rect = [66.0951, 539.98, 369.376, 558.761]
+pii = true
+
+[[fields]]
+id = "id.address.state"
+field = "STATE_1"
+kind = "text"
+page = 1
+rect = [377.737, 538.999, 409.961, 558.058]
+pii = true
+
+[[fields]]
+id = "id.address.zip"
+field = "ZIP_1"
+kind = "text"
+page = 1
+rect = [419.252, 539.829, 496.238, 558.888]
+pii = true
+
+[[fields]]
+id = "dc.d40.l4"
+field = "HFED_ADJ_GORSS"
+kind = "money-dollars"
+page = 1
+rect = [426.855, 102.75, 572.941, 118.574]
+pii = false
+
+# ---------------------------------------------------------------------------
+# Page 2 — AGI, Deductions, Tax & Credits
+# ---------------------------------------------------------------------------
+
+[[fields]]
+id = "id.taxpayer.name.last.page2"
+field = "LAST_NAME"
+kind = "text"
+page = 2
+rect = [99.7151, 741.598, 323.042, 760.658]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page2"
+field = "TAX ID_NUM_1"
+kind = "ssn"
+page = 2
+rect = [99.4631, 723.875, 323.947, 740.101]
+pii = true
+
+[[fields]]
+id = "dc.d40.l5"
+field = "FRANTAXDED"
+kind = "money-dollars"
+page = 2
+rect = [432.229, 679.122, 575.452, 695.603]
+pii = false
+
+[[fields]]
+id = "dc.d40.l6"
+field = "Other ADD from Sch I, Cal A"
+kind = "money-dollars"
+page = 2
+rect = [432.926, 661.415, 576.177, 677.116]
+pii = false
+
+[[fields]]
+id = "dc.d40.l7"
+field = "ADD-FEDAGI"
+kind = "money-dollars"
+page = 2
+rect = [433.179, 642.686, 576.657, 658.51]
+pii = false
+
+[[fields]]
+id = "dc.d40.l8"
+field = "INCNON_RESI"
+kind = "money-dollars"
+page = 2
+rect = [431.506, 608.536, 575.899, 623.857]
+pii = false
+
+[[fields]]
+id = "dc.d40.l9"
+field = "TAXABLE_RCO"
+kind = "money-dollars"
+page = 2
+rect = [431.553, 591.018, 575.673, 606.844]
+pii = false
+
+[[fields]]
+id = "dc.d40.l10"
+field = "TAXABLE_SOC"
+kind = "money-dollars"
+page = 2
+rect = [431.999, 571.594, 575.684, 588.077]
+pii = false
+
+[[fields]]
+id = "dc.d40.l11"
+field = "TAX_CO_FID"
+kind = "money-dollars"
+page = 2
+rect = [431.299, 552.438, 574.762, 567.629]
+pii = false
+
+[[fields]]
+id = "dc.d40.l12"
+field = "SURV_BNEFT"
+kind = "money-dollars"
+page = 2
+rect = [432.166, 534.995, 576.064, 550.822]
+pii = false
+
+[[fields]]
+id = "dc.d40.l13"
+field = "UI_BNEFT"
+kind = "money-dollars"
+page = 2
+rect = [431.293, 514.995, 576.064, 530.822]
+pii = false
+
+[[fields]]
+id = "dc.d40.l14"
+field = "OTH_FROM_B"
+kind = "money-dollars"
+page = 2
+rect = [432.004, 496.805, 576.109, 511.983]
+pii = false
+
+[[fields]]
+id = "dc.d40.l15"
+field = "SUB_L_8_14"
+kind = "money-dollars"
+page = 2
+rect = [431.482, 479.219, 574.734, 495.699]
+pii = false
+
+[[fields]]
+id = "dc.d40.l16"
+field = "ADJUSTED_GROSS_INCOME"
+kind = "money-dollars"
+page = 2
+rect = [431.959, 459.176, 575.517, 474.976]
+pii = false
+
+[[fields]]
+id = "dc.d40.l18"
+field = "DED_AMT"
+kind = "money-dollars"
+page = 2
+rect = [438.323, 407.473, 574.684, 423.298]
+pii = false
+
+[[fields]]
+id = "dc.d40.l19"
+field = "DC TAXABLE INCOME"
+kind = "money-dollars"
+page = 2
+rect = [437.975, 387.221, 574.067, 402.267]
+pii = false
+
+[[fields]]
+id = "dc.d40.l20"
+field = "D40_Line 20"
+kind = "money-dollars"
+page = 2
+rect = [437.73, 362.027, 574.091, 377.852]
+pii = false
+
+[[fields]]
+id = "dc.d40.l21"
+field = "Child Care Exp"
+kind = "money-dollars"
+page = 2
+rect = [437.109, 335.952, 574.117, 352.423]
+pii = false
+
+[[fields]]
+id = "dc.d40.l22"
+field = "NONREFCR"
+kind = "money-dollars"
+page = 2
+rect = [438.052, 305.69, 575.06, 320.54]
+pii = false
+
+[[fields]]
+id = "dc.d40.l23"
+field = "TOTAL_NR_CREDIT"
+kind = "money-dollars"
+page = 2
+rect = [438.357, 287.938, 574.728, 304.704]
+pii = false
+
+[[fields]]
+id = "dc.d40.l24"
+field = "D40_Line_24"
+kind = "money-dollars"
+page = 2
+rect = [437.988, 272.243, 575.007, 286.798]
+pii = false
+
+[[fields]]
+id = "dc.d40.l25"
+field = "DC HSR"
+kind = "money-dollars"
+page = 2
+rect = [438.357, 254.938, 574.728, 271.704]
+pii = false
+
+[[fields]]
+id = "dc.d40.l26"
+field = "D40_Line_26"
+kind = "money-dollars"
+page = 2
+rect = [437.988, 239.243, 575.007, 253.798]
+pii = false
+
+[[fields]]
+id = "dc.d40.l27d"
+field = "D40_Line_26d"
+kind = "money-dollars"
+page = 2
+rect = [437.344, 171.395, 574.352, 187.866]
+pii = false
+
+[[fields]]
+id = "dc.d40.l27e"
+field = "D40_Line_26e"
+kind = "money-dollars"
+page = 2
+rect = [438.344, 152.874, 575.352, 169.345]
+pii = false
+
+# ---------------------------------------------------------------------------
+# Page 3 — Payments, Refund & Balance Due
+# ---------------------------------------------------------------------------
+
+[[fields]]
+id = "id.taxpayer.name.last.page3"
+field = "LAST_NAME"
+kind = "text"
+page = 3
+rect = [107.751, 740.926, 331.078, 758.677]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page3"
+field = "TAX ID_NUM_1"
+kind = "ssn"
+page = 3
+rect = [108.601, 722.463, 331.974, 739.125]
+pii = true
+
+[[fields]]
+id = "dc.d40.l30"
+field = "TOTALCR"
+kind = "money-dollars"
+page = 3
+rect = [445.318, 679.333, 581.679, 693.855]
+pii = false
+
+[[fields]]
+id = "dc.d40.l31"
+field = "DC_TAX_WITHHELD"
+kind = "money-dollars"
+page = 3
+rect = [445.318, 660.219, 581.679, 674.75]
+pii = false
+
+[[fields]]
+id = "dc.d40.l32"
+field = "EST_PMT"
+kind = "money-dollars"
+page = 3
+rect = [445.318, 642.106, 581.679, 657.292]
+pii = false
+
+[[fields]]
+id = "dc.d40.l33"
+field = "EXTEN"
+kind = "money-dollars"
+page = 3
+rect = [446.209, 624.569, 581.679, 639.124]
+pii = false
+
+[[fields]]
+id = "dc.d40.l36"
+field = "TOTAL_PAYMENT"
+kind = "money-dollars"
+page = 3
+rect = [445.617, 571.642, 581.988, 585.182]
+pii = false
+
+[[fields]]
+id = "dc.d40.l37"
+field = "TAX_DUE"
+kind = "money-dollars"
+page = 3
+rect = [445.551, 554.727, 581.988, 568.256]
+pii = false
+
+[[fields]]
+id = "dc.d40.l38"
+field = "OVERPAYMENT"
+kind = "money-dollars"
+page = 3
+rect = [445.88, 536.476, 581.988, 550.384]
+pii = false
+
+[[fields]]
+id = "dc.d40.l39"
+field = "EST_TAX"
+kind = "money-dollars"
+page = 3
+rect = [445.838, 519.387, 582.149, 533.245]
+pii = false
+
+[[fields]]
+id = "dc.d40.l42"
+field = "TOTAL AMOUNT DUE"
+kind = "money-dollars"
+page = 3
+rect = [445.807, 468.589, 582.375, 482.458]
+pii = false
+
+[[fields]]
+id = "dc.d40.l43"
+field = "NET_REFUND"
+kind = "money-dollars"
+page = 3
+rect = [446.058, 451.632, 582.495, 465.836]
+pii = false

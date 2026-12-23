@@ -1,0 +1,46 @@
+[meta]
+id = "federal-f8863-llc"
+tax_year = 2025
+jurisdictions = ["us"]
+provenance = "synthetic"
+source = "Form 8863 (2025) pp.1-2; i8863 (2025) pp.1-9; Pub 970 (2025) pp.27-32"
+notes = "Single taxpayer claiming Lifetime Learning Credit (LLC) for graduate courses. W-2 box 1 wages = 60,000. QEE paid = 5,000 with credit_choice = 'llc'. Part III line 30 = 0; line 31 = 5,000. Part II line 10 = 5,000; line 11 = 5,000; line 12 = 1,000 (20% of 5,000). MAGI 60,000 is below 80,000 phaseout start; line 17 phaseout ratio = 1.000. Line 18 allowable LLC = 1,000. Credit limit line 19 = 1,000 -> Schedule 3 line 3 = 1,000 -> Form 1040 line 20 = 1,000. Refundable AOTC line 8 = 0 -> Form 1040 line 29 = 0."
+
+[facts]
+"us.edu.filer_not_claimed_confirmed" = true
+"us.edu.residency_confirmed" = true
+"us.edu.filer_tin_confirmed" = true
+"us.edu.student.0.eligible_person_confirmed" = true
+"us.edu.student.0.tin_by_due_date_confirmed" = true
+"us.edu.student.0.institution_eligible_confirmed" = true
+"us.edu.student.0.form_1098t_requirement_confirmed" = true
+"us.edu.student.0.aotc_ein_confirmed" = true
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1992-03-14"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.actc.opt_out" = true
+"us.edu.student.0.qee_paid_2025" = "5000.00"
+"us.edu.student.0.credit_choice" = "llc"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "60000.00" }
+
+[expected]
+"us.f1040.l1z" = "60000"
+"us.f1040.l11a" = "60000"
+"us.f1040.l11b" = "60000"
+"us.f8863.0.aqee" = "5000"
+"us.f8863.0.l30" = "0"
+"us.f8863.0.l31" = "5000"
+"us.f8863.l10" = "5000"
+"us.f8863.l11" = "5000"
+"us.f8863.l12" = "1000"
+"us.f8863.l18" = "1000"
+"us.f8863.l19" = "1000"
+"us.sch3.l3" = "1000"
+"us.f1040.l20" = "1000"
+"us.f1040.l29" = "0"

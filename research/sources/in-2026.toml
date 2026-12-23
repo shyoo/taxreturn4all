@@ -1,0 +1,55 @@
+# Indiana Department of Revenue sources, tax year 2026.
+
+[[source]]
+id = "in-dor.dn01.2026"
+title = "Indiana DOR Departmental Notice #1: How to Compute Withholding for State and County Income Tax (R47 / 10-26)"
+publisher = "IN-DOR"
+url = "https://www.in.gov/dor/files/dn01.pdf"
+revision = "2026-10"
+retrieved = "2026-11-26"
+sha256 = "5eb64923aaa1b0f21c105dd64ab318fef290b232864109cd571d7bb9375b5315"
+notes = "Official Indiana DOR Departmental Notice #1 (effective Oct. 1, 2026) confirming the 2.95% state individual income tax rate for 2026 and county income tax rates."
+
+[[source]]
+id = "in-dor.es40.2026"
+title = "2026 Indiana Form ES-40 Estimated Tax Payment Voucher and Instructions (R26 / 9-25)"
+publisher = "IN-DOR"
+url = "https://forms.in.gov/Download.aspx?id=16906"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "adcebef24b498b0f62ee1fdd340a798f3a43bf129d192fce3559d6cb7104e350"
+format = "pdf"
+notes = "Official TY2026 Indiana Form ES-40 worksheet multiplying estimated taxable income by 0.0295 (2.95%)."
+
+[[source]]
+id = "in-dor.ib128.2026"
+title = "Indiana DOR Income Tax Information Bulletin #128: Deductions for Qualified Tips, Qualified Overtime Compensation, and Qualified Passenger Vehicle Loan Interest"
+publisher = "IN-DOR"
+url = "https://www.in.gov/dA/9bd4adadb4/ib128.pdf?language_id=1"
+revision = "2026-06"
+retrieved = "2026-11-26"
+sha256 = "95cba39520d9c433d39a62ef87a7dd5b39a4de6ffca9ad197e798051a03f4cf1"
+format = "pdf"
+notes = "Official June 2026 IN DOR Information Bulletin #128 detailing TY2026-only deductions under IC 6-3-2-31, IC 6-3-2-32, and IC 6-3-2-33, and confirming the 2.95% rate in Example #11."
+
+[[source]]
+id = "in-dor.ind-deductions.2026"
+title = "Indiana DOR Individual Income Tax Deductions Guidance (2026)"
+publisher = "IN-DOR"
+url = "https://www.in.gov/dor/i-am-a/individual/deductions/"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "5728b878efb5f9971f5d5872cc76b8848dbd4d0d786d224e42a7affd44c104c8"
+format = "html"
+notes = "Official IN DOR guidance confirming TY2026 deductions for qualified tips, overtime compensation, and passenger vehicle loan interest."
+
+[[source]]
+id = "in-dor.rates-fees.2026"
+title = "Indiana DOR Tax Rates, Fees, and Penalties (Individual Income Tax)"
+publisher = "IN-DOR"
+url = "https://www.in.gov/dor/resources/tax-rates-and-reports/rates-fees-and-penalties/"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "628d4f96797054d67eda521aa83ea5ce4fa04f367cf2ef2be21544073d27fdcd"
+format = "html"
+notes = "Official IN DOR tax rates page listing Indiana individual adjusted gross income tax rates by tax year."

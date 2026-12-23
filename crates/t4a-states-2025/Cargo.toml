@@ -1,0 +1,26 @@
+[package]
+name = "t4a-states-2025"
+version = "0.1.0"
+description = "Tax year 2025 modules for US states, DC, and Puerto Rico"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+serde.workspace = true
+t4a-graph = { path = "../t4a-graph" }
+t4a-model = { path = "../t4a-model" }
+t4a-money = { path = "../t4a-money" }
+t4a-state = { path = "../t4a-state" }
+t4a-states-common = { path = "../t4a-states-common" }
+toml.workspace = true
+
+[dev-dependencies]
+t4a-fed-2025 = { path = "../t4a-fed-2025" }
+
+[lints]
+workspace = true
+
+[lib]
+doctest = false

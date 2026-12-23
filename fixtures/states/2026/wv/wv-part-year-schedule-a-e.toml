@@ -1,0 +1,57 @@
+[meta]
+id = "wv-part-year-schedule-a-e"
+tax_year = 2026
+jurisdictions = ["us", "wv"]
+provenance = "synthetic"
+source = "wv-tax.sch_a.2025; wv-tax.sch_e.2025; wv-tax.sb392-rate-cut.2026; research/specs/2026/wv/phase2.md"
+notes = "Single part-year WV resident with $40,000 WV W-2, $30,000 NY W-2 earned while a WV resident ($2,000 NY tax paid), and $30,000 TX W-2 after moving (FAGI = $100,000). Schedule A l26 = $70,000 (ratio 0.7000) -> apportioned IT-140 Line 8 = $2,584; Schedule E credit = $1,107 -> net WV tax $1,477."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1986-11-05"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"wv.residency" = "part_year_resident"
+"wv.sch_a.wv_wages" = "70000.00"
+"wv.other_state_credit_claimed" = true
+"wv.ostc.other_state" = "NY"
+"wv.ostc.qualifying_income" = "30000.00"
+"wv.ostc.tax_paid" = "2000.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "40000.00", "15" = "WV", "16" = "40000.00", "17" = "1500.00" }
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "30000.00", "15" = "NY", "16" = "30000.00", "17" = "2000.00" }
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "30000.00", "15" = "TX", "16" = "30000.00" }
+
+[expected]
+"us.f1040.l11b" = "100000"
+"wv.f_it140.l4" = "100000"
+"wv.f_it140.l6" = "2000"
+"wv.f_it140.l7" = "98000"
+"wv.sch_a.l24" = "70000"
+"wv.sch_a.l26" = "70000"
+"wv.sch_a.part1.l1" = "3691"
+"wv.sch_a.part1.l4" = "2584"
+"wv.f_it140.l8" = "2584"
+"wv.sch_e.l3" = "30000"
+"wv.sch_e.l4" = "70000"
+"wv.sch_e.l5" = "1107"
+"wv.sch_e.l6" = "40000"
+"wv.sch_e.l7" = "1107"
+"wv.sch_e.l8" = "1477"
+"wv.sch_e.l10" = "1107"
+"wv.f_it140.l9" = "1107"
+"wv.f_it140.l10" = "1477"
+"wv.summary.total_tax" = "1477"
+"wv.summary.refund_or_owed" = "23"

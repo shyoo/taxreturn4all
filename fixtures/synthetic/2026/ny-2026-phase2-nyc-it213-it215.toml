@@ -1,0 +1,51 @@
+[meta]
+id = "ny-2026-phase2-nyc-it213-it215"
+tax_year = 2026
+jurisdictions = ["us", "ny"]
+provenance = "synthetic"
+source = "research/specs/2026/ny/it201-phase2.md Example 3; nys.escc.2026; nys.eitc-params.2026; nys.eic.2026"
+notes = "MFJ NYC full-year resident $28,000 W-2 with 2 children (age 2 and age 10): Form IT-213 $1,500 ($1,000 under age 4 + $500 ages 4-16), Form IT-215 NYS EIC (30% federal EIC minus Worksheet B-capped household credit), and NYC EIC (15% at $28,000 NYAGI)."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1992-02-14"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.dob" = "1993-08-22"
+"us.spouse.ssn_valid_for_employment" = true
+"us.person.0.relationship" = "daughter"
+"us.person.0.dob" = "2024-05-10"
+"us.person.0.citizenship" = "us_citizen"
+"us.person.0.ssn_valid_for_employment" = true
+"us.person.0.has_valid_tin" = true
+"us.person.0.months_lived_with_taxpayer" = 12
+"us.person.0.taxpayer_provided_over_half_support" = true
+"us.person.1.relationship" = "son"
+"us.person.1.dob" = "2016-03-15"
+"us.person.1.citizenship" = "us_citizen"
+"us.person.1.ssn_valid_for_employment" = true
+"us.person.1.has_valid_tin" = true
+"us.person.1.months_lived_with_taxpayer" = 12
+"us.person.1.taxpayer_provided_over_half_support" = true
+"ny.residency" = "full_year_resident"
+"ny.deduction_choice" = "standard"
+"ny.sales_use_tax" = "0"
+"ny.nyc.full_year_resident" = true
+"ny.it213.child.0.age_dec31" = 2
+"ny.it213.child.1.age_dec31" = 10
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "28000.00", "2" = "0.00", "15" = "NY", "16" = "28000.00", "17" = "600.00" }
+
+[expected]
+"us.f1040.l11b" = "28000"
+"us.f1040.l27a" = "7316"
+"ny.it201.l33" = "28000"
+"ny.it201.l39" = "466"
+"ny.it201.l40" = "45"
+"ny.it201.l63" = "1500"
+"ny.it215.l12" = "2195"
+"ny.it201.l65" = "2150"
+"ny.it201.l70" = "1097"

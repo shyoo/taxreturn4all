@@ -1,0 +1,66 @@
+[meta]
+id = "ne-part-year-schedule3-eitc"
+tax_year = 2026
+jurisdictions = ["us", "ne"]
+provenance = "synthetic"
+source = "nedor.f1040n.2026; nedor.schs.2026 p.4 Schedule III; nedor.taxcalc.2026; research/specs/2026/ne/phase2.md"
+notes = "Phase 2 Worked Example 3: MFJ + 2 qualifying children (4 exemptions), part-year NE resident with $15,000 NE W-2 ($300 NE WH) + $30,000 IA W-2, FAGI = $45,000, Fed EIC = $4,401. Sch III L4 = 0.33333, L6a = $872, L7 = $704, L8 = $168, L9 = $56, L11 = $440, L12 = $147 -> L44 = $147, L54 = $447, refund = $391."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1988-06-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.dob" = "1990-02-20"
+"us.spouse.ssn_valid_for_employment" = true
+"us.person.0.relationship" = "son"
+"us.person.0.dob" = "2017-04-01"
+"us.person.0.citizenship" = "us_citizen"
+"us.person.0.ssn_valid_for_employment" = true
+"us.person.0.has_valid_tin" = true
+"us.person.0.months_lived_with_taxpayer" = 12
+"us.person.0.gross_income" = "0.00"
+"us.person.0.taxpayer_provided_over_half_support" = true
+"us.person.1.relationship" = "daughter"
+"us.person.1.dob" = "2020-09-10"
+"us.person.1.citizenship" = "us_citizen"
+"us.person.1.ssn_valid_for_employment" = true
+"us.person.1.has_valid_tin" = true
+"us.person.1.months_lived_with_taxpayer" = 12
+"us.person.1.gross_income" = "0.00"
+"us.person.1.taxpayer_provided_over_half_support" = true
+"ne.residency" = "part_year_resident"
+"ne.estimated_payments" = "0.00"
+"ne.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "15000.00", "15" = "NE", "16" = "15000.00", "17" = "300.00" }
+
+[[documents]]
+kind = "w2"
+owner = "spouse"
+boxes = { "1" = "30000.00", "15" = "IA", "16" = "30000.00", "17" = "0.00" }
+
+[expected]
+"us.f1040.l27a" = "4401"
+"ne.f1040n.l4" = "4"
+"ne.f1040n.l14" = "27300"
+"ne.sch3.l1" = "15000"
+"ne.sch3.l3" = "15000"
+"ne.sch3.l6a" = "872"
+"ne.sch3.l7" = "704"
+"ne.sch3.l8" = "168"
+"ne.sch3.l9" = "56"
+"ne.sch3.l11" = "440"
+"ne.sch3.l12" = "147"
+"ne.f1040n.l15" = "56"
+"ne.f1040n.l18" = "0"
+"ne.f1040n.l35" = "56"
+"ne.f1040n.l44" = "147"
+"ne.f1040n.l54" = "447"
+"ne.f1040n.l64" = "391"
+"ne.summary.agi" = "45000"
+"ne.summary.total_tax" = "56"
+"ne.summary.refund_or_owed" = "391"

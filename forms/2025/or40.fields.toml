@@ -1,0 +1,580 @@
+form = "or40"
+jurisdiction = "or"
+year = 2025
+source = "or-dor.or40.2025"
+pdf = "research/cache/or-dor.or40.2025.pdf"
+sequence = "0"
+complete = false
+
+[[fields]]
+id = "id.taxpayer.name.first"
+field = "or-40-p1-11"
+kind = "text"
+page = 1
+rect = [37.0036, 481.727, 266.255, 498.227]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.middle"
+field = "or-40-p1-12"
+kind = "text"
+page = 1
+rect = [289.078, 482.166, 302.196, 499.012]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.dob"
+field = "or-40-p1-13"
+kind = "date"
+page = 1
+rect = [331.395, 481.119, 475.476, 499.274]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.last"
+field = "or-40-p1-14"
+kind = "text"
+page = 1
+rect = [36.4651, 445.77, 496.786, 462.27]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "or-40-p1-15"
+kind = "ssn"
+page = 1
+rect = [37.1031, 409.94, 195.325, 428.095]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.first"
+field = "or-40-p1-19"
+kind = "text"
+page = 1
+rect = [37.6335, 361.808, 266.885, 378.308]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.middle"
+field = "or-40-p1-20"
+kind = "text"
+page = 1
+rect = [289.708, 362.248, 302.826, 379.094]
+pii = true
+
+[[fields]]
+id = "id.spouse.dob"
+field = "or-40-p1-21"
+kind = "date"
+page = 1
+rect = [332.025, 361.2, 476.106, 379.355]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.last"
+field = "or-40-p1-22"
+kind = "text"
+page = 1
+rect = [37.095, 325.082, 497.416, 341.582]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn"
+field = "or-40-p1-23"
+kind = "ssn"
+page = 1
+rect = [37.733, 289.174, 195.955, 307.329]
+pii = true
+
+[[fields]]
+id = "id.address.street"
+field = "or-40-p1-27"
+kind = "text"
+page = 1
+rect = [37.4378, 241.657, 539.951, 258.321]
+pii = true
+
+[[fields]]
+id = "id.address.city"
+field = "or-40-p1-28"
+kind = "text"
+page = 1
+rect = [37.3467, 205.836, 352.521, 222.336]
+pii = true
+
+[[fields]]
+id = "id.address.state"
+field = "or-40-p1-29"
+kind = "text"
+page = 1
+rect = [375.799, 205.498, 402.878, 222.126]
+pii = true
+
+[[fields]]
+id = "id.address.zip"
+field = "or-40-p1-30a"
+kind = "text"
+page = 1
+rect = [425.366, 205.382, 497.747, 223.537]
+pii = true
+
+[[fields]]
+id = "or.or40.l0.filing.single"
+field = "or-40_p1_33"
+kind = "checkbox"
+page = 1
+rect = [58.594, 120.76, 70.3758, 130.36]
+pii = false
+on_value = "Choice1"
+
+[[fields]]
+id = "or.or40.l0.filing.mfj"
+field = "or-40_p1_33"
+kind = "checkbox"
+page = 1
+rect = [152.412, 120.76, 164.194, 130.796]
+pii = false
+on_value = "Choice2"
+
+[[fields]]
+id = "or.or40.l0.filing.mfs"
+field = "or-40_p1_33"
+kind = "checkbox"
+page = 1
+rect = [289.43, 120.76, 301.648, 130.796]
+pii = false
+on_value = "Choice3"
+
+[[fields]]
+id = "or.or40.l0.filing.hoh"
+field = "or-40_p1_33"
+kind = "checkbox"
+page = 1
+rect = [59.0303, 96.7599, 70.3758, 106.36]
+pii = false
+on_value = "Choice4"
+
+[[fields]]
+id = "or.or40.l0.filing.qss"
+field = "or-40_p1_33"
+kind = "checkbox"
+page = 1
+rect = [289.43, 97.1962, 301.212, 106.36]
+pii = false
+on_value = "Choice5"
+
+[[fields]]
+id = "id.taxpayer.name.last.page2"
+field = "or-40-p1-14"
+kind = "text"
+page = 2
+rect = [36.7344, 662.013, 337.979, 678.513]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page2"
+field = "or-40-p1-15"
+kind = "ssn"
+page = 2
+rect = [367.014, 661.128, 525.237, 679.283]
+pii = true
+
+[[fields]]
+id = "or.or40.l6a"
+field = "or-40-p2-1"
+kind = "text"
+page = 2
+rect = [561.774, 600.868, 576.668, 619.023]
+pii = false
+
+[[fields]]
+id = "or.or40.l6b"
+field = "or-40-p2-5"
+kind = "text"
+page = 2
+rect = [561.87, 552.976, 576.764, 571.131]
+pii = false
+
+[[fields]]
+id = "or.or40.l6c"
+field = "or-40-p2-32"
+kind = "text"
+page = 2
+rect = [548.356, 181.014, 576.668, 199.169]
+pii = false
+
+[[fields]]
+id = "or.or40.l6d"
+field = "or-40-p2-33"
+kind = "text"
+page = 2
+rect = [548.449, 144.571, 576.761, 162.726]
+pii = false
+
+[[fields]]
+id = "or.or40.l6e"
+field = "or-40-p2-34"
+kind = "text"
+page = 2
+rect = [548.099, 109.244, 576.411, 127.4]
+pii = false
+
+[[fields]]
+id = "id.taxpayer.name.last.page3"
+field = "or-40-p1-14"
+kind = "text"
+page = 3
+rect = [37.6092, 662.016, 338.854, 678.516]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page3"
+field = "or-40-p1-15"
+kind = "ssn"
+page = 3
+rect = [367.889, 661.131, 526.111, 679.286]
+pii = true
+
+[[fields]]
+id = "or.or40.l7"
+field = "or-40-p3-1"
+kind = "money-dollars"
+page = 3
+rect = [374.355, 600.436, 532.674, 618.591]
+pii = false
+
+[[fields]]
+id = "or.or40.l8"
+field = "or-40-p3-2"
+kind = "money-dollars"
+page = 3
+rect = [375.355, 564.305, 533.674, 582.46]
+pii = false
+
+[[fields]]
+id = "or.or40.l9"
+field = "or-40-p3-3"
+kind = "money-dollars"
+page = 3
+rect = [374.855, 528.436, 533.174, 546.591]
+pii = false
+
+[[fields]]
+id = "or.or40.l10"
+field = "or-40-p3-4"
+kind = "money-dollars"
+page = 3
+rect = [374.808, 493.36, 533.127, 511.515]
+pii = false
+
+[[fields]]
+id = "or.or40.l11"
+field = "or-40-p3-5"
+kind = "money-dollars"
+page = 3
+rect = [374.902, 456.789, 533.222, 474.944]
+pii = false
+
+[[fields]]
+id = "or.or40.l12"
+field = "or-40-p3-6"
+kind = "money-dollars"
+page = 3
+rect = [375.902, 420.658, 534.222, 438.813]
+pii = false
+
+[[fields]]
+id = "or.or40.l13"
+field = "or-40-p3-7"
+kind = "money-dollars"
+page = 3
+rect = [375.402, 384.789, 533.722, 402.945]
+pii = false
+
+[[fields]]
+id = "or.or40.l14"
+field = "or-40-p3-8"
+kind = "money-dollars"
+page = 3
+rect = [375.676, 347.616, 533.995, 365.771]
+pii = false
+
+[[fields]]
+id = "or.or40.l15"
+field = "or-40-p3-9"
+kind = "money-dollars"
+page = 3
+rect = [375.176, 312.221, 533.495, 330.376]
+pii = false
+
+[[fields]]
+id = "or.or40.l16"
+field = "or-40-p3-10"
+kind = "money-dollars"
+page = 3
+rect = [375.129, 264.093, 533.448, 282.249]
+pii = false
+
+[[fields]]
+id = "or.or40.l17"
+field = "or-40-p3-11"
+kind = "money-dollars"
+page = 3
+rect = [375.223, 228.523, 533.542, 246.678]
+pii = false
+
+[[fields]]
+id = "or.or40.l18"
+field = "or-40-p3-16"
+kind = "money-dollars"
+page = 3
+rect = [374.868, 132.157, 533.187, 150.313]
+pii = false
+
+[[fields]]
+id = "or.or40.l19"
+field = "or-40-p3-17"
+kind = "money-dollars"
+page = 3
+rect = [374.962, 96.5872, 533.281, 114.742]
+pii = false
+
+[[fields]]
+id = "id.taxpayer.name.last.page4"
+field = "or-40-p1-14"
+kind = "text"
+page = 4
+rect = [37.5154, 661.675, 338.76, 678.175]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page4"
+field = "or-40-p1-15"
+kind = "ssn"
+page = 4
+rect = [367.795, 660.79, 526.018, 678.945]
+pii = true
+
+[[fields]]
+id = "or.or40.l20"
+field = "or-40-p4-1"
+kind = "money-dollars"
+page = 4
+rect = [375.461, 601.285, 533.78, 619.44]
+pii = false
+
+[[fields]]
+id = "or.or40.l21"
+field = "or-40-p4-4"
+kind = "money-dollars"
+page = 4
+rect = [376.203, 516.741, 534.522, 534.896]
+pii = false
+
+[[fields]]
+id = "or.or40.l22"
+field = "or-40-p4-5"
+kind = "money-dollars"
+page = 4
+rect = [375.204, 480.501, 533.523, 498.657]
+pii = false
+
+[[fields]]
+id = "or.or40.l23"
+field = "or-40-p4-6"
+kind = "money-dollars"
+page = 4
+rect = [375.299, 444.44, 533.618, 462.595]
+pii = false
+
+[[fields]]
+id = "or.or40.l24"
+field = "or-40-p4-7"
+kind = "money-dollars"
+page = 4
+rect = [376.299, 409.178, 534.618, 427.333]
+pii = false
+
+[[fields]]
+id = "or.or40.l25"
+field = "or-40-p4-8"
+kind = "money-dollars"
+page = 4
+rect = [375.799, 360.403, 534.118, 378.558]
+pii = false
+
+[[fields]]
+id = "or.or40.l26"
+field = "or-40-p4-9"
+kind = "money-dollars"
+page = 4
+rect = [376.072, 323.754, 534.391, 341.909]
+pii = false
+
+[[fields]]
+id = "or.or40.l27"
+field = "or-40-p4-10"
+kind = "money-dollars"
+page = 4
+rect = [375.572, 287.886, 533.891, 306.041]
+pii = false
+
+[[fields]]
+id = "or.or40.l28"
+field = "or-40-p4-11"
+kind = "money-dollars"
+page = 4
+rect = [375.46, 252.495, 533.779, 270.65]
+pii = false
+
+[[fields]]
+id = "or.or40.l29"
+field = "or-40-p4-12"
+kind = "money-dollars"
+page = 4
+rect = [374.96, 216.626, 533.279, 234.781]
+pii = false
+
+[[fields]]
+id = "or.or40.l30"
+field = "or-40-p4-13"
+kind = "money-dollars"
+page = 4
+rect = [375.234, 179.977, 533.553, 198.132]
+pii = false
+
+[[fields]]
+id = "or.or40.l31"
+field = "or-40-p4-14"
+kind = "money-dollars"
+page = 4
+rect = [374.734, 144.108, 533.053, 162.263]
+pii = false
+
+[[fields]]
+id = "id.taxpayer.name.last.page5"
+field = "or-40-p1-14"
+kind = "text"
+page = 5
+rect = [36.5515, 661.334, 337.796, 677.834]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page5"
+field = "or-40-p1-15"
+kind = "ssn"
+page = 5
+rect = [366.831, 660.449, 525.054, 678.604]
+pii = true
+
+[[fields]]
+id = "or.or40.l32"
+field = "or-40-p5-1"
+kind = "money-dollars"
+page = 5
+rect = [375.88, 600.625, 534.199, 618.78]
+pii = false
+
+[[fields]]
+id = "or.or40.l33"
+field = "or-40-p5-2"
+kind = "money-dollars"
+page = 5
+rect = [375.38, 552.956, 533.699, 571.111]
+pii = false
+
+[[fields]]
+id = "or.or40.l34"
+field = "or-40-p5-3"
+kind = "money-dollars"
+page = 5
+rect = [375.653, 516.307, 533.972, 534.462]
+pii = false
+
+[[fields]]
+id = "or.or40.l35"
+field = "or-40-p5-4"
+kind = "money-dollars"
+page = 5
+rect = [375.153, 468.438, 533.472, 486.593]
+pii = false
+
+[[fields]]
+id = "or.or40.l37"
+field = "or-40-p5-6"
+kind = "money-dollars"
+page = 5
+rect = [375.065, 397.503, 533.384, 415.658]
+pii = false
+
+[[fields]]
+id = "or.or40.l38"
+field = "or-40-p5-7"
+kind = "money-dollars"
+page = 5
+rect = [375.722, 359.796, 534.041, 377.951]
+pii = false
+
+[[fields]]
+id = "or.or40.l39"
+field = "or-40-p5-8"
+kind = "money-dollars"
+page = 5
+rect = [374.315, 324.606, 532.634, 342.761]
+pii = false
+
+[[fields]]
+id = "or.or40.l40"
+field = "or-40-p5-9"
+kind = "money-dollars"
+page = 5
+rect = [374.678, 288.562, 532.997, 306.718]
+pii = false
+
+[[fields]]
+id = "or.or40.l41"
+field = "or-40-p5-10"
+kind = "money-dollars"
+page = 5
+rect = [374.261, 240.487, 532.58, 258.642]
+pii = false
+
+[[fields]]
+id = "or.or40.l42"
+field = "or-40-p5-11"
+kind = "money-dollars"
+page = 5
+rect = [374.624, 204.662, 532.943, 222.817]
+pii = false
+
+[[fields]]
+id = "or.or40.l46"
+field = "or-40-p6-1b"
+kind = "money-dollars"
+page = 6
+rect = [374.806, 565.318, 533.125, 583.473]
+pii = false
+
+[[fields]]
+id = "or.or40.l47"
+field = "or-40-p6-2"
+kind = "money-dollars"
+page = 6
+rect = [374.306, 529.449, 532.625, 547.604]
+pii = false
+
+[[fields]]
+id = "or.or40.l53"
+field = "or-40-p6-10"
+kind = "money-dollars"
+page = 6
+rect = [375.775, 288.825, 534.094, 306.98]
+pii = false
+
+[[fields]]
+id = "or.or40.l55b"
+field = "or-40-p6-17"
+kind = "money-dollars"
+page = 6
+rect = [375.723, 96.2692, 534.042, 114.424]
+pii = false

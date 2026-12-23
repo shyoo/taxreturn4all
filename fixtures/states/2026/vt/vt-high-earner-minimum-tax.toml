@@ -1,0 +1,47 @@
+[meta]
+id = "vt-high-earner-minimum-tax"
+tax_year = 2026
+jurisdictions = ["us", "vt"]
+provenance = "synthetic"
+source = "vt-leg.vsa32-5822.2026 (32 V.S.A. § 5822(a)(6)); vt-tax.in114-instr.2026 p.2; vt-tax.in111-instr.2025 p.7 Line 8"
+notes = "High-earner Single full-year VT resident with $70,000 W-2 ($2,500 VT wh) and $130,000 Railroad Retirement pension (100% exempt on Schedule IN-112 Line 14; Federal AGI = $200,000). VT AGI = $70,000; VT TI = $70,000 - $7,850 - $5,400 = $56,750 -> bracket tax = $1,700 + ($56,750 - $50,750) * 6.60% = $2,096. Because Federal AGI ($200,000) > $150,000 and U.S. obligations interest = $0, the 3% Minimum Tax floors Line 8 at 3% * $200,000 = $6,000; balance due = $3,500."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1964-02-14"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"vt.residency" = "full_year_resident"
+"vt.other_state_credit_claimed" = false
+"vt.railroad_retirement" = "130000.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "70000.00", "2" = "9000.00", "15" = "VT", "16" = "70000.00", "17" = "2500.00" }
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "130000.00", "2a" = "130000.00", "7" = "7" }
+
+[expected]
+"us.f1040.l11b" = "200000"
+"vt.in111.l1" = "200000"
+"vt.in112.l14" = "130000"
+"vt.in112.l20" = "-130000"
+"vt.in111.l2" = "-130000"
+"vt.in111.l3" = "70000"
+"vt.in111.l4" = "7850"
+"vt.in111.l5e" = "5400"
+"vt.in111.l7" = "56750"
+"vt.in111.l8" = "6000"
+"vt.in111.l25" = "6000"
+"vt.in111.l26a" = "2500"
+"vt.in111.l30" = "3500"
+"vt.in111.l32" = "3500"
+"vt.summary.agi" = "70000"
+"vt.summary.taxable_income" = "56750"
+"vt.summary.total_tax" = "6000"
+"vt.summary.refund_or_owed" = "-3500"

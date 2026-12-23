@@ -1,0 +1,43 @@
+[meta]
+id = "de-nonresident-mixed-w2"
+tax_year = 2026
+jurisdictions = ["us", "de"]
+provenance = "synthetic"
+source = "dedor.pitnon.2025; dedor.ipitnon.2025; research/specs/2026/de/phase2.md"
+notes = "Phase 2 Worked Example 2: Single age 35 nonresident with $60,000 PA W-2 and $40,000 DE W-2 ($1,800 DE wh). l30a = $40,000, l38 = $100,000, l42 = $96,750, tentative tax = $5,369, ratio = 0.4000 -> prorated tax l43 = $2,148, prorated personal credit l44a = $44, net tax l48 = $2,104, balance due l55 = $304."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1991-06-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"de.residency" = "nonresident"
+"de.combined_separate_elected" = false
+"de.other_state_credit_claimed" = false
+"de.local_tax_applicable" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "15" = "PA", "16" = "60000.00", "17" = "1842.00" }
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "40000.00", "15" = "DE", "16" = "40000.00", "17" = "1800.00" }
+
+[expected]
+"de.pitnon.l30a" = "40000"
+"de.pitnon.l38" = "100000"
+"de.pitnon.l42" = "96750"
+"de.pitnon.l43.tentative_tax" = "5369"
+"de.pitnon.l43" = "2148"
+"de.pitnon.l44a" = "44"
+"de.pitnon.l47" = "44"
+"de.pitnon.l48" = "2104"
+"de.pitnon.l49" = "1800"
+"de.pitnon.l55" = "304"
+"de.summary.agi" = "40000"
+"de.summary.total_tax" = "2104"
+"de.summary.refund_or_owed" = "-304"

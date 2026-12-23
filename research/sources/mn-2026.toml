@@ -1,0 +1,271 @@
+# Minnesota individual income tax sources, tax year 2026.
+
+[[source]]
+id = "mn-dor.inflation-adj.2026"
+title = "Minnesota Income Tax 2026 — Inflation Adjusted Amounts"
+publisher = "MN-DOR"
+url = "https://www.revenue.state.mn.us/sites/default/files/2025-12/inflation-adjusted-amounts-2026.pdf"
+revision = "2025-12-01"
+retrieved = "2026-11-26"
+sha256 = "db216e8d9c0db86bb381cd4fbe3e338b933eae66e833e9dbe57b27c483557b8b"
+notes = "Official MN-DOR December 1, 2025 announcement of TY2026 statutory inflation-adjusted brackets, standard deduction, phaseouts, dependent exemptions, Social Security subtraction, and Child/Working Family Credits under Minn. Stat. § 270C.22."
+
+[[source]]
+id = "mn-dor.rates.2026"
+title = "Minnesota Income Tax Rates and Brackets"
+publisher = "MN-DOR"
+url = "https://www.revenue.state.mn.us/minnesota-income-tax-rates-and-brackets"
+format = "html"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "c138b899876fe638adcd81db403cefda112e15c6e56f3e4d47179835187cee27"
+notes = "MN-DOR individual income tax rates and brackets landing page linking TY2026 inflation-adjusted brackets."
+
+[[source]]
+id = "mn-dor.it-alg.2026"
+title = "2026 Individual Income Tax Brackets, Standard Deduction, Exemption Amounts, and Tax Calculation"
+publisher = "MN-DOR"
+url = "https://www.revenue.state.mn.us/sites/default/files/2026-10/it-algorithm-26.pdf"
+revision = "2026-10"
+retrieved = "2026-11-26"
+sha256 = "bc5ef2c228a36fccdce3f68332cc9856d32fb6de47c1898dfa151fe720b63720"
+notes = "Official MN-DOR TY2026 software developer income tax calculation algorithm, tax table cutoff ($90,000), midpoint tax table rounding, and exact tax rate schedule base taxes."
+
+[[source]]
+id = "mn-dor.form-changes.2026"
+title = "2026 Tax Form Changes Summary (November 20, 2026)"
+publisher = "MN-DOR"
+url = "https://www.revenue.state.mn.us/sites/default/files/2026-11/2026-tax-form-changes-summary-11-20-26.pdf"
+revision = "2026-11-20"
+retrieved = "2026-11-26"
+sha256 = "7760ce14bbff25733192a7c15af33fd7d39a938109e4a1f510513b02b01251a9"
+notes = "Official MN-DOR summary of 2026 form and schedule line changes enacted by 2026 Minnesota Session Laws, chapter 128."
+
+[[source]]
+id = "mn-dor.tax-law-changes.2026"
+title = "2026 Tax Law Changes — Individual Income Tax"
+publisher = "MN-DOR"
+url = "https://www.revenue.state.mn.us/tax-law-changes"
+format = "html"
+revision = "2026-08-20"
+retrieved = "2026-11-26"
+sha256 = "77549203b3789331f47d0dbc31a68cb5190761922bb69fece3adbaf2ae6f95f3"
+notes = "MN-DOR summary of 2026 legislative changes affecting TY2026 individual income tax, IRC conformity, charitable contribution 1% floor, and Schedule M1M additions/subtractions."
+
+[[source]]
+id = "mn-dor.m1.2026"
+title = "2026 Form M1, Individual Income Tax (Final Draft 10/1/26)"
+publisher = "MN-DOR"
+url = "https://www.revenue.state.mn.us/sites/default/files/2026-10/m1-26.pdf"
+revision = "2026-10-01"
+retrieved = "2026-11-26"
+sha256 = "9dfdf8729409028ae0c9d60b532d3196f099b6f59c4b8e3d702e128e87f961e4"
+notes = "Official MN-DOR 2026 Form M1 final draft."
+
+[[source]]
+id = "mn-dor.m1-inst.2026"
+title = "2026 M1, Individual Income Tax Instructions"
+publisher = "MN-DOR"
+url = "https://www.revenue.state.mn.us/sites/default/files/2026-11/m1-inst-26_2.pdf"
+revision = "2026-11"
+retrieved = "2026-11-26"
+sha256 = "00ca8eced1d640cd8363b4ab717d3555179cc8409997f8c1272e95eadccf878e"
+notes = "Official MN-DOR 2026 Form M1 instruction booklet (What's New, standard deduction table/worksheets A & B, dependent exemption worksheet, Tax Table < $90,000, Tax Rate Schedules >= $90,000)."
+
+[[source]]
+id = "mn-dor.m1m.2026"
+title = "2026 Schedule M1M, Income Additions and Subtractions (Final Draft 11/20/26)"
+publisher = "MN-DOR"
+url = "https://www.revenue.state.mn.us/sites/default/files/2026-11/m1m-26.pdf"
+revision = "2026-11-20"
+retrieved = "2026-11-26"
+sha256 = "3a44cf5bd584f1a13d3985b387d75ca184192505ae1989a0dc652afac5253f86"
+notes = "Official 2026 Schedule M1M final draft (renumbered lines: Total additions l12, Charitable subtraction l13, Social Security l14, U.S. bond interest l16, Total subtractions l43)."
+
+[[source]]
+id = "mn-dor.m1dqc.2026"
+title = "2026 Schedule M1DQC, Dependents and Qualifying Children (Final Draft 10/1/26)"
+publisher = "MN-DOR"
+url = "https://www.revenue.state.mn.us/sites/default/files/2026-10/m1dqc-26.pdf"
+revision = "2026-10-01"
+retrieved = "2026-11-26"
+sha256 = "7613c1f0e433006f3c4c588529da5179064885938e9f5dc24e988d57deefcbd3"
+notes = "Official 2026 Schedule M1DQC final draft for dependent exemptions, qualifying children (<18), and qualifying older children."
+
+[[source]]
+id = "mn-dor.m1cwfc.2026"
+title = "2026 Schedule M1CWFC, Minnesota Child and Working Family Credits (Final Draft 10/1/26)"
+publisher = "MN-DOR"
+url = "https://www.revenue.state.mn.us/sites/default/files/2026-10/m1cwfc-26.pdf"
+revision = "2026-10-01"
+retrieved = "2026-11-26"
+sha256 = "4150d104de1afd79dca34c9aaf5d3a1d7169c5bc3e76d706206e5e51a9e1f9c1"
+notes = "Official 2026 Schedule M1CWFC final draft ($1,800 CTC, 4% of $9,690 WFC, $1,020/$2,330/$2,770 older-child tiers, $38,770/$32,680 phaseouts, $12,200 investment income threshold)."
+
+[[source]]
+id = "mn-dor.niit.2026"
+title = "2026 Schedule NIIT, Net Investment Income Tax (Final Draft 10/1/26)"
+publisher = "MN-DOR"
+url = "https://www.revenue.state.mn.us/sites/default/files/2026-10/niit-26.pdf"
+revision = "2026-10-01"
+retrieved = "2026-11-26"
+sha256 = "4ea2f762de788a2c4395663c09f9627e668cb1c8429c997171f47ccf8604814c"
+notes = "Official 2026 Schedule NIIT final draft for Minnesota 1% Net Investment Income Tax over $1,000,000."
+
+[[source]]
+id = "mn-dor.m1c.2026"
+title = "2026 Schedule M1C, Other Nonrefundable Credits"
+publisher = "MN-DOR"
+url = "https://www.revenue.state.mn.us/sites/default/files/2026-10/m1c-26.pdf"
+revision = "2026-10"
+retrieved = "2026-11-26"
+sha256 = "05613480d648de19b4f4988fe54df07a01bd3344afdbb73e520ae758dd5ffdfa"
+notes = "Official 2026 Schedule M1C for nonrefundable credits."
+
+[[source]]
+id = "mn-dor.m1sa.2026"
+title = "2026 Schedule M1SA, Minnesota Itemized Deductions"
+publisher = "MN-DOR"
+url = "https://www.revenue.state.mn.us/sites/default/files/2026-11/m1sa-26.pdf"
+revision = "2026-11"
+retrieved = "2026-11-26"
+sha256 = "0d9fb370adb710d846cad1d589dad1da899bea5e02662101b678e8e96d815d0b"
+notes = "Official 2026 Schedule M1SA for Minnesota itemized deductions (out-of-scope boundary in Tier 1)."
+
+[[source]]
+id = "mn-dor.m1nr.2026"
+title = "2026 Schedule M1NR, Nonresidents/Part-Year Residents"
+publisher = "MN-DOR"
+url = "https://www.revenue.state.mn.us/sites/default/files/2026-11/m1nr-26.pdf"
+revision = "2026-11"
+retrieved = "2026-11-26"
+sha256 = "5adecf1c2e3f597806c420a58424fb111137001b800f90c85834c33ef7f1799e"
+notes = "Official 2026 Schedule M1NR for nonresidents and part-year residents (out-of-scope boundary in Tier 1)."
+
+[[source]]
+id = "mn-dor.m1cr.2026"
+title = "2026 Schedule M1CR, Credit for Income Tax Paid to Another State"
+publisher = "MN-DOR"
+url = "https://www.revenue.state.mn.us/sites/default/files/2026-10/m1cr-26.pdf"
+revision = "2026-10"
+retrieved = "2026-11-26"
+sha256 = "c3cafb2cb0d0dbfb69adc3ee0a0ebf6ca5115755e569e1c31948ff42de4d9373"
+notes = "Official 2026 Schedule M1CR (out-of-scope boundary in Tier 1)."
+
+[[source]]
+id = "mn-dor.m1w.2026"
+title = "2026 Schedule M1W, Minnesota Income Tax Withheld"
+publisher = "MN-DOR"
+url = "https://www.revenue.state.mn.us/sites/default/files/2026-10/m1w-26.pdf"
+revision = "2026-10"
+retrieved = "2026-11-26"
+sha256 = "2421b3a27271e6ae44f1530e8170a0035669915dddef1437709c02ab2c7a8c19"
+notes = "Official 2026 Schedule M1W for Minnesota income tax withheld."
+
+[[source]]
+id = "mn-dor.m1nc.2026"
+title = "2026 Schedule M1NC, Federal Adjustments (Final Draft 11/20/26)"
+publisher = "MN-DOR"
+url = "https://www.revenue.state.mn.us/sites/default/files/2026-11/m1nc-26.pdf"
+revision = "2026-11-20"
+retrieved = "2026-11-26"
+sha256 = "1eabf9b2ff809fe6c7d235a79056314cdfc4c133c5f4f086e98b90d253b7d24d"
+notes = "Official 2026 Schedule M1NC final draft for federal adjustments enacted after May 27, 2026."
+
+[[source]]
+id = "mn-dor.m1ref.2026"
+title = "2026 Schedule M1REF, Refundable Credits"
+publisher = "MN-DOR"
+url = "https://www.revenue.state.mn.us/sites/default/files/2026-10/m1ref-26.pdf"
+revision = "2026-10"
+retrieved = "2026-11-26"
+sha256 = "e39dd126a8a13707207814bdac64a6b3ff7984e2d530abe8d2336baa0ee0337a"
+notes = "Official 2026 Schedule M1REF for Minnesota refundable credits."
+
+[[source]]
+id = "mn-leg.stat-290-06.2026"
+title = "Minnesota Statutes Section 290.06 — Rates of Tax; Credits"
+publisher = "MN-Legislature"
+url = "https://www.revisor.mn.gov/statutes/cite/290.06"
+format = "html"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "90f21cd0ef918ac473aee1aca13ec52f5f61fb0b2d291a6a33d55984f7e3e507"
+notes = "Statutory individual income tax rate brackets and indexing."
+
+[[source]]
+id = "mn-leg.stat-290-0121.2026"
+title = "Minnesota Statutes Section 290.0121 — Dependent Exemption"
+publisher = "MN-Legislature"
+url = "https://www.revisor.mn.gov/statutes/cite/290.0121"
+format = "html"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "73efdd092e0c7efc41a736c9a5597386f3475a7222c6825ed2abea4bda4e0c95"
+notes = "Statutory dependent exemption base amount and high-income phaseout."
+
+[[source]]
+id = "mn-leg.stat-290-0123.2026"
+title = "Minnesota Statutes Section 290.0123 — Standard Deduction"
+publisher = "MN-Legislature"
+url = "https://www.revisor.mn.gov/statutes/cite/290.0123"
+format = "html"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "964bd88f0205e3d0706abfe7d8d3eb314b7def508c2d3f62c2da2cf5ac375eed"
+notes = "Statutory standard deduction, aged/blind additions, dependent standard deduction, and 3%/10%/80% limitation."
+
+[[source]]
+id = "mn-leg.stat-290-0132.2026"
+title = "Minnesota Statutes Section 290.0132 — Individuals; Subtractions from Federal Adjusted Gross Income"
+publisher = "MN-Legislature"
+url = "https://www.revisor.mn.gov/statutes/cite/290.0132"
+format = "html"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "076ad43849cd09b64b1457a07e300b5c5df10fa71529fe6c606e9fcae861f7c9"
+notes = "Statutory individual income tax subtractions including charitable subtraction (subd. 7), U.S. bond interest (subd. 2), and Social Security subtraction (subd. 26)."
+
+[[source]]
+id = "mn-leg.stat-290-033.2026"
+title = "Minnesota Statutes Section 290.033 — Net Investment Income Tax"
+publisher = "MN-Legislature"
+url = "https://www.revisor.mn.gov/statutes/cite/290.033"
+format = "html"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "f06b9d9856171138874422cb90e91285fd3c163c72b0d46f0158cc08326d2a14"
+notes = "Statutory 1% net investment income tax over $1,000,000."
+
+[[source]]
+id = "mn-leg.stat-290-0661.2026"
+title = "Minnesota Statutes Section 290.0661 — Minnesota Child Tax Credit"
+publisher = "MN-Legislature"
+url = "https://www.revisor.mn.gov/statutes/cite/290.0661"
+format = "html"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "19800ec098c255decfec40523d66b9f92e3f85aac84c5424b30fb55eeeff7c25"
+notes = "Statutory Minnesota Child Tax Credit and shared phaseout rules."
+
+[[source]]
+id = "mn-leg.stat-290-0671.2026"
+title = "Minnesota Statutes Section 290.0671 — Minnesota Working Family Credit"
+publisher = "MN-Legislature"
+url = "https://www.revisor.mn.gov/statutes/cite/290.0671"
+format = "html"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "e7eee98eda8f9385579a637c2747c88301c6dbb2e6f5b1cd84984822e1d2a08f"
+notes = "Statutory Minnesota Working Family Credit earned-income and qualifying older child amounts."
+
+[[source]]
+id = "mn-leg.ch128.2026"
+title = "2026 Minnesota Session Laws, Chapter 128 — Omnibus Tax Act"
+publisher = "MN-Legislature"
+url = "https://www.revisor.mn.gov/laws/2026/0/128"
+format = "html"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "4797ef8b7ba23ba83d772a76e54462bc860ff98361f01d649613ad78a81c271f"
+notes = "2026 Omnibus Tax Act updating IRC conformity to May 1, 2026, adding Schedule M1M decoupling items, and establishing the 1% AGI floor on charitable deductions/subtractions."

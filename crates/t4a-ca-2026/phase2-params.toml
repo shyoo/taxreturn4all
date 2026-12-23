@@ -1,0 +1,20 @@
+# California Schedule CA (540) Part II Phase-2 parameters for TY2026.
+# Kept separate from params.toml to preserve Z3 bracket table schema compatibility.
+
+[medical]
+source = "ftb.p540.2025 p.66; ftb.taxnews-2026-10.2026 (SB 711 Jan 1, 2025 conformity)"
+agi_floor_rate = "7.5"
+
+[misc]
+source = "ftb.p540.2025 p.68; ftb.sb711-final.2025 p.9 (nonconformity to TCJA § 11045)"
+agi_floor_rate = "2"
+
+[mortgage]
+source = "ftb.sb711-final.2025 p.8; ftb.p540.2025 p.66; irs.p936.2025; R&TC § 17224"
+acq_limit = "1000000"
+he_limit = "100000"
+mfs_divisor = 2
+
+[charity_phase2]
+source = "ftb.p540.2025 p.66; ftb.p1001.2025 p.24; irs.p526.2025 (Form 8283 threshold)"
+form8283 = "500"

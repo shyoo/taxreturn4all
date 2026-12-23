@@ -1,0 +1,769 @@
+form = "f1040x"
+jurisdiction = "us"
+year = 2025
+source = "irs.f1040x.2025"
+pdf = "forms/official/2025/f1040x.pdf"
+sequence = "0"
+complete = false
+
+[[fields]]
+id = "us.f1040x.l0.year"
+field = "topmostSubform[0].Page1[0].f1_01[0]"
+kind = "text"
+page = 1
+rect = [218.0, 701.968, 263.4, 713.967]
+pii = false
+
+[[fields]]
+id = "id.taxpayer.name.first"
+field = "topmostSubform[0].Page1[0].f1_03[0]"
+kind = "text"
+page = 1
+rect = [36.0, 677.967, 272.85, 691.968]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.last"
+field = "topmostSubform[0].Page1[0].f1_04[0]"
+kind = "text"
+page = 1
+rect = [274.6, 677.967, 445.65, 691.968]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "topmostSubform[0].Page1[0].f1_05[0]"
+kind = "ssn"
+page = 1
+rect = [447.4, 677.967, 576.0, 691.968]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.first"
+field = "topmostSubform[0].Page1[0].f1_06[0]"
+kind = "text"
+page = 1
+rect = [36.0, 653.966, 272.85, 667.967]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.last"
+field = "topmostSubform[0].Page1[0].f1_07[0]"
+kind = "text"
+page = 1
+rect = [274.6, 653.966, 445.65, 667.967]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn"
+field = "topmostSubform[0].Page1[0].f1_08[0]"
+kind = "ssn"
+page = 1
+rect = [447.4, 653.966, 576.0, 667.967]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.address.street"
+field = "topmostSubform[0].Page1[0].Address_ReadOrder[0].f1_09[0]"
+kind = "text"
+page = 1
+rect = [36.0, 629.968, 388.05, 643.969]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.address.apt"
+field = "topmostSubform[0].Page1[0].Address_ReadOrder[0].f1_10[0]"
+kind = "text"
+page = 1
+rect = [389.8, 629.968, 445.65, 643.969]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.address.city"
+field = "topmostSubform[0].Page1[0].Address_ReadOrder[0].f1_11[0]"
+kind = "text"
+page = 1
+rect = [36.0, 605.967, 308.85, 619.968]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.address.state"
+field = "topmostSubform[0].Page1[0].Address_ReadOrder[0].f1_12[0]"
+kind = "text"
+page = 1
+rect = [310.6, 605.967, 373.65, 619.968]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.address.zip"
+field = "topmostSubform[0].Page1[0].Address_ReadOrder[0].f1_13[0]"
+kind = "text"
+page = 1
+rect = [375.4, 605.967, 445.65, 619.968]
+pii = true
+
+[[fields]]
+id = "us.f1040x.l0.filing.single"
+field = "topmostSubform[0].Page1[0].c1_3[0]"
+kind = "checkbox"
+page = 1
+rect = [36.0, 546.219, 44.0, 554.219]
+pii = false
+on_value = "1"
+
+[[fields]]
+id = "us.f1040x.l0.filing.mfj"
+field = "topmostSubform[0].Page1[0].c1_3[1]"
+kind = "checkbox"
+page = 1
+rect = [79.2, 546.219, 87.2, 554.219]
+pii = false
+on_value = "2"
+
+[[fields]]
+id = "us.f1040x.l0.filing.mfs"
+field = "topmostSubform[0].Page1[0].c1_3[2]"
+kind = "checkbox"
+page = 1
+rect = [172.8, 546.219, 180.8, 554.219]
+pii = false
+on_value = "3"
+
+[[fields]]
+id = "us.f1040x.l0.filing.hoh"
+field = "topmostSubform[0].Page1[0].c1_3[3]"
+kind = "checkbox"
+page = 1
+rect = [309.6, 546.219, 317.6, 554.219]
+pii = false
+on_value = "4"
+
+[[fields]]
+id = "us.f1040x.l0.filing.qss"
+field = "topmostSubform[0].Page1[0].c1_3[4]"
+kind = "checkbox"
+page = 1
+rect = [432.0, 546.219, 440.0, 554.219]
+pii = false
+on_value = "5"
+
+[[fields]]
+id = "id.f1040x.qualifying.name"
+field = "topmostSubform[0].Page1[0].f1_17[0]"
+kind = "text"
+page = 1
+rect = [342.0, 515.97, 576.0, 526.969]
+pii = true
+
+[[fields]]
+id = "us.f1040x.l1.a"
+field = "topmostSubform[0].Page1[0].Table_IncomeDeductions[0].Line1[0].f1_18[0]"
+kind = "money-dollars"
+page = 1
+rect = [381.6, 443.967, 445.65, 455.968]
+pii = false
+negative = "parentheses"
+
+[[fields]]
+id = "us.f1040x.l1.b"
+field = "topmostSubform[0].Page1[0].Table_IncomeDeductions[0].Line1[0].f1_19[0]"
+kind = "money-dollars"
+page = 1
+rect = [446.4, 443.967, 510.45, 455.968]
+pii = false
+negative = "parentheses"
+
+[[fields]]
+id = "us.f1040x.l1.c"
+field = "topmostSubform[0].Page1[0].Table_IncomeDeductions[0].Line1[0].f1_20[0]"
+kind = "money-dollars"
+page = 1
+rect = [511.2, 443.967, 576.0, 455.968]
+pii = false
+negative = "parentheses"
+
+[[fields]]
+id = "us.f1040x.l2.a"
+field = "topmostSubform[0].Page1[0].Table_IncomeDeductions[0].Line2[0].f1_21[0]"
+kind = "money-dollars"
+page = 1
+rect = [381.6, 431.968, 445.65, 443.967]
+pii = false
+negative = "parentheses"
+
+[[fields]]
+id = "us.f1040x.l2.b"
+field = "topmostSubform[0].Page1[0].Table_IncomeDeductions[0].Line2[0].f1_22[0]"
+kind = "money-dollars"
+page = 1
+rect = [446.4, 431.968, 510.45, 443.967]
+pii = false
+negative = "parentheses"
+
+[[fields]]
+id = "us.f1040x.l2.c"
+field = "topmostSubform[0].Page1[0].Table_IncomeDeductions[0].Line2[0].f1_23[0]"
+kind = "money-dollars"
+page = 1
+rect = [511.2, 431.968, 576.0, 443.967]
+pii = false
+negative = "parentheses"
+
+[[fields]]
+id = "us.f1040x.l3.a"
+field = "topmostSubform[0].Page1[0].Table_IncomeDeductions[0].Line3[0].f1_24[0]"
+kind = "money-dollars"
+page = 1
+rect = [381.6, 419.969, 445.65, 431.968]
+pii = false
+negative = "parentheses"
+
+[[fields]]
+id = "us.f1040x.l3.b"
+field = "topmostSubform[0].Page1[0].Table_IncomeDeductions[0].Line3[0].f1_25[0]"
+kind = "money-dollars"
+page = 1
+rect = [446.4, 419.969, 510.45, 431.968]
+pii = false
+negative = "parentheses"
+
+[[fields]]
+id = "us.f1040x.l3.c"
+field = "topmostSubform[0].Page1[0].Table_IncomeDeductions[0].Line3[0].f1_26[0]"
+kind = "money-dollars"
+page = 1
+rect = [511.2, 419.969, 576.0, 431.968]
+pii = false
+negative = "parentheses"
+
+[[fields]]
+id = "us.f1040x.l4a.a"
+field = "topmostSubform[0].Page1[0].Table_IncomeDeductions[0].Line4a[0].f1_27[0]"
+kind = "money-dollars"
+page = 1
+rect = [381.6, 407.97, 445.65, 419.969]
+pii = false
+negative = "parentheses"
+
+[[fields]]
+id = "us.f1040x.l4a.b"
+field = "topmostSubform[0].Page1[0].Table_IncomeDeductions[0].Line4a[0].f1_28[0]"
+kind = "money-dollars"
+page = 1
+rect = [446.4, 407.97, 510.45, 419.969]
+pii = false
+negative = "parentheses"
+
+[[fields]]
+id = "us.f1040x.l4a.c"
+field = "topmostSubform[0].Page1[0].Table_IncomeDeductions[0].Line4a[0].f1_29[0]"
+kind = "money-dollars"
+page = 1
+rect = [511.2, 407.97, 576.0, 419.969]
+pii = false
+negative = "parentheses"
+
+[[fields]]
+id = "us.f1040x.l4b.a"
+field = "topmostSubform[0].Page1[0].Table_IncomeDeductions[0].Line4b[0].f1_30[0]"
+kind = "money-dollars"
+page = 1
+rect = [381.6, 383.969, 445.65, 395.97]
+pii = false
+negative = "parentheses"
+
+[[fields]]
+id = "us.f1040x.l4b.b"
+field = "topmostSubform[0].Page1[0].Table_IncomeDeductions[0].Line4b[0].f1_31[0]"
+kind = "money-dollars"
+page = 1
+rect = [446.4, 383.969, 510.45, 395.97]
+pii = false
+negative = "parentheses"
+
+[[fields]]
+id = "us.f1040x.l4b.c"
+field = "topmostSubform[0].Page1[0].Table_IncomeDeductions[0].Line4b[0].f1_32[0]"
+kind = "money-dollars"
+page = 1
+rect = [511.2, 383.969, 576.0, 395.97]
+pii = false
+negative = "parentheses"
+
+[[fields]]
+id = "us.f1040x.l5.a"
+field = "topmostSubform[0].Page1[0].Table_IncomeDeductions[0].Line5[0].f1_33[0]"
+kind = "money-dollars"
+page = 1
+rect = [381.6, 359.968, 445.65, 371.969]
+pii = false
+negative = "parentheses"
+
+[[fields]]
+id = "us.f1040x.l5.b"
+field = "topmostSubform[0].Page1[0].Table_IncomeDeductions[0].Line5[0].f1_34[0]"
+kind = "money-dollars"
+page = 1
+rect = [446.4, 359.968, 510.45, 371.969]
+pii = false
+negative = "parentheses"
+
+[[fields]]
+id = "us.f1040x.l5.c"
+field = "topmostSubform[0].Page1[0].Table_IncomeDeductions[0].Line5[0].f1_35[0]"
+kind = "money-dollars"
+page = 1
+rect = [511.2, 359.968, 576.0, 371.969]
+pii = false
+negative = "parentheses"
+
+[[fields]]
+id = "us.f1040x.l6.method"
+field = "topmostSubform[0].Page1[0].Table_TaxLiability[0].Line6[0].Tax[0].f1_36[0]"
+kind = "text"
+page = 1
+rect = [64.8, 323.968, 352.8, 335.967]
+pii = false
+
+[[fields]]
+id = "us.f1040x.l6.a"
+field = "topmostSubform[0].Page1[0].Table_TaxLiability[0].Line6[0].f1_37[0]"
+kind = "money-dollars"
+page = 1
+rect = [381.6, 323.968, 445.65, 335.969]
+pii = false
+negative = "parentheses"
+
+[[fields]]
+id = "us.f1040x.l6.b"
+field = "topmostSubform[0].Page1[0].Table_TaxLiability[0].Line6[0].f1_38[0]"
+kind = "money-dollars"
+page = 1
+rect = [446.4, 323.968, 510.45, 335.969]
+pii = false
+negative = "parentheses"
+
+[[fields]]
+id = "us.f1040x.l6.c"
+field = "topmostSubform[0].Page1[0].Table_TaxLiability[0].Line6[0].f1_39[0]"
+kind = "money-dollars"
+page = 1
+rect = [511.2, 323.968, 576.0, 335.969]
+pii = false
+negative = "parentheses"
+
+[[fields]]
+id = "us.f1040x.l7.a"
+field = "topmostSubform[0].Page1[0].Table_TaxLiability[0].Line7[0].f1_40[0]"
+kind = "money-dollars"
+page = 1
+rect = [381.6, 299.967, 445.65, 311.968]
+pii = false
+negative = "parentheses"
+
+[[fields]]
+id = "us.f1040x.l7.b"
+field = "topmostSubform[0].Page1[0].Table_TaxLiability[0].Line7[0].f1_41[0]"
+kind = "money-dollars"
+page = 1
+rect = [446.4, 299.967, 510.45, 311.968]
+pii = false
+negative = "parentheses"
+
+[[fields]]
+id = "us.f1040x.l7.c"
+field = "topmostSubform[0].Page1[0].Table_TaxLiability[0].Line7[0].f1_42[0]"
+kind = "money-dollars"
+page = 1
+rect = [511.2, 299.967, 576.0, 311.968]
+pii = false
+negative = "parentheses"
+
+[[fields]]
+id = "us.f1040x.l8.a"
+field = "topmostSubform[0].Page1[0].Table_TaxLiability[0].Line8[0].f1_43[0]"
+kind = "money-dollars"
+page = 1
+rect = [381.6, 287.968, 445.65, 299.967]
+pii = false
+negative = "parentheses"
+
+[[fields]]
+id = "us.f1040x.l8.b"
+field = "topmostSubform[0].Page1[0].Table_TaxLiability[0].Line8[0].f1_44[0]"
+kind = "money-dollars"
+page = 1
+rect = [446.4, 287.968, 510.45, 299.967]
+pii = false
+negative = "parentheses"
+
+[[fields]]
+id = "us.f1040x.l8.c"
+field = "topmostSubform[0].Page1[0].Table_TaxLiability[0].Line8[0].f1_45[0]"
+kind = "money-dollars"
+page = 1
+rect = [511.2, 287.968, 576.0, 299.967]
+pii = false
+negative = "parentheses"
+
+[[fields]]
+id = "us.f1040x.l10.a"
+field = "topmostSubform[0].Page1[0].Table_TaxLiability[0].Line10[0].f1_49[0]"
+kind = "money-dollars"
+page = 1
+rect = [381.6, 263.97, 445.65, 275.969]
+pii = false
+negative = "parentheses"
+
+[[fields]]
+id = "us.f1040x.l10.b"
+field = "topmostSubform[0].Page1[0].Table_TaxLiability[0].Line10[0].f1_50[0]"
+kind = "money-dollars"
+page = 1
+rect = [446.4, 263.97, 510.45, 275.969]
+pii = false
+negative = "parentheses"
+
+[[fields]]
+id = "us.f1040x.l10.c"
+field = "topmostSubform[0].Page1[0].Table_TaxLiability[0].Line10[0].f1_51[0]"
+kind = "money-dollars"
+page = 1
+rect = [511.2, 263.97, 576.0, 275.969]
+pii = false
+negative = "parentheses"
+
+[[fields]]
+id = "us.f1040x.l11.a"
+field = "topmostSubform[0].Page1[0].Table_TaxLiability[0].Line11[0].f1_52[0]"
+kind = "money-dollars"
+page = 1
+rect = [381.6, 251.971, 445.65, 263.97]
+pii = false
+negative = "parentheses"
+
+[[fields]]
+id = "us.f1040x.l11.b"
+field = "topmostSubform[0].Page1[0].Table_TaxLiability[0].Line11[0].f1_53[0]"
+kind = "money-dollars"
+page = 1
+rect = [446.4, 251.971, 510.45, 263.97]
+pii = false
+negative = "parentheses"
+
+[[fields]]
+id = "us.f1040x.l11.c"
+field = "topmostSubform[0].Page1[0].Table_TaxLiability[0].Line11[0].f1_54[0]"
+kind = "money-dollars"
+page = 1
+rect = [511.2, 251.971, 576.0, 263.97]
+pii = false
+negative = "parentheses"
+
+[[fields]]
+id = "us.f1040x.l12.a"
+field = "topmostSubform[0].Page1[0].Table_Payments[0].Line12[0].f1_55[0]"
+kind = "money-dollars"
+page = 1
+rect = [381.6, 215.968, 445.65, 227.969]
+pii = false
+negative = "parentheses"
+
+[[fields]]
+id = "us.f1040x.l12.b"
+field = "topmostSubform[0].Page1[0].Table_Payments[0].Line12[0].f1_56[0]"
+kind = "money-dollars"
+page = 1
+rect = [446.4, 215.968, 510.45, 227.969]
+pii = false
+negative = "parentheses"
+
+[[fields]]
+id = "us.f1040x.l12.c"
+field = "topmostSubform[0].Page1[0].Table_Payments[0].Line12[0].f1_57[0]"
+kind = "money-dollars"
+page = 1
+rect = [511.2, 215.968, 576.0, 227.969]
+pii = false
+negative = "parentheses"
+
+[[fields]]
+id = "us.f1040x.l13.a"
+field = "topmostSubform[0].Page1[0].Table_Payments[0].Line13[0].f1_58[0]"
+kind = "money-dollars"
+page = 1
+rect = [381.6, 203.969, 445.65, 215.968]
+pii = false
+negative = "parentheses"
+
+[[fields]]
+id = "us.f1040x.l13.b"
+field = "topmostSubform[0].Page1[0].Table_Payments[0].Line13[0].f1_59[0]"
+kind = "money-dollars"
+page = 1
+rect = [446.4, 203.969, 510.45, 215.968]
+pii = false
+negative = "parentheses"
+
+[[fields]]
+id = "us.f1040x.l13.c"
+field = "topmostSubform[0].Page1[0].Table_Payments[0].Line13[0].f1_60[0]"
+kind = "money-dollars"
+page = 1
+rect = [511.2, 203.969, 576.0, 215.968]
+pii = false
+negative = "parentheses"
+
+[[fields]]
+id = "us.f1040x.l14.a"
+field = "topmostSubform[0].Page1[0].Table_Payments[0].Line14[0].f1_61[0]"
+kind = "money-dollars"
+page = 1
+rect = [381.6, 191.97, 445.65, 203.969]
+pii = false
+negative = "parentheses"
+
+[[fields]]
+id = "us.f1040x.l14.b"
+field = "topmostSubform[0].Page1[0].Table_Payments[0].Line14[0].f1_62[0]"
+kind = "money-dollars"
+page = 1
+rect = [446.4, 191.97, 510.45, 203.969]
+pii = false
+negative = "parentheses"
+
+[[fields]]
+id = "us.f1040x.l14.c"
+field = "topmostSubform[0].Page1[0].Table_Payments[0].Line14[0].f1_63[0]"
+kind = "money-dollars"
+page = 1
+rect = [511.2, 191.97, 576.0, 203.969]
+pii = false
+negative = "parentheses"
+
+[[fields]]
+id = "us.f1040x.l15.sch8812"
+field = "topmostSubform[0].Page1[0].Table_Payments[0].Line15[0].Refundable[0].c1_6[0]"
+kind = "checkbox"
+page = 1
+rect = [170.2, 181.968, 178.2, 189.968]
+pii = false
+on_value = "1"
+
+[[fields]]
+id = "us.f1040x.l15.f2439"
+field = "topmostSubform[0].Page1[0].Table_Payments[0].Line15[0].Refundable[0].c1_7[0]"
+kind = "checkbox"
+page = 1
+rect = [280.8, 181.968, 288.8, 189.968]
+pii = false
+on_value = "1"
+
+[[fields]]
+id = "us.f1040x.l15.f4136"
+field = "topmostSubform[0].Page1[0].Table_Payments[0].Line15[0].Refundable[0].c1_8[0]"
+kind = "checkbox"
+page = 1
+rect = [324.0, 181.968, 332.0, 189.968]
+pii = false
+on_value = "1"
+
+[[fields]]
+id = "us.f1040x.l15.f8863"
+field = "topmostSubform[0].Page1[0].Table_Payments[0].Line15[0].Refundable[0].c1_9[0]"
+kind = "checkbox"
+page = 1
+rect = [64.8, 169.969, 72.8, 177.969]
+pii = false
+on_value = "1"
+
+[[fields]]
+id = "us.f1040x.l15.f8885"
+field = "topmostSubform[0].Page1[0].Table_Payments[0].Line15[0].Refundable[0].c1_10[0]"
+kind = "checkbox"
+page = 1
+rect = [108.0, 169.969, 116.0, 177.969]
+pii = false
+on_value = "1"
+
+[[fields]]
+id = "us.f1040x.l15.f8962"
+field = "topmostSubform[0].Page1[0].Table_Payments[0].Line15[0].Refundable[0].c1_11[0]"
+kind = "checkbox"
+page = 1
+rect = [151.2, 169.969, 159.2, 177.969]
+pii = false
+on_value = "1"
+
+[[fields]]
+id = "us.f1040x.l15.other"
+field = "topmostSubform[0].Page1[0].Table_Payments[0].Line15[0].Refundable[0].c1_12[0]"
+kind = "checkbox"
+page = 1
+rect = [201.6, 169.969, 209.6, 177.969]
+pii = false
+on_value = "1"
+
+[[fields]]
+id = "us.f1040x.l15.other_text"
+field = "topmostSubform[0].Page1[0].Table_Payments[0].Line15[0].Refundable[0].f1_64[0]"
+kind = "text"
+page = 1
+rect = [273.6, 167.969, 352.8, 179.968]
+pii = false
+
+[[fields]]
+id = "us.f1040x.l15.a"
+field = "topmostSubform[0].Page1[0].Table_Payments[0].Line15[0].f1_65[0]"
+kind = "money-dollars"
+page = 1
+rect = [381.6, 167.969, 445.65, 179.97]
+pii = false
+negative = "parentheses"
+
+[[fields]]
+id = "us.f1040x.l15.b"
+field = "topmostSubform[0].Page1[0].Table_Payments[0].Line15[0].f1_66[0]"
+kind = "money-dollars"
+page = 1
+rect = [446.4, 167.969, 510.45, 179.97]
+pii = false
+negative = "parentheses"
+
+[[fields]]
+id = "us.f1040x.l15.c"
+field = "topmostSubform[0].Page1[0].Table_Payments[0].Line15[0].f1_67[0]"
+kind = "money-dollars"
+page = 1
+rect = [511.2, 167.969, 576.0, 179.97]
+pii = false
+negative = "parentheses"
+
+[[fields]]
+id = "us.f1040x.l16"
+field = "topmostSubform[0].Page1[0].f1_68[0]"
+kind = "money-dollars"
+page = 1
+rect = [511.2, 143.968, 576.0, 155.967]
+pii = false
+
+[[fields]]
+id = "us.f1040x.l17"
+field = "topmostSubform[0].Page1[0].f1_69[0]"
+kind = "money-dollars"
+page = 1
+rect = [511.2, 131.969, 576.0, 143.968]
+pii = false
+
+[[fields]]
+id = "us.f1040x.l18"
+field = "topmostSubform[0].Page1[0].f1_70[0]"
+kind = "money-dollars"
+page = 1
+rect = [511.2, 107.968, 576.0, 119.967]
+pii = false
+
+[[fields]]
+id = "us.f1040x.l19"
+field = "topmostSubform[0].Page1[0].f1_71[0]"
+kind = "money-dollars"
+page = 1
+rect = [511.2, 95.969, 576.0, 107.968]
+pii = false
+negative = "parentheses"
+
+[[fields]]
+id = "us.f1040x.l20"
+field = "topmostSubform[0].Page1[0].f1_72[0]"
+kind = "money-dollars"
+page = 1
+rect = [511.2, 71.968, 576.0, 83.967]
+pii = false
+
+[[fields]]
+id = "us.f1040x.l21"
+field = "topmostSubform[0].Page1[0].f1_73[0]"
+kind = "money-dollars"
+page = 1
+rect = [511.2, 59.969, 576.0, 71.968]
+pii = false
+
+[[fields]]
+id = "us.f1040x.l22"
+field = "topmostSubform[0].Page1[0].f1_74[0]"
+kind = "money-dollars"
+page = 1
+rect = [511.2, 47.97, 576.0, 59.969]
+pii = false
+
+[[fields]]
+id = "us.f1040x.l23.year"
+field = "topmostSubform[0].Page1[0].f1_75[0]"
+kind = "text"
+page = 1
+rect = [297.8, 35.968, 335.4, 47.967]
+pii = false
+
+[[fields]]
+id = "us.f1040x.l23"
+field = "topmostSubform[0].Page1[0].f1_76[0]"
+kind = "money-dollars"
+page = 1
+rect = [424.8, 35.968, 488.85, 47.967]
+pii = false
+
+[[fields]]
+id = "us.f1040x.l25.a"
+field = "topmostSubform[0].Page2[0].Table_Lines24-29[0].Line25[0].f2_04[0]"
+kind = "text"
+page = 2
+rect = [381.6, 671.969, 445.65, 683.968]
+pii = false
+
+[[fields]]
+id = "us.f1040x.l25.b"
+field = "topmostSubform[0].Page2[0].Table_Lines24-29[0].Line25[0].f2_05[0]"
+kind = "text"
+page = 2
+rect = [446.4, 671.969, 510.45, 683.968]
+pii = false
+
+[[fields]]
+id = "us.f1040x.l25.c"
+field = "topmostSubform[0].Page2[0].Table_Lines24-29[0].Line25[0].f2_06[0]"
+kind = "text"
+page = 2
+rect = [511.2, 671.969, 576.0, 683.968]
+pii = false
+
+[[fields]]
+id = "us.f1040x.l27.a"
+field = "topmostSubform[0].Page2[0].Table_Lines24-29[0].Line27[0].f2_10[0]"
+kind = "text"
+page = 2
+rect = [381.6, 647.971, 445.65, 659.97]
+pii = false
+
+[[fields]]
+id = "us.f1040x.l27.b"
+field = "topmostSubform[0].Page2[0].Table_Lines24-29[0].Line27[0].f2_11[0]"
+kind = "text"
+page = 2
+rect = [446.4, 647.971, 510.45, 659.97]
+pii = false
+
+[[fields]]
+id = "us.f1040x.l27.c"
+field = "topmostSubform[0].Page2[0].Table_Lines24-29[0].Line27[0].f2_12[0]"
+kind = "text"
+page = 2
+rect = [511.2, 647.971, 576.0, 659.97]
+pii = false
+
+[[fields]]
+id = "us.f1040x.l31.explanation"
+field = "topmostSubform[0].Page2[0].f2_35[0]"
+kind = "text"
+page = 2
+rect = [64.8, 215.965, 576.0, 387.967]
+pii = false

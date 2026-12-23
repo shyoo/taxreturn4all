@@ -1,0 +1,59 @@
+[meta]
+id = "ok-investor-treasury-cg"
+tax_year = 2025
+jurisdictions = ["us", "ok"]
+provenance = "synthetic"
+source = "ok-otc.f511-pkt.2025 pp.16, 38, 45"
+notes = "Single full-year Oklahoma resident with $80,000 W-2 wages ($3,500 OK withheld), $5,000 bank interest, $4,000 U.S. Treasury interest (1099-INT box 3), and $20,000 long-term capital gain (Federal AGI = $109,000). Schedule 511-A line 1 subtracts $4,000 U.S. government interest -> OK AGI = $105,000; OK TI = $97,650; 2025 Tax Table [97,650-97,700) = $4,451; owed = $951."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1980-08-19"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.capital_sales.0.proceeds" = "50000.00"
+"us.capital_sales.0.basis" = "30000.00"
+"us.capital_sales.0.term" = "long"
+"us.capital_sales.0.records_complete" = true
+"us.capital_sales.0.wash_sale_reviewed" = true
+"ok.residency" = "full_year_resident"
+"ok.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "80000.00", "2" = "12000.00", "15" = "OK", "16" = "80000.00", "17" = "3500.00" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "5000.00" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "3" = "4000.00" }
+
+[expected]
+"us.f1040.l2b" = "9000"
+"us.schd.l15" = "20000"
+"us.f1040.l11a" = "109000"
+"us.f1040.l12e" = "15750"
+"us.f1040.l15" = "93250"
+"ok.f511.l1" = "109000"
+"ok.sch511a.l1" = "4000"
+"ok.f511.l2" = "4000"
+"ok.f511.l7" = "105000"
+"ok.f511.l10" = "6350"
+"ok.f511.l11" = "1000"
+"ok.f511.l13" = "97650"
+"ok.f511.l14a" = "4451"
+"ok.f511.l20" = "4451"
+"ok.f511.l21" = "3500"
+"ok.f511.l33" = "3500"
+"ok.f511.l39" = "951"
+"ok.summary.agi" = "105000"
+"ok.summary.taxable_income" = "97650"
+"ok.summary.total_tax" = "4451"
+"ok.summary.refund_or_owed" = "-951"

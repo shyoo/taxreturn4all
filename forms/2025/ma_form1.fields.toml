@@ -1,0 +1,671 @@
+form = "f1"
+jurisdiction = "ma"
+year = 2025
+source = "ma-dor.form1.2025"
+pdf = "research/cache/ma-dor.form1.2025.pdf"
+sequence = "0"
+complete = false
+
+[[fields]]
+id = "id.taxpayer.name.first"
+field = "taxpayer's first name"
+kind = "text"
+page = 1
+rect = [29.2137, 676.493, 178.236, 695.505]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.middle"
+field = "taxpayer's middle initial"
+kind = "text"
+page = 1
+rect = [185.815, 676.398, 199.703, 695.046]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.last"
+field = "taxpayer's last name"
+kind = "text"
+page = 1
+rect = [209.618, 676.386, 433.519, 694.707]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "taxpayer's social security number"
+kind = "ssn"
+page = 1
+rect = [441.636, 677.129, 564.415, 693.248]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.first"
+field = "Spouse's first name"
+kind = "text"
+page = 1
+rect = [28.9957, 640.778, 178.018, 659.79]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.middle"
+field = "Spouse's middle initial"
+kind = "text"
+page = 1
+rect = [185.361, 641.32, 199.248, 659.967]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.last"
+field = "spouse's last name"
+kind = "text"
+page = 1
+rect = [209.455, 640.017, 433.356, 658.338]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn"
+field = "spouse's social security number"
+kind = "ssn"
+page = 1
+rect = [442.702, 640.231, 565.481, 656.35]
+pii = true
+
+[[fields]]
+id = "id.address.street"
+field = "Mailing address (no. & street; apt./suite/postal box). If you have a foreign address, also complete line below"
+kind = "text"
+page = 1
+rect = [28.5973, 595.492, 282.305, 614.359]
+pii = true
+
+[[fields]]
+id = "id.address.city"
+field = "city or town"
+kind = "text"
+page = 1
+rect = [283.338, 595.637, 462.038, 614.359]
+pii = true
+
+[[fields]]
+id = "id.address.state"
+field = "state"
+kind = "text"
+page = 1
+rect = [462.949, 595.592, 492.168, 614.444]
+pii = true
+
+[[fields]]
+id = "id.address.zip"
+field = "zip"
+kind = "text"
+page = 1
+rect = [492.976, 595.585, 566.921, 614.633]
+pii = true
+
+[[fields]]
+id = "id.address.country"
+field = "Foreign contry (or country code)"
+kind = "text"
+page = 1
+rect = [284.069, 560.168, 462.768, 578.89]
+pii = true
+
+[[fields]]
+id = "ma.f1.l0.fed_total_income_loss"
+field = "fill in box if line a is a loss"
+kind = "checkbox"
+page = 1
+rect = [141.96, 358.96, 152.04, 376.12]
+pii = false
+on_value = "On"
+
+[[fields]]
+id = "ma.f1.l0.fed_total_income"
+field = "a Total federal income from U.S. Form 1040, line 9"
+kind = "money-dollars"
+page = 1
+rect = [157.625, 359.035, 257.221, 374.58]
+pii = false
+negative = "preprinted-parentheses"
+
+[[fields]]
+id = "ma.f1.l0.fed_agi_loss"
+field = "fill in box if line b is a loss"
+kind = "checkbox"
+page = 1
+rect = [425.716, 359.069, 435.796, 376.229]
+pii = false
+on_value = "On"
+
+[[fields]]
+id = "ma.f1.l0.fed_agi"
+field = "b Total federal income from U.S. Form 1040, line 11a"
+kind = "money-dollars"
+page = 1
+rect = [441.789, 360.325, 541.005, 375.244]
+pii = false
+negative = "preprinted-parentheses"
+
+[[fields]]
+id = "ma.f1.l1.single"
+field = "line 1 filing status"
+kind = "checkbox"
+page = 1
+rect = [42.2835, 321.383, 60.938, 331.256]
+pii = false
+on_value = "Single"
+
+[[fields]]
+id = "ma.f1.l1.mfj"
+field = "line 1 filing status"
+kind = "checkbox"
+page = 1
+rect = [42.1198, 308.093, 60.7744, 317.965]
+pii = false
+on_value = "Married filing jointly"
+
+[[fields]]
+id = "ma.f1.l1.mfs"
+field = "line 1 filing status"
+kind = "checkbox"
+page = 1
+rect = [42.538, 296.111, 61.193, 305.983]
+pii = false
+on_value = "Married filing separately"
+
+[[fields]]
+id = "ma.f1.l1.hoh"
+field = "line 1 filing status"
+kind = "checkbox"
+page = 1
+rect = [42.593, 281.928, 61.247, 291.801]
+pii = false
+on_value = "Head of household"
+
+[[fields]]
+id = "ma.f1.l2a"
+field = "line 2a Personal exemptions. Single/Married filing separately ($4,400), Head of household ($6,800), Married filing jointly ($8,800)"
+kind = "money-dollars"
+page = 1
+rect = [492.211, 252.816, 541.381, 268.098]
+pii = false
+
+[[fields]]
+id = "ma.f1.l2b.count"
+field = "line 2b. Number of dependents (do not include yourself or your spouse). Enclose Schedule DI"
+kind = "text"
+page = 1
+rect = [381.978, 232.469, 406.493, 247.751]
+pii = false
+
+[[fields]]
+id = "ma.f1.l2b"
+field = "line 2b Total. Number of dependents multiplied by $1000"
+kind = "money-dollars"
+page = 1
+rect = [479.168, 231.776, 542.766, 247.616]
+pii = false
+
+[[fields]]
+id = "ma.f1.l2c.count"
+field = "total number of over age 65 or over before 2026"
+kind = "text"
+page = 1
+rect = [393.76, 211.469, 406.64, 226.751]
+pii = false
+
+[[fields]]
+id = "ma.f1.l2c"
+field = "line 2c Total. Number of age 65 or over before 2026 multiplied by $700"
+kind = "money-dollars"
+page = 1
+rect = [491.216, 211.83, 540.802, 227.67]
+pii = false
+
+[[fields]]
+id = "ma.f1.l2d.count"
+field = "total number taking blindness exemption"
+kind = "text"
+page = 1
+rect = [393.906, 191.269, 406.785, 206.551]
+pii = false
+
+[[fields]]
+id = "ma.f1.l2d"
+field = "line 2d Total. Number of blindness exemption multiplied by $2,200"
+kind = "money-dollars"
+page = 1
+rect = [491.717, 191.539, 540.802, 207.379]
+pii = false
+
+[[fields]]
+id = "ma.f1.l2g"
+field = "line 2g. Total exemptions. Add lines 2a through 2f. Enter here and on line 18"
+kind = "money-dollars"
+page = 1
+rect = [467.246, 129.941, 540.935, 144.86]
+pii = false
+
+[[fields]]
+id = "id.taxpayer.email"
+field = "taxpayer email address"
+kind = "text"
+page = 1
+rect = [29.1418, 54.2825, 166.528, 69.7671]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.phone"
+field = "taxpayer phone number"
+kind = "text"
+page = 1
+rect = [433.543, 54.4707, 527.764, 66.7325]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.first.page2"
+field = "taxpayer's first name"
+kind = "text"
+page = 2
+rect = [29.2566, 693.823, 177.988, 712.144]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.middle.page2"
+field = "taxpayer's middle initial"
+kind = "text"
+page = 2
+rect = [179.549, 694.784, 192.855, 712.231]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.last.page2"
+field = "taxpayer's last name"
+kind = "text"
+page = 2
+rect = [193.331, 693.811, 417.577, 712.132]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page2"
+field = "taxpayer's social security number"
+kind = "ssn"
+page = 2
+rect = [443.374, 694.892, 566.371, 711.122]
+pii = true
+
+[[fields]]
+id = "ma.f1.l3"
+field = "line 3. Wages, salaries, tips and other employee compensation (from all Forms W-2)"
+kind = "money-dollars"
+page = 2
+rect = [443.782, 667.473, 541.964, 682.309]
+pii = false
+
+[[fields]]
+id = "ma.f1.l4"
+field = "line 4. Taxable pensions and annuities. Attach any Form(s) 1099-R with Massachusetts withholding. See instructions"
+kind = "money-dollars"
+page = 2
+rect = [443.418, 647.0, 541.6, 661.836]
+pii = false
+
+[[fields]]
+id = "ma.f1.l5"
+field = "line 5. Massachusetts bank interest"
+kind = "money-dollars"
+page = 2
+rect = [443.054, 626.982, 541.235, 641.818]
+pii = false
+
+[[fields]]
+id = "ma.f1.l10"
+field = "line 10. Total 5.0% income. Add lines 3 through 9. Be sure to subtract any losses in lines 6 or 7"
+kind = "money-dollars"
+page = 2
+rect = [443.344, 483.238, 541.526, 498.074]
+pii = false
+
+[[fields]]
+id = "ma.f1.l11a"
+field = "line 11a. Amount you paid to Social Security, Medicare, Railroad, U.S. or Massachusetts retirement. Not more than $2,000"
+kind = "money-dollars"
+page = 2
+rect = [492.948, 450.018, 542.118, 465.301]
+pii = false
+
+[[fields]]
+id = "ma.f1.l11b"
+field = "line 11b. Amount spouse paid to Social Security, Medicare, Railroad, U.S. or Massachusetts retirement. Not more than $2,000"
+kind = "money-dollars"
+page = 2
+rect = [493.051, 429.413, 542.221, 444.696]
+pii = false
+
+[[fields]]
+id = "ma.f1.l14a"
+field = "line 14a. Enter the total qualified rent paid in 2025 in the box"
+kind = "money-dollars"
+page = 2
+rect = [352.159, 350.962, 413.438, 366.245]
+pii = false
+
+[[fields]]
+id = "ma.f1.l14"
+field = "line 14 rental deduction. line 14a divided by 2"
+kind = "money-dollars"
+page = 2
+rect = [492.758, 351.965, 541.928, 367.248]
+pii = false
+
+[[fields]]
+id = "ma.f1.l16"
+field = "line 16. Total deductions. Add lines 11 through 15"
+kind = "money-dollars"
+page = 2
+rect = [443.127, 311.2, 541.309, 326.036]
+pii = false
+
+[[fields]]
+id = "ma.f1.l17"
+field = "line 17. 5.0% Income after deductions. Subtract line 16 from line 10. Not less than 0"
+kind = "money-dollars"
+page = 2
+rect = [443.418, 289.836, 541.6, 304.673]
+pii = false
+
+[[fields]]
+id = "ma.f1.l18"
+field = "line 18. Total exemption amount (from line 2g)"
+kind = "money-dollars"
+page = 2
+rect = [468.247, 270.14, 541.935, 285.06]
+pii = false
+
+[[fields]]
+id = "ma.f1.l19"
+field = "line 19. 5.0% Income After Exemptions. Subtract line 18 from line 17. Not less than 0. If line 17 is less than line 18, see instructions"
+kind = "money-dollars"
+page = 2
+rect = [442.821, 242.075, 541.311, 256.963]
+pii = false
+
+[[fields]]
+id = "ma.f1.l20"
+field = "line 20. Interest And Dividend Income (from Schedule B, line 38). Not less than 0. Enclose Schedule B"
+kind = "money-dollars"
+page = 2
+rect = [443.112, 221.915, 541.602, 236.803]
+pii = false
+
+[[fields]]
+id = "ma.f1.l21"
+field = "line 21. Total Taxable 5.0% Income. Add lines 19 and 20"
+kind = "money-dollars"
+page = 2
+rect = [443.203, 200.974, 541.692, 215.862]
+pii = false
+
+[[fields]]
+id = "ma.f1.l22"
+field = "line 22. Tax On 5.0% Income (from tax table). If line 21 is more than $24,000, multiply by .05"
+kind = "money-dollars"
+page = 2
+rect = [443.264, 173.211, 541.754, 188.099]
+pii = false
+
+[[fields]]
+id = "ma.f1.l23a.base"
+field = "line 23a.  8.5% Income From Schedule B (see instructions). Not less than 0. Enclose Schedule B"
+kind = "money-dollars"
+page = 2
+rect = [102.1, 135.412, 200.59, 150.3]
+pii = false
+
+[[fields]]
+id = "ma.f1.l23a"
+field = "line 23a multiplied by .085"
+kind = "money-dollars"
+page = 2
+rect = [331.536, 135.192, 430.681, 150.662]
+pii = false
+
+[[fields]]
+id = "ma.f1.l23b"
+field = "line 23b multiplied by .12"
+kind = "money-dollars"
+page = 2
+rect = [330.969, 112.734, 430.914, 127.623]
+pii = false
+
+[[fields]]
+id = "ma.f1.l23"
+field = "line 23. Total Tax On Income From Schedule B. Add lines 23a and 23b"
+kind = "money-dollars"
+page = 2
+rect = [443.12, 92.253, 541.61, 107.141]
+pii = false
+
+[[fields]]
+id = "id.taxpayer.name.first.page3"
+field = "taxpayer's first name"
+kind = "text"
+page = 3
+rect = [29.2566, 693.823, 177.552, 712.144]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.middle.page3"
+field = "taxpayer's middle initial"
+kind = "text"
+page = 3
+rect = [179.549, 694.129, 192.855, 712.231]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.last.page3"
+field = "taxpayer's last name"
+kind = "text"
+page = 3
+rect = [194.203, 693.811, 417.577, 712.132]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page3"
+field = "taxpayer's social security number"
+kind = "ssn"
+page = 3
+rect = [442.839, 693.838, 565.837, 710.068]
+pii = true
+
+[[fields]]
+id = "ma.f1.l24"
+field = "line 24. Tax On Long-Term Capital Gains (from Schedule D, line 22). Not less than 0. Enclose Schedule D"
+kind = "money-dollars"
+page = 3
+rect = [443.672, 670.305, 542.162, 685.193]
+pii = false
+
+[[fields]]
+id = "ma.f1.l28a"
+field = "line 28a. Income tax. Add lines 22 through 26"
+kind = "money-dollars"
+page = 3
+rect = [278.327, 563.934, 376.817, 578.822]
+pii = false
+
+[[fields]]
+id = "ma.f1.l28b"
+field = "line 28b. 4% Surtax (from Schedule 4% Surtax, line 7). See instructions"
+kind = "money-dollars"
+page = 3
+rect = [278.294, 541.826, 376.784, 556.714]
+pii = false
+
+[[fields]]
+id = "ma.f1.l28"
+field = "line 28. Total tax. Add lines 28a and 28b"
+kind = "money-dollars"
+page = 3
+rect = [443.136, 528.116, 541.626, 543.004]
+pii = false
+
+[[fields]]
+id = "ma.f1.l29"
+field = "line 29. Limited Income Credit (from worksheet)"
+kind = "money-dollars"
+page = 3
+rect = [443.202, 495.091, 541.693, 509.979]
+pii = false
+
+[[fields]]
+id = "ma.f1.l32"
+field = "line 32. Income Tax After Credits. Subtract total of lines 29 through 31 from line 28. Not less than 0"
+kind = "money-dollars"
+page = 3
+rect = [443.551, 433.664, 542.041, 448.552]
+pii = false
+
+[[fields]]
+id = "ma.f1.l37"
+field = "line 37. Income Tax After Credits, Contributions, Use Tax And Hc Penalty. Add lines 32 through 36"
+kind = "money-dollars"
+page = 3
+rect = [443.264, 174.011, 541.754, 188.899]
+pii = false
+
+[[fields]]
+id = "ma.f1.l38a"
+field = "Line 38a. Massachusetts income tax withheld from Form(s) W-2"
+kind = "money-dollars"
+page = 3
+rect = [336.302, 125.698, 434.792, 140.586]
+pii = false
+
+[[fields]]
+id = "ma.f1.l38b"
+field = "Line 38b. Massachusetts income tax withheld from Form(s) 1099. Enclose Schedule 62-WH. See instructions"
+kind = "money-dollars"
+page = 3
+rect = [335.887, 105.117, 434.378, 120.005]
+pii = false
+
+[[fields]]
+id = "ma.f1.l38"
+field = "Line 38. Total Massachusetts income tax withheld. Add lines 38a through 38c"
+kind = "money-dollars"
+page = 3
+rect = [443.257, 61.9136, 541.747, 76.8016]
+pii = false
+
+[[fields]]
+id = "id.taxpayer.name.first.page4"
+field = "taxpayer's first name"
+kind = "text"
+page = 4
+rect = [29.2566, 694.823, 177.552, 713.144]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.middle.page4"
+field = "taxpayer's middle initial"
+kind = "text"
+page = 4
+rect = [179.549, 695.129, 192.855, 713.231]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.last.page4"
+field = "taxpayer's last name"
+kind = "text"
+page = 4
+rect = [194.203, 694.811, 418.013, 713.132]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page4"
+field = "taxpayer's social security number"
+kind = "ssn"
+page = 4
+rect = [443.839, 694.885, 566.837, 711.115]
+pii = true
+
+[[fields]]
+id = "ma.f1.l39"
+field = "line 39. 2024 overpayment applied to your 2025 estimated tax (from 2024 Form 1, line 52 or Form 1-NR/PY, line 56.)"
+kind = "money-dollars"
+page = 4
+rect = [443.5, 668.608, 541.99, 683.496]
+pii = false
+
+[[fields]]
+id = "ma.f1.l40"
+field = "Line 40. 2025 Massachusetts estimated tax payments. Do not include line 39 amount"
+kind = "money-dollars"
+page = 4
+rect = [443.323, 647.963, 541.813, 662.851]
+pii = false
+
+[[fields]]
+id = "ma.f1.l46a"
+field = "line 46a. enter number of dependents for child and family tax credit"
+kind = "text"
+page = 4
+rect = [239.584, 490.775, 263.875, 506.047]
+pii = false
+
+[[fields]]
+id = "ma.f1.l46b"
+field = "line 46b. amount of child and family tax credit. see instructions"
+kind = "money-dollars"
+page = 4
+rect = [278.52, 490.08, 305.52, 504.96]
+pii = false
+
+[[fields]]
+id = "ma.f1.l46"
+field = "line 46. child and family tax credit. multiply line 46a by line 46b"
+kind = "money-dollars"
+page = 4
+rect = [492.772, 491.727, 541.935, 507.0]
+pii = false
+
+[[fields]]
+id = "ma.f1.l48"
+field = "line 48. Total Refundable Credits. Add lines 43 through 47"
+kind = "money-dollars"
+page = 4
+rect = [442.974, 449.33, 541.464, 464.218]
+pii = false
+
+[[fields]]
+id = "ma.f1.l51"
+field = "line 51. Total. Add lines 38 through 42 and lines 48 through 50"
+kind = "money-dollars"
+page = 4
+rect = [443.497, 388.384, 541.988, 403.272]
+pii = false
+
+[[fields]]
+id = "ma.f1.l52"
+field = "line 52. Overpayment. If line 37 is smaller than line 51, subtract line 37 from line 51. If line 37 is larger than line 51, go to line 55. If line 37 and line 51 are equal, enter 0 in line 54"
+kind = "money-dollars"
+page = 4
+rect = [443.439, 360.195, 541.93, 375.083]
+pii = false
+
+[[fields]]
+id = "ma.f1.l54"
+field = "line 54. This Is Your Refund. Subtract line 53 from line 52. Mail to: Massachusetts DOR, PO Box 7000, Boston, MA 02204"
+kind = "money-dollars"
+page = 4
+rect = [443.381, 310.988, 541.871, 326.967]
+pii = false
+
+[[fields]]
+id = "ma.f1.l55"
+field = "line 55. Tax Due. Subtract line 51 from line 37. Pay in full online at mass.gov/masstaxconnect"
+kind = "money-dollars"
+page = 4
+rect = [443.584, 248.175, 542.074, 263.063]
+pii = false

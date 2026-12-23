@@ -1,0 +1,42 @@
+# Illinois Department of Revenue sources, tax year 2026.
+
+[[source]]
+id = "il-dor.il1040es.2026"
+title = "2026 Form IL-1040-ES, Estimated Income Tax Payments for Individuals"
+publisher = "IL-DOR"
+url = "https://tax.illinois.gov/content/dam/soi/en/web/tax/forms/incometax/documents/currentyear/individual/il-1040-es.pdf"
+revision = "R-09/26"
+retrieved = "2026-11-26"
+sha256 = "da843545969048187e3a4341af10c198fae4a01431c63f03457e1da4829bb6e9"
+notes = "Official 2026 Form IL-1040-ES confirming 4.95% flat tax rate and Illinois credits/surcharges structure."
+
+[[source]]
+id = "il-dor.il700t.2026"
+title = "2026 Booklet IL-700-T, Illinois Withholding Tax Tables (Effective January 1, 2026)"
+publisher = "IL-DOR"
+url = "https://tax.illinois.gov/content/dam/soi/en/web/tax/forms/withholding/documents/currentyear/il-700-t.pdf"
+revision = "R-12/25"
+retrieved = "2026-11-26"
+sha256 = "f8f05eda8025bc8b80b7dee5fa9a69af04e2c32b3320386ace7027b5fc6d635e"
+notes = "Official 2026 Booklet IL-700-T (effective Jan. 1, 2026) confirming 4.95% tax rate and $2,925 exemption allowance."
+
+[[source]]
+id = "il-dor.pub130.2026"
+title = "Illinois Publication 130, Who is Required to Withhold Illinois Income Tax (February 2026)"
+publisher = "IL-DOR"
+url = "https://tax.illinois.gov/content/dam/soi/en/web/tax/research/publications/pubs/documents/pub-130.pdf"
+revision = "R-02/26"
+retrieved = "2026-11-26"
+sha256 = "b917e792f678c963fe804debe8064b0fc3b1a09679c36c80e085de281d1b5424"
+notes = "Official February 2026 Illinois Publication 130."
+
+[[source]]
+id = "il-dor.qa-exemption.2026"
+title = "Illinois Department of Revenue FAQ — What is the Illinois personal exemption allowance?"
+publisher = "IL-DOR"
+url = "https://tax.illinois.gov/questionsandanswers/answer.851.html"
+format = "html"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "fb47c758a54dfb0d04472e67680d45c1e933579b9e7ace98a7428c557d0b1d7f"
+notes = "Official IL DOR confirmation of TY2026 $2,925 personal/dependent exemption allowance (and dependent base-income test), $1,000 age 65+/blind exemption, and $500,000 MFJ / $250,000 other AGI cliff."

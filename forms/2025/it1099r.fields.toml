@@ -1,0 +1,103 @@
+form = "it1099r"
+jurisdiction = "ny"
+year = 2025
+source = "nys.blank.it1099r.2025"
+pdf = "research/cache/nys.blank.it1099r.2025.pdf"
+sequence = "02"
+complete = false
+
+[[fields]]
+id = "id.taxpayer.name"
+field = "Recipent's Name"
+kind = "text"
+page = 1
+rect = [36.5, 648.0, 420.0, 660.0]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "Recipient's SSN"
+kind = "ssn"
+page = 1
+rect = [440.0, 648.0, 575.5, 658.0]
+pii = true
+
+[[fields]]
+id = "id.1099-r.0.payer.name"
+field = "Payer's Name & Addr-1"
+kind = "text"
+page = 1
+rect = [36.5, 574.5, 365.5, 585.5]
+pii = true
+
+[[fields]]
+id = "id.1099-r.0.payer.ein"
+field = "Payer's FIN"
+kind = "text"
+page = 1
+rect = [36.5, 528.0, 171.5, 538.0]
+pii = true
+
+[[fields]]
+id = "ny.it1099r.0.l1"
+field = "Box 1 Dollar"
+kind = "money-dollars"
+page = 1
+rect = [36.5, 504.0, 143.5, 514.0]
+pii = false
+
+[[fields]]
+id = "ny.it1099r.0.l2a"
+field = "Box 2a Dollar"
+kind = "money-dollars"
+page = 1
+rect = [36.5, 480.0, 143.5, 490.0]
+pii = false
+
+[[fields]]
+id = "ny.it1099r.0.l14"
+field = "Box 12a Dollar"
+kind = "money-dollars"
+page = 1
+rect = [435.5, 564.0, 542.5, 574.0]
+pii = false
+
+[[fields]]
+id = "id.1099-r.1.payer.name"
+field = "Payer's Name & Addr-12"
+kind = "text"
+page = 1
+rect = [36.5, 311.0, 365.5, 322.0]
+pii = true
+
+[[fields]]
+id = "id.1099-r.1.payer.ein"
+field = "Payer's FIN2"
+kind = "text"
+page = 1
+rect = [36.5, 264.0, 171.5, 274.0]
+pii = true
+
+[[fields]]
+id = "ny.it1099r.1.l1"
+field = "Box 1 Dollar2"
+kind = "money-dollars"
+page = 1
+rect = [36.5, 240.0, 143.5, 250.0]
+pii = false
+
+[[fields]]
+id = "ny.it1099r.1.l2a"
+field = "Box 2a Dollar2"
+kind = "money-dollars"
+page = 1
+rect = [36.5, 216.0, 143.5, 226.0]
+pii = false
+
+[[fields]]
+id = "ny.it1099r.1.l14"
+field = "Box 12a Dollar2"
+kind = "money-dollars"
+page = 1
+rect = [435.5, 300.0, 542.5, 310.0]
+pii = false

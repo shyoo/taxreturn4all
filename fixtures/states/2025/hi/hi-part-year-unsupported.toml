@@ -1,0 +1,27 @@
+[meta]
+id = "hi-part-year-unsupported"
+tax_year = 2025
+jurisdictions = ["us", "hi"]
+provenance = "synthetic"
+source = "hidotax.n11ins.2025 pp.5, 11; hidotax.n15ins.2025 Form N-15 scope boundary"
+required_forms = ["hi.n11"]
+expected_unsupported = ["hi.residency"]
+notes = "Part-year Hawaii resident boundary scenario. Form N-15 part-year and nonresident income allocation is outside Tier 1 Form N-11 full-year resident scope, so hi.scope must emit an Unsupported diagnostic on hi.residency."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1991-09-01"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"hi.residency" = "part_year_resident"
+"hi.estimated_payments" = "0.00"
+"hi.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "55000.00", "15" = "HI", "16" = "30000.00", "17" = "1500.00" }
+
+[expected]
+"us.f1040.l11a" = "55000"

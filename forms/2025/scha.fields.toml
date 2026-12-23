@@ -1,0 +1,274 @@
+form = "scha"
+jurisdiction = "us"
+year = 2025
+source = "irs.blank.f1040sa.2025"
+pdf = "forms/official/2025/f1040sa.pdf"
+sequence = "7"
+complete = true
+
+[[fields]]
+id = "id.taxpayer.name"
+field = "form1[0].Page1[0].f1_1[0]"
+kind = "text"
+page = 1
+rect = [36.0, 684.0, 474.45, 698.001]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "form1[0].Page1[0].f1_2[0]"
+kind = "ssn"
+page = 1
+rect = [475.2, 684.0, 576.0, 698.001]
+pii = true
+
+[[fields]]
+id = "us.scha.l1"
+field = "form1[0].Page1[0].f1_3[0]"
+kind = "money-dollars"
+page = 1
+rect = [410.4, 660.002, 481.65, 672.001]
+pii = false
+
+[[fields]]
+id = "us.scha.l2"
+field = "form1[0].Page1[0].Line2_ReadOrder[0].f1_4[0]"
+kind = "money-dollars"
+page = 1
+rect = [316.8, 636.001, 388.05, 648.0]
+pii = false
+
+[[fields]]
+id = "us.scha.l3"
+field = "form1[0].Page1[0].f1_5[0]"
+kind = "money-dollars"
+page = 1
+rect = [410.4, 624.002, 481.65, 636.001]
+pii = false
+
+[[fields]]
+id = "us.scha.l4"
+field = "form1[0].Page1[0].f1_6[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 612.0, 576.0, 623.999]
+pii = false
+
+[[fields]]
+id = "us.scha.l5a.sales"
+field = "form1[0].Page1[0].c1_1[0]"
+kind = "checkbox"
+page = 1
+rect = [373.6, 560.0, 381.6, 568.0]
+pii = false
+on_value = "1"
+
+[[fields]]
+id = "us.scha.l5a"
+field = "form1[0].Page1[0].f1_7[0]"
+kind = "money-dollars"
+page = 1
+rect = [410.4, 558.0, 481.65, 569.999]
+pii = false
+
+[[fields]]
+id = "us.scha.l5b"
+field = "form1[0].Page1[0].f1_8[0]"
+kind = "money-dollars"
+page = 1
+rect = [410.4, 546.001, 481.65, 558.0]
+pii = false
+
+[[fields]]
+id = "us.scha.l5c"
+field = "form1[0].Page1[0].f1_9[0]"
+kind = "money-dollars"
+page = 1
+rect = [410.4, 534.002, 481.65, 546.001]
+pii = false
+
+[[fields]]
+id = "us.scha.l5d"
+field = "form1[0].Page1[0].f1_10[0]"
+kind = "money-dollars"
+page = 1
+rect = [410.4, 522.0, 481.65, 533.999]
+pii = false
+
+[[fields]]
+id = "us.scha.l5e"
+field = "form1[0].Page1[0].f1_11[0]"
+kind = "money-dollars"
+page = 1
+rect = [410.4, 474.001, 481.65, 486.0]
+pii = false
+
+[[fields]]
+id = "us.scha.l6.description"
+field = "form1[0].Page1[0].f1_12[0]"
+kind = "text"
+page = 1
+rect = [122.4, 437.998, 381.6, 461.999]
+pii = false
+
+[[fields]]
+id = "us.scha.l6"
+field = "form1[0].Page1[0].f1_13[0]"
+kind = "money-dollars"
+page = 1
+rect = [410.4, 438.001, 481.65, 450.0]
+pii = false
+
+[[fields]]
+id = "us.scha.l7"
+field = "form1[0].Page1[0].f1_14[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 426.002, 576.0, 438.001]
+pii = false
+
+[[fields]]
+id = "us.scha.l8.limited"
+field = "form1[0].Page1[0].Line8_ReadOrder[0].c1_2[0]"
+kind = "checkbox"
+page = 1
+rect = [373.6, 392.002, 381.6, 400.002]
+pii = false
+on_value = "1"
+
+[[fields]]
+id = "us.scha.l8a"
+field = "form1[0].Page1[0].f1_15[0]"
+kind = "money-dollars"
+page = 1
+rect = [410.4, 366.001, 481.65, 378.0]
+pii = false
+
+[[fields]]
+id = "id.mortgage.recipient"
+field = "form1[0].Page1[0].Line8b_ReadOrder[0].f1_16[0]"
+kind = "text"
+page = 1
+rect = [122.4, 299.999, 381.6, 324.0]
+pii = true
+
+[[fields]]
+id = "us.scha.l8b"
+field = "form1[0].Page1[0].f1_17[0]"
+kind = "money-dollars"
+page = 1
+rect = [410.4, 324.0, 481.65, 335.999]
+pii = false
+
+[[fields]]
+id = "us.scha.l8c"
+field = "form1[0].Page1[0].f1_18[0]"
+kind = "money-dollars"
+page = 1
+rect = [410.4, 276.001, 481.65, 288.0]
+pii = false
+
+[[fields]]
+id = "us.scha.l8d"
+field = "form1[0].Page1[0].f1_19[0]"
+kind = "money-dollars"
+page = 1
+rect = [410.4, 264.002, 481.65, 276.001]
+pii = false
+
+[[fields]]
+id = "us.scha.l8e"
+field = "form1[0].Page1[0].f1_20[0]"
+kind = "money-dollars"
+page = 1
+rect = [410.4, 252.0, 481.65, 263.999]
+pii = false
+
+[[fields]]
+id = "us.scha.l9"
+field = "form1[0].Page1[0].f1_21[0]"
+kind = "money-dollars"
+page = 1
+rect = [410.4, 240.001, 481.65, 252.0]
+pii = false
+
+[[fields]]
+id = "us.scha.l10"
+field = "form1[0].Page1[0].f1_22[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 228.002, 576.0, 240.001]
+pii = false
+
+[[fields]]
+id = "us.scha.l11"
+field = "form1[0].Page1[0].f1_23[0]"
+kind = "money-dollars"
+page = 1
+rect = [410.4, 204.001, 481.65, 216.0]
+pii = false
+
+[[fields]]
+id = "us.scha.l12"
+field = "form1[0].Page1[0].f1_24[0]"
+kind = "money-dollars"
+page = 1
+rect = [410.4, 180.0, 481.65, 191.999]
+pii = false
+
+[[fields]]
+id = "us.scha.l13"
+field = "form1[0].Page1[0].f1_25[0]"
+kind = "money-dollars"
+page = 1
+rect = [410.4, 168.001, 481.65, 180.0]
+pii = false
+
+[[fields]]
+id = "us.scha.l14"
+field = "form1[0].Page1[0].f1_26[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 156.002, 576.0, 168.001]
+pii = false
+
+[[fields]]
+id = "us.scha.l15"
+field = "form1[0].Page1[0].f1_27[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 120.002, 576.0, 132.001]
+pii = false
+
+[[fields]]
+id = "us.scha.l16.description"
+field = "form1[0].Page1[0].f1_28[0]"
+kind = "text"
+page = 1
+rect = [122.4, 83.999, 475.2, 108.0]
+pii = false
+
+[[fields]]
+id = "us.scha.l16"
+field = "form1[0].Page1[0].f1_29[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 84.002, 576.0, 96.001]
+pii = false
+
+[[fields]]
+id = "us.scha.l17"
+field = "form1[0].Page1[0].f1_30[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 60.001, 576.0, 72.0]
+pii = false
+
+[[fields]]
+id = "us.scha.l18"
+field = "form1[0].Page1[0].Line18_ReadOrder[0].c1_3[0]"
+kind = "checkbox"
+page = 1
+rect = [467.2, 38.25, 475.2, 46.25]
+pii = false
+on_value = "1"

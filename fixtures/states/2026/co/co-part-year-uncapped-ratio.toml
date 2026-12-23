@@ -1,0 +1,40 @@
+[meta]
+id = "co-part-year-uncapped-ratio"
+tax_year = 2026
+jurisdictions = ["us", "co"]
+provenance = "synthetic"
+source = "CO DR 0104PN (2025) baseline; CO DR 0104EP (2026); research/specs/2026/co/phase2.md"
+notes = "Phase 2 Worked Example 3: Single CO part-year resident with $60,000 CO W-2 and -$10,000 out-of-state Schedule C business loss (FAGI $50,000, FTI $33,900 -> Tax Table midpoint $33,850 -> $1,489). Uncapped DR 0104PN L34 = $60,000 / $50,000 = 1.200000 -> L36 / L13 $1,787."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1989-07-20"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.schc.0.owner" = "taxpayer"
+"us.schc.0.gross_receipts" = "0.00"
+"us.schc.0.total_expenses" = "10000.00"
+"us.schc.0.materially_participated" = true
+"co.residency" = "part_year_resident"
+"co.dr0104pn.co_wages" = "60000.00"
+"co.dr0104pn.co_other_income" = "0.00"
+"co.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "15" = "CO", "16" = "60000.00", "17" = "0.00" }
+
+[expected]
+"us.f1040.l11b" = "50000"
+"us.f1040.l15" = "33900"
+"co.dr0104.l12" = "33900"
+"co.dr0104pn.l32_fed" = "50000"
+"co.dr0104pn.l33_co" = "60000"
+"co.dr0104pn.l35" = "1489"
+"co.dr0104pn.l36" = "1787"
+"co.dr0104.l13" = "1787"
+"co.summary.agi" = "50000"
+"co.summary.total_tax" = "1787"
+"co.summary.refund_or_owed" = "-1787"

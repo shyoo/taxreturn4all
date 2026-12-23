@@ -1,0 +1,3 @@
+#!/bin/sh
+# Blocks commits whose staged content looks like taxpayer PII. See docs/CONVENTIONS.md#pii.
+exec cargo xtask pii-scan --staged

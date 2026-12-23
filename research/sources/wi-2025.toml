@@ -1,0 +1,92 @@
+# Wisconsin tax sources, tax year 2025
+
+[[source]]
+id = "wi-dor.form1.2025"
+title = "2025 Wisconsin Form 1 — Wisconsin Income Tax (Full-Year Residents)"
+publisher = "WI-DOR"
+url = "https://www.revenue.wi.gov/TaxForms2025/2025-Form1.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "428a8c3bab9cdfc8724f0744725520f97def80e27f89c1af7733f472a61aba2e"
+notes = "Official 2025 Wisconsin Form 1 for full-year residents."
+
+[[source]]
+id = "wi-dor.form1-inst.2025"
+title = "2025 Wisconsin Form 1 Instructions (I-111)"
+publisher = "WI-DOR"
+url = "https://www.revenue.wi.gov/TaxForms2025/2025-Form1-Inst.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "dd7e88901ac4ec560aaa85024511a918656e2d90aaf7bcc10b37d615e505913c"
+notes = "Official 2025 Form 1 instructions including TY2025 tax computation worksheet / rate schedules (reflecting 2025 Wis. Act 15), standard deduction table, exemptions, school property tax credit, and married couple credit."
+
+[[source]]
+id = "wi-dor.sch-ad.2025"
+title = "2025 Wisconsin Schedule AD — Additions to Income"
+publisher = "WI-DOR"
+url = "https://www.revenue.wi.gov/TaxForms2025/2025-ScheduleAD.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "c5ef215e68abf1b8c80986d66a04f667f48e8fd1245173d887d56419d195680f"
+notes = "Official 2025 Wisconsin Schedule AD."
+
+[[source]]
+id = "wi-dor.sch-ad-inst.2025"
+title = "2025 Wisconsin Schedule AD Instructions"
+publisher = "WI-DOR"
+url = "https://www.revenue.wi.gov/TaxForms2025/2025-ScheduleAD-Inst.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "480dab2631c3098b3679754b8ecd26b7273e56d663026bb5cc3c2e795367a0b6"
+notes = "Official 2025 Wisconsin Schedule AD instructions."
+
+[[source]]
+id = "wi-dor.sch-sb.2025"
+title = "2025 Wisconsin Schedule SB — Subtractions from Income"
+publisher = "WI-DOR"
+url = "https://www.revenue.wi.gov/TaxForms2025/2025-ScheduleSB.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "47863f9b8f3cb1b08980b5b5d6469321eaeb40eeb8895b9d6bf98a82c84739a8"
+notes = "Official 2025 Wisconsin Schedule SB, including U.S. government interest, Social Security, and the Act 15 age 67+ retirement income subtraction."
+
+[[source]]
+id = "wi-dor.sch-sb-inst.2025"
+title = "2025 Wisconsin Schedule SB Instructions"
+publisher = "WI-DOR"
+url = "https://www.revenue.wi.gov/TaxForms2025/2025-ScheduleSB-Inst.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "4ebf3e36a2740ed7c1146c3e2b43b3d3762d3d5601ea6be5b70d2262b7a18494"
+notes = "Official 2025 Wisconsin Schedule SB instructions."
+
+[[source]]
+id = "wi-dor.sch-os-inst.2025"
+title = "2025 Wisconsin Schedule OS Instructions — Credit for Net Tax Paid to Another State"
+publisher = "WI-DOR"
+url = "https://www.revenue.wi.gov/TaxForms2025/2025-ScheduleOS-Inst.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "067926e4175dc51a577b1c18490c3f06b06bb58cedbbd2ccf51c914ac658ac47"
+notes = "Official 2025 Schedule OS instructions documenting out-of-scope other-state tax credit boundary."
+
+[[source]]
+id = "wi-leg.act15.2025"
+title = "2025 Wisconsin Act 15 (2025-27 Biennial Budget Act)"
+publisher = "WI-Legislature"
+url = "https://docs.legis.wisconsin.gov/2025/related/acts/15.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "b94b6ecfae9805df246778b9a4027499d05189a805a825a62271e5be884ad7da"
+notes = "Enacted July 3, 2025; expands the 4.40% income tax bracket and creates the age 67+ $24,000/$48,000 retirement income subtraction effective TY2025."
+
+
+[[source]]
+id = "wi-dor.blank.form1.2025"
+title = "2025 Wisconsin Form 1 Fillable Resident Individual Income Tax Return"
+publisher = "WI-DOR"
+url = "https://www.revenue.wi.gov/TaxForms2025/2025-Form1f.pdf"
+revision = "2025"
+retrieved = "2026-11-23"
+sha256 = "a9b0d9b75bcb55ec0e20984c28872a893765fea66e0f1edd9a7c47b60ceae14e"
+notes = "Official fillable AcroForm TY2025 Wisconsin Form 1."

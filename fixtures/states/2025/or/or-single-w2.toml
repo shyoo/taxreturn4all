@@ -1,0 +1,40 @@
+[meta]
+id = "or-single-w2"
+tax_year = 2025
+jurisdictions = ["us", "or"]
+provenance = "synthetic"
+source = "Form OR-40 Instructions (2025) pp.14–18, 32 (Chart S); Pub OR-17 (2025) p.143; i1040gi (2025)"
+notes = "Single Oregon full-year resident with $65,000 W-2 wages ($4,500 OR withholding) and no prior-year kicker. Federal TI = $65,000 - $15,750 = $49,250; federal Tax Table midpoint $49,275 gives f1040.l22 = $5,755 (below $8,500 Table 4 cap). OR line 15 = $65,000 - $5,755 = $59,245; less OR standard deduction $2,835 = $56,410 TI. Chart S: $4,065 + 8.75% * ($56,410 - $50,000) = $4,625.875 -> $4,626. Less $256 exemption credit = $4,370 tax. Refund = $4,500 - $4,370 = $130."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1988-05-14"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"or.residency" = "full_year_resident"
+"or.estimated_payments" = "0.00"
+"or.other_state_credit_claimed" = false
+"or.local_tax_applicable" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "65000.00", "15" = "OR", "16" = "65000.00", "17" = "4500.00" }
+
+[expected]
+"us.f1040.l11a" = "65000"
+"us.f1040.l15" = "49250"
+"us.f1040.l22" = "5755"
+"or.or40.l7" = "65000"
+"or.or40.l10" = "5755"
+"or.or40.l15" = "59245"
+"or.or40.l17" = "2835"
+"or.or40.l19" = "56410"
+"or.or40.l20" = "4626"
+"or.or40.l25" = "256"
+"or.or40.l31" = "4370"
+"or.or40.l41" = "130"
+"or.summary.agi" = "65000"
+"or.summary.total_tax" = "4370"
+"or.summary.refund_or_owed" = "130"

@@ -1,0 +1,23 @@
+# Nevada Department of Taxation and Nevada Constitution sources, tax year 2026.
+
+[[source]]
+id = "nv-tax.income-tax-info.2026"
+title = "Nevada Department of Taxation, Income Tax in Nevada"
+publisher = "NV-Tax"
+url = "https://tax.nv.gov/about-nevada-department-of-taxation/income-tax-in-nevada/"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "19ed11c2dfbff9a7969f872c766fc61ed5f3458b803142f6ee253abe9e22b377"
+format = "html"
+notes = "Official Nevada Department of Taxation guidance confirming Nevada imposes no individual state income tax and requires no state individual income tax return."
+
+[[source]]
+id = "nv-leg.const-art10-s1.2026"
+title = "Constitution of the State of Nevada, Article 10, Section 1 (Taxation)"
+publisher = "NV-Legislature"
+url = "https://www.leg.state.nv.us/Const/NVConst.html"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "726067b645f47709f00c2cf23ee6a514f7fc64381fd6c1f6eb0b1f48b31c51cc"
+format = "html"
+notes = "Nev. Const. art. 10, s. 1(9): 'No income tax shall be levied upon the wages or personal income of natural persons.'"

@@ -1,0 +1,65 @@
+[meta]
+id = "al-senior-retirement"
+tax_year = 2025
+jurisdictions = ["us", "al"]
+provenance = "synthetic"
+source = "AL Form 40 (2025) pp.1-2; AL Schedule RS (2025) pp.1-2; AL Form 40 Booklet (2025) pp.7-9, 25"
+notes = "MFJ full-year AL seniors, both born 1958 (age 67). Social Security $24,000 + $12,000 = $36,000 (100% AL exempt); primary IRA $20,000 and spouse IRA $10,000 each qualify for the $6,000 Schedule RS age-65+ exclusion -> taxable retirement = $14,000 + $4,000 = $18,000. AL AGI = $18,000 -> MFJ max standard deduction = $8,500 ($0-$25,999 tier), fed tax deduction = $0, personal exemption = $3,000 -> taxable income $6,500. Tax Table [6,500, 6,600) MFJ = $248. AL withholding $500 yields refund $252."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1958-02-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.dob" = "1958-08-20"
+"us.spouse.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.ira.taxpayer.prior_basis" = "0.00"
+"us.ira.taxpayer.year_end_value" = "0.00"
+"us.ira.spouse.prior_basis" = "0.00"
+"us.ira.spouse.year_end_value" = "0.00"
+"al.residency" = "full_year_resident"
+"al.other_state_credit_claimed" = false
+"al.local_tax_applicable" = false
+
+[[documents]]
+kind = "ssa-1099"
+owner = "taxpayer"
+boxes = { "5" = "24000.00" }
+
+[[documents]]
+kind = "ssa-1099"
+owner = "spouse"
+boxes = { "5" = "12000.00" }
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "20000.00", "2a" = "20000.00", "4" = "1000.00", "7" = "7", "7.ira_sep_simple" = "true", "14" = "300.00", "15" = "AL" }
+
+[[documents]]
+kind = "1099-r"
+owner = "spouse"
+boxes = { "1" = "10000.00", "2a" = "10000.00", "4" = "500.00", "7" = "7", "7.ira_sep_simple" = "true", "14" = "200.00", "15" = "AL" }
+
+[expected]
+"us.f1040.l6b" = "9400"
+"us.f1040.l11a" = "39400"
+"us.f1040.l15" = "0"
+"us.f1040.l22" = "0"
+"al.schrs.part2.l10" = "6000"
+"al.schrs.part3.l10" = "6000"
+"al.f40.part1.l4" = "18000"
+"al.f40.l8" = "18000"
+"al.f40.l10" = "18000"
+"al.f40.l11" = "8500"
+"al.f40.l12" = "0"
+"al.f40.l13" = "3000"
+"al.f40.l15" = "11500"
+"al.f40.l16" = "6500"
+"al.f40.l17" = "248"
+"al.f40.l21" = "248"
+"al.f40.l22" = "500"
+"al.f40.l27" = "500"
+"al.f40.l32" = "252"
+"al.f40.l35" = "252"

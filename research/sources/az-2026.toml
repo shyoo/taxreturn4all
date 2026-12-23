@@ -1,0 +1,141 @@
+# Arizona Department of Revenue and Arizona Legislature sources, tax year 2026.
+
+[[source]]
+id = "azdor.f140es.2026"
+title = "2026 Arizona Form 140ES Individual Estimated Income Tax Payments Booklet"
+publisher = "AZ-DOR"
+url = "https://azdor.gov/sites/default/files/document/FORMS_INDIVIDUAL_2026_140ESBooklet.pdf"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "aabbb77a51587288015d6a8a0e3d0171a94758b738deed0b5c28d5d24b0753b6"
+notes = "Official TY2026 Arizona DOR Form 140ES booklet confirming the 2.5% (.025) flat tax rate."
+
+[[source]]
+id = "azdor.a4i.2026"
+title = "2026 Arizona Form A-4 Employee's Arizona Withholding Election Instructions"
+publisher = "AZ-DOR"
+url = "https://azdor.gov/sites/default/files/document/FORMS_WITHHOLDING_2026_A-4i.pdf"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "984f9da0cb82854c64223e3899c833d86fecd6b1279bca347a2ae4a4aa17d445"
+notes = "Official TY2026 Arizona Form A-4 withholding instructions."
+
+[[source]]
+id = "azdor.a4.2026"
+title = "2026 Arizona Form A-4 Employee's Arizona Withholding Election"
+publisher = "AZ-DOR"
+url = "https://azdor.gov/sites/default/files/document/FORMS_WITHHOLDING_2026_A-4_f.pdf"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "80a6c71c702824d80d9505575257bb052574a5b1cef17dd3da486c7bfe6b4b54"
+notes = "Official TY2026 Arizona Form A-4 withholding election form."
+
+[[source]]
+id = "azleg.hb4168.2026"
+title = "Arizona House Bill 4168 (Laws 2026, Chapter 140, 57th Legislature 2nd Regular Session)"
+publisher = "AZ-Legislature"
+url = "https://www.azleg.gov/legtext/57leg/2R/laws/0140.pdf"
+revision = "2026-ch140"
+retrieved = "2026-11-26"
+sha256 = "cd6d67d86e2ea9daf401a38568c2868c0311b9e55166c75c842a9450018da935"
+notes = "Enacted Arizona HB 4168 (Laws 2026, Ch. 140) updating IRC conformity to Jan. 1, 2026, setting inflation-indexed standard deduction base ($15,750/$23,625/$31,500 adjusted under IRC § 63), changing charitable std-ded increase to 100% up to $1,000/$2,000, raising Dependent Tax Credit to $125 under age 17, capping AZ SALT itemized deduction at $10,000, and enacting A.R.S. § 43-1022(31)-(35) subtractions."
+
+[[source]]
+id = "azleg.ars43_1001.2026"
+title = "Arizona Revised Statutes § 43-1001: Definitions"
+publisher = "AZ-Legislature"
+url = "https://www.azleg.gov/ars/43/01001.htm"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "deb90376e536f2b36e32fec766846b5ea885a45e59ebb2dd5d24bfc40a133b66"
+notes = "Statutory definitions including head of household and surviving spouse rules."
+
+[[source]]
+id = "azleg.ars43_1011.2026"
+title = "Arizona Revised Statutes § 43-1011: Taxes and tax rates"
+publisher = "AZ-Legislature"
+url = "https://www.azleg.gov/ars/43/01011.htm"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "1080b6d0380840f94edc0206c1c385713f8dd18aef73e00dcbf013bb8b7bdce9"
+notes = "Statutory 2.5% flat individual income tax rate."
+
+[[source]]
+id = "azleg.ars43_1021.2026"
+title = "Arizona Revised Statutes § 43-1021: Additions to Arizona gross income"
+publisher = "AZ-Legislature"
+url = "https://www.azleg.gov/ars/43/01021.htm"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "50bf96d7cc9788e88dcebdb9dfc1d9b1a815e91cce0b185e0521a4babf4c91d1"
+notes = "Statutory additions to Arizona gross income including § 168(n) addback."
+
+[[source]]
+id = "azleg.ars43_1022.2026"
+title = "Arizona Revised Statutes § 43-1022: Subtractions from Arizona gross income"
+publisher = "AZ-Legislature"
+url = "https://www.azleg.gov/ars/43/01022.htm"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "6fbe0b74964778e3820d43f04d114c021d85e9238070ed48512c79055ae41e0f"
+notes = "Statutory subtractions including U.S. obligation interest, Social Security benefits, and TY2026+ subtractions (31)-(35)."
+
+[[source]]
+id = "azleg.ars43_1023.2026"
+title = "Arizona Revised Statutes § 43-1023: Exemptions for blind persons, persons over sixty-five years and dependents"
+publisher = "AZ-Legislature"
+url = "https://www.azleg.gov/ars/43/01023.htm"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "e2a2ac669c8ff13e0599d24929b11049f771e45bc261dc063520e5eaba9e42fd"
+notes = "Statutory exemptions: $1,500 blind, $2,100 age 65+, $2,300 other/stillborn, $10,000 qualifying parent/grandparent."
+
+[[source]]
+id = "azleg.ars43_1041.2026"
+title = "Arizona Revised Statutes § 43-1041: Optional standard deduction"
+publisher = "AZ-Legislature"
+url = "https://www.azleg.gov/ars/43/01041.htm"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "665e11e46d981dc511b1925cd321778e81fa9df7c427c15b996619e3a2e4beab"
+notes = "Statutory standard deduction tied to IRC § 63 inflation adjustment and 100% charitable increase up to $1,000/$2,000 for TY2026+."
+
+[[source]]
+id = "azleg.ars43_1042.2026"
+title = "Arizona Revised Statutes § 43-1042: Itemized deductions"
+publisher = "AZ-Legislature"
+url = "https://www.azleg.gov/ars/43/01042.htm"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "fdb9238b496db14efd3cc69e3fbaa6b0c4650aceca69bb2b79bccafc39c9b842"
+notes = "Statutory itemized deduction rules including $10,000 SALT cap for TY2026+."
+
+[[source]]
+id = "azleg.ars43_1073.2026"
+title = "Arizona Revised Statutes § 43-1073: Family income tax credit"
+publisher = "AZ-Legislature"
+url = "https://www.azleg.gov/ars/43/01073.htm"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "ee54411e8408674998617a05930872ebf603adb3ff2ceeabdd94e5393be9e7d0"
+notes = "Statutory $40 per-person ($120/$240 cap) low-income Family Income Tax Credit."
+
+[[source]]
+id = "azleg.ars43_1073_01.2026"
+title = "Arizona Revised Statutes § 43-1073.01: Dependent tax credit"
+publisher = "AZ-Legislature"
+url = "https://www.azleg.gov/ars/43/01073-01.htm"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "90fb4bc77ec3ccd4600c65dc7d5d51bc9625f41003ad59693f21bfbe77932856"
+notes = "Statutory Dependent Tax Credit raised to $125 per dependent under age 17 ($25 for age 17+) for TY2026+ with $200k/$400k phaseout."
+
+[[source]]
+id = "azleg.ars43_1072_01.2026"
+title = "Arizona Revised Statutes § 43-1072.01: Credit for increased excise taxes"
+publisher = "AZ-Legislature"
+url = "https://www.azleg.gov/ars/43/01072-01.htm"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "82fe109cbbf8718c5d886ebee5985aa58aeca700edb69fbd2bf51ecbdccc8560"
+notes = "Statutory $25 per-person ($100 household cap) Increased Excise Tax Credit."

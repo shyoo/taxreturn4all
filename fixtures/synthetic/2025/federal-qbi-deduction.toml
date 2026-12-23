@@ -1,0 +1,49 @@
+[meta]
+id = "federal-qbi-deduction"
+tax_year = 2025
+jurisdictions = ["us"]
+provenance = "synthetic"
+source = "IRS Form 1040, Schedule C, Schedule SE, Form 8995 instructions (2025)"
+notes = "MFJ couple. Taxpayer W-2 wages $60,000; Spouse Schedule C gross receipts $40,000; 1099-DIV REIT dividends $2,000. Spouse Schedule SE: $40,000 * 0.9235 = $36,940 net earnings; SS tax $4,581 + Medicare tax $1,071 = $5,652 SE tax (Sch 2 line 4); 50% deduction $2,826 (Sch 1 line 15). Total income $102,000 ($60,000 wages + $2,000 ordinary dividends + $40,000 Sch C); AGI = $102,000 - $2,826 = $99,174. MFJ standard deduction $31,500. Taxable income before QBI = $67,674. Form 8995: QBI = $40,000 - $2,826 = $37,174; 20% QBI component = $7,435. REIT dividends $2,000 * 20% = $400. Total QBI component = $7,835. Income limitation = 20% * $67,674 = $13,535. QBI deduction = min($7,835, $13,535) = $7,835. Taxable income = $67,674 - $7,835 = $59,839. Regular tax = $6,702. Total tax = $6,702 + $5,652 = $12,354. Withholding $5,000; amount owed = $7,354."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1984-07-10"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.dob" = "1986-09-15"
+"us.spouse.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.schc.0.owner" = "spouse"
+"us.schc.0.gross_receipts" = "40000.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "2" = "5000.00", "3" = "60000.00", "4" = "3720.00", "5" = "60000.00", "6" = "870.00" }
+
+[[documents]]
+kind = "1099-div"
+owner = "taxpayer"
+boxes = { "1a" = "2000.00", "5" = "2000.00" }
+
+[expected]
+"us.schc.0.l31" = "40000"
+"us.schse.spouse.l12" = "5652"
+"us.sch2.l4" = "5652"
+"us.sch1.l15" = "2826"
+"us.f8995.l1.0.c" = "37174"
+"us.f8995.l5" = "7435"
+"us.f8995.l9" = "400"
+"us.f8995.l10" = "7835"
+"us.f8995.l11" = "67674"
+"us.f8995.l14" = "13535"
+"us.f8995.l15" = "7835"
+"us.f1040.l13a" = "7835"
+"us.f1040.l11a" = "99174"
+"us.f1040.l12e" = "31500"
+"us.f1040.l15" = "59839"
+"us.f1040.l16" = "6702"
+"us.f1040.l24" = "12354"
+"us.f1040.l25d" = "5000"
+"us.f1040.l37" = "7354"

@@ -1,0 +1,82 @@
+# Arizona parameters for tax year 2025 (returns filed in 2026).
+#
+# Every group carries `source`: citations into documents registered in
+# research/sources/az-2025.toml.
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("2.5" = 2.5%).
+# Filing-status keys: single | mfj | mfs | hoh | qss.
+
+[tax_rate]
+source = "AZ Form 140 (2025) p.2, Line 46; AZ Form 140 Instructions (2025) p.21, Line 46; A.R.S. § 43-1011"
+note = "Flat individual income tax rate on Arizona taxable income."
+flat_rate = "2.5"
+
+[flat_tax]
+source = "AZ Form 140 (2025) p.2, Line 46; AZ Form 140 Instructions (2025) p.21, Line 46; A.R.S. § 43-1011"
+rate = "2.5"
+over = "0"
+
+[standard_deduction]
+source = "AZ Form 140 Instructions (2025) p.21, Line 43; AZ Form 140 (2025) p.3, Line 7C; A.R.S. § 43-1041"
+note = "AZ Form 140 has no separate QSS box; QSS files under Box 5 (HOH) with $23,625 standard deduction (unless spouse died in 2025 and joint filing applies). Charitable increase applies 34% of eligible charitable contributions on top of the standard deduction when taking 43S."
+single = "15750"
+mfj = "31500"
+mfs = "15750"
+hoh = "23625"
+qss = "23625"
+charitable_increase_rate = "34"
+
+[exemptions]
+source = "AZ Form 140 (2025) p.2, Lines 38-41; AZ Form 140 Instructions (2025) pp.6, 20-21"
+note = "Age 65+ (born before 1961-01-02) and Blind exemptions apply per qualifying individual; Other and Parent/Grandparent exemptions are outside Tier 1."
+age_65_born_before = "1961-01-02"
+age_65 = "2100"
+blind = "1500"
+other = "2300"
+parent_grandparent = "10000"
+
+[subtractions]
+source = "AZ Form 140 Instructions (2025) pp.13-16, Lines 24, 28, 29a, 34a-34b; A.R.S. § 43-1022"
+note = "25% subtraction for net long-term capital gain from assets acquired after 2011-12-31; $2,500 per taxpayer exclusion for qualifying federal/AZ public pensions; 529 and ABLE caps per beneficiary."
+post_2011_ltcg_rate = "25"
+public_pension_max_per_taxpayer = "2500"
+college_529_limit_single = "2000"
+college_529_limit_mfj = "4000"
+able_limit_single = "2000"
+able_limit_mfj = "4000"
+
+[dependent_tax_credit]
+source = "AZ Form 140 Instructions (2025) pp.21-22, Line 49 and Tables I-V"
+note = "Nonrefundable credit: $100 per dependent under age 17, $25 per dependent age 17+, phased out in 5% increments per $1,000 of Federal AGI above threshold ($0 above threshold + $19,000)."
+under_17 = "100"
+age_17_and_over = "25"
+phaseout_threshold = { single = "200000", mfj = "400000", mfs = "200000", hoh = "200000", qss = "200000" }
+phaseout_step = "1000"
+phaseout_max_excess = "19000"
+phaseout_reduction_rate_per_step = "5"
+
+[family_income_tax_credit]
+source = "AZ Form 140 Instructions (2025) pp.22-23, Line 50, Worksheets I-II and Tables I-III"
+note = "Nonrefundable credit of $40 per household member (taxpayer + spouse if MFJ + dependents), capped at $240 (MFJ/HOH) or $120 (Single/MFS) if AZ AGI + exemptions + SBI <= threshold."
+per_person = "40"
+max_credit = { single = "120", mfs = "120", mfj = "240", hoh = "240", qss = "240" }
+single_mfs_max_income = "10000"
+mfj_max_income_by_dependents = [
+    { max_dependents = 1, income = "20000" },
+    { max_dependents = 2, income = "23600" },
+    { max_dependents = 3, income = "27300" },
+    { max_dependents = 999, income = "31000" },
+]
+hoh_max_income_by_dependents = [
+    { max_dependents = 1, income = "20000" },
+    { max_dependents = 2, income = "20135" },
+    { max_dependents = 3, income = "23800" },
+    { max_dependents = 4, income = "25200" },
+    { max_dependents = 999, income = "26575" },
+]
+
+[increased_excise_tax_credit]
+source = "AZ Form 140 Instructions (2025) pp.25-26, Line 56 Worksheet"
+note = "Refundable $25 per person (max $100 per household) if Federal AGI <= $25,000 (MFJ/HOH) or <= $12,500 (Single/MFS), valid employment SSN, not claimed as dependent, and not incarcerated >= 60 days."
+per_person = "25"
+max_credit = "100"
+agi_limit = { single = "12500", mfs = "12500", mfj = "25000", hoh = "25000", qss = "25000" }

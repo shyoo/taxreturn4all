@@ -1,0 +1,95 @@
+form = "d400schs"
+jurisdiction = "nc"
+year = 2025
+source = "nc-dor.d400-schs.2025"
+pdf = "research/cache/nc-dor.d400-schs.2025.pdf"
+sequence = "1"
+complete = false
+
+# ---------------------------------------------------------------------------
+# Page 2 (Schedule S Page 1) — Additions & Part B Deductions Lines 17-18
+# ---------------------------------------------------------------------------
+
+[[fields]]
+id = "id.taxpayer.name.last"
+field = "y_d400wf_lname2_PG2"
+kind = "text"
+page = 2
+rect = [35.9918, 612.322, 155.991, 633.451]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "y_d400schswf_ssn"
+kind = "ssn"
+page = 2
+rect = [412.468, 612.322, 553.468, 633.451]
+pii = true
+
+[[fields]]
+id = "nc.d400schs.l1"
+field = "y_d400schswf_li1_good"
+kind = "money-dollars"
+page = 2
+rect = [453.418, 561.108, 574.524, 582.281]
+pii = false
+
+[[fields]]
+id = "nc.d400schs.l16"
+field = "y_d400schswf_li16_good"
+kind = "money-dollars"
+page = 2
+rect = [453.125, 143.088, 574.23, 164.261]
+pii = false
+
+[[fields]]
+id = "nc.d400schs.l17"
+field = "y_d400schswf_li17_good"
+kind = "money-dollars"
+page = 2
+rect = [453.095, 87.3471, 573.2, 108.52]
+pii = false
+
+[[fields]]
+id = "nc.d400schs.l18"
+field = "y_d400schswf_li18_good"
+kind = "money-dollars"
+page = 2
+rect = [452.846, 60.0061, 572.951, 81.1791]
+pii = false
+
+# ---------------------------------------------------------------------------
+# Page 3 (Schedule S Page 2) — Part B Deductions Lines 19 & 41
+# ---------------------------------------------------------------------------
+
+[[fields]]
+id = "id.taxpayer.name.last.page3"
+field = "y_d400wf_lname2_PG2"
+kind = "text"
+page = 3
+rect = [112.868, 725.713, 232.867, 747.842]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page3"
+field = "y_d400schswf_ssn"
+kind = "ssn"
+page = 3
+rect = [413.826, 726.237, 554.826, 748.366]
+pii = true
+
+[[fields]]
+id = "nc.d400schs.l19"
+field = "y_d400schswf_li19_good"
+kind = "money-dollars"
+page = 3
+rect = [453.769, 676.214, 573.874, 697.387]
+pii = false
+
+[[fields]]
+id = "nc.d400schs.l41"
+field = "y_d400schswf_li41_good"
+kind = "money-dollars"
+page = 3
+rect = [452.621, 49.195, 572.727, 70.368]
+pii = false

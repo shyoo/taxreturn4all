@@ -1,0 +1,38 @@
+[meta]
+id = "sd-mfj-retirement-capital-gains"
+tax_year = 2025
+jurisdictions = ["us", "sd"]
+provenance = "synthetic"
+source = "sd-dor.individuals-taxes.2025; sd-leg.constitution.2024; research/specs/2025/sd/resident.md"
+notes = "MFJ full-year South Dakota residents with $40,000 wages, $54,000 retirement distribution (1099-R), and $12,000 long-term capital gain ($22,000 proceeds - $10,000 basis). Federal AGI $106,000; SD individual income tax $0."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1961-01-20"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.dob" = "1963-05-14"
+"us.spouse.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"sd.residency" = "full_year_resident"
+"us.capital_sales.0.proceeds" = "22000"
+"us.capital_sales.0.basis" = "10000"
+"us.capital_sales.0.term" = "long"
+"us.capital_sales.0.records_complete" = true
+"us.capital_sales.0.wash_sale_reviewed" = true
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "40000.00", "2" = "3000.00", "15" = "SD", "16" = "40000.00", "17" = "0.00" }
+
+[[documents]]
+kind = "1099-r"
+owner = "spouse"
+boxes = { "1" = "54000", "2a" = "54000", "7" = "7", "7.ira_sep_simple" = "false" }
+
+[expected]
+"us.f1040.l11a" = "106000"
+"sd.summary.agi" = "106000"
+"sd.summary.total_tax" = "0"
+"sd.summary.refund_or_owed" = "0"

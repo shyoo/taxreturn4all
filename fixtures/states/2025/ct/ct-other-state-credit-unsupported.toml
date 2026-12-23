@@ -1,0 +1,27 @@
+[meta]
+id = "ct-other-state-credit-unsupported"
+tax_year = 2025
+jurisdictions = ["us", "ct"]
+provenance = "synthetic"
+source = "ctdrs.f1040.2025 p.1 Line 7, p.3 Schedule 2; ctdrs.i1040.2025 pp.11-14"
+required_forms = ["ct.f1040"]
+expected_unsupported = ["ct.other_state_credit_claimed"]
+notes = "Full-year Connecticut resident claiming Schedule 2 credit for income taxes paid to another qualifying jurisdiction. Schedule 2 is outside Tier 1 scope, so the engine must emit an Unsupported diagnostic on ct.other_state_credit_claimed."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1988-09-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ct.residency" = "full_year_resident"
+"ct.other_state_credit_claimed" = true
+"ct.estimated_payments" = "0.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "90000.00", "15" = "NY", "16" = "90000.00", "17" = "4500.00" }
+
+[expected]
+"us.f1040.l11a" = "90000"

@@ -1,0 +1,563 @@
+form = "f500"
+jurisdiction = "ga"
+year = 2025
+source = "gador.f500_fillable.2025"
+pdf = "research/cache/gador.f500_fillable.2025.pdf"
+sequence = "0"
+complete = false
+
+# ---------------------------------------------------------------------------
+# Page 1 — Identity, Address & Exemptions
+# ---------------------------------------------------------------------------
+
+[[fields]]
+id = "id.taxpayer.name.first"
+field = "TP_FIRSTNAME"
+kind = "text"
+page = 1
+rect = [50.3644, 487.687, 173.864, 500.759]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.middle"
+field = "TP_MIDINIT"
+kind = "text"
+page = 1
+rect = [273.833, 487.5, 291.833, 501.881]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "TP_SSN"
+kind = "ssn"
+page = 1
+rect = [314.421, 487.828, 398.588, 502.864]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.last"
+field = "TP_LASTNAME"
+kind = "text"
+page = 1
+rect = [50.7081, 463.794, 286.252, 449.413]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.dob"
+field = "TP_BIRTH_DATE"
+kind = "date"
+page = 1
+rect = [469.153, 447.618, 560.986, 464.772]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.first"
+field = "SP_FIRSTNAME"
+kind = "text"
+page = 1
+rect = [50.5874, 430.473, 174.087, 416.092]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.middle"
+field = "SP_MIDINIT"
+kind = "text"
+page = 1
+rect = [273.437, 416.66, 291.437, 431.041]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn"
+field = "SP_SSN"
+kind = "ssn"
+page = 1
+rect = [315.044, 415.793, 399.211, 430.174]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.last"
+field = "SP_LASTNAME"
+kind = "text"
+page = 1
+rect = [51.4337, 378.585, 286.977, 393.621]
+pii = true
+
+[[fields]]
+id = "id.spouse.dob"
+field = "SPOUSE_BIRTH_DATE"
+kind = "date"
+page = 1
+rect = [467.941, 376.337, 555.192, 392.837]
+pii = true
+
+[[fields]]
+id = "id.address.street"
+field = "ADDRESS_L1"
+kind = "text"
+page = 1
+rect = [50.4319, 346.212, 303.805, 331.831]
+pii = true
+
+[[fields]]
+id = "id.address.apartment"
+field = "ADDRESS_L2"
+kind = "text"
+page = 1
+rect = [49.5725, 307.794, 302.946, 322.83]
+pii = true
+
+[[fields]]
+id = "id.address.city"
+field = "CITY"
+kind = "text"
+page = 1
+rect = [49.6301, 271.766, 211.937, 285.492]
+pii = true
+
+[[fields]]
+id = "id.address.state"
+field = "STATE"
+kind = "text"
+page = 1
+rect = [330.894, 271.714, 349.768, 286.095]
+pii = true
+
+[[fields]]
+id = "id.address.zip"
+field = "ZIP5"
+kind = "text"
+page = 1
+rect = [374.489, 271.675, 489.803, 286.711]
+pii = true
+
+[[fields]]
+id = "id.address.country"
+field = "COUNTRY"
+kind = "text"
+page = 1
+rect = [130.436, 237.989, 293.795, 250.406]
+pii = true
+
+[[fields]]
+id = "ga.f500.l4"
+field = "L4_RESIDENCY_STATUS"
+kind = "text"
+page = 1
+rect = [538.241, 213.561, 548.852, 227.942]
+pii = false
+
+[[fields]]
+id = "ga.f500.l5"
+field = "L5_FILING_STATUS"
+kind = "text"
+page = 1
+rect = [537.728, 155.932, 548.339, 141.551]
+pii = false
+
+[[fields]]
+id = "ga.f500.l7a"
+field = "L7A"
+kind = "text"
+page = 1
+rect = [190.843, 72.1245, 210.822, 86.552]
+pii = false
+
+[[fields]]
+id = "ga.f500.l7b"
+field = "L7B"
+kind = "text"
+page = 1
+rect = [374.119, 71.1245, 394.098, 85.552]
+pii = false
+
+[[fields]]
+id = "ga.f500.l7c"
+field = "L7C"
+kind = "text"
+page = 1
+rect = [539.682, 72.1245, 559.661, 86.552]
+pii = false
+
+# ---------------------------------------------------------------------------
+# Page 2 — Dependents, Georgia Income & Deductions
+# ---------------------------------------------------------------------------
+
+[[fields]]
+id = "id.taxpayer.ssn.page2"
+field = "SSN_COPY"
+kind = "ssn"
+page = 2
+rect = [431.924, 693.042, 510.373, 704.45]
+pii = true
+
+[[fields]]
+id = "id.dependent.0.name.first"
+field = "L7_DEP1_NAME_INIT"
+kind = "text"
+page = 2
+rect = [86.3495, 634.524, 201.882, 646.401]
+pii = true
+
+[[fields]]
+id = "id.dependent.0.name.last"
+field = "L7_DEP1_LASTNAME"
+kind = "text"
+page = 2
+rect = [279.932, 634.392, 424.298, 647.207]
+pii = true
+
+[[fields]]
+id = "id.dependent.0.ssn"
+field = "L7_DEP1_SSN"
+kind = "ssn"
+page = 2
+rect = [86.3188, 599.837, 165.811, 610.776]
+pii = true
+
+[[fields]]
+id = "id.dependent.0.relationship"
+field = "L7_DEP1_REL"
+kind = "text"
+page = 2
+rect = [279.932, 599.837, 424.298, 611.245]
+pii = true
+
+[[fields]]
+id = "id.dependent.1.name.first"
+field = "L7_DEP2_NAME_INIT"
+kind = "text"
+page = 2
+rect = [86.3495, 563.004, 201.882, 574.412]
+pii = true
+
+[[fields]]
+id = "id.dependent.1.name.last"
+field = "L7_DEP2_LASTNAME"
+kind = "text"
+page = 2
+rect = [279.932, 563.315, 424.298, 574.723]
+pii = true
+
+[[fields]]
+id = "id.dependent.1.ssn"
+field = "L7_DEP2_SSN"
+kind = "ssn"
+page = 2
+rect = [85.3661, 538.126, 164.858, 526.718]
+pii = true
+
+[[fields]]
+id = "id.dependent.1.relationship"
+field = "L7_DEP2_REL"
+kind = "text"
+page = 2
+rect = [279.932, 526.718, 424.298, 538.126]
+pii = true
+
+[[fields]]
+id = "id.dependent.2.name.first"
+field = "L7_DEP3_NAME_INIT"
+kind = "text"
+page = 2
+rect = [86.3495, 490.35, 201.882, 501.758]
+pii = true
+
+[[fields]]
+id = "id.dependent.2.name.last"
+field = "L7_DEP3_LASTNAME"
+kind = "text"
+page = 2
+rect = [279.932, 490.913, 424.298, 502.321]
+pii = true
+
+[[fields]]
+id = "id.dependent.2.ssn"
+field = "L7_DEP3_SSN"
+kind = "ssn"
+page = 2
+rect = [86.1029, 467.268, 165.595, 455.86]
+pii = true
+
+[[fields]]
+id = "id.dependent.2.relationship"
+field = "L7_DEP3_REL"
+kind = "text"
+page = 2
+rect = [279.932, 455.86, 424.298, 467.268]
+pii = true
+
+[[fields]]
+id = "id.dependent.3.name.first"
+field = "L7_DEP4_NAME_INIT"
+kind = "text"
+page = 2
+rect = [86.3495, 419.38, 201.882, 430.788]
+pii = true
+
+[[fields]]
+id = "id.dependent.3.name.last"
+field = "L7_DEP4_LASTNAME"
+kind = "text"
+page = 2
+rect = [279.932, 418.943, 424.298, 430.351]
+pii = true
+
+[[fields]]
+id = "id.dependent.3.ssn"
+field = "L7_DEP4_SSN"
+kind = "ssn"
+page = 2
+rect = [86.233, 393.821, 165.725, 382.413]
+pii = true
+
+[[fields]]
+id = "id.dependent.3.relationship"
+field = "L7_DEP4_REL"
+kind = "text"
+page = 2
+rect = [279.932, 382.413, 424.298, 393.821]
+pii = true
+
+[[fields]]
+id = "ga.f500.l8"
+field = "L8"
+kind = "money-dollars"
+page = 2
+rect = [466.571, 312.548, 554.749, 323.955]
+pii = false
+
+[[fields]]
+id = "ga.f500.l9"
+field = "L9"
+kind = "money-dollars"
+page = 2
+rect = [467.571, 276.277, 555.749, 287.684]
+pii = false
+
+[[fields]]
+id = "ga.f500.l10"
+field = "L10"
+kind = "money-dollars"
+page = 2
+rect = [467.571, 251.551, 555.749, 262.958]
+pii = false
+
+[[fields]]
+id = "ga.f500.l11"
+field = "L11"
+kind = "money-dollars"
+page = 2
+rect = [467.571, 224.055, 555.749, 235.462]
+pii = false
+
+[[fields]]
+id = "ga.f500.l12c"
+field = "L12C"
+kind = "money-dollars"
+page = 2
+rect = [466.571, 94.6619, 554.749, 106.069]
+pii = false
+
+[[fields]]
+id = "ga.f500.l13"
+field = "L13"
+kind = "money-dollars"
+page = 2
+rect = [466.571, 69.7539, 554.749, 80.6925]
+pii = false
+
+# ---------------------------------------------------------------------------
+# Page 3 — Exemptions, Taxable Income, Tax & Credits
+# ---------------------------------------------------------------------------
+
+[[fields]]
+id = "id.taxpayer.ssn.page3"
+field = "SSN_COPY"
+kind = "ssn"
+page = 3
+rect = [432.828, 691.778, 515.961, 706.0]
+pii = true
+
+[[fields]]
+id = "ga.f500.l14"
+field = "L14"
+kind = "money-dollars"
+page = 3
+rect = [466.205, 636.534, 553.16, 649.348]
+pii = false
+
+[[fields]]
+id = "ga.f500.l15a"
+field = "L15A"
+kind = "money-dollars"
+page = 3
+rect = [465.784, 609.305, 554.146, 622.12]
+pii = false
+
+[[fields]]
+id = "ga.f500.l15b"
+field = "L15B"
+kind = "money-dollars"
+page = 3
+rect = [465.784, 586.155, 554.615, 598.969]
+pii = false
+
+[[fields]]
+id = "ga.f500.l15c"
+field = "L15C"
+kind = "money-dollars"
+page = 3
+rect = [465.784, 562.828, 553.677, 575.643]
+pii = false
+
+[[fields]]
+id = "ga.f500.l16"
+field = "L16"
+kind = "money-dollars"
+page = 3
+rect = [465.784, 539.686, 554.615, 552.5]
+pii = false
+
+[[fields]]
+id = "ga.f500.l17"
+field = "L17"
+kind = "money-dollars"
+page = 3
+rect = [506.646, 516.892, 552.998, 529.706]
+pii = false
+
+[[fields]]
+id = "ga.f500.l20"
+field = "L20"
+kind = "money-dollars"
+page = 3
+rect = [467.612, 443.235, 554.567, 456.049]
+pii = false
+
+[[fields]]
+id = "ga.f500.l22"
+field = "L22"
+kind = "money-dollars"
+page = 3
+rect = [467.612, 384.748, 554.567, 397.562]
+pii = false
+
+[[fields]]
+id = "ga.f500.l23"
+field = "L23"
+kind = "money-dollars"
+page = 3
+rect = [468.496, 357.018, 555.451, 369.832]
+pii = false
+
+# ---------------------------------------------------------------------------
+# Page 4 — Payments & Overpayment
+# ---------------------------------------------------------------------------
+
+[[fields]]
+id = "id.taxpayer.ssn.page4"
+field = "SSN_COPY"
+kind = "ssn"
+page = 4
+rect = [431.856, 693.648, 510.006, 706.112]
+pii = true
+
+[[fields]]
+id = "ga.f500.l24"
+field = "L24"
+kind = "money-dollars"
+page = 4
+rect = [465.938, 430.205, 554.252, 443.323]
+pii = false
+
+[[fields]]
+id = "ga.f500.l25"
+field = "L25"
+kind = "money-dollars"
+page = 4
+rect = [465.938, 406.282, 554.252, 419.4]
+pii = false
+
+[[fields]]
+id = "ga.f500.l26"
+field = "L26"
+kind = "money-dollars"
+page = 4
+rect = [465.938, 382.758, 554.252, 395.876]
+pii = false
+
+[[fields]]
+id = "ga.f500.l27"
+field = "L27"
+kind = "money-dollars"
+page = 4
+rect = [466.247, 358.939, 554.561, 372.057]
+pii = false
+
+[[fields]]
+id = "ga.f500.l28"
+field = "L28"
+kind = "money-dollars"
+page = 4
+rect = [465.938, 331.896, 554.252, 345.015]
+pii = false
+
+[[fields]]
+id = "ga.f500.l29"
+field = "L29"
+kind = "money-dollars"
+page = 4
+rect = [465.938, 302.06, 554.252, 315.179]
+pii = false
+
+[[fields]]
+id = "ga.f500.l30"
+field = "L30"
+kind = "money-dollars"
+page = 4
+rect = [465.938, 276.076, 554.252, 289.195]
+pii = false
+
+[[fields]]
+id = "ga.f500.l31"
+field = "L31"
+kind = "money-dollars"
+page = 4
+rect = [465.938, 251.863, 554.252, 264.982]
+pii = false
+
+# ---------------------------------------------------------------------------
+# Page 5 — Penalties, Balance Due & Net Refund
+# ---------------------------------------------------------------------------
+
+[[fields]]
+id = "id.taxpayer.ssn.page5"
+field = "SSN_COPY"
+kind = "ssn"
+page = 5
+rect = [431.569, 693.256, 512.006, 706.421]
+pii = true
+
+[[fields]]
+id = "ga.f500.l42"
+field = "L42"
+kind = "money-dollars"
+page = 5
+rect = [463.377, 605.545, 552.908, 619.364]
+pii = false
+
+[[fields]]
+id = "ga.f500.l45"
+field = "L45"
+kind = "money-dollars"
+page = 5
+rect = [464.169, 537.463, 553.7, 551.282]
+pii = false
+
+[[fields]]
+id = "ga.f500.l46"
+field = "L46"
+kind = "money-dollars"
+page = 5
+rect = [464.05, 479.682, 553.581, 493.501]
+pii = false

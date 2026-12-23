@@ -1,0 +1,54 @@
+[meta]
+id = "va-senior-ss-retirement"
+tax_year = 2025
+jurisdictions = ["us", "va"]
+provenance = "synthetic"
+source = "va-tax.f760.2025 Lines 4-5, 12; va-tax.i760.2025 pp. 8, 10-12, 35; va-leg.vacode-58-1-322-02.2025"
+notes = "MFJ Virginia full-year residents both age 65+ (born 1957 and 1958). $40,000 Social Security ($24k+$16k; $28,100 federally taxable), $42,000 employer pension, $8,000 bank interest ($1,200 VA withholding). AFAGI = $78,100 - $28,100 = $50,000 <= $75,000 -> full $24,000 Age Deduction + $28,100 SS subtraction -> VAGI $26,000. Std ded $17,500, exemptions $1,860 + $1,600 = $3,460, taxable income $5,040, tax $122, STA $0 (spouse separate VAGI <= $0)."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1957-03-10"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.dob" = "1958-08-22"
+"us.spouse.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"va.residency" = "full_year_resident"
+
+[[documents]]
+kind = "ssa-1099"
+owner = "taxpayer"
+boxes = { "5" = "24000.00" }
+
+[[documents]]
+kind = "ssa-1099"
+owner = "spouse"
+boxes = { "5" = "16000.00" }
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "42000.00", "2a" = "42000.00", "7" = "7", "7.ira_sep_simple" = "false", "14" = "1200.00", "15" = "VA" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "8000.00" }
+
+[expected]
+"us.f1040.l6b" = "28100"
+"us.f1040.l11a" = "78100"
+"va.f760.l4" = "24000"
+"va.f760.l5" = "28100"
+"va.f760.l9" = "26000"
+"va.f760.l11" = "17500"
+"va.f760.l12" = "3460"
+"va.f760.l15" = "5040"
+"va.f760.l16" = "122"
+"va.f760.l17" = "0"
+"va.f760.l18" = "122"
+"va.f760.l36" = "1078"
+"va.summary.agi" = "26000"
+"va.summary.total_tax" = "122"
+"va.summary.refund_or_owed" = "1078"

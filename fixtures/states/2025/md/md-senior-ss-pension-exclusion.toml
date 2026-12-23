@@ -1,0 +1,56 @@
+[meta]
+id = "md-senior-ss-pension-exclusion"
+tax_year = 2025
+jurisdictions = ["us", "md"]
+provenance = "synthetic"
+source = "md-comptroller.f502.2025 Lines 10a, 11, 19; md-comptroller.resident_booklet.2025 pp. 4-6, 8, 17, 27"
+notes = "MFJ Maryland full-year residents both age 65+ (Howard County 3.20%). $40,000 Social Security ($24k+$16k; $28,100 federally taxable), $42,000 401(a) employer pension ($1,500 MD withheld), $8,000 bank interest. Pension Exclusion (Worksheet 13A) = $41,200 - $24,000 = $17,200 + $28,100 SS subtraction -> MAGI $32,800; std ded $6,700; exemptions $6,400 + $2,000 (age 65+) = $8,400; taxable net income $17,700 -> Tax Table $789, local tax $566, total tax $1,355, refund $145."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1957-03-10"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.dob" = "1958-08-22"
+"us.spouse.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"md.residency" = "full_year_resident"
+"md.local_tax_applicable" = true
+"md.county" = "howard"
+
+[[documents]]
+kind = "ssa-1099"
+owner = "taxpayer"
+boxes = { "5" = "24000.00" }
+
+[[documents]]
+kind = "ssa-1099"
+owner = "spouse"
+boxes = { "5" = "16000.00" }
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "42000.00", "2a" = "42000.00", "7" = "7", "7.ira_sep_simple" = "false", "14" = "1500.00", "15" = "MD" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "8000.00" }
+
+[expected]
+"us.f1040.l6b" = "28100"
+"us.f1040.l11a" = "78100"
+"md.f502.l10a" = "17200"
+"md.f502.l11" = "28100"
+"md.f502.l16" = "32800"
+"md.f502.l17" = "6700"
+"md.f502.l19" = "8400"
+"md.f502.l20" = "17700"
+"md.f502.l21" = "789"
+"md.f502.l28" = "566"
+"md.f502.l34" = "1355"
+"md.f502.l50" = "145"
+"md.summary.agi" = "32800"
+"md.summary.total_tax" = "1355"
+"md.summary.refund_or_owed" = "145"

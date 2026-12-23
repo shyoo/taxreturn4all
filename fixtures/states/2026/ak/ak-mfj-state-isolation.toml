@@ -1,0 +1,33 @@
+[meta]
+id = "ak-mfj-state-isolation"
+tax_year = 2026
+jurisdictions = ["us", "ak"]
+provenance = "synthetic"
+source = "ak-dor.overview.2026; research/specs/2026/ak/resident.md"
+notes = "MFJ full-year Alaska residents with $90,000 AK W-2 ($0 AK withholding) and $50,000 CA W-2 ($2,500 CA withholding). State withholding isolation ignores CA Box 17 so ak.summary.refund_or_owed = 0."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1982-06-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.dob" = "1984-09-20"
+"us.spouse.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ak.residency" = "full_year_resident"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "90000.00", "15" = "AK", "16" = "90000.00", "17" = "0.00" }
+
+[[documents]]
+kind = "w2"
+owner = "spouse"
+boxes = { "1" = "50000.00", "15" = "CA", "16" = "50000.00", "17" = "2500.00" }
+
+[expected]
+"us.f1040.l11a" = "140000"
+"ak.summary.agi" = "140000"
+"ak.summary.total_tax" = "0"
+"ak.summary.refund_or_owed" = "0"

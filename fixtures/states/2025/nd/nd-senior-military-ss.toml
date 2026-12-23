@@ -1,0 +1,62 @@
+[meta]
+id = "nd-senior-military-ss"
+tax_year = 2025
+jurisdictions = ["us", "nd"]
+provenance = "synthetic"
+source = "nd-stc.nd1.2025 Lines 14-15; nd-stc.nd1-booklet.2025 pp.2, 13; nd-stc.tax-tables.2025 p.5; N.D.C.C. § 57-38-30.3(2)(r)-(s)"
+notes = "Single full-year ND senior (age 67, DOB 1958-05-15) with $85,005 W-2 wages ($1,000 ND withholding), $40,000 U.S. armed forces retired pay (1099-R code 7), $5,000 bank interest, and $20,000 Social Security ($17,000 federally taxable). Federal AGI = $147,005; Federal std deduction $17,750 + Schedule 1-A senior deduction $1,680 -> Federal Taxable Income (ND-1 Line 1b) = $127,575. ND Form ND-1 subtracts 100% military retirement pay (Line 14 = $40,000) and 100% Social Security (Line 15 = $17,000) -> Line 17 = $57,000 -> ND taxable income = $70,575. Tax = round((70,575 - 48,475) * 1.95%) = round(22,100 * 1.95%) = round(430.95) = $431 (matches 2025 ND Tax Table row 70,550-70,600). Less $1,000 withholding -> $569 refund."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1958-05-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"nd.residency" = "full_year_resident"
+"nd.estimated_payments" = "0.00"
+"nd.other_state_credit_claimed" = false
+"nd.military_retirement_pay" = "40000.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "85005.00", "2" = "11000.00", "15" = "ND", "16" = "85005.00", "17" = "1000.00" }
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "40000.00", "2a" = "40000.00", "7" = "7", "7.ira_sep_simple" = "false", "15" = "ND", "14" = "0.00" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "5000.00" }
+
+[[documents]]
+kind = "ssa-1099"
+owner = "taxpayer"
+boxes = { "5" = "20000.00", "6" = "0.00" }
+
+[expected]
+"us.f1040.l6b" = "17000"
+"us.f1040.l11a" = "147005"
+"us.f1040.l12e" = "17750"
+"us.sch1a.l37" = "1680"
+"us.f1040.l15" = "127575"
+"nd.nd1.l1a" = "147005"
+"nd.nd1.l1b" = "127575"
+"nd.nd1.l14" = "40000"
+"nd.nd1.l15" = "17000"
+"nd.nd1.l17" = "57000"
+"nd.nd1.l18" = "70575"
+"nd.nd1.l19" = "70575"
+"nd.nd1.l20" = "431"
+"nd.nd1.l25" = "431"
+"nd.nd1.l26" = "1000"
+"nd.nd1.l28" = "1000"
+"nd.nd1.l29" = "569"
+"nd.nd1.l32" = "569"
+"nd.summary.agi" = "147005"
+"nd.summary.taxable_income" = "70575"
+"nd.summary.total_tax" = "431"
+"nd.summary.refund_or_owed" = "569"

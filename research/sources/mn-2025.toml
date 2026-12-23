@@ -1,0 +1,144 @@
+# Minnesota individual income tax sources, tax year 2025.
+
+[[source]]
+id = "mn-dor.m1.2025"
+title = "2025 Form M1, Individual Income Tax Return"
+publisher = "MN-DOR"
+url = "https://www.revenue.state.mn.us/sites/default/files/2026-03/m1-25.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "6207b7b0ecbcf5d87effd4ead8f3c6e326b6807997b9b0ffe79bb755d115f268"
+notes = "Official Minnesota Department of Revenue 2025 Form M1."
+
+[[source]]
+id = "mn-dor.m1-inst.2025"
+title = "2025 M1, Individual Income Tax Instructions"
+publisher = "MN-DOR"
+url = "https://www.revenue.state.mn.us/sites/default/files/2026-10/m1-inst-25.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "e3bacdd198233bbacf26488a3d7b1a8f500f8bc524e79a77c67b72529790d1d2"
+notes = "Official Minnesota Department of Revenue 2025 Form M1 instruction booklet (tax brackets, standard deduction, dependent exemptions, Social Security subtraction, schedules)."
+
+[[source]]
+id = "mn-dor.m1m.2025"
+title = "2025 Schedule M1M, Income Additions and Subtractions"
+publisher = "MN-DOR"
+url = "https://www.revenue.state.mn.us/sites/default/files/2026-07/m1m-25.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "3c2e87cdf9b5a4cec9e39ac2d114db8ff60d0e27ad26aba6bab2cbca72cfaf71"
+notes = "Official 2025 Schedule M1M for Minnesota additions and subtractions (including U.S. government interest and Social Security subtraction)."
+
+[[source]]
+id = "mn-dor.m1dqc.2025"
+title = "2025 Schedule M1DQC, Dependents and Qualifying Children"
+publisher = "MN-DOR"
+url = "https://www.revenue.state.mn.us/sites/default/files/2026-01/m1dqc-25.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "488cfa453c62546e4c8ccf4f9fcf290afa19f9b242b56477bc515ee8f2021269"
+notes = "Official 2025 Schedule M1DQC for Minnesota dependent exemptions and qualifying children."
+
+[[source]]
+id = "mn-dor.m1cwfc.2025"
+title = "2025 Schedule M1CWFC, Minnesota Child and Working Family Credits"
+publisher = "MN-DOR"
+url = "https://www.revenue.state.mn.us/sites/default/files/2026-07/m1cwfc-25.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "77164dc389d6af6492df6948f29072ba6f2c68daf6b64a7ed9805ef7028c9fc0"
+notes = "Official 2025 Schedule M1CWFC for Minnesota Child Tax Credit and Working Family Credit."
+
+[[source]]
+id = "mn-dor.niit.2025"
+title = "2025 Schedule NIIT, Net Investment Income Tax"
+publisher = "MN-DOR"
+url = "https://www.revenue.state.mn.us/sites/default/files/2025-12/niit-25.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "f7358285c3a5303a7c016fdec55d4441a6610160fbf88e87a35700017536933c"
+notes = "Official 2025 Schedule NIIT for Minnesota 1% Net Investment Income Tax over $1,000,000."
+
+[[source]]
+id = "mn-dor.m1c.2025"
+title = "2025 Schedule M1C, Other Nonrefundable Credits"
+publisher = "MN-DOR"
+url = "https://www.revenue.state.mn.us/sites/default/files/2026-01/m1c-25.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "3d15a4124893b44e4fbed8901ad113a9c1941683ad92318c7aa2af9231d045ab"
+notes = "Official 2025 Schedule M1C for nonrefundable credits."
+
+[[source]]
+id = "mn-dor.m1sa.2025"
+title = "2025 Schedule M1SA, Minnesota Itemized Deductions"
+publisher = "MN-DOR"
+url = "https://www.revenue.state.mn.us/sites/default/files/2025-12/m1sa-25_0.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "2f480a60b5257b9823b2fc9596ed12210c48bef8f2969e5c59c61ab3584cd5f3"
+notes = "Official 2025 Schedule M1SA for Minnesota itemized deductions (out-of-scope boundary in Tier 1)."
+
+[[source]]
+id = "mn-dor.m1nr.2025"
+title = "2025 Schedule M1NR, Nonresidents/Part-Year Residents"
+publisher = "MN-DOR"
+url = "https://www.revenue.state.mn.us/sites/default/files/2026-07/m1nr-25.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "cfcb0621e03a91b480222e253433f251e9db9e3ea4e95d290ecd79e1e8937ca8"
+notes = "Official 2025 Schedule M1NR for nonresidents and part-year residents (out-of-scope boundary in Tier 1)."
+
+[[source]]
+id = "mn-dor.m1cr.2025"
+title = "2025 Schedule M1CR, Credit for Income Tax Paid to Another State"
+publisher = "MN-DOR"
+url = "https://www.revenue.state.mn.us/sites/default/files/2026-07/m1cr-25.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "ff8c6325f2fec77fac93d2c13fa2e5979b143a7b264d47f997052eeaf34bd9b1"
+notes = "Official 2025 Schedule M1CR for credit for income taxes paid to another state (out-of-scope boundary in Tier 1)."
+
+[[source]]
+id = "mn-dor.m1w.2025"
+title = "2025 Schedule M1W, Minnesota Income Tax Withheld"
+publisher = "MN-DOR"
+url = "https://www.revenue.state.mn.us/sites/default/files/2026-03/m1w-25.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "ce7822316f08d93bb2992f6827946fbc47f51e74cf60b71a69f09c95c3a050ce"
+notes = "Official 2025 Schedule M1W for Minnesota income tax withheld."
+
+[[source]]
+id = "mn-leg.stat-290-06.2025"
+title = "Minnesota Statutes Section 290.06 — Rates of Tax; Credits"
+publisher = "MN-Legislature"
+url = "https://www.revisor.mn.gov/statutes/cite/290.06"
+format = "html"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "90f21cd0ef918ac473aee1aca13ec52f5f61fb0b2d291a6a33d55984f7e3e507"
+notes = "Minnesota statutory individual income tax rate brackets and indexing."
+
+[[source]]
+id = "mn-leg.stat-290-0132.2025"
+title = "Minnesota Statutes Section 290.0132 — Individuals; Subtractions from Federal Taxable Income"
+publisher = "MN-Legislature"
+url = "https://www.revisor.mn.gov/statutes/cite/290.0132"
+format = "html"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "076ad43849cd09b64b1457a07e300b5c5df10fa71529fe6c606e9fcae861f7c9"
+notes = "Minnesota statutory subtractions including U.S. government interest, standard/itemized deduction, dependent exemptions, and Social Security subtraction."
+
+[[source]]
+id = "mn-leg.stat-290-033.2025"
+title = "Minnesota Statutes Section 290.033 — Net Investment Income Tax"
+publisher = "MN-Legislature"
+url = "https://www.revisor.mn.gov/statutes/cite/290.033"
+format = "html"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "f06b9d9856171138874422cb90e91285fd3c163c72b0d46f0158cc08326d2a14"
+notes = "Minnesota statutory 1% net investment income tax over $1,000,000."

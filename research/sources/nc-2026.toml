@@ -1,0 +1,45 @@
+# North Carolina individual income tax sources, tax year 2026.
+
+[[source]]
+id = "nc-dor.nc30.2026"
+title = "2026 North Carolina Income Tax Withholding Tables and Instructions for Employers (Form NC-30)"
+publisher = "NC-DOR"
+url = "https://www.ncdor.gov/income-tax-withholding-tables-and-instructions-employers/open"
+format = "pdf"
+revision = "2026 (11-25)"
+retrieved = "2026-11-26"
+sha256 = "56a00f942c48c51019c3b78d72da1f1cc04969890678c107fe9d0386c5d655be"
+notes = "Official NCDOR Form NC-30 (rev. 11-25) confirming TY2026 individual income tax rate reduction to 3.99% (Session Law 2023-134) and $12,750 Single standard deduction."
+
+[[source]]
+id = "nc-dor.std-itemized.2026"
+title = "North Carolina Standard Deduction or North Carolina Itemized Deductions (NCDOR Filing Topics)"
+publisher = "NC-DOR"
+url = "https://www.ncdor.gov/taxes-forms/individual-income-tax/filing-topics/north-carolina-standard-deduction-or-north-carolina-itemized-deductions"
+format = "html"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "c13a17c7b03218807d560efb0ddc013c527f18d1877ddd6553f6f674a13be323"
+notes = "Official NCDOR guidance on NC standard deductions ($12,750 Single/MFS, $19,125 HOH, $25,500 MFJ/QSS, $0 MFS spouse itemizes) and Schedule A rules."
+
+[[source]]
+id = "nc-leg.gs105-153-7.2026"
+title = "North Carolina General Statutes s. 105-153.7 — Individual income tax imposed"
+publisher = "NC-Legislature"
+url = "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_105/GS_105-153.7.html"
+format = "html"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "32b3852efdedb19b585193c53e5f3c4fe5941301ca9d49f3c75977437d52ecfe"
+notes = "Enacted G.S. 105-153.7(a) establishing 3.99% flat individual income tax rate for taxable years beginning after 2025."
+
+[[source]]
+id = "nc-leg.gs105-153-5.2026"
+title = "North Carolina General Statutes s. 105-153.5 — Modifications to adjusted gross income"
+publisher = "NC-Legislature"
+url = "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_105/GS_105-153.5.html"
+format = "html"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "f1a24c9f7aa3af6225491b88f08e75d10a471c74642bee63d2966f79ffbbf44f"
+notes = "Enacted G.S. 105-153.5 including standard deduction amounts, Child Deduction table (subsection a1), Schedule A rules, and TY2026 effective modifications."

@@ -1,0 +1,117 @@
+# Kansas Department of Revenue and Office of Revisor of Statutes sources, tax year 2026.
+
+[[source]]
+id = "ksdor.k40es.2026"
+title = "2026 Form K-40ES — Kansas Individual Estimated Income Tax Vouchers and Worksheet"
+publisher = "KS-DOR"
+url = "https://www.ksrevenue.gov/pdf/k-40es26.pdf"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "8ce02ac89717ac81f832629c677fa6cd7f743944d21fe1bb2c6881c529d38490"
+notes = "Official 2026 Form K-40ES confirming TY2026 Kansas Standard Deduction Chart ($3,605 Single, $8,240 MFJ, $4,120 MFS, $6,180 HoH) and 5.20%/5.58% two-bracket Tax Computation Schedules ($23,000/$46,000)."
+
+[[source]]
+id = "ksdor.notice26_06.2026"
+title = "Kansas DOR Notice 26-06 — Gun and Ammunition Storage Tax Credit (TY2026-2028)"
+publisher = "KS-DOR"
+url = "https://www.ksrevenue.gov/taxnotices/notice26-06.pdf"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "736a99a0ad8628bd18673dc06c7e2da43604f051eb0094080f92bcd16f41e7f4"
+notes = "Official KS DOR notice establishing nonrefundable 25% Gun & Ammunition Storage Tax Credit (max $250) effective for tax years 2026 through 2028 (out-of-scope Schedule K credit)."
+
+[[source]]
+id = "ksdor.notice26_07.2026"
+title = "Kansas DOR Notice 26-07 — Exemption of Health Care Sharing Ministry Payments (Eff. TY2027)"
+publisher = "KS-DOR"
+url = "https://www.ksrevenue.gov/taxnotices/notice26-07.pdf"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "c9b87ab4c7078d04d9c1ed92bd0f649feb4ad7d5a823a1778972b003185f32bd"
+notes = "Official KS DOR notice confirming K.S.A. § 79-32,117 health care sharing ministry subtraction applies beginning tax year 2027 (not TY2026)."
+
+[[source]]
+id = "ksdor.notice26_08.2026"
+title = "Kansas DOR Notice 26-08 — Exemption of Contributions to Portable Benefit Accounts (Eff. TY2027)"
+publisher = "KS-DOR"
+url = "https://www.ksrevenue.gov/taxnotices/notice26-08.pdf"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "8225dfb910e65e6befc9c5791b0fd2c7f5d29a30fa6a65c86456bf86cfc44122"
+notes = "Official KS DOR notice confirming portable benefit account subtraction applies beginning tax year 2027 (not TY2026)."
+
+[[source]]
+id = "ksdor.notice26_11.2026"
+title = "Kansas DOR Notice 26-11 — Individual Income Tax Rate Reduction Revenue Determination"
+publisher = "KS-DOR"
+url = "https://www.ksrevenue.gov/taxnotices/notice26-11.pdf"
+revision = "2026 (2026-10-15)"
+retrieved = "2026-11-26"
+sha256 = "d87995f8b429a2258bf82aac2ac4a8f00ff8207e103e09069b0d7518e8397c1b"
+notes = "Official Oct. 15, 2026 KS DOR revenue determination confirming FY2026 general fund receipts fell below the statutory threshold under K.S.A. § 79-32,110c, leaving 5.20%/5.58% rates unchanged."
+
+[[source]]
+id = "ksleg.ksa79_32_110.2026"
+title = "K.S.A. § 79-32,110 — Kansas Individual Income Tax Rates and Brackets"
+publisher = "KS-Legislature"
+url = "https://ksrevisor.gov/statutes/chapters/ch79/079_032_0110.html"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "d375b99f53120914314b4c46fd9a4b7c5140a6c0bebbea0851a9fd8f47ed88d6"
+format = "html"
+notes = "Enacted K.S.A. § 79-32,110(a) two-bracket 5.20%/5.58% schedules ($46,000 MFJ / $23,000 all others) for TY2024 and all tax years thereafter."
+
+[[source]]
+id = "ksleg.ksa79_32_110c.2026"
+title = "K.S.A. § 79-32,110c — Conditional Individual Income Tax Rate Reduction Formula"
+publisher = "KS-Legislature"
+url = "https://ksrevisor.gov/statutes/chapters/ch79/079_032_0110c.html"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "c8b2ff16b80cf370fd6136a454240f2af908fbf54dcfec7c27d4604521567409"
+format = "html"
+notes = "Enacted K.S.A. § 79-32,110c revenue-trigger rate reduction mechanism (no reduction triggered per Notice 26-11)."
+
+[[source]]
+id = "ksleg.ksa79_32_117.2026"
+title = "K.S.A. § 79-32,117 — Kansas Adjusted Gross Income Modifications"
+publisher = "KS-Legislature"
+url = "https://ksrevisor.gov/statutes/chapters/ch79/079_032_0117.html"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "f1e5390f1bad0a53a04775f0651a9dcebe3384ad505bf7a66f0d03d92d92809e"
+format = "html"
+notes = "Enacted K.S.A. § 79-32,117 governing Schedule S additions and subtractions including 100% Social Security exemption, U.S. obligations, and qualifying retirement benefits (subdivisions (xxxi)-(xxxiii) effective after Dec. 31, 2026)."
+
+[[source]]
+id = "ksleg.ksa79_32_119.2026"
+title = "K.S.A. § 79-32,119 — Kansas Standard Deduction"
+publisher = "KS-Legislature"
+url = "https://ksrevisor.gov/statutes/chapters/ch79/079_032_0119.html"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "1634e78a8a9edbe5803c2dea540c20e1ea8222a02275fa3e7c73c875a2e49a47"
+format = "html"
+notes = "Enacted K.S.A. § 79-32,119 setting standard deduction ($3,605 Single, $8,240 MFJ, $4,120 MFS, $6,180 HoH) plus $850/$700 age 65+ and blind additions."
+
+[[source]]
+id = "ksleg.ksa79_32_121.2026"
+title = "K.S.A. § 79-32,121 — Kansas Personal Exemptions"
+publisher = "KS-Legislature"
+url = "https://ksrevisor.gov/statutes/chapters/ch79/079_032_0121.html"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "30bc6c6ba49cb63455d7c7e170764314a78b2815b9c260d0073f1a80b854b919"
+format = "html"
+notes = "Enacted K.S.A. § 79-32,121 ($18,320 MFJ, $9,160 Single/MFS/HoH, +$2,320 HoH, +$2,320 per dependent/born-in-year/stillbirth/100% disabled veteran)."
+
+[[source]]
+id = "ksleg.ksa79_32_205.2026"
+title = "K.S.A. § 79-32,205 — Kansas Earned Income Tax Credit"
+publisher = "KS-Legislature"
+url = "https://ksrevisor.gov/statutes/chapters/ch79/079_032_0205.html"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "803ef061593ddb7c3d834842b98934b1b93592a6b62e84cd551a2a04f4a1c901"
+format = "html"
+notes = "Enacted K.S.A. § 79-32,205 establishing refundable 17% Kansas Earned Income Tax Credit for resident individuals."

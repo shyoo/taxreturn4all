@@ -1,0 +1,43 @@
+[meta]
+id = "va-investor-cg-treasury"
+tax_year = 2025
+jurisdictions = ["us", "va"]
+provenance = "synthetic"
+source = "va-tax.f760.2025 Line 7; va-tax.sch_adj.2025 Line 4; va-tax.i760.2025 pp. 11, 19, 35"
+notes = "Single Virginia full-year resident with $110,000 W-2 ($6,000 VA withholding), $2,500 bank interest, $6,000 U.S. Treasury interest (subtracted on Schedule ADJ Line 4), and $40,000 long-term capital gain. FAGI = $158,500; VAGI = $152,500; taxable income = $142,820; VA tax = $7,955; amount owed = $1,955."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1980-02-14"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.capital_sales.0.proceeds" = "100000.00"
+"us.capital_sales.0.basis" = "60000.00"
+"us.capital_sales.0.term" = "long"
+"us.capital_sales.0.records_complete" = true
+"us.capital_sales.0.wash_sale_reviewed" = true
+"va.residency" = "full_year_resident"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "110000.00", "15" = "VA", "16" = "110000.00", "17" = "6000.00" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "2500.00", "3" = "6000.00" }
+
+[expected]
+"us.schd.l15" = "40000"
+"us.f1040.l11a" = "158500"
+"va.f760.l7" = "6000"
+"va.f760.l9" = "152500"
+"va.f760.l15" = "142820"
+"va.f760.l16" = "7955"
+"va.f760.l18" = "7955"
+"va.f760.l35" = "1955"
+"va.summary.agi" = "152500"
+"va.summary.total_tax" = "7955"
+"va.summary.refund_or_owed" = "-1955"

@@ -1,0 +1,64 @@
+[meta]
+id = "nd-investor-treasury-ltcg"
+tax_year = 2025
+jurisdictions = ["us", "nd"]
+provenance = "synthetic"
+source = "nd-stc.nd1.2025 Lines 5, 6, 13; nd-stc.nd1-booklet.2025 pp.12-13; nd-stc.tax-tables.2025 p.7; N.D.C.C. § 57-38-30.3(2)(a),(d)"
+notes = "Single full-year ND investor with $90,025 W-2 wages ($2,000 ND withholding), $1,000 bank interest, $4,000 U.S. Treasury interest (1099-INT Box 3), $5,000 qualified dividends (1099-DIV Box 1a/1b), and $20,000 net long-term capital gain. Federal AGI = $120,025; Federal Taxable Income (ND-1 Line 1b) = $104,275. ND Form ND-1 subtracts: Line 5 U.S. obligations interest = $4,000; Line 6 40% net LTCG exclusion = $8,000; Line 13 40% qualified dividend exclusion = $2,000 -> Line 17 = $14,000 -> ND taxable income = $90,275. Tax = round((90,275 - 48,475) * 1.95%) = round(41,800 * 1.95%) = round(815.10) = $815 (matches 2025 ND Tax Table row 90,250-90,300). Less $2,000 withholding -> $1,185 refund."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1977-11-02"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.capital_sales.0.proceeds" = "50000.00"
+"us.capital_sales.0.basis" = "30000.00"
+"us.capital_sales.0.term" = "long"
+"us.capital_sales.0.records_complete" = true
+"us.capital_sales.0.wash_sale_reviewed" = true
+"nd.residency" = "full_year_resident"
+"nd.estimated_payments" = "0.00"
+"nd.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "90025.00", "2" = "12000.00", "15" = "ND", "16" = "90025.00", "17" = "2000.00" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "1000.00", "3" = "4000.00" }
+
+[[documents]]
+kind = "1099-div"
+owner = "taxpayer"
+boxes = { "1a" = "5000.00", "1b" = "5000.00" }
+
+[expected]
+"us.f1040.l2b" = "5000"
+"us.f1040.l3a" = "5000"
+"us.f1040.l3b" = "5000"
+"us.f1040.l7a" = "20000"
+"us.f1040.l11a" = "120025"
+"us.f1040.l12e" = "15750"
+"us.f1040.l15" = "104275"
+"nd.nd1.l1a" = "120025"
+"nd.nd1.l1b" = "104275"
+"nd.nd1.l5" = "4000"
+"nd.nd1.l6" = "8000"
+"nd.nd1.l13" = "2000"
+"nd.nd1.l17" = "14000"
+"nd.nd1.l18" = "90275"
+"nd.nd1.l19" = "90275"
+"nd.nd1.l20" = "815"
+"nd.nd1.l25" = "815"
+"nd.nd1.l26" = "2000"
+"nd.nd1.l28" = "2000"
+"nd.nd1.l29" = "1185"
+"nd.nd1.l32" = "1185"
+"nd.summary.agi" = "120025"
+"nd.summary.taxable_income" = "90275"
+"nd.summary.total_tax" = "815"
+"nd.summary.refund_or_owed" = "1185"

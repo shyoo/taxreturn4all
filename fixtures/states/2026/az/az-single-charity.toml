@@ -1,0 +1,30 @@
+[meta]
+id = "az-single-charity"
+tax_year = 2026
+jurisdictions = ["us", "az"]
+provenance = "synthetic"
+source = "A.R.S. §§ 43-1011, 43-1041(H),(I)(2); H.B. 4168 § 16; research/specs/2026/az/resident.md"
+notes = "Spec Example 1: Single full-year AZ resident, FAGI $65,000, $600 charitable gifts, $1,300 AZ withholding. TY2026 std ded $16,100 + $600 charitable (100% under H.B. 4168) -> AZ taxable $48,300 * 2.5% = $1,208; refund +$92."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1990-05-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"az.residency" = "full_year_resident"
+"az.other_state_credit_claimed" = false
+"az.f140.charitable_cash" = "600.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "65000.00", "15" = "AZ", "16" = "65000.00", "17" = "1300.00" }
+
+[expected]
+"az.f140.l43" = "16100"
+"az.f140.l44" = "600"
+"az.f140.l45" = "48300"
+"az.f140.l46" = "1208"
+"az.summary.total_tax" = "1208"
+"az.summary.refund_or_owed" = "92"

@@ -1,0 +1,63 @@
+[meta]
+id = "il-mfj-dependents"
+tax_year = 2025
+jurisdictions = ["us", "il"]
+provenance = "synthetic"
+source = "ildor.il1040.2025; ildor.il1040i.2025 pp.1, 8; ildor.schile.2025 Step 2 Line 1; IRS i1040gi (2025)"
+notes = "MFJ full-year Illinois residents with $120,000 combined wages, $5,000 IL withholding, and 2 dependents. IL base income = $120,000. Exemptions (AGI <= $500,000): Line 10a = 2 * $2,850 = $5,700; Line 10d (Schedule IL-E/EITC Step 2 Line 1) = 2 * $2,850 = $5,700; Line 10 = $11,400. Net income = $108,600. Tax = round(108,600 * 4.95%) = round(5,375.70) = $5,376. Withholding $5,000 -> amount owed $376."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1982-05-12"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.dob" = "1984-08-22"
+"us.spouse.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.person.0.relationship" = "son"
+"us.person.0.dob" = "2012-03-10"
+"us.person.0.citizenship" = "us_citizen"
+"us.person.0.ssn_valid_for_employment" = true
+"us.person.0.has_valid_tin" = true
+"us.person.0.months_lived_with_taxpayer" = 12
+"us.person.0.gross_income" = "0.00"
+"us.person.0.taxpayer_provided_over_half_support" = true
+"us.person.1.relationship" = "daughter"
+"us.person.1.dob" = "2018-09-20"
+"us.person.1.citizenship" = "us_citizen"
+"us.person.1.ssn_valid_for_employment" = true
+"us.person.1.has_valid_tin" = true
+"us.person.1.months_lived_with_taxpayer" = 12
+"us.person.1.gross_income" = "0.00"
+"us.person.1.taxpayer_provided_over_half_support" = true
+"il.residency" = "full_year_resident"
+"il.estimated_payments" = "0.00"
+"il.other_state_credit_claimed" = false
+"il.use_tax.method" = "none"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "80000.00", "15" = "IL", "16" = "80000.00", "17" = "3500.00" }
+
+[[documents]]
+kind = "w2"
+owner = "spouse"
+boxes = { "1" = "40000.00", "15" = "IL", "16" = "40000.00", "17" = "1500.00" }
+
+[expected]
+"us.f1040.l11a" = "120000"
+"il.il1040.l1" = "120000"
+"il.il1040.l9" = "120000"
+"il.il1040.l10a" = "5700"
+"il.schile.s2.l1" = "5700"
+"il.il1040.l10d" = "5700"
+"il.il1040.l10" = "11400"
+"il.il1040.l11" = "108600"
+"il.il1040.l12" = "5376"
+"il.il1040.l23" = "5376"
+"il.il1040.l24" = "5376"
+"il.il1040.l25" = "5000"
+"il.il1040.l31" = "5000"
+"il.il1040.l33" = "376"
+"il.il1040.l41" = "376"

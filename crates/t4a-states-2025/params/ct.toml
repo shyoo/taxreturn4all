@@ -1,0 +1,322 @@
+# Connecticut parameters for tax year 2025 (returns filed in 2026).
+#
+# Every group carries `source` citing documents registered in
+# `research/sources/ct-2025.toml` (cache them with `cargo xtask fetch-sources`).
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("4.5" = 4.5%).
+# Filing-status keys: single | mfj | mfs | hoh | qss.
+
+[tax_brackets]
+source = "ctdrs.tcs.2025 p.2, Table B - Initial Tax Calculation for 2025 Taxable Year; Conn. Gen. Stat. § 12-700"
+note = "Each row is the bottom of a marginal bracket ('over') and its marginal rate. Applied to Form CT-1040 TCS Line 3 (Connecticut Taxable Income = Line 1 CT AGI minus Line 2 Table A Personal Exemption), then adjusted by Table C (2% phase-out add-back), Table D (tax recapture), and Table E (personal tax credit)."
+single = [
+    { over = "0", rate = "2.00" },
+    { over = "10000", rate = "4.5" },
+    { over = "50000", rate = "5.5" },
+    { over = "100000", rate = "6.0" },
+    { over = "200000", rate = "6.5" },
+    { over = "250000", rate = "6.9" },
+    { over = "500000", rate = "6.99" },
+]
+mfj = [
+    { over = "0", rate = "2.00" },
+    { over = "20000", rate = "4.5" },
+    { over = "100000", rate = "5.5" },
+    { over = "200000", rate = "6.0" },
+    { over = "400000", rate = "6.5" },
+    { over = "500000", rate = "6.9" },
+    { over = "1000000", rate = "6.99" },
+]
+mfs = [
+    { over = "0", rate = "2.00" },
+    { over = "10000", rate = "4.5" },
+    { over = "50000", rate = "5.5" },
+    { over = "100000", rate = "6.0" },
+    { over = "200000", rate = "6.5" },
+    { over = "250000", rate = "6.9" },
+    { over = "500000", rate = "6.99" },
+]
+hoh = [
+    { over = "0", rate = "2.00" },
+    { over = "16000", rate = "4.5" },
+    { over = "80000", rate = "5.5" },
+    { over = "160000", rate = "6.0" },
+    { over = "320000", rate = "6.5" },
+    { over = "400000", rate = "6.9" },
+    { over = "800000", rate = "6.99" },
+]
+qss = [
+    { over = "0", rate = "2.00" },
+    { over = "20000", rate = "4.5" },
+    { over = "100000", rate = "5.5" },
+    { over = "200000", rate = "6.0" },
+    { over = "400000", rate = "6.5" },
+    { over = "500000", rate = "6.9" },
+    { over = "1000000", rate = "6.99" },
+]
+
+[personal_exemption]
+source = "ctdrs.tcs.2025 p.1, Table A - Personal Exemptions for 2025 Taxable Year; ctdrs.i1040.2025 p.19; Conn. Gen. Stat. § 12-702"
+note = "Maximum personal exemption applies when CT AGI <= phaseout_over; reduced by $1,000 for each $1,000 (or fraction thereof) of CT AGI above phaseout_over until $0 when CT AGI > zero_over."
+max = { single = "15000", mfj = "24000", mfs = "12000", hoh = "19000", qss = "24000" }
+phaseout_over = { single = "30000", mfj = "48000", mfs = "24000", hoh = "38000", qss = "48000" }
+step = "1000"
+reduction = "1000"
+zero_over = { single = "44000", mfj = "71000", mfs = "35000", hoh = "56000", qss = "71000" }
+
+[two_percent_phaseout]
+source = "ctdrs.tcs.2025 p.3, Table C - 2% Tax Rate Phase-Out Add-Back; ctdrs.i1040.2025 p.20; Conn. Gen. Stat. § 12-700(a)(10)"
+note = "Adds back the benefit of the 2.00% bottom bracket (down from 3% prior to TY2024): $0 for CT AGI <= over; increases by `increment` per `step` (or fraction thereof) of CT AGI above `over`, capped at `max`."
+over = { single = "56500", mfj = "100500", mfs = "50250", hoh = "78500", qss = "100500" }
+step = { single = "5000", mfj = "5000", mfs = "2500", hoh = "4000", qss = "5000" }
+increment = { single = "25", mfj = "50", mfs = "25", hoh = "40", qss = "50" }
+max = { single = "250", mfj = "500", mfs = "250", hoh = "400", qss = "500" }
+
+[tax_recapture]
+source = "ctdrs.tcs.2025 p.4, Table D - Tax Recapture; ctdrs.i1040.2025 pp.21-22; Conn. Gen. Stat. § 12-700(a)(10)"
+note = "Statutory benefit recapture on Form CT-1040 TCS Line 6. Each tier specifies CT AGI `over`, `up_to` (inclusive ceiling for stepped phase-in), `step`, `increment`, `base`, and `plateau` above `up_to` until the next tier."
+single = [
+    { over = "105000", up_to = "150000", step = "5000", increment = "25", base = "0", plateau = "250" },
+    { over = "200000", up_to = "345000", step = "5000", increment = "90", base = "250", plateau = "2950" },
+    { over = "500000", up_to = "540000", step = "5000", increment = "50", base = "2950", plateau = "3400" },
+]
+mfs = [
+    { over = "105000", up_to = "150000", step = "5000", increment = "25", base = "0", plateau = "250" },
+    { over = "200000", up_to = "345000", step = "5000", increment = "90", base = "250", plateau = "2950" },
+    { over = "500000", up_to = "540000", step = "5000", increment = "50", base = "2950", plateau = "3400" },
+]
+mfj = [
+    { over = "210000", up_to = "300000", step = "10000", increment = "50", base = "0", plateau = "500" },
+    { over = "400000", up_to = "690000", step = "10000", increment = "180", base = "500", plateau = "5900" },
+    { over = "1000000", up_to = "1080000", step = "10000", increment = "100", base = "5900", plateau = "6800" },
+]
+qss = [
+    { over = "210000", up_to = "300000", step = "10000", increment = "50", base = "0", plateau = "500" },
+    { over = "400000", up_to = "690000", step = "10000", increment = "180", base = "500", plateau = "5900" },
+    { over = "1000000", up_to = "1080000", step = "10000", increment = "100", base = "5900", plateau = "6800" },
+]
+hoh = [
+    { over = "168000", up_to = "240000", step = "8000", increment = "40", base = "0", plateau = "400" },
+    { over = "320000", up_to = "552000", step = "8000", increment = "140", base = "400", plateau = "4600" },
+    { over = "800000", up_to = "864000", step = "8000", increment = "80", base = "4600", plateau = "5320" },
+]
+
+[personal_tax_credit]
+source = "ctdrs.tcs.2025 p.5, Table E - Personal Tax Credits for 2025 Taxable Year; ctdrs.i1040.2025 p.23; Conn. Gen. Stat. § 12-703"
+note = "Decimal credit rate (entered as percent strings: '75' = .75) applied to TCS Line 7 (Table B + Table C + Table D) when CT AGI > `over` and <= next tier `over`."
+single = [
+    { over = "15000", rate = "75" },
+    { over = "18800", rate = "70" },
+    { over = "19300", rate = "65" },
+    { over = "19800", rate = "60" },
+    { over = "20300", rate = "55" },
+    { over = "20800", rate = "50" },
+    { over = "21300", rate = "45" },
+    { over = "21800", rate = "40" },
+    { over = "22300", rate = "35" },
+    { over = "25000", rate = "30" },
+    { over = "25500", rate = "25" },
+    { over = "26000", rate = "20" },
+    { over = "26500", rate = "15" },
+    { over = "31300", rate = "14" },
+    { over = "31800", rate = "13" },
+    { over = "32300", rate = "12" },
+    { over = "32800", rate = "11" },
+    { over = "33300", rate = "10" },
+    { over = "60000", rate = "9" },
+    { over = "60500", rate = "8" },
+    { over = "61000", rate = "7" },
+    { over = "61500", rate = "6" },
+    { over = "62000", rate = "5" },
+    { over = "62500", rate = "4" },
+    { over = "63000", rate = "3" },
+    { over = "63500", rate = "2" },
+    { over = "64000", rate = "1" },
+    { over = "64500", rate = "0" },
+]
+mfj = [
+    { over = "24000", rate = "75" },
+    { over = "30000", rate = "70" },
+    { over = "30500", rate = "65" },
+    { over = "31000", rate = "60" },
+    { over = "31500", rate = "55" },
+    { over = "32000", rate = "50" },
+    { over = "32500", rate = "45" },
+    { over = "33000", rate = "40" },
+    { over = "33500", rate = "35" },
+    { over = "40000", rate = "30" },
+    { over = "40500", rate = "25" },
+    { over = "41000", rate = "20" },
+    { over = "41500", rate = "15" },
+    { over = "50000", rate = "14" },
+    { over = "50500", rate = "13" },
+    { over = "51000", rate = "12" },
+    { over = "51500", rate = "11" },
+    { over = "52000", rate = "10" },
+    { over = "96000", rate = "9" },
+    { over = "96500", rate = "8" },
+    { over = "97000", rate = "7" },
+    { over = "97500", rate = "6" },
+    { over = "98000", rate = "5" },
+    { over = "98500", rate = "4" },
+    { over = "99000", rate = "3" },
+    { over = "99500", rate = "2" },
+    { over = "100000", rate = "1" },
+    { over = "100500", rate = "0" },
+]
+mfs = [
+    { over = "12000", rate = "75" },
+    { over = "15000", rate = "70" },
+    { over = "15500", rate = "65" },
+    { over = "16000", rate = "60" },
+    { over = "16500", rate = "55" },
+    { over = "17000", rate = "50" },
+    { over = "17500", rate = "45" },
+    { over = "18000", rate = "40" },
+    { over = "18500", rate = "35" },
+    { over = "20000", rate = "30" },
+    { over = "20500", rate = "25" },
+    { over = "21000", rate = "20" },
+    { over = "21500", rate = "15" },
+    { over = "25000", rate = "14" },
+    { over = "25500", rate = "13" },
+    { over = "26000", rate = "12" },
+    { over = "26500", rate = "11" },
+    { over = "27000", rate = "10" },
+    { over = "48000", rate = "9" },
+    { over = "48500", rate = "8" },
+    { over = "49000", rate = "7" },
+    { over = "49500", rate = "6" },
+    { over = "50000", rate = "5" },
+    { over = "50500", rate = "4" },
+    { over = "51000", rate = "3" },
+    { over = "51500", rate = "2" },
+    { over = "52000", rate = "1" },
+    { over = "52500", rate = "0" },
+]
+hoh = [
+    { over = "19000", rate = "75" },
+    { over = "24000", rate = "70" },
+    { over = "24500", rate = "65" },
+    { over = "25000", rate = "60" },
+    { over = "25500", rate = "55" },
+    { over = "26000", rate = "50" },
+    { over = "26500", rate = "45" },
+    { over = "27000", rate = "40" },
+    { over = "27500", rate = "35" },
+    { over = "34000", rate = "30" },
+    { over = "34500", rate = "25" },
+    { over = "35000", rate = "20" },
+    { over = "35500", rate = "15" },
+    { over = "44000", rate = "14" },
+    { over = "44500", rate = "13" },
+    { over = "45000", rate = "12" },
+    { over = "45500", rate = "11" },
+    { over = "46000", rate = "10" },
+    { over = "74000", rate = "9" },
+    { over = "74500", rate = "8" },
+    { over = "75000", rate = "7" },
+    { over = "75500", rate = "6" },
+    { over = "76000", rate = "5" },
+    { over = "76500", rate = "4" },
+    { over = "77000", rate = "3" },
+    { over = "77500", rate = "2" },
+    { over = "78000", rate = "1" },
+    { over = "78500", rate = "0" },
+]
+qss = [
+    { over = "24000", rate = "75" },
+    { over = "30000", rate = "70" },
+    { over = "30500", rate = "65" },
+    { over = "31000", rate = "60" },
+    { over = "31500", rate = "55" },
+    { over = "32000", rate = "50" },
+    { over = "32500", rate = "45" },
+    { over = "33000", rate = "40" },
+    { over = "33500", rate = "35" },
+    { over = "40000", rate = "30" },
+    { over = "40500", rate = "25" },
+    { over = "41000", rate = "20" },
+    { over = "41500", rate = "15" },
+    { over = "50000", rate = "14" },
+    { over = "50500", rate = "13" },
+    { over = "51000", rate = "12" },
+    { over = "51500", rate = "11" },
+    { over = "52000", rate = "10" },
+    { over = "96000", rate = "9" },
+    { over = "96500", rate = "8" },
+    { over = "97000", rate = "7" },
+    { over = "97500", rate = "6" },
+    { over = "98000", rate = "5" },
+    { over = "98500", rate = "4" },
+    { over = "99000", rate = "3" },
+    { over = "99500", rate = "2" },
+    { over = "100000", rate = "1" },
+    { over = "100500", rate = "0" },
+]
+
+[property_tax_credit]
+source = "ctdrs.f1040.2025 p.4 Schedule 3; ctdrs.i1040.2025 pp.14-15, 27 Property Tax Credit Table; Conn. Gen. Stat. § 12-704c"
+note = "Nonrefundable credit up to $300 on CT primary residence and up to 1 motor vehicle (2 for MFJ/QSS), reduced by the table phase-out percentage (`rate` = % reduction, so allowable credit = base * (100% - rate))."
+max_credit = "300"
+max_vehicles = { single = 1, mfj = 2, mfs = 1, hoh = 1, qss = 2 }
+phaseout_over = { single = "49500", mfj = "70500", mfs = "35250", hoh = "54500", qss = "70500" }
+phaseout_step = { single = "10000", mfj = "10000", mfs = "5000", hoh = "10000", qss = "10000" }
+reduction_per_step_pct = "15"
+max_reduction_pct = "100"
+
+[eitc]
+source = "ctdrs.eitc.2025 pp.1-2; ctdrs.i1040.2025 pp.3, 16-17; Conn. Gen. Stat. § 12-704e"
+note = "Refundable Connecticut Earned Income Tax Credit: 40% of allowed federal EIC plus $250 expansion bonus if at least one qualifying child is listed on Schedule CT-EITC Line 5 (federal Schedule EIC). Disallowed if investment income > $11,950."
+rate = "40"
+qualifying_child_bonus = "250"
+investment_income_limit = "11950"
+
+[social_security]
+source = "ctdrs.i1040.2025 pp.8-9, 24 Social Security Benefit Adjustment Worksheet; Conn. Gen. Stat. § 12-701(a)(20)(B)(x)"
+note = "100% of federally taxable SS is subtracted if Federal AGI < $75,000 (Single/MFS) or < $100,000 (MFJ/QSS/HoH). Above threshold, max CT taxable SS is 25% of min(Net SS benefits, Income over federal base), so subtraction = max(0, federally_taxable_ss - 25% * min(Line A, Line B))."
+full_exempt_below_fagi = { single = "75000", mfj = "100000", mfs = "75000", hoh = "100000", qss = "100000" }
+taxable_cap_rate = "25"
+
+[pension_and_annuity]
+source = "ctdrs.i1040.2025 pp.9-10, 24-25 Pension and Annuity Worksheet; Conn. Gen. Stat. § 12-701(a)(20)(B)(xx)-(xxi)"
+note = "For TY2025, Line 48b subtracts (100% of qualifying pension/annuity on 1040 Line 5b excluding military, RRB, and CT Teachers' pension + 75% of non-Roth IRA distributions on 1040 Line 4b) * phase-out decimal. CT Teachers' Retirement System is 50% on Line 45 (or 100% via Line 48b if below phase-out, without double-counting)."
+ira_inclusion_rate = "75"
+pension_inclusion_rate = "100"
+teachers_retirement_rate = "50"
+phaseout_single_mfs_hoh = [
+    { over_incl = "0", rate = "100" },
+    { over_incl = "75000", rate = "85" },
+    { over_incl = "77500", rate = "70" },
+    { over_incl = "80000", rate = "55" },
+    { over_incl = "82500", rate = "40" },
+    { over_incl = "85000", rate = "25" },
+    { over_incl = "87500", rate = "10" },
+    { over_incl = "90000", rate = "5" },
+    { over_incl = "95000", rate = "2.5" },
+    { over_incl = "100000", rate = "0" },
+]
+phaseout_mfj_qss = [
+    { over_incl = "0", rate = "100" },
+    { over_incl = "100000", rate = "85" },
+    { over_incl = "105000", rate = "70" },
+    { over_incl = "110000", rate = "55" },
+    { over_incl = "115000", rate = "40" },
+    { over_incl = "120000", rate = "25" },
+    { over_incl = "125000", rate = "10" },
+    { over_incl = "130000", rate = "5" },
+    { over_incl = "140000", rate = "2.5" },
+    { over_incl = "150000", rate = "0" },
+]
+
+[education_and_able]
+source = "ctdrs.i1040.2025 pp.9-10, Schedule 1 Lines 48 and 48d; Conn. Gen. Stat. § 12-701a"
+chet_limit = { single = "5000", mfj = "10000", mfs = "5000", hoh = "5000", qss = "10000" }
+able_limit = { single = "5000", mfj = "10000", mfs = "5000", hoh = "5000", qss = "10000" }
+chet_carryforward_years = 5
+
+[use_tax]
+source = "ctdrs.i1040.2025 pp.15-16, 28 Schedule 4"
+computer_rate = "1"
+general_rate = "6.35"
+luxury_rate = "7.75"
+vessel_rate = "2.99"

@@ -1,0 +1,92 @@
+# North Dakota Office of State Tax Commissioner forms, instructions, and Century Code, tax year 2025.
+
+[[source]]
+id = "nd-stc.nd1.2025"
+title = "2025 Form ND-1 North Dakota Individual Income Tax Return"
+publisher = "ND-STC"
+url = "https://www.tax.nd.gov/sites/www/files/documents/forms/individual/2025-iit/28702-form-nd-1-2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "e7c35d515b7b1e101bef3ceb04cd8363d5df3e44da19654982b8f26bfeed83da"
+notes = "Official 2025 Form ND-1 Individual Income Tax Return."
+
+[[source]]
+id = "nd-stc.nd1-booklet.2025"
+title = "2025 North Dakota Individual Income Tax Booklet (Instructions & Tax Tables)"
+publisher = "ND-STC"
+url = "https://www.tax.nd.gov/sites/www/files/documents/forms/individual/2025-iit/2025-individual-income-tax-booklet.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "cea20eda0416339cdd2b049c67c772ca62665eafe2f0384795204c4197b4d75b"
+notes = "Official 2025 Individual Income Tax Booklet including line-by-line Form ND-1 instructions, Tax Rate Schedules, and Tax Tables."
+
+[[source]]
+id = "nd-stc.nd1sa.2025"
+title = "2025 Schedule ND-1SA Statutory Adjustments"
+publisher = "ND-STC"
+url = "https://www.tax.nd.gov/sites/www/files/documents/forms/individual/2025-iit/28710-schedule-nd-1sa-2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "b89d6e92eb61fd5f7f01441fc55b919f2fadbf12f7abd7587ee0ad04463e3c71"
+notes = "Official 2025 Schedule ND-1SA for statutory subtractions and adjustments."
+
+[[source]]
+id = "nd-stc.nd1tc.2025"
+title = "2025 Schedule ND-1TC Tax Credits"
+publisher = "ND-STC"
+url = "https://www.tax.nd.gov/sites/www/files/documents/forms/individual/2025-iit/28742-schedule-nd-1tc-2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "6dbc52477179331807b7e91ee4008f8faf7ecf21cd74bd9a267f96f1a4fca8ac"
+notes = "Official 2025 Schedule ND-1TC for nonrefundable and refundable North Dakota tax credits."
+
+[[source]]
+id = "nd-stc.nd1nr.2025"
+title = "2025 Schedule ND-1NR Calculation of Tax for Nonresidents and Part-Year Residents"
+publisher = "ND-STC"
+url = "https://www.tax.nd.gov/sites/www/files/documents/forms/individual/2025-iit/28724-schedule-nd-1nr-2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "1c4d3d94dffba8ce845d64963ccb54efc685eda631ec24d1c2a9fb2e5d40432e"
+notes = "Official 2025 Schedule ND-1NR for nonresidents and part-year residents."
+
+[[source]]
+id = "nd-stc.tax-tables.2025"
+title = "2025 North Dakota Individual Income Tax Tables and Tax Rate Schedules"
+publisher = "ND-STC"
+url = "https://www.tax.nd.gov/sites/www/files/documents/forms/individual/2025-iit/tax-tables-2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "38bca613c723e5c2c8e6c6e89d2edc0641ef2d9cc6910970650baf80c3a80780"
+notes = "Official 2025 North Dakota Tax Tables and Tax Rate Schedules."
+
+[[source]]
+id = "nd-stc.prc.2025"
+title = "North Dakota Primary Residence Credit (PRC)"
+publisher = "ND-STC"
+url = "https://www.tax.nd.gov/prc"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "b363c6d89509e904f1a69bf57b08ecd560044e949863a132557ca44cc9b6f93c"
+format = "html"
+notes = "Official ND Office of State Tax Commissioner page explaining the Primary Residence Property Tax Credit (up to $1,600 under 2025 HB 1176, separate property tax application)."
+
+[[source]]
+id = "nd-leg.cc-57-38.2025"
+title = "North Dakota Century Code Chapter 57-38 — Income Tax"
+publisher = "ND-Legislature"
+url = "https://ndlegis.gov/cencode/t57c38.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "2429bef99ad1fccf9bc14f4e0d4cbb11948c3798fbadc3326677fd34c5e42979"
+notes = "Official codified North Dakota Century Code Chapter 57-38 (including § 57-38-30.3 consolidated 0%/1.95%/2.50% brackets, Social Security exemption, military retirement pay exclusion, and 40% net LTCG exclusion)."
+
+[[source]]
+id = "nd-leg.cc-57-02.2025"
+title = "North Dakota Century Code Chapter 57-02 — General Property Assessment (§ 57-02-08.9 Primary Residence Credit)"
+publisher = "ND-Legislature"
+url = "https://ndlegis.gov/cencode/t57c02.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "dd73e6c9ccea7e634b4fb2351d248f6d09abbb35b736d0605f89221bddc69b8c"
+notes = "Official codified North Dakota Century Code Chapter 57-02 including § 57-02-08.9 (Primary Residence Property Tax Credit, amended by 2025 HB 1176)."

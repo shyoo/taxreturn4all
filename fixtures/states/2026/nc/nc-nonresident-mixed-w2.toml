@@ -1,0 +1,43 @@
+[meta]
+id = "nc-nonresident-mixed-w2"
+tax_year = 2026
+jurisdictions = ["us", "nc"]
+provenance = "synthetic"
+source = "nc-dor.d400-schpn.2025; nc-dor.d401.2025; nc-leg.gs105-153-7.2026; research/specs/2026/nc/phase2.md"
+notes = "Single North Carolina nonresident with $60,000 TX W-2 and $40,000 NC W-2 ($1,450 NC withheld). Schedule PN ratio 0.4000 -> prorated NC taxable income $34,900 -> 3.99% tax $1,393; refund $57."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1990-04-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"nc.residency" = "nonresident"
+"nc.estimated_payments" = "0.00"
+"nc.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "15" = "TX", "16" = "60000.00", "17" = "0.00" }
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "40000.00", "15" = "NC", "16" = "40000.00", "17" = "1450.00" }
+
+[expected]
+"us.f1040.l11a" = "100000"
+"nc.d400.l6" = "100000"
+"nc.d400.l11" = "12750"
+"nc.d400.l12b" = "87250"
+"nc.schpn.l16_a" = "100000"
+"nc.schpn.l16_b" = "40000"
+"nc.schpn.l22" = "40000"
+"nc.schpn.l23" = "100000"
+"nc.d400.l14" = "34900"
+"nc.d400.l15" = "1393"
+"nc.d400.l20a" = "1450"
+"nc.summary.agi" = "100000"
+"nc.summary.total_tax" = "1393"
+"nc.summary.refund_or_owed" = "57"

@@ -1,0 +1,57 @@
+[meta]
+id = "de-part-year-pitnon-ostc-md"
+tax_year = 2026
+jurisdictions = ["us", "de"]
+provenance = "synthetic"
+source = "dedor.pitnon.2025; dedor.ipitnon.2025 pp.2, 9-10; deleg.title30_c11_sc02.2026 § 1111; research/specs/2026/de/phase2.md"
+notes = "Phase 2 Worked Example 3: Part-year DE resident on Form PIT-NON with $40,000 DE-period wages (incl. $10,000 taxed by MD) and $60,000 PA non-resident-period wages. Ratio = 0.4000 -> l43 = $2,148, l44a = $44, l45 OSTC = min(2148, round(0.1000 * 2148) = 215, 500) = $215 -> l48 = $1,889."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1991-06-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"de.residency" = "part_year_resident"
+"de.py.form_election" = "pit_non"
+"de.pitnon.de_wages" = "40000.00"
+"de.combined_separate_elected" = false
+"de.other_state_credit_claimed" = true
+"de.ostc.other_state" = "MD"
+"de.ostc.qualifying_income" = "10000.00"
+"de.ostc.other_state_total_income" = "10000.00"
+"de.ostc.tax_paid" = "500.00"
+"de.ostc.is_local_or_foreign" = false
+"de.local_tax_applicable" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "15" = "PA", "16" = "60000.00", "17" = "1842.00" }
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "30000.00", "15" = "DE", "16" = "30000.00", "17" = "1500.00" }
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "10000.00", "15" = "MD", "16" = "10000.00", "17" = "500.00" }
+
+[expected]
+"de.pitnon.l30a" = "40000"
+"de.pitnon.l38" = "100000"
+"de.pitnon.l42" = "96750"
+"de.pitnon.l43" = "2148"
+"de.pitnon.l44a" = "44"
+"de.pitnon.l45.ws.l8" = "215"
+"de.pitnon.l45.ws.l10" = "500"
+"de.pitnon.l45" = "215"
+"de.pitnon.l47" = "259"
+"de.pitnon.l48" = "1889"
+"de.pitnon.l49" = "1500"
+"de.pitnon.l55" = "389"
+"de.summary.agi" = "40000"
+"de.summary.total_tax" = "1889"
+"de.summary.refund_or_owed" = "-389"

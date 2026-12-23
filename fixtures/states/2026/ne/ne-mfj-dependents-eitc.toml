@@ -1,0 +1,56 @@
+[meta]
+id = "ne-mfj-dependents-eitc"
+tax_year = 2026
+jurisdictions = ["us", "ne"]
+provenance = "synthetic"
+source = "nedor.f1040n.2026; nedor.taxcalc.2026; ne-leg.nrs77-2715-07.2026; research/specs/2026/ne/resident.md"
+notes = "Spec Example 2 (adapted with exact TY2026 statutory Fed EITC $6,297): MFJ + 2 qualifying children, $36,000 W-2 ($500 NE wh). Standard deduction = $17,700; taxable = $18,300; tax = $556; 4 exemptions * $176 = $704 -> Line 35 = $0; NE EIC = 10% * $6,297 = $630; Line 54 = $1,130; refund = $1,130."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1988-06-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.dob" = "1990-02-20"
+"us.spouse.ssn_valid_for_employment" = true
+"us.person.0.relationship" = "son"
+"us.person.0.dob" = "2017-04-01"
+"us.person.0.citizenship" = "us_citizen"
+"us.person.0.ssn_valid_for_employment" = true
+"us.person.0.has_valid_tin" = true
+"us.person.0.months_lived_with_taxpayer" = 12
+"us.person.0.gross_income" = "0.00"
+"us.person.0.taxpayer_provided_over_half_support" = true
+"us.person.1.relationship" = "daughter"
+"us.person.1.dob" = "2020-09-10"
+"us.person.1.citizenship" = "us_citizen"
+"us.person.1.ssn_valid_for_employment" = true
+"us.person.1.has_valid_tin" = true
+"us.person.1.months_lived_with_taxpayer" = 12
+"us.person.1.gross_income" = "0.00"
+"us.person.1.taxpayer_provided_over_half_support" = true
+"ne.residency" = "full_year_resident"
+"ne.estimated_payments" = "0.00"
+"ne.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "36000.00", "15" = "NE", "16" = "36000.00", "17" = "500.00" }
+
+[expected]
+"us.f1040.l27a" = "6297"
+"ne.f1040n.l4" = "4"
+"ne.f1040n.l5" = "36000"
+"ne.f1040n.l6" = "17700"
+"ne.f1040n.l14" = "18300"
+"ne.f1040n.l15" = "556"
+"ne.f1040n.l18" = "704"
+"ne.f1040n.l35" = "0"
+"ne.f1040n.l44" = "630"
+"ne.f1040n.l54" = "1130"
+"ne.f1040n.l61" = "1130"
+"ne.f1040n.l64" = "1130"
+"ne.summary.agi" = "36000"
+"ne.summary.total_tax" = "0"
+"ne.summary.refund_or_owed" = "1130"

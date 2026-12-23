@@ -1,0 +1,185 @@
+# Vermont Department of Taxes and Vermont General Assembly sources, tax year 2025.
+
+[[source]]
+id = "vt-tax.in111.2025"
+title = "2025 Form IN-111, Vermont Income Tax Return"
+publisher = "VT-Tax"
+url = "https://tax.vermont.gov/sites/tax/files/documents/IN-111-2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "728c6d2a4f14d9a6c6fd5939e72a954c8c727db42daef4fd74568de6306827fc"
+notes = "Official TY2025 Form IN-111 (Rev. 10/25)."
+
+[[source]]
+id = "vt-tax.in111-instr.2025"
+title = "2025 Form IN-111 Instructions (Vermont Income Tax Return)"
+publisher = "VT-Tax"
+url = "https://tax.vermont.gov/sites/tax/files/documents/IN-111-Instr-2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "e56ef973b1831973e9448df80feb9ee8540f427794ecdc22352a77f8f4264639"
+notes = "Official TY2025 Form IN-111 line-by-line instructions (standard deduction, $1,250 65+/blind addition, $5,300 personal exemption, 3% minimum tax over $150k AGI, 5% charitable credit)."
+
+[[source]]
+id = "vt-tax.in112.2025"
+title = "2025 Schedule IN-112, Vermont Tax Adjustments and Credits"
+publisher = "VT-Tax"
+url = "https://tax.vermont.gov/sites/tax/files/documents/IN-112-2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "46babd72399c7345e9a4cc81121c5e564d642058ce6f8cb9b3ec974741a40015"
+notes = "Official TY2025 Schedule IN-112 (Part I additions/subtractions; Part II refundable Child & Dependent Care, Child Tax Credit, VT EITC, and Veteran Tax Credit)."
+
+[[source]]
+id = "vt-tax.in112-instr.2025"
+title = "2025 Schedule IN-112 Instructions"
+publisher = "VT-Tax"
+url = "https://tax.vermont.gov/sites/tax/files/documents/IN-112-Instr-2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "635103a8a6c7d1bfcac9664bed5526280ab227026728b54db14a0f8155981f24"
+notes = "Official TY2025 Schedule IN-112 instructions including Retirement/Social Security Exemption Worksheet, Military Retirement Exemption Worksheet, Child Tax Credit phaseout table, and 38%/100% EITC rules."
+
+[[source]]
+id = "vt-tax.in119.2025"
+title = "2025 Schedule IN-119, Vermont Tax Adjustments and Nonrefundable Credits"
+publisher = "VT-Tax"
+url = "https://tax.vermont.gov/sites/tax/files/documents/IN-119-2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "f74080fce7f4a141758e5405d54df2660869068c2e5e942a29b45ae90ccd6a15"
+notes = "Official TY2025 Schedule IN-119 (24% tax additions/subtractions and VHEIP 529 credit)."
+
+[[source]]
+id = "vt-tax.in119-instr.2025"
+title = "2025 Schedule IN-119 Instructions"
+publisher = "VT-Tax"
+url = "https://tax.vermont.gov/sites/tax/files/documents/IN-119-Instr-2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "f4e05d2d70f69ca79b0566c05f4e4de18c2b180c77daf283eae65d0bf63eb882"
+notes = "Official TY2025 Schedule IN-119 instructions."
+
+[[source]]
+id = "vt-tax.rate-sched.2025"
+title = "2025 Vermont Tax Rate Schedules (Schedules X, Y-1, Y-2, Z)"
+publisher = "VT-Tax"
+url = "https://tax.vermont.gov/sites/tax/files/documents/TaxRateSched-2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "58265bed9b063b749dc007ad5100362728e0dd797fe9e46ea4a02bd8b545cd08"
+notes = "Official TY2025 Vermont Tax Rate Schedules (3.35%/6.60%/7.60%/8.75% indexed thresholds) and 3% minimum tax note for AGI > $150,000."
+
+[[source]]
+id = "vt-tax.tax-tables.2025"
+title = "2025 Vermont Tax Tables (Taxable Income Under $75,000)"
+publisher = "VT-Tax"
+url = "https://tax.vermont.gov/sites/tax/files/documents/VermontTaxTables-2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "cd7ebb2e8b7948c21678df4987d4403f39b6618002345a7183a93e959e582485"
+notes = "Official TY2025 Vermont Tax Tables for taxable income under $75,000."
+
+[[source]]
+id = "vt-tax.in113.2025"
+title = "2025 Schedule IN-113, Vermont Income Adjustment Calculations"
+publisher = "VT-Tax"
+url = "https://tax.vermont.gov/sites/tax/files/documents/IN-113-2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "bcc8c666b823c294781f373b461d96e9877dc0174baf2ae2e853c09000d1c2ba"
+notes = "Official TY2025 Schedule IN-113 for nonresident/part-year boundary citation."
+
+[[source]]
+id = "vt-tax.in153.2025"
+title = "2025 Schedule IN-153, Vermont Capital Gains Exclusion Calculation"
+publisher = "VT-Tax"
+url = "https://tax.vermont.gov/sites/tax/files/documents/IN-153-2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "ef0431e75e5e233e0846bfe224ddcbd4a632331ea0fe1d8233f8fff2b5f1c13e"
+notes = "Official TY2025 Schedule IN-153 (Part I $5,000 Flat Exclusion, Part II 40% Percentage Exclusion, Part III 40% FTI cap)."
+
+[[source]]
+id = "vt-tax.in153-instr.2025"
+title = "2025 Schedule IN-153 Instructions, Capital Gains Exclusion"
+publisher = "VT-Tax"
+url = "https://tax.vermont.gov/sites/tax/files/documents/IN-153-Instr-2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "2cbf14f2c97868ace707b6050e9703531ee14cdb950cc01dd0902724bbef626a"
+notes = "Official TY2025 Schedule IN-153 instructions (32 V.S.A. § 5811(21)(B))."
+
+[[source]]
+id = "vt-leg.vsa32-5822.2025"
+title = "32 V.S.A. § 5822 — Tax on income of individuals, trusts, and estates"
+publisher = "VT-Legislature"
+url = "https://legislature.vermont.gov/statutes/section/32/151/05822"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "c2b151e8a6b2a685e00182bb93fb04cf235e7c71e2829067f2652a3e3d518dae"
+format = "html"
+notes = "Vermont Statutes Title 32 § 5822 establishing individual income tax rates, 3% minimum tax above $150,000 AGI, and 24% federal tax adjustments."
+
+[[source]]
+id = "vt-leg.vsa32-5828b.2025"
+title = "32 V.S.A. § 5828b — Earned Income Tax Credit"
+publisher = "VT-Legislature"
+url = "https://legislature.vermont.gov/statutes/section/32/151/05828b"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "672e5368c17fc693b52e2f5a6f858881393bf75410655850eff2fde86ce3eaa7"
+format = "html"
+notes = "Vermont Statutes Title 32 § 5828b setting VT EITC at 38% of federal EITC with qualifying children and 100% of federal EITC without qualifying children."
+
+[[source]]
+id = "vt-leg.vsa32-5830e.2025"
+title = "32 V.S.A. § 5830e — Retirement income; Social Security income"
+publisher = "VT-Legislature"
+url = "https://legislature.vermont.gov/statutes/section/32/151/05830e"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "90cac5d67329ad3e872e6d58fdcdacf257f310e0ca0256c8a4fbdac229e94956"
+format = "html"
+notes = "Vermont Statutes Title 32 § 5830e governing Social Security and qualifying government pension exclusions and AGI phaseouts."
+
+[[source]]
+id = "vt-leg.vsa32-5830f.2025"
+title = "32 V.S.A. § 5830f — Vermont Child Tax Credit"
+publisher = "VT-Legislature"
+url = "https://legislature.vermont.gov/statutes/section/32/151/05830f"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "a80bb367a202f35460d2e8de0efac140066eadc7d6beacdfdbed7d9379126709"
+format = "html"
+notes = "Vermont Statutes Title 32 § 5830f establishing $1,000 refundable credit per qualifying child age 6 or under and phaseout above $125,000 AGI."
+
+[[source]]
+id = "vt-tax.in117.2025"
+title = "2025 Schedule IN-117, Vermont Credit for Income Tax Paid to Other State or Canadian Province"
+publisher = "VT-Tax"
+url = "https://tax.vermont.gov/sites/tax/files/documents/IN-117-2025.pdf"
+revision = "2025"
+retrieved = "2026-12-02"
+sha256 = "27ea87750a6d3a47ee7506bf70f426b14d6bbac2e7a809ecfd5de5474816671b"
+notes = "Official TY2025 Vermont Schedule IN-117 computing credit for income tax paid to another state or Canadian province."
+
+[[source]]
+id = "vt-tax.in117-instr.2025"
+title = "2025 Schedule IN-117 Instructions, Credit for Income Tax Paid to Other State or Canadian Province"
+publisher = "VT-Tax"
+url = "https://tax.vermont.gov/sites/tax/files/documents/IN-117-Instr-2025.pdf"
+revision = "2025"
+retrieved = "2026-12-02"
+sha256 = "48a7d1b7e5d7ee4a006f1a24982ecc9783d577b320cafd494f0a5cd8b4c108f4"
+notes = "Official TY2025 Schedule IN-117 instructions covering full-year and part-year resident OSTC limits."
+
+[[source]]
+id = "vt-tax.in113-instr.2025"
+title = "2025 Schedule IN-113 Instructions, Vermont Income Adjustment Calculations"
+publisher = "VT-Tax"
+url = "https://tax.vermont.gov/sites/tax/files/documents/IN-113-Instr-2025.pdf"
+revision = "2025"
+retrieved = "2026-12-02"
+sha256 = "f1b616815e1bbbd1870cdff5277265d927f9f34ff92f45c2bb95df774378dc51"
+notes = "Official TY2025 Schedule IN-113 instructions covering nonresident and part-year income adjustment percentage."

@@ -1,0 +1,175 @@
+# Virginia tax sources, tax year 2025.
+
+[[source]]
+id = "va-tax.f760.2025"
+title = "Virginia Form 760 — 2025 Resident Individual Income Tax Return"
+publisher = "VA-Tax"
+url = "https://www.tax.virginia.gov/sites/default/files/taxforms/individual-income-tax/2025/760-2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "bb271a15f9ad173ed900bb23dc7d154c0cb2056bdd05957fb25e5faedbc27575"
+notes = "Official 2025 Virginia Form 760 resident individual income tax return."
+
+[[source]]
+id = "va-tax.i760.2025"
+title = "2025 Virginia Form 760 Resident Individual Income Tax Instructions"
+publisher = "VA-Tax"
+url = "https://www.tax.virginia.gov/sites/default/files/vatax-pdf/2025-760-instructions.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "175a71bbdd7a2cc1a5638ab40dbce89a6367cd844e68729359ab93eab2f04d06"
+notes = "Official 2025 Form 760 instruction booklet, including standard deduction, exemptions, tax rate schedule, Age Deduction worksheet, and Schedule ADJ instructions."
+
+[[source]]
+id = "va-tax.sch_adj.2025"
+title = "2025 Virginia Schedule ADJ — Additions, Subtractions, and Credits"
+publisher = "VA-Tax"
+url = "https://www.tax.virginia.gov/sites/default/files/taxforms/individual-income-tax/2025/schedule-adj-2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "5184d027e8de44a54d0f6db498fbdf87ddb2da36a2882abb29f060164109cc26"
+notes = "Official 2025 Virginia Schedule ADJ."
+
+[[source]]
+id = "va-tax.sch_a.2025"
+title = "2025 Virginia Schedule A — Itemized Deductions"
+publisher = "VA-Tax"
+url = "https://www.tax.virginia.gov/sites/default/files/taxforms/individual-income-tax/2025/schedule-2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "32e1ae8f48bc4e606cce16fd25bf93457e70edd7a4b110dfb2893a45ed93eef8"
+notes = "Official 2025 Virginia Schedule A (Itemized Deductions)."
+
+[[source]]
+id = "va-tax.i_sch_a.2025"
+title = "2025 Virginia Schedule A Instructions"
+publisher = "VA-Tax"
+url = "https://www.tax.virginia.gov/sites/default/files/vatax-pdf/2025-sch-a-instructions.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "37c2b17886ceaeef361cecb2be2149e0b0aaca01dd51faa06f172e9151b4d6f3"
+notes = "Official 2025 Virginia Schedule A instructions."
+
+[[source]]
+id = "va-tax.tax_table.2025"
+title = "2025 Virginia Income Tax Table"
+publisher = "VA-Tax"
+url = "https://www.tax.virginia.gov/sites/default/files/vatax-pdf/tax-table-2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "0d596f4107df528fb3c43cfc07051e450b41bf101f6a39268dc0df5064d879b6"
+notes = "Official 2025 Virginia Income Tax Table."
+
+[[source]]
+id = "va-tax.sch_cr.2025"
+title = "2025 Virginia Schedule CR — Credit Computation Schedule"
+publisher = "VA-Tax"
+url = "https://www.tax.virginia.gov/sites/default/files/taxforms/individual-income-tax/2025/schedule-cr-2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "9ae61617e9680e0d43793700195fc1f6ee78c4011cc9fba7bc66a0b5a99829c5"
+notes = "Official 2025 Virginia Schedule CR."
+
+[[source]]
+id = "va-tax.i_sch_cr.2025"
+title = "2025 Virginia Schedule CR Instructions"
+publisher = "VA-Tax"
+url = "https://www.tax.virginia.gov/sites/default/files/vatax-pdf/2025-sch-cr-instructions.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "1c1f643548567b45dba2caef4b7997c8c67e7c940fbaaf46d2317b445f4c0fe4"
+notes = "Official 2025 Virginia Schedule CR instructions."
+
+[[source]]
+id = "va-tax.sch_osc.2025"
+title = "2025 Virginia Schedule OSC — Credit for Tax Paid to Another State"
+publisher = "VA-Tax"
+url = "https://www.tax.virginia.gov/sites/default/files/taxforms/individual-income-tax/2025/schedule-osc-2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "f8a9af9d6f3d5d8846bfa20287037df692f20e487015184e520dc8ddafaadd31"
+notes = "Official 2025 Virginia Schedule OSC (out-of-scope boundary in Tier 1)."
+
+[[source]]
+id = "va-tax.f760py.2025"
+title = "2025 Virginia Form 760PY — Part-Year Resident Individual Income Tax Return"
+publisher = "VA-Tax"
+url = "https://www.tax.virginia.gov/sites/default/files/taxforms/individual-income-tax/2025/760py-2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "ef6b7bdaee753d04c3196e23e53f46a9faa8af5f44ace2fda1423872a67104e5"
+notes = "Official 2025 Virginia Form 760PY (out-of-scope boundary in Tier 1)."
+
+[[source]]
+id = "va-tax.f763.2025"
+title = "2025 Virginia Form 763 — Nonresident Individual Income Tax Return"
+publisher = "VA-Tax"
+url = "https://www.tax.virginia.gov/sites/default/files/taxforms/individual-income-tax/2025/763-2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "e66864b24d6a4a39e43ba0745dfc618059d20511a688759069a8bc70e2bcf0e9"
+notes = "Official 2025 Virginia Form 763 (out-of-scope boundary in Tier 1)."
+
+[[source]]
+id = "va-leg.vacode-58-1-320.2025"
+title = "Code of Virginia § 58.1-320 — Imposition of tax"
+publisher = "VA-Legislature"
+url = "https://law.lis.virginia.gov/vacode/title58.1/chapter3/section58.1-320/"
+format = "html"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "ec54d7621154fc5d385eca0a980327c9b8b6d07c997fed67b5bb1e6d2c221812"
+notes = "Statutory progressive individual income tax brackets (2%, 3%, 5%, 5.75%)."
+
+[[source]]
+id = "va-leg.vacode-58-1-322-03.2025"
+title = "Code of Virginia § 58.1-322.03 — Virginia taxable income; deductions"
+publisher = "VA-Legislature"
+url = "https://law.lis.virginia.gov/vacode/title58.1/chapter3/section58.1-322.03/"
+format = "html"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "8ac2a37c00ecba030386b34a5e6d2288fcb7d6980545c2628341029ae1bbe551"
+notes = "Statutory Virginia standard deduction, personal/age/blind exemptions, and itemized deduction tie-in."
+
+[[source]]
+id = "va-leg.vacode-58-1-322-02.2025"
+title = "Code of Virginia § 58.1-322.02 — Virginia taxable income; subtractions"
+publisher = "VA-Legislature"
+url = "https://law.lis.virginia.gov/vacode/title58.1/chapter3/section58.1-322.02/"
+format = "html"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "86b744e81e2f2f15d34bfcacfe00f1589522e25e0036a895131d6217db78375b"
+notes = "Statutory Virginia subtractions including Social Security, U.S. government obligation interest, and age deduction."
+
+[[source]]
+id = "va-leg.vacode-58-1-339-8.2025"
+title = "Code of Virginia § 58.1-339.8 — Income tax credit for low-income individuals"
+publisher = "VA-Legislature"
+url = "https://law.lis.virginia.gov/vacode/title58.1/chapter3/section58.1-339.8/"
+format = "html"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "04963df2d1ff1e94ed20d1ffef1be88460fb1c9ebfc17c48acd70ae608e23e1f"
+notes = "Statutory Virginia Low-Income Individuals Tax Credit and Refundable/Nonrefundable EIC election."
+
+[[source]]
+id = "va-tax.i760py.2025"
+title = "2025 Virginia Form 760PY Part-Year Resident Individual Income Tax Instructions"
+publisher = "VA-Tax"
+url = "https://www.tax.virginia.gov/sites/default/files/vatax-pdf/2025-760py-instructions.pdf"
+revision = "2025"
+retrieved = "2026-11-28"
+sha256 = "06b2277209b0cad15ed19159a69e5cb49a852a67bec113481be430731b410c74"
+notes = "Official 2025 Form 760PY instructions including Part-Year Schedule of Income and exemption/deduction proration."
+
+[[source]]
+id = "va-tax.i763.2025"
+title = "2025 Virginia Form 763 Nonresident Individual Income Tax Instructions"
+publisher = "VA-Tax"
+url = "https://www.tax.virginia.gov/sites/default/files/vatax-pdf/2025-763-instructions.pdf"
+revision = "2025"
+retrieved = "2026-11-28"
+sha256 = "8ef12f22a03e298be8f1df45cfcc2741d0605b955c25689d808a4f75a8e0a43c"
+notes = "Official 2025 Form 763 instructions including Nonresident Allocation Percentage, reciprocity, and reverse Schedule OSC."

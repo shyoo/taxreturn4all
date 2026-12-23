@@ -1,0 +1,54 @@
+# California FTB primary sources, tax year 2026.
+
+[[source]]
+id = "ftb.taxnews-2026-10.2026"
+title = "FTB Tax News (October 2026): 2026 Personal Income Tax Indexing, Brackets, Standard Deduction, Credits, and SB 711 Conformity"
+publisher = "FTB"
+url = "https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2026/10.html"
+revision = "2026-10"
+retrieved = "2026-11-23"
+sha256 = "c221d88f1446b2e7a0373598827a83e823b097460a71ca878dda7f82dd9d5534"
+format = "html"
+notes = "Official FTB publication of TY2026 indexed Schedules X/Y/Z brackets, standard deductions, exemption credits, itemized deduction phaseouts, Renter's Credit AGI caps, and SB 711 conformity."
+
+[[source]]
+id = "ftb.f540es.2026"
+title = "2026 California Form 540-ES, Estimated Tax for Individuals"
+publisher = "FTB"
+url = "https://www.ftb.ca.gov/forms/2026/2026-540-es.pdf"
+revision = "2026"
+retrieved = "2026-11-23"
+sha256 = "41d159d31f667861747140cf4740112c6d9168d69396bf3f7d6fa108631542f4"
+notes = "Official TY2026 Form 540-ES vouchers."
+
+[[source]]
+id = "ftb.i540es.2026"
+title = "2026 Instructions for Form 540-ES, Estimated Tax for Individuals"
+publisher = "FTB"
+url = "https://www.ftb.ca.gov/forms/2026/2026-540-es-instructions.html"
+revision = "2026"
+retrieved = "2026-11-23"
+sha256 = "1ffb3e40b329274ebb5f626ceb0f81c65ed5d8eccae02f7fdf2c5faa887d4066"
+format = "html"
+notes = "Official TY2026 Form 540-ES instructions and Behavioral/Mental Health Services Tax worksheet."
+
+[[source]]
+id = "ftb.whats-new.2026"
+title = "What's New with Tax Forms (2026 Legislative Changes and SB 711 Conformity)"
+publisher = "FTB"
+url = "https://www.ftb.ca.gov/forms/whats-new.html"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "852b58a738a0261883d7f63dccbdbc50b8a059bacdbee9a2b7ed007e845f7caa"
+format = "html"
+notes = "Official FTB summary of 2026 legislative changes (SB 122, SB 254) and SB 711 Jan 1, 2025 IRC conformity impacts on Schedule CA (540)."
+
+[[source]]
+id = "ftb.sb711-final.2025"
+title = "FTB Bill Analysis: SB 711 (Conformity Act of 2025, Ch. 231, Stats. 2025)"
+publisher = "FTB"
+url = "https://www.ftb.ca.gov/tax-pros/law/legislation/2025-2026/SB711-FINAL.pdf"
+revision = "2025-10-01"
+retrieved = "2026-11-26"
+sha256 = "200242635a0fbf50bbb28e98cf7e6b4da9a6e32080b2bdf31c39c8039111aa75"
+notes = "Official FTB Bill Analysis of SB 711 detailing nonconformity to TCJA SALT cap (§ 11042(a)), $750k mortgage debt cap (§ 11043), personal casualty (§ 11044(a)), 2% misc (§ 11045), wagering (§ 11050), and 60% cash charity (§ 11023(a)), and Jan 1, 2025 IRC cutoff."

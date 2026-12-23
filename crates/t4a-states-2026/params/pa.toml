@@ -1,0 +1,48 @@
+# Pennsylvania parameters for tax year 2026 (returns filed in 2027).
+#
+# Every group carries `source`: citations into documents registered in
+# research/sources/pa-2026.toml (and baseline 2025 PA-40 / Schedule SP references).
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("3.07" = 3.07%).
+
+[flat_tax]
+source = "2026 REV-413 (I) p.1 (pa-dor.rev413i.2026); 2026 REV-414 (I) Line 2 (pa-dor.rev414i.2026); PA PIT Guide Overview (pa-dor.pit-guide-overview.2026)"
+over = "0"
+rate = "3.07"
+
+[deductions_and_exemptions]
+source = "PA PIT Guide Overview (pa-dor.pit-guide-overview.2026); PA-40 IN (2025) p.9 baseline (pa-dor.pa40in.2025)"
+standard_deduction = "0"
+personal_exemption = "0"
+dependent_exemption = "0"
+filing_threshold = "33"
+
+[income_classes]
+source = "PA PIT Guide Overview (pa-dor.pit-guide-overview.2026); 2026 REV-413 (I) p.1 (pa-dor.rev413i.2026)"
+num_classes = 8
+cross_class_loss_offset = false
+spousal_loss_offset = false
+capital_loss_carryover = false
+social_security_exempt_rate = "100"
+us_obligations_interest_exempt_rate = "100"
+eligible_retirement_exempt_rate = "100"
+
+[tax_forgiveness]
+source = "PA PIT Guide Tax Forgiveness (pa-dor.pit-guide-forgiveness.2026); 2026 REV-414 (I) Line 5 (pa-dor.rev414i.2026)"
+unmarried_base_100_pct = "6500"
+married_base_100_pct = "13000"
+per_dependent_child = "9500"
+step_amount = "250"
+step_reduction_pct = "10"
+min_forgiveness_pct = "10"
+max_forgiveness_pct = "100"
+max_table_dependents = 9
+
+[other_deductions]
+source = "2026 REV-413 (I) p.1 (pa-dor.rev413i.2026); PA DOR Working Pennsylvanians Tax Credit (pa-dor.wptc.2026); PA-40 IN (2025) p.21 baseline"
+estimated_tax_threshold = "14000"
+wptc_rate = "10"
+pa_able_annual_limit = "19000"
+
+[schedule_gl]
+source = "PA PIT Guide Deductions & Credits pp.3-4 (pa-dor.pit-guide-deductions-credits.2025); PA-40 IN (2025) pp.11, 22 (pa-dor.pa40in.2025)"
+round_credit_to_dollars = true

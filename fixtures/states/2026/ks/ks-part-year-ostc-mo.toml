@@ -1,0 +1,51 @@
+[meta]
+id = "ks-part-year-ostc-mo"
+tax_year = 2026
+jurisdictions = ["us", "ks"]
+provenance = "synthetic"
+source = "ksdor.k40.2025 Lines 9-13; ksdor.schs.2025 Part B; ksdor.ip25.2025 pp.7-8, 13-14; research/specs/2026/ks/phase2.md"
+notes = "Phase 2 Worked Example 3: Single part-year KS resident with $40,000 KS W-2 + $60,000 MO W-2 ($20,000 earned while KS resident; ks.schs.ks_wages = $60,000), claiming Line 13 OSTC for $2,400 MO tax paid. Sch S B23 = 0.600000; Line 10 = $2,868; PY OSTC ratios = 0.333333; attributable MO tax = $800; max credit = $956; Line 13 = $800; total tax = $2,068."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1991-03-12"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ks.residency" = "part_year_resident"
+"ks.schs.ks_wages" = "60000.00"
+"ks.estimated_payments" = "0.00"
+"ks.other_state_credit_claimed" = true
+"ks.ostc.other_state" = "MO"
+"ks.ostc.qualifying_income" = "20000.00"
+"ks.ostc.other_state_total_income" = "60000.00"
+"ks.ostc.tax_paid" = "2400.00"
+"ks.local_tax_applicable" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "40000.00", "15" = "KS", "16" = "40000.00", "17" = "2068.00" }
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "15" = "MO", "16" = "60000.00", "17" = "2400.00" }
+
+[expected]
+"ks.k40.l3" = "100000"
+"ks.k40.l8" = "4780"
+"ks.schs.b12" = "60000"
+"ks.schs.b21" = "60000"
+"ks.k40.l10" = "2868"
+"ks.k40.l12" = "2868"
+"ks.ostc.eligible_tax_paid" = "2400"
+"ks.ostc.double_taxed_income" = "20000"
+"ks.ostc.attributable_other_tax" = "800"
+"ks.ostc.max_credit" = "956"
+"ks.k40.l13" = "800"
+"ks.k40.l16" = "2068"
+"ks.k40.l18" = "2068"
+"ks.summary.agi" = "100000"
+"ks.summary.total_tax" = "2068"
+"ks.summary.refund_or_owed" = "0"

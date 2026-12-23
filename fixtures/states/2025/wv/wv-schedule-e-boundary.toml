@@ -1,0 +1,25 @@
+[meta]
+id = "wv-schedule-e-boundary"
+tax_year = 2025
+jurisdictions = ["us", "wv"]
+provenance = "synthetic"
+source = "wv-tax.sch_e.2025; wv-tax.i_it140.2025 p. 5, 33; research/specs/2025/wv/resident.md"
+notes = "Tier 1 boundary test: Full-year West Virginia resident claiming Credit for Income Tax Paid to Another State (Schedule E) must emit Diagnostic::unsupported with ID 'wv.schedule_e'."
+expected_unsupported = ["wv.schedule_e"]
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1986-09-14"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"wv.residency" = "full_year_resident"
+"wv.other_state_credit_claimed" = true
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "78000.00", "15" = "WV", "16" = "78000.00", "17" = "3100.00" }
+
+[expected]
+"us.f1040.l11a" = "78000"

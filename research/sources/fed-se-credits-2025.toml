@@ -1,0 +1,139 @@
+# Sources for the self-employment, credit and estimated-tax specs (Sch C, Sch SE, Forms 7206, 8995,
+# 2441, 8863, 8880, 2210, 1040-ES, EIC, student loan interest, educator expenses).
+# Documents already registered elsewhere (i1040gi, i2441, i2210, i8995, p596, Rev. Proc. 2024-40, ...)
+# are reused by id and not repeated here.
+
+[[source]]
+id = "irs.i1040sc.2025"
+title = "2025 Instructions for Schedule C (Form 1040), Profit or Loss From Business"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/i1040sc--2025.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "b5536db91498a450572e37078d7d5ee8fdc400e385d4fee3a26c230a33e399b6"
+
+[[source]]
+id = "irs.f1040sei.2025"
+title = "2025 Schedule EIC (Form 1040), Earned Income Credit"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/f1040sei--2025.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "b6dab52511ece16e710899542d952db578bf6c872d2580ee6760fb88ed77c4ba"
+
+[[source]]
+id = "irs.f7206.2025"
+title = "2025 Form 7206, Self-Employed Health Insurance Deduction"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/f7206--2025.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "822203c9bbd958e651e243bbf6353c4c8e78abbde412e06caf6db5f88fe68ee1"
+
+[[source]]
+id = "irs.i7206.2025"
+title = "2025 Instructions for Form 7206"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/i7206--2025.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "9cbf92b39c12a6a151665721faeb2f5836a72a53329de1543c7b020fff937f1a"
+
+[[source]]
+id = "irs.f8863.2025"
+title = "2025 Form 8863, Education Credits"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/f8863--2025.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "a251a1cfbd613d5dd81646b276b1cc3562d7efb8bed969491eada7c8eb0d8e00"
+
+[[source]]
+id = "irs.i8863.2025"
+title = "2025 Instructions for Form 8863"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/i8863--2025.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "195cfd5e93892f0db4162c5b8882236c4d27b26e2934ed99493743ceccf9ea29"
+
+[[source]]
+id = "irs.f8880.2025"
+title = "2025 Form 8880, Credit for Qualified Retirement Savings Contributions (instructions on page 2)"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/f8880--2025.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "ba2b28770bc82d318ab0b884e56a572771030ce1a3ec80d85bafd2eea3a2778e"
+
+[[source]]
+id = "irs.f2210.2025"
+title = "2025 Form 2210, Underpayment of Estimated Tax by Individuals, Estates, and Trusts"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/f2210--2025.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "6899ce672648b280bf00ab47200f1b0fbf40368cfbf137df507b945b8577159a"
+
+[[source]]
+id = "irs.f1040es.2025"
+title = "2025 Form 1040-ES, Estimated Tax for Individuals"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/f1040es--2025.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "a6e94741c8fc559a668e3d73c5b2680132ad1f54d233782e2af7f2325905cfb7"
+
+[[source]]
+id = "irs.f1040es.2026"
+title = "2026 Form 1040-ES, Estimated Tax for Individuals"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/f1040es--2026.pdf"
+revision = "2026"
+retrieved = "2026-10-21"
+sha256 = "396ffad25baa737b33a67d27624f7444be3ac4e7245d287aebe5f89864f90b54"
+
+[[source]]
+id = "irs.p334.2025"
+title = "Publication 334 (2025), Tax Guide for Small Business"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/p334--2025.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "722639ba7bfd6f5348234b58d21e1afd8cb0c04895138bd5c4539142dde6c60a"
+
+[[source]]
+id = "irs.p503.2025"
+title = "Publication 503 (2025), Child and Dependent Care Expenses"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/p503--2025.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "3a00d0c1a1d6d3a88afdf418b79873f95f6d2de584c330ec67647139c09c5532"
+
+[[source]]
+id = "irs.p505.2026"
+title = "Publication 505 (2026), Tax Withholding and Estimated Tax"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/p505--2026.pdf"
+revision = "2026"
+retrieved = "2026-10-21"
+sha256 = "c69e87caa93cdefa4493f0ec1d8478b1ff9ec1329ee18c7b9d442f2dcb79c621"
+
+[[source]]
+id = "irs.p970.2025"
+title = "Publication 970 (2025), Tax Benefits for Education"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/p970--2025.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "167f3d6df0d9370a3980b25b7a2e7b479ab7f336cce763d1f0c1c4962b18285e"
+
+[[source]]
+id = "irs.p974.2025"
+title = "Publication 974 (2025), Premium Tax Credit (PTC)"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/p974--2025.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "e17265a7ff82e0b2541dbf7bd90797bdaa1eb5678c3d23d059f42939274f0845"

@@ -1,0 +1,35 @@
+[meta]
+id = "az-part-year-unprorated-std-ded"
+tax_year = 2026
+jurisdictions = ["us", "az"]
+provenance = "synthetic"
+source = "A.R.S. §§ 43-1011, 43-1041; azdor.i140py.2025 pp. 10, 24; research/specs/2026/az/phase2.md"
+notes = "Phase 2 Worked Example 3: Single part-year AZ resident (Form 140PY) with TX W-2 $60,000 and AZ W-2 $40,000. Line 27 ratio = 0.400, but Form 140PY standard deduction ($16,100) is NOT prorated; taxable = $23,900; tax = $598."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1990-05-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"az.residency" = "part_year_resident"
+"az.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "15" = "TX", "16" = "60000.00", "17" = "0.00" }
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "40000.00", "15" = "AZ", "16" = "40000.00", "17" = "0.00" }
+
+[expected]
+"az.nr.l25" = "100000"
+"az.nr.l26" = "40000"
+"az.f140.l42" = "40000"
+"az.f140.l43" = "16100"
+"az.f140.l45" = "23900"
+"az.f140.l46" = "598"
+"az.summary.total_tax" = "598"

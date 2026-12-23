@@ -1,0 +1,55 @@
+form = "f5805"
+jurisdiction = "ca"
+year = 2025
+source = "ftb.blank.f5805.2025"
+pdf = "forms/official/2025/f5805.pdf"
+sequence = "5"
+complete = false
+
+[[fields]]
+id = "id.taxpayer.name"
+field = "5805 Form 1001"
+kind = "text"
+page = 1
+rect = [37.325, 658.38, 454.325, 673.38]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "5805 Form 1002"
+kind = "ssn"
+page = 1
+rect = [466.2, 658.38, 570.3, 673.38]
+pii = true
+
+[[fields]]
+id = "ca.f5805.l1"
+field = "5805 Form 2001"
+kind = "money-dollars"
+page = 2
+rect = [444.7, 681.8, 555.7, 696.8]
+pii = false
+
+[[fields]]
+id = "ca.f5805.l2"
+field = "5805 Form 2002"
+kind = "money-dollars"
+page = 2
+rect = [300.9, 658.14, 411.9, 673.14]
+pii = false
+
+[[fields]]
+id = "ca.f5805.l3"
+field = "5805 Form 2003"
+kind = "money-dollars"
+page = 2
+rect = [444.7, 634.817, 555.7, 649.817]
+pii = false
+
+[[fields]]
+id = "ca.f5805.l13"
+field = "5805 Form 2013"
+kind = "money-dollars"
+page = 2
+rect = [444.7, 201.5, 555.7, 216.5]
+pii = false

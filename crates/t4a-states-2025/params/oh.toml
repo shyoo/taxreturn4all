@@ -1,0 +1,75 @@
+# Ohio State parameters for tax year 2025 (returns filed in 2026).
+#
+# Every group carries `source`: citations into documents registered in
+# research/sources/oh-2025.toml.
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("2.75" = 2.75%).
+
+[nonbusiness_tax_brackets]
+source = "IT 1040 / SD 100 Booklet (2025) p.18, 2025 Ohio Income Tax Brackets; ORC §5747.02(A)(3)(b) as amended by 2025 H.B. 96 (oh-leg.orc-5747-02.2025)"
+note = "All filing statuses share this nonbusiness taxable income schedule (IT 1040, line 7). Not stored under [tax_brackets] because ORC §5747.02(A)(3)(b) has two statutory cliffs: +$342.00 at $26,050 ($0 -> $342.00 + 2.750%) and +$18.695 at $100,000 ($2,375.625 -> $2,394.32 + 3.125%); formal/z3/verify_brackets.py requires a dedicated statutory-cliff check for Ohio."
+zero_threshold = "26050"
+schedule = [
+    { over = "0", up_to = "26050", base = "0", rate = "0.000" },
+    { over = "26050", up_to = "100000", base = "342.00", rate = "2.750" },
+    { over = "100000", base = "2394.32", rate = "3.125" },
+]
+
+[business_income_tax]
+source = "IT 1040 / SD 100 Booklet (2025) pp.26-27, Schedule of Business Income; ORC §5747.01(A)(28) & §5747.02(A)(4)"
+note = "Business income deduction up to $250,000 ($125,000 MFS); excess taxable business income taxed at flat 3%. Out-of-scope boundary in Tier 1."
+deduction_cap = { single = "250000", mfj = "250000", mfs = "125000", hoh = "250000", qss = "250000" }
+flat_rate = "3"
+
+[exemptions]
+source = "IT 1040 / SD 100 Booklet (2025) pp.8, 16-17, Line 4; ORC §5747.025 (oh-leg.orc-5747-025.2025)"
+note = "Personal and dependent exemption amount per exemption based on Ohio MAGI. Zero if MAGI >= $750,000 or if claimed as a dependent by another taxpayer."
+tier1_max_magi = "40000"
+tier1_amount = "2400"
+tier2_max_magi = "80000"
+tier2_amount = "2150"
+tier3_max_magi_exclusive = "750000"
+tier3_amount = "1900"
+
+[exemption_credit]
+source = "IT 1040 / SD 100 Booklet (2025) p.29, Schedule of Credits Line 9; ORC §5747.022 (oh-leg.orc-5747-022.2025)"
+note = "$20 per exemption if Ohio MAGI less exemptions is strictly less than $30,000."
+magi_less_exemptions_exclusive = "30000"
+amount_per_exemption = "20"
+
+[joint_filing_credit]
+source = "IT 1040 / SD 100 Booklet (2025) p.29, Schedule of Credits Line 12; ORC §5747.05(E) (oh-leg.orc-5747-05.2025)"
+note = "Each spouse must have >= $500 qualifying income included in Ohio AGI and MAGI < $750,000. Rate is based on MAGI less exemptions, capped at $650."
+min_qualifying_income_per_spouse = "500"
+max_magi_exclusive = "750000"
+max_credit = "650"
+tiers = [
+    { max_magi_less_exemptions = "25000", rate = "20" },
+    { max_magi_less_exemptions = "50000", rate = "15" },
+    { max_magi_less_exemptions = "75000", rate = "10" },
+    { max_magi_less_exemptions = "749999", rate = "5" },
+]
+
+[retirement_income_credit]
+source = "IT 1040 / SD 100 Booklet (2025) pp.28, 44, Schedule of Credits Line 2 & Table 2; ORC §5747.055(B)"
+note = "MAGI less exemptions < $100,000; nonrefundable credit based on eligible retirement income included in Ohio AGI."
+max_magi_less_exemptions_exclusive = "100000"
+tiers = [
+    { min_income = "0", max_income = "500", credit = "0" },
+    { min_income = "501", max_income = "1500", credit = "25" },
+    { min_income = "1501", max_income = "3000", credit = "50" },
+    { min_income = "3001", max_income = "5000", credit = "80" },
+    { min_income = "5001", max_income = "8000", credit = "130" },
+    { min_income = "8001", credit = "200" },
+]
+
+[senior_citizen_credit]
+source = "IT 1040 / SD 100 Booklet (2025) p.28, Schedule of Credits Line 4; ORC §5747.055(F)"
+note = "$50 per return if MAGI less exemptions < $100,000 and taxpayer (or spouse if MFJ) is age 65 or older."
+max_magi_less_exemptions_exclusive = "100000"
+credit = "50"
+senior_age = 65
+
+[earned_income_credit]
+source = "IT 1040 / SD 100 Booklet (2025) p.30, Schedule of Credits Line 13; ORC §5747.71"
+note = "Nonrefundable Ohio EIC equals 30% of federal EIC (Form 1040 line 27a)."
+percent_of_federal_eic = "30"

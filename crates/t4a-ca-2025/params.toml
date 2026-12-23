@@ -1,0 +1,302 @@
+# California parameters for tax year 2025 (returns filed in 2026).
+#
+# Every group carries `source`: citations into documents registered in
+# research/sources/ca-2025.toml (cache them with `cargo xtask fetch-sources`).
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("9.3" = 9.3%).
+# Filing-status keys: single | mfj | mfs | hoh | qss.
+#
+# Page numbers are the page printed on the FTB 540 Booklet, Form 3514 Booklet, etc.
+
+# --- Regular tax rate schedules --------------------------------------------------------------
+
+[tax_brackets]
+source = "FTB 540 Booklet (2025) p.75, 2025 California Tax Rate Schedules (Schedules X, Y, Z)"
+note = "Each row is the bottom of a bracket ('over') and its marginal rate. Taxable income under $100,000 uses the Tax Table (see tax_table)."
+single = [
+    { over = "0", base = "0", rate = "1" },
+    { over = "11079", base = "110.79", rate = "2" },
+    { over = "26264", base = "414.49", rate = "4" },
+    { over = "41452", base = "1022.01", rate = "6" },
+    { over = "57542", base = "1987.41", rate = "8" },
+    { over = "72724", base = "3201.97", rate = "9.3" },
+    { over = "371479", base = "30986.19", rate = "10.3" },
+    { over = "445771", base = "38638.27", rate = "11.3" },
+    { over = "742953", base = "72219.84", rate = "12.3" },
+]
+mfj = [
+    { over = "0", base = "0", rate = "1" },
+    { over = "22158", base = "221.58", rate = "2" },
+    { over = "52528", base = "828.98", rate = "4" },
+    { over = "82904", base = "2044.02", rate = "6" },
+    { over = "115084", base = "3974.82", rate = "8" },
+    { over = "145448", base = "6403.94", rate = "9.3" },
+    { over = "742958", base = "61972.37", rate = "10.3" },
+    { over = "891542", base = "77276.52", rate = "11.3" },
+    { over = "1485906", base = "144439.65", rate = "12.3" },
+]
+mfs = [
+    { over = "0", base = "0", rate = "1" },
+    { over = "11079", base = "110.79", rate = "2" },
+    { over = "26264", base = "414.49", rate = "4" },
+    { over = "41452", base = "1022.01", rate = "6" },
+    { over = "57542", base = "1987.41", rate = "8" },
+    { over = "72724", base = "3201.97", rate = "9.3" },
+    { over = "371479", base = "30986.19", rate = "10.3" },
+    { over = "445771", base = "38638.27", rate = "11.3" },
+    { over = "742953", base = "72219.84", rate = "12.3" },
+]
+hoh = [
+    { over = "0", base = "0", rate = "1" },
+    { over = "22173", base = "221.73", rate = "2" },
+    { over = "52530", base = "828.87", rate = "4" },
+    { over = "67716", base = "1436.31", rate = "6" },
+    { over = "83805", base = "2401.65", rate = "8" },
+    { over = "98990", base = "3616.45", rate = "9.3" },
+    { over = "505208", base = "41394.72", rate = "10.3" },
+    { over = "606251", base = "51802.15", rate = "11.3" },
+    { over = "1010417", base = "97472.91", rate = "12.3" },
+]
+qss = [
+    { over = "0", base = "0", rate = "1" },
+    { over = "22158", base = "221.58", rate = "2" },
+    { over = "52528", base = "828.98", rate = "4" },
+    { over = "82904", base = "2044.02", rate = "6" },
+    { over = "115084", base = "3974.82", rate = "8" },
+    { over = "145448", base = "6403.94", rate = "9.3" },
+    { over = "742958", base = "61972.37", rate = "10.3" },
+    { over = "891542", base = "77276.52", rate = "11.3" },
+    { over = "1485906", base = "144439.65", rate = "12.3" },
+]
+
+[tax_table]
+source = "FTB 540 Booklet (2025) p.13, 69-75, 2025 California Tax Table"
+note = "Taxable income up to and including $100,000 uses the Tax Table; over $100,000 uses the Tax Rate Schedules."
+use_table_below = "100000"
+
+# --- Standard deduction ----------------------------------------------------------------------
+
+[standard_deduction]
+source = "FTB 540 Booklet (2025) p.13, California Standard Deduction Chart for Most People and Worksheet for Dependents"
+note = "California standard deduction is indexed annually. No additional standard deduction for age or blindness; California uses exemption credits instead."
+basic = { single = "5706", mfj = "11412", mfs = "5706", hoh = "11412", qss = "11412" }
+dependent_min = "1350"
+dependent_earned_add = "450"
+
+# --- Exemption credits & phase-out -----------------------------------------------------------
+
+[exemption_credits]
+source = "FTB 540 Booklet (2025) p.11, 14, Line 7-11 and Line 32 AGI Limitation Worksheet"
+note = "Credit amounts reduce tax directly. Phased out if federal AGI exceeds the threshold by $6 per step ($2,500, or $1,250 if MFS)."
+personal = "153"
+blind = "153"
+senior = "153"
+dependent = "475"
+phaseout_threshold = { single = "252203", mfj = "504411", mfs = "252203", hoh = "378310", qss = "504411" }
+phaseout_step_single = "2500"
+phaseout_step_mfs = "1250"
+reduction_per_step = "6"
+
+# --- Nonrefundable Renter's Credit ----------------------------------------------------------
+
+[renters_credit]
+source = "FTB 540 Booklet (2025) p.25-26, Nonrefundable Renter's Credit Qualification Record; R&TC §17053.5"
+note = "California AGI must not exceed the limit. Single/MFS: $60; MFJ/HOH/QSS: $120."
+agi_limit_single = "53994"
+agi_limit_mfs = "53994"
+agi_limit_mfj = "107988"
+agi_limit_hoh = "107988"
+agi_limit_qss = "107988"
+amount_single = "60"
+amount_mfs = "60"
+amount_mfj = "120"
+amount_hoh = "120"
+amount_qss = "120"
+
+# --- CalEITC (California Earned Income Tax Credit) -------------------------------------------
+
+[caleitc]
+source = "FTB 3514 Booklet (2025) p.4-5, 8, 22-30, Form FTB 3514 Instructions and EITC Table; R&TC §17052"
+note = "Max earned income and federal AGI must be less than $32,901. Investment income must not exceed $4,814."
+max_earned_income_and_agi = "32900"
+investment_income_limit = "4814"
+phaseout_start_zero_children = "4661"
+phaseout_start_one_child = "6998"
+phaseout_start_two_or_more = "9823"
+
+# --- Young Child Tax Credit (YCTC) -----------------------------------------------------------
+
+[yctc]
+source = "FTB 3514 Booklet (2025) p.3, 9-10, Step 8 Qualifications for Young Child Tax Credit; R&TC §17052.1"
+note = "Child under 6. Max credit $1,189. Phases out over $27,425 at $21.71 per $100. Completely phased out at $32,901."
+max_credit = "1189"
+phaseout_threshold = "27425"
+reduction_rate_cents = "21.71"
+complete_phaseout = "32901"
+zero_income_max_loss = "35640"
+zero_income_max_wages = "35640"
+zero_income_max_agi = "32900"
+
+# --- Foster Youth Tax Credit (FYTC) ----------------------------------------------------------
+
+[fytc]
+source = "FTB 3514 Booklet (2025) p.3, 10, Step 10 Qualifications for Foster Youth Tax Credit; R&TC §17052.2"
+note = "Age 18-25, in foster care at age 13+. Max credit $1,189 for one claimant, $2,378 if both spouses qualify. Phases out over $27,425."
+max_credit_single = "1189"
+max_credit_both = "2378"
+phaseout_threshold = "27425"
+reduction_rate_single_cents = "21.71"
+reduction_rate_both_cents = "43.42"
+complete_phaseout = "32901"
+
+# --- Behavioral / Mental Health Services Tax ------------------------------------------------
+
+[mental_health_tax]
+source = "FTB 540 Booklet (2025) p.16, Line 62 Instructions; R&TC §17043 (Proposition 63 / Proposition 1)"
+note = "1% additional tax on California taxable income exceeding $1,000,000."
+threshold = "1000000"
+rate = "1"
+
+# --- Child and Dependent Care Expenses Credit (FTB 3506) -------------------------------------
+
+[dependent_care]
+source = "FTB Form 3506 (2025) and Instructions (2025-3506-instructions.html); R&TC §17052.6"
+note = "Federal AGI must be $100,000 or less. Credit is allowable expenses x Line 7 decimal x Line 9 decimal."
+expense_limit_one = "3000"
+expense_limit_two_or_more = "6000"
+max_federal_agi = "100000"
+benefit_exclusion_limit = "5000"
+rate_table_line7 = [
+    { agi_up_to = "15000", rate = "35" },
+    { agi_up_to = "17000", rate = "34" },
+    { agi_up_to = "19000", rate = "33" },
+    { agi_up_to = "21000", rate = "32" },
+    { agi_up_to = "23000", rate = "31" },
+    { agi_up_to = "25000", rate = "30" },
+    { agi_up_to = "27000", rate = "29" },
+    { agi_up_to = "29000", rate = "28" },
+    { agi_up_to = "31000", rate = "27" },
+    { agi_up_to = "33000", rate = "26" },
+    { agi_up_to = "35000", rate = "25" },
+    { agi_up_to = "37000", rate = "24" },
+    { agi_up_to = "39000", rate = "23" },
+    { agi_up_to = "41000", rate = "22" },
+    { agi_up_to = "43000", rate = "21" },
+    { rate = "20" },
+]
+rate_table_line9 = [
+    { agi_up_to = "40000", rate = "50" },
+    { agi_up_to = "70000", rate = "43" },
+    { agi_up_to = "100000", rate = "34" },
+]
+
+# --- Itemized deduction limitation -----------------------------------------------------------
+
+[itemized_deductions_limitation]
+source = "FTB 540 Booklet (2025) p.68, Schedule CA (540) Instructions, Line 29 Itemized Deductions Worksheet; R&TC §17077"
+note = "California 6% / 80% itemized deduction limitation (California does not conform to TCJA repeal of Pease limitation)."
+threshold = { single = "252203", mfj = "504411", mfs = "252203", hoh = "378310", qss = "504411" }
+reduction_rate = "6"
+max_reduction_rate = "80"
+
+# --- Filing requirement thresholds -----------------------------------------------------------
+
+[filing_requirements]
+source = "FTB 540 Booklet (2025) p.4, Steps to Determine Filing Requirement"
+note = "Gross income and California AGI thresholds by filing status, age, and number of dependents."
+single_under_65 = { gross_0 = "22941", gross_1 = "38774", gross_2_plus = "50649", agi_0 = "18353", agi_1 = "34186", agi_2_plus = "46061" }
+single_65_plus = { gross_0 = "30591", gross_1 = "42466", gross_2_plus = "51966", agi_0 = "26003", agi_1 = "37878", agi_2_plus = "47378" }
+mfj_both_under_65 = { gross_0 = "45887", gross_1 = "61720", gross_2_plus = "73595", agi_0 = "36711", agi_1 = "52544", agi_2_plus = "64419" }
+mfj_one_65_plus = { gross_0 = "53537", gross_1 = "65412", gross_2_plus = "74912", agi_0 = "44361", agi_1 = "56236", agi_2_plus = "65736" }
+mfj_both_65_plus = { gross_0 = "61187", gross_1 = "73062", gross_2_plus = "82562", agi_0 = "52011", agi_1 = "63886", agi_2_plus = "73386" }
+qss_under_65 = { gross_1 = "38774", gross_2_plus = "50649", agi_1 = "34186", agi_2_plus = "46061" }
+qss_65_plus = { gross_1 = "42466", gross_2_plus = "51966", agi_1 = "37878", agi_2_plus = "47378" }
+children_unearned_income_ftb3800 = "2700"
+children_unearned_income_ftb3803_min = "1350"
+children_unearned_income_ftb3803_max = "13500"
+
+# --- Estimated tax and underpayment penalty --------------------------------------------------
+
+[estimated_tax]
+source = "FTB Form 5805 (2025) Side 1-2; FTB 540 Booklet (2025) p.9, Estimated Tax Payments; R&TC §19136"
+note = "Thresholds for estimated tax penalties. Installment percentages: 30%, 40%, 0%, 30%."
+min_liability = "500"
+min_liability_mfs = "250"
+short_method_factor = "5.028767"
+early_payment_daily_factor = "0.019"
+current_year_pct = "90"
+prior_year_pct = "100"
+prior_year_pct_high_agi = "110"
+high_agi_threshold = "150000"
+high_agi_threshold_mfs = "75000"
+millionaire_threshold = "1000000"
+millionaire_threshold_mfs = "500000"
+installment_pct_q1 = "30"
+installment_pct_q2 = "40"
+installment_pct_q3 = "0"
+installment_pct_q4 = "30"
+
+# --- Estimated Use Tax Lookup Table ----------------------------------------------------------
+
+[use_tax]
+source = "FTB 540 Booklet (2025) p.18, Estimated Use Tax Lookup Table; R&TC §6225"
+note = "Estimated use tax on individual non-business items purchased for less than $1,000 each. Over $199,999 AGI: 0.010% (0.0001)."
+table = [
+    { agi_up_to = "19999", tax = "1" },
+    { agi_up_to = "29999", tax = "2" },
+    { agi_up_to = "39999", tax = "3" },
+    { agi_up_to = "49999", tax = "4" },
+    { agi_up_to = "59999", tax = "5" },
+    { agi_up_to = "69999", tax = "6" },
+    { agi_up_to = "79999", tax = "7" },
+    { agi_up_to = "89999", tax = "8" },
+    { agi_up_to = "99999", tax = "9" },
+    { agi_up_to = "124999", tax = "11" },
+    { agi_up_to = "149999", tax = "14" },
+    { agi_up_to = "174999", tax = "16" },
+    { agi_up_to = "199999", tax = "19" },
+]
+over_200k_rate = "1/10000"
+
+[amt]
+source = "FTB Schedule P (540) (2025) Sides 1-2, Part I lines 1,21, Part II lines 22-26; ftb.ischp.2025 Line 22 Exemption Worksheet"
+exemption = { single = "92749", hoh = "92749", mfj = "123667", qss = "123667", mfs = "61830" }
+phaseout_start = { single = "347808", hoh = "347808", mfj = "463745", qss = "463745", mfs = "231868" }
+zero_exemption_at = { single = "718804", hoh = "718804", mfj = "958413", qss = "958413", mfs = "479188" }
+mfs_addback_threshold = "479188"
+child_earned_add = "9750"
+phaseout_rate = "25"
+tax_rate = "7"
+
+# --- FTB 3532 Head of Household Filing Status Schedule ----------------------------------------
+
+[hoh_schedule]
+source = "FTB 3532 instructions (2025) Part III Line 4 (Gross Income) and Line 5 (More Than Half the Year); FTB Pub 1540 (2025) p.7, Gross Income Test"
+note = "A qualifying relative's gross income must be less than the $5,200 federal exemption amount. A year has 365 days and more than half the year is 183 days; a birth or death of the qualifying person in the year is entered as 365 days."
+qualifying_relative_gross_income_limit = "5200"
+days_in_year = 365
+more_than_half_year_days = 183
+
+# --- Form 540NR Nonresident or Part-Year Resident Special Credits & Renter's Credit ------------
+
+[f540nr]
+source = "FTB 540NR Booklet (2025) pp.12, 23-26 (ftb.b540nr.2025), Lines 51-55 Special Credits and Nonrefundable Renter's Credit Qualification Record; R&TC §17053.5, §17054.5, §17054.7"
+note = "Form 540NR special credits maxima (prorated by Line 54 = Line 38) and part-year resident Renter's Credit qualification and monthly proration."
+joint_custody_hoh_max = "610"
+dependent_parent_max = "610"
+senior_hoh_max = "1860"
+special_credit_rate = "30"
+senior_hoh_rate = "2"
+senior_hoh_agi_limit = "99758"
+renters_credit_min_months = 6
+renters_credit_min_days = 183
+renters_credit_single_by_months = ["30", "35", "40", "45", "50", "55", "60"]
+renters_credit_mfj_by_months = ["60", "70", "80", "90", "100", "110", "120"]
+
+# --- Schedule D (540) California Capital Gain or Loss Adjustment ------------------------------
+
+[schd]
+source = "ftb.schd.2025, Line 9b; ftb.ischd.2025, Line 9; IRC § 1211(b)"
+note = "California annual capital loss deduction limit ($3,000; $1,500 if MFS). California does not distinguish short-term from long-term capital gains or losses."
+loss_limit_default = "3000"
+loss_limit_mfs = "1500"
+

@@ -1,0 +1,50 @@
+[meta]
+id = "pr-part-year-sch-a-part2"
+tax_year = 2026
+jurisdictions = ["us", "pr"]
+provenance = "synthetic"
+source = "research/specs/2026/pr/phase2.md; pr-hacienda.convocatoria_efile.2026; pr-hacienda.f482_en.2025 pp. 1-4, 39; pr-hacienda.i482_en.2025 pp. 13, 18-20, 27, 68"
+notes = "MFJ part-year Puerto Rico resident (U.S. citizen) with 1 dependent, $60,000 PR-period W-2 ($3,000 PR withholding), $40,000 non-PR income (Schedule IE Part II Line 20), and $10,000 Schedule A Part I deductions. Schedule A Part II ratio 60,000 / 100,000 = 0.6000 -> $6,000 prorated deductions; personal ($7,000) and dependent ($2,500) exemptions unprorated -> NTI $44,500, Oval 1 tax $4,180; Line 17 gross income $100,000 <= $100,000 -> 92% factor ($3,846), tax due $846."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1984-04-12"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.dob" = "1986-09-25"
+"us.spouse.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.person.0.relationship" = "son"
+"us.person.0.dob" = "2016-03-18"
+"us.person.0.citizenship" = "us_citizen"
+"us.person.0.ssn_valid_for_employment" = true
+"us.person.0.has_valid_tin" = true
+"us.person.0.months_lived_with_taxpayer" = 12
+"us.person.0.gross_income" = "0.00"
+"us.person.0.taxpayer_provided_over_half_support" = true
+"pr.residency" = "part_year_resident"
+"pr.is_us_citizen" = true
+"pr.f482.non_pr_income" = "40000.00"
+"pr.f482.sch_a_part1_total" = "10000.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "15" = "PR", "16" = "60000.00", "17" = "3000.00" }
+
+[expected]
+"pr.sch_ie.p2.l20" = "40000"
+"pr.f482.l5" = "60000"
+"pr.f482.l6" = "6000"
+"pr.f482.l7" = "7000"
+"pr.f482.l8" = "2500"
+"pr.f482.l10" = "15500"
+"pr.f482.l13" = "44500"
+"pr.f482.l14" = "4180"
+"pr.f482.gross_income_for_factor" = "100000"
+"pr.f482.l17" = "3846"
+"pr.f482.l26" = "3846"
+"pr.f482.l28" = "846"
+"pr.summary.agi" = "60000"
+"pr.summary.total_tax" = "3846"
+"pr.summary.refund_or_owed" = "-846"

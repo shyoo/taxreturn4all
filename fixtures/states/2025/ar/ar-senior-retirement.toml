@@ -1,0 +1,64 @@
+[meta]
+id = "ar-senior-retirement"
+tax_year = 2025
+jurisdictions = ["us", "ar"]
+provenance = "synthetic"
+source = "AR Form AR1000F (2025) pp.1-3; AR1000F Instructions (2025) pp.11-14; AR 2025 Regular Tax Table p.26"
+notes = "MFJ full-year AR seniors, both born 1958 (age 67). Social Security $24,000 + $12,000 (100% AR exempt). Primary employer pension $24,000 less $6,000 exclusion = $18,000 (Line 18A); spouse qualified IRA $10,000 less $6,000 exclusion = $4,000 (Line 18B) -> AR AGI = $22,000. Low Income Table prohibited because Line 18 exclusion claimed -> MFJ standard deduction $4,940 -> taxable income $17,060. Regular Tax Table bucket $17,000-$17,100 = $292. Personal credits = 4 * $29 = $116 (self, spouse, 2x age 65+; no 65 Special since Line 18 claimed) -> net tax = $176. 1099-R withholding $200 (Line 39B) yields refund $24."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1958-02-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.dob" = "1958-08-20"
+"us.spouse.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.ira.spouse.prior_basis" = "0.00"
+"us.ira.spouse.year_end_value" = "0.00"
+"ar.residency" = "full_year_resident"
+"ar.other_state_credit_claimed" = false
+"ar.border_city_exemption" = false
+"ar.aroi_adjustments_nonzero" = false
+
+[[documents]]
+kind = "ssa-1099"
+owner = "taxpayer"
+boxes = { "5" = "24000.00" }
+
+[[documents]]
+kind = "ssa-1099"
+owner = "spouse"
+boxes = { "5" = "12000.00" }
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "24000.00", "2a" = "24000.00", "4" = "1000.00", "7" = "7", "7.ira_sep_simple" = "false", "14" = "150.00", "15" = "AR" }
+
+[[documents]]
+kind = "1099-r"
+owner = "spouse"
+boxes = { "1" = "10000.00", "2a" = "10000.00", "4" = "500.00", "7" = "7", "7.ira_sep_simple" = "true", "14" = "50.00", "15" = "AR" }
+
+[expected]
+"us.f1040.l6b" = "12800"
+"us.f1040.l11a" = "46800"
+"us.f1040.l15" = "100"
+"ar.f1000f.l7a" = "116"
+"ar.f1000f.l7c" = "116"
+"ar.f1000f.l18a" = "18000"
+"ar.f1000f.l18b" = "4000"
+"ar.f1000f.l23" = "22000"
+"ar.f1000f.l25" = "22000"
+"ar.f1000f.l27" = "4940"
+"ar.f1000f.l28" = "17060"
+"ar.f1000f.l29" = "292"
+"ar.f1000f.l30" = "292"
+"ar.f1000f.l33" = "292"
+"ar.f1000f.l34" = "116"
+"ar.f1000f.l38" = "176"
+"ar.f1000f.l39b" = "200"
+"ar.f1000f.l46" = "200"
+"ar.f1000f.l47" = "24"
+"ar.f1000f.l50" = "24"

@@ -1,0 +1,40 @@
+[meta]
+id = "nj-single-w2-renter"
+tax_year = 2025
+jurisdictions = ["us", "nj"]
+provenance = "synthetic"
+source = "NJ-1040 Instructions (2025) pp.6, 9, 25-30, 59"
+notes = "Single NJ full-year resident (age 37), W-2 $65,000, NJ withholding $2,500, rent $24,000 (18% = $4,320). Regular exemption $1,000 -> Line 39 = $64,000 (Tax Table $64,000-$64,050 = $2,045). With $4,320 property tax deduction -> Line 42 = $59,680 (Tax Table $59,650-$59,700 = $1,805). Savings $240 >= $50, so Worksheet H selects Line 41 deduction. Tax = $1,805; refund = $2,500 - $1,805 = $695."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1988-04-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"nj.residency" = "full_year_resident"
+"nj.property_tax.residency_type" = "tenant"
+"nj.property_tax.rent_paid" = "24000.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "65000.00", "15" = "NJ", "16" = "65000.00", "17" = "2500.00" }
+
+[expected]
+"us.f1040.l11a" = "65000"
+"nj.nj1040.l13" = "1000"
+"nj.nj1040.l15" = "65000"
+"nj.nj1040.l29" = "65000"
+"nj.nj1040.l39" = "64000"
+"nj.nj1040.l40a" = "4320"
+"nj.nj1040.l41" = "4320"
+"nj.nj1040.l42" = "59680"
+"nj.nj1040.l43" = "1805"
+"nj.nj1040.l54" = "1805"
+"nj.nj1040.l55" = "2500"
+"nj.nj1040.l56" = "0"
+"nj.nj1040.l68" = "695"
+"nj.summary.agi" = "65000"
+"nj.summary.total_tax" = "1805"
+"nj.summary.refund_or_owed" = "695"

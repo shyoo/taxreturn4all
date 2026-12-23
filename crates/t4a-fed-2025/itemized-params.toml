@@ -1,0 +1,18 @@
+# Kept separate to let independent form implementations avoid shared parameter edits.
+[mortgage]
+source = "irs.p936.2025 p.14 Table 1 lines 3,8; p.9 points examples"
+older_cap = "1000000"
+newer_cap = "750000"
+mfs_divisor = 2
+months_per_year = 12
+
+[charity]
+source = "irs.p526.2025 pp.27-28 Worksheet 2; pp.28-29 carryovers; pp.29-34 records"
+cash_rate = "60"
+ordinary_rate = "50"
+other_rate = "30"
+capital_gain_other_rate = "20"
+acknowledgment = "250"
+form8283 = "500"
+appraisal = "5000"
+carryover_years = 5

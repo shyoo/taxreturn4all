@@ -1,0 +1,103 @@
+form = "it201v"
+jurisdiction = "ny"
+year = 2025
+source = "nys.blank.it201v.2025"
+pdf = "research/cache/nys.blank.it201v.2025.pdf"
+sequence = "999"
+complete = false
+
+[[fields]]
+id = "id.taxpayer.name.first"
+field = "first1"
+kind = "text"
+page = 1
+rect = [36.5, 183.0, 156.0, 195.0]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.last"
+field = "last1"
+kind = "text"
+page = 1
+rect = [156.5, 183.0, 336.5, 195.0]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "ss1"
+kind = "ssn"
+page = 1
+rect = [336.0, 183.0, 477.0, 195.0]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.first"
+field = "first2"
+kind = "text"
+page = 1
+rect = [36.5, 159.0, 156.0, 171.0]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.last"
+field = "last2"
+kind = "text"
+page = 1
+rect = [156.5, 159.0, 336.5, 171.0]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn"
+field = "ss2"
+kind = "ssn"
+page = 1
+rect = [336.0, 159.0, 477.0, 171.0]
+pii = true
+
+[[fields]]
+id = "id.address.street"
+field = "address"
+kind = "text"
+page = 1
+rect = [36.0, 135.0, 260.0, 147.0]
+pii = true
+
+[[fields]]
+id = "id.address.apartment"
+field = "apt"
+kind = "text"
+page = 1
+rect = [261.0, 135.0, 336.0, 147.0]
+pii = true
+
+[[fields]]
+id = "id.address.city"
+field = "city"
+kind = "text"
+page = 1
+rect = [36.0, 111.0, 216.0, 123.0]
+pii = true
+
+[[fields]]
+id = "id.address.state"
+field = "state"
+kind = "text"
+page = 1
+rect = [216.0, 111.0, 258.5, 123.0]
+pii = true
+
+[[fields]]
+id = "id.address.zip"
+field = "zip"
+kind = "text"
+page = 1
+rect = [258.0, 111.0, 336.0, 123.0]
+pii = true
+
+[[fields]]
+id = "ny.it201v.l1"
+field = "amount"
+kind = "money-dollars"
+page = 1
+rect = [450.0, 97.0, 546.0, 109.0]
+pii = false

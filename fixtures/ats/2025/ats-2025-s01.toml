@@ -1,0 +1,88 @@
+[meta]
+id = "ats-2025-s01"
+tax_year = 2025
+jurisdictions = ["us"]
+provenance = "irs-ats"
+source = "irs.ats-ty2025-1040.s01"
+notes = """
+Source page numbers below are PDF pages, counting the cover. Blank money boxes
+are zero for the supported portion only; they do not waive a missing attachment.
+No identity fields are transcribed. Missing required forms and the specific engine
+boundaries in expected_unsupported must remain Unsupported, never Error. Lines
+depending on those boundaries are deliberately not asserted as computed zero.
+ATS s01 pp.4-5: wages 22970+19500=42470; withholding 1073+1640=2713.
+Final irs.i1040gi.2025 pp.6,34-35: single standard deduction 15750;
+42470-15750=26720. Tax Table p.71, [26700,26750), single = 2969.
+Final irs.f1040.2025 pp.1-2 supplies sums and carry lines through line 18.
+ATS pp.9-14 require Schedule H and Form 5695. Store their raw input amounts,
+not an invented household tax or energy credit. FUTA answers and the energy
+credit limit/carryforward are not completed; no final tax/refund oracle is possible
+without those forms. Printed ATS values dropped: none (1040 is blank). Energy
+costs and intermediate entries are inputs, not independently validated credits.
+EIC=0: no qualifying children and AGI42470 exceeds19104 (final i1040gi
+p.40 Step1). No dependent, education or adoption claim gives lines19/28/29/30=0.
+"""
+required_forms = ["us.schh", "us.f5695"]
+expected_unsupported = ["us.schh", "us.f5695"]
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "unmarried"
+"us.schh.input.cash_wages_ss" = "3100"
+"us.schh.input.cash_wages_medicare" = "3100"
+"us.schh.input.additional_medicare_wages" = "0"
+"us.f5695.input.l18a" = "1020"
+"us.f5695.input.door_costs" = "1720"
+"us.f5695.input.door_0_cost" = "920"
+"us.f5695.input.door_1_cost" = "800"
+"us.f5695.input.window_costs" = "600"
+"us.f5695.input.central_air_conditioner_cost" = "2100"
+"us.f5695.input.furnace_cost" = "400"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "22970.00", "2" = "1073.00", "3" = "22970.00", "4" = "1424.00", "5" = "22970.00", "6" = "333.00", "16" = "22970.00", "17" = "320.00" }
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "19500.00", "2" = "1640.00", "3" = "19500.00", "4" = "1209.00", "5" = "19500.00", "6" = "283.00", "16" = "19500.00", "17" = "416.00" }
+
+[expected]
+"us.f1040.l1a" = "42470"
+"us.f1040.l1z" = "42470"
+"us.f1040.l2a" = "0"
+"us.f1040.l2b" = "0"
+"us.f1040.l3a" = "0"
+"us.f1040.l3b" = "0"
+"us.f1040.l4a" = "0"
+"us.f1040.l4b" = "0"
+"us.f1040.l5a" = "0"
+"us.f1040.l5b" = "0"
+"us.f1040.l6a" = "0"
+"us.f1040.l6b" = "0"
+"us.f1040.l7a" = "0"
+"us.f1040.l8" = "0"
+"us.f1040.l9" = "42470"
+"us.f1040.l10" = "0"
+"us.f1040.l11a" = "42470"
+"us.f1040.l11b" = "42470"
+"us.f1040.l12e" = "15750"
+"us.f1040.l13a" = "0"
+"us.f1040.l13b" = "0"
+"us.f1040.l14" = "15750"
+"us.f1040.l15" = "26720"
+"us.f1040.l16" = "2969"
+"us.f1040.l17" = "0"
+"us.f1040.l18" = "2969"
+"us.f1040.l19" = "0"
+"us.f1040.l25a" = "2713"
+"us.f1040.l25b" = "0"
+"us.f1040.l25c" = "0"
+"us.f1040.l25d" = "2713"
+"us.f1040.l26" = "0"
+"us.f1040.l27a" = "0"
+"us.f1040.l28" = "0"
+"us.f1040.l29" = "0"
+"us.f1040.l30" = "0"

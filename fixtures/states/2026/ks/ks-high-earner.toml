@@ -1,0 +1,47 @@
+[meta]
+id = "ks-high-earner"
+tax_year = 2026
+jurisdictions = ["us", "ks"]
+provenance = "synthetic"
+source = "ksdor.notice26_11.2026; ksdor.k40es.2026; ksleg.ksa79_32_110.2026; research/specs/2026/ks/resident.md"
+notes = "Spec Example 3: MFJ high-earner (> $100,000 Worksheet) with 1 child, $228,880 W-2 ($10,500 KS wh). KAGI = $228,880; std ded = $8,240; exemption = $20,640 ($18,320 + $2,320); taxable = $200,000; tax = 46,000 * 5.20% + 154,000 * 5.58% = $2,392 + $8,593.20 = $10,985; balance due = $485."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1982-01-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.dob" = "1984-06-22"
+"us.spouse.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.person.0.relationship" = "son"
+"us.person.0.dob" = "2015-03-10"
+"us.person.0.citizenship" = "us_citizen"
+"us.person.0.ssn_valid_for_employment" = true
+"us.person.0.has_valid_tin" = true
+"us.person.0.months_lived_with_taxpayer" = 12
+"us.person.0.gross_income" = "0.00"
+"us.person.0.taxpayer_provided_over_half_support" = true
+"ks.residency" = "full_year_resident"
+"ks.estimated_payments" = "0.00"
+"ks.other_state_credit_claimed" = false
+"ks.local_tax_applicable" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "228880.00", "15" = "KS", "16" = "228880.00", "17" = "10500.00" }
+
+[expected]
+"us.f1040.l11a" = "228880"
+"ks.k40.l3" = "228880"
+"ks.k40.l4" = "8240"
+"ks.k40.l5" = "20640"
+"ks.k40.l7" = "200000"
+"ks.k40.l8" = "10985"
+"ks.k40.l18" = "10985"
+"ks.k40.l19" = "10500"
+"ks.k40.l28" = "485"
+"ks.summary.agi" = "228880"
+"ks.summary.total_tax" = "10985"
+"ks.summary.refund_or_owed" = "-485"

@@ -1,0 +1,50 @@
+[meta]
+id = "nc-resident-d400tc-va"
+tax_year = 2026
+jurisdictions = ["us", "nc"]
+provenance = "synthetic"
+source = "nc-dor.d400tc.2025; nc-dor.d401.2025; nc-leg.gs105-153-7.2026; research/specs/2026/nc/phase2.md"
+notes = "Single full-year North Carolina resident with $70,000 NC W-2 ($2,500 NC withheld) and $30,000 VA W-2 ($1,500 VA tax paid). NC has no wage reciprocity with VA; Form D-400TC ratio 0.3000 -> limit $1,044 -> net NC tax $2,437; refund $63."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1988-06-20"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"nc.residency" = "full_year_resident"
+"nc.estimated_payments" = "0.00"
+"nc.other_state_credit_claimed" = true
+"nc.ostc.other_state" = "VA"
+"nc.ostc.qualifying_income" = "30000.00"
+"nc.ostc.tax_paid" = "1500.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "70000.00", "15" = "NC", "16" = "70000.00", "17" = "2500.00" }
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "30000.00", "15" = "VA", "16" = "30000.00", "17" = "1500.00" }
+
+[expected]
+"us.f1040.l11a" = "100000"
+"nc.d400.l6" = "100000"
+"nc.d400.l11" = "12750"
+"nc.d400.l12b" = "87250"
+"nc.d400.l14" = "87250"
+"nc.d400.l15" = "3481"
+"nc.d400tc.l1" = "100000"
+"nc.d400tc.l2" = "30000"
+"nc.d400tc.l4" = "3481"
+"nc.d400tc.l5" = "1044"
+"nc.d400tc.l6" = "1500"
+"nc.d400tc.l7a" = "1044"
+"nc.d400.l16" = "1044"
+"nc.d400.l17" = "2437"
+"nc.d400.l20a" = "2500"
+"nc.summary.agi" = "100000"
+"nc.summary.total_tax" = "2437"
+"nc.summary.refund_or_owed" = "63"

@@ -1,0 +1,54 @@
+[meta]
+id = "me-senior-pension-ss"
+tax_year = 2025
+jurisdictions = ["us", "me"]
+provenance = "synthetic"
+source = "memrs.f1040me.2025; memrs.i1040me.2025 pp.2, 4, 7; memrs.sch1s.2025 pp.1-2"
+notes = "Single senior (age 67, DOB 1958-05-15) with $55,000 eligible private pension ($800 ME withholding), $2,000 bank interest, and $18,000 gross Social Security ($15,300 federally taxable -> FAGI $72,300). Schedule 1S Line 3 subtracts $15,300 taxable SS. Schedule 1S Line 4 Pension Income Deduction Worksheet: P1=$55,000, P2=$48,216 (TY2025 cap), P3=$18,000 (total SS received), P4=$30,216, P5=$30,216 (FAGI <= $125,000). Total subtractions = $45,516 -> MAGI = $26,784. Single age 65+ ME std ded = $17,000 ($15,000 + $2,000); personal exemption = $5,150 -> taxable income = $4,634. Tax = 4,634 * 5.8% = $268.772 -> $269. Withholding $800 -> $531 refund."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1958-05-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"me.residency" = "full_year_resident"
+"me.estimated_payments" = "0.00"
+"me.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "55000.00", "2a" = "55000.00", "7" = "7", "7.ira_sep_simple" = "false", "15" = "ME", "14" = "800.00" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "2000.00" }
+
+[[documents]]
+kind = "ssa-1099"
+owner = "taxpayer"
+boxes = { "5" = "18000.00", "6" = "0.00" }
+
+[expected]
+"us.f1040.l6b" = "15300"
+"us.f1040.l11a" = "72300"
+"us.f1040.l13b" = "6000"
+"me.f1040me.l14" = "72300"
+"me.sch1s.l3" = "15300"
+"me.sch1s.l4" = "30216"
+"me.sch1s.l27" = "45516"
+"me.f1040me.l15b" = "45516"
+"me.f1040me.l16" = "26784"
+"me.f1040me.l17" = "17000"
+"me.f1040me.l18" = "5150"
+"me.f1040me.l19" = "4634"
+"me.f1040me.l20" = "269"
+"me.f1040me.l24" = "269"
+"me.f1040me.l25a" = "800"
+"me.f1040me.l28" = "531"
+"me.f1040me.l34b" = "531"
+"me.summary.agi" = "26784"
+"me.summary.total_tax" = "269"
+"me.summary.refund_or_owed" = "531"

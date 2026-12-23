@@ -1,0 +1,95 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "xtask"]
+# The Tauri app is its own workspace so engine checks stay fast and need no webview toolchain.
+exclude = ["app"]
+
+[workspace.package]
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+rust-version = "1.85"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.9"
+thiserror = "2"
+regex = "1"
+chacha20poly1305 = "0.11"
+argon2 = "0.6"
+getrandom = "0.4"
+clap = { version = "4", features = ["derive"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+float_arithmetic = "deny"
+
+# Keep full file:line panic backtraces while cutting Windows MSVC .pdb symbol bloat
+# (~75-80% smaller) across pooled Warmstart worktrees.
+[profile.dev]
+debug = "line-tables-only"
+
+# Scenario/PDF tests spend most of their time executing the fact graph. Basic
+# optimization shortens verification without disabling its dependency-read
+# assertions or integer overflow checks (as a release test run would).
+[profile.test]
+opt-level = 2
+debug = "line-tables-only"
+debug-assertions = true
+overflow-checks = true
+
+# Compile pure crypto, compression, PDF, and serialization dependencies at full optimization
+# during tests so Argon2id save/reopen and PDF round-trips do not bottleneck test runs.
+[profile.test.package.argon2]
+opt-level = 3
+
+[profile.test.package.blake2]
+opt-level = 3
+
+[profile.test.package.chacha20poly1305]
+opt-level = 3
+
+[profile.test.package.lopdf]
+opt-level = 3
+
+[profile.test.package.flate2]
+opt-level = 3
+
+[profile.test.package.miniz_oxide]
+opt-level = 3
+
+[profile.test.package.serde_json]
+opt-level = 3
+
+[profile.test.package.toml]
+opt-level = 3
+
+[profile.test.package.t4a-graph]
+opt-level = 3
+
+[profile.test.package.t4a-money]
+opt-level = 3
+
+[profile.test.package.t4a-model]
+opt-level = 3
+
+[profile.test.package.t4a-states-common]
+opt-level = 3
+
+[profile.test.package.t4a-pdf]
+opt-level = 3
+
+[profile.test.package.t4a-fed-2025]
+opt-level = 3
+
+[profile.test.package.t4a-ca-2025]
+opt-level = 3
+
+[profile.test.package.t4a-ny-2025]
+opt-level = 3
+
+[profile.test.package.t4a-states-2025]
+opt-level = 3

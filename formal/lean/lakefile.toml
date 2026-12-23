@@ -1,0 +1,10 @@
+name = "t4a-formal"
+version = "0.1.0"
+defaultTargets = ["T4A", "t4a-vectors"]
+
+[[lean_lib]]
+name = "T4A"
+
+[[lean_exe]]
+name = "t4a-vectors"
+root = "T4A.Vectors"

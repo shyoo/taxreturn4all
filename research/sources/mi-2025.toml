@@ -1,0 +1,103 @@
+# Michigan Department of Treasury and Legislature sources, tax year 2025.
+
+[[source]]
+id = "mi-treasury.mi1040.2025"
+title = "2025 Michigan Individual Income Tax Return (Form MI-1040)"
+publisher = "MI-Treasury"
+url = "https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/IIT/TY2025/MI-1040.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "98e6d52b88e412a5d51529bc3144bd137eb24554e30c918f63fdcf82cf9cd01c"
+notes = "Official 2025 Form MI-1040."
+
+[[source]]
+id = "mi-treasury.mi1040-book.2025"
+title = "2025 Michigan Individual Income Tax Forms and Instructions (MI-1040 Booklet)"
+publisher = "MI-Treasury"
+url = "https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/IIT/TY2025/MI-1040-Book.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "35b38086176f867d1365e20f4f31a40b9b85ef68befb3e44d6021eb4502f66cd"
+notes = "Official 2025 MI-1040 instruction booklet including personal exemption, tax rate, Schedule 1, and credit rules."
+
+[[source]]
+id = "mi-treasury.schedule1.2025"
+title = "2025 Michigan Schedule 1: Additions and Subtractions"
+publisher = "MI-Treasury"
+url = "https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/IIT/TY2025/Schedule-1.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "6f3879625d686cd56feb20068a587cd13be0914cffca01a9ad8bada81850cc8c"
+notes = "Official 2025 Schedule 1 form."
+
+[[source]]
+id = "mi-treasury.schedule1-instr.2025"
+title = "2025 Michigan Schedule 1 Instructions: Additions and Subtractions"
+publisher = "MI-Treasury"
+url = "https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/IIT/TY2025/Schedule-1-Instr.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "693fb957a4fca30ac35ec829523a66f91f131d6860d5ce1bcffd91f0354d7809"
+notes = "Official 2025 Schedule 1 instructions."
+
+[[source]]
+id = "mi-treasury.schedulew.2025"
+title = "2025 Michigan Schedule W: Withholding Tax Schedule"
+publisher = "MI-Treasury"
+url = "https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/IIT/TY2025/Schedule-W.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "4166fb180ec8baae5cf4d83bbb2c3f5a3845727eb22f23b38836add49a46ca8c"
+notes = "Official 2025 Schedule W withholding tax schedule."
+
+[[source]]
+id = "mi-treasury.schedule-nr.2025"
+title = "2025 Michigan Nonresident and Part-Year Resident Schedule (Schedule NR)"
+publisher = "MI-Treasury"
+url = "https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/IIT/TY2025/Schedule-NR.pdf"
+revision = "2025"
+retrieved = "2026-11-28"
+sha256 = "639c849738c49cd29f016fe0e90109d26ff6fd2c0671f700c371d96e805e491a"
+notes = "Official 2025 Michigan Schedule NR for part-year resident and nonresident income allocation and exemption proration."
+
+[[source]]
+id = "mi-treasury.f4884.2025"
+title = "2025 Michigan Pension Schedule (Form 4884)"
+publisher = "MI-Treasury"
+url = "https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/IIT/TY2025/4884.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "3cb88697f42032c8dbb710724e7ad58aff70dd51414a7667626345075a535054"
+notes = "Official 2025 Form 4884 Pension Schedule."
+
+[[source]]
+id = "mi-treasury.f4884-instr.2025"
+title = "2025 Michigan Pension Schedule (Form 4884) Instructions"
+publisher = "MI-Treasury"
+url = "https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/IIT/TY2025/4884-Instr.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "a0e826e052fc43adec7cecd499cffea41abb1a2bda89ec998cc42c24ec87dc20"
+notes = "Official 2025 Form 4884 instructions, including Lowering MI Costs Act TY2025 phase-in percentages and tier limits."
+
+[[source]]
+id = "mi-leg.mcl206-51.2025"
+title = "Michigan Compiled Laws § 206.51 (Individual Income Tax Rate)"
+publisher = "MI-Legislature"
+url = "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-206-51"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "dd7116df325f7e3f890dd09d37163f46e35cdaec43f056702ce40b838e9bb468"
+format = "html"
+notes = "Official Michigan Legislature statute establishing the 4.25% flat tax rate."
+
+[[source]]
+id = "mi-leg.mcl206-30.2025"
+title = "Michigan Compiled Laws § 206.30 (Taxable Income, Exemptions, and Retirement Subtractions)"
+publisher = "MI-Legislature"
+url = "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-206-30"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "69d7d7283d6284c7cd702b589b4597f16adf2f15a160e0af29eb0793f1c68009"
+format = "html"
+notes = "Official Michigan Legislature statute defining taxable income, personal exemptions, and PA 4 of 2023 retirement phase-in."

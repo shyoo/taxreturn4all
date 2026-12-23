@@ -1,0 +1,13 @@
+# Nevada parameters for tax year 2026 (returns filed in 2027).
+#
+# Citations refer to documents registered in research/sources/nv-2026.toml.
+
+state_code = "nv"
+display_name = "Nevada"
+tax_year = 2026
+tax_regime = "no_income_tax"
+individual_income_tax = false
+source = "Nev. Const. art. 10, § 1(9); Nevada Department of Taxation, Income Tax in Nevada (2026)"
+source_ids = ["nv-leg.const-art10-s1.2026", "nv-tax.income-tax-info.2026"]
+primary_form = ""
+note = "Nevada constitutionally prohibits any income tax on the wages or personal income of natural persons under Nev. Const. art. 10, s. 1(9)."

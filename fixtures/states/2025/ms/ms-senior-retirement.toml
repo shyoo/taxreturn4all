@@ -1,0 +1,47 @@
+[meta]
+id = "ms-senior-retirement"
+tax_year = 2025
+jurisdictions = ["us", "ms"]
+provenance = "synthetic"
+source = "MS Form 80-100 (2025) pp.6, 11, 27 (ms-dor.f80-100.2025); MS Form 80-105 (2025) pp.1-2 (ms-dor.f80-105.2025)"
+notes = "Single age-68 Mississippi resident with $20,000 W-2 wages ($400 MS withheld), $36,000 qualified Code 7 pension, and $24,000 SSA-1099 Social Security ($20,400 federally taxable). Social Security and qualified retirement income are 100% exempt in MS, leaving MS AGI $20,000. Standard deduction $2,300 + exemptions ($6,000 + $1,500 age 65+ = $7,500) yields $10,200 taxable income. ($10,200 - $10,000) * 4.4% = $8.80 -> $9 tax; refund = $391."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1957-03-10"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ms.residency" = "full_year_resident"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "20000.00", "15" = "MS", "16" = "20000.00", "17" = "400.00" }
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "36000.00", "2a" = "36000.00", "7" = "7", "7.ira_sep_simple" = "false", "14" = "0.00", "15" = "MS" }
+
+[[documents]]
+kind = "ssa-1099"
+owner = "taxpayer"
+boxes = { "5" = "24000.00" }
+
+[expected]
+"us.f1040.l5b" = "36000"
+"us.f1040.l6b" = "20400"
+"us.f1040.l11a" = "76400"
+"ms.f80105.l38a" = "20000"
+"ms.f80105.l46a" = "0"
+"ms.f80105.l66" = "20000"
+"ms.f80105.l10" = "1500"
+"ms.f80105.l14a" = "2300"
+"ms.f80105.l15a" = "7500"
+"ms.f80105.l16a" = "10200"
+"ms.f80105.l17" = "9"
+"ms.f80105.l24" = "400"
+"ms.summary.agi" = "20000"
+"ms.summary.total_tax" = "9"
+"ms.summary.refund_or_owed" = "391"

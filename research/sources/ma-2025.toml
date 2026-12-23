@@ -1,0 +1,127 @@
+# Massachusetts Department of Revenue & Legislature sources, tax year 2025
+#
+# Note: www.mass.gov currently returns HTTP 403 to the default `taxreturn4all/<version>`
+# User-Agent while serving the PDFs with HTTP 200 to standard HTTP clients (e.g., curl).
+# Official PDFs below were retrieved from mass.gov into T4A_CACHE_DIR and pinned by SHA-256;
+# `cargo xtask fetch-sources --filter ma-2025.toml` verifies all hashes against the cache.
+
+[[source]]
+id = "ma-dor.form1.2025"
+title = "2025 Form 1: Massachusetts Resident Income Tax Return"
+publisher = "MA-DOR"
+url = "https://www.mass.gov/doc/2025-form-1-massachusetts-resident-income-tax-return/download"
+format = "pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "0bb62498fda14b515084b83fb4467f379f17d08a712f6390b1cd2fceecb04a07"
+notes = "Official 2025 Massachusetts Form 1 resident return PDF."
+
+[[source]]
+id = "ma-dor.form1i.2025"
+title = "2025 Form 1 Instructions: Massachusetts Resident Income Tax Return"
+publisher = "MA-DOR"
+url = "https://www.mass.gov/doc/2025-form-1-instructions/download"
+format = "pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "f99acc9db3a4c83da890b7e2a26fd310f1a0ec6fa9e2744e4f975e32f64dd2cd"
+notes = "Official 2025 Form 1 instructions booklet including tax rates, exemptions, deductions, Schedule B/D/Y/4% Surtax rules, and credits."
+
+[[source]]
+id = "ma-dor.sch4surtax.2025"
+title = "2025 Schedule 4% Surtax: Additional Tax on Income Over Threshold"
+publisher = "MA-DOR"
+url = "https://www.mass.gov/doc/2025-schedule-4-surtax/download"
+format = "pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "a2bc0f04190491b49b96eae0e6597eed3ef7617661c7950f4b925a13d913ae8c"
+notes = "Official 2025 Schedule 4% Surtax PDF (TY2025 $1,083,150 indexed threshold)."
+
+[[source]]
+id = "ma-dor.schb.2025"
+title = "2025 Schedule B: Interest, Dividends and Certain Capital Gains and Losses"
+publisher = "MA-DOR"
+url = "https://www.mass.gov/doc/2025-schedule-b-interest-dividends-and-certain-capital-gains-and-losses/download"
+format = "pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "4b3d348c69ddb4372042a44835642560250098d1a19021a2a45105fbd9971c05"
+notes = "Official 2025 Schedule B PDF (Part A interest/dividends at 5%, short-term capital gains at 8.5%, collectibles at 12%)."
+
+[[source]]
+id = "ma-dor.schd.2025"
+title = "2025 Schedule D: Long-Term Capital Gains and Losses Excluding Collectibles"
+publisher = "MA-DOR"
+url = "https://www.mass.gov/doc/2025-schedule-d-long-term-capital-gains-and-losses-excluding-collectibles-and-pre-1996-installment-sales/download"
+format = "pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "96713c968fc3dbc16a9e99b5aedc8419199ffa37da332fbffa40b0a0e978de94"
+notes = "Official 2025 Schedule D PDF (Part C long-term capital gains taxed at 5%)."
+
+[[source]]
+id = "ma-dor.schy.2025"
+title = "2025 Schedule Y: Other Deductions"
+publisher = "MA-DOR"
+url = "https://www.mass.gov/doc/2025-schedule-y-other-deductions/download"
+format = "pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "b28afcddf5cfe992156ec842404a6139b9958e6aaea07679f1e1d0031202b76b"
+notes = "Official 2025 Schedule Y PDF (student loan interest, rental deduction, commuter deduction, etc.)."
+
+[[source]]
+id = "ma-dor.schojc.2025"
+title = "2025 Schedule OJC: Income Tax Due to Other Jurisdictions"
+publisher = "MA-DOR"
+url = "https://www.mass.gov/doc/2025-schedule-ojc-income-tax-due-to-other-jurisdictions/download"
+format = "pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "0ef906c513b7edbbd25ab80e105dc3bb9d9b1c25efb4141cde221210de744635"
+notes = "Official 2025 Schedule OJC PDF (credit for taxes paid to another jurisdiction; out-of-scope boundary in Tier 1)."
+
+[[source]]
+id = "ma-dor.form1nrpyi.2025"
+title = "2025 Form 1-NR/PY Instructions: Massachusetts Nonresident or Part-Year Resident Income Tax Return"
+publisher = "MA-DOR"
+url = "https://www.mass.gov/doc/2025-form-1-nrpy-instructions/download"
+format = "pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "0666e9ea9eea916fee69cbdbe74cdd43fc9dd7894d5839b0340f442e06d4941f"
+notes = "Official 2025 Form 1-NR/PY instructions PDF (nonresident / part-year boundary reference)."
+
+[[source]]
+id = "ma-leg.mgl-c62-s3.2025"
+title = "M.G.L. c. 62, § 3 — Taxable income; deductions and exemptions"
+publisher = "MA-Legislature"
+url = "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter62/Section3"
+format = "html"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "f654a247f69dd849fe60bc474d80883822f6f24b37480f23cb4e8a570f0cb471"
+notes = "Statutory personal exemptions, FICA/Medicare deduction, and Part B deductions."
+
+[[source]]
+id = "ma-leg.mgl-c62-s4.2025"
+title = "M.G.L. c. 62, § 4 — Rates of tax for residents, nonresidents, and corporate trusts; 4% surtax"
+publisher = "MA-Legislature"
+url = "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter62/Section4"
+format = "html"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "d421b7b7694ed991c225f5f8f11661a8f2c561bb31310909c0e0fb4da997dc72"
+notes = "Statutory 5% Part B/Part C rate, 8.5% short-term capital gains rate, 12% collectibles rate, and 4% surtax (section 4(d))."
+
+[[source]]
+id = "ma-leg.mgl-c62-s6.2025"
+title = "M.G.L. c. 62, § 6 — Credits (including Child and Family Tax Credit)"
+publisher = "MA-Legislature"
+url = "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter62/Section6"
+format = "html"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "e704b6c61924a68bdac1c01f0f456f0fb5ee5e73714bad0c813222a03e25b2e0"
+notes = "Statutory personal income tax credits including Child and Family Tax Credit (§ 6(x), $440 per qualifying individual)."

@@ -1,0 +1,40 @@
+[meta]
+id = "va-schedule-a-single"
+tax_year = 2026
+jurisdictions = ["us", "va"]
+provenance = "synthetic"
+source = "va-tax.sch_a.2025; va-tax.i_sch_a.2025; va-tax.leg-summary.2026; research/specs/2026/va/phase2.md"
+notes = "Single full-year VA resident itemizing on federal Schedule A ($12k medical, $5k VA W-2 withholding, $6k RE tax, $12k mortgage interest, $3k cash charity -> $2,500 after 0.5% AGI floor). VA Schedule A uses 10% medical floor ($2,000), removes $5,000 income tax on Line 18 -> $22,500 VA itemized -> VTI $76,570 -> tax $4,145; refund $855."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1985-04-12"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.scha.medical_expenses" = "12000.00"
+"us.scha.taxes.real_estate" = "6000.00"
+"us.scha.mortgage_interest_1098" = "12000.00"
+"us.scha.mortgage.newer_acquisition_average" = "250000.00"
+"us.scha.charity_cash" = "3000.00"
+"va.residency" = "full_year_resident"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "100000.00", "15" = "VA", "16" = "100000.00", "17" = "5000.00" }
+
+[expected]
+"us.f1040.l11b" = "100000"
+"va.scha.l4" = "2000"
+"va.scha.l17" = "27500"
+"va.scha.l18" = "5000"
+"va.scha.l19" = "22500"
+"va.f760.l10" = "22500"
+"va.f760.l11" = "0"
+"va.f760.l15" = "76570"
+"va.f760.l18" = "4145"
+"va.f760.l36" = "855"
+"va.summary.agi" = "100000"
+"va.summary.total_tax" = "4145"
+"va.summary.refund_or_owed" = "855"

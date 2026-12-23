@@ -1,0 +1,67 @@
+# Montana parameters for tax year 2025 (returns filed in 2026).
+#
+# Every group carries `source` citing documents registered in
+# `research/sources/mt-2025.toml` (cache them with `cargo xtask fetch-sources`).
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("4.7" = 4.7%).
+# Filing-status keys: single | mfj | mfs | hoh | qss.
+
+[tax_brackets]
+source = "mtdor.i2.2025 p.12, 2025 Montana Income Tax Rates (Ordinary Income Tax Rates)"
+note = "TY2025 Montana ordinary income marginal brackets (4.7% and 5.9%). Net long-term capital gains use the separate 3.0% / 4.1% schedule stacked above ordinary taxable income."
+single = [
+    { over = "0", rate = "4.7" },
+    { over = "21100", rate = "5.9" },
+]
+mfs = [
+    { over = "0", rate = "4.7" },
+    { over = "21100", rate = "5.9" },
+]
+hoh = [
+    { over = "0", rate = "4.7" },
+    { over = "31700", rate = "5.9" },
+]
+mfj = [
+    { over = "0", rate = "4.7" },
+    { over = "42200", rate = "5.9" },
+]
+qss = [
+    { over = "0", rate = "4.7" },
+    { over = "42200", rate = "5.9" },
+]
+
+[capital_gains_brackets]
+source = "mtdor.f2.2025 p.2 Lines 5-11; mtdor.i2.2025 pp.11-12, Net Long-Term Capital Gains Rate"
+note = "Net long-term capital gains are taxed at 3.0% to the extent Montana ordinary taxable income plus LTCG does not exceed threshold, and 4.1% above threshold."
+low_rate = "3.0"
+high_rate = "4.1"
+threshold = { single = "21100", mfs = "21100", hoh = "31700", mfj = "42200", qss = "42200" }
+
+[senior_subtraction]
+source = "mtdor.f2.2025 p.1 Line 6; mtdor.i2.2025 p.7 Line 6"
+note = "TY2025 inflation-adjusted subtraction for taxpayers age 65 or older by end of 2025 ($5,660 per qualifying taxpayer; $11,320 if MFJ and both 65+)."
+per_taxpayer_65_plus = "5660"
+mfj_both_65_plus = "11320"
+aged_born_before = "1961-01-02"
+
+[eitc]
+source = "mtdor.f2.2025 p.1 Line 15; mtdor.i2.2025 p.8 Line 15"
+note = "Refundable Montana Earned Income Tax Credit equal to 10% of federal EIC for full-year residents (HB 337 increases to 20% starting TY2026)."
+rate = "10"
+
+[conformity]
+source = "mtdor.f2.2025 p.1 Lines 1-5; mtdor.i2.2025 pp.i, 7, 16-22"
+note = "Post-SB 121 starting point: Federal AGI (1040 l11b) minus Form 1040 l12e (std/itemized deduction) and l13b (Schedule 1-A), excluding l13a (QBI deduction). Taxable Social Security is NOT subtracted; Railroad Retirement Tier I and Tier II are 100% subtracted."
+includes_fed_qbi_deduction = false
+includes_fed_sch1a_deduction = true
+social_security_exempt_rate = "0"
+railroad_retirement_exempt_rate = "100"
+us_obligations_interest_exempt_rate = "100"
+college_529_limit_single = "4500"
+college_529_limit_mfj = "9000"
+msa_limit_per_taxpayer = "4600"
+
+[elderly_homeowner_renter_credit]
+source = "mtdor.sch2ec.2025 p.1; mtdor.i2.2025 pp.38-40"
+max_credit = "1150"
+gross_household_income_limit = "45000"
+standard_exclusion = "12600"

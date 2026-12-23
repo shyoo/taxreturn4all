@@ -1,0 +1,45 @@
+[meta]
+id = "wi-nonresident-mixed-w2"
+tax_year = 2026
+jurisdictions = ["us", "wi"]
+provenance = "synthetic"
+source = "wi-dor.form1npr.2026 pp.1-2; wi-dor.form1npr-inst.2026 pp.26-27, 49, 56; research/specs/2026/wi/phase2.md"
+notes = "Phase 2 Worked Example 2: Single WI nonresident (TX domicile) with $60,000 TX W-2 and $40,000 WI W-2 ($1,500 WI withheld). 1NPR L30 = $40,000, L31 = $100,000, L32 = 0.4000, L33 = $100,000, L34c = $4,344 (Col A), L36c = $700, L37 = $94,956, L38 = $4,429, L39 / Form 1 L12 = $1,772; amount owed = $272."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1988-05-10"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"wi.residency" = "nonresident"
+"wi.nr.domicile_state" = "TX"
+"wi.estimated_payments" = "0.00"
+"wi.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "15" = "TX", "16" = "60000.00", "17" = "0.00" }
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "40000.00", "15" = "WI", "16" = "40000.00", "17" = "1500.00" }
+
+[expected]
+"us.f1040.l11a" = "100000"
+"wi.form1npr.l30" = "40000"
+"wi.form1npr.l31" = "100000"
+"wi.form1npr.l33" = "100000"
+"wi.form1npr.l34c" = "4344"
+"wi.form1npr.l36c" = "700"
+"wi.form1npr.l37" = "94956"
+"wi.form1npr.l38" = "4429"
+"wi.form1npr.l39" = "1772"
+"wi.form1.l12" = "1772"
+"wi.form1.l23" = "1772"
+"wi.form1.l29" = "1500"
+"wi.summary.agi" = "40000"
+"wi.summary.total_tax" = "1772"
+"wi.summary.refund_or_owed" = "-272"

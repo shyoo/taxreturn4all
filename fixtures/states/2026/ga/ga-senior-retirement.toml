@@ -1,0 +1,46 @@
+[meta]
+id = "ga-senior-retirement"
+tax_year = 2026
+jurisdictions = ["us", "ga"]
+provenance = "synthetic"
+source = "ga-leg.hb463.2026; ga-dor.f500.2025; research/specs/2026/ga/resident.md"
+notes = "Single full-year GA senior born 1959-04-10 (age 67, before 1962-01-01 -> $65,000 cap). Pension $80,000 ($300 GA withheld), bank interest $3,000, SSA-1099 $20,000 ($17,000 Fed taxable -> Fed AGI $100,000). GA Sch 1: l7a = $65,000, l8 = $17,000, l14 = -$82,000 -> GA AGI = $18,000 - $15,000 std ded = $3,000 taxable -> tax $150; refund $150."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1959-04-10"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ga.residency" = "full_year_resident"
+"ga.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "ssa-1099"
+owner = "taxpayer"
+boxes = { "5" = "20000.00" }
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "80000.00", "2a" = "80000.00", "7" = "7", "14" = "300.00", "15" = "GA" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "3000.00" }
+
+[expected]
+"us.f1040.l6b" = "17000"
+"us.f1040.l11a" = "100000"
+"ga.sch1.l7a" = "65000"
+"ga.sch1.l8" = "17000"
+"ga.sch1.l14" = "-82000"
+"ga.f500.l10" = "18000"
+"ga.f500.l11" = "15000"
+"ga.f500.l15c" = "3000"
+"ga.f500.l16" = "150"
+"ga.f500.l24" = "300"
+"ga.summary.agi" = "18000"
+"ga.summary.total_tax" = "150"
+"ga.summary.refund_or_owed" = "150"

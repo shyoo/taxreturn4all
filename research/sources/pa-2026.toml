@@ -1,0 +1,64 @@
+# Pennsylvania personal income tax sources, tax year 2026.
+
+[[source]]
+id = "pa-dor.pa40es.2026"
+title = "2026 Pennsylvania Declaration of Estimated Personal Income Tax (PA-40 ES (I))"
+publisher = "PA-DOR"
+url = "https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/pit/documents/2026/2026_pa-40es.pdf"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "b84fdbb75db56441e1606dbfafa2daaac464809a60e6c974b8897017ddd066a2"
+notes = "Official TY2026 Pennsylvania Form PA-40 ES (I) declaration voucher and instructions."
+
+[[source]]
+id = "pa-dor.rev413i.2026"
+title = "2026 Instructions for Estimating PA Personal Income Tax — For Individuals Only (REV-413 (I))"
+publisher = "PA-DOR"
+url = "https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/pit/documents/2026/2026_rev-413i.pdf"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "910d2bb8e039455c6b63c3d176a1fba951f2c16ad735a2e2c604f939cc6b492d"
+notes = "Official TY2026 REV-413 (I) confirming 3.07% flat PIT rate and $14,000 ($430 tax) 2026 estimated tax threshold."
+
+[[source]]
+id = "pa-dor.rev414i.2026"
+title = "2026 Individuals Worksheet for PA Estimated Tax (REV-414 (I))"
+publisher = "PA-DOR"
+url = "https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/pit/documents/2026/2026_rev-414i.pdf"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "17f412d6f529edb2c71cc4418b0ce085813a2697e08e6f158d493524092cc118"
+notes = "Official TY2026 REV-414 (I) worksheet confirming 3.07% rate and Special Tax Forgiveness Credit."
+
+[[source]]
+id = "pa-dor.pit-guide-overview.2026"
+title = "PA Personal Income Tax Guide — Brief Overview and Filing Requirements"
+publisher = "PA-DOR"
+url = "https://www.pa.gov/agencies/revenue/forms-and-publications/pa-personal-income-tax-guide/brief-overview-and-filing-requirements"
+format = "html"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "07f76037cdd69a47e20ddbb4ce196e0dd7efcb2767ed9412bebda523bc3e5316"
+notes = "Official PA DOR PIT Guide overview of the 8 classes of income, 3.07% flat rate, and non-offsetting loss isolation rules."
+
+[[source]]
+id = "pa-dor.pit-guide-forgiveness.2026"
+title = "PA Personal Income Tax Guide — Tax Forgiveness"
+publisher = "PA-DOR"
+url = "https://www.pa.gov/agencies/revenue/forms-and-publications/pa-personal-income-tax-guide/tax-forgiveness"
+format = "html"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "6d6ce0cfe7e87e928125af0e5974ebef28a52ccad1df62ad803f94edac39450e"
+notes = "Official PA DOR PIT Guide chapter on Schedule SP Tax Forgiveness eligibility and income tables ($6,500/$13,000 base + $9,500 per dependent)."
+
+[[source]]
+id = "pa-dor.wptc.2026"
+title = "PA Department of Revenue — Working Pennsylvanians Tax Credit"
+publisher = "PA-DOR"
+url = "https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/personal-income-tax/working-pennsylvanians-tax-credit"
+format = "html"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "39969e0d6c1f47dd8830f60cededb8cf76c14415ceef8c6f5663577a5a4ed79b"
+notes = "Official PA DOR guidance on the Working Pennsylvanians Tax Credit (10% of federal EITC, enacted Nov. 12, 2025)."

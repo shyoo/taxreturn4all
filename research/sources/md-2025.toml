@@ -1,0 +1,101 @@
+# Maryland tax sources, tax year 2025.
+
+[[source]]
+id = "md-comptroller.f502.2025"
+title = "Maryland Form 502 — 2025 Resident Income Tax Return"
+publisher = "MD-Comptroller"
+url = "https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/forms/2025/502.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "4f4d604f27cf6995cbab58b7650fd812c0e4ccc9f8d899f04261ded5a04a24cf"
+notes = "Official 2025 Maryland Form 502 Resident Income Tax Return."
+
+[[source]]
+id = "md-comptroller.resident_booklet.2025"
+title = "2025 Maryland State and Local Tax Forms and Instructions (Resident Tax Booklet)"
+publisher = "MD-Comptroller"
+url = "https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/instructions/2025/resident-booklet.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "17bc9f77e055c0570daee8840921e635b1b0952a39d54f28e33516699b9b6ba5"
+notes = "Official 2025 Maryland Resident Tax Booklet containing Form 502 instructions, state tax rate schedules, 2% capital gains surtax instructions, standard/itemized deduction rules, pension exclusion worksheet, and county/Baltimore City local tax rates."
+
+[[source]]
+id = "md-comptroller.f502b.2025"
+title = "Maryland Form 502B — 2025 Dependents Information"
+publisher = "MD-Comptroller"
+url = "https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/forms/2025/502b.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "b7f06debb9713ed3cbe879ac752fd5cb04a720e25785b68285b22f1b04dfdadc"
+notes = "Official 2025 Maryland Form 502B."
+
+[[source]]
+id = "md-comptroller.f502su.2025"
+title = "Maryland Form 502SU — 2025 Subtractions from Income"
+publisher = "MD-Comptroller"
+url = "https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/forms/2025/502su.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "c00958675a96bed7317d77785459958294bd84f7e193fc7e0b28f18cb1d99fe0"
+notes = "Official 2025 Maryland Form 502SU."
+
+[[source]]
+id = "md-comptroller.f502cr.2025"
+title = "Maryland Form 502CR — 2025 Income Tax Credits for Individuals"
+publisher = "MD-Comptroller"
+url = "https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/forms/2025/502cr.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "7facc0ab593ac252fa1fe8b289e9da34844b2e682c263eb5c6ab15cb5ee9d842"
+notes = "Official 2025 Maryland Form 502CR."
+
+[[source]]
+id = "md-comptroller.f502r.2025"
+title = "Maryland Form 502R — 2025 Retirement Income"
+publisher = "MD-Comptroller"
+url = "https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/forms/2025/502r.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "7205c4ec7b65460bfd6e1bab8dbd269d8dad308d537bc3980e1224a78d8be029"
+notes = "Official 2025 Maryland Form 502R."
+
+[[source]]
+id = "md-comptroller.f502cg.2025"
+title = "Maryland Form 502CG — 2025 Capital Gains Surtax"
+publisher = "MD-Comptroller"
+url = "https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/forms/2025/502cg.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "8e0a3f2928d010aef85a28ac5480414875dc6778b4a2f57d3ae099bcddd6055f"
+notes = "Official 2025 Maryland Form 502CG and instructions for the 2% additional tax on net capital gain income for FAGI over $350,000."
+
+[[source]]
+id = "md-comptroller.f505.2025"
+title = "Maryland Form 505 — 2025 Nonresident Income Tax Return"
+publisher = "MD-Comptroller"
+url = "https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/forms/2025/505.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "e042f70a30672aaffc72b6f43f547c8a60d4653e005d5eae664c42c0f2dc579a"
+notes = "Official 2025 Maryland Form 505 (out-of-scope boundary in Tier 1)."
+
+[[source]]
+id = "md-comptroller.tax_alert_brfa.2025"
+title = "Comptroller of Maryland Tax Alert — Changes to Standard and Itemized Deductions and to State and Local Income Tax Rates from the 2025 Legislative Session"
+publisher = "MD-Comptroller"
+url = "https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/legal-publications/alerts/tax-alert-changes-to-standard-and-itemized-deductions-and-to-state-and-local-income-tax-rates-from-the-2025-legislative-session.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "55c38bf15260bd5c86fbe4e8ebabaf57c84d91e31c6c54bd980de73fe63bc5c0"
+notes = "Official Comptroller Tax Alert detailing 2025 BRFA individual income tax changes effective TY2025 (brackets, 2% capital gains surtax, flat standard deduction, itemized deduction phaseout, local rate cap)."
+
+[[source]]
+id = "md-comptroller.tb58.2025"
+title = "Comptroller of Maryland Technical Bulletin No. 58 (2025 Legislative Updates)"
+publisher = "MD-Comptroller"
+url = "https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/legal-publications/technical-bulletins/tb-58.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "7cd14115ebbc409060635cf6e26a2249d5f39be5f9913b197dbd89f34bd23c6e"
+notes = "Official Comptroller Technical Bulletin No. 58."

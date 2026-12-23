@@ -1,0 +1,159 @@
+form = "f3801"
+jurisdiction = "ca"
+year = 2025
+source = "ftb.f3801.2025"
+pdf = "forms/official/2025/f3801.pdf"
+sequence = "81"
+complete = false
+
+[[fields]]
+id = "id.taxpayer.name"
+field = "3801_1001"
+kind = "text"
+page = 1
+rect = [35.4, 679.6, 443.2, 694.6]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "3801_1002"
+kind = "ssn"
+page = 1
+rect = [443.2, 679.6, 575.45, 694.6]
+pii = true
+
+[[fields]]
+id = "ca.ftb3801.l1a"
+field = "3801_1003"
+kind = "money-dollars"
+page = 1
+rect = [352.8, 598.4, 432.225, 613.4]
+pii = false
+
+[[fields]]
+id = "ca.ftb3801.l1b"
+field = "3801_1004"
+kind = "money-dollars"
+page = 1
+rect = [359.28, 575.4, 426.48, 590.4]
+pii = false
+
+[[fields]]
+id = "ca.ftb3801.l1c"
+field = "3801_1005"
+kind = "money-dollars"
+page = 1
+rect = [359.28, 551.4, 426.48, 566.4]
+pii = false
+
+[[fields]]
+id = "ca.ftb3801.l1d"
+field = "3801_1006"
+kind = "money-dollars"
+page = 1
+rect = [475.7, 527.3, 553.6, 542.3]
+pii = false
+
+[[fields]]
+id = "ca.ftb3801.l2a"
+field = "3801_1007"
+kind = "money-dollars"
+page = 1
+rect = [352.8, 490.4, 432.225, 505.4]
+pii = false
+
+[[fields]]
+id = "ca.ftb3801.l2b"
+field = "3801_1008"
+kind = "money-dollars"
+page = 1
+rect = [359.28, 466.4, 426.48, 481.4]
+pii = false
+
+[[fields]]
+id = "ca.ftb3801.l2c"
+field = "3801_1009"
+kind = "money-dollars"
+page = 1
+rect = [359.28, 442.4, 426.48, 457.4]
+pii = false
+
+[[fields]]
+id = "ca.ftb3801.l2d"
+field = "3801_1010"
+kind = "money-dollars"
+page = 1
+rect = [475.75, 418.8, 553.65, 433.8]
+pii = false
+
+[[fields]]
+id = "ca.ftb3801.l3"
+field = "3801_1011"
+kind = "money-dollars"
+page = 1
+rect = [475.75, 395.0, 553.65, 410.0]
+pii = false
+
+[[fields]]
+id = "ca.ftb3801.l4"
+field = "3801_1012"
+kind = "money-dollars"
+page = 1
+rect = [475.75, 333.8, 553.65, 348.8]
+pii = false
+
+[[fields]]
+id = "ca.ftb3801.l5"
+field = "3801_1013"
+kind = "money-dollars"
+page = 1
+rect = [353.05, 309.8, 432.225, 324.8]
+pii = false
+
+[[fields]]
+id = "ca.ftb3801.l6"
+field = "3801_1014"
+kind = "money-dollars"
+page = 1
+rect = [353.05, 262.4, 432.225, 277.4]
+pii = false
+
+[[fields]]
+id = "ca.ftb3801.l7"
+field = "3801_1015"
+kind = "money-dollars"
+page = 1
+rect = [353.05, 237.8, 432.225, 252.8]
+pii = false
+
+[[fields]]
+id = "ca.ftb3801.l8"
+field = "3801_1016"
+kind = "money-dollars"
+page = 1
+rect = [475.75, 213.8, 553.65, 228.8]
+pii = false
+
+[[fields]]
+id = "ca.ftb3801.l9"
+field = "3801_1017"
+kind = "money-dollars"
+page = 1
+rect = [475.75, 189.8, 553.65, 204.8]
+pii = false
+
+[[fields]]
+id = "ca.ftb3801.l10"
+field = "3801_1018"
+kind = "money-dollars"
+page = 1
+rect = [475.75, 141.8, 553.65, 156.8]
+pii = false
+
+[[fields]]
+id = "ca.ftb3801.l11"
+field = "3801_1019"
+kind = "money-dollars"
+page = 1
+rect = [475.75, 117.8, 553.65, 132.8]
+pii = false

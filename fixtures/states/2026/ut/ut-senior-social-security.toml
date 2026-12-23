@@ -1,0 +1,45 @@
+[meta]
+id = "ut-senior-social-security"
+tax_year = 2026
+jurisdictions = ["us", "ut"]
+provenance = "synthetic"
+source = "ut-stc.tc40.2026; ut-stc.tc150.2026; ut-leg.sb60.2026; research/specs/2026/ut/resident.md"
+notes = "Single UT resident age 68 (dob 1958-04-10) with $10,000 W-2 ($300 UT wh), $24,000 1099-R ($400 UT wh), and $20,000 SSA-1099 ($13,000 federally taxable; FAGI = $47,000). Fed std ded $18,150 ($16,100 + $2,050) -> Taxpayer Tax Credit $1,089 - $368 = $721; UT tax $2,092 - $721 = $1,371; Social Security credit AN005PT = $579 -> net tax $792; owed $92."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1958-04-10"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ut.residency" = "full_year_resident"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "10000.00", "15" = "UT", "16" = "10000.00", "17" = "300.00" }
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "24000.00", "2a" = "24000.00", "7" = "7", "14" = "400.00", "15" = "UT" }
+
+[[documents]]
+kind = "ssa-1099"
+owner = "taxpayer"
+boxes = { "5" = "20000.00" }
+
+[expected]
+"us.f1040.l6b" = "13000"
+"us.f1040.l12e" = "18150"
+"ut.tc40.l7" = "47000"
+"ut.tc40.l8" = "2092"
+"ut.tc40.l14" = "1089"
+"ut.tc40.l17" = "368"
+"ut.tc40.l18" = "721"
+"ut.tc40.l20" = "1371"
+"ut.tc40a.an005" = "579"
+"ut.tc40.l22" = "792"
+"ut.summary.agi" = "47000"
+"ut.summary.total_tax" = "792"
+"ut.summary.refund_or_owed" = "-92"

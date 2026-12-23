@@ -1,0 +1,25 @@
+# Puerto Rico Department of the Treasury (Hacienda) sources, tax year 2026.
+# Structural line layout and statutory parameters remain anchored to TY2025 Form 482.0 sources
+# in pr-2025.toml (Act 1-2011 / PR IRC §§ 1021.01, 1033.15, 1033.18 are not CPI-indexed;
+# Schedule CT remains out of Tier 1 scope).
+
+[[source]]
+id = "pr-hacienda.convocatoria_efile.2026"
+title = "Convocatoria para Participar en el Proceso de Certificación de Programas de Radicación Electrónica de Planillas y Formularios para el Año Contributivo 2026"
+publisher = "PR-Hacienda"
+url = "https://hacienda.pr.gov/sites/default/files/convocatoria_desarrolladores_efile_planilla_2026_13.07.2026_rev_ddd_rev_jrq_limpio.pdf"
+revision = "2026-07-13"
+retrieved = "2026-11-26"
+sha256 = "0917accbfe1a9fe75285000c1e996bda5aff5410c0084142b65955a28695cf98"
+notes = "Official TY2026 Hacienda e-file developer certification call (July 13, 2026) governing electronic preparation and SURI filing of TY2026 Puerto Rico individual income tax returns (Form 482.0)."
+
+[[source]]
+id = "pr-hacienda.convocatoria_portal.2026"
+title = "Convocatoria — Desarrolladores de Programas de Preparación de Planillas para el Año Contributivo 2026"
+publisher = "PR-Hacienda"
+url = "https://hacienda.pr.gov/individuos/convocatoria-desarrolladores-de-programas-de-preparacion-de-planillas-para-el-ano-contributivo-2026"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "74693a44c8b6c649845e45271ad23bbb312a96f5142c65540787602d4088b848"
+format = "html"
+notes = "Official Hacienda individual taxpayers developer certification portal page for tax year 2026."

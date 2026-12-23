@@ -1,0 +1,45 @@
+[meta]
+id = "ct-nonresident-mixed-w2"
+tax_year = 2026
+jurisdictions = ["us", "ct"]
+provenance = "synthetic"
+source = "ctdrs.nrpy.2026; ctdrs.ctsi.2026; ctdrs.i1040nrpy.2026 pp.1-2; research/specs/2026/ct/phase2.md"
+notes = "Phase 2 Worked Example 2: Single CT nonresident with $40,000 CT W-2 ($2,100 CT withholding) and $60,000 TX W-2. CT AGI = $100,000, CT-source = $40,000, full TCS = $4,975, ratio = 0.4000, allocated CT tax = $1,990, refund = $110."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1989-05-14"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ct.residency" = "nonresident"
+"ct.other_state_credit_claimed" = false
+"ct.estimated_payments" = "0.00"
+"ct.extension_payment" = "0.00"
+"ct.use_tax.amount" = "0.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "40000.00", "15" = "CT", "16" = "40000.00", "17" = "2100.00" }
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "15" = "TX", "16" = "60000.00" }
+
+[expected]
+"us.f1040.l11a" = "100000"
+"ct.f1040.l5" = "100000"
+"ct.ctsi.l30" = "40000"
+"ct.nrpy.l6" = "40000"
+"ct.nrpy.l7" = "100000"
+"ct.nrpy.l8" = "4975"
+"ct.nrpy.l10" = "1990"
+"ct.f1040.l6" = "1990"
+"ct.f1040.l14" = "1990"
+"ct.f1040.l18" = "2100"
+"ct.f1040.l25" = "110"
+"ct.summary.agi" = "100000"
+"ct.summary.total_tax" = "1990"
+"ct.summary.refund_or_owed" = "110"

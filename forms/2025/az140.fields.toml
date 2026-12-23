@@ -1,0 +1,726 @@
+form = "f140"
+jurisdiction = "az"
+year = 2025
+source = "azdor.f140.2025"
+pdf = "research/cache/azdor.f140.2025.pdf"
+sequence = "0"
+complete = false
+
+[[fields]]
+id = "id.taxpayer.name.first"
+field = "Your First Name and Middle Initial"
+kind = "text"
+page = 1
+rect = [51.0343, 696.617, 246.945, 710.192]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.last"
+field = "Your Last Name"
+kind = "text"
+page = 1
+rect = [288.179, 696.515, 429.755, 709.386]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "Your SSN"
+kind = "ssn"
+page = 1
+rect = [474.402, 696.626, 564.6, 709.781]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.first"
+field = "Spouse's First Name and Middle Initial"
+kind = "text"
+page = 1
+rect = [50.3911, 672.721, 248.409, 686.296]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.last"
+field = "Spouse's Last Name"
+kind = "text"
+page = 1
+rect = [287.54, 672.699, 429.116, 685.9222]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn"
+field = "Spouse's SSN"
+kind = "ssn"
+page = 1
+rect = [474.727, 672.908, 564.925, 686.063]
+pii = true
+
+[[fields]]
+id = "id.address.street"
+field = "Current Home Address - number and street, rural route"
+kind = "text"
+page = 1
+rect = [51.1525, 648.31, 315.72, 662.308]
+pii = true
+
+[[fields]]
+id = "id.address.apartment"
+field = "Apartment Number"
+kind = "text"
+page = 1
+rect = [345.51, 648.63, 428.96, 663.049]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.phone"
+field = "Daytime Phone"
+kind = "text"
+page = 1
+rect = [448.234, 648.842, 560.747, 661.9973]
+pii = true
+
+[[fields]]
+id = "id.address.city"
+field = "City, Town, Post Office"
+kind = "text"
+page = 1
+rect = [52.2645, 625.296, 204.69, 639.293]
+pii = true
+
+[[fields]]
+id = "id.address.state"
+field = "State"
+kind = "text"
+page = 1
+rect = [209.88, 625.266, 235.676, 638.842]
+pii = true
+
+[[fields]]
+id = "id.address.zip"
+field = "ZIP Code"
+kind = "text"
+page = 1
+rect = [307.071, 624.965, 354.019, 638.774]
+pii = true
+
+[[fields]]
+id = "az.f140.l0.filing.mfj"
+field = "Filing Status"
+kind = "checkbox"
+page = 1
+rect = [71.6727, 610.036, 83.1272, 621.491]
+pii = false
+on_value = "Married Filing Joint Return"
+
+[[fields]]
+id = "az.f140.l0.filing.hoh"
+field = "Filing Status"
+kind = "checkbox"
+page = 1
+rect = [72.0, 597.6, 83.45451, 609.382]
+pii = false
+on_value = "Head of Household"
+
+[[fields]]
+id = "id.qualifying.child.name"
+field = "Head of Household"
+kind = "text"
+page = 1
+rect = [90.16237, 588.152, 340.657, 598.996]
+pii = true
+
+[[fields]]
+id = "az.f140.l0.filing.mfs"
+field = "Filing Status"
+kind = "checkbox"
+page = 1
+rect = [72.0, 574.036, 83.1272, 585.491]
+pii = false
+on_value = "Married Filing Separate Return"
+
+[[fields]]
+id = "az.f140.l0.filing.single"
+field = "Filing Status"
+kind = "checkbox"
+page = 1
+rect = [71.6727, 561.273, 83.45451, 573.382]
+pii = false
+on_value = "Single"
+
+[[fields]]
+id = "az.f140.l0.age65_count"
+field = "Age 65 or over"
+kind = "text"
+page = 1
+rect = [72.6838, 538.612, 88.3343, 551.206]
+pii = false
+
+[[fields]]
+id = "az.f140.l0.blind_count"
+field = "Blind"
+kind = "text"
+page = 1
+rect = [72.5201, 526.9943, 88.1707, 539.588]
+pii = false
+
+[[fields]]
+id = "az.f140.l10a"
+field = "Dependents Under age of 17"
+kind = "text"
+page = 1
+rect = [72.8111, 515.248, 88.4616, 527.843]
+pii = false
+
+[[fields]]
+id = "az.f140.l10b"
+field = "Dependents Age 17 and over"
+kind = "text"
+page = 1
+rect = [239.356, 513.976, 254.68, 526.57]
+pii = false
+
+[[fields]]
+id = "az.f140.l11a"
+field = "Qualifying parents and grandparents"
+kind = "text"
+page = 1
+rect = [72.7383, 502.885, 88.38893, 515.479]
+pii = false
+
+[[fields]]
+id = "az.f140.l12"
+field = "Federal adjusted gross income (from your federal return)"
+kind = "money-dollars"
+page = 1
+rect = [486.974, 328.983, 557.97, 343.383]
+pii = false
+
+[[fields]]
+id = "az.f140.l13"
+field = "Small Bussiness Income"
+kind = "money-dollars"
+page = 1
+rect = [487.32, 315.673, 558.316, 330.073]
+pii = false
+
+[[fields]]
+id = "az.f140.l14"
+field = "Modified federal adjusted gross income"
+kind = "money-dollars"
+page = 1
+rect = [487.647, 303.891, 558.6429, 318.291]
+pii = false
+
+[[fields]]
+id = "az.f140.l15"
+field = "Non-Arizona municipal interest"
+kind = "money-dollars"
+page = 1
+rect = [487.283, 291.473, 558.279, 304.433]
+pii = false
+
+[[fields]]
+id = "az.f140.l16"
+field = "Partnership Income adjustment"
+kind = "money-dollars"
+page = 1
+rect = [487.247, 280.709, 558.243, 293.669]
+pii = false
+
+[[fields]]
+id = "az.f140.l17"
+field = "Total federal depreciation"
+kind = "money-dollars"
+page = 1
+rect = [487.647, 269.902, 558.6429, 282.862]
+pii = false
+
+[[fields]]
+id = "az.f140.l18"
+field = "Other Additions to Income:  Complete Other Additions to Arizona Gross Income schedule on page 5"
+kind = "money-dollars"
+page = 1
+rect = [486.956, 258.175, 557.952, 271.135]
+pii = false
+
+[[fields]]
+id = "az.f140.l19"
+field = "Subtotal:  Add lines 14 through 18 and enter the total"
+kind = "money-dollars"
+page = 1
+rect = [487.574, 246.084, 558.57, 259.044]
+pii = false
+
+[[fields]]
+id = "az.f140.l20"
+field = "Total net capital gain or (loss)"
+kind = "money-dollars"
+page = 1
+rect = [400.484, 234.012, 471.48, 246.972]
+pii = false
+
+[[fields]]
+id = "az.f140.l21"
+field = "Total net short-term capital gain or (loss)"
+kind = "money-dollars"
+page = 1
+rect = [400.774, 221.611, 471.77, 234.571]
+pii = false
+
+[[fields]]
+id = "az.f140.l22"
+field = "Total net long-term capital gain or (loss)"
+kind = "money-dollars"
+page = 1
+rect = [401.066, 209.538, 472.062, 222.498]
+pii = false
+
+[[fields]]
+id = "az.f140.l23"
+field = "Net long-term capital gain from assets acquired after December 31, 2011"
+kind = "money-dollars"
+page = 1
+rect = [400.702, 198.12, 471.698, 211.08]
+pii = false
+
+[[fields]]
+id = "az.f140.l24"
+field = "Multiply line 23 by 25% (.25) and enter the result"
+kind = "money-dollars"
+page = 1
+rect = [487.72, 186.375, 558.716, 199.335]
+pii = false
+
+[[fields]]
+id = "az.f140.l25"
+field = "Net capital gain derived from investment in qualified small business"
+kind = "money-dollars"
+page = 1
+rect = [488.011, 173.32, 559.007, 186.28]
+pii = false
+
+[[fields]]
+id = "az.f140.l26"
+field = "Recalculated Arizona depreciation"
+kind = "money-dollars"
+page = 1
+rect = [487.32, 160.92, 558.316, 173.88]
+pii = false
+
+[[fields]]
+id = "az.f140.l27"
+field = "Partnership Income adjustment"
+kind = "money-dollars"
+page = 1
+rect = [487.32, 148.484, 558.316, 161.444]
+pii = false
+
+[[fields]]
+id = "az.f140.l28"
+field = "Interest on U.S. obligations such as U.S. savings bonds and treasury bills"
+kind = "money-dollars"
+page = 1
+rect = [486.993, 137.357, 557.989, 150.317]
+pii = false
+
+[[fields]]
+id = "az.f140.l29a"
+field = "Exclusion for federal, Arizona state or local government pensions (up to $2,500 per taxpayer)"
+kind = "money-dollars"
+page = 1
+rect = [486.629, 124.629, 557.625, 137.589]
+pii = false
+
+[[fields]]
+id = "az.f140.l29b"
+field = "Exclusion for benefits, annuities and pensions for retired/retainer pay of the uniformed services"
+kind = "money-dollars"
+page = 1
+rect = [486.92, 112.557, 557.916, 125.517]
+pii = false
+
+[[fields]]
+id = "az.f140.l30"
+field = "U.S. Social Security or Railroad Retirement Act benefits included as income on your federal return (taxable amount)"
+kind = "money-dollars"
+page = 1
+rect = [486.884, 100.811, 557.88, 113.771]
+pii = false
+
+[[fields]]
+id = "az.f140.l31"
+field = "Certain wages of American Indians"
+kind = "money-dollars"
+page = 1
+rect = [487.174, 88.4113, 558.17, 101.371]
+pii = false
+
+[[fields]]
+id = "az.f140.l32"
+field = "Pay received for active service as a member of the reserves, national guard or the U.S. armed forces"
+kind = "money-dollars"
+page = 1
+rect = [487.138, 76.33853, 558.134, 89.2985]
+pii = false
+
+[[fields]]
+id = "az.f140.l33"
+field = "Net operating loss adjustment"
+kind = "money-dollars"
+page = 1
+rect = [487.429, 64.26587, 558.425, 77.22577]
+pii = false
+
+[[fields]]
+id = "az.f140.l34a"
+field = "34a"
+kind = "money-dollars"
+page = 1
+rect = [226.229, 51.8659, 270.061, 64.8258]
+pii = false
+
+[[fields]]
+id = "az.f140.l34b"
+field = "34b"
+kind = "money-dollars"
+page = 1
+rect = [366.72, 51.284, 410.552, 64.244]
+pii = false
+
+[[fields]]
+id = "az.f140.l34c"
+field = "34c"
+kind = "money-dollars"
+page = 1
+rect = [486.993, 52.5931, 557.989, 65.5531]
+pii = false
+
+[[fields]]
+id = "az.f140.l35"
+field = "Subtract lines 24 through 34c from line 19"
+kind = "money-dollars"
+page = 1
+rect = [486.992, 39.9932, 557.989, 52.9532]
+pii = false
+
+[[fields]]
+id = "id.taxpayer.name.page2"
+field = "1b"
+kind = "text"
+page = 2
+rect = [43.4434, 730.413, 185.019, 743.2842]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page2"
+field = "1c"
+kind = "ssn"
+page = 2
+rect = [404.366, 730.856, 494.564, 744.011]
+pii = true
+
+[[fields]]
+id = "az.f140.l36"
+field = "Other Subtractions from Income.  Complete Other Subtraction from Arizona Gross Income schedule on page 6"
+kind = "money-dollars"
+page = 2
+rect = [496.391, 718.978, 560.2922, 731.938]
+pii = false
+
+[[fields]]
+id = "az.f140.l37"
+field = "Subtract line 36 from line 35.  Enter the difference"
+kind = "money-dollars"
+page = 2
+rect = [496.409, 706.647, 561.099, 719.607]
+pii = false
+
+[[fields]]
+id = "az.f140.l38"
+field = "Age 65 or over:  Multiply the number in box 8 by $2,100"
+kind = "money-dollars"
+page = 2
+rect = [496.046, 694.902, 560.735, 707.862]
+pii = false
+
+[[fields]]
+id = "az.f140.l39"
+field = "Blind:  Multiply the number in box 9 by $1,500"
+kind = "money-dollars"
+page = 2
+rect = [496.337, 682.829, 560.501, 695.789]
+pii = false
+
+[[fields]]
+id = "az.f140.l40.count"
+field = "40E"
+kind = "text"
+page = 2
+rect = [219.514, 670.087, 242.787, 685.01]
+pii = false
+
+[[fields]]
+id = "az.f140.l40"
+field = "Other Exemptions"
+kind = "money-dollars"
+page = 2
+rect = [496.3, 670.756, 560.7272, 683.716]
+pii = false
+
+[[fields]]
+id = "az.f140.l41"
+field = "Qualifying parents and grandparents:  Multiply the number in box 11a by $10,000"
+kind = "money-dollars"
+page = 2
+rect = [496.591, 658.684, 560.755, 671.644]
+pii = false
+
+[[fields]]
+id = "az.f140.l42"
+field = "Arizona adjusted gross income:  Subtract lines 38 through 41 from line 37.  If less than zero, enter \ufffd0\ufffd"
+kind = "money-dollars"
+page = 2
+rect = [496.882, 647.593, 561.046, 660.552]
+pii = false
+
+[[fields]]
+id = "az.f140.l43.itemized"
+field = "Itemized/Standard"
+kind = "checkbox"
+page = 2
+rect = [348.805, 635.936, 358.249, 644.786]
+pii = false
+on_value = "Itemized"
+
+[[fields]]
+id = "az.f140.l43.standard"
+field = "Itemized/Standard"
+kind = "checkbox"
+page = 2
+rect = [417.468, 635.282, 426.715, 644.483]
+pii = false
+on_value = "Standard"
+
+[[fields]]
+id = "az.f140.l43"
+field = "Deductions:  Check box and enter amount"
+kind = "money-dollars"
+page = 2
+rect = [495.755, 634.811, 560.182, 647.771]
+pii = false
+
+[[fields]]
+id = "az.f140.l44.charitable_box"
+field = "44C checkbox"
+kind = "checkbox"
+page = 2
+rect = [309.441, 624.104, 318.642, 633.281]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "az.f140.l44"
+field = "If you checked box 43S and claim charitable contributions, check 44C. Complete page 3"
+kind = "money-dollars"
+page = 2
+rect = [496.737, 622.702, 560.375, 635.662]
+pii = false
+
+[[fields]]
+id = "az.f140.l45"
+field = "Arizona taxable income:  Subtract lines 43 and 44 from line 42.  If less than zero, enter \ufffd0\ufffd"
+kind = "money-dollars"
+page = 2
+rect = [496.046, 611.372, 559.947, 622.28]
+pii = false
+
+[[fields]]
+id = "az.f140.l46"
+field = "Tax:  Multiply line 45 by 2.5% (.025).  Enter the result"
+kind = "money-dollars"
+page = 2
+rect = [495.354, 598.805, 560.832, 610.5342]
+pii = false
+
+[[fields]]
+id = "az.f140.l47"
+field = "Tax from recapture of credits from Arizona Form 301, Part 2, line 30"
+kind = "money-dollars"
+page = 2
+rect = [496.675, 587.13, 561.102, 600.09]
+pii = false
+
+[[fields]]
+id = "az.f140.l48"
+field = "Subtotal of tax:  Add lines 46 and 47.  Enter the total"
+kind = "money-dollars"
+page = 2
+rect = [496.639, 574.403, 560.277, 587.363]
+pii = false
+
+[[fields]]
+id = "az.f140.l49"
+field = "Dependent Tax Credit.  See instructions"
+kind = "money-dollars"
+page = 2
+rect = [496.602, 562.33, 560.503, 575.29]
+pii = false
+
+[[fields]]
+id = "az.f140.l50"
+field = "Family income tax credit (from the worksheet - see instructions)"
+kind = "money-dollars"
+page = 2
+rect = [496.893, 550.585, 560.7943, 563.544]
+pii = false
+
+[[fields]]
+id = "az.f140.l51"
+field = "Nonrefundable Credits from Arizona Form 301, Part 2, line 60"
+kind = "money-dollars"
+page = 2
+rect = [497.185, 539.01, 560.298, 550.4902]
+pii = false
+
+[[fields]]
+id = "az.f140.l52"
+field = "Balance of tax:  Subtract lines 49, 50 and 51 from line 48.  If the sum of lines 49, 50 and 51 is greater than line 48, enter \ufffd0\ufffd"
+kind = "money-dollars"
+page = 2
+rect = [496.493, 527.182, 560.394, 538.09]
+pii = false
+
+[[fields]]
+id = "az.f140.l53"
+field = "2025 AZ income tax withheld"
+kind = "money-dollars"
+page = 2
+rect = [496.165, 514.913, 560.329, 526.231]
+pii = false
+
+[[fields]]
+id = "az.f140.l54a"
+field = "54a"
+kind = "money-dollars"
+page = 2
+rect = [198.435, 503.724, 262.886, 516.684]
+pii = false
+
+[[fields]]
+id = "az.f140.l54b"
+field = "54b"
+kind = "money-dollars"
+page = 2
+rect = [343.85, 503.599, 408.956, 516.559]
+pii = false
+
+[[fields]]
+id = "az.f140.l54c"
+field = "54c Add 54a and 54b"
+kind = "money-dollars"
+page = 2
+rect = [496.384, 504.383, 560.022, 515.291]
+pii = false
+
+[[fields]]
+id = "az.f140.l55"
+field = "2025 AZ extension payment (Form 204)"
+kind = "money-dollars"
+page = 2
+rect = [496.675, 491.24, 560.575, 504.2]
+pii = false
+
+[[fields]]
+id = "az.f140.l56"
+field = "Increased Excise Tax Credit (from the worksheet - see instructions)"
+kind = "money-dollars"
+page = 2
+rect = [496.639, 479.333, 560.803, 491.472]
+pii = false
+
+[[fields]]
+id = "az.f140.l57"
+field = "Property Tax Credit from Arizona Form 140PTC"
+kind = "money-dollars"
+page = 2
+rect = [496.93, 468.416, 560.306, 480.145]
+pii = false
+
+[[fields]]
+id = "az.f140.l58"
+field = "Other refundable credits:  Check the box(es) and enter the total amount"
+kind = "money-dollars"
+page = 2
+rect = [496.576, 456.325, 560.2142, 467.233]
+pii = false
+
+[[fields]]
+id = "az.f140.l59"
+field = "Total payments and refundable credits:  Add lines 53 through 58"
+kind = "money-dollars"
+page = 2
+rect = [496.277, 443.898, 559.915, 453.985]
+pii = false
+
+[[fields]]
+id = "az.f140.l60"
+field = "TAX DUE:  If line 52 is larger than line 59, subtract line 59 from line 52.  Enter amount of tax due. Skip lines 61, 62 and 63"
+kind = "money-dollars"
+page = 2
+rect = [496.337, 431.037, 560.155, 443.176]
+pii = false
+
+[[fields]]
+id = "az.f140.l61"
+field = "OVERPAYMENT:  If line 59 is larger than line 52, subtract line 52 from line 59.  Enter amount of overpayment"
+kind = "money-dollars"
+page = 2
+rect = [496.725, 419.586, 560.101, 430.494]
+pii = false
+
+[[fields]]
+id = "az.f140.l62"
+field = "Amount of line 61 to be applied to 2026 estimated tax"
+kind = "money-dollars"
+page = 2
+rect = [496.495, 407.596, 559.345, 418.094]
+pii = false
+
+[[fields]]
+id = "az.f140.l63"
+field = "Balance of overpayment:  Subtract line 62 from line 61.  Enter the difference"
+kind = "money-dollars"
+page = 2
+rect = [497.634, 395.703, 560.747, 406.611]
+pii = false
+
+[[fields]]
+id = "az.f140.l76"
+field = "Estimated payment penalty"
+kind = "money-dollars"
+page = 2
+rect = [496.409, 322.925, 560.573, 335.885]
+pii = false
+
+[[fields]]
+id = "az.f140.l78"
+field = "Add lines 64 through 74 and 76"
+kind = "money-dollars"
+page = 2
+rect = [496.409, 298.361, 560.573, 311.321]
+pii = false
+
+[[fields]]
+id = "az.f140.l79"
+field = "REFUND: Subtract line 78 from line 63"
+kind = "money-dollars"
+page = 2
+rect = [496.409, 286.925, 560.047, 299.885]
+pii = false
+
+[[fields]]
+id = "az.f140.l80"
+field = "AMOUNT OWED:  Add lines 60 and 78. Make check payable to Arizona Department of Revenue; write your SSN on payment; and include with your return"
+kind = "money-dollars"
+page = 2
+rect = [496.675, 234.906, 560.576, 247.866]
+pii = false

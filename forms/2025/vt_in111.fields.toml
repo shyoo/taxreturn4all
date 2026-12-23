@@ -1,0 +1,592 @@
+form = "in111"
+jurisdiction = "vt"
+year = 2025
+source = "vt-tax.in111.2025"
+pdf = "research/cache/vt-tax.in111.2025.pdf"
+sequence = "0"
+complete = false
+
+[[fields]]
+id = "id.taxpayer.name.last"
+field = "TPLastName"
+kind = "text"
+page = 1
+rect = [48.7718, 658.032, 208.62, 673.594]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.first"
+field = "TPFirstName"
+kind = "text"
+page = 1
+rect = [221.419, 658.032, 362.656, 673.594]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.middle"
+field = "TPInit"
+kind = "text"
+page = 1
+rect = [371.701, 658.032, 384.999, 673.594]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "TPSSN"
+kind = "ssn"
+page = 1
+rect = [387.52, 658.032, 499.789, 673.594]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.last"
+field = "SpLastName"
+kind = "text"
+page = 1
+rect = [48.7718, 634.531, 209.01, 650.093]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.first"
+field = "SpFirstName"
+kind = "text"
+page = 1
+rect = [221.419, 634.531, 362.656, 650.093]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.middle"
+field = "SpInit"
+kind = "text"
+page = 1
+rect = [371.701, 634.531, 384.999, 650.093]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn"
+field = "SpSSN"
+kind = "ssn"
+page = 1
+rect = [387.52, 634.093, 499.614, 649.655]
+pii = true
+
+[[fields]]
+id = "id.address.street"
+field = "MailingAddress"
+kind = "text"
+page = 1
+rect = [48.7718, 609.816, 362.656, 625.379]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.physical_address.street"
+field = "PhysicalStreetAddress"
+kind = "text"
+page = 1
+rect = [368.649, 609.816, 572.333, 625.379]
+pii = true
+
+[[fields]]
+id = "id.address.city"
+field = "City"
+kind = "text"
+page = 1
+rect = [48.7718, 585.94, 217.014, 601.501]
+pii = true
+
+[[fields]]
+id = "id.address.state"
+field = "State"
+kind = "text"
+page = 1
+rect = [226.058, 585.94, 250.187, 601.501]
+pii = true
+
+[[fields]]
+id = "id.address.zip"
+field = "ZIP"
+kind = "text"
+page = 1
+rect = [255.018, 585.939, 362.656, 601.501]
+pii = true
+
+[[fields]]
+id = "id.address.country"
+field = "Country"
+kind = "text"
+page = 1
+rect = [368.649, 585.938, 572.333, 601.501]
+pii = true
+
+[[fields]]
+id = "vt.in111.l0.residency.resident"
+field = "Residency"
+kind = "checkbox"
+page = 1
+rect = [289.747, 561.98, 307.839, 578.034]
+pii = false
+on_value = "Resident"
+
+[[fields]]
+id = "vt.in111.l0.residency.part_year"
+field = "Residency"
+kind = "checkbox"
+page = 1
+rect = [383.403, 561.98, 401.421, 578.026]
+pii = false
+on_value = "Part-Year Resident"
+
+[[fields]]
+id = "vt.in111.l0.residency.nonresident"
+field = "Residency"
+kind = "checkbox"
+page = 1
+rect = [477.043, 561.914, 495.069, 578.1]
+pii = false
+on_value = "NonResident"
+
+[[fields]]
+id = "vt.in111.l0.filing.single"
+field = "Filing Status"
+kind = "checkbox"
+page = 1
+rect = [131.418, 537.928, 149.489, 554.004]
+pii = false
+on_value = "Single ($7650)"
+
+[[fields]]
+id = "vt.in111.l0.filing.mfj"
+field = "Filing Status"
+kind = "checkbox"
+page = 1
+rect = [196.179, 537.961, 214.227, 553.993]
+pii = false
+on_value = "Married/ C U Filing Jointly ($15300)"
+
+[[fields]]
+id = "vt.in111.l0.filing.mfs"
+field = "Filing Status"
+kind = "checkbox"
+page = 1
+rect = [289.806, 538.0, 307.783, 553.988]
+pii = false
+on_value = "Married/C U Filing Separately ($7650)"
+
+[[fields]]
+id = "vt.in111.l0.filing.hoh"
+field = "Filing Status"
+kind = "checkbox"
+page = 1
+rect = [383.4, 537.999, 401.411, 553.988]
+pii = false
+on_value = "Head of Household ($11450)"
+
+[[fields]]
+id = "vt.in111.l0.filing.qss"
+field = "Filing Status"
+kind = "checkbox"
+page = 1
+rect = [477.001, 537.964, 494.984, 553.996]
+pii = false
+on_value = "Qualifying Widow(er) ($15300)"
+
+[[fields]]
+id = "vt.in111.l32.header"
+field = "Line32"
+kind = "money-dollars"
+page = 1
+rect = [288.359, 31.0964, 391.245, 50.7494]
+pii = false
+
+[[fields]]
+id = "vt.in111.l1"
+field = "Line1"
+kind = "money-dollars"
+page = 1
+rect = [437.228, 475.332, 556.86, 494.985]
+pii = false
+
+[[fields]]
+id = "vt.in111.l2"
+field = "Line2"
+kind = "money-dollars"
+page = 1
+rect = [437.228, 451.626, 556.86, 471.279]
+pii = false
+
+[[fields]]
+id = "vt.in111.l3"
+field = "Line3"
+kind = "money-dollars"
+page = 1
+rect = [437.228, 427.105, 556.86, 446.758]
+pii = false
+
+[[fields]]
+id = "vt.in111.l4"
+field = "Line4"
+kind = "money-dollars"
+page = 1
+rect = [437.228, 402.511, 556.86, 422.164]
+pii = false
+
+[[fields]]
+id = "vt.in111.l5a"
+field = "Line5a"
+kind = "text"
+page = 1
+rect = [79.1703, 331.506, 104.116, 351.159]
+pii = false
+
+[[fields]]
+id = "vt.in111.l5b"
+field = "Line5b"
+kind = "text"
+page = 1
+rect = [230.501, 331.506, 255.447, 351.159]
+pii = false
+
+[[fields]]
+id = "vt.in111.l5c"
+field = "Line5c"
+kind = "text"
+page = 1
+rect = [381.213, 331.505, 406.159, 351.159]
+pii = false
+
+[[fields]]
+id = "vt.in111.l5d"
+field = "Line5d"
+kind = "text"
+page = 1
+rect = [526.017, 331.506, 557.943, 351.159]
+pii = false
+
+[[fields]]
+id = "vt.in111.l5e"
+field = "Line5e"
+kind = "money-dollars"
+page = 1
+rect = [437.228, 306.835, 556.86, 326.488]
+pii = false
+
+[[fields]]
+id = "vt.in111.l6"
+field = "Line6"
+kind = "money-dollars"
+page = 1
+rect = [437.228, 282.741, 556.86, 302.394]
+pii = false
+
+[[fields]]
+id = "vt.in111.l7"
+field = "Line7"
+kind = "money-dollars"
+page = 1
+rect = [436.808, 259.167, 556.44, 278.82]
+pii = false
+
+[[fields]]
+id = "vt.in111.l8"
+field = "Line8"
+kind = "money-dollars"
+page = 1
+rect = [436.808, 234.677, 556.44, 254.33]
+pii = false
+
+[[fields]]
+id = "vt.in111.l9"
+field = "Line9"
+kind = "money-dollars"
+page = 1
+rect = [436.808, 210.835, 556.44, 230.488]
+pii = false
+
+[[fields]]
+id = "vt.in111.l10"
+field = "Line10"
+kind = "money-dollars"
+page = 1
+rect = [436.808, 186.992, 556.44, 206.645]
+pii = false
+
+[[fields]]
+id = "vt.in111.l11"
+field = "Line11"
+kind = "money-dollars"
+page = 1
+rect = [120.335, 152.185, 182.33, 171.838]
+pii = false
+
+[[fields]]
+id = "vt.in111.l12"
+field = "Line12"
+kind = "money-dollars"
+page = 1
+rect = [229.341, 152.185, 290.119, 171.838]
+pii = false
+
+[[fields]]
+id = "vt.in111.l13"
+field = "Line13"
+kind = "money-dollars"
+page = 1
+rect = [436.808, 151.185, 556.44, 170.838]
+pii = false
+
+[[fields]]
+id = "vt.in111.l14"
+field = "Line14"
+kind = "money-dollars"
+page = 1
+rect = [436.808, 127.437, 556.44, 147.09]
+pii = false
+
+[[fields]]
+id = "vt.in111.l15.integer"
+field = "Line15-a"
+kind = "text"
+page = 1
+rect = [462.299, 104.383, 494.607, 124.036]
+pii = false
+
+[[fields]]
+id = "vt.in111.l15.fraction"
+field = "Line15-b"
+kind = "text"
+page = 1
+rect = [498.234, 104.383, 537.672, 124.036]
+pii = false
+
+[[fields]]
+id = "vt.in111.l16"
+field = "Line16"
+kind = "money-dollars"
+page = 1
+rect = [436.808, 79.0971, 556.44, 98.7501]
+pii = false
+
+[[fields]]
+id = "id.taxpayer.name.last.page2"
+field = "TPLastName"
+kind = "text"
+page = 2
+rect = [37.3497, 731.228, 176.361, 745.045]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page2"
+field = "TPSSN"
+kind = "ssn"
+page = 2
+rect = [196.107, 731.228, 284.224, 745.045]
+pii = true
+
+[[fields]]
+id = "vt.in111.l16.page2"
+field = "Line16"
+kind = "money-dollars"
+page = 2
+rect = [103.534, 703.306, 182.426, 722.959]
+pii = false
+
+[[fields]]
+id = "vt.in111.l17"
+field = "Line17"
+kind = "money-dollars"
+page = 2
+rect = [54.9295, 668.428, 146.089, 688.081]
+pii = false
+
+[[fields]]
+id = "vt.in111.l18"
+field = "Line18"
+kind = "money-dollars"
+page = 2
+rect = [244.442, 668.428, 334.031, 688.081]
+pii = false
+
+[[fields]]
+id = "vt.in111.l19"
+field = "Line19"
+kind = "money-dollars"
+page = 2
+rect = [436.307, 668.428, 555.938, 688.081]
+pii = false
+
+[[fields]]
+id = "vt.in111.l20"
+field = "Line20"
+kind = "money-dollars"
+page = 2
+rect = [436.307, 644.567, 555.938, 664.22]
+pii = false
+
+[[fields]]
+id = "vt.in111.l21"
+field = "Line21"
+kind = "money-dollars"
+page = 2
+rect = [436.307, 620.155, 555.938, 639.808]
+pii = false
+
+[[fields]]
+id = "vt.in111.l22.no_use_tax"
+field = "Line22-NoUseTax"
+kind = "checkbox"
+page = 2
+rect = [296.973, 597.962, 315.022, 614.046]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "vt.in111.l22"
+field = "Line22"
+kind = "money-dollars"
+page = 2
+rect = [436.307, 595.886, 555.938, 615.539]
+pii = false
+
+[[fields]]
+id = "vt.in111.l23"
+field = "Line23"
+kind = "money-dollars"
+page = 2
+rect = [436.307, 572.065, 555.938, 591.718]
+pii = false
+
+[[fields]]
+id = "vt.in111.l24e"
+field = "Line24e"
+kind = "money-dollars"
+page = 2
+rect = [514.22, 537.557, 555.938, 557.21]
+pii = false
+
+[[fields]]
+id = "vt.in111.l25"
+field = "Line25"
+kind = "money-dollars"
+page = 2
+rect = [436.307, 513.625, 555.938, 533.278]
+pii = false
+
+[[fields]]
+id = "vt.in111.l26a"
+field = "Line26a"
+kind = "money-dollars"
+page = 2
+rect = [334.962, 489.394, 418.594, 509.047]
+pii = false
+
+[[fields]]
+id = "vt.in111.l26b"
+field = "Line26b"
+kind = "money-dollars"
+page = 2
+rect = [334.962, 464.45, 418.594, 484.103]
+pii = false
+
+[[fields]]
+id = "vt.in111.l26c"
+field = "Line26c"
+kind = "money-dollars"
+page = 2
+rect = [334.962, 440.677, 418.594, 460.33]
+pii = false
+
+[[fields]]
+id = "vt.in111.l26d"
+field = "Line26d"
+kind = "money-dollars"
+page = 2
+rect = [334.962, 417.288, 418.594, 436.941]
+pii = false
+
+[[fields]]
+id = "vt.in111.l26e"
+field = "Line26e"
+kind = "money-dollars"
+page = 2
+rect = [334.962, 393.332, 418.594, 412.985]
+pii = false
+
+[[fields]]
+id = "vt.in111.l26f"
+field = "Line26f"
+kind = "money-dollars"
+page = 2
+rect = [436.307, 368.64, 555.938, 390.293]
+pii = false
+
+[[fields]]
+id = "vt.in111.l27"
+field = "Line27"
+kind = "money-dollars"
+page = 2
+rect = [436.307, 344.657, 555.938, 366.31]
+pii = false
+
+[[fields]]
+id = "vt.in111.l28a"
+field = "Line28a"
+kind = "money-dollars"
+page = 2
+rect = [334.962, 320.77, 418.594, 340.423]
+pii = false
+
+[[fields]]
+id = "vt.in111.l28b"
+field = "Line28b"
+kind = "money-dollars"
+page = 2
+rect = [334.962, 296.525, 418.594, 316.178]
+pii = false
+
+[[fields]]
+id = "vt.in111.l29"
+field = "Line29"
+kind = "money-dollars"
+page = 2
+rect = [436.307, 273.33, 555.938, 292.983]
+pii = false
+
+[[fields]]
+id = "vt.in111.l30"
+field = "Line30"
+kind = "money-dollars"
+page = 2
+rect = [436.307, 249.332, 555.938, 268.985]
+pii = false
+
+[[fields]]
+id = "vt.in111.l31"
+field = "Line31"
+kind = "money-dollars"
+page = 2
+rect = [205.266, 223.688, 283.552, 243.341]
+pii = false
+
+[[fields]]
+id = "vt.in111.l32"
+field = "Line32"
+kind = "money-dollars"
+page = 2
+rect = [436.307, 223.688, 555.938, 243.341]
+pii = false
+
+[[fields]]
+id = "id.taxpayer.phone"
+field = "Sig-TP-Phone"
+kind = "text"
+page = 2
+rect = [473.827, 141.968, 572.267, 161.621]
+pii = true
+
+[[fields]]
+id = "id.spouse.phone"
+field = "Sig-SP-Phone"
+kind = "text"
+page = 2
+rect = [473.827, 118.363, 572.267, 138.016]
+pii = true

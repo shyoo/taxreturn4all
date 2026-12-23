@@ -1,0 +1,488 @@
+form = "f80105"
+jurisdiction = "ms"
+year = 2025
+source = "ms-dor.f80-105.2025"
+pdf = "research/cache/ms-dor.f80-105.2025.pdf"
+sequence = "0"
+complete = false
+
+[[fields]]
+id = "id.taxpayer.name.first"
+field = "Taxpayer First Name"
+kind = "text"
+page = 1
+rect = [32.8566, 671.762, 187.217, 684.794]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.middle"
+field = "Taxpayer Initial"
+kind = "text"
+page = 1
+rect = [187.772, 672.216, 208.049, 684.794]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.last"
+field = "Taxpayer Last Name"
+kind = "text"
+page = 1
+rect = [208.334, 672.216, 359.472, 684.794]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.first"
+field = "Spouse First Name"
+kind = "text"
+page = 1
+rect = [32.8566, 648.407, 187.92, 660.746]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.middle"
+field = "Spouse Initial"
+kind = "text"
+page = 1
+rect = [188.143, 648.622, 208.356, 660.746]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.last"
+field = "Spouse Last Name"
+kind = "text"
+page = 1
+rect = [208.334, 648.168, 360.748, 660.746]
+pii = true
+
+[[fields]]
+id = "id.address.street"
+field = "Address"
+kind = "text"
+page = 1
+rect = [31.8566, 623.452, 360.348, 636.259]
+pii = true
+
+[[fields]]
+id = "id.address.city"
+field = "City"
+kind = "text"
+page = 1
+rect = [31.8566, 599.044, 186.614, 612.65]
+pii = true
+
+[[fields]]
+id = "id.address.state"
+field = "State"
+kind = "text"
+page = 1
+rect = [187.143, 599.044, 215.363, 612.65]
+pii = true
+
+[[fields]]
+id = "id.address.zip"
+field = "Zip"
+kind = "text"
+page = 1
+rect = [241.655, 599.044, 282.848, 611.742]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "SSN"
+kind = "ssn"
+page = 1
+rect = [431.456, 683.056, 553.785, 695.818]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn"
+field = "Spouse SSN"
+kind = "ssn"
+page = 1
+rect = [431.456, 671.486, 553.785, 683.794]
+pii = true
+
+[[fields]]
+id = "ms.f80105.l0.filing.mfj"
+field = "Filing St"
+kind = "checkbox"
+page = 1
+rect = [386.461, 646.833, 404.565, 660.785]
+pii = false
+on_value = "1"
+
+[[fields]]
+id = "ms.f80105.l0.filing.qss"
+field = "Filing St"
+kind = "checkbox"
+page = 1
+rect = [386.461, 634.778, 404.565, 648.731]
+pii = false
+on_value = "2"
+
+[[fields]]
+id = "ms.f80105.l0.filing.mfs"
+field = "Filing St"
+kind = "checkbox"
+page = 1
+rect = [386.461, 622.707, 404.565, 636.659]
+pii = false
+on_value = "3"
+
+[[fields]]
+id = "ms.f80105.l0.filing.hoh"
+field = "Filing St"
+kind = "checkbox"
+page = 1
+rect = [386.461, 610.792, 404.565, 624.744]
+pii = false
+on_value = "4"
+
+[[fields]]
+id = "ms.f80105.l0.filing.single"
+field = "Filing St"
+kind = "checkbox"
+page = 1
+rect = [386.461, 598.876, 404.565, 612.828]
+pii = false
+on_value = "5"
+
+[[fields]]
+id = "ms.f80105.l7"
+field = "TotalDependents"
+kind = "text"
+page = 1
+rect = [277.855, 477.588, 307.282, 490.386]
+pii = false
+
+[[fields]]
+id = "ms.f80105.l8.taxpayer_65"
+field = "TaxpayerOver65"
+kind = "checkbox"
+page = 1
+rect = [330.456, 562.943, 345.297, 575.554]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "ms.f80105.l8.taxpayer_blind"
+field = "TaxpayerBlind"
+kind = "checkbox"
+page = 1
+rect = [330.456, 550.919, 345.751, 563.53]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "ms.f80105.l8.spouse_65"
+field = "SpouseOver65"
+kind = "checkbox"
+page = 1
+rect = [460.056, 562.943, 476.259, 575.554]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "ms.f80105.l8.spouse_blind"
+field = "SpouseBlind"
+kind = "checkbox"
+page = 1
+rect = [460.056, 550.92, 476.259, 563.53]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "ms.f80105.l9"
+field = "Total dependents line 7 plus number of boxes checked line 8"
+kind = "text"
+page = 1
+rect = [554.256, 527.082, 575.975, 538.482]
+pii = false
+
+[[fields]]
+id = "ms.f80105.l10"
+field = "Line10"
+kind = "money-dollars"
+page = 1
+rect = [468.255, 502.034, 562.095, 513.434]
+pii = false
+
+[[fields]]
+id = "ms.f80105.l11"
+field = "Line11"
+kind = "money-dollars"
+page = 1
+rect = [468.255, 490.01, 562.095, 501.41]
+pii = false
+
+[[fields]]
+id = "ms.f80105.l12"
+field = "Line12"
+kind = "money-dollars"
+page = 1
+rect = [468.255, 477.986, 562.095, 489.386]
+pii = false
+
+[[fields]]
+id = "ms.f80105.l13a"
+field = "13A"
+kind = "money-dollars"
+page = 1
+rect = [337.655, 442.89, 424.789, 454.29]
+pii = false
+
+[[fields]]
+id = "ms.f80105.l14a"
+field = "14A"
+kind = "money-dollars"
+page = 1
+rect = [337.655, 430.866, 424.789, 442.266]
+pii = false
+
+[[fields]]
+id = "ms.f80105.l15a"
+field = "15A"
+kind = "money-dollars"
+page = 1
+rect = [337.655, 418.842, 424.789, 430.242]
+pii = false
+
+[[fields]]
+id = "ms.f80105.l16a"
+field = "16A"
+kind = "money-dollars"
+page = 1
+rect = [337.655, 406.818, 424.789, 418.218]
+pii = false
+
+[[fields]]
+id = "ms.f80105.l17"
+field = "17"
+kind = "money-dollars"
+page = 1
+rect = [474.456, 395.794, 561.588, 407.194]
+pii = false
+
+[[fields]]
+id = "ms.f80105.l18"
+field = "18"
+kind = "money-dollars"
+page = 1
+rect = [474.456, 383.77, 561.588, 395.17]
+pii = false
+
+[[fields]]
+id = "ms.f80105.l19"
+field = "19"
+kind = "money-dollars"
+page = 1
+rect = [474.456, 371.747, 561.588, 383.146]
+pii = false
+
+[[fields]]
+id = "ms.f80105.l20"
+field = "20"
+kind = "money-dollars"
+page = 1
+rect = [474.456, 359.724, 561.588, 371.122]
+pii = false
+
+[[fields]]
+id = "ms.f80105.l21"
+field = "21"
+kind = "money-dollars"
+page = 1
+rect = [474.456, 347.699, 561.588, 359.099]
+pii = false
+
+[[fields]]
+id = "ms.f80105.l22"
+field = "22"
+kind = "money-dollars"
+page = 1
+rect = [474.456, 335.674, 561.588, 347.075]
+pii = false
+
+[[fields]]
+id = "ms.f80105.l23"
+field = "23"
+kind = "money-dollars"
+page = 1
+rect = [474.456, 323.652, 561.588, 335.051]
+pii = false
+
+[[fields]]
+id = "ms.f80105.l24"
+field = "24"
+kind = "money-dollars"
+page = 1
+rect = [474.456, 287.555, 561.588, 298.955]
+pii = false
+
+[[fields]]
+id = "ms.f80105.l25"
+field = "25"
+kind = "money-dollars"
+page = 1
+rect = [474.456, 275.531, 561.588, 286.931]
+pii = false
+
+[[fields]]
+id = "ms.f80105.l28"
+field = "28"
+kind = "money-dollars"
+page = 1
+rect = [474.456, 240.387, 561.588, 251.787]
+pii = false
+
+[[fields]]
+id = "ms.f80105.l29"
+field = "29"
+kind = "money-dollars"
+page = 1
+rect = [474.456, 204.363, 561.588, 215.763]
+pii = false
+
+[[fields]]
+id = "ms.f80105.l34"
+field = "34"
+kind = "money-dollars"
+page = 1
+rect = [474.456, 144.766, 561.588, 156.167]
+pii = false
+
+[[fields]]
+id = "ms.f80105.l35"
+field = "35"
+kind = "money-dollars"
+page = 1
+rect = [474.456, 96.219, 561.588, 107.619]
+pii = false
+
+[[fields]]
+id = "id.taxpayer.ssn.page2"
+field = "Page2SSN"
+kind = "ssn"
+page = 2
+rect = [446.343, 683.679, 569.177, 696.442]
+pii = true
+
+[[fields]]
+id = "ms.f80105.l38a"
+field = "38A"
+kind = "money-dollars"
+page = 2
+rect = [340.97, 635.921, 426.066, 647.322]
+pii = false
+
+[[fields]]
+id = "ms.f80105.l39a"
+field = "39A"
+kind = "money-dollars"
+page = 2
+rect = [340.97, 623.596, 426.066, 636.297]
+pii = false
+
+[[fields]]
+id = "ms.f80105.l40a"
+field = "40A"
+kind = "money-dollars"
+page = 2
+rect = [340.486, 611.849, 425.582, 623.249]
+pii = false
+
+[[fields]]
+id = "ms.f80105.l41a"
+field = "41A"
+kind = "money-dollars"
+page = 2
+rect = [340.486, 587.825, 425.582, 599.225]
+pii = false
+
+[[fields]]
+id = "ms.f80105.l42a"
+field = "42A"
+kind = "money-dollars"
+page = 2
+rect = [340.486, 575.801, 425.582, 587.202]
+pii = false
+
+[[fields]]
+id = "ms.f80105.l43a"
+field = "43A"
+kind = "money-dollars"
+page = 2
+rect = [340.486, 562.415, 425.582, 575.177]
+pii = false
+
+[[fields]]
+id = "ms.f80105.l44a"
+field = "44A"
+kind = "money-dollars"
+page = 2
+rect = [340.486, 551.754, 425.582, 563.153]
+pii = false
+
+[[fields]]
+id = "ms.f80105.l45a"
+field = "45A"
+kind = "money-dollars"
+page = 2
+rect = [340.486, 539.275, 425.582, 551.129]
+pii = false
+
+[[fields]]
+id = "ms.f80105.l46a"
+field = "46A"
+kind = "money-dollars"
+page = 2
+rect = [340.486, 527.705, 425.582, 539.106]
+pii = false
+
+[[fields]]
+id = "ms.f80105.l47a"
+field = "47A"
+kind = "money-dollars"
+page = 2
+rect = [340.486, 515.681, 425.582, 527.081]
+pii = false
+
+[[fields]]
+id = "ms.f80105.l48a"
+field = "48A"
+kind = "money-dollars"
+page = 2
+rect = [340.486, 503.658, 425.582, 515.057]
+pii = false
+
+[[fields]]
+id = "ms.f80105.l49a"
+field = "49A"
+kind = "money-dollars"
+page = 2
+rect = [340.486, 491.561, 425.582, 502.962]
+pii = false
+
+[[fields]]
+id = "ms.f80105.l65a"
+field = "65A"
+kind = "money-dollars"
+page = 2
+rect = [341.051, 226.92, 425.189, 238.32]
+pii = false
+
+[[fields]]
+id = "ms.f80105.l66"
+field = "66A"
+kind = "money-dollars"
+page = 2
+rect = [340.708, 214.538, 424.846, 225.938]
+pii = false
+
+[[fields]]
+id = "id.taxpayer.ssn.page3"
+field = "Page3SSN"
+kind = "ssn"
+page = 3
+rect = [445.907, 684.414, 568.741, 697.177]
+pii = true

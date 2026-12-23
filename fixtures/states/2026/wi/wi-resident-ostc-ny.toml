@@ -1,0 +1,51 @@
+[meta]
+id = "wi-resident-ostc-ny"
+tax_year = 2026
+jurisdictions = ["us", "wi"]
+provenance = "synthetic"
+source = "wi-dor.sch-os.2026; wi-dor.sch-os-inst.2026 pp.4, 6; wi-dor.form1.2026 Line 21; research/specs/2026/wi/phase2.md"
+notes = "Phase 2 Worked Example 4: Single full-year WI resident with $60,000 WI W-2 ($2,000 WI withheld) and $40,000 NY W-2 ($2,500 NY tax paid). WI income = $100,000 -> Form 1 L12 = $4,429; Schedule OS L32 = 0.4000, L34 = $1,772, L41 / Form 1 L21 = $1,772 -> net tax = $2,657; owed = $657."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1986-03-20"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"wi.residency" = "full_year_resident"
+"wi.estimated_payments" = "0.00"
+"wi.other_state_credit_claimed" = true
+"wi.ostc.other_state" = "NY"
+"wi.ostc.qualifying_income" = "40000.00"
+"wi.ostc.tax_paid" = "2500.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "15" = "WI", "16" = "60000.00", "17" = "2000.00" }
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "40000.00", "15" = "NY", "16" = "40000.00", "17" = "2500.00" }
+
+[expected]
+"us.f1040.l11a" = "100000"
+"wi.form1.l7" = "100000"
+"wi.form1.l12" = "4429"
+"wi.schos.l19" = "40000"
+"wi.schos.l20" = "40000"
+"wi.schos.l22" = "2500"
+"wi.schos.l23" = "2500"
+"wi.schos.l31" = "100000"
+"wi.schos.l33" = "4429"
+"wi.schos.l34" = "1772"
+"wi.schos.l38" = "1772"
+"wi.schos.l41" = "1772"
+"wi.form1.l21" = "1772"
+"wi.form1.l22" = "1772"
+"wi.form1.l23" = "2657"
+"wi.form1.l29" = "2000"
+"wi.summary.agi" = "100000"
+"wi.summary.total_tax" = "2657"
+"wi.summary.refund_or_owed" = "-657"

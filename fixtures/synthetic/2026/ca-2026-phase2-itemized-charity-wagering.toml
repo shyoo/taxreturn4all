@@ -1,0 +1,42 @@
+[meta]
+id = "ca-2026-phase2-itemized-charity-wagering"
+tax_year = 2026
+jurisdictions = ["us", "ca"]
+provenance = "synthetic"
+source = "research/specs/2026/ca/f540-phase2.md Example 1; ftb.taxnews-2026-10.2026; ftb.p540.2025 pp.58-68"
+notes = "Single $100,000 FAGI ($99,000 W-2 + $1,000 gambling winnings) itemizing on US & CA: removes $6,000 state income tax, restores OBBBA 0.5% AGI charity floor ($500), and restores 100% wagering losses ($1,000 vs federal $900)."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1989-05-12"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.itemizes_deductions" = true
+"us.sch1.other_income" = "1000.00"
+"us.scha.salt_real_estate_tax" = "8000.00"
+"us.scha.charity_cash" = "2500.00"
+"us.scha.gambling_winnings" = "1000.00"
+"us.scha.gambling_losses" = "1000.00"
+"ca.residency" = "full_year_resident"
+"ca.health_coverage.full_year" = true
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "99000.00", "2" = "14000.00", "15" = "CA", "16" = "99000.00", "17" = "6000.00" }
+
+[expected]
+"us.f1040.l11b" = "100000"
+"us.scha.l5e" = "14000"
+"us.scha.l13" = "2000"
+"us.scha.l17a" = "900"
+"us.scha.l18" = "16900"
+"ca.schca.s2.l5a.b" = "6000"
+"ca.schca.s2.l7" = "8000"
+"ca.schca.s2.l11.c" = "500"
+"ca.schca.s2.l14" = "2500"
+"ca.schca.s2.l16" = "1000"
+"ca.schca.s2.l18" = "11500"
+"ca.f540.l18" = "11500"
+"ca.f540.l19" = "88500"

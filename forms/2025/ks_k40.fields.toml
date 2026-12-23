@@ -1,0 +1,544 @@
+form = "k40"
+jurisdiction = "ks"
+year = 2025
+source = "ksdor.k40.2025"
+pdf = "research/cache/ksdor.k40.2025.pdf"
+sequence = "0"
+complete = false
+
+[[fields]]
+id = "id.taxpayer.name.first"
+field = "your first name"
+kind = "text"
+page = 1
+rect = [34.095, 692.754, 172.501, 705.714]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.middle"
+field = "your middle initial"
+kind = "text"
+page = 1
+rect = [172.95, 692.754, 197.073, 705.714]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.last"
+field = "your last name"
+kind = "text"
+page = 1
+rect = [198.302, 692.878, 348.94, 705.838]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.first"
+field = "spouses first name"
+kind = "text"
+page = 1
+rect = [34.095, 667.299, 172.395, 680.259]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.middle"
+field = "spouses middle initial"
+kind = "text"
+page = 1
+rect = [172.732, 667.299, 196.686, 680.259]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.last"
+field = "spouses last name"
+kind = "text"
+page = 1
+rect = [198.302, 667.032, 348.821, 679.992]
+pii = true
+
+[[fields]]
+id = "id.address.street"
+field = "mailing address"
+kind = "text"
+page = 1
+rect = [34.095, 641.384, 277.295, 654.344]
+pii = true
+
+[[fields]]
+id = "id.address.city"
+field = "city town or post office"
+kind = "text"
+page = 1
+rect = [34.095, 614.004, 204.942, 626.964]
+pii = true
+
+[[fields]]
+id = "id.address.state"
+field = "state - abbreviation"
+kind = "text"
+page = 1
+rect = [207.072, 614.274, 230.482, 627.234]
+pii = true
+
+[[fields]]
+id = "id.address.zip"
+field = "zip code - 5 digit"
+kind = "text"
+page = 1
+rect = [231.727, 614.027, 276.095, 626.987]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "your social security number"
+kind = "ssn"
+page = 1
+rect = [419.293, 659.342, 579.463, 677.022]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn"
+field = "your spouses social security number"
+kind = "ssn"
+page = 1
+rect = [419.044, 606.434, 579.401, 624.114]
+pii = true
+
+[[fields]]
+id = "ks.k40.l0.filing.single"
+field = "filing status - single"
+kind = "checkbox"
+page = 1
+rect = [88.8855, 497.432, 98.18, 508.167]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "ks.k40.l0.filing.mfj"
+field = "filing status - married filing joint"
+kind = "checkbox"
+page = 1
+rect = [176.855, 498.533, 186.586, 509.158]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "ks.k40.l0.filing.mfs"
+field = "filing status - married filing separate"
+kind = "checkbox"
+page = 1
+rect = [330.433, 498.609, 339.836, 509.234]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "ks.k40.l0.filing.hoh"
+field = "filing status - head of household"
+kind = "checkbox"
+page = 1
+rect = [458.55, 498.181, 467.981, 509.08]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "ks.k40.l0.residency.resident"
+field = "residency status - resident"
+kind = "checkbox"
+page = 1
+rect = [88.9831, 459.75, 98.2776, 470.566]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "ks.k40.l0.residency.part_year"
+field = "residency status - part-year resident"
+kind = "checkbox"
+page = 1
+rect = [146.969, 460.079, 156.454, 470.568]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "ks.k40.l0.residency.nonresident"
+field = "residency status - nonresident"
+kind = "checkbox"
+page = 1
+rect = [459.099, 460.876, 468.394, 471.283]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "ks.k40.l5.mfj_box"
+field = "Check Box - Married individuals filing a joint return, check the box to the left, enter 2 in the box to the right and enter $18,320 in the currency box"
+kind = "checkbox"
+page = 1
+rect = [88.9479, 423.805, 106.102, 437.821]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "ks.k40.l5.mfj_count"
+field = "Enter \"2\" in this box - Only if Married filing Joint"
+kind = "text"
+page = 1
+rect = [374.524, 422.483, 391.416, 436.261]
+pii = false
+
+[[fields]]
+id = "ks.k40.l5.mfj_amount"
+field = "Enter $18,320 - Only if Married Filing Joint Return"
+kind = "money-dollars"
+page = 1
+rect = [487.995, 423.183, 558.228, 437.321]
+pii = false
+
+[[fields]]
+id = "ks.k40.l5.single_other_box"
+field = "Check Box - Married individuals filing a seperate return, individuals with a filing status of Single or Head of Household, check the box to the left, enter \"1\" in the box to the right and $9,160 in the currency box"
+kind = "checkbox"
+page = 1
+rect = [89.6988, 399.671, 106.848, 413.203]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "ks.k40.l5.single_other_count"
+field = "Enter \"1\" in this box - Only if married filing seperate, filing status of single, or Heads of Household"
+kind = "text"
+page = 1
+rect = [374.514, 398.537, 391.489, 412.151]
+pii = false
+
+[[fields]]
+id = "ks.k40.l5.single_other_amount"
+field = "Enter $9,160 - Only if married filing seperate, filing status of single, or Heads of Household"
+kind = "money-dollars"
+page = 1
+rect = [488.195, 400.166, 558.428, 414.304]
+pii = false
+
+[[fields]]
+id = "ks.k40.l5.hoh_amount"
+field = "If filing status is Head of Household, enter $2,320. If not - leave blank"
+kind = "money-dollars"
+page = 1
+rect = [487.54, 373.257, 557.773, 387.395]
+pii = false
+
+[[fields]]
+id = "ks.k40.l5.dependent_count"
+field = "Dependents, enter the number of individuals you may claim as a dependent in the first box, multiply by $2,320 and enter total in the currency box to the right"
+kind = "text"
+page = 1
+rect = [355.104, 346.262, 391.56, 360.368]
+pii = false
+
+[[fields]]
+id = "ks.k40.l5.dependent_amount"
+field = "multiply number of dependents by $2,320 and enter total here"
+kind = "money-dollars"
+page = 1
+rect = [488.195, 347.057, 558.428, 361.195]
+pii = false
+
+[[fields]]
+id = "ks.k40.l5.newborn_count"
+field = "Enter the number of children you may claim as a dependent who were born in this tax year"
+kind = "text"
+page = 1
+rect = [374.05, 300.61, 391.407, 314.224]
+pii = false
+
+[[fields]]
+id = "ks.k40.l5.newborn_amount"
+field = "multiply number of exemptions by $2,320 and enter total here_1"
+kind = "money-dollars"
+page = 1
+rect = [487.283, 299.368, 559.153, 313.506]
+pii = false
+
+[[fields]]
+id = "ks.k40.l5.stillborn_count"
+field = "An additional exemption is allowed for the parent(s) of a child who is stillborn during this tax year"
+kind = "text"
+page = 1
+rect = [374.085, 266.63, 391.442, 280.244]
+pii = false
+
+[[fields]]
+id = "ks.k40.l5.stillborn_amount"
+field = "multiply number of dependents by $2,320 and enter total here_1"
+kind = "money-dollars"
+page = 1
+rect = [486.92, 265.368, 558.462, 279.506]
+pii = false
+
+[[fields]]
+id = "ks.k40.l5.disabled_vet_count"
+field = "If claiming the Disabled Veteran Personal Exemption Allowance, in the first box enter the total number of disabled veterand being claimed including yourself. Multiply by $2,250 and enter total in the currency box to the right"
+kind = "text"
+page = 1
+rect = [374.426, 237.732, 391.689, 251.325]
+pii = false
+
+[[fields]]
+id = "ks.k40.l5.disabled_vet_amount"
+field = "Multiply number of disabled veterans being claimed by $2,250 and enter result here"
+kind = "money-dollars"
+page = 1
+rect = [487.54, 235.802, 557.773, 249.94]
+pii = false
+
+[[fields]]
+id = "ks.k40.l5.total_count"
+field = "total kansas exemptions"
+kind = "text"
+page = 1
+rect = [355.588, 210.396, 391.331, 224.409]
+pii = false
+
+[[fields]]
+id = "ks.k40.l5.total"
+field = "Total Kansas Exemption Amount. Add all amounts and enter result here"
+kind = "money-dollars"
+page = 1
+rect = [487.54, 210.82, 557.773, 224.958]
+pii = false
+
+[[fields]]
+id = "ks.k40.l1"
+field = "1 federal adjusted gross income, as reported on your federal income tax return"
+kind = "money-dollars"
+page = 2
+rect = [457.967, 729.782, 564.527, 741.302]
+pii = false
+
+[[fields]]
+id = "ks.k40.l2"
+field = "2 modifications, from Sch S line a27, enclose sch s"
+kind = "money-dollars"
+page = 2
+rect = [457.967, 715.907, 564.527, 727.427]
+pii = false
+
+[[fields]]
+id = "ks.k40.l3"
+field = "3 kansas adjusted gross income, line 2 added or subtracted from line 1"
+kind = "money-dollars"
+page = 2
+rect = [457.967, 701.246, 564.527, 712.766]
+pii = false
+
+[[fields]]
+id = "ks.k40.l4"
+field = "4 standard deduction or itemized deductions"
+kind = "money-dollars"
+page = 2
+rect = [461.403, 686.748, 564.527, 696.795]
+pii = false
+
+[[fields]]
+id = "ks.k40.l5"
+field = "5 exemption allowance, x number of exemptions claimed"
+kind = "money-dollars"
+page = 2
+rect = [461.403, 673.726, 564.527, 684.101]
+pii = false
+
+[[fields]]
+id = "ks.k40.l6"
+field = "6 total dudecutions, add lines 4 and 5"
+kind = "money-dollars"
+page = 2
+rect = [461.24, 660.847, 564.527, 671.276]
+pii = false
+
+[[fields]]
+id = "ks.k40.l7"
+field = "7 taxable income, subtract line6 from line 3; if less than zero enter 0"
+kind = "money-dollars"
+page = 2
+rect = [461.24, 646.692, 564.527, 656.902]
+pii = false
+
+[[fields]]
+id = "ks.k40.l8"
+field = "8 tax, use tax tables ot tax computation schedule"
+kind = "money-dollars"
+page = 2
+rect = [461.567, 630.713, 564.527, 640.924]
+pii = false
+
+[[fields]]
+id = "ks.k40.l11"
+field = "11 kansas tax on lump sum distributions, residents only"
+kind = "money-dollars"
+page = 2
+rect = [461.785, 588.299, 564.527, 598.892]
+pii = false
+
+[[fields]]
+id = "ks.k40.l12"
+field = "12 total income tax, residnets add lines 8 and 11; nonresidents enter amount form line 10"
+kind = "money-dollars"
+page = 2
+rect = [461.84, 574.585, 564.527, 585.233]
+pii = false
+
+[[fields]]
+id = "ks.k40.l13"
+field = "13 credit for taxes paid to other states - enclose return(s) from other states"
+kind = "money-dollars"
+page = 2
+rect = [462.003, 558.989, 563.982, 568.981]
+pii = false
+
+[[fields]]
+id = "ks.k40.l14"
+field = "14 credit for child and dependent care expenses"
+kind = "money-dollars"
+page = 2
+rect = [461.84, 544.566, 564.527, 555.05]
+pii = false
+
+[[fields]]
+id = "ks.k40.l15"
+field = "15 other credits"
+kind = "money-dollars"
+page = 2
+rect = [461.567, 530.445, 564.527, 541.092]
+pii = false
+
+[[fields]]
+id = "ks.k40.l16"
+field = "16 subtotal, subtract lines 13, 14 and 15 from line 12"
+kind = "money-dollars"
+page = 2
+rect = [461.567, 517.077, 564.527, 527.124]
+pii = false
+
+[[fields]]
+id = "ks.k40.l17"
+field = "17 earned income tax credit"
+kind = "money-dollars"
+page = 2
+rect = [461.567, 503.886, 564.527, 514.042]
+pii = false
+
+[[fields]]
+id = "ks.k40.l18"
+field = "18 total tax balance, subtract lines 17 from line 16; Cannot be less than zero"
+kind = "money-dollars"
+page = 2
+rect = [461.349, 489.555, 564.527, 500.093]
+pii = false
+
+[[fields]]
+id = "ks.k40.l19"
+field = "19 kansas income tax withheld from w2 and or 1099s"
+kind = "money-dollars"
+page = 2
+rect = [461.847, 471.839, 564.48, 481.832]
+pii = false
+
+[[fields]]
+id = "ks.k40.l20"
+field = "20 estimated tax paid"
+kind = "money-dollars"
+page = 2
+rect = [461.92, 457.724, 564.553, 468.101]
+pii = false
+
+[[fields]]
+id = "ks.k40.l21"
+field = "21 amount paid with kansas extension"
+kind = "money-dollars"
+page = 2
+rect = [462.065, 443.844, 564.48, 453.836]
+pii = false
+
+[[fields]]
+id = "ks.k40.l22"
+field = "22 refundable portion of earned income tax credit"
+kind = "money-dollars"
+page = 2
+rect = [461.756, 429.824, 563.953, 440.034]
+pii = false
+
+[[fields]]
+id = "ks.k40.l23"
+field = "23 refundable portion of tax credits"
+kind = "money-dollars"
+page = 2
+rect = [461.629, 414.681, 564.48, 425.109]
+pii = false
+
+[[fields]]
+id = "ks.k40.l24"
+field = "24 payments remitted with original return"
+kind = "money-dollars"
+page = 2
+rect = [461.683, 400.724, 564.698, 411.152]
+pii = false
+
+[[fields]]
+id = "ks.k40.l25"
+field = "25 credit for tax paid on the K-120S, enlcose K-9"
+kind = "money-dollars"
+page = 2
+rect = [461.409, 386.652, 564.533, 396.699]
+pii = false
+
+[[fields]]
+id = "ks.k40.l26"
+field = "26 overpayment from original return"
+kind = "money-dollars"
+page = 2
+rect = [460.92, 371.749, 564.044, 382.614]
+pii = false
+
+[[fields]]
+id = "ks.k40.l27"
+field = "27 total refundable credits, add lines 19 - 25 and subtract line 26"
+kind = "money-dollars"
+page = 2
+rect = [461.411, 359.737, 564.48, 369.948]
+pii = false
+
+[[fields]]
+id = "ks.k40.l28"
+field = "28 underpayment, if line 18 is greater than line 27 enter the difference here"
+kind = "money-dollars"
+page = 2
+rect = [461.92, 341.626, 564.553, 351.892]
+pii = false
+
+[[fields]]
+id = "ks.k40.l32"
+field = "32 amount you owe, add lines 28 - 31 and any entries on lines 35 - 42"
+kind = "money-dollars"
+page = 2
+rect = [462.645, 288.473, 564.916, 298.831]
+pii = false
+
+[[fields]]
+id = "ks.k40.l33"
+field = "33 overpayment, if line 18 is less than 27 enter differnce here"
+kind = "money-dollars"
+page = 2
+rect = [461.847, 267.415, 564.48, 277.899]
+pii = false
+
+[[fields]]
+id = "ks.k40.l34"
+field = "34 credit forward, enter amount you wish to be applied to your 2026 estimated tax"
+kind = "money-dollars"
+page = 2
+rect = [461.92, 252.651, 564.335, 263.08]
+pii = false
+
+[[fields]]
+id = "ks.k40.l43"
+field = "43 refund, subtract lines 34 - 42 from line 33"
+kind = "money-dollars"
+page = 2
+rect = [461.353, 119.611, 564.095, 130.096]
+pii = false

@@ -1,0 +1,33 @@
+[meta]
+id = "documents-social-security"
+tax_year = 2025
+jurisdictions = ["us"]
+provenance = "synthetic"
+source = "irs.p915.2025 pp.7-8 Example 1"
+notes = "Other income 9400+18600+990=28990. Half benefits 2990 plus other income =31980. Excess over 25000=6980; taxable benefits min(2990,3490)=2990. AGI 28990+2990=31980."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1980-06-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+
+[[documents]]
+kind = "w2"
+boxes = { "1" = "9400" }
+[[documents]]
+kind = "1099-r"
+boxes = { "1" = "18600", "2a" = "18600", "7" = "7", "7.ira_sep_simple" = "false" }
+[[documents]]
+kind = "1099-int"
+boxes = { "1" = "990" }
+[[documents]]
+kind = "ssa-1099"
+boxes = { "5" = "5980", "6" = "500" }
+
+[expected]
+"us.f1040.l6a" = "5980"
+"us.f1040.l6b" = "2990"
+"us.f1040.l11a" = "31980"
+"us.f1040.l25b" = "500"

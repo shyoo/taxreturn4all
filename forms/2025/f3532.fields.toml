@@ -1,0 +1,238 @@
+form = "f3532"
+jurisdiction = "ca"
+year = 2025
+source = "ftb.blank.f3532.2025"
+pdf = "forms/official/2025/f3532.pdf"
+sequence = "3"
+complete = true
+
+[[fields]]
+id = "id.taxpayer.name"
+field = "3532_1001"
+kind = "text"
+page = 1
+rect = [36.5, 679.074, 458.986, 696.574]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "3532_1002"
+kind = "ssn"
+page = 1
+rect = [466.48, 678.574, 576.0, 696.574]
+pii = true
+
+[[fields]]
+id = "ca.f3532.l1a"
+field = "3532_1003 RB"
+kind = "checkbox"
+page = 1
+rect = [553.0, 631.125, 567.0, 645.125]
+pii = false
+on_value = "0"
+
+[[fields]]
+id = "ca.f3532.l1b"
+field = "3532_1003 RB"
+kind = "checkbox"
+page = 1
+rect = [553.0, 613.125, 567.0, 627.125]
+pii = false
+on_value = "1"
+
+[[fields]]
+id = "ca.f3532.l1c"
+field = "3532_1003 RB"
+kind = "checkbox"
+page = 1
+rect = [553.0, 595.125, 567.0, 609.125]
+pii = false
+on_value = "2"
+
+[[fields]]
+id = "ca.f3532.l1d"
+field = "3532_1003 RB"
+kind = "checkbox"
+page = 1
+rect = [553.0, 577.125, 567.0, 591.125]
+pii = false
+on_value = "3"
+
+[[fields]]
+id = "ca.f3532.l1e"
+field = "3532_1003 RB"
+kind = "checkbox"
+page = 1
+rect = [553.0, 559.125, 567.0, 573.125]
+pii = false
+on_value = "4"
+
+[[fields]]
+id = "ca.f3532.l1f"
+field = "3532_1003 RB"
+kind = "checkbox"
+page = 1
+rect = [553.0, 530.125, 567.0, 544.125]
+pii = false
+on_value = "5"
+
+[[fields]]
+id = "ca.f3532.l1f.0.from"
+field = "3532_1009"
+kind = "date"
+page = 1
+rect = [192.75, 493.4, 246.25, 512.65]
+pii = false
+
+[[fields]]
+id = "ca.f3532.l1f.0.to"
+field = "3532_1010"
+kind = "date"
+page = 1
+rect = [284.75, 493.4, 338.25, 512.65]
+pii = false
+
+[[fields]]
+id = "ca.f3532.l1f.1.from"
+field = "3532_1011"
+kind = "date"
+page = 1
+rect = [409.75, 493.4, 463.25, 512.65]
+pii = false
+
+[[fields]]
+id = "ca.f3532.l1f.1.to"
+field = "3532_1012"
+kind = "date"
+page = 1
+rect = [500.75, 493.4, 554.25, 512.65]
+pii = false
+
+[[fields]]
+id = "ca.f3532.l2a"
+field = "3532_1013 RB"
+kind = "checkbox"
+page = 1
+rect = [552.625, 431.375, 567.0, 445.375]
+pii = false
+on_value = "0"
+
+[[fields]]
+id = "ca.f3532.l2b"
+field = "3532_1013 RB"
+kind = "checkbox"
+page = 1
+rect = [552.625, 410.375, 566.625, 424.375]
+pii = false
+on_value = "1"
+
+[[fields]]
+id = "ca.f3532.l2c"
+field = "3532_1013 RB"
+kind = "checkbox"
+page = 1
+rect = [552.625, 389.375, 566.625, 403.375]
+pii = false
+on_value = "2"
+
+[[fields]]
+id = "ca.f3532.l2d"
+field = "3532_1013 RB"
+kind = "checkbox"
+page = 1
+rect = [553.0, 368.375, 567.0, 382.375]
+pii = false
+on_value = "3"
+
+[[fields]]
+id = "ca.f3532.l2e"
+field = "3532_1013 RB"
+kind = "checkbox"
+page = 1
+rect = [552.625, 336.375, 567.0, 350.6]
+pii = false
+on_value = "4"
+
+[[fields]]
+id = "id.f3532.person.name.first"
+field = "3532_1018"
+kind = "text"
+page = 1
+rect = [467.75, 274.75, 575.75, 292.75]
+pii = true
+
+[[fields]]
+id = "id.f3532.person.name.last"
+field = "3532_1019"
+kind = "text"
+page = 1
+rect = [467.75, 253.75, 575.75, 271.75]
+pii = true
+
+[[fields]]
+id = "id.f3532.person.ssn"
+field = "3532_1020"
+kind = "ssn"
+page = 1
+rect = [467.75, 232.75, 576.0, 250.75]
+pii = true
+
+[[fields]]
+id = "ca.f3532.l3.dob"
+field = "3532_1021"
+kind = "date"
+page = 1
+rect = [467.75, 211.75, 575.75, 229.75]
+pii = true
+
+[[fields]]
+id = "ca.f3532.l3a.yes"
+field = "3532_1022 RB"
+kind = "checkbox"
+page = 1
+rect = [484.05, 190.75, 497.05, 205.575]
+pii = false
+on_value = "0"
+
+[[fields]]
+id = "ca.f3532.l3a.no"
+field = "3532_1022 RB"
+kind = "checkbox"
+page = 1
+rect = [524.925, 190.587, 537.925, 205.413]
+pii = false
+on_value = "1"
+
+[[fields]]
+id = "ca.f3532.l3b.yes"
+field = "3532_1023 RB"
+kind = "checkbox"
+page = 1
+rect = [484.05, 169.25, 497.05, 183.25]
+pii = false
+on_value = "0"
+
+[[fields]]
+id = "ca.f3532.l3b.no"
+field = "3532_1023 RB"
+kind = "checkbox"
+page = 1
+rect = [525.05, 169.25, 538.05, 183.25]
+pii = false
+on_value = "1"
+
+[[fields]]
+id = "ca.f3532.l4"
+field = "3532_1024"
+kind = "money-dollars"
+page = 1
+rect = [468.0, 144.25, 540.0, 162.75]
+pii = false
+
+[[fields]]
+id = "ca.f3532.l5"
+field = "3532_1025"
+kind = "money-dollars"
+page = 1
+rect = [467.75, 120.25, 498.0, 138.75]
+pii = false

@@ -1,0 +1,52 @@
+[meta]
+id = "id-investor-treasury-cg"
+tax_year = 2025
+jurisdictions = ["us", "id"]
+provenance = "synthetic"
+source = "idstc.f40.2025; idstc.i40.2025 pp.8-13, 29, 32; idstc.f39r.2025 Part B Line 3"
+notes = "Single full-year Idaho resident with $50,000 W-2 wages ($2,000 ID withholding), $1,000 bank interest, $4,000 U.S. Treasury interest (1099-INT Box 3), and $10,000 long-term stock capital gain (stocks do NOT qualify for Form CG 60% deduction per i40 p.32). Federal AGI = $65,000. Form 39R Part B Line 3 subtracts $4,000 U.S. government interest -> ID adjusted income $61,000. Less $15,750 std ded = $45,250 taxable. Tax = round((45,250 - 4,811) * 5.3%) = round(2,143.267) = $2,143 + $10 PBF = $2,153. Food Tax Credit $155 + $2,000 withholding = $2,155 -> $2 refund."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1978-02-20"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.capital_sales.0.proceeds" = "30000.00"
+"us.capital_sales.0.basis" = "20000.00"
+"us.capital_sales.0.term" = "long"
+"us.capital_sales.0.records_complete" = true
+"us.capital_sales.0.wash_sale_reviewed" = true
+"id.residency" = "full_year_resident"
+"id.estimated_payments" = "0.00"
+"id.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "50000.00", "15" = "ID", "16" = "50000.00", "17" = "2000.00" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "1000.00", "3" = "4000.00" }
+
+[expected]
+"us.f1040.l2b" = "5000"
+"us.f1040.l7a" = "10000"
+"us.f1040.l11a" = "65000"
+"id.f40.l7" = "65000"
+"id.f39r.b.l3" = "4000"
+"id.f39r.b.l24" = "4000"
+"id.f40.l10" = "4000"
+"id.f40.l11" = "61000"
+"id.f40.l16" = "15750"
+"id.f40.l19" = "45250"
+"id.f40.l20" = "2143"
+"id.f40.l31" = "10"
+"id.f40.l32" = "2153"
+"id.f40.l43" = "155"
+"id.f40.l46" = "2000"
+"id.f40.l50" = "2155"
+"id.f40.l55" = "2"
+"id.f40.l56a" = "2"

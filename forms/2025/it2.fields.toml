@@ -1,0 +1,103 @@
+form = "it2"
+jurisdiction = "ny"
+year = 2025
+source = "nys.blank.it2.2025"
+pdf = "research/cache/nys.blank.it2.2025.pdf"
+sequence = "01"
+complete = false
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "Box_a"
+kind = "ssn"
+page = 1
+rect = [36.5, 648.0, 171.0, 658.0]
+pii = true
+
+[[fields]]
+id = "id.w2.0.employer.ein"
+field = "Box_b"
+kind = "text"
+page = 1
+rect = [36.5, 624.0, 171.0, 634.0]
+pii = true
+
+[[fields]]
+id = "id.w2.0.employer.name"
+field = "Box_c1"
+kind = "text"
+page = 1
+rect = [183.5, 672.0, 575.5, 684.0]
+pii = true
+
+[[fields]]
+id = "ny.it2.0.l1"
+field = "Box_1"
+kind = "money-dollars"
+page = 1
+rect = [36.5, 600.0, 144.0, 610.0]
+pii = false
+
+[[fields]]
+id = "ny.it2.0.l16a"
+field = "Box_16a"
+kind = "money-dollars"
+page = 1
+rect = [210.5, 480.0, 318.0, 490.0]
+pii = false
+
+[[fields]]
+id = "ny.it2.0.l17a"
+field = "Box_17a"
+kind = "money-dollars"
+page = 1
+rect = [342.5, 480.0, 450.0, 490.0]
+pii = false
+
+[[fields]]
+id = "id.spouse.ssn"
+field = "2_Box_a"
+kind = "ssn"
+page = 1
+rect = [36.5, 335.0, 171.0, 345.0]
+pii = true
+
+[[fields]]
+id = "id.w2.1.employer.ein"
+field = "2_Box_b"
+kind = "text"
+page = 1
+rect = [36.5, 311.0, 171.0, 321.0]
+pii = true
+
+[[fields]]
+id = "id.w2.1.employer.name"
+field = "2_Box_c1"
+kind = "text"
+page = 1
+rect = [183.5, 360.0, 575.5, 372.0]
+pii = true
+
+[[fields]]
+id = "ny.it2.1.l1"
+field = "2_Box_1"
+kind = "money-dollars"
+page = 1
+rect = [36.5, 287.0, 144.0, 297.0]
+pii = false
+
+[[fields]]
+id = "ny.it2.1.l16a"
+field = "2_Box_16a"
+kind = "money-dollars"
+page = 1
+rect = [210.5, 168.0, 318.0, 178.0]
+pii = false
+
+[[fields]]
+id = "ny.it2.1.l17a"
+field = "2_Box_17a"
+kind = "money-dollars"
+page = 1
+rect = [342.5, 168.0, 450.0, 178.0]
+pii = false

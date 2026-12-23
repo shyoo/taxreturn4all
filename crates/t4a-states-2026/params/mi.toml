@@ -1,0 +1,52 @@
+# Michigan parameters for tax year 2026 (returns filed in 2027).
+#
+# Every group carries `source`: citations into documents registered in
+# research/sources/mi-2026.toml (and baseline 2025 MI-1040 structural references).
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("4.25" = 4.25%).
+
+[regime]
+source = "mi-treasury.f446.2026 p.1; mi-treasury.mi1040es.2026 p.3; mi-leg.mcl206-51.2026; mi-treasury.mi1040.2025 baseline"
+regime = "flat_tax"
+primary_form = "MI-1040"
+filing_due_date = "2027-04-15"
+
+[flat_tax]
+source = "mi-treasury.f446.2026 p.1; mi-treasury.mi1040es.2026 p.3; mi-leg.mcl206-51.2026 (MCL § 206.51)"
+rate = "4.25"
+over = "0"
+
+[exemptions]
+source = "mi-treasury.f446.2026 p.1 ($5,900); mi-leg.mcl206-30.2026 (MCL § 206.30(2)-(4))"
+note = "Personal exemption indexed to $5,900 for TY2026 (Form 446 Rev. 02-26). Dependent filer exemption remains $1,500 (MCL § 206.30(4)). Special disability, disabled veteran, and stillbirth 2026 CPI-indexed amounts are guarded pending 2026 MI-1040 release."
+personal = "5900"
+dependent_filer = "1500"
+cpi_2026_caps_pending = true
+
+[retirement]
+source = "mi-treasury.rab2026-1.2026 Issues 2-3, 11, Example C; mi-leg.mcl206-30.2026 (MCL § 206.30(9)(b),(9)(e),(10)(d)); mi-treasury.schedule1-instr.2025 p.18 baseline"
+note = "TY2026 reaches 100% phase-in of PA 4 of 2023 retirement caps (Form 4884 / pre-1946 investment caps guarded pending 2026 CPI publication). Tier 3 Standard Deduction (1953-01-01..1960-01-01) is reduced by personal/dependent exemptions (lines 9a + 9d) but NOT by Social Security for TY2026-2028 per 2025 PA 24 and RAB 2026-1 Issue 11."
+phase_in_rate_2026 = "100"
+tier2_tier3_std_ded_single = "20000"
+tier2_tier3_std_ded_mfj = "40000"
+ssa_exempt_addon_one = "15000"
+ssa_exempt_addon_both = "30000"
+tier3_ss_reduces_std_ded = false
+
+[subtractions]
+source = "mi-leg.mcl206-30.2026; mi-treasury.schedule1.2025 lines 10 & 14 baseline"
+social_security_exempt_rate = "100"
+us_gov_obligations_exempt_rate = "100"
+
+[credits]
+source = "mi-treasury.mi1040.2025 p.2 line 28 baseline; mi-treasury.mi1040-book.2025 p.11 baseline"
+eitc_rate = "30"
+
+[apportionment]
+source = "mi-treasury.schedule-nr.2025 lines 14-19 baseline; mi-treasury.mi1040-book.2025 pp.10-11 baseline"
+note = "Schedule NR Line 18 and MI-1040 Line 18 (OSTC Step 1) round apportionment/credit ratios to whole percents (2 decimal places on the decimal fraction, capped at 1.00)."
+ratio_decimal_places = 2
+
+[reciprocity]
+source = "mi-treasury.mi1040-book.2025 pp.7, 10 baseline; mi-treasury.schedule-nr.2025 p.2 baseline"
+note = "Michigan has interstate wage reciprocity agreements with IL, IN, KY, MN, OH, and WI. Local government unit income taxes outside Michigan qualify for MI-1040 Line 18 even in reciprocal states."
+reciprocity_states = ["il", "in", "ky", "mn", "oh", "wi"]

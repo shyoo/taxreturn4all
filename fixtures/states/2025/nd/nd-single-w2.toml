@@ -1,0 +1,44 @@
+[meta]
+id = "nd-single-w2"
+tax_year = 2025
+jurisdictions = ["us", "nd"]
+provenance = "synthetic"
+source = "nd-stc.nd1.2025; nd-stc.nd1-booklet.2025; nd-stc.tax-tables.2025 pp.4, 8"
+notes = "Single full-year North Dakota resident with $75,025 W-2 wages and $600 ND withholding. Federal taxable income (Form ND-1 Line 1b) = 75,025 - 15,750 = $59,275. ND taxable income = $59,275. Tax = round((59,275 - 48,475) * 1.95%) = round(10,800 * 1.95%) = round(210.60) = $211 (matches 2025 ND Tax Table row 59,250-59,300). Less $600 withholding -> $389 refund."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1987-03-14"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"nd.residency" = "full_year_resident"
+"nd.estimated_payments" = "0.00"
+"nd.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "75025.00", "2" = "8000.00", "15" = "ND", "16" = "75025.00", "17" = "600.00" }
+
+[expected]
+"us.f1040.l11a" = "75025"
+"us.f1040.l12e" = "15750"
+"us.f1040.l15" = "59275"
+"nd.nd1.l1a" = "75025"
+"nd.nd1.l1b" = "59275"
+"nd.nd1.l4a" = "0"
+"nd.nd1.l4b" = "59275"
+"nd.nd1.l17" = "0"
+"nd.nd1.l18" = "59275"
+"nd.nd1.l19" = "59275"
+"nd.nd1.l20" = "211"
+"nd.nd1.l25" = "211"
+"nd.nd1.l26" = "600"
+"nd.nd1.l28" = "600"
+"nd.nd1.l29" = "389"
+"nd.nd1.l32" = "389"
+"nd.summary.agi" = "75025"
+"nd.summary.taxable_income" = "59275"
+"nd.summary.total_tax" = "211"
+"nd.summary.refund_or_owed" = "389"

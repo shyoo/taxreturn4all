@@ -1,0 +1,95 @@
+form = "it213"
+jurisdiction = "ny"
+year = 2025
+source = "nys.blank.it213.2025"
+pdf = "research/cache/nys.blank.it213.2025.pdf"
+sequence = "13"
+complete = false
+
+[[fields]]
+id = "id.taxpayer.name"
+field = "Page 1 Zone 6"
+kind = "text"
+page = 1
+rect = [35.6, 665.6, 431.2, 679.2]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "Page 1 Zone 8"
+kind = "ssn"
+page = 1
+rect = [432.8, 665.2, 576.0, 680.4]
+pii = true
+
+[[fields]]
+id = "ny.it213.l1"
+field = "Page 1 Zone 12"
+kind = "text"
+page = 1
+rect = [487.6, 618.0, 514.4, 633.2]
+pii = false
+
+[[fields]]
+id = "ny.it213.l2"
+field = "Page 1 Zone 15"
+kind = "money-dollars"
+page = 1
+rect = [475.8, 594.4, 561.8, 606.8]
+pii = false
+
+[[fields]]
+id = "ny.it213.l3"
+field = "Page 1 Zone 19"
+kind = "text"
+page = 1
+rect = [486.0, 569.2, 516.0, 586.0]
+pii = false
+
+[[fields]]
+id = "ny.it213.l4"
+field = "Page 1 Zone 22"
+kind = "money-dollars"
+page = 1
+rect = [476.0, 545.2, 558.4, 558.0]
+pii = false
+
+[[fields]]
+id = "ny.it213.l5"
+field = "Page 1 Zone 26"
+kind = "money-dollars"
+page = 1
+rect = [477.2, 522.4, 561.2, 534.0]
+pii = false
+
+[[fields]]
+id = "ny.it213.l6"
+field = "Page 1 Zone 30"
+kind = "money-dollars"
+page = 1
+rect = [476.0, 498.8, 562.4, 510.0]
+pii = false
+
+[[fields]]
+id = "ny.it213.l7"
+field = "Page 1 Zone 39"
+kind = "money-dollars"
+page = 1
+rect = [478.4, 413.2, 560.4, 425.6]
+pii = false
+
+[[fields]]
+id = "ny.it213.l8"
+field = "Page 1 Zone 43"
+kind = "money-dollars"
+page = 1
+rect = [477.6, 389.6, 560.8, 401.6]
+pii = false
+
+[[fields]]
+id = "ny.it213.l9"
+field = "Page 1 Zone 47"
+kind = "money-dollars"
+page = 1
+rect = [477.6, 365.6, 560.4, 377.2]
+pii = false

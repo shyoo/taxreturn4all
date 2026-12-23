@@ -1,0 +1,51 @@
+[meta]
+id = "nj-resident-ny-coj-homeowner"
+tax_year = 2026
+jurisdictions = ["us", "nj"]
+provenance = "synthetic"
+source = "nj-dot.schedulenjcoj.2025; nj-dot.nj1040i.2025; research/specs/2026/nj/phase2.md"
+notes = "Single full-year NJ resident homeowner with $40,000 NJ W-2 ($1,500 NJ withheld), $80,000 NY W-2 ($4,500 NY withheld), $12,000 property taxes, and Schedule NJ-COJ credit for NY ($80,000 qualifying, $4,500 tax paid). COJ ratio = 0.666667; Col A (tax=$4,690, coj=$3,127, net=$1,563) vs Col B (tax=$5,454, coj=$3,636, net=$1,818); Worksheet I L4 = $255 >= $50 -> deduction $12,000 elected, l44 = $3,127, l54 = $1,563, tax owed $63."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1988-05-01"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"nj.residency" = "full_year_resident"
+"nj.property_tax.residency_type" = "homeowner"
+"nj.property_tax.taxes_paid" = "12000.00"
+"nj.other_state_credit_claimed" = true
+"nj.ostc.other_state" = "NY"
+"nj.ostc.qualifying_income" = "80000.00"
+"nj.ostc.tax_paid" = "4500.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "40000.00", "15" = "NJ", "16" = "40000.00", "17" = "1500.00" }
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "80000.00", "15" = "NY", "16" = "80000.00", "17" = "4500.00" }
+
+[expected]
+"us.f1040.l11a" = "120000"
+"nj.nj1040.l13" = "1000"
+"nj.nj1040.l29" = "120000"
+"nj.nj1040.l39" = "119000"
+"nj.coj.col_a.l9" = "3127"
+"nj.coj.col_b.l9" = "3636"
+"nj.worksheet_i.l4" = "255"
+"nj.nj1040.l41" = "12000"
+"nj.nj1040.l42" = "107000"
+"nj.nj1040.l43" = "4690"
+"nj.nj1040.l44" = "3127"
+"nj.nj1040.l54" = "1563"
+"nj.nj1040.l55" = "1500"
+"nj.nj1040.l56" = "0"
+"nj.nj1040.l67" = "63"
+"nj.summary.agi" = "120000"
+"nj.summary.total_tax" = "1563"
+"nj.summary.refund_or_owed" = "-63"

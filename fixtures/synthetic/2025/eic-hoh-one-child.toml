@@ -1,0 +1,46 @@
+[meta]
+id = "eic-hoh-one-child"
+tax_year = 2025
+jurisdictions = ["us"]
+provenance = "synthetic"
+source = "irs.i1040gi.2025 pp.40-46 (EIC Steps 1-5, Worksheet A) and pp.49-60 EIC Table; irs.f1040sei.2025"
+notes = "HOH, one qualifying son (born 2016, valid SSN, lived in the U.S. home all year). Wages 30000, taxable interest 400. Step 1: AGI 30400 < 50434. Step 2: investment income 400 <= 11950. Step 5 earned income 30000 < 50434. Worksheet A: line 2 table row 30000-30050, HOH/1 child = 3261; line 3 AGI 30400 differs and is not below 23350, so line 5 = table row 30400-30450 = 3197; line 6 = min(3261, 3197) = 3197 = line 27a. Schedule EIC child 1: year 2016 (born after 2006 and younger, so lines 4a/4b skipped), relationship son, 12 months."
+
+[facts]
+"us.filing_status" = "hoh"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1988-06-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.taxpayer.ssn_valid_for_eic" = true
+"us.taxpayer.is_qualifying_child_of_another" = false
+"us.taxpayer.paid_over_half_home_costs" = true
+"us.eic.prior_disallowance" = "none"
+"us.person.0.relationship" = "son"
+"us.person.0.dob" = "2016-04-20"
+"us.person.0.citizenship" = "us_citizen"
+"us.person.0.ssn_valid_for_employment" = true
+"us.person.0.ssn_valid_for_eic" = true
+"us.person.0.has_valid_tin" = true
+"us.person.0.months_lived_with_taxpayer" = 12
+"us.person.0.eic_home_in_us_confirmed" = true
+"us.person.0.gross_income" = "0.00"
+"us.person.0.taxpayer_provided_over_half_support" = true
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "30000", "2" = "500" }
+[[documents]]
+kind = "1099-int"
+boxes = { "1" = "400" }
+
+[expected]
+"us.f1040.l11b" = "30400"
+"us.eic.n_children" = "1"
+"us.eic.investment_income" = "400"
+"us.f1040.ws.eic_a.l2" = "3261"
+"us.f1040.ws.eic_a.l5" = "3197"
+"us.f1040.ws.eic_a.l6" = "3197"
+"us.f1040.l27a" = "3197"
+"us.scheic.l3.0" = "2016"
+"us.scheic.l6.0" = "12"

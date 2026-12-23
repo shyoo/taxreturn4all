@@ -1,0 +1,21 @@
+[meta]
+id = "parity-2025-p04-self-employed"
+tax_year = 2025
+jurisdictions = ["us"]
+provenance = "synthetic"
+source = "Synthetic parity scenario; each computed line cites the engine's registered sources"
+notes = "Single, age 41, California resident all year, no dependents. One sole proprietorship (consulting; cash method; materially participates; started before 2025; no inventory, employees, vehicle or home office). Gross receipts 96,000. Expenses: advertising 1,200 (line 8), office expense 2,400 (line 18), supplies 900 (line 22), travel 1,800 (line 24a), utilities 600 (line 25). Self-employment tax and the qualified business income deduction apply; income is below the QBI threshold. No estimated payments, retirement plan or self-employed health insurance. Federal return only: skip the state return, because California Schedule P review of business income is not yet supported by taxreturn4all."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1984-01-19"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.schc.0.owner" = "taxpayer"
+"us.schc.0.gross_receipts" = "96000.00"
+"us.schc.0.exp.l8" = "1200.00"
+"us.schc.0.exp.l18" = "2400.00"
+"us.schc.0.exp.l22" = "900.00"
+"us.schc.0.exp.l24a" = "1800.00"
+"us.schc.0.exp.l25" = "600.00"

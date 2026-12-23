@@ -1,0 +1,45 @@
+[meta]
+id = "ne-nonresident-schedule3-mixed"
+tax_year = 2026
+jurisdictions = ["us", "ne"]
+provenance = "synthetic"
+source = "nedor.f1040n.2026; nedor.schs.2026 p.4 Schedule III; nedor.taxcalc.2026; research/specs/2026/ne/phase2.md"
+notes = "Phase 2 Worked Example 2: Single NE nonresident with $60,000 TX W-2 and $40,000 NE W-2 ($1,500 NE WH). Everywhere taxable = $91,150; Sch III L4 = 0.40000; L6a = $3,846; L7 = $176; L8 = $3,670; L9 = $1,468 -> Form 1040N L15 = $1,468, L18 = $0, refund = $32."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1989-08-10"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ne.residency" = "nonresident"
+"ne.estimated_payments" = "0.00"
+"ne.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "15" = "TX", "16" = "60000.00", "17" = "0.00" }
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "40000.00", "15" = "NE", "16" = "40000.00", "17" = "1500.00" }
+
+[expected]
+"ne.f1040n.l14" = "91150"
+"ne.sch3.l1" = "40000"
+"ne.sch3.l3" = "40000"
+"ne.sch3.l6a" = "3846"
+"ne.sch3.l7" = "176"
+"ne.sch3.l8" = "3670"
+"ne.sch3.l9" = "1468"
+"ne.f1040n.l15" = "1468"
+"ne.f1040n.l18" = "0"
+"ne.f1040n.l35" = "1468"
+"ne.f1040n.l36" = "1500"
+"ne.f1040n.l54" = "1500"
+"ne.f1040n.l64" = "32"
+"ne.summary.agi" = "100000"
+"ne.summary.total_tax" = "1468"
+"ne.summary.refund_or_owed" = "32"

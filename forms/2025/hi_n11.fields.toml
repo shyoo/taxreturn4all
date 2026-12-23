@@ -1,0 +1,858 @@
+form = "n11"
+jurisdiction = "hi"
+year = 2025
+source = "hidotax.blank.n11.2025"
+pdf = "research/cache/hidotax.blank.n11.2025.pdf"
+sequence = "0"
+complete = false
+
+[[fields]]
+id = "id.taxpayer.name.first"
+field = "p1_first_name_p"
+kind = "text"
+page = 1
+rect = [52.7999, 480.001, 177.6, 504.001]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.middle"
+field = "p1_mi_p"
+kind = "text"
+page = 1
+rect = [181.2, 480.001, 195.6, 504.001]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.last"
+field = "p1_last_name_p"
+kind = "text"
+page = 1
+rect = [200.391, 479.485, 325.191, 503.485]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.first"
+field = "p1_first_name_s"
+kind = "text"
+page = 1
+rect = [52.7999, 444.001, 177.6, 468.001]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.middle"
+field = "p1_mi_s"
+kind = "text"
+page = 1
+rect = [181.716, 444.001, 196.116, 468.001]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.last"
+field = "p1_last_name_s"
+kind = "text"
+page = 1
+rect = [200.399, 444.001, 325.199, 468.001]
+pii = true
+
+[[fields]]
+id = "id.address.street"
+field = "p1_street_address"
+kind = "text"
+page = 1
+rect = [52.7999, 379.201, 349.199, 393.601]
+pii = true
+
+[[fields]]
+id = "id.address.city"
+field = "p1_city"
+kind = "text"
+page = 1
+rect = [52.7999, 342.001, 219.599, 356.401]
+pii = true
+
+[[fields]]
+id = "id.address.state"
+field = "p1_state"
+kind = "text"
+page = 1
+rect = [223.199, 342.001, 243.599, 356.401]
+pii = true
+
+[[fields]]
+id = "id.address.zip"
+field = "p1_zip"
+kind = "text"
+page = 1
+rect = [255.599, 342.001, 349.199, 356.401]
+pii = true
+
+[[fields]]
+id = "id.address.country"
+field = "p1_country"
+kind = "text"
+page = 1
+rect = [250.799, 309.601, 349.199, 324.001]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "p1_ssn_p"
+kind = "ssn"
+page = 1
+rect = [455.999, 432.001, 571.199, 444.001]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn"
+field = "p1_ssn_s"
+kind = "ssn"
+page = 1
+rect = [455.999, 348.001, 571.199, 360.001]
+pii = true
+
+[[fields]]
+id = "hi.n11.l0.filing.single"
+field = "1"
+kind = "checkbox"
+page = 1
+rect = [63.5998, 273.601, 74.3999, 284.401]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "hi.n11.l0.filing.mfj"
+field = "2"
+kind = "checkbox"
+page = 1
+rect = [63.5998, 261.601, 74.3999, 272.401]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "hi.n11.l0.filing.mfs"
+field = "3"
+kind = "checkbox"
+page = 1
+rect = [63.5998, 249.601, 74.3999, 260.401]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "id.spouse.name.mfs"
+field = "3_name"
+kind = "text"
+page = 1
+rect = [132.0, 225.601, 296.399, 237.601]
+pii = true
+
+[[fields]]
+id = "hi.n11.l0.filing.hoh"
+field = "4"
+kind = "checkbox"
+page = 1
+rect = [329.999, 272.401, 340.799, 283.201]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "id.qualifying.child.name"
+field = "4_name"
+kind = "text"
+page = 1
+rect = [388.799, 240.001, 539.999, 252.001]
+pii = true
+
+[[fields]]
+id = "hi.n11.l0.filing.qss"
+field = "5"
+kind = "checkbox"
+page = 1
+rect = [329.999, 226.801, 340.799, 237.601]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "hi.n11.l6a.yourself"
+field = "6a_yourself"
+kind = "checkbox"
+page = 1
+rect = [69.5998, 189.602, 80.3998, 200.402]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "hi.n11.l6a.age65"
+field = "6a_65plus"
+kind = "checkbox"
+page = 1
+rect = [241.199, 189.602, 251.999, 200.402]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "hi.n11.l6b.spouse"
+field = "6b_spouse"
+kind = "checkbox"
+page = 1
+rect = [69.5998, 176.402, 80.3998, 187.202]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "hi.n11.l6b.age65"
+field = "6b_65plus"
+kind = "checkbox"
+page = 1
+rect = [241.199, 176.402, 251.999, 187.202]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "hi.n11.l6a.ab_count"
+field = "6ab"
+kind = "text"
+page = 1
+rect = [547.199, 180.002, 571.199, 199.202]
+pii = false
+
+[[fields]]
+id = "hi.n11.l6c"
+field = "6c"
+kind = "text"
+page = 1
+rect = [547.199, 106.802, 571.199, 118.802]
+pii = false
+
+[[fields]]
+id = "hi.n11.l6d"
+field = "6d"
+kind = "text"
+page = 1
+rect = [547.199, 81.6018, 571.199, 93.6018]
+pii = false
+
+[[fields]]
+id = "hi.n11.l6e"
+field = "6e"
+kind = "text"
+page = 1
+rect = [547.199, 45.602, 571.199, 57.602]
+pii = false
+
+[[fields]]
+id = "id.taxpayer.ssn.page2"
+field = "p2_ssn_p"
+kind = "ssn"
+page = 2
+rect = [226.799, 715.2, 341.999, 727.2]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn.page2"
+field = "p2_ssn_s"
+kind = "ssn"
+page = 2
+rect = [403.199, 717.6, 518.399, 729.6]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.page2"
+field = "p2_name_p"
+kind = "text"
+page = 2
+rect = [311.999, 700.8, 542.399, 712.8]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.page2"
+field = "p2_name_s"
+kind = "text"
+page = 2
+rect = [311.999, 687.6, 542.399, 699.6]
+pii = true
+
+[[fields]]
+id = "hi.n11.l7.negative"
+field = "7_neg"
+kind = "text"
+page = 2
+rect = [416.399, 636.0, 428.399, 648.0]
+pii = false
+
+[[fields]]
+id = "hi.n11.l7"
+field = "7"
+kind = "money-dollars"
+page = 2
+rect = [463.308, 634.691, 543.708, 646.691]
+pii = false
+negative = "preprinted-parentheses"
+
+[[fields]]
+id = "hi.n11.l8"
+field = "8"
+kind = "money-dollars"
+page = 2
+rect = [319.199, 612.0, 399.599, 624.0]
+pii = false
+
+[[fields]]
+id = "hi.n11.l9"
+field = "9"
+kind = "money-dollars"
+page = 2
+rect = [319.199, 586.801, 399.599, 598.801]
+pii = false
+
+[[fields]]
+id = "hi.n11.l10"
+field = "10"
+kind = "money-dollars"
+page = 2
+rect = [319.199, 562.801, 399.599, 574.801]
+pii = false
+
+[[fields]]
+id = "hi.n11.l11"
+field = "11"
+kind = "money-dollars"
+page = 2
+rect = [377.999, 540.001, 458.399, 552.001]
+pii = false
+
+[[fields]]
+id = "hi.n11.l12.negative"
+field = "12_neg"
+kind = "text"
+page = 2
+rect = [416.399, 514.801, 428.399, 526.801]
+pii = false
+
+[[fields]]
+id = "hi.n11.l12"
+field = "12"
+kind = "money-dollars"
+page = 2
+rect = [461.999, 514.801, 542.399, 526.801]
+pii = false
+negative = "preprinted-parentheses"
+
+[[fields]]
+id = "hi.n11.l13"
+field = "13"
+kind = "money-dollars"
+page = 2
+rect = [319.199, 492.001, 399.599, 504.001]
+pii = false
+
+[[fields]]
+id = "hi.n11.l14"
+field = "14"
+kind = "money-dollars"
+page = 2
+rect = [319.199, 468.001, 399.599, 480.001]
+pii = false
+
+[[fields]]
+id = "hi.n11.l15"
+field = "15"
+kind = "money-dollars"
+page = 2
+rect = [319.199, 444.001, 399.599, 456.001]
+pii = false
+
+[[fields]]
+id = "hi.n11.l16"
+field = "16"
+kind = "money-dollars"
+page = 2
+rect = [319.199, 420.001, 399.599, 432.001]
+pii = false
+
+[[fields]]
+id = "hi.n11.l17"
+field = "17"
+kind = "money-dollars"
+page = 2
+rect = [319.199, 396.001, 399.599, 408.001]
+pii = false
+
+[[fields]]
+id = "hi.n11.l18"
+field = "18"
+kind = "money-dollars"
+page = 2
+rect = [319.199, 370.801, 399.599, 382.801]
+pii = false
+
+[[fields]]
+id = "hi.n11.l19"
+field = "19"
+kind = "money-dollars"
+page = 2
+rect = [377.999, 346.285, 458.399, 358.285]
+pii = false
+
+[[fields]]
+id = "hi.n11.l20.negative"
+field = "20_neg"
+kind = "text"
+page = 2
+rect = [416.399, 321.601, 428.399, 333.601]
+pii = false
+
+[[fields]]
+id = "hi.n11.l20"
+field = "20"
+kind = "money-dollars"
+page = 2
+rect = [461.999, 321.601, 542.399, 333.601]
+pii = false
+negative = "preprinted-parentheses"
+
+[[fields]]
+id = "hi.n11.l0.claimed_as_dependent"
+field = "claimed_dep_box"
+kind = "checkbox"
+page = 2
+rect = [511.199, 301.201, 521.999, 312.001]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "hi.n11.l22"
+field = "22"
+kind = "money-dollars"
+page = 2
+rect = [463.03, 130.802, 543.43, 142.802]
+pii = false
+
+[[fields]]
+id = "hi.n11.l23"
+field = "23"
+kind = "money-dollars"
+page = 2
+rect = [461.999, 96.0018, 542.399, 108.002]
+pii = false
+
+[[fields]]
+id = "hi.n11.l24.negative"
+field = "24_neg"
+kind = "text"
+page = 2
+rect = [416.399, 69.6018, 428.399, 81.6018]
+pii = false
+
+[[fields]]
+id = "hi.n11.l24"
+field = "24"
+kind = "money-dollars"
+page = 2
+rect = [461.999, 69.6019, 542.399, 81.6019]
+pii = false
+negative = "preprinted-parentheses"
+
+[[fields]]
+id = "id.taxpayer.ssn.page3"
+field = "p3_ssn_p"
+kind = "ssn"
+page = 3
+rect = [226.799, 715.2, 341.999, 727.2]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn.page3"
+field = "p3_ssn_s"
+kind = "ssn"
+page = 3
+rect = [403.199, 717.6, 518.399, 729.6]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.page3"
+field = "p3_name_p"
+kind = "text"
+page = 3
+rect = [311.999, 700.8, 542.399, 712.8]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.page3"
+field = "p3_name_s"
+kind = "text"
+page = 3
+rect = [311.999, 687.6, 542.399, 699.6]
+pii = true
+
+[[fields]]
+id = "hi.n11.l25.disabled_yourself"
+field = "25_yourself"
+kind = "checkbox"
+page = 3
+rect = [63.5998, 634.8, 74.3998, 645.6]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "hi.n11.l25.disabled_spouse"
+field = "25_spouse"
+kind = "checkbox"
+page = 3
+rect = [139.2, 634.8, 150.0, 645.6]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "hi.n11.l25"
+field = "25"
+kind = "money-dollars"
+page = 3
+rect = [461.999, 634.8, 542.399, 646.8]
+pii = false
+
+[[fields]]
+id = "hi.n11.l26"
+field = "26"
+kind = "money-dollars"
+page = 3
+rect = [461.999, 609.6, 542.399, 621.6]
+pii = false
+
+[[fields]]
+id = "hi.n11.l27.tax_table"
+field = "27_box1"
+kind = "checkbox"
+page = 3
+rect = [151.2, 598.8, 162.0, 609.601]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "hi.n11.l27.rate_schedule"
+field = "27_box2"
+kind = "checkbox"
+page = 3
+rect = [215.999, 598.8, 226.799, 609.6]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "hi.n11.l27.capital_gains"
+field = "27_box3"
+kind = "checkbox"
+page = 3
+rect = [321.599, 598.8, 332.399, 609.6]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "hi.n11.l27"
+field = "27"
+kind = "money-dollars"
+page = 3
+rect = [461.999, 562.801, 542.399, 574.801]
+pii = false
+
+[[fields]]
+id = "hi.n11.l27a"
+field = "27a"
+kind = "money-dollars"
+page = 3
+rect = [319.199, 538.801, 399.599, 550.801]
+pii = false
+
+[[fields]]
+id = "hi.n11.l28"
+field = "28"
+kind = "money-dollars"
+page = 3
+rect = [319.199, 490.801, 399.599, 502.801]
+pii = false
+
+[[fields]]
+id = "hi.n11.l29"
+field = "29"
+kind = "money-dollars"
+page = 3
+rect = [319.199, 466.801, 399.599, 478.801]
+pii = false
+
+[[fields]]
+id = "hi.n11.l30"
+field = "30"
+kind = "money-dollars"
+page = 3
+rect = [319.199, 444.001, 399.599, 456.001]
+pii = false
+
+[[fields]]
+id = "hi.n11.l31"
+field = "31"
+kind = "money-dollars"
+page = 3
+rect = [319.199, 418.801, 399.599, 430.801]
+pii = false
+
+[[fields]]
+id = "hi.n11.l32"
+field = "32"
+kind = "money-dollars"
+page = 3
+rect = [319.199, 394.801, 399.599, 406.801]
+pii = false
+
+[[fields]]
+id = "hi.n11.l33"
+field = "33"
+kind = "money-dollars"
+page = 3
+rect = [461.999, 370.801, 542.399, 382.801]
+pii = false
+
+[[fields]]
+id = "hi.n11.l34.negative"
+field = "34_neg"
+kind = "text"
+page = 3
+rect = [416.399, 346.801, 428.399, 358.801]
+pii = false
+
+[[fields]]
+id = "hi.n11.l34"
+field = "34"
+kind = "money-dollars"
+page = 3
+rect = [461.999, 346.801, 542.399, 358.801]
+pii = false
+negative = "preprinted-parentheses"
+
+[[fields]]
+id = "hi.n11.l35"
+field = "35"
+kind = "money-dollars"
+page = 3
+rect = [461.999, 322.801, 542.399, 334.801]
+pii = false
+
+[[fields]]
+id = "hi.n11.l36.negative"
+field = "36_neg"
+kind = "text"
+page = 3
+rect = [416.399, 298.801, 428.399, 310.801]
+pii = false
+
+[[fields]]
+id = "hi.n11.l36"
+field = "36"
+kind = "money-dollars"
+page = 3
+rect = [461.999, 298.801, 542.399, 310.801]
+pii = false
+negative = "preprinted-parentheses"
+
+[[fields]]
+id = "hi.n11.l37"
+field = "37"
+kind = "money-dollars"
+page = 3
+rect = [319.199, 274.801, 399.599, 286.801]
+pii = false
+
+[[fields]]
+id = "hi.n11.l38"
+field = "38"
+kind = "money-dollars"
+page = 3
+rect = [319.199, 252.001, 399.599, 264.001]
+pii = false
+
+[[fields]]
+id = "hi.n11.l39"
+field = "39"
+kind = "money-dollars"
+page = 3
+rect = [319.199, 228.001, 399.599, 240.001]
+pii = false
+
+[[fields]]
+id = "hi.n11.l40"
+field = "40"
+kind = "money-dollars"
+page = 3
+rect = [319.199, 204.001, 399.599, 216.001]
+pii = false
+
+[[fields]]
+id = "hi.n11.l41"
+field = "41"
+kind = "money-dollars"
+page = 3
+rect = [461.999, 178.802, 542.399, 190.802]
+pii = false
+
+[[fields]]
+id = "hi.n11.l42"
+field = "42"
+kind = "money-dollars"
+page = 3
+rect = [461.999, 142.802, 542.399, 154.802]
+pii = false
+
+[[fields]]
+id = "hi.n11.l44"
+field = "44"
+kind = "money-dollars"
+page = 3
+rect = [507.599, 82.8018, 542.399, 94.8018]
+pii = false
+
+[[fields]]
+id = "hi.n11.l45"
+field = "45"
+kind = "money-dollars"
+page = 3
+rect = [461.999, 58.8019, 542.399, 70.8019]
+pii = false
+
+[[fields]]
+id = "id.taxpayer.ssn.page4"
+field = "p4_ssn_p"
+kind = "ssn"
+page = 4
+rect = [225.599, 717.6, 340.799, 729.6]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn.page4"
+field = "p4_ssn_s"
+kind = "ssn"
+page = 4
+rect = [403.199, 715.2, 518.399, 727.2]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.page4"
+field = "p4_name_p"
+kind = "text"
+page = 4
+rect = [314.399, 700.8, 544.799, 712.8]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.page4"
+field = "p4_name_s"
+kind = "text"
+page = 4
+rect = [314.399, 687.6, 544.799, 699.6]
+pii = true
+
+[[fields]]
+id = "hi.n11.l46"
+field = "46"
+kind = "money-dollars"
+page = 4
+rect = [319.199, 658.8, 399.599, 670.8]
+pii = false
+
+[[fields]]
+id = "hi.n11.l47a"
+field = "47a"
+kind = "money-dollars"
+page = 4
+rect = [461.999, 634.8, 542.399, 646.8]
+pii = false
+
+[[fields]]
+id = "hi.n11.l48"
+field = "48"
+kind = "money-dollars"
+page = 4
+rect = [461.999, 550.801, 542.399, 562.801]
+pii = false
+
+[[fields]]
+id = "hi.n11.l49"
+field = "49"
+kind = "money-dollars"
+page = 4
+rect = [461.999, 526.801, 542.399, 538.801]
+pii = false
+
+[[fields]]
+id = "hi.n11.l50"
+field = "50"
+kind = "money-dollars"
+page = 4
+rect = [319.199, 490.801, 399.599, 502.801]
+pii = false
+
+[[fields]]
+id = "hi.n11.l51.yes"
+field = "51_y"
+kind = "checkbox"
+page = 4
+rect = [189.6, 457.201, 200.399, 468.001]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "hi.n11.l51.no"
+field = "51_n"
+kind = "checkbox"
+page = 4
+rect = [230.399, 457.201, 241.199, 468.001]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "hi.n11.l52.yes"
+field = "52_y"
+kind = "checkbox"
+page = 4
+rect = [190.8, 398.401, 201.599, 409.201]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "hi.n11.l52.no"
+field = "52_n"
+kind = "checkbox"
+page = 4
+rect = [231.599, 397.201, 242.399, 408.001]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "hi.n11.l53.yes"
+field = "53_y"
+kind = "checkbox"
+page = 4
+rect = [188.4, 361.201, 199.199, 372.001]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "hi.n11.l53.no"
+field = "53_n"
+kind = "checkbox"
+page = 4
+rect = [230.399, 362.401, 241.199, 373.201]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "id.taxpayer.phone"
+field = "phone_p"
+kind = "text"
+page = 4
+rect = [226.115, 193.202, 322.114, 205.202]
+pii = true
+
+[[fields]]
+id = "id.spouse.phone"
+field = "phone_s"
+kind = "text"
+page = 4
+rect = [481.2, 193.202, 577.199, 205.202]
+pii = true

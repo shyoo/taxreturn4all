@@ -1,0 +1,36 @@
+[meta]
+id = "tn-single-wages-interest-dividends"
+tax_year = 2025
+jurisdictions = ["us", "tn"]
+provenance = "synthetic"
+source = "tn-leg.sjr1-108.2014 (Tenn. Const. art. II, § 28); tn-leg.hb534-110-sa0402.2017 (§§ 13, 15); research/specs/2025/tn/resident.md"
+notes = "Single full-year Tennessee resident with $90,000 W-2 wages, $8,000 taxable interest, and $12,000 ordinary dividends ($9,000 qualified). Earned income tax is prohibited under Tenn. Const. art. II, § 28, and the Hall Income Tax rate is 0% for tax years beginning on or after Jan. 1, 2021."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1984-07-04"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"tn.residency" = "full_year_resident"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "90000.00", "2" = "12500.00", "15" = "TN", "16" = "90000.00", "17" = "0.00" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "8000.00" }
+
+[[documents]]
+kind = "1099-div"
+owner = "taxpayer"
+boxes = { "1a" = "12000.00", "1b" = "9000.00" }
+
+[expected]
+"us.f1040.l11a" = "110000"
+"tn.summary.agi" = "110000"
+"tn.summary.total_tax" = "0"
+"tn.summary.refund_or_owed" = "0"

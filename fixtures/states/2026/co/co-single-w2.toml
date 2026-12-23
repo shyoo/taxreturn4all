@@ -1,0 +1,33 @@
+[meta]
+id = "co-single-w2"
+tax_year = 2026
+jurisdictions = ["us", "co"]
+provenance = "synthetic"
+source = "CO DR 0104EP (2026); CO DR 0004 (2026); research/specs/2026/co/resident.md"
+notes = "Spec Example 1: Single full-year CO resident, $75,000 W-2 wages, TY2026 federal std deduction $16,100 -> FTI $58,900; 4.4% flat tax = $2,592; CO withholding $2,500 -> amount owed -$92 (assuming $0 pending TABOR, emits Info co.tabor_2026_pending)."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1990-05-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"co.residency" = "full_year_resident"
+"co.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "75000.00", "15" = "CO", "16" = "75000.00", "17" = "2500.00" }
+
+[expected]
+"us.f1040.l11b" = "75000"
+"us.f1040.l15" = "58900"
+"co.dr0104.l1" = "58900"
+"co.dr0104.l12" = "58900"
+"co.dr0104.l13" = "2592"
+"co.dr0104.l38" = "0"
+"co.summary.agi" = "75000"
+"co.summary.taxable_income" = "58900"
+"co.summary.total_tax" = "2592"
+"co.summary.refund_or_owed" = "-92"

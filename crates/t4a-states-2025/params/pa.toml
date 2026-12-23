@@ -1,0 +1,42 @@
+# Pennsylvania parameters for tax year 2025 (returns filed in 2026).
+#
+# Every group carries `source`: citations into documents registered in
+# research/sources/pa-2025.toml.
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("3.07" = 3.07%).
+
+[flat_tax]
+source = "PA-40 (2025) p.2 Line 12 (pa-dor.pa40.2025); PA-40 IN (2025) p.21 (pa-dor.pa40in.2025)"
+over = "0"
+rate = "3.07"
+
+[deductions_and_exemptions]
+source = "PA-40 IN (2025) p.9 (pa-dor.pa40in.2025)"
+standard_deduction = "0"
+personal_exemption = "0"
+dependent_exemption = "0"
+filing_threshold = "33"
+
+[income_classes]
+source = "PA-40 (2025) p.1 Lines 1c-9 (pa-dor.pa40.2025); PA-40 IN (2025) pp.8-15 (pa-dor.pa40in.2025)"
+num_classes = 8
+cross_class_loss_offset = false
+spousal_loss_offset = false
+capital_loss_carryover = false
+social_security_exempt_rate = "100"
+us_obligations_interest_exempt_rate = "100"
+eligible_retirement_exempt_rate = "100"
+
+[tax_forgiveness]
+source = "PA-40 Schedule SP (2025) p.6 Tables 1 & 2 (pa-dor.pa40-schsp.2025); PA-40 IN (2025) p.39 (pa-dor.pa40in.2025)"
+unmarried_base_100_pct = "6500"
+married_base_100_pct = "13000"
+per_dependent_child = "9500"
+step_amount = "250"
+step_reduction_pct = "10"
+min_forgiveness_pct = "10"
+max_forgiveness_pct = "100"
+max_table_dependents = 9
+
+[other_deductions]
+source = "PA-40 IN (2025) p.21 (pa-dor.pa40in.2025)"
+pa_able_annual_limit = "19000"

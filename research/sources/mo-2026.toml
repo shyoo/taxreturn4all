@@ -1,0 +1,65 @@
+# Missouri TY2026 official sources (Form MO-1040ES, Withholding Formula, Employer Tax Guide,
+# Public Pension FAQ, 2026 Tax Legislative Changes, and RSMo § 143.177).
+# Baseline MO-1040/MO-A/MO-WFTC forms and RSMo §§ 143.011, 143.121, 143.124, 143.131, 143.171
+# remain registered in research/sources/mo-2025.toml.
+
+[[source]]
+id = "modor.mo1040es.2026"
+title = "2026 Form MO-1040ES — Declaration of Estimated Tax for Individuals (Rev. 12-2025)"
+publisher = "MO-DOR"
+url = "https://dor.mo.gov/forms/MO-1040ES_2026.pdf"
+revision = "Rev. 12-2025"
+retrieved = "2026-11-26"
+sha256 = "660f9c44610bb911f5652c42710cf86d49f693eb151dff35640932e7cae58793"
+notes = "Publishes official TY2026 Tax Rate Chart ($0-$1,348 0% through >$9,436 $263 + 4.7%), TY2026 standard deductions ($16,100/$24,150/$32,200), and $1,400 HOH/QW additional exemption."
+
+[[source]]
+id = "modor.whformula.2026"
+title = "2026 Missouri Income Tax Withholding Formula"
+publisher = "MO-DOR"
+url = "https://dor.mo.gov/forms/Withholding%20Formula_2026.pdf"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "943ce02894aefe7bdc2bf4cf08fe6428266607ee95a5f1816a1fbffa103b0777"
+notes = "Corroborates TY2026 standard deductions ($16,100 / $32,200) and TY2026 $1,348 bracket widths (up to $9,436)."
+
+[[source]]
+id = "modor.f4282.2026"
+title = "2026 Missouri Employer's Tax Guide (Form 4282, Revised 03-2026)"
+publisher = "MO-DOR"
+url = "https://dor.mo.gov/forms/4282_2026.pdf"
+revision = "Rev. 03-2026"
+retrieved = "2026-11-26"
+sha256 = "9b24eaa6b065f8bb932bdd2038960c3da20e19ba69cf9e3e98614600468fc93e"
+notes = "Official TY2026 Missouri employer withholding guide."
+
+[[source]]
+id = "modor.pension_faq.2026"
+title = "Missouri Department of Revenue — Individual Pension and Social Security FAQs"
+publisher = "MO-DOR"
+url = "https://dor.mo.gov/faq/taxation/individual/pension.html"
+revision = "2026 web"
+retrieved = "2026-11-26"
+sha256 = "d7a0482e9643217a4da1fa699de3ca8d5c6449f7eddce7746f38c150dc552038"
+notes = "Publishes official 2026 maximum Social Security benefit cap ($48,967) for Form MO-A Part 3 public pension exemption."
+
+[[source]]
+id = "modor.leg_changes.2026"
+title = "Missouri Department of Revenue — 2026 Tax Legislative Changes"
+publisher = "MO-DOR"
+url = "https://dor.mo.gov/taxation/individual/tax-types/income/year-changes/documents/2026-Tax-Legislative-Changes.pdf"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "4ce6b97dd2105cfcd2e4806308ad13208a8096bdc546a5ead357d5f3ab21bc41"
+notes = "Documents TY2026 enacted legislation (HB 754 specie capital gains subtraction under § 143.121; HB 594/508 Property Tax Credit updates; no rate or WFTC cap change)."
+
+[[source]]
+id = "moleg.rsmo143_177.2026"
+title = "Missouri Revised Statutes § 143.177 — Missouri Working Family Tax Credit Act"
+publisher = "MO-Legislature"
+url = "https://revisor.mo.gov/main/OneSection.aspx?section=143.177"
+revision = "Current"
+retrieved = "2026-11-26"
+sha256 = "78ef6d062375fcacfae7dac3118e8eff408242d8b6baa2ff6fe356c9b4c1cb52"
+format = "html"
+notes = "Statutory authority for 20% nonrefundable WFTC tied to 26 U.S.C. § 32 as of Jan 1, 2021 (investment income cap indexed annually; 2026 dollar cap pending Form MO-WFTC release)."

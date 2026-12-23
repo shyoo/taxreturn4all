@@ -1,0 +1,44 @@
+# Federal Category B Batch 3 Parameters — Tax Year 2025
+# Every constant cites primary IRS / statutory sources registered in research/sources/*.toml.
+
+[f4797]
+source = "irs.f4797.2025, pp. 1-2; irs.i4797.2025, pp. 1-12; irs.i1040sd.2025, pp. 12-13; irs.p544.2025; IRC §§ 1231, 1245, 1250"
+lookback_years = 5
+sec1250_default_applicable_pct = "1.00"
+long_term_holding_years = 1
+
+[f8829]
+source = "irs.i1040sc.2025, pp. 10-11; irs.p946.2025, Table A-7a; irs.f8829.2026, Lines 1-44; irs.p587.2025"
+hours_per_day = 24
+days_in_year = 365
+hours_in_year = 8760
+prior_year_39yr_rate = "0.02564"
+earliest_39yr_macrs_date = "1993-05-13"
+macrs_39yr_y1_rates = ["0.02461", "0.02247", "0.02033", "0.01819", "0.01605", "0.01391", "0.01177", "0.00963", "0.00749", "0.00535", "0.00321", "0.00107"]
+iteration_tolerance = "1"
+max_iterations = 20
+
+[f461]
+source = "irs.rp-24-40.2024 § 2.32, p. 17; IRC § 461(l)"
+ebl_threshold_mfj = "626000"
+ebl_threshold_other = "313000"
+single_line_trigger = "156500"
+
+[schh]
+source = "irs.i1040gi.2025, p. 24; irs.f1040s2.2025, Line 9; irs.rp-24-40.2024 § 2.17, p. 13; irs.p926.2026"
+cash_wage_threshold = "2800"
+ss_wage_base = "176100"
+ss_rate = "0.124"
+medicare_rate = "0.029"
+addl_medicare_threshold = "200000"
+addl_medicare_rate = "0.009"
+futa_quarterly_threshold = "1000"
+futa_wage_base = "7000"
+futa_gross_rate = "0.060"
+futa_max_credit_rate = "0.054"
+futa_net_rate = "0.006"
+transit_parking_monthly_limit = "325"
+credit_reduction_states = ["CA", "VI"]
+suta_timely_due_date = "2026-04-15"
+household_child_under_age = 21
+household_minor_under_age = 18

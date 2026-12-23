@@ -1,0 +1,57 @@
+[meta]
+id = "ma-investor-stcg-ltcg-surtax"
+tax_year = 2025
+jurisdictions = ["us", "ma"]
+provenance = "synthetic"
+source = "2025 Form 1 Instructions pp.3, 12-14, 25-29; 2025 Schedule 4% Surtax; M.G.L. c. 62, § 4"
+notes = "Single MA high-earner: W-2 $1,000,000 (FICA+Medicare capped at $2,000; MA withholding $60,000), U.S. Treasury interest $10,000 (federally taxable, exempt in MA), short-term capital gain $100,000 (8.5% under M.G.L. c. 62, § 4(a)(1)), long-term capital gain $200,000 (5%). MA Part B taxable = 1,000,000 - 2,000 - 4,400 = $993,600 (5% tax = $49,680). STCG tax = $100,000 * 8.5% = $8,500. LTCG tax = $200,000 * 5% = $10,000. Line 28a = $68,180. Schedule 4% Surtax Line 4 = 993,600 + 100,000 + 200,000 = $1,293,600; excess over TY2025 $1,083,150 threshold = $210,450; 4% surtax (Line 28b) = $8,418. Total tax (Line 28) = $76,598. Tax due = $76,598 - $60,000 = $16,598."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1978-05-01"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.capital_sales.0.proceeds" = "250000.00"
+"us.capital_sales.0.basis" = "150000.00"
+"us.capital_sales.0.term" = "short"
+"us.capital_sales.0.records_complete" = true
+"us.capital_sales.0.wash_sale_reviewed" = true
+"us.capital_sales.1.proceeds" = "500000.00"
+"us.capital_sales.1.basis" = "300000.00"
+"us.capital_sales.1.term" = "long"
+"us.capital_sales.1.records_complete" = true
+"us.capital_sales.1.wash_sale_reviewed" = true
+"ma.residency" = "full_year_resident"
+"ma.health_coverage.mcc_full_year" = true
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "1000000.00", "4" = "10918.20", "6" = "14500.00", "15" = "MA", "16" = "1000000.00", "17" = "60000.00" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "3" = "10000.00" }
+
+[expected]
+"us.schd.l7" = "100000"
+"us.schd.l15" = "200000"
+"us.f1040.l11a" = "1310000"
+"ma.f1.l19" = "993600"
+"ma.schb.l39" = "100000"
+"ma.schd.l21" = "200000"
+"ma.f1.l22" = "49680"
+"ma.f1.l23a" = "8500"
+"ma.f1.l24" = "10000"
+"ma.f1.l28a" = "68180"
+"ma.sch4surtax.l4" = "1293600"
+"ma.f1.l28b" = "8418"
+"ma.f1.l28" = "76598"
+"ma.f1.l37" = "76598"
+"ma.f1.l38" = "60000"
+"ma.f1.l55" = "16598"
+"ma.summary.agi" = "1300000"
+"ma.summary.total_tax" = "76598"
+"ma.summary.refund_or_owed" = "-16598"

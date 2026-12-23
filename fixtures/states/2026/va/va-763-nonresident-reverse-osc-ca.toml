@@ -1,0 +1,44 @@
+[meta]
+id = "va-763-nonresident-reverse-osc-ca"
+tax_year = 2026
+jurisdictions = ["us", "va"]
+provenance = "synthetic"
+source = "va-tax.f763.2025; va-tax.i763.2025; va-tax.sch_osc.2025; research/specs/2026/va/phase2.md"
+notes = "Single California domiciliary nonresident with $60,000 CA wages and $40,000 VA wages ($1,500 VA wh). Form 763 allocation ratio 0.400 -> VA taxable $36,128 -> tax $1,820; CA reverse OSC credit ratio 0.401 * $4,500 = $1,805 -> net VA tax $15; refund $1,485."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1986-09-14"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"va.residency" = "nonresident"
+"va.nr.domicile_state" = "CA"
+"va.other_state_credit_claimed" = true
+"va.ostc.other_state" = "CA"
+"va.ostc.qualifying_income" = "36128.00"
+"va.ostc.other_state_taxable_income" = "90000.00"
+"va.ostc.tax_paid" = "4500.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "15" = "CA", "16" = "60000.00", "17" = "3000.00" }
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "40000.00", "15" = "VA", "16" = "40000.00", "17" = "1500.00" }
+
+[expected]
+"us.f1040.l11b" = "100000"
+"va.f760.l15" = "90320"
+"va.f763.l17" = "36128"
+"va.f760.l18" = "1820"
+"va.schosc.l9" = "1805"
+"va.schosc.l10" = "1805"
+"va.f760.l24" = "1805"
+"va.f760.l36" = "1485"
+"va.summary.agi" = "100000"
+"va.summary.total_tax" = "15"
+"va.summary.refund_or_owed" = "1485"

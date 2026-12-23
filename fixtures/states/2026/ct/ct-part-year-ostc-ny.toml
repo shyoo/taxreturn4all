@@ -1,0 +1,56 @@
+[meta]
+id = "ct-part-year-ostc-ny"
+tax_year = 2026
+jurisdictions = ["us", "ct"]
+provenance = "synthetic"
+source = "ctdrs.nrpy.2026 Lines 6-12, Schedule 2 Lines 53-61; ctdrs.i1040nrpy.2026 pp.10-12; research/specs/2026/ct/phase2.md"
+notes = "Phase 2 Worked Example 3: Single CT part-year resident with $100,000 total AGI, $60,000 CT residency-period AGI ($20,000 double-taxed by NY with $1,000 NY tax paid). NR/PY ratio = 0.6000, Line 10 = $2,985, Sch 2 ratio = 0.3333, Sch 2 limit = $995, net CT tax = $1,990."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1989-05-14"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ct.residency" = "part_year_resident"
+"ct.ctsi.ct_wages" = "60000.00"
+"ct.other_state_credit_claimed" = true
+"ct.ostc.other_state" = "NY"
+"ct.ostc.qualifying_income" = "20000.00"
+"ct.ostc.tax_paid" = "1000.00"
+"ct.ostc.residency_period_ct_agi" = "60000.00"
+"ct.estimated_payments" = "0.00"
+"ct.extension_payment" = "0.00"
+"ct.use_tax.amount" = "0.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "15" = "CT", "16" = "60000.00", "17" = "2000.00" }
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "40000.00", "15" = "NY", "16" = "40000.00" }
+
+[expected]
+"us.f1040.l11a" = "100000"
+"ct.f1040.l5" = "100000"
+"ct.nrpy.l6" = "60000"
+"ct.nrpy.l7" = "100000"
+"ct.nrpy.l8" = "4975"
+"ct.nrpy.l10" = "2985"
+"ct.f1040.l6" = "2985"
+"ct.sch2.income_base" = "60000"
+"ct.sch2.qualifying_income" = "20000"
+"ct.sch2.apportioned_tax" = "2985"
+"ct.sch2.limit" = "995"
+"ct.sch2.allowable_credit" = "995"
+"ct.f1040.l7" = "995"
+"ct.f1040.l8" = "1990"
+"ct.f1040.l14" = "1990"
+"ct.f1040.l18" = "2000"
+"ct.f1040.l25" = "10"
+"ct.summary.agi" = "100000"
+"ct.summary.total_tax" = "1990"
+"ct.summary.refund_or_owed" = "10"

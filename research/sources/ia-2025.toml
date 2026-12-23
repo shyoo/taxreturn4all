@@ -1,0 +1,106 @@
+# Iowa Department of Revenue and Iowa Legislature sources, tax year 2025.
+
+[[source]]
+id = "ia-dor.ia1040-instructions.2025"
+title = "2025 IA 1040 Iowa Individual Income Tax Expanded Instructions"
+publisher = "IA-DOR"
+url = "https://revenue.iowa.gov/media/4435/download?inline"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "e7cf068dbcafb5319afa6efbebde5120d8850811d4ff4d66654e1ba5687af343"
+format = "pdf"
+notes = "Official 2025 IA 1040 Expanded Instructions PDF covering 3.8% flat tax, FTI starting point, Schedule 1 modifications, retirement/Social Security exclusions, and personal/dependent exemption credits."
+
+[[source]]
+id = "ia-dor.ia1040.2025"
+title = "2025 IA 1040 Iowa Individual Income Tax Return (Form 41-001)"
+publisher = "IA-DOR"
+url = "https://revenue.iowa.gov/media/4400/download?inline"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "b3708d094ec05f0e86482109da47cd1173aa0c85e6ea48c1d1ef34d8171a00cd"
+format = "pdf"
+notes = "Official 2025 Form IA 1040 return (41-001) and Schedule 1."
+
+[[source]]
+id = "ia-dor.ia1040_fillable.2025"
+title = "2025 IA 1040 Iowa Individual Income Tax Return (Form 41-001, Fillable)"
+publisher = "IA-DOR"
+url = "https://revenue.iowa.gov/media/4401/download?inline"
+revision = "2025"
+retrieved = "2026-11-26"
+sha256 = "623a3d5afbcec87d74d3596c426ae3bab109304af23efe02dc165544a3cd2f6b"
+format = "pdf"
+notes = "Official 2025 fillable AcroForm Form IA 1040 (41-001) and Schedule 1 linked from 2025 IA 1040 Form Options (media/4402)."
+
+[[source]]
+id = "ia-leg.code-422-5.2025"
+title = "Iowa Code § 422.5 — Tax Imposed (Individual Income Tax Rate and Alternate Tax)"
+publisher = "IA-Legislature"
+url = "https://www.legis.iowa.gov/docs/code/2025/422.5.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "1b27f33d0d6baa571963ccb959a35d6b7edaa35c1a131d34701c8bbfbade66a0"
+notes = "Official 2025 Iowa Code § 422.5 establishing the 3.8% flat rate for tax years beginning on or after January 1, 2025."
+
+[[source]]
+id = "ia-leg.code-422-7.2025"
+title = "Iowa Code § 422.7 — 'Net Income' How Computed (Modifications, Social Security, Retirement Exclusion)"
+publisher = "IA-Legislature"
+url = "https://www.legis.iowa.gov/docs/code/2025/422.7.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "1ab4d259a727dd013b038ee972ae9b6b315a86785c2f2ce97a1ca50f8ac5cfeb"
+notes = "Official 2025 Iowa Code § 422.7 governing FTI conformity modifications, Social Security subtraction, and retirement income exclusion."
+
+[[source]]
+id = "ia-leg.code-422-12.2025"
+title = "Iowa Code § 422.12 — Deductions From Computed Tax (Personal & Dependent Exemption Credits)"
+publisher = "IA-Legislature"
+url = "https://www.legis.iowa.gov/docs/code/2025/422.12.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "3353f813bbccd460221cb211685389ef4488055c8dad9c1af1099970729f377f"
+notes = "Official 2025 Iowa Code § 422.12 establishing the $40 personal/dependent/age-65+/blind exemption credits."
+
+[[source]]
+id = "ia-leg.sf2442.2024"
+title = "Iowa Senate File 2442 (2024) — Individual Income Tax 3.8% Flat Rate Acceleration"
+publisher = "IA-Legislature"
+url = "https://www.legis.iowa.gov/docs/publications/LGE/90/SF2442.pdf"
+revision = "2024"
+retrieved = "2026-11-21"
+sha256 = "58442ed81232b88c13507bca4e4c7c9f4c054dfe93bee682431bd612e7f24d20"
+notes = "Enacted SF 2442 (2024) accelerating Iowa's transition to a single 3.8% flat individual income tax rate effective January 1, 2025."
+
+[[source]]
+id = "ia-leg.hf2317.2022"
+title = "Iowa House File 2317 (2022) — Retirement Income Exclusion & Tax Reform"
+publisher = "IA-Legislature"
+url = "https://www.legis.iowa.gov/docs/publications/LGE/89/HF2317.pdf"
+revision = "2022"
+retrieved = "2026-11-21"
+sha256 = "04641987e63e7f7fb51076b45c7cee5286a7d00814601c240adc9e84c76fa5a8"
+notes = "Enacted HF 2317 (2022) establishing full retirement income exclusion for eligible taxpayers age 55+, disabled, or surviving spouse."
+
+[[source]]
+id = "ia-dor.ia126.2025"
+title = "2025 IA 126 Iowa Nonresident and Part-Year Resident Credit Schedule (41-126)"
+publisher = "IA-DOR"
+url = "https://revenue.iowa.gov/media/4385/download?inline"
+revision = "2025"
+retrieved = "2026-12-02"
+sha256 = "3334dd85e9879066246f5d4d964d0238c0ba26aa4b223434d5e70f76daf24fe1"
+format = "pdf"
+notes = "Official 2025 Schedule IA 126 computing Iowa-source net income, 4-decimal Iowa income percentage (Line 29), and nonresident/part-year tax credit."
+
+[[source]]
+id = "ia-dor.ia130.2025"
+title = "2025 IA 130 Iowa Out-of-State Tax Credit Schedule (41-130)"
+publisher = "IA-DOR"
+url = "https://revenue.iowa.gov/media/4383/download?inline"
+revision = "2025"
+retrieved = "2026-12-02"
+sha256 = "a7a56be424af541ddfb92ebe82e5e32c5d83d845a8be7515f6b03c111f32e999"
+format = "pdf"
+notes = "Official 2025 Schedule IA 130 computing the Out-of-State Tax Credit for Iowa full-year and part-year residents (including Illinois reciprocal wage exclusion)."

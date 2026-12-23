@@ -1,0 +1,27 @@
+[meta]
+id = "la-single-w2"
+tax_year = 2026
+jurisdictions = ["us", "la"]
+provenance = "synthetic"
+source = "research/specs/2026/la/resident.md"
+notes = "Single resident under 65 with $50,000 W-2 income and RIB 26-019 $12,838 standard deduction."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1990-05-10"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"la.residency" = "full_year_resident"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "50000.00", "15" = "LA", "16" = "50000.00", "17" = "1200.00" }
+
+[expected]
+"la.it540.l7" = "50000"
+"la.it540.l8" = "12838"
+"la.it540.l10" = "37162"
+"la.it540.l11" = "1115"
+"la.summary.total_tax" = "1115"

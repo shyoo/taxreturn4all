@@ -1,0 +1,47 @@
+[meta]
+id = "il-part-year-schcr-mo"
+tax_year = 2026
+jurisdictions = ["us", "il"]
+provenance = "synthetic"
+source = "ildor.schnr.2025; ildor.schcr.2025; research/specs/2026/il/phase2.md"
+notes = "Single part-year Illinois resident with $100,000 total W-2 ($70,000 IL portion, $2,400 IL withheld) claiming Schedule CR for $20,000 MO-taxed income while IL resident ($1,500 MO tax paid). Schedule NR ratio 0.700 -> tax $3,364; Schedule CR ratio 0.286 -> credit $962 -> net IL tax $2,402; owed $2."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1987-10-05"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"il.residency" = "part_year_resident"
+"il.schnr.il_wages" = "70000.00"
+"il.estimated_payments" = "0.00"
+"il.other_state_credit_claimed" = true
+"il.ostc.other_state" = "MO"
+"il.ostc.qualifying_income" = "20000.00"
+"il.ostc.tax_paid" = "1500.00"
+"il.use_tax.method" = "none"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "100000.00", "15" = "IL", "16" = "70000.00", "17" = "2400.00" }
+
+[expected]
+"us.f1040.l11a" = "100000"
+"il.il1040.l9" = "100000"
+"il.schnr.l46" = "70000"
+"il.schnr.l50" = "2048"
+"il.schnr.l51" = "67952"
+"il.schnr.l52" = "3364"
+"il.il1040.l11" = "67952"
+"il.il1040.l12" = "3364"
+"il.schcr.l42a" = "70000"
+"il.schcr.l42b" = "20000"
+"il.schcr.l52" = "3364"
+"il.schcr.l54" = "962"
+"il.schcr.l55" = "962"
+"il.il1040.l15" = "962"
+"il.il1040.l25" = "2400"
+"il.summary.agi" = "100000"
+"il.summary.total_tax" = "2402"
+"il.summary.refund_or_owed" = "-2"

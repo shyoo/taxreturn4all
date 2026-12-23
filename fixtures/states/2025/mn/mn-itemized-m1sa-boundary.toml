@@ -1,0 +1,28 @@
+[meta]
+id = "mn-itemized-m1sa-boundary"
+tax_year = 2025
+jurisdictions = ["us", "mn"]
+provenance = "synthetic"
+source = "2025 M1 Instructions (mn-dor.m1-inst.2025) pp.4, 12; Schedule M1SA (mn-dor.m1sa.2025); research/specs/2025/mn/resident.md"
+notes = "Tier 1 boundary test: Single full-year Minnesota resident electing Minnesota itemized deductions (mn.itemizes = true -> Schedule M1SA). Tier 1 must emit an explicit Unsupported diagnostic ('mn.itemized_deductions') rather than silently applying the Minnesota standard deduction."
+expected_unsupported = ["mn.itemized_deductions"]
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1985-12-01"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"mn.residency" = "full_year_resident"
+"mn.estimated_payments" = "0.00"
+"mn.other_state_credit_claimed" = false
+"mn.itemizes" = true
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "90000.00", "15" = "MN", "16" = "90000.00", "17" = "4200.00" }
+
+[expected]
+"us.f1040.l11a" = "90000"
+"mn.m1.l1" = "90000"

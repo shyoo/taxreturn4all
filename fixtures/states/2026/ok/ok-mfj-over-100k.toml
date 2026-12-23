@@ -1,0 +1,30 @@
+[meta]
+id = "ok-mfj-over-100k"
+tax_year = 2026
+jurisdictions = ["us", "ok"]
+provenance = "synthetic"
+source = "research/specs/2026/ok/resident.md"
+notes = "MFJ with $150,000 W-2 ($135,300 taxable income) using HB 2764 $100,000+ formula ($4,070.50 + 4.5% excess)."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1985-03-10"
+"us.spouse.dob" = "1986-09-20"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ok.residency" = "full_year_resident"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "150000.00", "15" = "OK", "16" = "150000.00", "17" = "5500.00" }
+
+[expected]
+"ok.f511.l1" = "150000"
+"ok.f511.l10" = "12700"
+"ok.f511.l11" = "2000"
+"ok.f511.l13" = "135300"
+"ok.f511.l14" = "5659"
+"ok.summary.total_tax" = "5659"

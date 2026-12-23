@@ -1,0 +1,44 @@
+[meta]
+id = "federal-underpayment-penalty"
+tax_year = 2025
+jurisdictions = ["us"]
+provenance = "synthetic"
+source = "IRS Form 1040, Schedule C, Schedule SE, Form 2210 instructions (2025)"
+notes = "Single taxpayer with W-2 wages $100,000 and Schedule C gross $40,000. Schedule SE: $40,000 * 0.9235 = $36,940 net earnings. W-2 SS wages $100,000 leave $76,100 of the wage base; SS tax $4,581 + Medicare tax $1,071 = $5,652 (Sch 2 line 4); 50% deduction $2,826 (Sch 1 line 15). AGI = $100,000 + $40,000 - $2,826 = $137,174. Standard deduction $15,750. Form 8995: QBI = $37,174; 20% = $7,435 deduction. Taxable income = $113,989. Regular tax = $20,204. Total tax = $20,204 + $5,652 = $25,856. Form 2210 Part I: current year tax $25,856; 90% is $23,270; withholding is $10,000; balance due $15,856. Prior year tax $12,000 (prior AGI $90,000 <= $150,000 safe harbor 100% = $12,000). Required annual payment min($23,270, $12,000) = $12,000. Phase-1 Form 2210 penalty is $0 (IRS figures penalty). Total amount owed = $15,856."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1982-11-05"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.schc.0.gross_receipts" = "40000.00"
+"us.prior.tax_2024" = "12000.00"
+"us.prior.agi_2024" = "90000.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "100000.00", "2" = "10000.00", "3" = "100000.00", "4" = "6200.00", "5" = "100000.00", "6" = "1450.00" }
+
+[expected]
+"us.schc.0.l31" = "40000"
+"us.schse.taxpayer.l12" = "5652"
+"us.sch2.l4" = "5652"
+"us.sch1.l15" = "2826"
+"us.f8995.l15" = "7435"
+"us.f1040.l11a" = "137174"
+"us.f1040.l12e" = "15750"
+"us.f1040.l15" = "113989"
+"us.f1040.l16" = "20204"
+"us.f1040.l24" = "25856"
+"us.f1040.l25d" = "10000"
+"us.f2210.l4" = "25856"
+"us.f2210.l5" = "23270"
+"us.f2210.l6" = "10000"
+"us.f2210.l7" = "15856"
+"us.f2210.l8" = "12000"
+"us.f2210.l9" = "12000"
+"us.f2210.penalty" = "0"
+"us.f1040.l38" = "0"
+"us.f1040.l37" = "15856"

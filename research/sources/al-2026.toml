@@ -1,0 +1,78 @@
+# Alabama TY2026 official sources (DOR guidance, Form 40ES, OBBBA, Act 2026-604, Act 2025-119).
+# Baseline TY2025 Form 40, Booklet, Standard Deduction Chart, Tax Table, and Schedules
+# remain registered in research/sources/al-2025.toml pending TY2026 Form 40 PDF release.
+
+[[source]]
+id = "aldor.f40es.2026"
+title = "2026 Alabama Form 40ES Booklet — Individual Estimated Tax"
+publisher = "AL-DOR"
+url = "https://www.revenue.alabama.gov/wp-content/uploads/2026/01/26f40esblk.pdf"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "1df0e56d8989e115e15442f0544f1c2f3e8adeea55979bd17b11aee90cf4ed50"
+notes = "Confirms TY2026 Alabama graduated individual income tax rates (2% / 4% / 5% at $500/$3,000 Single/MFS/HOF and $1,000/$6,000 MFJ) and estimated tax rules."
+
+[[source]]
+id = "aldor.filing_info.2026"
+title = "Alabama Individual Income Tax: General Information for Individuals — Filing Requirement, Tax Rates, and Personal Exemptions"
+publisher = "AL-DOR"
+url = "https://www.revenue.alabama.gov/individual-corporate/individual-income-tax-filing-information/"
+revision = "2026 web"
+retrieved = "2026-11-26"
+sha256 = "3c08d167d3c568e082230706544b6422340866f49307018f00295297fb46fdc7"
+format = "html"
+notes = "Confirms 2%/4%/5% brackets and statutory personal exemptions ($1,500 Single/MFS; $3,000 MFJ/HOF)."
+
+[[source]]
+id = "aldor.obbba.2026"
+title = "Alabama Department of Revenue — The One, Big, Beautiful Bill Act (P.L. 119-21) Facts and Impact"
+publisher = "AL-DOR"
+url = "https://www.revenue.alabama.gov/tax-policy/obbba/"
+revision = "2025/2026"
+retrieved = "2026-11-26"
+sha256 = "270718dc071b64ec551819eaceb123f4c6776168ed543fd68b668866da3cf979"
+format = "html"
+notes = "Official ALDOR guidance on Alabama tie-in vs decoupling from P.L. 119-21 (OBBBA) individual provisions."
+
+[[source]]
+id = "aldor.obbba_exec.2026"
+title = "Alabama Department of Revenue — OBBBA Executive Summary (Oct. 31, 2025; Updated 11/10/2025)"
+publisher = "AL-DOR"
+url = "https://www.revenue.alabama.gov/wp-content/uploads/2025/11/OBBBA-Executive-Summary_FinalwAppendixA_10.31.25.pdf"
+revision = "Updated 11/10/2025"
+retrieved = "2026-11-26"
+sha256 = "2c8b7f4ca0cc83aa2e3abdecdd19ddc3ca4c3b90c4df79c3c08044d5ce19c460"
+notes = "Confirms Alabama is NOT tied to IRC §§ 224 (tips), 225 (overtime), 151(d)(5)/63(f) (senior deduction), or 170(p) (non-itemizer charity), and IS tied to § 163(h) car loan interest via § 40-18-15(a)(2) Schedule A itemized deductions."
+
+[[source]]
+id = "aldor.overtime_act2026_604.2026"
+title = "Alabama Department of Revenue — Overtime Premium Deduction (Act 2026-604)"
+publisher = "AL-DOR"
+url = "https://www.revenue.alabama.gov/individual-corporate/overtime-premium-deduction-act-2026-604/"
+revision = "Act 2026-604"
+retrieved = "2026-11-26"
+sha256 = "62d8225d15467638f2bc15b043e1e45f785f79b9c9ebf3ca9c02f0563f1e831a"
+format = "html"
+notes = "TY2026-TY2028 deduction for lesser of actual overtime premium (W-2 Box 12 Code TT) or $1,000 per taxpayer regardless of itemizing."
+
+[[source]]
+id = "aldor.portable_benefit.2026"
+title = "Alabama Department of Revenue — Portable Benefit Accounts (Act 2025-119)"
+publisher = "AL-DOR"
+url = "https://www.revenue.alabama.gov/individual-corporate/portable-benefit-accounts/"
+revision = "Act 2025-119"
+retrieved = "2026-11-26"
+sha256 = "c4da492d77ab387313d272f20803cd992e9dcd5cdedc655249f0b74a1fbfeb2a"
+format = "html"
+notes = "Effective for tax years beginning after Dec 31, 2025; independent contractor portable benefit account contribution deduction."
+
+[[source]]
+id = "aldor.withholding.2026"
+title = "Alabama Department of Revenue — Income Tax Withholding"
+publisher = "AL-DOR"
+url = "https://www.revenue.alabama.gov/tax-types/income-tax-withholding/"
+revision = "2026 web"
+retrieved = "2026-11-26"
+sha256 = "506fecd2aa34ccbc55ea0f7dad0999fb109a8ea651a8018a11d544f1ccd9519b"
+format = "html"
+notes = "Official ALDOR withholding overview and administrative guidance."

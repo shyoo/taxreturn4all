@@ -1,0 +1,577 @@
+form = "f40"
+jurisdiction = "al"
+year = 2025
+source = "aldor.f40_fillable.2025"
+pdf = "research/cache/aldor.f40_fillable.2025.pdf"
+sequence = "1"
+complete = false
+
+# Page 1 — Identity & Address
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "SSSN"
+kind = "ssn"
+page = 1
+rect = [57.362, 672.492, 148.762, 684.494]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn"
+field = "SPSSN"
+kind = "ssn"
+page = 1
+rect = [204.162, 672.492, 288.361, 684.494]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.first"
+field = "FIRSTNAME"
+kind = "text"
+page = 1
+rect = [40.2166, 623.269, 138.816, 635.271]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.middle"
+field = "MIDDLEINITIAL"
+kind = "text"
+page = 1
+rect = [147.016, 625.269, 159.216, 637.271]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.last"
+field = "LASTNAME"
+kind = "text"
+page = 1
+rect = [172.416, 623.269, 323.816, 635.271]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.first"
+field = "SPOUSEFIRSTNAME"
+kind = "text"
+page = 1
+rect = [40.2166, 599.264, 138.816, 611.266]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.middle"
+field = "SPMIDDLEINITIAL"
+kind = "text"
+page = 1
+rect = [147.016, 601.264, 159.216, 613.266]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.last"
+field = "SPOUSELASTNAME"
+kind = "text"
+page = 1
+rect = [172.416, 599.264, 323.816, 611.266]
+pii = true
+
+[[fields]]
+id = "id.address.street"
+field = "ADDRESS"
+kind = "text"
+page = 1
+rect = [42.2166, 575.259, 323.816, 587.262]
+pii = true
+
+[[fields]]
+id = "id.address.city"
+field = "CITY"
+kind = "text"
+page = 1
+rect = [40.2166, 552.254, 201.416, 564.257]
+pii = true
+
+[[fields]]
+id = "id.address.state"
+field = "STATE"
+kind = "text"
+page = 1
+rect = [205.616, 552.254, 225.016, 564.257]
+pii = true
+
+[[fields]]
+id = "id.address.zip"
+field = "ZIP"
+kind = "text"
+page = 1
+rect = [229.215, 552.254, 307.216, 564.257]
+pii = true
+
+[[fields]]
+id = "id.address.country"
+field = "COUNTRY"
+kind = "text"
+page = 1
+rect = [382.401, 551.906, 577.6, 563.908]
+pii = true
+
+# Page 1 — Income, Deductions, Tax & Payments (Form 40 Lines 5a-35)
+
+[[fields]]
+id = "al.f40.l5a"
+field = "ALTXWH"
+kind = "money-dollars"
+page = 1
+rect = [374.053, 504.351, 461.452, 516.354]
+pii = false
+
+[[fields]]
+id = "al.f40.l5b"
+field = "WAGESINC"
+kind = "money-dollars"
+page = 1
+rect = [489.497, 504.351, 576.897, 516.354]
+pii = false
+
+[[fields]]
+id = "al.f40.l6"
+field = "INTDIVINC"
+kind = "money-dollars"
+page = 1
+rect = [490.081, 492.342, 576.897, 504.344]
+pii = false
+
+[[fields]]
+id = "al.f40.l7"
+field = "TOTOTHERINC"
+kind = "money-dollars"
+page = 1
+rect = [490.081, 480.339, 576.897, 492.342]
+pii = false
+
+[[fields]]
+id = "al.f40.l8"
+field = "TOTALINC"
+kind = "money-dollars"
+page = 1
+rect = [490.081, 468.337, 576.897, 480.34]
+pii = false
+
+[[fields]]
+id = "al.f40.l9"
+field = "TOTADJINC"
+kind = "money-dollars"
+page = 1
+rect = [490.081, 456.335, 576.897, 468.337]
+pii = false
+
+[[fields]]
+id = "al.f40.l10"
+field = "ADJGRSINC"
+kind = "money-dollars"
+page = 1
+rect = [490.081, 444.332, 576.897, 456.335]
+pii = false
+
+[[fields]]
+id = "al.f40.l11"
+field = "ITMSTDDED"
+kind = "money-dollars"
+page = 1
+rect = [373.473, 396.149, 460.874, 408.151]
+pii = false
+
+[[fields]]
+id = "al.f40.l12"
+field = "FEDTXLIABDED"
+kind = "money-dollars"
+page = 1
+rect = [373.473, 371.772, 460.874, 383.774]
+pii = false
+
+[[fields]]
+id = "al.f40.l13"
+field = "PERSEXEMP"
+kind = "money-dollars"
+page = 1
+rect = [373.473, 359.77, 460.874, 371.772]
+pii = false
+
+[[fields]]
+id = "al.f40.l14"
+field = "DEPEXMPTION"
+kind = "money-dollars"
+page = 1
+rect = [373.473, 347.766, 460.874, 359.77]
+pii = false
+
+[[fields]]
+id = "al.f40.l15"
+field = "TOTDED"
+kind = "money-dollars"
+page = 1
+rect = [488.674, 335.765, 576.074, 347.767]
+pii = false
+
+[[fields]]
+id = "al.f40.l16"
+field = "TAXINC"
+kind = "money-dollars"
+page = 1
+rect = [488.674, 323.762, 576.074, 335.765]
+pii = false
+
+[[fields]]
+id = "al.f40.l17"
+field = "TAXDUE"
+kind = "money-dollars"
+page = 1
+rect = [488.674, 311.76, 576.074, 323.762]
+pii = false
+
+[[fields]]
+id = "al.f40.l18"
+field = "NETTAXDUE"
+kind = "money-dollars"
+page = 1
+rect = [488.674, 299.755, 576.074, 311.758]
+pii = false
+
+[[fields]]
+id = "al.f40.l21"
+field = "TOTTAXLIB"
+kind = "money-dollars"
+page = 1
+rect = [488.983, 239.289, 576.384, 251.292]
+pii = false
+
+[[fields]]
+id = "al.f40.l22"
+field = "TOTALWH"
+kind = "money-dollars"
+page = 1
+rect = [373.783, 227.51, 461.182, 239.289]
+pii = false
+
+[[fields]]
+id = "al.f40.l23"
+field = "ESTMEXTSIONPMT"
+kind = "money-dollars"
+page = 1
+rect = [373.783, 216.046, 461.182, 228.287]
+pii = false
+
+[[fields]]
+id = "al.f40.l27"
+field = "TOTPMT"
+kind = "money-dollars"
+page = 1
+rect = [488.296, 167.916, 575.697, 179.918]
+pii = false
+
+[[fields]]
+id = "al.f40.l29"
+field = "ADJUSTEDTOTALPAYMENTS"
+kind = "money-dollars"
+page = 1
+rect = [488.296, 143.911, 575.697, 155.913]
+pii = false
+
+[[fields]]
+id = "al.f40.l30"
+field = "AMTOWE"
+kind = "money-dollars"
+page = 1
+rect = [488.296, 119.906, 575.697, 131.908]
+pii = false
+
+[[fields]]
+id = "al.f40.l32"
+field = "OVERPAID"
+kind = "money-dollars"
+page = 1
+rect = [488.296, 95.8476, 575.697, 107.851]
+pii = false
+
+[[fields]]
+id = "al.f40.l33"
+field = "PG1LINE33"
+kind = "money-dollars"
+page = 1
+rect = [375.224, 83.9383, 462.623, 95.9415]
+pii = false
+
+[[fields]]
+id = "al.f40.l35"
+field = "REFTOYOU"
+kind = "money-dollars"
+page = 1
+rect = [488.296, 47.8919, 575.697, 59.894]
+pii = false
+
+# Page 2 — Parts I, II, III & Birth Dates
+
+[[fields]]
+id = "al.f40.part1.l1"
+field = "ALIMONYREC"
+kind = "money-dollars"
+page = 2
+rect = [484.75, 708.15, 576.15, 720.109]
+pii = false
+
+[[fields]]
+id = "al.f40.part1.l2"
+field = "BUSINC"
+kind = "money-dollars"
+page = 2
+rect = [484.75, 696.148, 576.15, 708.106]
+pii = false
+
+[[fields]]
+id = "al.f40.part1.l3"
+field = "SCHEDULEDTOT"
+kind = "money-dollars"
+page = 2
+rect = [484.75, 684.146, 576.15, 696.104]
+pii = false
+
+[[fields]]
+id = "al.f40.part1.l4"
+field = "TAXIRADIST"
+kind = "money-dollars"
+page = 2
+rect = [484.75, 672.143, 576.15, 684.103]
+pii = false
+
+[[fields]]
+id = "al.f40.part1.l5"
+field = "TOTSCHE"
+kind = "money-dollars"
+page = 2
+rect = [484.75, 660.138, 576.15, 672.098]
+pii = false
+
+[[fields]]
+id = "al.f40.part1.l6"
+field = "FARMINC"
+kind = "money-dollars"
+page = 2
+rect = [484.75, 648.137, 576.15, 660.095]
+pii = false
+
+[[fields]]
+id = "al.f40.part1.l7"
+field = "OTHERINCOME"
+kind = "money-dollars"
+page = 2
+rect = [484.75, 636.134, 576.15, 648.092]
+pii = false
+
+[[fields]]
+id = "al.f40.part1.l8"
+field = "TOTOTHERINCPG2"
+kind = "money-dollars"
+page = 2
+rect = [484.75, 623.132, 576.15, 635.09]
+pii = false
+
+[[fields]]
+id = "al.f40.part2.l16"
+field = "TOTADJINCPG2"
+kind = "money-dollars"
+page = 2
+rect = [484.362, 406.715, 575.761, 418.673]
+pii = false
+
+[[fields]]
+id = "al.f40.part3.l1"
+field = "TOTALDS"
+kind = "text"
+page = 2
+rect = [484.362, 394.689, 575.761, 406.647]
+pii = false
+
+[[fields]]
+id = "al.f40.part3.l2"
+field = "TOTDEPAMT"
+kind = "money-dollars"
+page = 2
+rect = [484.361, 370.326, 575.761, 382.329]
+pii = false
+
+[[fields]]
+id = "id.taxpayer.dob"
+field = "DOB"
+kind = "date"
+page = 2
+rect = [129.766, 199.629, 201.766, 210.631]
+pii = true
+
+[[fields]]
+id = "id.spouse.dob"
+field = "DOBSp"
+kind = "date"
+page = 2
+rect = [130.026, 187.787, 202.026, 198.789]
+pii = true
+
+# Page 5 — Schedule DS Header & Dependents
+
+[[fields]]
+id = "id.taxpayer.name.page5"
+field = "SCHDSNAME"
+kind = "text"
+page = 5
+rect = [35.6105, 668.073, 324.26, 680.998]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page5"
+field = "SCHDSSSN"
+kind = "ssn"
+page = 5
+rect = [35.5898, 648.822, 128.92, 661.747]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn.page5"
+field = "SCHDSSPSSN"
+kind = "ssn"
+page = 5
+rect = [146.902, 648.822, 238.233, 661.747]
+pii = true
+
+[[fields]]
+id = "id.dependent.0.name.first"
+field = "DEP1FIRST NAME"
+kind = "text"
+page = 5
+rect = [36.7395, 510.069, 193.94, 534.072]
+pii = true
+
+[[fields]]
+id = "id.dependent.0.name.last"
+field = "DEP1LAST NAME"
+kind = "text"
+page = 5
+rect = [194.14, 510.069, 352.14, 534.072]
+pii = true
+
+[[fields]]
+id = "id.dependent.0.ssn"
+field = "DEP1SSN"
+kind = "ssn"
+page = 5
+rect = [355.413, 510.069, 428.812, 534.072]
+pii = true
+
+[[fields]]
+id = "id.dependent.0.relationship"
+field = "DEP1REL"
+kind = "text"
+page = 5
+rect = [429.812, 510.069, 523.013, 534.072]
+pii = true
+
+[[fields]]
+id = "id.dependent.1.name.first"
+field = "DEP2FIRSTNAME"
+kind = "text"
+page = 5
+rect = [36.7395, 485.589, 193.94, 509.592]
+pii = true
+
+[[fields]]
+id = "id.dependent.1.name.last"
+field = "DEP2LASTNAME"
+kind = "text"
+page = 5
+rect = [194.14, 485.589, 352.14, 509.592]
+pii = true
+
+[[fields]]
+id = "id.dependent.1.ssn"
+field = "DEP2SSN"
+kind = "ssn"
+page = 5
+rect = [355.413, 485.589, 430.812, 509.592]
+pii = true
+
+[[fields]]
+id = "id.dependent.1.relationship"
+field = "DEP2REL"
+kind = "text"
+page = 5
+rect = [429.812, 485.589, 523.013, 509.592]
+pii = true
+
+[[fields]]
+id = "id.dependent.2.name.first"
+field = "DEP3FIRST NAME"
+kind = "text"
+page = 5
+rect = [36.7395, 461.363, 193.94, 485.366]
+pii = true
+
+[[fields]]
+id = "id.dependent.2.name.last"
+field = "DEP3LASTNAME"
+kind = "text"
+page = 5
+rect = [194.14, 461.363, 352.14, 485.366]
+pii = true
+
+[[fields]]
+id = "id.dependent.2.ssn"
+field = "DEP3SSN"
+kind = "ssn"
+page = 5
+rect = [355.413, 461.363, 430.812, 485.366]
+pii = true
+
+[[fields]]
+id = "id.dependent.2.relationship"
+field = "DEP3REL"
+kind = "text"
+page = 5
+rect = [429.812, 461.363, 523.013, 485.366]
+pii = true
+
+[[fields]]
+id = "id.dependent.3.name.first"
+field = "DEP4FIRSTNAME"
+kind = "text"
+page = 5
+rect = [36.7395, 438.069, 193.94, 462.072]
+pii = true
+
+[[fields]]
+id = "id.dependent.3.name.last"
+field = "DEP4LASTNAME"
+kind = "text"
+page = 5
+rect = [194.14, 438.069, 352.14, 462.072]
+pii = true
+
+[[fields]]
+id = "id.dependent.3.ssn"
+field = "DEP4SSN"
+kind = "ssn"
+page = 5
+rect = [355.413, 438.069, 430.812, 462.072]
+pii = true
+
+[[fields]]
+id = "id.dependent.3.relationship"
+field = "DEP4REL"
+kind = "text"
+page = 5
+rect = [429.812, 438.069, 523.013, 462.072]
+pii = true
+
+# Page 45 — Federal Income Tax Deduction Worksheet
+
+[[fields]]
+id = "al.f40.ws.fed_tax_ded.l6"
+field = "FITDW6"
+kind = "money-dollars"
+page = 45
+rect = [479.937, 538.69, 551.533, 552.615]
+pii = false

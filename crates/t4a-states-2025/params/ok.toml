@@ -1,0 +1,108 @@
+# Oklahoma parameters for tax year 2025 (returns filed in 2026).
+#
+# Every group carries `source`: citations into documents registered in
+# research/sources/ok-2025.toml (cache them with `cargo xtask fetch-sources`).
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("4.75" = 4.75%).
+# Filing-status keys: single | mfj | mfs | hoh | qss.
+
+[regime]
+source = "ok-otc.f511-pkt.2025 pp.3, 42-44; ok-leg.hb2764.2025 § 2 (68 O.S. § 2355(C)-(D))"
+regime = "progressive_brackets"
+starting_point = "federal_agi"
+primary_form = "Form 511"
+filing_due_date = "2026-04-15"
+
+[tax_brackets]
+source = "ok-otc.f511-pkt.2025 pp.27-38 (2025 Oklahoma Income Tax Table & $100,000+ Tax Computation Worksheets); ok-leg.hb2764.2025 pp.10-12 (68 O.S. § 2355(C) applies to tax years 2024 and 2025; HB 2764 subsection D restructure begins tax year 2026)"
+note = "6 marginal brackets (0.25% to 4.75%) for TY2025. Single and MFS share the lower schedule; MFJ, HOH, and QSS share the doubled-width schedule."
+single = [
+    { over = "0", rate = "0.25" },
+    { over = "1000", rate = "0.75" },
+    { over = "2500", rate = "1.75" },
+    { over = "3750", rate = "2.75" },
+    { over = "4900", rate = "3.75" },
+    { over = "7200", rate = "4.75" },
+]
+mfs = [
+    { over = "0", rate = "0.25" },
+    { over = "1000", rate = "0.75" },
+    { over = "2500", rate = "1.75" },
+    { over = "3750", rate = "2.75" },
+    { over = "4900", rate = "3.75" },
+    { over = "7200", rate = "4.75" },
+]
+mfj = [
+    { over = "0", rate = "0.25" },
+    { over = "2000", rate = "0.75" },
+    { over = "5000", rate = "1.75" },
+    { over = "7500", rate = "2.75" },
+    { over = "9800", rate = "3.75" },
+    { over = "14400", rate = "4.75" },
+]
+hoh = [
+    { over = "0", rate = "0.25" },
+    { over = "2000", rate = "0.75" },
+    { over = "5000", rate = "1.75" },
+    { over = "7500", rate = "2.75" },
+    { over = "9800", rate = "3.75" },
+    { over = "14400", rate = "4.75" },
+]
+qss = [
+    { over = "0", rate = "0.25" },
+    { over = "2000", rate = "0.75" },
+    { over = "5000", rate = "1.75" },
+    { over = "7500", rate = "2.75" },
+    { over = "9800", rate = "3.75" },
+    { over = "14400", rate = "4.75" },
+]
+
+[standard_deduction]
+source = "ok-otc.f511-pkt.2025 p.10, p.43 Form 511 Line 10"
+note = "Taxpayer must take the Oklahoma standard deduction if taking the federal standard deduction, and Oklahoma itemized deductions (Schedule 511-D) if itemizing federally."
+single = "6350"
+mfj = "12700"
+mfs = "6350"
+hoh = "9350"
+qss = "12700"
+
+[itemized_deductions]
+source = "ok-otc.f511-pkt.2025 p.10, p.25, p.46 Schedule 511-D"
+note = "Schedule 511-D begins with Federal Schedule A line 17, removes state/local sales or income taxes (line 5a), and caps non-medical, non-charitable itemized deductions at $17,000."
+non_medical_non_charitable_cap = "17000"
+
+[exemptions]
+source = "ok-otc.f511-pkt.2025 pp.8-10, p.42-43 Form 511 Line 11"
+note = "$1,000 per regular, special (age 65+ under Federal AGI cap excluding Roth conversions), legally blind, and dependent exemption. Turning 65 on Jan 1, 2026 counts as age 65 at end of 2025."
+per_exemption = "1000"
+age_65_born_on_or_before = "1961-01-01"
+special_65_agi_limit = { single = "15000", mfj = "25000", mfs = "12500", hoh = "19000", qss = "25000" }
+
+[subtractions]
+source = "ok-otc.f511-pkt.2025 pp.16-18, p.45 Schedule 511-A Lines 1-7"
+us_govt_interest_exempt = true
+social_security_exempt_rate = "100"
+railroad_retirement_exempt_rate = "100"
+military_retirement_exempt_rate = "100"
+csrs_in_lieu_of_ss_exempt_rate = "100"
+retirement_exclusion_max_per_person = "10000"
+
+[credits]
+source = "ok-otc.f511-pkt.2025 pp.11, 15, 47 (Schedule 511-F), 50-52 (Form 538-S); ok-otc.f511-eic.2025 pp.1-2; ok-otc.f538-s.2025 pp.1-3"
+note = "Line 15 Child Care/Child Tax Credit is nonrefundable max(20% fed child care credit, 5% fed CTC+ACTC) if Federal AGI <= $100,000. Line 28 OK EIC is refundable 5% of federal EIC computed under TY2020 federal rules. Line 25 Sales Tax Relief Credit is refundable $40/exemption if household gross income <= $20,000 ($50,000 if dependent, 65+, or physical disability)."
+child_care_rate = "20"
+child_tax_credit_rate = "5"
+child_care_ctc_agi_limit = "100000"
+ok_eic_rate = "5"
+ok_eic_federal_rule_year = 2020
+sales_tax_relief_per_exemption = "40"
+sales_tax_relief_base_income_limit = "20000"
+sales_tax_relief_elevated_income_limit = "50000"
+
+[filing_requirements]
+source = "ok-otc.f511-pkt.2025 p.5 Charts A and B"
+single = "7350"
+mfj = "14700"
+mfs = "7350"
+hoh = "10350"
+qss = "13700"
+dependent = "6350"

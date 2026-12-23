@@ -1,0 +1,977 @@
+form = "it203att"
+jurisdiction = "ny"
+year = 2025
+source = "nys.blank.it203att.2025"
+pdf = "research/cache/nys.blank.it203att.2025.pdf"
+sequence = "243"
+complete = false
+
+[[fields]]
+id = "id.taxpayer.name"
+field = "name"
+kind = "text"
+page = 1
+rect = [36.0, 684.589, 444.0, 696.589]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "ssn"
+kind = "ssn"
+page = 1
+rect = [444.0, 684.732, 576.0, 696.732]
+pii = true
+
+[[fields]]
+id = "ny.it203att.l0.bribery.yes"
+field = "Line A"
+kind = "checkbox"
+on_value = "Yes"
+page = 1
+rect = [522.0, 636.0, 534.0, 648.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l0.bribery.no"
+field = "Line A"
+kind = "checkbox"
+on_value = "No"
+page = 1
+rect = [564.0, 636.0, 576.0, 648.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l1"
+field = "1 dollarsA"
+kind = "money-dollars"
+page = 1
+rect = [450.0, 587.0, 564.0, 599.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l2"
+field = "2 dollarsA"
+kind = "money-dollars"
+page = 1
+rect = [450.0, 575.0, 564.0, 587.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l2a.code"
+field = "line 2a code"
+kind = "text"
+page = 1
+rect = [60.0, 539.0, 96.0, 551.015]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l2a.amount"
+field = "line 2a amount"
+kind = "money-dollars"
+page = 1
+rect = [102.0, 539.0, 216.0, 551.015]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l2b.code"
+field = "line 2b code"
+kind = "text"
+page = 1
+rect = [264.0, 539.0, 300.0, 551.015]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l2b.amount"
+field = "line 2b amount"
+kind = "money-dollars"
+page = 1
+rect = [306.0, 539.0, 420.0, 551.015]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l3"
+field = "3 dollarsA"
+kind = "money-dollars"
+page = 1
+rect = [450.0, 527.0, 564.0, 539.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l4"
+field = "4 dollarsA"
+kind = "money-dollars"
+page = 1
+rect = [450.0, 503.0, 564.0, 515.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l5"
+field = "5 dollarsA"
+kind = "money-dollars"
+page = 1
+rect = [450.0, 491.0, 564.0, 503.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l6"
+field = "6 dollarsA"
+kind = "money-dollars"
+page = 1
+rect = [450.0, 479.0, 564.0, 491.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l6a.code"
+field = "line 6a code"
+kind = "text"
+page = 1
+rect = [60.0, 443.0, 96.0, 455.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l6a.amount"
+field = "line 6a amount"
+kind = "money-dollars"
+page = 1
+rect = [102.0, 443.0, 216.0, 455.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l6b.code"
+field = "line 6b code"
+kind = "text"
+page = 1
+rect = [60.0, 431.0, 96.0, 443.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l6b.amount"
+field = "line 6b amount"
+kind = "money-dollars"
+page = 1
+rect = [102.0, 431.0, 216.0, 443.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l6c.code"
+field = "line 6c code"
+kind = "text"
+page = 1
+rect = [60.0, 419.0, 96.0, 431.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l6c.amount"
+field = "line 6c amount"
+kind = "money-dollars"
+page = 1
+rect = [102.0, 419.0, 216.0, 431.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l6d.code"
+field = "line 6d code"
+kind = "text"
+page = 1
+rect = [60.0, 407.0, 96.0, 419.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l6d.amount"
+field = "line 6d amount"
+kind = "money-dollars"
+page = 1
+rect = [102.0, 407.0, 216.0, 419.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l6e.code"
+field = "line 6e code"
+kind = "text"
+page = 1
+rect = [60.0, 395.0, 96.0, 407.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l6e.amount"
+field = "line 6e amount"
+kind = "money-dollars"
+page = 1
+rect = [102.0, 395.0, 216.0, 407.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l6f.code"
+field = "line 6f code"
+kind = "text"
+page = 1
+rect = [60.0, 383.0, 96.0, 395.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l6f.amount"
+field = "line 6f amount"
+kind = "money-dollars"
+page = 1
+rect = [102.0, 383.0, 216.0, 395.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l6g.code"
+field = "line 6g code"
+kind = "text"
+page = 1
+rect = [60.0, 371.0, 96.0, 383.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l6g.amount"
+field = "line 6g amount"
+kind = "money-dollars"
+page = 1
+rect = [102.0, 371.0, 216.0, 383.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l6h.code"
+field = "line 6h code"
+kind = "text"
+page = 1
+rect = [264.0, 443.0, 300.0, 455.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l6h.amount"
+field = "line 6h amount"
+kind = "money-dollars"
+page = 1
+rect = [306.0, 443.0, 420.0, 455.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l6i.code"
+field = "line 6i code"
+kind = "text"
+page = 1
+rect = [264.0, 431.0, 300.0, 443.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l6i.amount"
+field = "line 6i amount"
+kind = "money-dollars"
+page = 1
+rect = [306.0, 431.0, 420.0, 443.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l6j.code"
+field = "line 6j code"
+kind = "text"
+page = 1
+rect = [264.0, 419.0, 300.0, 431.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l6j.amount"
+field = "line 6j amount"
+kind = "money-dollars"
+page = 1
+rect = [306.0, 419.0, 420.0, 431.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l6k.code"
+field = "line 6k code"
+kind = "text"
+page = 1
+rect = [264.0, 407.0, 300.0, 419.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l6k.amount"
+field = "line 6k amount"
+kind = "money-dollars"
+page = 1
+rect = [306.0, 407.0, 420.0, 419.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l6l.code"
+field = "line 6l code"
+kind = "text"
+page = 1
+rect = [264.0, 395.0, 300.0, 407.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l6l.amount"
+field = "line 6l amount"
+kind = "money-dollars"
+page = 1
+rect = [306.0, 395.0, 420.0, 407.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l6m.code"
+field = "line 6m code"
+kind = "text"
+page = 1
+rect = [264.0, 383.0, 300.0, 395.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l6m.amount"
+field = "line 6m amount"
+kind = "money-dollars"
+page = 1
+rect = [306.0, 383.0, 420.0, 395.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l6n.code"
+field = "line 6n code"
+kind = "text"
+page = 1
+rect = [264.0, 371.0, 300.0, 383.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l6n.amount"
+field = "line 6n amount"
+kind = "money-dollars"
+page = 1
+rect = [306.0, 371.0, 420.0, 383.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l7"
+field = "7 dollarsA"
+kind = "money-dollars"
+page = 1
+rect = [450.0, 359.0, 564.0, 371.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l8"
+field = "8 dollarsA"
+kind = "money-dollars"
+page = 1
+rect = [450.0, 335.0, 564.0, 347.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l9"
+field = "9 dollarsA"
+kind = "money-dollars"
+page = 1
+rect = [450.0, 311.0, 564.0, 323.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l9a"
+field = "9a dollarsA"
+kind = "money-dollars"
+page = 1
+rect = [450.0, 299.003, 564.0, 311.003]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l10.eic"
+field = "10 EIC"
+kind = "text"
+page = 1
+rect = [396.0, 288.0, 429.0, 300.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l10"
+field = "10 dollarsA"
+kind = "money-dollars"
+page = 1
+rect = [450.0, 287.0, 564.0, 299.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l11.eic"
+field = "11 EIC"
+kind = "text"
+page = 1
+rect = [396.0, 276.0, 429.0, 288.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l11"
+field = "11 dollarsA"
+kind = "money-dollars"
+page = 1
+rect = [450.0, 275.0, 564.0, 287.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l11a.code"
+field = "line 11a code"
+kind = "text"
+page = 1
+rect = [60.0, 239.0, 96.0, 251.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l11a.amount"
+field = "line 11a amount"
+kind = "money-dollars"
+page = 1
+rect = [102.0, 239.0, 216.0, 251.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l11b.code"
+field = "line 11b code"
+kind = "text"
+page = 1
+rect = [60.0, 227.0, 96.0, 239.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l11b.amount"
+field = "line 11b amount"
+kind = "money-dollars"
+page = 1
+rect = [102.0, 227.0, 216.0, 239.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l11c.code"
+field = "line 11c code"
+kind = "text"
+page = 1
+rect = [60.0, 215.0, 96.0, 227.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l11c.amount"
+field = "line 11c amount"
+kind = "money-dollars"
+page = 1
+rect = [102.0, 215.0, 216.0, 227.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l11d.code"
+field = "line 11d code"
+kind = "text"
+page = 1
+rect = [60.0, 203.0, 96.0, 215.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l11d.amount"
+field = "line 11d amount"
+kind = "money-dollars"
+page = 1
+rect = [102.0, 203.0, 216.0, 215.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l11e.code"
+field = "line 11e code"
+kind = "text"
+page = 1
+rect = [60.0, 191.0, 96.0, 203.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l11e.amount"
+field = "line 11e amount"
+kind = "money-dollars"
+page = 1
+rect = [102.0, 191.0, 216.0, 203.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l11f.code"
+field = "line 11f code"
+kind = "text"
+page = 1
+rect = [60.0, 179.0, 96.0, 191.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l11f.amount"
+field = "line 11f amount"
+kind = "money-dollars"
+page = 1
+rect = [102.0, 179.0, 216.0, 191.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l11g.code"
+field = "line 11g code"
+kind = "text"
+page = 1
+rect = [264.0, 239.0, 300.0, 251.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l11g.amount"
+field = "line 11g amount"
+kind = "money-dollars"
+page = 1
+rect = [306.0, 239.0, 420.0, 251.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l11h.code"
+field = "line 11h code"
+kind = "text"
+page = 1
+rect = [264.0, 227.0, 300.0, 239.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l11h.amount"
+field = "line 11h amount"
+kind = "money-dollars"
+page = 1
+rect = [306.0, 227.0, 420.0, 239.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l11i.code"
+field = "line 11i code"
+kind = "text"
+page = 1
+rect = [264.0, 215.0, 300.0, 227.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l11i.amount"
+field = "line 11i amount"
+kind = "money-dollars"
+page = 1
+rect = [306.0, 215.0, 420.0, 227.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l11j.code"
+field = "line 11j code"
+kind = "text"
+page = 1
+rect = [264.0, 203.0, 300.0, 215.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l11j.amount"
+field = "line 11j amount"
+kind = "money-dollars"
+page = 1
+rect = [306.0, 203.0, 420.0, 215.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l11k.code"
+field = "line 11k code"
+kind = "text"
+page = 1
+rect = [264.0, 191.0, 300.0, 203.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l11k.amount"
+field = "line 11k amount"
+kind = "money-dollars"
+page = 1
+rect = [306.0, 191.0, 420.0, 203.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l11l.code"
+field = "line 11l code"
+kind = "text"
+page = 1
+rect = [264.0, 179.0, 300.0, 191.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l11l.amount"
+field = "line 11l amount"
+kind = "money-dollars"
+page = 1
+rect = [306.0, 179.0, 420.0, 191.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l12"
+field = "12 dollarsA"
+kind = "money-dollars"
+page = 1
+rect = [450.0, 167.0, 564.0, 179.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l13"
+field = "13 dollarsA"
+kind = "money-dollars"
+page = 1
+rect = [450.0, 155.0, 564.0, 167.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l14"
+field = "14 dollarsA"
+kind = "money-dollars"
+page = 1
+rect = [450.0, 143.0, 564.0, 155.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l15"
+field = "15 dollarsA"
+kind = "money-dollars"
+page = 1
+rect = [450.0, 131.0, 564.0, 143.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l16"
+field = "16 dollarsA"
+kind = "money-dollars"
+page = 1
+rect = [450.0, 119.0, 564.0, 131.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l16a"
+field = "16a dollarsA"
+kind = "money-dollars"
+page = 1
+rect = [450.0, 107.0, 564.0, 119.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l17"
+field = "17 dollarsA"
+kind = "money-dollars"
+page = 1
+rect = [450.0, 83.0, 564.0, 95.0]
+pii = false
+
+[[fields]]
+id = "id.taxpayer.ssn.page2"
+field = "ssn"
+kind = "ssn"
+page = 2
+rect = [144.0, 732.0, 279.0, 744.0]
+pii = true
+
+[[fields]]
+id = "ny.it203att.l18"
+field = "18 dollarsA"
+kind = "money-dollars"
+page = 2
+rect = [450.0, 659.0, 564.0, 671.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l18a.code"
+field = "line 18a code"
+kind = "text"
+page = 2
+rect = [60.0, 623.0, 96.0, 635.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l18a.amount"
+field = "line 18a amount"
+kind = "money-dollars"
+page = 2
+rect = [102.0, 623.0, 216.0, 635.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l18b.code"
+field = "line 18b code"
+kind = "text"
+page = 2
+rect = [60.0, 610.999, 96.0, 622.999]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l18b.amount"
+field = "line 18b amount"
+kind = "money-dollars"
+page = 2
+rect = [102.0, 610.999, 216.0, 622.999]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l18c.code"
+field = "line 18c code"
+kind = "text"
+page = 2
+rect = [60.0, 598.998, 96.0, 610.998]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l18c.amount"
+field = "line 18c amount"
+kind = "money-dollars"
+page = 2
+rect = [102.0, 598.998, 216.0, 610.998]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l18d.code"
+field = "line 18d code"
+kind = "text"
+page = 2
+rect = [60.0, 586.998, 96.0, 598.998]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l18d.amount"
+field = "line 18d amount"
+kind = "money-dollars"
+page = 2
+rect = [102.0, 586.998, 216.0, 598.998]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l18e.code"
+field = "line 18e code"
+kind = "text"
+page = 2
+rect = [60.0, 574.997, 96.0, 586.997]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l18e.amount"
+field = "line 18e amount"
+kind = "money-dollars"
+page = 2
+rect = [102.0, 574.997, 216.0, 586.997]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l18f.code"
+field = "line 18f code"
+kind = "text"
+page = 2
+rect = [60.0, 562.996, 96.0, 574.996]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l18f.amount"
+field = "line 18f amount"
+kind = "money-dollars"
+page = 2
+rect = [102.0, 562.996, 216.0, 574.996]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l18g.code"
+field = "line 18g code"
+kind = "text"
+page = 2
+rect = [264.0, 623.0, 300.0, 635.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l18g.amount"
+field = "line 18g amount"
+kind = "money-dollars"
+page = 2
+rect = [306.0, 623.0, 420.0, 635.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l18h.code"
+field = "line 18h code"
+kind = "text"
+page = 2
+rect = [264.0, 610.999, 300.0, 622.999]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l18h.amount"
+field = "line 18h amount"
+kind = "money-dollars"
+page = 2
+rect = [306.0, 610.999, 420.0, 622.999]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l18i.code"
+field = "line 18i code"
+kind = "text"
+page = 2
+rect = [264.0, 598.998, 300.0, 610.998]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l18i.amount"
+field = "line 18i amount"
+kind = "money-dollars"
+page = 2
+rect = [306.0, 598.998, 420.0, 610.998]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l18j.code"
+field = "line 18j code"
+kind = "text"
+page = 2
+rect = [264.0, 586.998, 300.0, 598.998]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l18j.amount"
+field = "line 18j amount"
+kind = "money-dollars"
+page = 2
+rect = [306.0, 586.998, 420.0, 598.998]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l18k.code"
+field = "line 18k code"
+kind = "text"
+page = 2
+rect = [264.0, 574.997, 300.0, 586.997]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l18k.amount"
+field = "line 18k amount"
+kind = "money-dollars"
+page = 2
+rect = [306.0, 574.997, 420.0, 586.997]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l18l.code"
+field = "line 18l code"
+kind = "text"
+page = 2
+rect = [264.0, 562.996, 300.0, 574.996]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l18l.amount"
+field = "line 18l amount"
+kind = "money-dollars"
+page = 2
+rect = [306.0, 562.996, 420.0, 574.996]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l19"
+field = "19 dollarsA"
+kind = "money-dollars"
+page = 2
+rect = [450.0, 551.0, 564.0, 563.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l20"
+field = "20 dollarsA"
+kind = "money-dollars"
+page = 2
+rect = [450.0, 527.0, 564.0, 539.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l21"
+field = "21 dollarsA"
+kind = "money-dollars"
+page = 2
+rect = [306.0, 515.004, 420.0, 527.004]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l22"
+field = "22 dollarsA"
+kind = "money-dollars"
+page = 2
+rect = [306.0, 503.0, 420.0, 515.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l23"
+field = "23 dollarsA"
+kind = "money-dollars"
+page = 2
+rect = [450.0, 479.0, 564.0, 491.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l24"
+field = "24 dollarsA"
+kind = "money-dollars"
+page = 2
+rect = [450.0, 467.0, 564.0, 479.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l25"
+field = "25 dollarsA"
+kind = "money-dollars"
+page = 2
+rect = [306.0, 443.0, 420.0, 455.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l26"
+field = "26 dollarsA"
+kind = "money-dollars"
+page = 2
+rect = [306.0, 419.0, 420.0, 431.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l27"
+field = "27 dollarsA"
+kind = "money-dollars"
+page = 2
+rect = [450.0, 406.997, 564.0, 418.997]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l29"
+field = "29 dollarsA"
+kind = "money-dollars"
+page = 2
+rect = [450.0, 383.0, 564.0, 395.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l30"
+field = "30 dollarsA"
+kind = "money-dollars"
+page = 2
+rect = [450.0, 371.0, 564.0, 383.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l31"
+field = "31 dollarsA"
+kind = "money-dollars"
+page = 2
+rect = [450.0, 359.0, 564.0, 371.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l32"
+field = "32 dollarsA"
+kind = "money-dollars"
+page = 2
+rect = [450.0, 347.0, 564.0, 359.0]
+pii = false
+
+[[fields]]
+id = "ny.it203att.l33"
+field = "33 dollarsA"
+kind = "money-dollars"
+page = 2
+rect = [450.0, 323.0, 564.0, 335.0]
+pii = false

@@ -1,0 +1,52 @@
+[meta]
+id = "hi-investor-treasury-cg"
+tax_year = 2026
+jurisdictions = ["us", "hi"]
+provenance = "synthetic"
+source = "hileg.hrs235_51.2026 (f); hileg.hrs235_7.2026 (a)(1); hileg.hrs235_2_4.2026; research/specs/2026/hi/resident.md"
+notes = "Spec Example 4: Single HI resident with $53,619 W-2 ($2,500 wh), $4,000 U.S. Treasury interest (1099-INT Box 3), and $30,000 long-term capital gain. FAGI = $87,619; Line 18 subtracts $4,000 -> HI AGI $83,619; std ded $8,000; exemption $1,144; taxable $74,475. 7.25% Alt CG tax ($44,475 regular + $2,175 CG) = $4,460 (saves $91 vs regular $4,551); balance due = $1,960."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1980-04-10"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.capital_sales.0.proceeds" = "80000.00"
+"us.capital_sales.0.basis" = "50000.00"
+"us.capital_sales.0.term" = "long"
+"us.capital_sales.0.records_complete" = true
+"us.capital_sales.0.wash_sale_reviewed" = true
+"hi.residency" = "full_year_resident"
+"hi.estimated_payments" = "0.00"
+"hi.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "53619.00", "15" = "HI", "16" = "53619.00", "17" = "2500.00" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "0.00", "3" = "4000.00" }
+
+[expected]
+"us.f1040.l2b" = "4000"
+"us.f1040.l7a" = "30000"
+"us.f1040.l11a" = "87619"
+"hi.n11.l7" = "87619"
+"hi.n11.l18" = "4000"
+"hi.n11.l19" = "4000"
+"hi.n11.l20" = "83619"
+"hi.n11.l23" = "8000"
+"hi.n11.l25" = "1144"
+"hi.n11.l26" = "74475"
+"hi.n11.l27a" = "30000"
+"hi.n11.l27" = "4460"
+"hi.n11.l36" = "4460"
+"hi.n11.l37" = "2500"
+"hi.n11.l48" = "1960"
+"hi.summary.agi" = "83619"
+"hi.summary.total_tax" = "4460"
+"hi.summary.refund_or_owed" = "-1960"

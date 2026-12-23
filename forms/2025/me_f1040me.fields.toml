@@ -1,0 +1,363 @@
+form = "f1040me"
+jurisdiction = "me"
+year = 2025
+source = "memrs.f1040me.2025"
+pdf = "research/cache/memrs.f1040me.2025.pdf"
+sequence = "0"
+complete = false
+
+[[fields]]
+id = "id.taxpayer.name.first"
+field = "Form 1040ME Your First Name"
+kind = "text"
+page = 1
+rect = [44.4156, 672.042, 360.907, 690.062]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.middle"
+field = "Form 1040ME Middle Initial"
+kind = "text"
+page = 1
+rect = [374.469, 672.037, 389.156, 690.088]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.last"
+field = "Form 1040ME Last name"
+kind = "text"
+page = 1
+rect = [44.4043, 635.542, 389.17, 653.582]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "Form 1040ME Your social security number"
+kind = "ssn"
+page = 1
+rect = [418.703, 600.032, 575.509, 618.093]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.first"
+field = "Form 1040ME Spouse's first name"
+kind = "text"
+page = 1
+rect = [44.4159, 600.057, 360.886, 618.067]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.middle"
+field = "Form 1040 S M I"
+kind = "text"
+page = 1
+rect = [375.279, 600.044, 389.948, 618.064]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.last"
+field = "Form 1040ME Spouse's last name"
+kind = "text"
+page = 1
+rect = [44.2337, 563.579, 389.498, 581.824]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn"
+field = "Form 1040ME Spouse's social security number"
+kind = "ssn"
+page = 1
+rect = [418.735, 563.557, 575.499, 581.577]
+pii = true
+
+[[fields]]
+id = "id.address.street"
+field = "Form 1040ME Current mailing address"
+kind = "text"
+page = 1
+rect = [44.4163, 527.798, 389.16, 545.808]
+pii = true
+
+[[fields]]
+id = "id.address.city"
+field = "Form 1040ME City or town"
+kind = "text"
+page = 1
+rect = [44.4096, 492.056, 261.099, 510.065]
+pii = true
+
+[[fields]]
+id = "id.address.state"
+field = "Form 1040ME State"
+kind = "text"
+page = 1
+rect = [274.388, 492.037, 303.469, 510.068]
+pii = true
+
+[[fields]]
+id = "id.address.zip"
+field = "Form 1040ME Zip code"
+kind = "text"
+page = 1
+rect = [317.038, 492.045, 389.16, 510.065]
+pii = true
+
+[[fields]]
+id = "me.f1040me.l12a"
+field = "65 or over"
+kind = "checkbox"
+page = 1
+rect = [497.539, 321.643, 511.421, 339.69]
+on_value = "Yes"
+pii = false
+
+[[fields]]
+id = "me.f1040me.l12b"
+field = "Blind"
+kind = "checkbox"
+page = 1
+rect = [498.361, 298.115, 511.424, 316.156]
+on_value = "Yes"
+pii = false
+
+[[fields]]
+id = "me.f1040me.l12c"
+field = "Spouse 65 or over"
+kind = "checkbox"
+page = 1
+rect = [555.172, 321.682, 569.064, 339.723]
+on_value = "Yes"
+pii = false
+
+[[fields]]
+id = "me.f1040me.l12d"
+field = "Spouse blind"
+kind = "checkbox"
+page = 1
+rect = [555.176, 298.115, 569.099, 316.156]
+on_value = "Yes"
+pii = false
+
+[[fields]]
+id = "me.f1040me.l13a"
+field = "1040ME Total qualifying children and dependents"
+kind = "text"
+page = 1
+rect = [541.294, 202.535, 570.389, 219.71]
+pii = false
+
+[[fields]]
+id = "me.f1040me.l14"
+field = "1040ME Federal adjusted gross income"
+kind = "money-dollars"
+page = 1
+rect = [403.122, 168.163, 548.586, 186.19]
+pii = false
+
+[[fields]]
+id = "me.f1040me.l15a"
+field = "1040ME Income modifications additions"
+kind = "money-dollars"
+page = 1
+rect = [403.137, 143.445, 548.589, 161.469]
+pii = false
+
+[[fields]]
+id = "me.f1040me.l15b"
+field = "1040ME Income modifications subtractions"
+kind = "money-dollars"
+page = 1
+rect = [403.117, 118.956, 548.593, 136.997]
+pii = false
+
+[[fields]]
+id = "me.f1040me.l16"
+field = "1040ME Maine adjusted gross income"
+kind = "money-dollars"
+page = 1
+rect = [403.113, 95.769, 548.606, 113.803]
+pii = false
+
+[[fields]]
+id = "me.f1040me.l17"
+field = "1040ME Deduction"
+kind = "money-dollars"
+page = 1
+rect = [403.139, 70.4444, 548.591, 88.4684]
+pii = false
+
+[[fields]]
+id = "me.f1040me.l18"
+field = "1040ME Exemption"
+kind = "money-dollars"
+page = 2
+rect = [401.832, 672.0, 547.199, 690.0]
+pii = false
+
+[[fields]]
+id = "me.f1040me.l19"
+field = "1040ME Taxable income"
+kind = "money-dollars"
+page = 2
+rect = [401.62, 647.382, 547.122, 665.412]
+pii = false
+
+[[fields]]
+id = "me.f1040me.l20"
+field = "1040ME Income tax"
+kind = "money-dollars"
+page = 2
+rect = [401.62, 623.63, 547.173, 641.68]
+pii = false
+
+[[fields]]
+id = "me.f1040me.l20a"
+field = "1040ME Tax credit recapture"
+kind = "money-dollars"
+page = 2
+rect = [401.62, 600.14, 547.173, 618.149]
+pii = false
+
+[[fields]]
+id = "me.f1040me.l21"
+field = "1040ME Total tax"
+kind = "money-dollars"
+page = 2
+rect = [401.62, 576.649, 547.173, 594.678]
+pii = false
+
+[[fields]]
+id = "me.f1040me.l22"
+field = "1040ME Tax credits"
+kind = "money-dollars"
+page = 2
+rect = [401.62, 552.63, 547.173, 570.659]
+pii = false
+
+[[fields]]
+id = "me.f1040me.l23"
+field = "1040ME Nonresident credit"
+kind = "money-dollars"
+page = 2
+rect = [401.62, 527.392, 547.173, 545.411]
+pii = false
+
+[[fields]]
+id = "me.f1040me.l24"
+field = "1040ME Net tax"
+kind = "money-dollars"
+page = 2
+rect = [401.62, 502.819, 547.173, 520.858]
+pii = false
+
+[[fields]]
+id = "me.f1040me.l25a"
+field = "1040ME Tax payments"
+kind = "money-dollars"
+page = 2
+rect = [401.643, 478.078, 547.114, 496.096]
+pii = false
+
+[[fields]]
+id = "me.f1040me.l25b"
+field = "1040ME 2019 estimated payments and 2018 carry forwards, and real estate withholding payments"
+kind = "money-dollars"
+page = 2
+rect = [401.61, 442.556, 547.163, 460.596]
+pii = false
+
+[[fields]]
+id = "me.f1040me.l25c"
+field = "1040ME Refunable tax credit"
+kind = "money-dollars"
+page = 2
+rect = [401.61, 419.088, 547.163, 437.097]
+pii = false
+
+[[fields]]
+id = "me.f1040me.l25d"
+field = "1040ME Property tax fairness credit"
+kind = "money-dollars"
+page = 2
+rect = [401.61, 395.083, 547.163, 413.102]
+pii = false
+
+[[fields]]
+id = "me.f1040me.l25e"
+field = "1040ME Sales tax fairness credit"
+kind = "money-dollars"
+page = 2
+rect = [401.61, 370.948, 547.163, 388.956]
+pii = false
+
+[[fields]]
+id = "me.f1040me.l25f"
+field = "1040ME Total"
+kind = "money-dollars"
+page = 2
+rect = [401.63, 347.197, 547.102, 365.216]
+pii = false
+
+[[fields]]
+id = "me.f1040me.l27"
+field = "1040ME Line 25f minus line 26"
+kind = "money-dollars"
+page = 2
+rect = [401.647, 300.187, 547.119, 318.216]
+pii = false
+
+[[fields]]
+id = "me.f1040me.l28"
+field = "1040ME Income tax overpaid"
+kind = "money-dollars"
+page = 2
+rect = [401.647, 276.193, 547.119, 294.223]
+pii = false
+
+[[fields]]
+id = "me.f1040me.l29"
+field = "1040ME Income tax underpaid"
+kind = "money-dollars"
+page = 2
+rect = [401.647, 252.193, 547.119, 270.202]
+pii = false
+
+[[fields]]
+id = "me.f1040me.l30"
+field = "1040ME Use tax (sales tax)"
+kind = "money-dollars"
+page = 2
+rect = [400.812, 226.198, 546.284, 244.217]
+pii = false
+
+[[fields]]
+id = "me.f1040me.l33"
+field = "Net overpayment"
+kind = "money-dollars"
+page = 2
+rect = [401.647, 130.715, 547.119, 148.734]
+pii = false
+
+[[fields]]
+id = "me.f1040me.l34a"
+field = "1040ME Amount to be credited to 2019 estimated tax"
+kind = "money-dollars"
+page = 2
+rect = [187.899, 97.0928, 281.511, 115.122]
+pii = false
+
+[[fields]]
+id = "me.f1040me.l34b"
+field = "1040ME Refund"
+kind = "money-dollars"
+page = 2
+rect = [401.647, 94.5926, 547.119, 112.612]
+pii = false
+
+[[fields]]
+id = "me.f1040me.l35"
+field = "Total amount due"
+kind = "money-dollars"
+page = 3
+rect = [403.496, 550.656, 547.998, 568.677]
+pii = false

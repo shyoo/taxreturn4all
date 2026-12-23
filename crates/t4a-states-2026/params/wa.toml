@@ -1,0 +1,22 @@
+# Washington State parameters for tax year 2026 (returns filed in 2027).
+#
+# Every group carries `source`: citations into documents registered in
+# research/sources/wa-2026.toml.
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("7" = 7%).
+
+[individual_income_tax]
+source = "WA DOR Income Tax (wa-dor.income-tax.2026)"
+has_individual_income_tax = false
+rate = "0"
+
+[capital_gains_excise]
+source = "RCW 82.87.040 (wa-leg.rcw-82-87-040.2026); RCW 82.87.060 (wa-leg.rcw-82-87-060.2026); WA DOR Do You Owe Capital Gains Tax (wa-dor.capital-gains-owe.2026); WA DOR Capital Gains Tax Overview (wa-dor.capital-gains-tax.2026); WA DOR Capital Gains Tax FAQ (wa-dor.capital-gains-faq.2026)"
+tier1_supported = false
+standard_deduction = "290000"
+charitable_donation_threshold = "290000"
+charitable_donation_max_deduction = "116000"
+qfosb_max_income = "11578000"
+tier1_threshold = "1000000"
+base_rate = "7"
+surtax_rate = "2.90"
+combined_top_rate = "9.90"

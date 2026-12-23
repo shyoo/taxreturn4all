@@ -1,0 +1,43 @@
+form = "d400scha"
+jurisdiction = "nc"
+year = 2025
+source = "nc-dor.d400-scha.2025"
+pdf = "research/cache/nc-dor.d400-scha.2025.pdf"
+sequence = "2"
+complete = false
+
+# ---------------------------------------------------------------------------
+# Page 2 (Schedule A) — North Carolina Itemized Deductions
+# ---------------------------------------------------------------------------
+
+[[fields]]
+id = "id.taxpayer.name.last"
+field = "y_d400_sch_a_wf_lname"
+kind = "text"
+page = 2
+rect = [37.526, 627.439, 157.525, 649.568]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "y_d400_sch_a_wf_ssn"
+kind = "ssn"
+page = 2
+rect = [412.484, 627.963, 553.484, 650.092]
+pii = true
+
+[[fields]]
+id = "nc.d400scha.l5"
+field = "y_d400_sch_a_wf_li5"
+kind = "money-dollars"
+page = 2
+rect = [458.834, 246.93, 575.939, 268.103]
+pii = false
+
+[[fields]]
+id = "nc.d400scha.l10"
+field = "y_d400_sch_a_wf_li10"
+kind = "money-dollars"
+page = 2
+rect = [458.537, 45.587, 575.642, 66.76]
+pii = false

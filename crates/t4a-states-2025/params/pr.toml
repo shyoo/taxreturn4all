@@ -1,0 +1,89 @@
+# Puerto Rico parameters for tax year 2025 (returns filed in 2026).
+#
+# Every group carries `source`: citations into documents registered in
+# research/sources/pr-2025.toml (cache them with `cargo xtask fetch-sources`).
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("33" = 33%).
+# Filing-status keys: single | mfj | mfs | hoh | qss.
+
+[regime]
+source = "pr-hacienda.f482_en.2025 p. 1; pr-hacienda.i482_en.2025 p. 4, 13-14; PR IRC §§ 1010.01(a)(30), 1021.01"
+regime = "territory"
+filing_required = true
+
+[tax_brackets]
+source = "pr-hacienda.i482_en.2025 p. 19 (Part 3 Line 14 Tax Computation Table); pr-hacienda.i482_es.2025 p. 20; PR IRC § 1021.01(a)"
+note = "Normal tax table applies uniformly to all individual filing statuses (Married, Individual Taxpayer, MFS; HOH and QSS map to Individual Taxpayer under Form 482.0 Heading H). Before gradual adjustment (Schedule P) and 92%/95% normal tax factor (Part 3 Line 17)."
+single = [
+    { over = "0", rate = "0" },
+    { over = "9000", rate = "7" },
+    { over = "25000", rate = "14" },
+    { over = "41500", rate = "25" },
+    { over = "61500", rate = "33" },
+]
+mfj = [
+    { over = "0", rate = "0" },
+    { over = "9000", rate = "7" },
+    { over = "25000", rate = "14" },
+    { over = "41500", rate = "25" },
+    { over = "61500", rate = "33" },
+]
+mfs = [
+    { over = "0", rate = "0" },
+    { over = "9000", rate = "7" },
+    { over = "25000", rate = "14" },
+    { over = "41500", rate = "25" },
+    { over = "61500", rate = "33" },
+]
+hoh = [
+    { over = "0", rate = "0" },
+    { over = "9000", rate = "7" },
+    { over = "25000", rate = "14" },
+    { over = "41500", rate = "25" },
+    { over = "61500", rate = "33" },
+]
+qss = [
+    { over = "0", rate = "0" },
+    { over = "9000", rate = "7" },
+    { over = "25000", rate = "14" },
+    { over = "41500", rate = "25" },
+    { over = "61500", rate = "33" },
+]
+
+[gradual_adjustment]
+source = "pr-hacienda.f482_en.2025 Schedule P Individual (p. 52); pr-hacienda.i482_en.2025 p. 20, 84 (Line 15 / Schedule P); PR IRC § 1021.01(b)"
+note = "When Net Taxable Income exceeds $500,000, add min(5% * (NTI - $500,000), $8,895 + 33% * (personal + dependent + veteran exemptions))."
+threshold = "500000"
+excess_rate = "5"
+base_limit = "8895"
+exemption_recapture_rate = "33"
+
+[normal_tax_reduction]
+source = "pr-hacienda.f482_en.2025 Part 3 Line 17; pr-hacienda.i482_en.2025 p. 20 (Line 17); PR IRC § 1021.01(c)"
+note = "Multiply Total Normal Tax (Line 16 = Line 14 + Line 15) by 92% when gross income (Part 1 + Schedule IE Part II non-excluded exempt income) <= $100,000, or by 95% when > $100,000."
+gross_income_threshold = "100000"
+factor_up_to_threshold = "92"
+factor_above_threshold = "95"
+
+[exemptions]
+source = "pr-hacienda.f482_en.2025 Part 2 Lines 7-9; pr-hacienda.i482_en.2025 p. 18; PR IRC § 1033.18"
+note = "Personal exemption: $7,000 Married (MFJ), $3,500 Individual Taxpayer / MFS. Dependents: $2,500 each ($1,250 for joint custody or MFS). Veterans: $1,500 per veteran ($3,000 if MFJ and both veterans)."
+personal_single = "3500"
+personal_mfj = "7000"
+personal_mfs = "3500"
+personal_hoh = "3500"
+personal_qss = "3500"
+dependent_full = "2500"
+dependent_half = "1250"
+veteran_per_person = "1500"
+
+[exempt_income]
+source = "pr-hacienda.f482_en.2025 Schedule IE Individual (pp. 39-40), Schedule FF Individual (p. 34); pr-hacienda.i482_en.2025 pp. 60, 65; PR IRC §§ 1031.01(b)(4), 1031.02(a)(3)"
+note = "Federal old-age/survivors Social Security benefits are 100% excluded (Schedule IE Part I Line 4). U.S./state/territory obligation interest is 100% exempt (Schedule IE Part II Line 2A). PR financial institution deposit interest is exempt up to $100 ($200 MFJ; $100 MFS); foreign/U.S. bank 1099-INT interest in Column G has no $100 exclusion."
+pr_bank_interest_exclusion_single = "100"
+pr_bank_interest_exclusion_mfj = "200"
+pr_bank_interest_exclusion_mfs = "100"
+
+[alternate_basic_tax]
+source = "pr-hacienda.f482_en.2025 Schedule O Individual (p. 51); pr-hacienda.i482_en.2025 pp. 20, 82-83; PR IRC § 1021.02"
+note = "Out-of-scope Tier 1 boundary when net income subject to ABT > $25,000 (wage-only filers on Form 482 Lines 1B/1C are exempt from Schedule O)."
+threshold = "25000"

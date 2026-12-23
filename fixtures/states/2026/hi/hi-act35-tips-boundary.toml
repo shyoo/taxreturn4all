@@ -1,0 +1,30 @@
+[meta]
+id = "hi-act35-tips-boundary"
+tax_year = 2026
+jurisdictions = ["us", "hi"]
+provenance = "synthetic"
+source = "hidotax.ann2026_06.2026 pp.2-3; hileg.hb2329.2026; research/specs/2026/hi/resident.md"
+notes = "Boundary test: Act 35 SLH 2026 conforms to IRC § 224 qualified tips (us.sch1a.l13 > 0), but pending 2026 Form N-11 line placement, non-zero qualified tips emits Unsupported('hi.n11.l18')."
+expected_unsupported = ["hi.n11.l18"]
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1992-07-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.tips.is_eligible" = true
+"us.tips.employee.0.reported" = "2500.00"
+"hi.residency" = "full_year_resident"
+"hi.estimated_payments" = "0.00"
+"hi.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "50000.00", "15" = "HI", "16" = "50000.00", "17" = "2000.00" }
+
+[expected]
+"us.sch1a.l13" = "2500"
+"hi.n11.l7" = "50000"
+"hi.n11.l20" = "50000"

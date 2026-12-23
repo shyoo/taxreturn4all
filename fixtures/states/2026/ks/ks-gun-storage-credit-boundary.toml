@@ -1,0 +1,30 @@
+[meta]
+id = "ks-gun-storage-credit-boundary"
+tax_year = 2026
+jurisdictions = ["us", "ks"]
+provenance = "synthetic"
+source = "ksdor.notice26_06.2026; ksdor.k40.2025 p.2 Line 15; research/specs/2026/ks/resident.md"
+notes = "Boundary test: claiming TY2026-2028 Notice 26-06 Gun & Ammunition Storage Tax Credit on Schedule K (via ks.other_credits_claimed = true) emits Unsupported('ks.k40.l15')."
+expected_unsupported = ["ks.k40.l15"]
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1987-11-12"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ks.residency" = "full_year_resident"
+"ks.estimated_payments" = "0.00"
+"ks.other_state_credit_claimed" = false
+"ks.local_tax_applicable" = false
+"ks.other_credits_claimed" = true
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "50000.00", "15" = "KS", "16" = "50000.00", "17" = "2000.00" }
+
+[expected]
+"ks.k40.l3" = "50000"
+"ks.k40.l15" = "0"
+"ks.summary.agi" = "50000"

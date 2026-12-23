@@ -1,0 +1,63 @@
+# Rhode Island Division of Taxation sources, tax year 2026.
+# Structural form and worksheet references carry forward from ri-2025.toml pending release
+# of the early-2027 filing-season Form RI-1040 / Instructions / Tax Tables PDFs.
+
+[[source]]
+id = "ri-dot.adv-2026-24.2026"
+title = "Advisory ADV 2026-24: Inflation-Adjusted Amounts Set for Tax Year 2027 (Also Posts TY2026 Tables & Retirement Modification Limits)"
+publisher = "RI-DOT"
+url = "https://tax.ri.gov/sites/g/files/xkgbur541/files/2026-11/ADV_2026_24_Inflation_Adjustments.pdf"
+revision = "ADV 2026-24 (2026-11-25)"
+retrieved = "2026-11-26"
+sha256 = "e74477653d07d289029c1c290b91670880b27757ea51bb0cfe7d43c6d4ad7cc7"
+notes = "Official Nov. 25, 2026 advisory confirming TY2026 brackets (3.75% <= $82,050; 4.75% <= $186,450; 5.99% > $186,450), standard deduction ($11,200/$22,400/$16,800), exemption ($5,250), phaseout ($261,000-$290,800, step $7,450), AND establishing TY2026 Social Security & Pension/401(k)/Annuity AGI limits ($110,500 Single/HoH/MFS; $138,100 MFJ/QSS; $50,000 cap) and RI-1040H ranges ($715 max)."
+
+[[source]]
+id = "ri-dot.ri1040es.2026"
+title = "2026 Form RI-1040ES, Rhode Island Resident and Nonresident Estimated Payment Coupons and Worksheets"
+publisher = "RI-DOT"
+url = "https://tax.ri.gov/sites/g/files/xkgbur541/files/2026-01/2026%20RI-1040ES_w.pdf"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "d643f8f49f33b171b40850146b52a89ad48fcd234af5a2a413d58998e98442ce"
+notes = "Official 2026 Tax Rate Schedule ($3,076.88 / $8,035.88 cumulative constants), Deduction Worksheet, and Exemption Worksheet ($261,000 base, $29,800 max excess, $7,450 step, 0.80/0.60/0.40/0.20 factors), plus $250 estimated tax threshold."
+
+[[source]]
+id = "ri-dot.withholding-booklet.2026"
+title = "2026 Rhode Island Income Tax Withholding Tables and Instructions"
+publisher = "RI-DOT"
+url = "https://tax.ri.gov/sites/g/files/xkgbur541/files/2025-12/2026%20Withholding%20Tax%20Booklet.pdf"
+revision = "2026 (2025-12)"
+retrieved = "2026-11-26"
+sha256 = "1e6883fa1a02cc03eaa0be3a62a8e8bf34b2a02ed5246fc8bcc7c54b0bab37c1"
+notes = "Official TY2026 Rhode Island withholding booklet confirming $5,250 annual exemption equivalent and 5.99% supplemental withholding rate."
+
+[[source]]
+id = "ri-dot.legislative-summary.2026"
+title = "Rhode Island Division of Taxation: 2026 Summary of Legislative Changes"
+publisher = "RI-DOT"
+url = "https://tax.ri.gov/sites/g/files/xkgbur541/files/2026-07/2026_summary_of_legislative_changes.pdf"
+revision = "2026-07-22"
+retrieved = "2026-11-26"
+sha256 = "08a71b8a0a5a16beb26c5a1c1bc9836a7b9edce545cc0d7e55d9226df741d210"
+notes = "Official July 22, 2026 legislative summary: permanent IRC § 174A R&E decoupling effective 2026-01-01; high-income 1% surtax, Social Security FRA age repeal, and $330 CTC all take effect 2027-01-01 and do NOT apply to TY2026."
+
+[[source]]
+id = "ri-dot.adv-2026-02.2026"
+title = "Advisory ADV 2026-02: 2026 Tax Changes"
+publisher = "RI-DOT"
+url = "https://tax.ri.gov/sites/g/files/xkgbur541/files/2026-01/ADV_2026_02_Tax-Changes.pdf"
+revision = "ADV 2026-02 (2026-01-14)"
+retrieved = "2026-11-26"
+sha256 = "3d69d6a05bdbcdf811d243159edd68f846ef721006b3994b2c1b1859bf94251c"
+notes = "Official Jan. 14, 2026 advisory noting TY2026 personal income tax inflation adjustments and credit sunsets taking effect Jan. 1, 2026."
+
+[[source]]
+id = "ri-dot.pub-2026-01.2026"
+title = "Publication PUB 2026-01: Rhode Island Guide to Retirement Income (Taxable Social Security and Pension/Annuity Modifications)"
+publisher = "RI-DOT"
+url = "https://tax.ri.gov/sites/g/files/xkgbur541/files/2026-02/PUB_2026-01_Retirement_Income_Guide.pdf"
+revision = "PUB 2026-01 (2026-02)"
+retrieved = "2026-11-26"
+sha256 = "e006d44e5c2b96b42a496d6e2fe099168c95dd1a1f70540d68b9705680c39297"
+notes = "Official Feb. 2026 retirement guide setting out the $50,000 per-spouse pension/401(k)/403(b)/annuity exclusion (Line 5b only, excluding IRAs), Military Service Pension coordination, and the Full Retirement Age table (1959 = 66y 10m; Jan. 1 rule -> born <= 1960-01-01 reaches FRA in 2026)."

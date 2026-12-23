@@ -1,0 +1,52 @@
+[meta]
+id = "oh-investor-treasury-interest"
+tax_year = 2025
+jurisdictions = ["us", "oh"]
+provenance = "synthetic"
+source = "IT 1040 / SD 100 Booklet (2025) pp.17-18, 22, 29; ORC §5747.01(A)(3), §5747.022; research/specs/2025/oh/resident.md"
+notes = "Single full-year Ohio resident with $22,000 W-2 ($500 OH withholding), $4,000 bank interest, $5,000 U.S. Treasury interest (1099-INT box 3), and $3,000 LTCG. Federal AGI = $34,000. Schedule of Adjustments line 26 subtracts $5,000 Treasury interest -> Ohio AGI/MAGI = $29,000 (<= $40,000 -> $2,400 exemption). Taxable nonbusiness income = $26,600 (> $26,050) -> tax = $342 + 2.75% * $550 = $357.125 -> $357. MAGI less exemptions $26,600 < $30,000 -> $20 Exemption Credit; net tax = $337; refund = $163."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1982-11-05"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.capital_sales.0.proceeds" = "13000.00"
+"us.capital_sales.0.basis" = "10000.00"
+"us.capital_sales.0.term" = "long"
+"us.capital_sales.0.records_complete" = true
+"us.capital_sales.0.wash_sale_reviewed" = true
+"oh.residency" = "full_year_resident"
+"oh.estimated_payments" = "0.00"
+"oh.other_state_credit_claimed" = false
+"oh.local_tax_applicable" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "22000.00", "15" = "OH", "16" = "22000.00", "17" = "500.00" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "4000.00", "3" = "5000.00" }
+
+[expected]
+"us.f1040.l11a" = "34000"
+"oh.it1040.l1" = "34000"
+"oh.schadj.l26" = "5000"
+"oh.it1040.l2b" = "5000"
+"oh.it1040.l3" = "29000"
+"oh.it1040.l4" = "2400"
+"oh.it1040.l7" = "26600"
+"oh.it1040.l8a" = "357"
+"oh.schcr.l9" = "20"
+"oh.it1040.l9" = "20"
+"oh.it1040.l10" = "337"
+"oh.it1040.l13" = "337"
+"oh.it1040.l14" = "500"
+"oh.it1040.l26" = "163"
+"oh.summary.agi" = "29000"
+"oh.summary.total_tax" = "337"
+"oh.summary.refund_or_owed" = "163"

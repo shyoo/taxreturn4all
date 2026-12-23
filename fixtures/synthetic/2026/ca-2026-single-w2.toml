@@ -1,0 +1,40 @@
+[meta]
+id = "ca-2026-single-w2"
+tax_year = 2026
+jurisdictions = ["us", "ca"]
+provenance = "synthetic"
+source = "ftb.taxnews-2026-10.2026; ftb.i540es.2026; ftb.p540.2025 pp.12-26"
+notes = "Single $52,000 CA W-2 + qualified renter: FAGI $52,000, 2026 CA std ded $5,900 -> TI $46,100 -> Schedule X tax $1,251 - $158 exemption - $60 renter's credit ($52,000 <= $55,830 limit) = $1,033 CA tax; $1,500 withholding -> $467 refund."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1990-06-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ca.residency" = "full_year_resident"
+"ca.health_coverage.full_year" = true
+"ca.renters.paid_rent_half_year" = true
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "52000.00", "2" = "5000.00", "15" = "CA", "16" = "52000.00", "17" = "1500.00" }
+
+[expected]
+"us.f1040.l11b" = "52000"
+"us.f1040.l12e" = "16100"
+"ca.f540.l13" = "52000"
+"ca.f540.l17" = "52000"
+"ca.f540.l18" = "5900"
+"ca.f540.l19" = "46100"
+"ca.f540.l31" = "1251"
+"ca.f540.l32" = "158"
+"ca.f540.l33" = "1093"
+"ca.f540.l46" = "60"
+"ca.f540.l48" = "1033"
+"ca.f540.l64" = "1033"
+"ca.f540.l71" = "1500"
+"ca.summary.agi" = "52000"
+"ca.summary.total_tax" = "1033"
+"ca.summary.refund_or_owed" = "467"

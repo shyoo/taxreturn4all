@@ -1,0 +1,56 @@
+# Colorado parameters for tax year 2025 (returns filed in 2026).
+#
+# Every group carries `source`: citations into documents registered in
+# research/sources/co-2025.toml.
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("4.4" = 4.4%).
+# Filing-status keys: single | mfj | mfs | hoh | qss.
+
+[tax_rate]
+source = "CO 104 Book (2025) pp.10, 34-35, DR 0104 Line 13 and 2025 Colorado Income Tax Table"
+note = "TY2025 statutory flat rate is 4.4% (reverted from TY2024's temporary 4.25% TABOR reduction). Taxable income <= $50,000 uses the 2025 Tax Table (intervals (0,10], (10,30], (30,50], (50,75], (75,100], then $100 buckets up to $50,000, equal to round(midpoint * 4.4%)); over $50,000 uses taxable_income * 4.4% rounded to nearest dollar."
+flat_rate = "4.4"
+tax_table_limit = "50000"
+
+[flat_tax]
+source = "CO 104 Book (2025) pp.10, 34-35, DR 0104 Line 13 and 2025 Colorado Income Tax Table"
+rate = "4.4"
+over = "0"
+
+[addbacks]
+source = "CO 104 Book (2025) pp.8-9, DR 0104 Lines 2, 3, and 4"
+note = "QBID addback applies above $500k ($1M MFJ) AGI. Federal deduction addback applies above $300k AGI for federal deductions (Form 1040 line 12e) exceeding $12,000 (single/mfs/hoh) or $16,000 (mfj), less state income tax added back on Line 2."
+qbid_agi_threshold = { single = "500000", mfj = "1000000", mfs = "500000", hoh = "500000", qss = "1000000" }
+deduction_addback_agi_threshold = "300000"
+deduction_addback_floor = { single = "12000", mfs = "12000", hoh = "12000", mfj = "16000", qss = "16000" }
+
+[retirement_subtractions]
+source = "CO 104 Book (2025) pp.18-20, DR 0104AD Lines 3-7"
+note = "Social Security: age 65+ 100% exempt; age 55-64 100% exempt if Federal AGI <= $75k (single) / $95k (mfj), else capped at $20,000 per spouse. Pension/Annuity cap ($24,000 age 65+, $20,000 age 55-64) is reduced dollar-for-dollar by the spouse's Social Security subtraction."
+age_55_cutoff_born_before = "1971-01-01"
+age_65_cutoff_born_before = "1961-01-01"
+ss_age_55_64_agi_limit_single = "75000"
+ss_age_55_64_agi_limit_mfj = "95000"
+ss_cap_under_65 = "20000"
+pension_cap_55_64 = "20000"
+pension_cap_65_plus = "24000"
+military_retirement_under_55_cap = "15000"
+
+[other_subtractions]
+source = "CO 104 Book (2025) pp.21-22, DR 0104AD Lines 10-12"
+note = "Non-itemizer charitable subtraction equals eligible charitable contributions minus $500."
+charitable_floor = "500"
+collegeinvest_able_limit_single = "25400"
+collegeinvest_able_limit_mfj = "38100"
+
+[tabor_refund]
+source = "CO DR 0104 (2025) p.6, Line 38; CO 104 Book (2025) p.14"
+note = "Automatic TABOR State Sales Tax Refund for timely full-year CO residents born before 2007-01-01 (or under 18 with tax liability or W-2 CO withholding)."
+born_before = "2007-01-01"
+tiers = [
+    { magi_up_to = "52000", single = "19", joint = "38" },
+    { magi_up_to = "105000", single = "25", joint = "50" },
+    { magi_up_to = "168000", single = "29", joint = "58" },
+    { magi_up_to = "233000", single = "35", joint = "70" },
+    { magi_up_to = "299000", single = "37", joint = "74" },
+    { single = "59", joint = "118" },
+]

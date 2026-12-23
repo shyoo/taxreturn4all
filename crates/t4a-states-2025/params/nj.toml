@@ -1,0 +1,129 @@
+# New Jersey parameters for tax year 2025 (returns filed in 2026).
+#
+# Every group carries `source`: citations into documents registered in
+# research/sources/nj-2025.toml (cache them with `cargo xtask fetch-sources`).
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("5.525" = 5.525%).
+# Filing-status keys: single | mfj | mfs | hoh | qss.
+
+[tax_brackets]
+source = "NJ-1040 Instructions (2025) p.63, Table A (Single / MFS) and Table B (MFJ / HOH / QSS)"
+note = "Incremental marginal rate brackets (N.J.S.A. 54A:2-1). Taxable income (Line 42) under $100,000 uses the $50-bin Tax Table (p.54); $100,000 or more uses the Tax Rate Schedules (p.63). Note: NJ-1040I p.63 prints -$1,154.50 instead of -$1,155.00 in Table B $70,000-$80,000; the Tax Table at $79,950-$80,000 ($1,644) follows exact cumulative brackets."
+single = [
+    { over = "0", rate = "1.4" },
+    { over = "20000", rate = "1.75" },
+    { over = "35000", rate = "3.5" },
+    { over = "40000", rate = "5.525" },
+    { over = "75000", rate = "6.37" },
+    { over = "500000", rate = "8.97" },
+    { over = "1000000", rate = "10.75" },
+]
+mfs = [
+    { over = "0", rate = "1.4" },
+    { over = "20000", rate = "1.75" },
+    { over = "35000", rate = "3.5" },
+    { over = "40000", rate = "5.525" },
+    { over = "75000", rate = "6.37" },
+    { over = "500000", rate = "8.97" },
+    { over = "1000000", rate = "10.75" },
+]
+mfj = [
+    { over = "0", rate = "1.4" },
+    { over = "20000", rate = "1.75" },
+    { over = "50000", rate = "2.45" },
+    { over = "70000", rate = "3.5" },
+    { over = "80000", rate = "5.525" },
+    { over = "150000", rate = "6.37" },
+    { over = "500000", rate = "8.97" },
+    { over = "1000000", rate = "10.75" },
+]
+hoh = [
+    { over = "0", rate = "1.4" },
+    { over = "20000", rate = "1.75" },
+    { over = "50000", rate = "2.45" },
+    { over = "70000", rate = "3.5" },
+    { over = "80000", rate = "5.525" },
+    { over = "150000", rate = "6.37" },
+    { over = "500000", rate = "8.97" },
+    { over = "1000000", rate = "10.75" },
+]
+qss = [
+    { over = "0", rate = "1.4" },
+    { over = "20000", rate = "1.75" },
+    { over = "50000", rate = "2.45" },
+    { over = "70000", rate = "3.5" },
+    { over = "80000", rate = "5.525" },
+    { over = "150000", rate = "6.37" },
+    { over = "500000", rate = "8.97" },
+    { over = "1000000", rate = "10.75" },
+]
+
+[tax_table]
+source = "NJ-1040 Instructions (2025) pp.31, 54-62, Line 43 and 2025 New Jersey Tax Table"
+use_table_below = "100000"
+bin_size = "50"
+
+[filing_threshold]
+source = "NJ-1040 Instructions (2025) p.3, Do You Have to File a New Jersey Income Tax Return?; p.20, Line 29"
+single = "10000"
+mfs = "10000"
+mfj = "20000"
+hoh = "20000"
+qss = "20000"
+
+[exemptions]
+source = "Form NJ-1040 (2025) p.1, Lines 6-13; NJ-1040 Instructions (2025) pp.6-7"
+regular = "1000"
+senior_65_plus = "1000"
+blind_or_disabled = "1000"
+veteran = "6000"
+dependent_child = "1500"
+other_dependent = "1500"
+dependent_college = "1000"
+
+[medical_deduction]
+source = "NJ-1040 Instructions (2025) p.23, Line 31 and Worksheet F"
+agi_floor_rate = "2"
+
+[property_tax]
+source = "NJ-1040 Instructions (2025) pp.25-30, Lines 40a, 41, 56, Worksheet G, Worksheet H"
+tenant_rent_rate = "18"
+max_deduction_default = "15000"
+max_deduction_mfs_same_home = "7500"
+credit_amount_default = "50"
+credit_amount_mfs_same_home = "25"
+
+[pension_exclusion]
+source = "NJ-1040 Instructions (2025) pp.20-21, Lines 28a-28b and Worksheet D"
+min_age = 62
+income_cliff = "150000"
+tier1_max_income = "100000"
+tier2_max_income = "125000"
+tier3_max_income = "150000"
+tier1_cap = { single = "75000", mfj = "100000", mfs = "50000", hoh = "75000", qss = "75000" }
+tier2_rate = { single = "37.5", mfj = "50", mfs = "25", hoh = "37.5", qss = "37.5" }
+tier3_rate = { single = "18.75", mfj = "25", mfs = "12.5", hoh = "18.75", qss = "18.75" }
+other_retirement_earned_income_limit = "3000"
+special_exclusion_mfj_hoh_qss = "6000"
+special_exclusion_single_mfs = "3000"
+
+[nj_eitc]
+source = "NJ-1040 Instructions (2025) p.42, Line 58 (Tier 1 Unsupported boundary)"
+tier1_supported = false
+federal_eic_rate = "40"
+childless_age_18_plus_amount = "260"
+
+[nj_child_tax_credit]
+source = "NJ-1040 Instructions (2025) p.44, Line 65 (Tier 1 Unsupported boundary)"
+tier1_supported = false
+max_taxable_income = "80000"
+max_child_age_dec31 = 5
+tier1_income = "30000"
+tier1_amount = "1000"
+tier2_income = "40000"
+tier2_amount = "800"
+tier3_income = "50000"
+tier3_amount = "600"
+tier4_income = "60000"
+tier4_amount = "400"
+tier5_income = "80000"
+tier5_amount = "200"

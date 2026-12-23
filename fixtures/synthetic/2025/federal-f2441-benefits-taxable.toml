@@ -1,0 +1,44 @@
+[meta]
+id = "federal-f2441-benefits-taxable"
+tax_year = 2025
+jurisdictions = ["us"]
+provenance = "synthetic"
+source = "Form 2441 (2025) Part III; i2441 (2025) pp.4-6; IRC § 129"
+notes = "Single taxpayer with W-2 box 1 wages 75,000, including 2,000 of the 7,000 box 10 benefits. i2441 (2025) p.5 Line 12 excludes benefits already in wages: line 12 = 5,000; qualified expenses 7,000 and earned income allow line 25 = 5,000; line 26 = 0. No double tax: 1040 line 1z and AGI remain 75,000. The 5,000 exclusion consumes the 3,000 credit limit, so no care credit."
+
+[facts]
+"us.dcare.qualifying_persons_confirmed" = true
+"us.dcare.providers_eligible_confirmed" = true
+"us.dcare.work_related_confirmed" = true
+"us.taxpayer.dcare.benefits_in_box1" = "2000.00"
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1990-05-20"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.actc.opt_out" = true
+"us.dcare.qualifying_persons_count" = 1
+"us.dcare.expenses_paid_2025" = "7000.00"
+"us.dcare.expenses_incurred_2025" = "7000.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "75000.00", "10" = "7000.00" }
+
+[expected]
+"us.f2441.l12" = "5000"
+"us.f2441.l15" = "5000"
+"us.f2441.l21" = "5000"
+"us.f2441.l25" = "5000"
+"us.f2441.l26" = "0"
+"us.f2441.l27" = "3000"
+"us.f2441.l28" = "5000"
+"us.f2441.l29" = "0"
+"us.f2441.l31" = "0"
+"us.f2441.l3" = "0"
+"us.f2441.l11" = "0"
+"us.f1040.l1e" = "0"
+"us.f1040.l1z" = "75000"
+"us.f1040.l11a" = "75000"
+"us.sch3.l2" = "0"

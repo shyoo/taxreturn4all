@@ -1,0 +1,65 @@
+# Tennessee Legislature sources, tax year 2025.
+# Hall Income Tax (T.C.A. Title 67, Chapter 2) repealed effective January 1, 2021; Tenn. Const. art. II, § 28 prohibits payroll/earned personal income taxes.
+# Note: www.tn.gov reset connections and revenue.support.tn.gov / publications.tnsosfiles.com returned HTTP 403 to automated requests; official TN-Legislature (capitol.tn.gov) records are pinned below.
+
+[[source]]
+id = "tn-leg.sjr1-108.2014"
+title = "108th Tennessee General Assembly, Senate Joint Resolution 1 (SJR0001) — Constitutional Prohibition on Payroll or Earned Personal Income Tax"
+publisher = "TN-Legislature"
+url = "https://www.capitol.tn.gov/Bills/108/Bill/SJR0001.pdf"
+revision = "2014"
+retrieved = "2026-11-21"
+sha256 = "4f56a25b4b2bf85a32c0de7241fd3552b07cb186da04e8fed21c11fbfafcec9d"
+notes = "Proposed and voter-approved Amendment 3 to Tenn. Const. art. II, § 28 prohibiting state or local taxes upon or measured by payroll or earned personal income."
+
+[[source]]
+id = "tn-leg.sjr1-108-info.2014"
+title = "108th Tennessee General Assembly, SJR0001 Bill Information and Action History"
+publisher = "TN-Legislature"
+url = "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=SJR0001&ga=108"
+revision = "2014"
+retrieved = "2026-11-21"
+sha256 = "4e00ceeba80af540c613e2927c045bf1e9bafa57e611283c00418df1e2674389"
+format = "html"
+notes = "Official bill summary and legislative history for SJR0001."
+
+[[source]]
+id = "tn-leg.sb47-109.2016"
+title = "109th Tennessee General Assembly, Senate Bill 47 (Public Chapter 1064) — Hall Income Tax Reduction"
+publisher = "TN-Legislature"
+url = "https://www.capitol.tn.gov/Bills/109/Bill/SB0047.pdf"
+revision = "2016"
+retrieved = "2026-11-21"
+sha256 = "61a2b74d489739d543c71e94ca1c688a8eb172c7be87e139587e6fd64bc052ba"
+notes = "2016 legislation initiating Hall Income Tax (T.C.A. § 67-2-102) rate reduction."
+
+[[source]]
+id = "tn-leg.hb534-110-info.2017"
+title = "110th Tennessee General Assembly, HB0534 (Public Chapter 181, IMPROVE Act) Bill Information"
+publisher = "TN-Legislature"
+url = "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=HB0534&ga=110"
+revision = "2017"
+retrieved = "2026-11-21"
+sha256 = "ad7e2e907ea3019be96f1a1ed6fc7a709eac90a79c4e5135175a1aef04209b43"
+format = "html"
+notes = "Official bill summary and enactment history for HB0534 / Public Chapter 181 (IMPROVE Act)."
+
+[[source]]
+id = "tn-leg.hb534-110-sa0402.2017"
+title = "110th Tennessee General Assembly, Senate Amendment SA0402 to SB1221/HB0534 (IMPROVE Act)"
+publisher = "TN-Legislature"
+url = "https://www.capitol.tn.gov/Bills/110/Amend/SA0402.pdf"
+revision = "2017"
+retrieved = "2026-11-21"
+sha256 = "108576448ea5d056108e415ee7a137e853e0c3c256947a23a034dc126a64b789"
+notes = "Adopted amendment amending T.C.A. § 67-2-102 to phase down and eliminate the Hall Income Tax effective January 1, 2021."
+
+[[source]]
+id = "tn-leg.hb534-110-fm1477.2017"
+title = "110th Tennessee General Assembly, Fiscal Memorandum FM1477 for Public Chapter 181 (SA0461)"
+publisher = "TN-Legislature"
+url = "https://www.capitol.tn.gov/Bills/110/Fiscal/FM1477.pdf"
+revision = "2017"
+retrieved = "2026-11-21"
+sha256 = "249364b6da1d7c0582af0bffd612ce040853ebeee224e729c9f9e9c353d79709"
+notes = "Official legislative fiscal memorandum detailing the Hall Income Tax rate phase-out (5% in 2016 to 0% for tax years beginning on or after Jan. 1, 2021)."

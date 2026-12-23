@@ -1,0 +1,13 @@
+# Alaska parameters for tax year 2026 (returns filed in 2027).
+#
+# Citations refer to documents registered in research/sources/ak-2026.toml.
+
+state_code = "ak"
+display_name = "Alaska"
+tax_year = 2026
+tax_regime = "no_income_tax"
+individual_income_tax = false
+source = "AS 43.20.012(a)(1); AS 43.20.010 [Repealed 1975]; AS 43.20.011(a)-(d), (f) [Repealed 1980]; AK DOR Spring 2026 Revenue Forecast Press Release (26-003, 2026-03-13)"
+source_ids = ["ak-dor.spring-forecast.2026", "ak-leg.as43-20.2026"]
+primary_form = ""
+note = "Alaska levies no individual income tax; individuals and fiduciaries are excluded from AS 43.20 under AS 43.20.012(a)(1)-(2)."

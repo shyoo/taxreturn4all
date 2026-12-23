@@ -1,0 +1,55 @@
+[meta]
+id = "ia-part-year-resident-ia126-ia130"
+tax_year = 2026
+jurisdictions = ["us", "ia"]
+provenance = "synthetic"
+source = "ia-leg.code-422-5.2026; ia-dor.ia126.2025; ia-dor.ia130.2025; ia-dor.ia1040-instructions.2025; research/specs/2026/ia/phase2.md"
+notes = "Worked Example 4: Single part-year IA resident with $60,000 MO W-2 ($30k while IA resident, $30k while MO resident; $2,000 MO tax paid) and $20,000 IA-resident interest income (FAGI = $80,000). FTI = $63,900; tax = $2,428 less $40 = $2,388. IA 126: $50,000 / $80,000 = 0.625000 -> credit pct 0.375000 -> credit $896 -> balance $1,492. IA 130: l16 = $50,000, l13 = $30,000 -> l17 = 0.600000 -> limit $895; l25 = 30k/60k = 0.500000 -> l26 = $1,000 -> credit $895 -> total tax $597."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1987-09-12"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ia.residency" = "part_year_resident"
+"ia.local_tax_applicable" = false
+"ia.ia126.ia_wages" = "30000.00"
+"ia.ia126.ia_other_income" = "20000.00"
+"ia.other_state_credit_claimed" = true
+"ia.ostc.other_state" = "MO"
+"ia.ostc.qualifying_income" = "30000.00"
+"ia.ostc.other_state_total_income" = "60000.00"
+"ia.ostc.tax_paid" = "2000.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "15" = "MO", "16" = "60000.00", "17" = "2000.00" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "20000.00" }
+
+[expected]
+"us.f1040.l11b" = "80000"
+"ia.ia1040.l2" = "63900"
+"ia.ia1040.l5" = "2428"
+"ia.ia1040.l12" = "2388"
+"ia.ia126.l13" = "50000"
+"ia.ia126.l27" = "50000"
+"ia.ia126.l28" = "80000"
+"ia.ia126.l34" = "896"
+"ia.ia1040.l13" = "896"
+"ia.ia1040.l14" = "1492"
+"ia.ia130.l13" = "30000"
+"ia.ia130.l16" = "50000"
+"ia.ia130.l19" = "895"
+"ia.ia130.l24" = "60000"
+"ia.ia130.l26" = "1000"
+"ia.ia130.l27" = "895"
+"ia.ia1040.l15" = "895"
+"ia.ia1040.l16" = "597"
+"ia.summary.total_tax" = "597"
+"ia.summary.refund_or_owed" = "-597"

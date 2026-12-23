@@ -1,0 +1,27 @@
+[meta]
+id = "fl-single-w2"
+tax_year = 2025
+jurisdictions = ["us", "fl"]
+provenance = "synthetic"
+source = "Fla. Const. art. VII, s. 5(a); Florida DOR GT-800025 (R. 08/25) p. 3; research/specs/2025/fl/resident.md"
+notes = "Single full-year Florida resident with one FL W-2 ($68,000 wages, $0 FL withholding). Florida levies no personal income tax; fl.summary.total_tax = 0 and fl.summary.refund_or_owed = 0."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1987-03-18"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"fl.residency" = "full_year_resident"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "68000.00", "2" = "7200.00", "15" = "FL", "16" = "68000.00", "17" = "0.00" }
+
+[expected]
+"us.f1040.l11a" = "68000"
+"us.f1040.l11b" = "68000"
+"fl.summary.agi" = "68000"
+"fl.summary.total_tax" = "0"
+"fl.summary.refund_or_owed" = "0"

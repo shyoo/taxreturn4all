@@ -1,0 +1,42 @@
+# New Jersey Division of Taxation sources, tax year 2026.
+
+[[source]]
+id = "nj-dot.nj1040es.2026"
+title = "Form NJ-1040-ES, New Jersey Gross Income Tax Declaration of Estimated Tax (2026)"
+publisher = "NJ-DOT"
+url = "https://www.nj.gov/treasury/taxation/pdf/current/1040es.pdf"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "11c7ac0317eb692bf821301a14f204615e12108db2e0fad124ba19c714ed4d75"
+notes = "Official 2026 Form NJ-1040-ES estimated tax payment vouchers."
+
+[[source]]
+id = "nj-dot.nj1040esi.2026"
+title = "2026 Form NJ-1040-ES Instructions and Tax Rate Tables"
+publisher = "NJ-DOT"
+url = "https://www.nj.gov/treasury/taxation/pdf/current/1040esi.pdf"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "1244bf4fdc04530fe9eae6702012fa7f3d1fc0397d7493e2d719bece508ab7fc"
+notes = "Official 2026 NJ-1040-ES instructions confirming Table A/B tax rate schedules (1.4%-10.75%), $10,000/$20,000 filing thresholds, $1,000/$1,500/$6,000 exemptions, $150,000 retirement exclusion income limit, >2% medical deduction, and Property Tax Deduction/Credit."
+
+[[source]]
+id = "nj-dot.njit35.2026"
+title = "New Jersey Division of Taxation — Property Tax Deduction/Credit"
+publisher = "NJ-DOT"
+url = "https://www.nj.gov/treasury/taxation/njit35.shtml"
+format = "html"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "dcb259cc77783893640d44f29ef1780527728ee2498cc4ccb4d0e006352231cb"
+notes = "Official NJ Division of Taxation guidance confirming $15,000 maximum property tax deduction ($7,500 MFS same home) and 18% of rent paid."
+
+[[source]]
+id = "nj-dot.njwt.2026"
+title = "New Jersey Income Tax Withholding Instructions (NJ-WT)"
+publisher = "NJ-DOT"
+url = "https://www.nj.gov/treasury/taxation/pdf/current/njwt.pdf"
+revision = "2025-09"
+retrieved = "2026-11-26"
+sha256 = "0fbd45b2c7e9f5d8858ed4008c1436739e7a3ba655a823516ca4be8041cf01e9"
+notes = "Current official NJ Division of Taxation employer withholding guide (PA/NJ reciprocal agreement, W-2 box 16 wages, withholding tables)."

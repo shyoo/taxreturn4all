@@ -1,0 +1,415 @@
+form = "nd1"
+jurisdiction = "nd"
+year = 2025
+source = "nd-stc.nd1.2025"
+pdf = "research/cache/nd-stc.nd1.2025.pdf"
+sequence = "0"
+complete = false
+
+# ---------------------------------------------------------------------------
+# Page 1 — Identity, Address & Taxable Income
+# ---------------------------------------------------------------------------
+
+[[fields]]
+id = "id.taxpayer.name.first"
+field = "First Name MI"
+kind = "text"
+page = 1
+rect = [30.613, 637.668, 188.613, 652.668]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.last"
+field = "Last Name"
+kind = "text"
+page = 1
+rect = [193.625, 637.886, 357.625, 652.886]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "SSN"
+kind = "ssn"
+page = 1
+rect = [461.294, 637.732, 580.294, 651.732]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.first"
+field = "Spouse Name, MI"
+kind = "text"
+page = 1
+rect = [30.613, 612.51, 188.613, 627.51]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.last"
+field = "Spouse Last Name"
+kind = "text"
+page = 1
+rect = [193.459, 612.581, 357.459, 627.581]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn"
+field = "Spouse SSN"
+kind = "ssn"
+page = 1
+rect = [461.294, 612.297, 580.294, 626.297]
+pii = true
+
+[[fields]]
+id = "id.address.street"
+field = "Address"
+kind = "text"
+page = 1
+rect = [30.7221, 588.448, 293.245, 602.448]
+pii = true
+
+[[fields]]
+id = "id.address.apartment"
+field = "Apt"
+kind = "text"
+page = 1
+rect = [297.716, 588.668, 353.849, 602.668]
+pii = true
+
+[[fields]]
+id = "id.address.city"
+field = "City"
+kind = "text"
+page = 1
+rect = [30.7221, 563.137, 255.784, 577.137]
+pii = true
+
+[[fields]]
+id = "id.address.state"
+field = "State"
+kind = "text"
+page = 1
+rect = [259.581, 563.082, 293.581, 577.082]
+pii = true
+
+[[fields]]
+id = "id.address.zip"
+field = "Zip code"
+kind = "text"
+page = 1
+rect = [297.498, 563.082, 356.498, 577.082]
+pii = true
+
+[[fields]]
+id = "nd.nd1.l1a"
+field = "SX 1a"
+kind = "money-dollars"
+page = 1
+rect = [478.295, 462.744, 577.295, 476.744]
+pii = false
+
+[[fields]]
+id = "nd.nd1.l1b"
+field = "SS 1b"
+kind = "money-dollars"
+page = 1
+rect = [478.295, 435.551, 577.295, 449.551]
+pii = false
+
+[[fields]]
+id = "nd.nd1.l2"
+field = "NK 2"
+kind = "money-dollars"
+page = 1
+rect = [350.105, 400.214, 449.105, 414.214]
+pii = false
+
+[[fields]]
+id = "nd.nd1.l3"
+field = "AV 3"
+kind = "money-dollars"
+page = 1
+rect = [350.105, 383.258, 449.105, 397.258]
+pii = false
+
+[[fields]]
+id = "nd.nd1.l4a"
+field = "Line 4a"
+kind = "money-dollars"
+page = 1
+rect = [478.295, 366.97, 577.295, 380.97]
+pii = false
+
+[[fields]]
+id = "nd.nd1.l4b"
+field = "Line 4b"
+kind = "money-dollars"
+page = 1
+rect = [478.295, 348.39, 577.295, 362.39]
+pii = false
+
+[[fields]]
+id = "nd.nd1.l5"
+field = "SN 5"
+kind = "money-dollars"
+page = 1
+rect = [350.105, 311.948, 449.105, 325.948]
+pii = false
+
+[[fields]]
+id = "nd.nd1.l6"
+field = "NC 6"
+kind = "money-dollars"
+page = 1
+rect = [350.105, 286.726, 449.105, 300.726]
+pii = false
+
+[[fields]]
+id = "nd.nd1.l7"
+field = "S4 7"
+kind = "money-dollars"
+page = 1
+rect = [350.105, 269.179, 449.105, 283.179]
+pii = false
+
+[[fields]]
+id = "nd.nd1.l8"
+field = "SS 8"
+kind = "money-dollars"
+page = 1
+rect = [350.105, 249.59, 449.105, 263.59]
+pii = false
+
+[[fields]]
+id = "nd.nd1.l9"
+field = "AW 9"
+kind = "money-dollars"
+page = 1
+rect = [350.105, 225.332, 449.105, 239.332]
+pii = false
+
+[[fields]]
+id = "nd.nd1.l10"
+field = "AX 10"
+kind = "money-dollars"
+page = 1
+rect = [350.105, 202.153, 449.105, 216.153]
+pii = false
+
+[[fields]]
+id = "nd.nd1.l11"
+field = "NJ 11"
+kind = "money-dollars"
+page = 1
+rect = [350.105, 185.572, 449.105, 199.572]
+pii = false
+
+[[fields]]
+id = "nd.nd1.l12"
+field = "AA 12"
+kind = "money-dollars"
+page = 1
+rect = [350.105, 165.928, 449.105, 179.928]
+pii = false
+
+[[fields]]
+id = "nd.nd1.l13"
+field = "AO 13"
+kind = "money-dollars"
+page = 1
+rect = [350.105, 149.357, 449.105, 163.357]
+pii = false
+
+[[fields]]
+id = "nd.nd1.l14"
+field = "AQ 14"
+kind = "money-dollars"
+page = 1
+rect = [350.105, 129.798, 449.105, 143.798]
+pii = false
+
+[[fields]]
+id = "nd.nd1.l15"
+field = "AR 15"
+kind = "money-dollars"
+page = 1
+rect = [350.105, 111.183, 449.105, 125.183]
+pii = false
+
+[[fields]]
+id = "nd.nd1.l16"
+field = "AB 16"
+kind = "money-dollars"
+page = 1
+rect = [350.105, 93.5086, 449.105, 107.509]
+pii = false
+
+[[fields]]
+id = "nd.nd1.l17"
+field = "Line 17"
+kind = "money-dollars"
+page = 1
+rect = [478.295, 75.9394, 577.295, 89.9394]
+pii = false
+
+[[fields]]
+id = "nd.nd1.l18"
+field = "ND 18"
+kind = "money-dollars"
+page = 1
+rect = [478.295, 49.2011, 577.295, 63.2011]
+pii = false
+
+# ---------------------------------------------------------------------------
+# Page 2 — Tax, Credits, Payments, Refund & Balance Due
+# ---------------------------------------------------------------------------
+
+[[fields]]
+id = "nd.nd1.l19"
+field = "Line 19"
+kind = "money-dollars"
+page = 2
+rect = [480.62, 705.315, 579.62, 719.315]
+pii = false
+
+[[fields]]
+id = "nd.nd1.l20"
+field = "SB 20"
+kind = "money-dollars"
+page = 2
+rect = [480.62, 662.821, 579.62, 676.821]
+pii = false
+
+[[fields]]
+id = "nd.nd1.l21"
+field = "SD 21"
+kind = "money-dollars"
+page = 2
+rect = [350.748, 621.061, 449.748, 635.061]
+pii = false
+
+[[fields]]
+id = "nd.nd1.l22"
+field = "AC 22"
+kind = "money-dollars"
+page = 2
+rect = [350.15, 602.265, 449.15, 616.265]
+pii = false
+
+[[fields]]
+id = "nd.nd1.l23"
+field = "AE 23"
+kind = "money-dollars"
+page = 2
+rect = [349.552, 584.027, 448.552, 598.027]
+pii = false
+
+[[fields]]
+id = "nd.nd1.l24"
+field = "Line 24"
+kind = "money-dollars"
+page = 2
+rect = [480.62, 565.143, 579.62, 579.143]
+pii = false
+
+[[fields]]
+id = "nd.nd1.l25"
+field = "SE 25"
+kind = "money-dollars"
+page = 2
+rect = [480.62, 546.712, 579.62, 560.712]
+pii = false
+
+[[fields]]
+id = "nd.nd1.l26"
+field = "SF 26"
+kind = "money-dollars"
+page = 2
+rect = [347.458, 508.559, 446.458, 522.559]
+pii = false
+
+[[fields]]
+id = "nd.nd1.l27"
+field = "S& 27"
+kind = "money-dollars"
+page = 2
+rect = [347.159, 483.19, 446.159, 497.19]
+pii = false
+
+[[fields]]
+id = "nd.nd1.l28"
+field = "AJ 28"
+kind = "money-dollars"
+page = 2
+rect = [480.62, 467.186, 579.62, 481.186]
+pii = false
+
+[[fields]]
+id = "nd.nd1.l29"
+field = "SG 29"
+kind = "money-dollars"
+page = 2
+rect = [480.62, 429.054, 579.62, 443.054]
+pii = false
+
+[[fields]]
+id = "nd.nd1.l30"
+field = "SQ 30"
+kind = "money-dollars"
+page = 2
+rect = [480.62, 413.619, 579.62, 427.619]
+pii = false
+
+[[fields]]
+id = "nd.nd1.l31"
+field = "31"
+kind = "money-dollars"
+page = 2
+rect = [480.62, 378.866, 579.62, 392.866]
+pii = false
+
+[[fields]]
+id = "nd.nd1.l32"
+field = "SR 32"
+kind = "money-dollars"
+page = 2
+rect = [480.62, 360.792, 579.62, 374.792]
+pii = false
+
+[[fields]]
+id = "nd.nd1.l33"
+field = "SZ 33"
+kind = "money-dollars"
+page = 2
+rect = [480.62, 289.951, 579.62, 303.951]
+pii = false
+
+[[fields]]
+id = "nd.nd1.l34"
+field = "34"
+kind = "money-dollars"
+page = 2
+rect = [480.62, 271.159, 579.62, 285.159]
+pii = false
+
+[[fields]]
+id = "nd.nd1.l35"
+field = "35"
+kind = "money-dollars"
+page = 2
+rect = [480.62, 237.248, 579.62, 251.248]
+pii = false
+
+[[fields]]
+id = "nd.nd1.l36"
+field = "Line 36"
+kind = "money-dollars"
+page = 2
+rect = [480.62, 213.035, 579.62, 227.035]
+pii = false
+
+[[fields]]
+id = "nd.nd1.l37"
+field = "SO 27"
+kind = "money-dollars"
+page = 2
+rect = [346.297, 196.556, 445.297, 210.556]
+pii = false

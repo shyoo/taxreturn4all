@@ -1,0 +1,47 @@
+[meta]
+id = "ia-resident-ostc-ne"
+tax_year = 2026
+jurisdictions = ["us", "ia"]
+provenance = "synthetic"
+source = "ia-leg.code-422-5.2026; ia-dor.ia130.2025; ia-dor.ia1040-instructions.2025; research/specs/2026/ia/phase2.md"
+notes = "Worked Example 5: Single full-year IA resident with $60,000 IA W-2 ($1,800 IA wh) and $40,000 NE W-2 ($2,500 NE tax paid). FAGI = $100,000; std ded $16,100 -> FTI $83,900; 3.8% tax = $3,188 less $40 personal credit = $3,148. IA 130 Line 17 = 0.400000 -> limit $1,259 vs $2,500 paid -> IA 130 credit $1,259 -> total tax $1,889; owed $89."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1988-06-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ia.residency" = "full_year_resident"
+"ia.local_tax_applicable" = false
+"ia.other_state_credit_claimed" = true
+"ia.ostc.other_state" = "NE"
+"ia.ostc.qualifying_income" = "40000.00"
+"ia.ostc.tax_paid" = "2500.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "15" = "IA", "16" = "60000.00", "17" = "1800.00" }
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "40000.00", "15" = "NE", "16" = "40000.00", "17" = "2500.00" }
+
+[expected]
+"us.f1040.l11b" = "100000"
+"ia.ia1040.l2" = "83900"
+"ia.ia1040.l5" = "3188"
+"ia.ia1040.l12" = "3148"
+"ia.ia1040.l13" = "0"
+"ia.ia1040.l14" = "3148"
+"ia.ia130.l13" = "40000"
+"ia.ia130.l16" = "100000"
+"ia.ia130.l19" = "1259"
+"ia.ia130.l22" = "2500"
+"ia.ia130.l23" = "1259"
+"ia.ia1040.l15" = "1259"
+"ia.ia1040.l16" = "1889"
+"ia.summary.total_tax" = "1889"
+"ia.summary.refund_or_owed" = "-89"

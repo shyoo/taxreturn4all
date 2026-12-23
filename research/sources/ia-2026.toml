@@ -1,0 +1,78 @@
+# Iowa individual income tax sources, tax year 2026.
+
+[[source]]
+id = "ia-leg.code-422-5.2026"
+title = "Iowa Code 2026 § 422.5 — Tax imposed — exclusions — alternative computation"
+publisher = "IA-Legislature"
+url = "https://www.legis.iowa.gov/docs/code/2026/422.5.pdf"
+format = "pdf"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "171f7909ffeed08dae5103ba749e57ebab66a28b2899117a8e84c44787641ad2"
+notes = "Enacted Iowa Code § 422.5(1)(a) 3.8% flat individual income tax rate, § 422.5(2)-(3) low-income exemption thresholds ($9,000/$13,500/$24,000/$32,000) and 4.3% alternate tax, and § 422.5(11) matching federal filing status."
+
+[[source]]
+id = "ia-leg.code-422-7.2026"
+title = "Iowa Code 2026 § 422.7 — 'Net income' — how computed"
+publisher = "IA-Legislature"
+url = "https://www.legis.iowa.gov/docs/code/2026/422.7.pdf"
+format = "pdf"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "c8d486b02447cb45c6ea7ebb0d1692a8776f34742c3d86a7e5737e25253f1185"
+notes = "Enacted Iowa Code § 422.7 starting from federal taxable income (IRC § 63), with U.S. securities subtraction (1), non-Iowa municipal/foreign bond interest addition (2), Social Security exclusion (8), retirement income exclusion for age 55+/disabled/surviving spouse (19), and military retirement exclusion (20)."
+
+[[source]]
+id = "ia-leg.code-422-12.2026"
+title = "Iowa Code 2026 § 422.12 — Deductions from computed tax"
+publisher = "IA-Legislature"
+url = "https://www.legis.iowa.gov/docs/code/2026/422.12.pdf"
+format = "pdf"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "4a10aaeae1b1150e076e77582ad38421242a4e0fcca4585c0c7d7c2066e139aa"
+notes = "Enacted Iowa Code § 422.12 personal exemption credits ($40 single/MFS/QSS, $80 MFJ/HOH), dependent credit ($40 each), and age 65+ / blind credits ($20 each)."
+
+[[source]]
+id = "ia-dor.wh-formula.2026"
+title = "2026 Iowa Individual Income Tax Withholding Formula"
+publisher = "IA-DOR"
+url = "https://revenue.iowa.gov/media/53/download?inline"
+format = "pdf"
+revision = "2026 (eff. 2026-01-01)"
+retrieved = "2026-11-26"
+sha256 = "690911fa64266dffe9b21eac207220c18762dd4d02a4ca4807eb8ff02c8ca0e2"
+notes = "Official IA DOR withholding formula confirming the 3.80% flat individual income tax rate and $40/$80/$20 exemption credits for 2026."
+
+[[source]]
+id = "ia-dor.ia1040es.2026"
+title = "2026 IA 1040ES — Individual Estimated Income Tax Payment Vouchers and Worksheet"
+publisher = "IA-DOR"
+url = "https://revenue.iowa.gov/media/2725/download?inline"
+format = "pdf"
+revision = "2026 (rev. 08/29/2025)"
+retrieved = "2026-11-26"
+sha256 = "c2bd976c0c9e76a7539dffc629d6fa2e10fa383f1d7ce3aabb2420d5e315d825"
+notes = "Official 2026 IA 1040ES estimated tax worksheet computing 2026 tax as 3.8% (.038) of Iowa taxable income (FTI plus net Iowa modifications) minus exemption credits."
+
+[[source]]
+id = "ia-dor.iaw4.2026"
+title = "2026 IA W-4 — Employee Withholding Allowance Certificate and Centralized Employee Registry"
+publisher = "IA-DOR"
+url = "https://revenue.iowa.gov/media/4324/download?inline"
+format = "pdf"
+revision = "2026 (44-019)"
+retrieved = "2026-11-26"
+sha256 = "150af032ba92e625bc70d8f504f58e0011aa4e5c496b33db06fbf74ad79e86c2"
+notes = "Official 2026 IA W-4 confirming rolling conformity to 2026 federal standard deduction amounts ($16,100 Single/MFS, $24,150 HOH, $32,200 MFJ/QSS)."
+
+[[source]]
+id = "ia-dor.obbba-withholding.2026"
+title = "Impact of One, Big, Beautiful Bill Act on Employee Withholding (IA DOR Guidance)"
+publisher = "IA-DOR"
+url = "https://revenue.iowa.gov/taxes/tax-guidance/withholding-tax/impact-one-big-beautiful-bill-act-employee-withholding"
+format = "html"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "af16e07ac96d63f2e1a64acdcaa967b4ab123d8e55a46979e604316de47abc9f"
+notes = "Official IA DOR guidance confirming rolling IRC conformity to P.L. 119-21 deductions (tips, overtime, car loan interest, enhanced senior deduction) via the federal taxable income starting point."

@@ -1,0 +1,16 @@
+# Dedicated Form 8283 (Section A & Section B) parameters for TY2025.
+# Kept separate from params.toml / itemized-params.toml to avoid shared file edits.
+
+[thresholds]
+source = "irs.f8283.2025 pp.1-2; irs.i8283.2025 pp.1-12; irs.p526.2025 pp.11-16, 19-34"
+acknowledgment = "250"
+form8283 = "500"
+appraisal = "5000"
+art_appraisal_attach = "20000"
+general_appraisal_attach = "500000"
+historic_easement_fee_threshold = "10000"
+earliest_appraisal_days_before = 60
+max_section_a_rows = 5
+max_section_b_rows = 4
+long_term_holding_months = 12
+vin_length = 17

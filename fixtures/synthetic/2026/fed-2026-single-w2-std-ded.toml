@@ -1,0 +1,26 @@
+[meta]
+id = "fed-2026-single-w2-std-ded"
+tax_year = 2026
+jurisdictions = ["us"]
+provenance = "synthetic"
+source = "irs.rp-25-32.2025 §§ 4.01, 4.14; irs.p505.2026, pp. 31, 35"
+notes = "Single $60,000 W-2: $16,100 standard deduction -> $43,900 taxable income -> 10% * $12,400 + 12% * ($43,900 - $12,400) = $5,020 tax; $7,500 withholding -> $2,480 refund."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1992-04-12"
+"us.taxpayer.ssn_valid_for_employment" = true
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "2" = "7500.00" }
+
+[expected]
+"us.std_deduction.total" = "16100"
+"us.f1040.l12e" = "16100"
+"us.f1040.l15" = "43900"
+"us.f1040.l16" = "5020"
+"us.f1040.l24" = "5020"
+"us.f1040.l35a" = "2480"

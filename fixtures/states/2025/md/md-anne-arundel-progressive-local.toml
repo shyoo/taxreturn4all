@@ -1,0 +1,36 @@
+[meta]
+id = "md-anne-arundel-progressive-local"
+tax_year = 2025
+jurisdictions = ["us", "md"]
+provenance = "synthetic"
+source = "md-comptroller.resident_booklet.2025 pp. ii, 4, 17, 33, 44; md-comptroller.tax_alert_brfa.2025 pp. 1-2"
+notes = "Single Maryland full-year resident in Anne Arundel County (progressive local brackets: 2.70% up to $50,000, 2.94% middle bracket for TY2025 up to $400,000) with $120,000 W-2 ($8,000 MD withheld). Exemption phased down to $1,600 (FAGI $120,000 in ($100k, $125k]), taxable net income $115,050, Schedule I state tax $5,450, Anne Arundel Worksheet 19D local tax $1,350 + 2.94% * $65,050 = $3,262.47 -> $3,262, total tax $8,712, balance due $712."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1987-09-12"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"md.residency" = "full_year_resident"
+"md.local_tax_applicable" = true
+"md.county" = "anne_arundel"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "120000.00", "15" = "MD", "16" = "120000.00", "17" = "8000.00" }
+
+[expected]
+"us.f1040.l11a" = "120000"
+"md.f502.l16" = "120000"
+"md.f502.l17" = "3350"
+"md.f502.l19" = "1600"
+"md.f502.l20" = "115050"
+"md.f502.l21" = "5450"
+"md.f502.l28" = "3262"
+"md.f502.l34" = "8712"
+"md.f502.l47" = "712"
+"md.summary.agi" = "120000"
+"md.summary.total_tax" = "8712"
+"md.summary.refund_or_owed" = "-712"

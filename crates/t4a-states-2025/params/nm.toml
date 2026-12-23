@@ -1,0 +1,173 @@
+# New Mexico parameters for tax year 2025 (returns filed in 2026).
+#
+# Every group carries `source` citing documents registered in
+# `research/sources/nm-2025.toml` (cache them with `cargo xtask fetch-sources`).
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("4.9" = 4.9%).
+# Filing-status keys: single | mfj | mfs | hoh | qss.
+
+[tax_brackets]
+source = "NMSA 1978 § 7-2-7 as amended by 2024 HB 252 § 5 (nm-leg.hb252.2024 pp.16-18); nm-trd.pit-trt.2025 p.T-7"
+note = "TY2025 HB 252 six-bracket rate schedule (1.5%, 3.2%, 4.3%, 4.7%, 4.9%, 5.9%). Qualifying surviving spouse uses the MFJ/HoH schedule."
+single = [
+    { over = "0", rate = "1.5" },
+    { over = "5500", rate = "3.2" },
+    { over = "16500", rate = "4.3" },
+    { over = "33500", rate = "4.7" },
+    { over = "66500", rate = "4.9" },
+    { over = "210000", rate = "5.9" },
+]
+mfj = [
+    { over = "0", rate = "1.5" },
+    { over = "8000", rate = "3.2" },
+    { over = "25000", rate = "4.3" },
+    { over = "50000", rate = "4.7" },
+    { over = "100000", rate = "4.9" },
+    { over = "315000", rate = "5.9" },
+]
+mfs = [
+    { over = "0", rate = "1.5" },
+    { over = "4000", rate = "3.2" },
+    { over = "12500", rate = "4.3" },
+    { over = "25000", rate = "4.7" },
+    { over = "50000", rate = "4.9" },
+    { over = "157500", rate = "5.9" },
+]
+hoh = [
+    { over = "0", rate = "1.5" },
+    { over = "8000", rate = "3.2" },
+    { over = "25000", rate = "4.3" },
+    { over = "50000", rate = "4.7" },
+    { over = "100000", rate = "4.9" },
+    { over = "315000", rate = "5.9" },
+]
+qss = [
+    { over = "0", rate = "1.5" },
+    { over = "8000", rate = "3.2" },
+    { over = "25000", rate = "4.3" },
+    { over = "50000", rate = "4.7" },
+    { over = "100000", rate = "4.9" },
+    { over = "315000", rate = "5.9" },
+]
+
+[deduction_for_certain_dependents]
+source = "nm-trd.pit1.2025 p.1 Line 13; nm-trd.pit1-ins.2025 p.PIT-1-25 Line 13 Worksheet"
+note = "$4,000 deduction per qualified dependent beyond the first dependent (max(0, total_dependents - 1)) for MFJ or HoH filers who are not dependents of another."
+per_additional_dependent = "4000"
+
+[low_middle_income_exemption]
+source = "nm-trd.pit1.2025 p.1 Line 14; nm-trd.pit1-ins.2025 pp.PIT-1-25 to PIT-1-26 Worksheet"
+note = "Up to $2,500 per federal exemption (PIT-1 Line 5), phased out above AGI threshold and zero above agi_limit."
+max_per_exemption = "2500"
+single = { phaseout_start = "20000", phaseout_rate = "15", agi_limit = "36667" }
+mfj = { phaseout_start = "30000", phaseout_rate = "10", agi_limit = "55000" }
+mfs = { phaseout_start = "15000", phaseout_rate = "20", agi_limit = "27500" }
+hoh = { phaseout_start = "30000", phaseout_rate = "10", agi_limit = "55000" }
+qss = { phaseout_start = "30000", phaseout_rate = "10", agi_limit = "55000" }
+
+[age_65_or_blind_exemption]
+source = "nm-trd.pit-adj.2025 Line 13; nm-trd.pit-adj-ins.2025 pp.ADJ-4 to ADJ-5 Table 1"
+note = "Up to $8,000 per qualifying taxpayer/joint spouse age 65+ or blind (one exemption per person), stepped down by $1,000 per AGI bracket."
+max_per_person = "8000"
+single = [
+    { up_to = "18000", amount = "8000" },
+    { up_to = "19500", amount = "7000" },
+    { up_to = "21000", amount = "6000" },
+    { up_to = "22500", amount = "5000" },
+    { up_to = "24000", amount = "4000" },
+    { up_to = "25500", amount = "3000" },
+    { up_to = "27000", amount = "2000" },
+    { up_to = "28500", amount = "1000" },
+]
+mfj = [
+    { up_to = "30000", amount = "8000" },
+    { up_to = "33000", amount = "7000" },
+    { up_to = "36000", amount = "6000" },
+    { up_to = "39000", amount = "5000" },
+    { up_to = "42000", amount = "4000" },
+    { up_to = "45000", amount = "3000" },
+    { up_to = "48000", amount = "2000" },
+    { up_to = "51000", amount = "1000" },
+]
+mfs = [
+    { up_to = "15000", amount = "8000" },
+    { up_to = "16500", amount = "7000" },
+    { up_to = "18000", amount = "6000" },
+    { up_to = "19500", amount = "5000" },
+    { up_to = "21000", amount = "4000" },
+    { up_to = "22500", amount = "3000" },
+    { up_to = "24000", amount = "2000" },
+    { up_to = "25500", amount = "1000" },
+]
+hoh = [
+    { up_to = "30000", amount = "8000" },
+    { up_to = "33000", amount = "7000" },
+    { up_to = "36000", amount = "6000" },
+    { up_to = "39000", amount = "5000" },
+    { up_to = "42000", amount = "4000" },
+    { up_to = "45000", amount = "3000" },
+    { up_to = "48000", amount = "2000" },
+    { up_to = "51000", amount = "1000" },
+]
+qss = [
+    { up_to = "30000", amount = "8000" },
+    { up_to = "33000", amount = "7000" },
+    { up_to = "36000", amount = "6000" },
+    { up_to = "39000", amount = "5000" },
+    { up_to = "42000", amount = "4000" },
+    { up_to = "45000", amount = "3000" },
+    { up_to = "48000", amount = "2000" },
+    { up_to = "51000", amount = "1000" },
+]
+
+[medical_care_exemption]
+source = "nm-trd.pit-adj.2025 Line 18; nm-trd.pit-adj-ins.2025 pp.ADJ-5 to ADJ-6; nm-trd.pit-rc.2025 Line 23; nm-trd.pit-rc-ins.2025 p.RC-10"
+note = "Persons 65+ with $28,000+ unreimbursed medical care expenses qualify for $3,000 exemption (PIT-ADJ Line 18) and $2,800 refundable credit ($1,400 MFS) on PIT-RC Line 23."
+min_age = 65
+expense_threshold = "28000"
+exemption_amount = "3000"
+refundable_credit = "2800"
+refundable_credit_mfs = "1400"
+
+[capital_gains_deduction]
+source = "nm-trd.pit-adj.2025 Line 16; nm-trd.pit-adj-ins.2025 p.ADJ-5; NMSA 1978 § 7-2-34 as amended by 2024 HB 252 § 8 (nm-leg.hb252.2024 pp.29-30)"
+note = "Greater of 100% of net capital gains up to $2,500 ($1,250 MFS) or 40% of up to $1,000,000 ($500,000 MFS) of net capital gain from sale of a NM-apportioned business."
+general_cap = "2500"
+general_cap_mfs = "1250"
+business_sale_rate = "40"
+business_sale_cap = "1000000"
+business_sale_cap_mfs = "500000"
+
+[social_security_exemption]
+source = "nm-trd.pit-adj.2025 Line 25; nm-trd.pit-adj-ins.2025 p.ADJ-7 Table 2; 2022 HB 163 § 7 (nm-leg.hb163.2022 p.17)"
+note = "100% of federally taxable Social Security benefits (IRC § 86) exempt when federal AGI <= threshold; $0 if AGI exceeds threshold."
+single = "100000"
+mfs = "75000"
+mfj = "150000"
+hoh = "150000"
+qss = "150000"
+
+[child_tax_credit]
+source = "nm-trd.pit-rc.2025 Line 25; nm-trd.pit-rc-ins.2025 pp.RC-10 to RC-11 Table 4; 2022 HB 163 § 5"
+note = "Refundable Child Income Tax Credit per qualifying child (CPI-indexed for TY2025). MFS claims half of the joint amount."
+tiers = [
+    { up_to = "25000", amount = "637" },
+    { up_to = "50000", amount = "424" },
+    { up_to = "75000", amount = "212" },
+    { up_to = "100000", amount = "106" },
+    { up_to = "200000", amount = "79" },
+    { up_to = "350000", amount = "53" },
+]
+over_350000 = "26"
+
+[working_families_tax_credit]
+source = "nm-trd.pit1.2025 p.2 Lines 25-25b; nm-trd.pit1-ins.2025 p.PIT-1-29"
+note = "Refundable credit equal to 25% of federal EITC (or NM Expansion EIC), rounded to nearest dollar."
+rate = "25"
+
+[other_adjustments]
+source = "nm-trd.pit-adj-ins.2025 pp.ADJ-6 to ADJ-8; nm-trd.pit1-ins.2025 p.PIT-1-33"
+armed_forces_retirement_max_per_retiree = "30000"
+organ_donation_max = "10000"
+organ_donation_max_mfs = "5000"
+teacher_school_supplies_max = "1000"
+min_automatic_refund = "1.01"

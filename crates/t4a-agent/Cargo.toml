@@ -1,0 +1,36 @@
+[package]
+name = "t4a-agent"
+version = "0.1.0"
+description = "Bring-Your-Own-AI intake staging, privacy pseudonymizer, encrypted agent settings, providers, and MCP server"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+t4a-graph = { path = "../t4a-graph" }
+t4a-model = { path = "../t4a-model" }
+t4a-money = { path = "../t4a-money" }
+t4a-session = { path = "../t4a-session" }
+t4a-import = { path = "../t4a-import" }
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+regex.workspace = true
+base64 = "0.23.1"
+sha2 = "0.10.9"
+ureq = { version = "3.5.0", default-features = false, features = ["rustls", "gzip"] }
+
+[dev-dependencies]
+lopdf = { version = "0.38", default-features = false }
+t4a-extract = { path = "../t4a-extract" }
+t4a-fed-2025 = { path = "../t4a-fed-2025" }
+t4a-fed-2026 = { path = "../t4a-fed-2026" }
+tempfile = "3"
+toml.workspace = true
+
+[lints]
+workspace = true
+
+[lib]
+doctest = false

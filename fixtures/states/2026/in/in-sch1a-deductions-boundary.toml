@@ -1,0 +1,29 @@
+[meta]
+id = "in-sch1a-deductions-boundary"
+tax_year = 2026
+jurisdictions = ["us", "in"]
+provenance = "synthetic"
+source = "in-dor.ib128.2026; IC 6-3-2-31..33; research/specs/2026/in/resident.md"
+notes = "Boundary check: TY2026-only Indiana deductions for IRC § 163(h)(4) vehicle loan interest (us.sch1a.l30 > 0) trigger Unsupported('in.sch1a_deductions_2026') pending 2026 Schedule 2."
+expected_unsupported = ["in.sch1a_deductions_2026"]
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1985-06-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.car_loan.is_eligible" = true
+"us.car_loan.interest_paid" = "1200.00"
+"in.residency" = "full_year_resident"
+"in.local_tax_applicable" = false
+"in.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "65000.00", "15" = "IN", "16" = "65000.00", "17" = "1900.00" }
+
+[expected]
+"us.sch1a.l30" = "1200"
+"in.it40.l1" = "65000"

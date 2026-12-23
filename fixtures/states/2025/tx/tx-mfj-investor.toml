@@ -1,0 +1,39 @@
+[meta]
+id = "tx-mfj-investor"
+tax_year = 2025
+jurisdictions = ["us", "tx"]
+provenance = "synthetic"
+source = "Tex. Const. art. VIII, §§ 24-a, 24-b (tx-leg.txconst.2025, pp. 163-164); tx-comptroller.taxes.2025"
+notes = "MFJ Texas residents with $180,000 wages, $12,000 qualified dividends, and $150,000 long-term capital gain (AGI $342,000). Texas prohibits both individual income tax (§ 24-a) and individual capital gains tax (§ 24-b); tx.summary.total_tax = 0."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1978-08-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.dob" = "1980-02-20"
+"us.spouse.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"tx.residency" = "full_year_resident"
+"us.capital_sales.0.proceeds" = "250000.00"
+"us.capital_sales.0.basis" = "100000.00"
+"us.capital_sales.0.term" = "long"
+"us.capital_sales.0.records_complete" = true
+"us.capital_sales.0.wash_sale_reviewed" = true
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "180000.00", "15" = "TX", "16" = "180000.00", "17" = "0.00" }
+
+[[documents]]
+kind = "1099-div"
+owner = "taxpayer"
+boxes = { "1a" = "12000.00", "1b" = "12000.00" }
+
+[expected]
+"us.schd.l15" = "150000"
+"us.f1040.l11a" = "342000"
+"tx.summary.agi" = "342000"
+"tx.summary.total_tax" = "0"
+"tx.summary.refund_or_owed" = "0"

@@ -1,0 +1,29 @@
+[meta]
+id = "parity-2025-p01-single-w2"
+tax_year = 2025
+jurisdictions = ["us", "ca"]
+provenance = "synthetic"
+source = "Synthetic parity scenario; each computed line cites the engine's registered sources"
+notes = "Single filer, age 35, California resident all year, no dependents. One job (W-2) and a bank account (1099-INT). Standard deduction on both returns. Pays rent, but income is too high for the California renter credit. No other income, credits or payments."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1990-03-12"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ca.residency" = "full_year_resident"
+"ca.health_coverage.full_year" = true
+"ca.use_tax.method" = "none"
+"ca.ftb3514.opt_out" = true
+"ca.renters.paid_rent_half_year" = true
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "72000.00", "2" = "8100.00", "3" = "72000.00", "4" = "4464.00", "5" = "72000.00", "6" = "1044.00", "15" = "CA", "16" = "72000.00", "17" = "3150.00" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "640.00" }

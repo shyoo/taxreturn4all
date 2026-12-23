@@ -1,0 +1,575 @@
+form = "sche"
+jurisdiction = "us"
+year = 2025
+source = "irs.f1040se.2025"
+pdf = "forms/official/2025/f1040se.pdf"
+sequence = "13"
+complete = false
+
+[[fields]]
+id = "id.taxpayer.name"
+field = "topmostSubform[0].Page1[0].f1_1[0]"
+kind = "text"
+page = 1
+rect = [36.0, 683.968, 452.85, 697.969]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "topmostSubform[0].Page1[0].f1_2[0]"
+kind = "ssn"
+page = 1
+rect = [453.6, 683.968, 576.0, 697.969]
+pii = true
+
+[[fields]]
+id = "us.rental.property.0.l3"
+field = "topmostSubform[0].Page1[0].Table_Income[0].Line3[0].f1_16[0]"
+kind = "money-dollars"
+page = 1
+rect = [316.8, 437.969, 402.45, 449.968]
+pii = false
+
+[[fields]]
+id = "us.rental.property.1.l3"
+field = "topmostSubform[0].Page1[0].Table_Income[0].Line3[0].f1_17[0]"
+kind = "money-dollars"
+page = 1
+rect = [403.2, 437.969, 488.85, 449.968]
+pii = false
+
+[[fields]]
+id = "us.rental.property.2.l3"
+field = "topmostSubform[0].Page1[0].Table_Income[0].Line3[0].f1_18[0]"
+kind = "money-dollars"
+page = 1
+rect = [489.6, 437.969, 576.0, 449.968]
+pii = false
+
+[[fields]]
+id = "us.rental.property.0.l4"
+field = "topmostSubform[0].Page1[0].Table_Income[0].Line4[0].f1_19[0]"
+kind = "money-dollars"
+page = 1
+rect = [316.8, 425.97, 402.45, 437.969]
+pii = false
+
+[[fields]]
+id = "us.rental.property.1.l4"
+field = "topmostSubform[0].Page1[0].Table_Income[0].Line4[0].f1_20[0]"
+kind = "money-dollars"
+page = 1
+rect = [403.2, 425.97, 488.85, 437.969]
+pii = false
+
+[[fields]]
+id = "us.rental.property.2.l4"
+field = "topmostSubform[0].Page1[0].Table_Income[0].Line4[0].f1_21[0]"
+kind = "money-dollars"
+page = 1
+rect = [489.6, 425.97, 576.0, 437.969]
+pii = false
+
+[[fields]]
+id = "us.rental.property.0.l5"
+field = "topmostSubform[0].Page1[0].Table_Expenses[0].Line5[0].f1_22[0]"
+kind = "money-dollars"
+page = 1
+rect = [316.8, 401.969, 402.45, 413.968]
+pii = false
+
+[[fields]]
+id = "us.rental.property.1.l5"
+field = "topmostSubform[0].Page1[0].Table_Expenses[0].Line5[0].f1_23[0]"
+kind = "money-dollars"
+page = 1
+rect = [403.2, 401.969, 488.85, 413.968]
+pii = false
+
+[[fields]]
+id = "us.rental.property.2.l5"
+field = "topmostSubform[0].Page1[0].Table_Expenses[0].Line5[0].f1_24[0]"
+kind = "money-dollars"
+page = 1
+rect = [489.6, 401.969, 576.0, 413.968]
+pii = false
+
+[[fields]]
+id = "us.rental.property.0.l6"
+field = "topmostSubform[0].Page1[0].Table_Expenses[0].Line6[0].f1_25[0]"
+kind = "money-dollars"
+page = 1
+rect = [316.8, 389.97, 402.45, 401.969]
+pii = false
+
+[[fields]]
+id = "us.rental.property.1.l6"
+field = "topmostSubform[0].Page1[0].Table_Expenses[0].Line6[0].f1_26[0]"
+kind = "money-dollars"
+page = 1
+rect = [403.2, 389.97, 488.85, 401.969]
+pii = false
+
+[[fields]]
+id = "us.rental.property.2.l6"
+field = "topmostSubform[0].Page1[0].Table_Expenses[0].Line6[0].f1_27[0]"
+kind = "money-dollars"
+page = 1
+rect = [489.6, 389.97, 576.0, 401.969]
+pii = false
+
+[[fields]]
+id = "us.rental.property.0.l7"
+field = "topmostSubform[0].Page1[0].Table_Expenses[0].Line7[0].f1_28[0]"
+kind = "money-dollars"
+page = 1
+rect = [316.8, 377.971, 402.45, 389.97]
+pii = false
+
+[[fields]]
+id = "us.rental.property.1.l7"
+field = "topmostSubform[0].Page1[0].Table_Expenses[0].Line7[0].f1_29[0]"
+kind = "money-dollars"
+page = 1
+rect = [403.2, 377.971, 488.85, 389.97]
+pii = false
+
+[[fields]]
+id = "us.rental.property.2.l7"
+field = "topmostSubform[0].Page1[0].Table_Expenses[0].Line7[0].f1_30[0]"
+kind = "money-dollars"
+page = 1
+rect = [489.6, 377.971, 576.0, 389.97]
+pii = false
+
+[[fields]]
+id = "us.rental.property.0.l8"
+field = "topmostSubform[0].Page1[0].Table_Expenses[0].Line8[0].f1_31[0]"
+kind = "money-dollars"
+page = 1
+rect = [316.8, 365.972, 402.45, 377.971]
+pii = false
+
+[[fields]]
+id = "us.rental.property.1.l8"
+field = "topmostSubform[0].Page1[0].Table_Expenses[0].Line8[0].f1_32[0]"
+kind = "money-dollars"
+page = 1
+rect = [403.2, 365.972, 488.85, 377.971]
+pii = false
+
+[[fields]]
+id = "us.rental.property.2.l8"
+field = "topmostSubform[0].Page1[0].Table_Expenses[0].Line8[0].f1_33[0]"
+kind = "money-dollars"
+page = 1
+rect = [489.6, 365.972, 576.0, 377.971]
+pii = false
+
+[[fields]]
+id = "us.rental.property.0.l9"
+field = "topmostSubform[0].Page1[0].Table_Expenses[0].Line9[0].f1_34[0]"
+kind = "money-dollars"
+page = 1
+rect = [316.8, 353.973, 402.45, 365.972]
+pii = false
+
+[[fields]]
+id = "us.rental.property.1.l9"
+field = "topmostSubform[0].Page1[0].Table_Expenses[0].Line9[0].f1_35[0]"
+kind = "money-dollars"
+page = 1
+rect = [403.2, 353.973, 488.85, 365.972]
+pii = false
+
+[[fields]]
+id = "us.rental.property.2.l9"
+field = "topmostSubform[0].Page1[0].Table_Expenses[0].Line9[0].f1_36[0]"
+kind = "money-dollars"
+page = 1
+rect = [489.6, 353.973, 576.0, 365.972]
+pii = false
+
+[[fields]]
+id = "us.rental.property.0.l10"
+field = "topmostSubform[0].Page1[0].Table_Expenses[0].Line10[0].f1_37[0]"
+kind = "money-dollars"
+page = 1
+rect = [316.8, 341.974, 402.45, 353.973]
+pii = false
+
+[[fields]]
+id = "us.rental.property.1.l10"
+field = "topmostSubform[0].Page1[0].Table_Expenses[0].Line10[0].f1_38[0]"
+kind = "money-dollars"
+page = 1
+rect = [403.2, 341.974, 488.85, 353.973]
+pii = false
+
+[[fields]]
+id = "us.rental.property.2.l10"
+field = "topmostSubform[0].Page1[0].Table_Expenses[0].Line10[0].f1_39[0]"
+kind = "money-dollars"
+page = 1
+rect = [489.6, 341.974, 576.0, 353.973]
+pii = false
+
+[[fields]]
+id = "us.rental.property.0.l11"
+field = "topmostSubform[0].Page1[0].Table_Expenses[0].Line11[0].f1_40[0]"
+kind = "money-dollars"
+page = 1
+rect = [316.8, 329.975, 402.45, 341.974]
+pii = false
+
+[[fields]]
+id = "us.rental.property.1.l11"
+field = "topmostSubform[0].Page1[0].Table_Expenses[0].Line11[0].f1_41[0]"
+kind = "money-dollars"
+page = 1
+rect = [403.2, 329.975, 488.85, 341.974]
+pii = false
+
+[[fields]]
+id = "us.rental.property.2.l11"
+field = "topmostSubform[0].Page1[0].Table_Expenses[0].Line11[0].f1_42[0]"
+kind = "money-dollars"
+page = 1
+rect = [489.6, 329.975, 576.0, 341.974]
+pii = false
+
+[[fields]]
+id = "us.rental.property.0.l12"
+field = "topmostSubform[0].Page1[0].Table_Expenses[0].Line12[0].f1_43[0]"
+kind = "money-dollars"
+page = 1
+rect = [316.8, 317.976, 402.45, 329.975]
+pii = false
+
+[[fields]]
+id = "us.rental.property.1.l12"
+field = "topmostSubform[0].Page1[0].Table_Expenses[0].Line12[0].f1_44[0]"
+kind = "money-dollars"
+page = 1
+rect = [403.2, 317.976, 488.85, 329.975]
+pii = false
+
+[[fields]]
+id = "us.rental.property.2.l12"
+field = "topmostSubform[0].Page1[0].Table_Expenses[0].Line12[0].f1_45[0]"
+kind = "money-dollars"
+page = 1
+rect = [489.6, 317.976, 576.0, 329.975]
+pii = false
+
+[[fields]]
+id = "us.rental.property.0.l13"
+field = "topmostSubform[0].Page1[0].Table_Expenses[0].Line13[0].f1_46[0]"
+kind = "money-dollars"
+page = 1
+rect = [316.8, 305.977, 402.45, 317.976]
+pii = false
+
+[[fields]]
+id = "us.rental.property.1.l13"
+field = "topmostSubform[0].Page1[0].Table_Expenses[0].Line13[0].f1_47[0]"
+kind = "money-dollars"
+page = 1
+rect = [403.2, 305.977, 488.85, 317.976]
+pii = false
+
+[[fields]]
+id = "us.rental.property.2.l13"
+field = "topmostSubform[0].Page1[0].Table_Expenses[0].Line13[0].f1_48[0]"
+kind = "money-dollars"
+page = 1
+rect = [489.6, 305.977, 576.0, 317.976]
+pii = false
+
+[[fields]]
+id = "us.rental.property.0.l14"
+field = "topmostSubform[0].Page1[0].Table_Expenses[0].Line14[0].f1_49[0]"
+kind = "money-dollars"
+page = 1
+rect = [316.8, 293.978, 402.45, 305.977]
+pii = false
+
+[[fields]]
+id = "us.rental.property.1.l14"
+field = "topmostSubform[0].Page1[0].Table_Expenses[0].Line14[0].f1_50[0]"
+kind = "money-dollars"
+page = 1
+rect = [403.2, 293.978, 488.85, 305.977]
+pii = false
+
+[[fields]]
+id = "us.rental.property.2.l14"
+field = "topmostSubform[0].Page1[0].Table_Expenses[0].Line14[0].f1_51[0]"
+kind = "money-dollars"
+page = 1
+rect = [489.6, 293.978, 576.0, 305.977]
+pii = false
+
+[[fields]]
+id = "us.rental.property.0.l15"
+field = "topmostSubform[0].Page1[0].Table_Expenses[0].Line15[0].f1_52[0]"
+kind = "money-dollars"
+page = 1
+rect = [316.8, 281.979, 402.45, 293.978]
+pii = false
+
+[[fields]]
+id = "us.rental.property.1.l15"
+field = "topmostSubform[0].Page1[0].Table_Expenses[0].Line15[0].f1_53[0]"
+kind = "money-dollars"
+page = 1
+rect = [403.2, 281.979, 488.85, 293.978]
+pii = false
+
+[[fields]]
+id = "us.rental.property.2.l15"
+field = "topmostSubform[0].Page1[0].Table_Expenses[0].Line15[0].f1_54[0]"
+kind = "money-dollars"
+page = 1
+rect = [489.6, 281.979, 576.0, 293.978]
+pii = false
+
+[[fields]]
+id = "us.rental.property.0.l16"
+field = "topmostSubform[0].Page1[0].Table_Expenses[0].Line16[0].f1_55[0]"
+kind = "money-dollars"
+page = 1
+rect = [316.8, 269.98, 402.45, 281.979]
+pii = false
+
+[[fields]]
+id = "us.rental.property.1.l16"
+field = "topmostSubform[0].Page1[0].Table_Expenses[0].Line16[0].f1_56[0]"
+kind = "money-dollars"
+page = 1
+rect = [403.2, 269.98, 488.85, 281.979]
+pii = false
+
+[[fields]]
+id = "us.rental.property.2.l16"
+field = "topmostSubform[0].Page1[0].Table_Expenses[0].Line16[0].f1_57[0]"
+kind = "money-dollars"
+page = 1
+rect = [489.6, 269.98, 576.0, 281.979]
+pii = false
+
+[[fields]]
+id = "us.rental.property.0.l17"
+field = "topmostSubform[0].Page1[0].Table_Expenses[0].Line17[0].f1_58[0]"
+kind = "money-dollars"
+page = 1
+rect = [316.8, 257.981, 402.45, 269.98]
+pii = false
+
+[[fields]]
+id = "us.rental.property.1.l17"
+field = "topmostSubform[0].Page1[0].Table_Expenses[0].Line17[0].f1_59[0]"
+kind = "money-dollars"
+page = 1
+rect = [403.2, 257.981, 488.85, 269.98]
+pii = false
+
+[[fields]]
+id = "us.rental.property.2.l17"
+field = "topmostSubform[0].Page1[0].Table_Expenses[0].Line17[0].f1_60[0]"
+kind = "money-dollars"
+page = 1
+rect = [489.6, 257.981, 576.0, 269.98]
+pii = false
+
+[[fields]]
+id = "us.rental.property.0.l18"
+field = "topmostSubform[0].Page1[0].Table_Expenses[0].Line18[0].f1_61[0]"
+kind = "money-dollars"
+page = 1
+rect = [316.8, 245.982, 402.45, 257.981]
+pii = false
+
+[[fields]]
+id = "us.rental.property.1.l18"
+field = "topmostSubform[0].Page1[0].Table_Expenses[0].Line18[0].f1_62[0]"
+kind = "money-dollars"
+page = 1
+rect = [403.2, 245.982, 488.85, 257.981]
+pii = false
+
+[[fields]]
+id = "us.rental.property.2.l18"
+field = "topmostSubform[0].Page1[0].Table_Expenses[0].Line18[0].f1_63[0]"
+kind = "money-dollars"
+page = 1
+rect = [489.6, 245.982, 576.0, 257.981]
+pii = false
+
+[[fields]]
+id = "us.rental.property.0.l19"
+field = "topmostSubform[0].Page1[0].Table_Expenses[0].Line19[0].f1_65[0]"
+kind = "money-dollars"
+page = 1
+rect = [316.8, 233.983, 402.45, 245.982]
+pii = false
+
+[[fields]]
+id = "us.rental.property.1.l19"
+field = "topmostSubform[0].Page1[0].Table_Expenses[0].Line19[0].f1_66[0]"
+kind = "money-dollars"
+page = 1
+rect = [403.2, 233.983, 488.85, 245.982]
+pii = false
+
+[[fields]]
+id = "us.rental.property.2.l19"
+field = "topmostSubform[0].Page1[0].Table_Expenses[0].Line19[0].f1_67[0]"
+kind = "money-dollars"
+page = 1
+rect = [489.6, 233.983, 576.0, 245.982]
+pii = false
+
+[[fields]]
+id = "us.rental.property.0.l20"
+field = "topmostSubform[0].Page1[0].Table_Expenses[0].Line20[0].f1_68[0]"
+kind = "money-dollars"
+page = 1
+rect = [316.8, 221.984, 402.45, 233.983]
+pii = false
+
+[[fields]]
+id = "us.rental.property.1.l20"
+field = "topmostSubform[0].Page1[0].Table_Expenses[0].Line20[0].f1_69[0]"
+kind = "money-dollars"
+page = 1
+rect = [403.2, 221.984, 488.85, 233.983]
+pii = false
+
+[[fields]]
+id = "us.rental.property.2.l20"
+field = "topmostSubform[0].Page1[0].Table_Expenses[0].Line20[0].f1_70[0]"
+kind = "money-dollars"
+page = 1
+rect = [489.6, 221.984, 576.0, 233.983]
+pii = false
+
+[[fields]]
+id = "us.rental.property.0.l21"
+field = "topmostSubform[0].Page1[0].Table_Expenses[0].Line21[0].f1_71[0]"
+kind = "money-dollars"
+page = 1
+rect = [316.8, 185.984, 402.45, 197.984]
+pii = false
+
+[[fields]]
+id = "us.rental.property.1.l21"
+field = "topmostSubform[0].Page1[0].Table_Expenses[0].Line21[0].f1_72[0]"
+kind = "money-dollars"
+page = 1
+rect = [403.2, 185.984, 488.85, 197.984]
+pii = false
+
+[[fields]]
+id = "us.rental.property.2.l21"
+field = "topmostSubform[0].Page1[0].Table_Expenses[0].Line21[0].f1_73[0]"
+kind = "money-dollars"
+page = 1
+rect = [489.6, 185.984, 576.0, 197.984]
+pii = false
+
+[[fields]]
+id = "us.rental.property.0.l22"
+field = "topmostSubform[0].Page1[0].Table_Expenses[0].Line22[0].f1_74[0]"
+kind = "money-dollars"
+page = 1
+rect = [320.8, 161.983, 399.2, 173.984]
+pii = false
+
+[[fields]]
+id = "us.rental.property.1.l22"
+field = "topmostSubform[0].Page1[0].Table_Expenses[0].Line22[0].f1_75[0]"
+kind = "money-dollars"
+page = 1
+rect = [407.2, 161.983, 485.6, 173.984]
+pii = false
+
+[[fields]]
+id = "us.rental.property.2.l22"
+field = "topmostSubform[0].Page1[0].Table_Expenses[0].Line22[0].f1_76[0]"
+kind = "money-dollars"
+page = 1
+rect = [493.6, 161.983, 572.0, 173.984]
+pii = false
+
+[[fields]]
+id = "us.sche.l23a"
+field = "topmostSubform[0].Page1[0].f1_77[0]"
+kind = "money-dollars"
+page = 1
+rect = [403.2, 149.969, 488.85, 161.968]
+pii = false
+
+[[fields]]
+id = "us.sche.l23b"
+field = "topmostSubform[0].Page1[0].f1_78[0]"
+kind = "money-dollars"
+page = 1
+rect = [403.2, 137.97, 488.85, 149.969]
+pii = false
+
+[[fields]]
+id = "us.sche.l23c"
+field = "topmostSubform[0].Page1[0].f1_79[0]"
+kind = "money-dollars"
+page = 1
+rect = [403.2, 125.968, 488.85, 137.967]
+pii = false
+
+[[fields]]
+id = "us.sche.l23d"
+field = "topmostSubform[0].Page1[0].f1_80[0]"
+kind = "money-dollars"
+page = 1
+rect = [403.2, 113.969, 488.85, 125.968]
+pii = false
+
+[[fields]]
+id = "us.sche.l23e"
+field = "topmostSubform[0].Page1[0].f1_81[0]"
+kind = "money-dollars"
+page = 1
+rect = [403.2, 101.97, 488.85, 113.969]
+pii = false
+
+[[fields]]
+id = "us.sche.l24"
+field = "topmostSubform[0].Page1[0].f1_82[0]"
+kind = "money-dollars"
+page = 1
+rect = [489.6, 89.968, 576.0, 101.967]
+pii = false
+
+[[fields]]
+id = "us.sche.l25"
+field = "topmostSubform[0].Page1[0].f1_83[0]"
+kind = "money-dollars"
+page = 1
+rect = [493.6, 77.969, 572.0, 89.968]
+pii = false
+
+[[fields]]
+id = "us.sche.l26"
+field = "topmostSubform[0].Page1[0].f1_84[0]"
+kind = "money-dollars"
+page = 1
+rect = [489.6, 41.969, 576.0, 53.968]
+pii = false
+
+[[fields]]
+id = "us.sche.l41"
+field = "topmostSubform[0].Page2[0].f2_78[0]"
+kind = "money-dollars"
+page = 2
+rect = [489.6, 143.968, 576.0, 155.967]
+pii = false

@@ -1,0 +1,33 @@
+# Georgia Department of Revenue forms and instructions, tax year 2025
+
+[[source]]
+id = "gador.it511.2025"
+title = "2025 Georgia IT-511 Individual Income Tax Instruction Booklet"
+publisher = "GA-DOR"
+url = "https://dor.georgia.gov/document/document/2025-it-511-individual-income-tax-booklet/download"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "ae43633e68ca423609607b0f93b1ebcd6056bce06ffb91829c448292e48a693f"
+format = "pdf"
+notes = "TY2025 Georgia Individual Income Tax Instruction Booklet covering Form 500, Schedule 1, Schedule 2, Schedule 3, standard deduction, dependent exemptions, and 5.19% flat tax rate."
+
+[[source]]
+id = "gador.f500.2025"
+title = "2025 Georgia Form 500 Individual Income Tax Return"
+publisher = "GA-DOR"
+url = "https://dor.georgia.gov/document/document/2025-500-individual-income-tax-return-blank-form-printing/download"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "8933cb4fda483d2147bd252e980a4e1980c200c9dfce35638f2fb080731a975c"
+format = "pdf"
+notes = "TY2025 Georgia Form 500 blank return including Schedule 1, Schedule 2, and Schedule 3."
+
+[[source]]
+id = "gador.f500_fillable.2025"
+title = "2025 Georgia Form 500 Individual Income Tax Return (Fillable)"
+publisher = "GA-DOR"
+url = "https://apps.dor.ga.gov/FillableForms/webpdf/examples/2025GA500.pdf"
+revision = "2025"
+retrieved = "2026-11-26"
+sha256 = "c7d56d972dab40bc3145d91bed11767132e0b3b95725c9cf7db196906e7b80f6"
+notes = "TY2025 Georgia Form 500 fillable AcroForm packet (Form 500, Schedules 1-3, IND-CR forms) served by apps.dor.ga.gov/FillableForms."

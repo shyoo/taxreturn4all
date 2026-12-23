@@ -1,0 +1,21 @@
+[package]
+name = "t4a-states-common"
+version = "0.1.0"
+description = "Shared building blocks for US state, DC, and territory income tax modules"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+t4a-graph = { path = "../t4a-graph" }
+t4a-model = { path = "../t4a-model" }
+t4a-money = { path = "../t4a-money" }
+t4a-state = { path = "../t4a-state" }
+serde.workspace = true
+
+[lints]
+workspace = true
+
+[lib]
+doctest = false

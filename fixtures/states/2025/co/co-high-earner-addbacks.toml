@@ -1,0 +1,52 @@
+[meta]
+id = "co-high-earner-addbacks"
+tax_year = 2025
+jurisdictions = ["us", "co"]
+provenance = "synthetic"
+source = "CO DR 0104 (2025) pp.3-6; CO 104 Book (2025) pp.8-10, 14, 35"
+notes = "High-earner MFJ full-year CO residents, W-2 wages $260,000 + $145,000 = $405,000, CO state income tax withheld $18,000. Itemizes on federal Schedule A: state income tax $18,000 + real estate tax $15,000 (SALT $33,000 <= $40,000 cap, uncapped) + cash charity $10,000 = $43,000. Federal Taxable Income = $405,000 - $43,000 = $362,000. CO DR 0104: Line 2 State Income Tax Addback = $18,000; Line 4 Deduction Addback (AGI > $300,000) = $43,000 - $16,000 - $18,000 = $9,000. CO Taxable Income = $362,000 + $18,000 + $9,000 = $389,000. CO Tax 4.4% = $17,116. Joint TABOR ($299,001+ tier) = $118. Total payments & TABOR $18,118 less $17,116 tax = $1,002 refund."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1981-03-20"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.dob" = "1983-07-11"
+"us.spouse.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.itemizes_deductions" = true
+"us.scha.taxes.real_estate" = "15000.00"
+"us.scha.charity.cash_first.0.amount" = "10000.00"
+"us.scha.charity.cash_first.0.benefits" = "0.00"
+"us.scha.charity.cash_first.0.is_eligible" = true
+"us.scha.charity.cash_first.0.has_acknowledgment" = true
+"co.residency" = "full_year_resident"
+"co.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "260000.00", "2" = "48000.00", "3" = "176100.00", "4" = "10918.20", "5" = "260000.00", "6" = "4310.00", "15" = "CO", "16" = "260000.00", "17" = "11600.00" }
+
+[[documents]]
+kind = "w2"
+owner = "spouse"
+boxes = { "1" = "145000.00", "2" = "22000.00", "3" = "145000.00", "4" = "8990.00", "5" = "145000.00", "6" = "2102.50", "15" = "CO", "16" = "145000.00", "17" = "6400.00" }
+
+[expected]
+"us.f1040.l11a" = "405000"
+"us.scha.l5a" = "18000"
+"us.f1040.l12e" = "43000"
+"us.f1040.l15" = "362000"
+"co.dr0104.l1" = "362000"
+"co.dr0104.l2" = "18000"
+"co.dr0104.l4" = "9000"
+"co.dr0104.l10" = "389000"
+"co.dr0104.l12" = "389000"
+"co.dr0104.l13" = "17116"
+"co.dr0104.l24" = "18000"
+"co.dr0104.l37" = "405000"
+"co.dr0104.l38" = "118"
+"co.dr0104.l39" = "18118"
+"co.dr0104.l40" = "1002"
+"co.dr0104.l42" = "1002"

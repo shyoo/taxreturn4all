@@ -1,0 +1,44 @@
+# New Hampshire Legislature sources, tax year 2025.
+# Interest and Dividends Tax (RSA Chapter 77) repealed effective for taxable periods beginning on or after January 1, 2025.
+# Note: www.revenue.nh.gov returned HTTP 403 to automated requests; official NH-Legislature enacted statutes and session laws are pinned below.
+
+[[source]]
+id = "nh-leg.rsa77.2025"
+title = "New Hampshire Revised Statutes Annotated, Title V, Chapter 77: Taxation of Incomes (Repealed)"
+publisher = "NH-Legislature"
+url = "https://www.gencourt.state.nh.us/rsa/html/V/77/77-mrg.htm"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "ee47f4063c84be2d86e84542932cc7b39e8ac767491c1b14382e2c8f0dd0d938"
+notes = "Official NH General Court statutory text confirming repeal of RSA Chapter 77 effective Jan. 1, 2025."
+
+[[source]]
+id = "nh-leg.rsa77-toc.2025"
+title = "New Hampshire RSA Title V, Chapter 77 Table of Contents (Repealed)"
+publisher = "NH-Legislature"
+url = "https://gc.nh.gov/rsa/html/NHTOC/NHTOC-V-77.htm"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "b6fe7146a2371a58face974c22d065c3a836631476e90b538182a3145f424ba6"
+notes = "Official NH General Court Table of Contents for RSA Chapter 77 (Taxation of Incomes)."
+
+[[source]]
+id = "nh-leg.hb2-2021.2021"
+title = "Laws of 2021, Chapter 91 (HB 2-FN-A-LOCAL) — Initial RSA Chapter 77 Phase-Out and Repeal"
+publisher = "NH-Legislature"
+url = "https://gc.nh.gov/legislation/2021/HB0002.html"
+revision = "2021"
+retrieved = "2026-11-21"
+sha256 = "247e4aa35c6dbc8ca75e5c716ccd0514cc308d0aa878c6dc6364024bc8148ae4"
+notes = "Enacted budget trailer bill establishing the original RSA Chapter 77 rate phase-out and repeal (2021, 91:99, II)."
+
+[[source]]
+id = "nh-leg.hb2-2023.2023"
+title = "Laws of 2023, Chapter 79 (HB 2-FN-A-LOCAL) — Accelerated Repeal of Interest & Dividends Tax Effective January 1, 2025"
+publisher = "NH-Legislature"
+url = "https://gc.nh.gov/bill_status/legacy/bs2016/billText.aspx?id=10642023&sy=2023&txtFormat=html"
+revision = "2023"
+retrieved = "2026-11-21"
+sha256 = "58a89c5f0864817fe03192f22b45e593e638f36ac3baf6c2ea42ac9921fc4410"
+format = "html"
+notes = "Enacted Chapter 79, Laws of 2023 accelerating full repeal of RSA Chapter 77 to taxable periods beginning on or after January 1, 2025."

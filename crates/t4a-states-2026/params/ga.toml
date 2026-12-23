@@ -1,0 +1,54 @@
+# Georgia parameters for tax year 2026 (returns filed in 2027).
+#
+# Every group carries `source`: citations into documents registered in
+# research/sources/ga-2026.toml (and baseline 2025 Form 500 / IT-511 structural references).
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("4.99" = 4.99%).
+
+[tax_rate]
+source = "HB 463 § 2-1 (ga-leg.hb463.2026, O.C.G.A. § 48-7-20(a.1)(1)); 2026 GA Employer's Tax Guide p.3 (ga-dor.emp-guide.2026); GA DOR Important Tax Updates (ga-dor.tax-updates.2026)"
+note = "Flat individual income tax rate reduced to 4.99% effective Jan. 1, 2026 (HB 463)."
+flat_rate = "4.99"
+
+[flat_tax]
+source = "HB 463 § 2-1 (ga-leg.hb463.2026, O.C.G.A. § 48-7-20(a.1)(1)); 2026 GA Employer's Tax Guide p.3 (ga-dor.emp-guide.2026)"
+rate = "4.99"
+over = "0"
+
+[standard_deduction]
+source = "HB 463 § 2-3 (ga-leg.hb463.2026, O.C.G.A. § 48-7-27(a)(1)(B)); 2026 GA Employer's Tax Guide p.3 (ga-dor.emp-guide.2026)"
+note = "HB 463 increased TY2026 standard deduction to $15,000 (Single/HOH/MFS/QSS) and $30,000 (MFJ). Tied to federal standard/itemized election."
+single = "15000"
+mfj = "30000"
+mfs = "15000"
+hoh = "15000"
+qss = "15000"
+
+[exemptions]
+source = "HB 463 § 2-2 (ga-leg.hb463.2026, O.C.G.A. § 48-7-26(b)); 2026 GA Employer's Tax Guide p.3 (ga-dor.emp-guide.2026)"
+note = "Dependent exemption increased to $5,000 per qualified or unborn dependent for TY2026."
+dependent = "5000"
+
+[retirement_exclusion]
+source = "HB 463 § 2-3 (ga-leg.hb463.2026, O.C.G.A. § 48-7-27(a)(5)(A)(xiii)); GA IT-511 (2025) pp.21, 24 baseline"
+note = "TY2026 caps remain $35,000 (age 62-64 or permanently disabled) and $65,000 (age 65+, born before 1962-01-01); $70,000 cap takes effect TY2027. Up to $5,000 from earned income."
+age_62_born_before = "1965-01-01"
+age_65_born_before = "1962-01-01"
+max_earned_income = "5000"
+cap_age_62_64_or_disabled = "35000"
+cap_age_65_plus = "65000"
+military_under_62_base_cap = "17500"
+military_under_62_additional_cap = "17500"
+
+[subtractions]
+source = "HB 463 § 2-4 (ga-leg.hb463.2026, O.C.G.A. § 48-7-27(a)(16)-(17)); GA DOR Important Tax Updates (ga-dor.tax-updates.2026); GA IT-511 (2025) pp.22-23 baseline"
+note = "Path2College 529 cap per beneficiary; TY2026 overtime and cash tips exclusions up to $1,750 each (guarded Unsupported in Tier 1)."
+path2college_529_limit_single = "4000"
+path2college_529_limit_mfj = "8000"
+overtime_exclusion_cap = "1750"
+cash_tips_exclusion_cap = "1750"
+
+[credits]
+source = "GA IT-511 Booklet (2025) pp.9, 17-18 baseline (gador.it511.2025)"
+note = "Low Income Credit applies if Federal AGI < $20,000 and not dependent (Unsupported). Eligible Itemizer Tax Credit applies up to $300 per taxpayer ($600 MFJ) when itemizing as a full-year resident or 183-day/Dec-31 part-year resident."
+low_income_credit_agi_limit = "20000"
+eligible_itemizer_credit_max_per_taxpayer = "300"

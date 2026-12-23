@@ -1,0 +1,38 @@
+[meta]
+id = "ga-ostc-nc"
+tax_year = 2026
+jurisdictions = ["us", "ga"]
+provenance = "synthetic"
+source = "ga-leg.hb463.2026; gador.it511.2025 pp.18, 34; research/specs/2026/ga/phase2.md"
+notes = "Single full-year GA resident with $100,000 wages ($3,000 GA withheld) claiming Line 18 OSTC for $40,000 NC qualifying income and $1,500 NC tax paid. l15c = $85,000, l16 = $4,242, OSTC ratio 0.4000 -> prorated ded $6,000 -> credit income $34,000 * 4.99% = $1,697 -> l18 = min(1500, 1697, 4242) = $1,500, l23 = $2,742; refund $258."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1988-05-14"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ga.residency" = "full_year_resident"
+"ga.other_state_credit_claimed" = true
+"ga.ostc.other_state" = "NC"
+"ga.ostc.qualifying_income" = "40000.00"
+"ga.ostc.tax_paid" = "1500.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "100000.00", "15" = "GA", "16" = "100000.00", "17" = "3000.00" }
+
+[expected]
+"us.f1040.l11a" = "100000"
+"ga.f500.l10" = "100000"
+"ga.f500.l11" = "15000"
+"ga.f500.l15c" = "85000"
+"ga.f500.l16" = "4242"
+"ga.f500.l18" = "1500"
+"ga.f500.l22" = "1500"
+"ga.f500.l23" = "2742"
+"ga.f500.l24" = "3000"
+"ga.summary.agi" = "100000"
+"ga.summary.total_tax" = "2742"
+"ga.summary.refund_or_owed" = "258"

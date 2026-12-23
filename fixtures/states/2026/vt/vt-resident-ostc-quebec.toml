@@ -1,0 +1,44 @@
+[meta]
+id = "vt-resident-ostc-quebec"
+tax_year = 2026
+jurisdictions = ["us", "vt"]
+provenance = "synthetic"
+source = "vt-tax.in117.2025 p.1; vt-tax.in117-instr.2025 pp.1-2; vt-tax.fall-symposium.2026 p.134"
+notes = "Full-year VT resident with $80,000 total wages ($60,000 VT with $2,500 VT withheld + $20,000 earned in Quebec, Canada) claiming Schedule IN-117 credit for Quebec provincial income tax paid ($900 net of any federal Form 1116 credit). VT TI = $80,000 - $7,850 - $5,400 = $66,750 -> Line 8 = $2,756. IN-117 limit = $2,756 * (20,000 / 80,000) = $689 < $900 -> Line 17 = $689 -> Line 20 = $2,067; refund = $433."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1990-02-18"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"vt.residency" = "full_year_resident"
+"vt.other_state_credit_claimed" = true
+"vt.ostc.other_state" = "QC"
+"vt.ostc.qualifying_income" = "20000.00"
+"vt.ostc.tax_paid" = "900.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "80000.00", "2" = "9000.00", "15" = "VT", "16" = "60000.00", "17" = "2500.00" }
+
+[expected]
+"us.f1040.l11b" = "80000"
+"vt.in111.l1" = "80000"
+"vt.in111.l7" = "66750"
+"vt.in111.l8" = "2756"
+"vt.in117.l2" = "20000"
+"vt.in117.l9" = "20000"
+"vt.in117.l17" = "80000"
+"vt.in117.l18" = "2756"
+"vt.in117.l19" = "689"
+"vt.in117.l20" = "900"
+"vt.in117.l21" = "689"
+"vt.in117.l26" = "689"
+"vt.in111.l17" = "689"
+"vt.in111.l20" = "2067"
+"vt.in111.l25" = "2067"
+"vt.in111.l29" = "433"
+"vt.summary.total_tax" = "2067"
+"vt.summary.refund_or_owed" = "433"

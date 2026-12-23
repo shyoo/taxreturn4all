@@ -1,0 +1,28 @@
+[meta]
+id = "ct-new-credits-l20e-boundary"
+tax_year = 2026
+jurisdictions = ["us", "ct"]
+provenance = "synthetic"
+source = "ctdrs.f1040.2026 p.2 Line 20e; ctdrs.i1040.2026 p.4; research/specs/2026/ct/resident.md"
+notes = "Boundary test: claiming TY2026 new Form CT-1040 Line 20e Licensed Family Child Care Home $500 credit emits Unsupported('ct.f1040.l20e')."
+expected_unsupported = ["ct.f1040.l20e"]
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1990-01-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ct.residency" = "full_year_resident"
+"ct.other_state_credit_claimed" = false
+"ct.f1040.l20e.input" = "500.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "50000.00", "15" = "CT", "16" = "50000.00", "17" = "2000.00" }
+
+[expected]
+"ct.f1040.l5" = "50000"
+"ct.f1040.l20e" = "0"
+"ct.summary.total_tax" = "1800"

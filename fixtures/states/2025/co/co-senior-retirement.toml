@@ -1,0 +1,58 @@
+[meta]
+id = "co-senior-retirement"
+tax_year = 2025
+jurisdictions = ["us", "co"]
+provenance = "synthetic"
+source = "CO DR 0104 (2025) pp.3-6; CO DR 0104AD (2025) p.1; CO 104 Book (2025) pp.14, 18-20, 35"
+notes = "MFJ full-year CO retirees: taxpayer born 1957-04-02 (age 68), spouse born 1963-06-15 (age 62). Taxpayer SSA-1099 $24,000 + pension $50,000 (1099-R non-IRA, CO withheld $900); spouse pension $40,000 (1099-R non-IRA, CO withheld $600); bank interest $2,000. Federal: taxable SS = $20,400, AGI = $112,400, std ded $33,100 + senior ded $6,000 (taxpayer only) = $39,100 -> Federal Taxable Income = $73,300. CO DR 0104AD: Line 3 taxpayer SS = $20,400 (age 65+ 100%), Line 4 taxpayer pension = min($50,000, $24,000 - $20,400) = $3,600, Line 6 spouse pension = min($40,000, $20,000) = $20,000 -> total subtractions $44,000. CO Taxable Income = $73,300 - $44,000 = $29,300. CO Tax Table ($29,200, $29,300] (midpoint $29,250 * 4.4% = $1,287). TABOR MAGI = $112,400 + $3,600 nontaxable SS = $116,000 -> Joint tier $58. Total payments/TABOR $1,558 less $1,287 tax = $271 refund."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1957-04-02"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.dob" = "1963-06-15"
+"us.spouse.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"co.residency" = "full_year_resident"
+"co.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "ssa-1099"
+owner = "taxpayer"
+boxes = { "5" = "24000.00" }
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "50000.00", "2a" = "50000.00", "4" = "4500.00", "7" = "7", "7.ira_sep_simple" = "false", "14" = "900.00", "15" = "CO" }
+
+[[documents]]
+kind = "1099-r"
+owner = "spouse"
+boxes = { "1" = "40000.00", "2a" = "40000.00", "4" = "3500.00", "7" = "7", "7.ira_sep_simple" = "false", "14" = "600.00", "15" = "CO" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "2000.00" }
+
+[expected]
+"us.f1040.l6b" = "20400"
+"us.f1040.l11a" = "112400"
+"us.f1040.l15" = "73300"
+"co.dr0104.l1" = "73300"
+"co.dr0104ad.l3" = "20400"
+"co.dr0104ad.l4" = "3600"
+"co.dr0104ad.l6" = "20000"
+"co.dr0104ad.l22" = "44000"
+"co.dr0104.l11" = "44000"
+"co.dr0104.l12" = "29300"
+"co.dr0104.l13" = "1287"
+"co.dr0104.l24" = "1500"
+"co.dr0104.l35" = "3600"
+"co.dr0104.l37" = "116000"
+"co.dr0104.l38" = "58"
+"co.dr0104.l39" = "1558"
+"co.dr0104.l40" = "271"
+"co.dr0104.l42" = "271"

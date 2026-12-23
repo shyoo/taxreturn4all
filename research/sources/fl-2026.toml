@@ -1,0 +1,23 @@
+# Florida Department of Revenue and Florida Constitution sources, tax year 2026.
+
+[[source]]
+id = "fl-dor.gt800025.2026"
+title = "Florida Department of Revenue, Tax Information for New Residents (GT-800025)"
+publisher = "FL-DOR"
+url = "https://floridarevenue.com/Forms_library/current/brochure/gt800025.pdf"
+revision = "R. 08/25"
+retrieved = "2026-11-26"
+sha256 = "9b0c796b958dc3569a7f4c6f00c7b6b8562e4e47eedca83b52d426ef5ac782f6"
+format = "pdf"
+notes = "Current official Florida DOR brochure confirming Florida does not impose personal income tax, inheritance tax, gift taxes, or intangible personal property tax."
+
+[[source]]
+id = "fl-leg.const-art7-s5.2026"
+title = "Constitution of the State of Florida, Article VII, Section 5 (Estate, Inheritance and Income Taxes)"
+publisher = "FL-Legislature"
+url = "https://www.leg.state.fl.us/statutes/index.cfm?Mode=Constitution&Submenu=3&Tab=statutes"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "291b401b40451d27710a7a722065df7f4b63bbc349ab53b7b50699a46c17190d"
+format = "html"
+notes = "Fla. Const. art. VII, s. 5(a) constitutional prohibition on levying an income tax upon natural persons who are residents or citizens of Florida."

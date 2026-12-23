@@ -1,0 +1,38 @@
+[meta]
+id = "ca-itemized-differences"
+tax_year = 2025
+jurisdictions = ["us", "ca"]
+provenance = "synthetic"
+source = "FTB 540 Booklet (2025) pp.11-16,25-26,69-75; Schedule CA instructions; federal i1040gi (2025)"
+notes = "Federal standard deduction 15,750 is claimed. California independently itemizes property tax 8,000 + mortgage interest 10,000 + charity 3,000 = 21,000, greater than CA standard 5,706. CA taxable 80,000 - 21,000 = 59,000. CA income taxes are excluded. No AGI limitation below 252,203. Federal Schedule A must be attached for paper filing; upstream federal itemized computation remains unsupported. Published table tax 2104 less exemption 153 gives total tax 1951; withholding 7000 yields refund 5049."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1980-06-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ca.residency" = "full_year_resident"
+"ca.health_coverage.full_year" = true
+"ca.use_tax.method" = "none"
+"ca.ftb3514.opt_out" = true
+"ca.itemized.property_taxes" = "8000.00"
+"ca.itemized.mortgage_interest" = "10000.00"
+"ca.itemized.mortgage_eligibility_confirmed" = true
+"ca.itemized.charity" = "3000.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "80000.00", "15" = "CA", "16" = "80000.00", "17" = "7000.00" }
+
+[expected]
+"us.f1040.l11a" = "80000"
+"us.f1040.l12e" = "15750"
+"ca.f540.l17" = "80000"
+"ca.f540.l18" = "21000"
+"ca.f540.l19" = "59000"
+"ca.f540.l71" = "7000"
+"ca.f540.l31" = "2104"
+"ca.f540.l64" = "1951"
+"ca.f540.l115" = "5049"

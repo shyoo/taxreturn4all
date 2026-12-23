@@ -1,0 +1,44 @@
+[meta]
+id = "co-senior-retirement"
+tax_year = 2026
+jurisdictions = ["us", "co"]
+provenance = "synthetic"
+source = "CO Book 104 (2025) pp.18-19, 34; research/specs/2026/co/resident.md"
+notes = "Spec Example 3 adapted for TY2026 federal senior deductions: Senior MFJ (both age 67, dob 1959-05-01), $57,300 wages + $24,000 spouse pension + $24,000 taxable SS = $105,300 FAGI. Less $32,200 std ded, $3,300 age 65+ add-on, and $12,000 Schedule 1-A senior deduction = $57,800 FTI. DR 0104AD subtractions ($24,000 primary SS + $24,000 spouse pension) = $48,000 -> CO taxable $9,800 -> $429 via baseline Tax Table midpoint ($9,750 * 4.4%)."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1959-05-01"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.dob" = "1959-05-01"
+"us.spouse.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"co.residency" = "full_year_resident"
+"co.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "57300.00", "15" = "CO", "16" = "57300.00", "17" = "600.00" }
+
+[[documents]]
+kind = "ssa-1099"
+owner = "taxpayer"
+boxes = { "5" = "28235.29" }
+
+[[documents]]
+kind = "1099-r"
+owner = "spouse"
+boxes = { "1" = "24000.00", "2a" = "24000.00", "7" = "7" }
+
+[expected]
+"us.f1040.l6b" = "24000"
+"us.f1040.l15" = "57800"
+"co.dr0104ad.l3" = "24000"
+"co.dr0104ad.l6" = "24000"
+"co.dr0104ad.l22" = "48000"
+"co.dr0104.l12" = "9800"
+"co.dr0104.l13" = "429"
+"co.summary.total_tax" = "429"
+"co.summary.refund_or_owed" = "171"

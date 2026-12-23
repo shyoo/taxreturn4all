@@ -1,0 +1,105 @@
+form = "schedulew"
+jurisdiction = "mi"
+year = 2025
+source = "mi-treasury.schedulew.2025"
+pdf = "research/cache/mi-treasury.schedulew.2025.pdf"
+sequence = "13"
+complete = false
+
+# Page 1 — Header
+
+[[fields]]
+id = "id.taxpayer.name.first"
+field = "Filers name"
+kind = "text"
+page = 1
+rect = [41.5849, 613.808, 179.04, 636.717]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.middle"
+field = "Filers initial"
+kind = "text"
+page = 1
+rect = [184.276, 613.808, 201.949, 636.717]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.last"
+field = "Filers last name"
+kind = "text"
+page = 1
+rect = [206.531, 613.808, 380.641, 636.717]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.part1"
+field = "FSSN1"
+kind = "text"
+page = 1
+rect = [386.532, 614.79, 432.35, 635.735]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.part2"
+field = "FSSN2"
+kind = "text"
+page = 1
+rect = [450.678, 614.789, 491.26, 635.735]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.part3"
+field = "FSSN3"
+kind = "text"
+page = 1
+rect = [509.878, 614.418, 568.133, 635.364]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.first"
+field = "Sp name"
+kind = "text"
+page = 1
+rect = [41.5849, 578.992, 179.04, 601.901]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.middle"
+field = "Sp initial"
+kind = "text"
+page = 1
+rect = [184.604, 578.992, 202.277, 601.902]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.last"
+field = "Sp last name"
+kind = "text"
+page = 1
+rect = [207.186, 577.992, 381.295, 600.901]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn.part1"
+field = "SpSSN1"
+kind = "text"
+page = 1
+rect = [386.532, 577.974, 432.35, 598.919]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn.part2"
+field = "SpSSN2"
+kind = "text"
+page = 1
+rect = [450.332, 577.974, 490.914, 598.919]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn.part3"
+field = "SpSSN3"
+kind = "text"
+page = 1
+rect = [509.914, 578.974, 568.169, 599.919]
+pii = true

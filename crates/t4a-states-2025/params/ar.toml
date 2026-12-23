@@ -1,0 +1,122 @@
+# Arkansas parameters for tax year 2025 (returns filed in 2026).
+#
+# Every group carries `source`: citations into documents registered in
+# research/sources/ar-2025.toml.
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("3.9" = 3.9%).
+# Filing-status keys in [tax_brackets]: single | mfj | mfs | hoh | qss.
+
+[regime]
+source = "AR Form AR1000F (2025) (ardfa.ar1000f.2025); AR1000F Instructions (2025) pp.12-16 (ardfa.i1000f.2025)"
+regime = "progressive"
+starting_point = "ar_gross_income"
+filing_required = true
+
+[tax_brackets]
+source = "AR 2025 Indexed Tax Brackets (ardfa.taxbrackets.2025); AR 2025 Regular Tax Table (ardfa.taxtables.2025); Act 1 of 2024 2nd Ex. Sess."
+# Standard progressive marginal brackets from $0 through $94,700 (above $94,700, Arkansas
+# phases out lower-bracket benefits via [regular_tax_recapture]; see spec).
+single = [
+    { over = "0", rate = "0" },
+    { over = "5599", rate = "2" },
+    { over = "11199", rate = "3" },
+    { over = "15999", rate = "3.4" },
+    { over = "26399", rate = "3.9" },
+]
+mfj = [
+    { over = "0", rate = "0" },
+    { over = "5599", rate = "2" },
+    { over = "11199", rate = "3" },
+    { over = "15999", rate = "3.4" },
+    { over = "26399", rate = "3.9" },
+]
+mfs = [
+    { over = "0", rate = "0" },
+    { over = "5599", rate = "2" },
+    { over = "11199", rate = "3" },
+    { over = "15999", rate = "3.4" },
+    { over = "26399", rate = "3.9" },
+]
+hoh = [
+    { over = "0", rate = "0" },
+    { over = "5599", rate = "2" },
+    { over = "11199", rate = "3" },
+    { over = "15999", rate = "3.4" },
+    { over = "26399", rate = "3.9" },
+]
+qss = [
+    { over = "0", rate = "0" },
+    { over = "5599", rate = "2" },
+    { over = "11199", rate = "3" },
+    { over = "15999", rate = "3.4" },
+    { over = "26399", rate = "3.9" },
+]
+
+[regular_tax_recapture]
+source = "AR 2025 Indexed Tax Brackets pp.1-2 (ardfa.taxbrackets.2025); AR 2025 Tax Tables pp.26-30 (ardfa.taxtables.2025)"
+# Below $94,701: Regular Tax Table applies 3.9% * midpoint - $419.96 (top tier).
+# At $94,701..=$97,800: subtraction adjustment steps from $399.30 down by $10.00 per $100
+# bracket to $99.30 at $97,701..=$97,800, then $89.30 for $97,801..=$100,000.
+# For $100,001 and over: $3,809 + 3.9% of excess over $100,000.
+standard_3_9_subtraction = "419.96"
+recapture_start = "94701"
+recapture_initial_subtraction = "399.30"
+recapture_step_width = "100"
+recapture_step_reduction = "10.00"
+recapture_end = "97800"
+post_recapture_subtraction = "89.30"
+over_100k_threshold = "100000"
+over_100k_base = "3809"
+over_100k_rate = "3.9"
+
+[low_income_tax_tables]
+source = "AR 2025 Tax Tables pp.24-25 (ardfa.taxtables.2025)"
+single_zero_max = "14643"
+single_max_agi = "17500"
+hoh_qss_0_1_dep_zero_max = "20820"
+hoh_qss_0_1_dep_max_agi = "25300"
+hoh_qss_2plus_dep_zero_max = "24818"
+hoh_qss_2plus_dep_max_agi = "29000"
+mfj_0_1_dep_zero_max = "24695"
+mfj_0_1_dep_max_agi = "29000"
+mfj_2plus_dep_zero_max = "29722"
+mfj_2plus_dep_max_agi = "36100"
+
+[standard_deduction]
+source = "AR1000F Instructions (2025) p.14 (ardfa.i1000f.2025)"
+single = "2470"
+mfj = "4940"
+mfs = "2470"
+hoh = "2470"
+qss = "2470"
+
+[personal_credits]
+source = "AR1000F (2025) p.1 Lines 7A-7C (ardfa.ar1000f.2025); AR1000F Instructions (2025) p.12 (ardfa.i1000f.2025)"
+per_credit_amount = "29"
+age_threshold = 65
+
+[modifications]
+source = "AR1000F Instructions (2025) pp.10-14 (ardfa.i1000f.2025); AR1000D (2025) (ardfa.ar1000d.2025)"
+social_security_exempt_rate = "100"
+military_pay_exempt_rate = "100"
+military_retirement_exempt_rate = "100"
+us_obligations_interest_exempt_rate = "100"
+ar_municipal_interest_exempt_rate = "100"
+pension_ira_exclusion_per_taxpayer = "6000"
+ira_exclusion_age_min_months = 714 # 59.5 years
+ltcg_exclusion_rate = "50"
+ltcg_full_exclusion_threshold = "10000000"
+capital_loss_limit = "3000"
+capital_loss_limit_mfs = "1500"
+tuition_529_max_per_taxpayer = "5000"
+tuition_529_out_of_state_max = "3000"
+
+[filing_thresholds]
+source = "AR1000F Instructions (2025) p.10 (ardfa.i1000f.2025)"
+single = "14644"
+hoh_0_1_dep = "20821"
+hoh_2plus_dep = "24819"
+mfj_0_1_dep = "24696"
+mfj_2plus_dep = "28723"
+mfs = "9470"
+qss_0_1_dep = "20821"
+qss_2plus_dep = "24819"

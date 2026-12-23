@@ -1,0 +1,51 @@
+[meta]
+id = "federal-f8863-aotc"
+tax_year = 2025
+jurisdictions = ["us"]
+provenance = "synthetic"
+source = "Form 8863 (2025) pp.1-2; i8863 (2025) pp.1-9; Pub 970 (2025) pp.9-26"
+notes = "Single taxpayer age 30 claiming American Opportunity Tax Credit (AOTC). W-2 box 1 wages = 50,000. QEE paid = 4,000. Part III line 27 = 4,000; line 28 = 2,000; line 29 = 500; line 30 = 2,500. Part I tentative credit line 1 = 2,500. MAGI 50,000 is below 80,000 phaseout start; line 6 phaseout ratio = 1.000. Line 7 = 2,500. Refundable portion (40%) line 8 = 1,000 feeds Form 1040 line 29. Nonrefundable portion line 9 = 1,500 feeds Credit Limit Worksheet line 19 = 1,500 -> Schedule 3 line 3 = 1,500 -> Form 1040 line 20 = 1,500."
+
+[facts]
+"us.edu.filer_not_claimed_confirmed" = true
+"us.edu.residency_confirmed" = true
+"us.edu.filer_tin_confirmed" = true
+"us.edu.student.0.eligible_person_confirmed" = true
+"us.edu.student.0.tin_by_due_date_confirmed" = true
+"us.edu.student.0.institution_eligible_confirmed" = true
+"us.edu.student.0.form_1098t_requirement_confirmed" = true
+"us.edu.student.0.aotc_ein_confirmed" = true
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1995-04-10"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.actc.opt_out" = true
+"us.edu.student.0.qee_paid_2025" = "4000.00"
+"us.edu.student.0.aotc_prior_years" = 0
+"us.edu.student.0.half_time_degree" = true
+"us.edu.student.0.completed_4_years_before_2025" = false
+"us.edu.student.0.felony_drug" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "50000.00" }
+
+[expected]
+"us.f1040.l1z" = "50000"
+"us.f1040.l11a" = "50000"
+"us.f1040.l11b" = "50000"
+"us.f8863.0.aqee" = "4000"
+"us.f8863.0.l27" = "4000"
+"us.f8863.0.l28" = "2000"
+"us.f8863.0.l29" = "500"
+"us.f8863.0.l30" = "2500"
+"us.f8863.l1" = "2500"
+"us.f8863.l7" = "2500"
+"us.f8863.l8" = "1000"
+"us.f8863.l9" = "1500"
+"us.f8863.l19" = "1500"
+"us.sch3.l3" = "1500"
+"us.f1040.l20" = "1500"
+"us.f1040.l29" = "1000"

@@ -1,0 +1,42 @@
+[meta]
+id = "az-resident-ostc-ny"
+tax_year = 2026
+jurisdictions = ["us", "az"]
+provenance = "synthetic"
+source = "A.R.S. § 43-1071; azdor.f309.2025; azdor.i309.2025; research/specs/2026/az/phase2.md"
+notes = "Phase 2 Worked Example 4: Single full-year AZ resident with AZ W-2 $60,000 + NY W-2 $40,000 (FAGI $100,000), Form 309 OSTC for NY ($40,000 qualifying income, $2,500 tax paid). Taxable = $83,900; AZ tax = $2,098; 309 Line 10 = 0.4000 -> Line 11 = $839; Line 15 = 1.0000 -> Line 16 = $2,500; Line 17 = $839; net total tax = $1,259."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1990-05-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"az.residency" = "full_year_resident"
+"az.other_state_credit_claimed" = true
+"az.ostc.other_state" = "NY"
+"az.ostc.qualifying_income" = "40000.00"
+"az.ostc.tax_paid" = "2500.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "15" = "AZ", "16" = "60000.00", "17" = "0.00" }
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "40000.00", "15" = "NY", "16" = "40000.00", "17" = "2500.00" }
+
+[expected]
+"az.f140.l42" = "100000"
+"az.f140.l43" = "16100"
+"az.f140.l45" = "83900"
+"az.f140.l46" = "2098"
+"az.f309.l7" = "2098"
+"az.f309.l9" = "100000"
+"az.f309.l11" = "839"
+"az.f309.l16" = "2500"
+"az.f309.l17" = "839"
+"az.f140.l51" = "839"
+"az.summary.total_tax" = "1259"

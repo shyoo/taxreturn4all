@@ -1,0 +1,35 @@
+[meta]
+id = "capital-mixed"
+tax_year = 2025
+jurisdictions = ["us"]
+provenance = "synthetic"
+source = "IRS i1040sd (2025) pp.10-16; i1040gi Tax Computation Worksheet; Form6251 p.2"
+notes = "Wages200000 + ST gain1000 + LT gain10000 + qualified dividends2000 = AGI213000. Standard15750 gives taxable197250. Ordinary185250:1192.50+4386+12072.50+19656=37307; preferential12000*15%=1800; line16=39107. No source-derived expected value was taken from the implementation."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1980-06-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.w2.0.box1" = "200000"
+"us.1099-div.0.box1a" = "2000"
+"us.1099-div.0.box1b" = "2000"
+"us.capital_sales.0.proceeds" = "6000"
+"us.capital_sales.0.basis" = "5000"
+"us.capital_sales.0.term" = "short"
+"us.capital_sales.0.records_complete" = true
+"us.capital_sales.0.wash_sale_reviewed" = true
+"us.capital_sales.1.proceeds" = "20000"
+"us.capital_sales.1.basis" = "10000"
+"us.capital_sales.1.term" = "long"
+"us.capital_sales.1.records_complete" = true
+"us.capital_sales.1.wash_sale_reviewed" = true
+
+[expected]
+"us.schd.l7" = "1000"
+"us.schd.l15" = "10000"
+"us.schd.l16" = "11000"
+"us.f1040.l11b" = "213000"
+"us.f1040.l15" = "197250"
+"us.f1040.l16" = "39107"

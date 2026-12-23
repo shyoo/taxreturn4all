@@ -1,0 +1,98 @@
+# Ohio Department of Taxation and Ohio Legislature sources, tax year 2026.
+
+[[source]]
+id = "oh-tax.wht-pct.2026"
+title = "2026 Ohio Employer Withholding Percentage Method Tables (Effective August 1, 2026)"
+publisher = "OH-Tax"
+url = "https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/employer_withholding/2026%20Withholding%20Tables/WHT_PercentageMethod_2026.pdf"
+revision = "2026-08"
+retrieved = "2026-11-26"
+sha256 = "e258bb3a32c8f41ce71b03fe1ae652a34a43347918c7fd37b640d8c149d447c2"
+notes = "Official Ohio Department of Taxation 2026 withholding percentage method tables reflecting H.B. 96 rate reduction and $500 personal exemption per withholding exemption."
+
+[[source]]
+id = "oh-tax.wht-opt.2026"
+title = "2026 Ohio Employer Withholding Optional Computer Formula (Rev. 07/26, Effective August 1, 2026)"
+publisher = "OH-Tax"
+url = "https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/employer_withholding/2026%20Withholding%20Tables/WHT_OptionalComputerFormula_2026.pdf"
+revision = "2026-07"
+retrieved = "2026-11-26"
+sha256 = "c958b7cce47094d2f9e1a349ac2c070b0d3ef9eeba6d18f7f90654d42505c946"
+notes = "Official Ohio Department of Taxation 2026 optional computer withholding formula."
+
+[[source]]
+id = "oh-leg.hb96-analysis.2026"
+title = "Ohio LSC Final Bill Analysis: Am. Sub. H.B. 96 (136th General Assembly, As Enacted)"
+publisher = "OH-Legislature"
+url = "https://www.lsc.ohio.gov/assets/legislation/136/hb96/en0/files/hb96-tax-bill-analysis-as-enacted-136th-general-assembly.pdf"
+revision = "2025-enacted"
+retrieved = "2026-11-26"
+sha256 = "9c77dc4fdd2c0cae993f2c000e7f618c922c1713b6f514a0c3d24eb769a5547e"
+format = "pdf"
+notes = "Official Ohio Legislative Service Commission final analysis of enacted H.B. 96 (136th GA), detailing TY2026+ flat 2.75% nonbusiness tax over $26,050 ($332 + 2.75%), suspension of personal exemption indexing in TY2025-2026 (Section 757.120(A)), $500,000 MAGI cutoff for personal exemptions and joint filing credit, educator expense increase to $300, pregnancy resource center deduction, Space Force deduction, and political contribution credit repeal (pp. 446, 456-463)."
+
+[[source]]
+id = "oh-leg.orc-5747-02.2026"
+title = "Ohio Revised Code Section 5747.02 — Income Tax Levy and Rates (H.B. 96)"
+publisher = "OH-Legislature"
+url = "https://codes.ohio.gov/ohio-revised-code/section-5747.02"
+format = "html"
+revision = "2025-09-30"
+retrieved = "2026-11-26"
+sha256 = "7dae709c2529b9a7c7122a85bb3108af286038c4c7675169ed4dc9608c008c37"
+notes = "Enacted ORC § 5747.02(A)(3)(c) establishing the TY2026+ nonbusiness schedule: $0 for OAGI <= $26,050 and $332.00 + 2.75% of excess over $26,050."
+
+[[source]]
+id = "oh-leg.orc-5747-025.2026"
+title = "Ohio Revised Code Section 5747.025 — Personal Exemptions (H.B. 96)"
+publisher = "OH-Legislature"
+url = "https://codes.ohio.gov/ohio-revised-code/section-5747.025"
+format = "html"
+revision = "2025-09-30"
+retrieved = "2026-11-26"
+sha256 = "ecbd69b7e3a440a3bd95b46d54eca34168b821f9a2593a50bb8b80022419b7b8"
+notes = "Enacted ORC § 5747.025 lowering the personal exemption MAGI limit to < $500,000 for taxable years beginning in 2026 or thereafter (base statutory amounts adjusted via H.B. 96 Section 757.120(A))."
+
+[[source]]
+id = "oh-leg.orc-5747-05.2026"
+title = "Ohio Revised Code Section 5747.05 — Income Tax Credits (H.B. 96)"
+publisher = "OH-Legislature"
+url = "https://codes.ohio.gov/ohio-revised-code/section-5747.05"
+format = "html"
+revision = "2025-09-30"
+retrieved = "2026-11-26"
+sha256 = "438d7bb6a5a79e898b70520e0d1cc25041ac44edf2bfbeeb91e0b2df03920559"
+notes = "Enacted ORC § 5747.05(E)(2) lowering the joint filing credit MAGI limit to < $500,000 for taxable years beginning in 2026 or thereafter, plus resident/nonresident credit rules."
+
+[[source]]
+id = "oh-leg.orc-5747-022.2026"
+title = "Ohio Revised Code Section 5747.022 — $20 Personal Exemption Tax Credit"
+publisher = "OH-Legislature"
+url = "https://codes.ohio.gov/ohio-revised-code/section-5747.022"
+format = "html"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "c48aa3445d6258f12ba2693b125e6a1cb197d6b6cf158bfeb7bd87f45cab1957"
+notes = "Ohio statutory $20 personal exemption credit when MAGI less exemptions is less than $30,000."
+
+[[source]]
+id = "oh-leg.orc-5747-055.2026"
+title = "Ohio Revised Code Section 5747.055 — Retirement Income and $50 Senior Citizen Credits"
+publisher = "OH-Legislature"
+url = "https://codes.ohio.gov/ohio-revised-code/section-5747.055"
+format = "html"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "9ffd3802ac4dcde5f7e03b67cec0e323dfea5fc51310cc36796f630f9b39bc88"
+notes = "Ohio statutory retirement income credit ($0-$200 tiers), lump-sum retirement credit, and $50 senior citizen credit (MAGI less exemptions < $100,000)."
+
+[[source]]
+id = "oh-leg.orc-5747-71.2026"
+title = "Ohio Revised Code Section 5747.71 — Ohio Earned Income Tax Credit"
+publisher = "OH-Legislature"
+url = "https://codes.ohio.gov/ohio-revised-code/section-5747.71"
+format = "html"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "540f89f0e963f5129d04104317f8d34264b9b7291cbcc73bfa5ca6ba1b1ebf76"
+notes = "Ohio statutory 30% nonrefundable earned income credit and 50%-of-tax cap for OAGI less exemptions >= $20,000."

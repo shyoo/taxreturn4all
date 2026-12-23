@@ -1,0 +1,81 @@
+# West Virginia tax sources, tax year 2025.
+
+[[source]]
+id = "wv-tax.i_it140.2025"
+title = "2025 West Virginia Personal Income Tax Forms and Instructions (IT-140 Booklet)"
+publisher = "WV-Tax"
+url = "https://tax.wv.gov/Documents/PIT/2025/it140.PersonalIncomeTaxFormsAndInstructions.2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "6383bf9748fde18c0469b0eb1b836f4ff6999a2c541bf4e909502a8b3132e0b0"
+notes = "Official 2025 West Virginia IT-140 form, schedules, instructions, rate schedules, and tax table."
+
+[[source]]
+id = "wv-tax.sch_m.2025"
+title = "2025 West Virginia Form IT-140 Schedule M — Modifications to Adjusted Gross Income"
+publisher = "WV-Tax"
+url = "https://tax.wv.gov/Documents/PIT/2025/it140.Schedule-M.2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "3b333dd10136c82fa2862a41f08ee8ab432b2e2f6cbfc0c9baf07cdca8f3f6b1"
+notes = "Official 2025 West Virginia Schedule M (increasing and decreasing modifications to FAGI)."
+
+[[source]]
+id = "wv-tax.sch_a.2025"
+title = "2025 West Virginia Form IT-140 Schedule A — Nonresidents/Part-Year Residents Schedule of Income"
+publisher = "WV-Tax"
+url = "https://tax.wv.gov/Documents/PIT/2025/it140.Schedule-A.2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "d091c45f0ba020f1aa9e073b74d98f3905bcdd42fd0f1be511cc57d9156a84ff"
+notes = "Official 2025 West Virginia Schedule A (out-of-scope boundary in Tier 1)."
+
+[[source]]
+id = "wv-tax.sch_e.2025"
+title = "2025 West Virginia Form IT-140 Schedule E — Credit for Income Tax Paid to Another State"
+publisher = "WV-Tax"
+url = "https://tax.wv.gov/Documents/PIT/2025/it140.Schedule-E.2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "698bdb32abb9e236d722aee2fb9f91cc986dda8a580a05b5ce1e98178c2375e9"
+notes = "Official 2025 West Virginia Schedule E (out-of-scope boundary in Tier 1)."
+
+[[source]]
+id = "wv-tax.ftc1.2025"
+title = "2025 West Virginia Schedule FTC-1 — Family Tax Credit"
+publisher = "WV-Tax"
+url = "https://tax.wv.gov/Documents/PIT/2025/it140.FTC-1.2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "573693b406ae8b8f6390e16b5dccafc6c8d1370d9b6f9f66ab5b8a35dd28cff7"
+notes = "Official 2025 West Virginia Schedule FTC-1 (Family Tax Credit / Low-Income Family Tax Credit)."
+
+[[source]]
+id = "wv-tax.heptc1.2025"
+title = "2025 West Virginia Schedule HEPTC-1 — Homestead Excess Property Tax Credit"
+publisher = "WV-Tax"
+url = "https://tax.wv.gov/Documents/PIT/2025/it140.HEPTC-1.2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "0087e0ce16f0070bc4e3d789bbae7e202b33b75421b95b3750cf8abf706f928f"
+notes = "Official 2025 West Virginia Schedule HEPTC-1 (out-of-scope boundary in Tier 1)."
+
+[[source]]
+id = "wv-tax.tax_rate_schedules.2025"
+title = "2025 West Virginia IT-140 Tax Rate Schedules"
+publisher = "WV-Tax"
+url = "https://tax.wv.gov/Documents/PIT/2025/it140.TaxRateSchedules.2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "858b44ba5a17bb9805b45208df1029e1f3965c85dd89d30f88ba2b99f364825d"
+notes = "Official 2025 West Virginia IT-140 Tax Rate Schedules (Rate Schedule I and II)."
+
+[[source]]
+id = "wv-tax.tax_table.2025"
+title = "2025 West Virginia Income Tax Table"
+publisher = "WV-Tax"
+url = "https://tax.wv.gov/Documents/PIT/2025/it140.TaxTable.2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "428d272dd7a2aaa8be937c23d2660072efaffd47ea3ae224327e97fa05454347"
+notes = "Official 2025 West Virginia Income Tax Table for taxable income up to $100,000."

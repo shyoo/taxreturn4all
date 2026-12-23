@@ -1,0 +1,67 @@
+# Washington State tax sources, tax year 2025
+
+[[source]]
+id = "wa-dor.income-tax.2025"
+title = "Washington Department of Revenue — Income Tax"
+publisher = "WA-DOR"
+url = "https://dor.wa.gov/taxes-rates/income-tax"
+format = "html"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "28aad3f8011a30fc185c5544c3bca33106fceea6648c28cce3c9150bc99af803"
+notes = "Confirms Washington has no general individual wage/ordinary income tax for TY2025 (new high-income tax takes effect Jan. 1, 2028)."
+
+[[source]]
+id = "wa-dor.capital-gains-tax.2025"
+title = "Washington Department of Revenue — Capital Gains Tax Overview"
+publisher = "WA-DOR"
+url = "https://dor.wa.gov/taxes-rates/other-taxes/capital-gains-tax"
+format = "html"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "c91437934a655bc1b0bdff1f395abc622fa7a33a4697154d6dca5f027945d860"
+notes = "Official WA DOR overview of the Capital Gains Excise Tax (RCW 82.87), filing thresholds, and exemptions."
+
+[[source]]
+id = "wa-dor.capital-gains-owe.2025"
+title = "Washington Department of Revenue — Do you owe capital gains tax?"
+publisher = "WA-DOR"
+url = "https://dor.wa.gov/taxes-rates/other-taxes/capital-gains-tax/do-you-owe-capital-gains-tax"
+format = "html"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "14bae1ac7c62487cb7dbf039a448db094e72046ede13fa1bcf8b14ddf09b2d8b"
+notes = "Lists annual standard deduction and charitable donation thresholds by tax year, including TY2025."
+
+[[source]]
+id = "wa-dor.essb5813-notice.2025"
+title = "Washington Department of Revenue Special Notice — New tiered rates for Washington's capital gains tax (ESSB 5813)"
+publisher = "WA-DOR"
+url = "https://dor.wa.gov/forms-publications/publications-subject/special-notices/new-tiered-rates-washingtons-capital-gains-tax"
+format = "html"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "b0f26541cf8bbce03c80a89c4e51e3d34fbe2caa7fc50d997d5edaab50199533"
+notes = "Official WA DOR guidance on ESSB 5813 (Chapter 421, Laws of 2025) tiered capital gains excise tax rates effective for TY2025."
+
+[[source]]
+id = "wa-leg.rcw-82-87-040.2025"
+title = "RCW 82.87.040 — Tax imposed—Long-term capital assets"
+publisher = "WA-Legislature"
+url = "https://app.leg.wa.gov/rcw/default.aspx?cite=82.87.040"
+format = "html"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "3621c7fd3f7b3342c96c9f800e7f6e49edee8ec0076459c50e9c52b4ffcdc436"
+notes = "Statutory imposition and tiered rate structure of Washington capital gains excise tax."
+
+[[source]]
+id = "wa-leg.rcw-82-87-060.2025"
+title = "RCW 82.87.060 — Deductions"
+publisher = "WA-Legislature"
+url = "https://app.leg.wa.gov/rcw/default.aspx?cite=82.87.060"
+format = "html"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "97c7ce6ca66a873346f79a0f05ff922367d9ab33bb09a5d858b3705761eaea57"
+notes = "Statutory standard deduction and charitable donation deduction for Washington capital gains excise tax."

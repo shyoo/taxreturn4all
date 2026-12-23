@@ -1,0 +1,131 @@
+# Alabama Department of Revenue forms, instructions, and tables, tax year 2025.
+
+[[source]]
+id = "aldor.f40.2025"
+title = "2025 Alabama Form 40, Individual Income Tax Return (Residents and Part-Year Residents)"
+publisher = "AL-DOR"
+url = "https://www.revenue.alabama.gov/wp-content/uploads/2026/01/25f40blk.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "c001efc5771c1c2ce1da95e57c6a4c4e82cdf529e75024adc6be6cc81927cfe8"
+notes = "Official TY2025 Alabama Form 40 blank return (Residents and Part-Year Residents)."
+
+[[source]]
+id = "aldor.f40_fillable.2025"
+title = "2025 Alabama Form 40 with Calculations (Fillable Return and Schedules)"
+publisher = "AL-DOR"
+url = "https://www.revenue.alabama.gov/wp-content/uploads/2026/01/25f40.pdf"
+revision = "2025"
+retrieved = "2026-11-26"
+sha256 = "ffea0ca6b0f313ecd42981f9b4e8f6b73d4b80128bb61f6ee51509f9f56fad31"
+notes = "Official TY2025 Alabama Form 40 fillable AcroForm packet (Form 40, Schedules A/B/DC/E/DS/HOF/AP/HB/CR/OC/RS/W-2, and worksheets)."
+
+[[source]]
+id = "aldor.f40bk.2025"
+title = "2025 Alabama Form 40 Booklet (Long Return, Residents and Part-Year Residents Forms and Instructions)"
+publisher = "AL-DOR"
+url = "https://www.revenue.alabama.gov/wp-content/uploads/2026/01/25f40bk.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "7871a80bd580dff9bbfe0fd8252664bfd2394d3c51bd98199cdd5162a4b46699"
+notes = "Official TY2025 Alabama Form 40 instruction booklet covering gross income, exemptions, standard deduction, federal income tax deduction, retirement exclusions, tax table, and rate schedule."
+
+[[source]]
+id = "aldor.f40taxtable.2025"
+title = "2025 Alabama Form 40 Tax Table"
+publisher = "AL-DOR"
+url = "https://www.revenue.alabama.gov/wp-content/uploads/2026/01/25f40taxtable.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "35ea587d11a3a29057c876e36f535b3cfa1e2bce60b037d65edcb52b39107e35"
+notes = "Official TY2025 Alabama Form 40 Tax Table (taxable income under $100,000)."
+
+[[source]]
+id = "aldor.fedinctaxded.2025"
+title = "2025 Alabama Federal Income Tax Deduction Worksheet (Form 40 Line 12)"
+publisher = "AL-DOR"
+url = "https://www.revenue.alabama.gov/wp-content/uploads/2026/01/25fedinctaxded.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "317a830e1ef86ba4d82642a24e7c8388d35e2901a2137eac415cf70ac9045a9b"
+notes = "Official TY2025 Federal Income Tax Deduction Worksheet for Form 40 Line 12."
+
+[[source]]
+id = "aldor.schrs.2025"
+title = "2025 Alabama Schedule RS, Retirement Schedule (Form 40)"
+publisher = "AL-DOR"
+url = "https://www.revenue.alabama.gov/wp-content/uploads/2026/01/25schrsblk.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "2ff4be8074daceccb2fd6552e380e90151c4853a392df2cab4b389ca7363a3a2"
+notes = "Official TY2025 Alabama Schedule RS for defined benefit retirement plans and the $6,000 age 65+ defined contribution retirement exclusion."
+
+[[source]]
+id = "aldor.stdded40.2025"
+title = "2025 Alabama Standard Deduction Chart for Form 40"
+publisher = "AL-DOR"
+url = "https://www.revenue.alabama.gov/wp-content/uploads/2026/01/25stddeduction40.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "7739358471308fee80d3e2efc905b3077230f81e9e25b7bb229bc9e4da80e7e4"
+notes = "Official TY2025 sliding-scale Optional Standard Deduction Chart for Form 40."
+
+[[source]]
+id = "aldor.schabdc.2025"
+title = "2025 Alabama Schedules A, B, and DC (Form 40)"
+publisher = "AL-DOR"
+url = "https://www.revenue.alabama.gov/wp-content/uploads/2026/01/25f40schabdc_blk.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "0f7303befa3213c24beabb4a25661bb40c4a373b6699b8f51f692c46c406ae48"
+notes = "Official TY2025 Form 40 Schedules A (Itemized Deductions), B (Interest and Dividend Income), and DC (Donations/Checkoffs)."
+
+[[source]]
+id = "aldor.schdshof.2025"
+title = "2025 Alabama Schedule DS (Dependents) and Schedule HOF (Head of Family)"
+publisher = "AL-DOR"
+url = "https://www.revenue.alabama.gov/wp-content/uploads/2026/01/25schdshofblk.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "ffb72205acc781e43b806143ddb21f0913e8bbff754f19b161600f063f2bad38"
+notes = "Official TY2025 Alabama Schedule DS and Schedule HOF."
+
+[[source]]
+id = "aldor.schcr.2025"
+title = "2025 Alabama Schedule CR, Credit for Taxes Paid to Other States"
+publisher = "AL-DOR"
+url = "https://www.revenue.alabama.gov/wp-content/uploads/2026/01/25schcr_blk.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "3131389ac38edbadc8037ef0b7ab5e581e22287c74439471baca32206728cd59"
+notes = "Official TY2025 Alabama Schedule CR for credit for taxes paid to other states."
+
+[[source]]
+id = "aldor.schw2.2025"
+title = "2025 Alabama Schedule W-2, Wages, Salaries, Tips, etc."
+publisher = "AL-DOR"
+url = "https://www.revenue.alabama.gov/wp-content/uploads/2026/01/25schw2blk.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "1146769c7c6f095c06d5cf8a055c424db8f5d9e4008a0919a6c1ccb7c85172d7"
+notes = "Official TY2025 Alabama Schedule W-2."
+
+[[source]]
+id = "aldor.f40nr.2025"
+title = "2025 Alabama Form 40NR, Individual Nonresident Income Tax Return (Blank)"
+publisher = "AL-DOR"
+url = "https://www.revenue.alabama.gov/wp-content/uploads/2026/01/25f40nrblk.pdf"
+revision = "2025"
+retrieved = "2026-11-30"
+sha256 = "c15373adb22d1d0071cc45c57c90ff70ab23c0cee7b0146fe351d5196d324fae"
+notes = "Official TY2025 Alabama Form 40NR blank nonresident return packet (Form 40NR and Schedules A, B, D, E, CR, DS, W-2)."
+
+[[source]]
+id = "aldor.f40nrbk.2025"
+title = "2025 Alabama Form 40NR Booklet — Nonresident Individual Income Tax Forms and Instructions"
+publisher = "AL-DOR"
+url = "https://www.revenue.alabama.gov/wp-content/uploads/2026/01/25f40nrbk.pdf"
+revision = "2025"
+retrieved = "2026-11-30"
+sha256 = "54601bb5dd776130bebf00191174925161506899c9c4d8450d3de6632dff1f6f"
+notes = "Official TY2025 Alabama Form 40NR instruction booklet detailing Alabama vs everywhere income proration of deductions, exemptions, and federal income tax deduction."

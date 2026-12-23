@@ -1,0 +1,27 @@
+[meta]
+id = "ne-part-year-unsupported"
+tax_year = 2025
+jurisdictions = ["us", "ne"]
+provenance = "synthetic"
+source = "nedor.f1040n.2025 p.1 Line 3; nedor.schs.2025 p.3 Schedule III Partial-Year/Nonresident scope boundary"
+required_forms = ["ne.f1040n"]
+expected_unsupported = ["ne.residency"]
+notes = "Partial-year Nebraska resident boundary scenario. Schedule III partial-year/nonresident income ratio apportionment is outside Tier 1 Form 1040N full-year resident scope, so the engine must emit Unsupported on ne.residency."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1993-02-28"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ne.residency" = "part_year_resident"
+"ne.estimated_payments" = "0.00"
+"ne.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "45000.00", "15" = "NE", "16" = "25000.00", "17" = "900.00" }
+
+[expected]
+"us.f1040.l11a" = "45000"

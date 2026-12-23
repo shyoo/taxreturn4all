@@ -1,0 +1,51 @@
+[meta]
+id = "co-investor-treasury"
+tax_year = 2025
+jurisdictions = ["us", "co"]
+provenance = "synthetic"
+source = "CO DR 0104 (2025) pp.3-6; CO DR 0104AD (2025) p.1; CO 104 Book (2025) pp.10, 14, 18, 35"
+notes = "Single full-year CO investor, age 45. W-2 wages $60,000 (CO withheld $2,600), bank interest $1,200, U.S. Treasury interest (1099-INT box 3) $4,000, long-term capital gain $12,000 ($30,000 proceeds - $18,000 basis). Federal AGI = $77,200, Federal Taxable Income = $61,450. CO DR 0104AD Line 2 subtracts $4,000 U.S. government interest -> CO Taxable Income = $57,450. Tax 4.4% ($57,450 * 0.044 = $2,527.80 -> $2,528). Single TABOR (MAGI $77,200) = $25. Total payments & TABOR $2,625 less $2,528 tax = $97 refund."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1980-08-12"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.1099-b.0.records_complete" = true
+"us.1099-b.0.wash_sale_reviewed" = true
+"co.residency" = "full_year_resident"
+"co.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "2" = "7000.00", "3" = "60000.00", "4" = "3720.00", "5" = "60000.00", "6" = "870.00", "15" = "CO", "16" = "60000.00", "17" = "2600.00" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "1200.00", "3" = "4000.00" }
+
+[[documents]]
+kind = "1099-b"
+owner = "taxpayer"
+boxes = { "1d" = "30000.00", "1e" = "18000.00", "2" = "long", "12" = "true" }
+
+[expected]
+"us.f1040.l2b" = "5200"
+"us.f1040.l7a" = "12000"
+"us.f1040.l11a" = "77200"
+"us.f1040.l15" = "61450"
+"co.dr0104.l1" = "61450"
+"co.dr0104ad.l2" = "4000"
+"co.dr0104ad.l22" = "4000"
+"co.dr0104.l11" = "4000"
+"co.dr0104.l12" = "57450"
+"co.dr0104.l13" = "2528"
+"co.dr0104.l24" = "2600"
+"co.dr0104.l37" = "77200"
+"co.dr0104.l38" = "25"
+"co.dr0104.l39" = "2625"
+"co.dr0104.l40" = "97"
+"co.dr0104.l42" = "97"

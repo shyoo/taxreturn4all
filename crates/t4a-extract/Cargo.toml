@@ -1,0 +1,24 @@
+[package]
+name = "t4a-extract"
+version = "0.1.0"
+description = "Redacting extractor for official tax returns"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+lopdf = { version = "0.38", default-features = false }
+serde = { workspace = true, features = ["derive"] }
+serde_json.workspace = true
+toml.workspace = true
+thiserror.workspace = true
+regex.workspace = true
+t4a-money = { path = "../t4a-money" }
+t4a-pdf = { path = "../t4a-pdf" }
+
+[lints]
+workspace = true
+
+[lib]
+doctest = false

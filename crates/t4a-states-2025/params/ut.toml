@@ -1,0 +1,49 @@
+# Utah parameters for tax year 2025 (returns filed in 2026).
+#
+# Every group carries `source`: citations into documents registered in
+# research/sources/ut-2025.toml.
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("4.5" = 4.5%).
+
+[flat_tax]
+source = "UT TC-40 (2025) p.1 Line 10 (ut-stc.tc40.2025); UT TC-40 Instructions (2025) printed pp.2, 8 [PDF pp.4, 10] (ut-stc.tc40inst.2025); UT H.B. 106 (2025) §§ 4, 8-9 (ut-leg.hb106.2025)"
+over = "0"
+rate = "4.5"
+
+[taxpayer_tax_credit]
+source = "UT TC-40 (2025) p.1 Lines 11-20 (ut-stc.tc40.2025); UT TC-40 Instructions (2025) printed p.8 [PDF p.10] (ut-stc.tc40inst.2025)"
+dependent_exemption = "2111"
+credit_rate = "6"
+phaseout_rate = "1.3"
+phaseout_base = { single = "18213", mfs = "18213", hoh = "27320", mfj = "36426", qss = "36426" }
+
+[qualified_exempt_taxpayer]
+source = "UT TC-40 Instructions (2025) printed p.9 [PDF p.11], Line 21 Worksheet (ut-stc.tc40inst.2025)"
+base_std_deduction = { single = "15750", mfj = "31500", hoh = "23625", qss = "31500", mfs_spouse_not_itemizing = "15750", mfs_spouse_itemizing = "0" }
+
+[social_security_credit]
+source = "UT TC-40 Instructions (2025) printed p.21 [PDF p.23], Code AH Worksheet (ut-stc.tc40inst.2025)"
+rate = "4.5"
+phaseout_rate = "2.5"
+threshold = { mfs = "45000", single = "54000", mfj = "90000", hoh = "90000", qss = "90000" }
+
+[retirement_credit]
+source = "UT TC-40 Instructions (2025) printed p.19 [PDF p.21], Code 18 Worksheet (ut-stc.tc40inst.2025)"
+born_on_or_before = "1952-12-31"
+max_per_person = "450"
+phaseout_rate = "2.5"
+threshold = { mfs = "16000", single = "25000", mfj = "32000", hoh = "32000", qss = "32000" }
+
+[military_retirement_credit]
+source = "UT TC-40 Instructions (2025) printed pp.21-22 [PDF pp.23-24], Code AJ Worksheet (ut-stc.tc40inst.2025)"
+rate = "4.5"
+
+[child_tax_credit]
+source = "UT TC-40 Instructions (2025) printed p.22 [PDF p.24], Code AT Worksheet (ut-stc.tc40inst.2025); UT H.B. 106 (2025) § 6 (ut-leg.hb106.2025)"
+amount_per_child = "1000"
+max_age_exclusive = 6
+phaseout_rate = "10"
+threshold = { mfs = "27000", single = "43000", hoh = "43000", mfj = "54000", qss = "54000" }
+
+[utah_eitc]
+source = "UT TC-40 Instructions (2025) printed p.22 [PDF p.24], Code AM Worksheet (ut-stc.tc40inst.2025)"
+federal_eitc_pct = "20"

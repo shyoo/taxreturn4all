@@ -1,0 +1,106 @@
+# Ohio individual income tax sources, tax year 2025.
+
+[[source]]
+id = "oh-tax.it1040-booklet.2025"
+title = "Ohio 2025 Individual and School District Income Tax Instructions (IT 1040 / SD 100 Booklet)"
+publisher = "OH-Tax"
+url = "https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/forms/ohio_individual/individual/2025/it1040-booklet.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "931b21e7484ba96e561cf2346d8a7d2a8005bd990724b5903c9a90acede5f50e"
+notes = "Official Ohio Department of Taxation instruction booklet for Form IT 1040 and Form SD 100 for tax year 2025."
+
+[[source]]
+id = "oh-tax.it1040-bundle.2025"
+title = "Ohio 2025 Individual Income Tax Return Form IT 1040 and Schedules Bundle"
+publisher = "OH-Tax"
+url = "https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/forms/ohio_individual/individual/2025/1040-bundle-original-fi.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "4e6432e23df3bf181a8e9d7ee5d5bb7e2e96a6a21dd65fa39c625fb8a7e2f57c"
+notes = "Official Ohio Department of Taxation fillable PDF bundle containing Form IT 1040, Schedule of Adjustments, Schedule of Business Income, Schedule of Credits, Schedule of Dependents, and IT WH."
+
+[[source]]
+id = "oh-tax.sd100-bundle.2025"
+title = "Ohio 2025 School District Income Tax Return Form SD 100 Bundle"
+publisher = "OH-Tax"
+url = "https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/forms/ohio_individual/individual/2025/sd100bundle-fi.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "4b065c66f85d9f732e52bc45c78f5ba2d9439c10a9ee1da5dbb95a35bea38a5e"
+notes = "Official Ohio Department of Taxation Form SD 100 bundle for School District Income Tax (out-of-scope local tax boundary)."
+
+[[source]]
+id = "oh-leg.orc-5747-01.2025"
+title = "Ohio Revised Code Section 5747.01 — Income Tax Definitions"
+publisher = "OH-Legislature"
+url = "https://codes.ohio.gov/ohio-revised-code/section-5747.01"
+format = "html"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "fc440e710e37343053f8cd676be982fd4f13442a1d7626eb0c8427cc7a439226"
+notes = "Ohio statutory definitions of adjusted gross income, business income, and nonbusiness income."
+
+[[source]]
+id = "oh-leg.orc-5747-02.2025"
+title = "Ohio Revised Code Section 5747.02 — Income Tax Levy and Rates"
+publisher = "OH-Legislature"
+url = "https://codes.ohio.gov/ohio-revised-code/section-5747.02"
+format = "html"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "7dae709c2529b9a7c7122a85bb3108af286038c4c7675169ed4dc9608c008c37"
+notes = "Ohio statutory nonbusiness income tax brackets, business income flat 3% rate, and bracket schedule."
+
+[[source]]
+id = "oh-leg.orc-5747-022.2025"
+title = "Ohio Revised Code Section 5747.022 — Tax Credit for Personal Exemptions"
+publisher = "OH-Legislature"
+url = "https://codes.ohio.gov/ohio-revised-code/section-5747.022"
+format = "html"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "c48aa3445d6258f12ba2693b125e6a1cb197d6b6cf158bfeb7bd87f45cab1957"
+notes = "Ohio $20 personal exemption tax credit for taxpayers with modified adjusted gross income less exemptions under $30,000."
+
+[[source]]
+id = "oh-leg.orc-5747-025.2025"
+title = "Ohio Revised Code Section 5747.025 — Personal Exemptions"
+publisher = "OH-Legislature"
+url = "https://codes.ohio.gov/ohio-revised-code/section-5747.025"
+format = "html"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "ecbd69b7e3a440a3bd95b46d54eca34168b821f9a2593a50bb8b80022419b7b8"
+notes = "Ohio tiered personal and dependent exemptions ($2,400 / $2,150 / $1,900) and MAGI $750,000 limitation."
+
+[[source]]
+id = "oh-leg.orc-5747-05.2025"
+title = "Ohio Revised Code Section 5747.05 — Income Tax Credits"
+publisher = "OH-Legislature"
+url = "https://codes.ohio.gov/ohio-revised-code/section-5747.05"
+format = "html"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "438d7bb6a5a79e898b70520e0d1cc25041ac44edf2bfbeeb91e0b2df03920559"
+notes = "Ohio joint filing credit, resident credit, and other individual income tax credits."
+
+[[source]]
+id = "oh-tax.itnrc.2025"
+title = "Ohio 2025 Form IT NRC — Ohio Nonresident Credit Calculation"
+publisher = "OH-Tax"
+url = "https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/forms/ohio_individual/individual/2025/itnrc-fi.pdf"
+revision = "2025"
+retrieved = "2026-11-28"
+sha256 = "7e2f83559370510e129a6d720e090ae08aeefffcc75083c0b91561df85639c52"
+notes = "Official Ohio Department of Taxation fillable 2025 Form IT NRC for part-year resident and nonresident credit calculation."
+
+[[source]]
+id = "oh-tax.itrc.2025"
+title = "Ohio 2025 Form IT RC — Ohio Resident Credit Calculation"
+publisher = "OH-Tax"
+url = "https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/forms/ohio_individual/individual/2025/itrc-fi.pdf"
+revision = "2025"
+retrieved = "2026-11-28"
+sha256 = "ebd9960d6a8004d6803f0f22238f989043db794e9ebc9aa9fcb3d5588112cb48"
+notes = "Official Ohio Department of Taxation fillable 2025 Form IT RC for resident credit for income taxes paid to another state or DC."

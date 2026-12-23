@@ -1,0 +1,35 @@
+[meta]
+id = "ok-nonresident-zero-source"
+tax_year = 2026
+jurisdictions = ["us", "ok"]
+provenance = "synthetic"
+source = "ok-otc.f511nr-pkt.2025 baseline; ok-leg.hb2764.2025; research/specs/2026/ok/phase2.md"
+notes = "Phase 2 Worked Example 1: Single OK nonresident with $100,000 TX W-2 and zero Oklahoma-sourced income. All-source TI $92,650 -> Form 511-NR L6 $0 -> L17 0.0000 -> L18 $0 -> total_tax $0."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1990-01-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ok.residency" = "nonresident"
+"ok.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "100000.00", "15" = "TX", "16" = "100000.00", "17" = "0.00" }
+
+[expected]
+"ok.f511.l1" = "100000"
+"ok.f511nr.l7" = "100000"
+"ok.f511nr.l6" = "0"
+"ok.f511.l7" = "0"
+"ok.f511.l13" = "92650"
+"ok.f511.l14" = "3956"
+"ok.f511nr.l16" = "3956"
+"ok.f511nr.l18" = "0"
+"ok.f511.l18" = "0"
+"ok.summary.agi" = "0"
+"ok.summary.total_tax" = "0"
+"ok.summary.refund_or_owed" = "0"

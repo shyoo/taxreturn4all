@@ -1,0 +1,53 @@
+[meta]
+id = "la-senior-ss-retirement"
+tax_year = 2025
+jurisdictions = ["us", "la"]
+provenance = "synthetic"
+source = "la-ldor.it540.2025 p.8; la-ldor.it540i.2025 p.1, What's New & p.6, Codes 06E, 07E; la-leg.act11-2024-3es.2024 (La. R.S. 47:44.1(A)); IRS Pub 915 (2025); research/specs/2025/la/resident.md"
+notes = "MFJ full-year Louisiana retirees (both age 67) with $45,000 taxpayer private pension, $10,000 spouse private pension, $5,000 bank interest, and $36,000 Social Security benefits. Federal taxable SS (l6b) = $30,600; Federal AGI = $90,600. LA Schedule E exempts $30,600 Social Security (Code 07E) plus $12,000 taxpayer + $10,000 spouse = $22,000 under Code 06E (increased to $12,000/person by Act 11). LA AGI = $38,000; standard deduction = $25,000; LA taxable income = $13,000; 3% tax = $390."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1958-03-10"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.dob" = "1958-09-22"
+"us.spouse.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"la.residency" = "full_year_resident"
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "45000.00", "2a" = "45000.00", "7" = "7", "7.ira_sep_simple" = "false" }
+
+[[documents]]
+kind = "1099-r"
+owner = "spouse"
+boxes = { "1" = "10000.00", "2a" = "10000.00", "7" = "7", "7.ira_sep_simple" = "false" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "5000.00" }
+
+[[documents]]
+kind = "ssa-1099"
+owner = "taxpayer"
+boxes = { "5" = "36000.00", "6" = "0.00" }
+
+[expected]
+"us.f1040.l6a" = "36000"
+"us.f1040.l6b" = "30600"
+"us.f1040.l11a" = "90600"
+"la.sche.code_06e" = "22000"
+"la.sche.code_07e" = "30600"
+"la.sche.l4h" = "52600"
+"la.sche.l5" = "38000"
+"la.summary.agi" = "38000"
+"la.it540.l7" = "38000"
+"la.it540.l8" = "25000"
+"la.it540.l10" = "13000"
+"la.it540.l11" = "390"
+"la.summary.total_tax" = "390"
+"la.summary.refund_or_owed" = "-390"

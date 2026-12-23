@@ -1,0 +1,58 @@
+[meta]
+id = "eic-single-agi-exceeds-earned-income"
+tax_year = 2025
+jurisdictions = ["us"]
+expected_unsupported = []
+provenance = "synthetic"
+source = "Adapted from IRS-Public/direct-file e365f9f43446010af36cccf7edecc52953c00fe9 direct-file/backend/src/test/resources/scenarios/single-eitc-agi-exceeds-earned-income.json (sha256 5cec34947ffa9cdb7534e22e875c714e2ef897457e51fce33b008a8ef6eda872, public domain/CC0, TY2024 synthetic). Expected TY2025 lines independently derived from irs.f1040.2025, irs.f1040s1.2025, irs.i1040gi.2025 pp.34,39-47,50-51,68,89 and irs.p596.2025 p.9; see research/PUBLIC-EIC-PILOT-IMPLEMENTATION.md."
+notes = "Pilot edge: AGI (15802) exceeds EIC earned income (7300) because 1099-G unemployment is income but not earned income (Pub 596 p.9), so Worksheet A Part 2 compares the AGI table row. Inputs kept from upstream: single, unmarried at year end (upstream maritalStatus=single; Pub 501 (2025) p.6), DOB 1985-01-23, cannot be claimed (canBeClaimed=false), not a qualifying child of another (eitcQcOfAnother=false), no prior EIC disallowance (eitcHadImproperClaims=false), W-2 box 1 7300/box 2 300, 1099-G box 1 8502/box 4 920. Upstream identity, address, TIN, EIN, payer/employer names, contact and bank data omitted; W-2 boxes 3-6 omitted (no TY2025 line here reads them). SYNTHETIC ADAPTATIONS, not stated by upstream: us.taxpayer.ssn_valid_for_eic=true (upstream gives only a fictional TIN) and us.main_home_in_us_over_half_year=true (upstream gives only a US address and isUsCitizenFullYear=true). Without them the engine must emit an Error, which crates/t4a-session/tests/eic_agi_pilot.rs checks, and export refuses. Derivation: 1z 7300; Sch1 l7 = l10 = 8502; 9 = 11a = 11b = 15802; 12e 15750 (single, f1040 p.2); 15 = 52; 16 = 6 (Tax Table p.68 row 50-75); 24 = 6. EIC Steps 1-5 (pp.40-42): 15802 < 19104, investment income 0, no qualifying child, age 40, earned income 7300 < 19104, no SE. Worksheet A (p.46): l1 7300; l2 560 (EIC Table p.50 row 7300-7350, single/0); l3 15802; l4 No; l5 251 (p.51 row 15800-15850, since 15802 >= 10620); l6 = min = 251. 25a 300; 25b 920 (p.39); 25d 1220; 27a = 32 = 251; 33 1471; 34 = 35a = 1465. Upstream TY2024 PDF values (tax 121, EIC 212, refund 1311) use TY2024 law and are not compared."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "unmarried"
+"us.taxpayer.dob" = "1985-01-23"
+"us.taxpayer.can_be_claimed_as_dependent" = false
+"us.taxpayer.is_qualifying_child_of_another" = false
+"us.eic.prior_disallowance" = "none"
+"us.taxpayer.ssn_valid_for_eic" = true
+"us.main_home_in_us_over_half_year" = true
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "7300", "2" = "300" }
+
+[[documents]]
+kind = "1099-g"
+owner = "taxpayer"
+boxes = { "1" = "8502", "4" = "920" }
+
+[expected]
+"us.f1040.l1a" = "7300"
+"us.f1040.l1z" = "7300"
+"us.sch1.l7" = "8502"
+"us.sch1.l10" = "8502"
+"us.f1040.l8" = "8502"
+"us.f1040.l9" = "15802"
+"us.f1040.l11a" = "15802"
+"us.f1040.l11b" = "15802"
+"us.f1040.l12e" = "15750"
+"us.f1040.l15" = "52"
+"us.f1040.l16" = "6"
+"us.f1040.l24" = "6"
+"us.f1040.l25a" = "300"
+"us.f1040.l25b" = "920"
+"us.f1040.l25d" = "1220"
+"us.eic.investment_income" = "0"
+"us.eic.earned_income" = "7300"
+"us.eic.eligible" = "true"
+"us.f1040.ws.eic_a.l1" = "7300"
+"us.f1040.ws.eic_a.l2" = "560"
+"us.f1040.ws.eic_a.l3" = "15802"
+"us.f1040.ws.eic_a.l5" = "251"
+"us.f1040.ws.eic_a.l6" = "251"
+"us.f1040.l27a" = "251"
+"us.f1040.l32" = "251"
+"us.f1040.l33" = "1471"
+"us.f1040.l34" = "1465"
+"us.f1040.l35a" = "1465"

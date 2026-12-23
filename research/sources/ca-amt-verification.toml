@@ -1,0 +1,17 @@
+[[source]]
+id = "ftb.schp.2025"
+title = "2025 Schedule P (540), Alternative Minimum Tax and Credit Limitations - Residents"
+publisher = "FTB"
+url = "https://www.ftb.ca.gov/forms/2025/2025-540-p.pdf"
+revision = "2025"
+retrieved = "2026-10-22"
+sha256 = "87b27d1611d4085da26b9f68e4957f9cbe08592c14eefc4b7ff35d12de0475ef"
+
+[[source]]
+id = "ftb.ischp.2025"
+title = "2025 Instructions for Schedule P (540)"
+publisher = "FTB"
+url = "https://www.ftb.ca.gov/forms/2025/2025-540-p-instructions.html"
+revision = "2025"
+retrieved = "2026-10-22"
+sha256 = "55b454014a9abdc67b6b42db9a1a2c6dc025aa58b8131e58e9189028da7a4456"

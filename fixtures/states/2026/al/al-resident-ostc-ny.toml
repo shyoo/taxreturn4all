@@ -1,0 +1,50 @@
+[meta]
+id = "al-resident-ostc-ny"
+tax_year = 2026
+jurisdictions = ["us", "al"]
+provenance = "synthetic"
+source = "aldor.schcr.2025 p. 1; aldor.f40_fillable.2025 Sch OC Part A; aldor.f40bk.2025 pp. 10, 22; research/specs/2026/al/phase2.md"
+notes = "Phase 2 Worked Example 4: Single full-year AL resident with $60,000 AL W-2 ($2,500 AL withheld) and $40,000 NY W-2 ($3,000 NY tax paid). AL tax $4,103; Schedule CR Col E $1,963; Schedule OC Part A A3 0.4000 -> A4 cap $1,641 -> A6 credit $1,641 -> net AL tax $2,462."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1986-09-08"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"al.residency" = "full_year_resident"
+"al.other_state_credit_claimed" = true
+"al.ostc.other_state" = "NY"
+"al.ostc.qualifying_income" = "40000.00"
+"al.ostc.tax_paid" = "3000.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "15" = "AL", "16" = "60000.00", "17" = "2500.00" }
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "40000.00", "15" = "NY", "16" = "40000.00", "17" = "3000.00" }
+
+[expected]
+"us.f1040.l11b" = "100000"
+"us.f1040.l22" = "13170"
+"al.f40.l10" = "100000"
+"al.f40.l11" = "2500"
+"al.f40.l12" = "13170"
+"al.f40.l13" = "1500"
+"al.f40.l16" = "82830"
+"al.f40.l17" = "4103"
+"al.schcr.l26" = "40000"
+"al.schcr.col_d" = "3000"
+"al.schcr.col_e" = "1963"
+"al.schcr.l27" = "1963"
+"al.schoc.part_a.a4" = "1641"
+"al.schoc.part_a.a6" = "1641"
+"al.f40.l18" = "2462"
+"al.f40.l22" = "2500"
+"al.summary.agi" = "100000"
+"al.summary.total_tax" = "2462"
+"al.summary.refund_or_owed" = "38"

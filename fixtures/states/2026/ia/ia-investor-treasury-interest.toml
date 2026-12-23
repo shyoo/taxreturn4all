@@ -1,0 +1,44 @@
+[meta]
+id = "ia-investor-treasury-interest"
+tax_year = 2026
+jurisdictions = ["us", "ia"]
+provenance = "synthetic"
+source = "ia-leg.code-422-7.2026; ia-leg.code-422-5.2026; research/specs/2026/ia/resident.md"
+notes = "Single full-year IA resident under 65 with $80,000 W-2 ($3,000 IA wh), $6,000 bank interest + $4,000 US Treasury interest, and $20,000 LTCG. FAGI = $110,000; fed std ded $16,100 -> FTI $93,900; IA Schedule 1 subtracts $4,000 Treasury interest -> IA taxable income = $89,900; 3.8% tax = $3,416 less $40 = $3,376; owed $376."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1983-08-22"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.capital_sales.0.proceeds" = "50000.00"
+"us.capital_sales.0.basis" = "30000.00"
+"us.capital_sales.0.term" = "long"
+"us.capital_sales.0.records_complete" = true
+"us.capital_sales.0.wash_sale_reviewed" = true
+"ia.residency" = "full_year_resident"
+"ia.local_tax_applicable" = false
+"ia.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "80000.00", "15" = "IA", "16" = "80000.00", "17" = "3000.00" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "6000.00", "3" = "4000.00" }
+
+[expected]
+"us.f1040.l11b" = "110000"
+"ia.ia1040.l2" = "93900"
+"ia.sch1.l1b" = "4000"
+"ia.ia1040.l4" = "89900"
+"ia.ia1040.l5" = "3416"
+"ia.ia1040.l8" = "40"
+"ia.ia1040.l12" = "3376"
+"ia.summary.agi" = "110000"
+"ia.summary.total_tax" = "3376"
+"ia.summary.refund_or_owed" = "-376"

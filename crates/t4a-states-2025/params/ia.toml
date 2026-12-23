@@ -1,0 +1,42 @@
+# Iowa parameters for tax year 2025 (returns filed in 2026).
+#
+# Every group carries `source`: citations into documents registered in
+# research/sources/ia-2025.toml (cache them with `cargo xtask fetch-sources`).
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("3.8" = 3.8%).
+
+[regime]
+source = "ia-dor.ia1040.2025; ia-dor.ia1040-instructions.2025 pp.3, 9-10; ia-leg.sf2442.2024"
+regime = "flat_tax"
+starting_point = "federal_taxable_income"
+filing_required = true
+
+[flat_tax]
+source = "ia-dor.ia1040.2025 line 5; ia-dor.ia1040-instructions.2025 pp.3, 12; ia-leg.sf2442.2024; ia-leg.code-422-5.2025 (§ 422.5(1)(a))"
+rate = "3.8"
+
+[exemption_credits]
+source = "ia-dor.ia1040.2025 Step 3 lines a-d; ia-dor.ia1040-instructions.2025 p.8; ia-leg.code-422-12.2025 (§ 422.12(2)(a))"
+personal_single_mfs_qss = "40"
+personal_mfj_hoh = "80"
+age_65_or_blind_each = "20"
+dependent_each = "40"
+
+[modifications]
+source = "ia-dor.ia1040.2025 Schedule 1 lines 1, 5, 7; ia-dor.ia1040-instructions.2025 pp.64-68; ia-leg.code-422-7.2025; ia-leg.hf2317.2022"
+social_security_exempt = true
+us_govt_interest_exempt = true
+retirement_exclusion_age_min = 55
+retirement_exclusion_full = true
+
+[low_income_thresholds]
+source = "ia-dor.ia1040-instructions.2025 pp.10-13; ia-leg.code-422-5.2025 (§ 422.5(2)-(3))"
+single_mfs = "9000"
+single_mfs_65_plus = "24000"
+mfj_hoh_qss = "13500"
+mfj_hoh_qss_65_plus = "32000"
+dependent_filer_single = "5000"
+alternate_tax_rate = "4.3"
+
+[local_surtax]
+source = "ia-dor.ia1040.2025 line 19; ia-dor.ia1040-instructions.2025 p.42"
+tier1_supported = false

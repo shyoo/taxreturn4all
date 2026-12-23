@@ -1,0 +1,536 @@
+form = "f3514"
+jurisdiction = "ca"
+year = 2025
+source = "ftb.blank.f3514.2025"
+pdf = "forms/official/2025/f3514.pdf"
+sequence = "2"
+complete = false
+
+[[fields]]
+id = "id.taxpayer.name"
+field = "3514_Form_1000"
+kind = "text"
+page = 1
+rect = [40.8, 681.14, 455.986, 698.64]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "3514_Form_1001"
+kind = "ssn"
+page = 1
+rect = [465.12, 681.38, 571.28, 698.88]
+pii = true
+
+[[fields]]
+id = "ca.f3514.l0.separated"
+field = "3514_Form_1002 CB"
+kind = "checkbox"
+page = 1
+rect = [549.96, 645.4, 566.52, 662.4]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "ca.f3514.l1a.yes"
+field = "3514_Form_1003 RB"
+kind = "checkbox"
+page = 1
+rect = [456.5, 526.0, 473.16, 543.0]
+pii = false
+on_value = "0"
+
+[[fields]]
+id = "ca.f3514.l1a.no"
+field = "3514_Form_1003 RB"
+kind = "checkbox"
+page = 1
+rect = [507.0, 526.14, 523.8, 543.0]
+pii = false
+on_value = "1"
+
+[[fields]]
+id = "ca.f3514.l1b.yes"
+field = "3514_Form_1004 RB"
+kind = "checkbox"
+page = 1
+rect = [456.5, 502.0, 473.16, 519.0]
+pii = false
+on_value = "0"
+
+[[fields]]
+id = "ca.f3514.l1b.no"
+field = "3514_Form_1004 RB"
+kind = "checkbox"
+page = 1
+rect = [507.0, 502.08, 523.68, 519.12]
+pii = false
+on_value = "1"
+
+[[fields]]
+id = "ca.f3514.l2"
+field = "3514_Form_1005"
+kind = "money-dollars"
+page = 1
+rect = [458.64, 478.0, 549.6, 494.64]
+pii = false
+
+[[fields]]
+id = "ca.f3514.l3"
+field = "3514_Form_1006"
+kind = "money-dollars"
+page = 1
+rect = [458.64, 454.0, 549.6, 470.88]
+pii = false
+
+[[fields]]
+id = "ca.f3514.l4"
+field = "3514_Form_1007"
+kind = "money-dollars"
+page = 1
+rect = [458.64, 406.0, 549.6, 422.88]
+pii = false
+
+[[fields]]
+id = "ca.f3514.l5.0"
+field = "3514_Form_1008"
+kind = "text"
+page = 1
+rect = [127.34, 334.08, 254.64, 350.88]
+pii = true
+
+[[fields]]
+id = "ca.f3514.l6.0"
+field = "3514_Form_1009"
+kind = "text"
+page = 1
+rect = [127.34, 310.0, 254.64, 327.12]
+pii = true
+
+[[fields]]
+id = "ca.f3514.l7.0"
+field = "3514_Form_1010"
+kind = "ssn"
+page = 1
+rect = [127.34, 286.0, 254.3, 303.12]
+pii = true
+
+[[fields]]
+id = "ca.f3514.l8.0"
+field = "3514_Form_1011"
+kind = "date"
+page = 1
+rect = [127.2, 237.84, 204.24, 254.88]
+pii = true
+
+[[fields]]
+id = "ca.f3514.l9a.0.yes"
+field = "3514_Form_1012 RB"
+kind = "checkbox"
+page = 1
+rect = [132.12, 190.32, 148.56, 207.12]
+pii = false
+on_value = "0"
+
+[[fields]]
+id = "ca.f3514.l9a.0.no"
+field = "3514_Form_1012 RB"
+kind = "checkbox"
+page = 1
+rect = [182.58, 190.2, 199.14, 207.12]
+pii = false
+on_value = "1"
+
+[[fields]]
+id = "ca.f3514.l9b.0.yes"
+field = "3514_Form_1013 RB"
+kind = "checkbox"
+page = 1
+rect = [132.12, 142.08, 148.56, 159.0]
+pii = false
+on_value = "0"
+
+[[fields]]
+id = "ca.f3514.l9b.0.no"
+field = "3514_Form_1013 RB"
+kind = "checkbox"
+page = 1
+rect = [182.58, 142.2, 199.38, 159.0]
+pii = false
+on_value = "1"
+
+[[fields]]
+id = "ca.f3514.l10.0"
+field = "3514_Form_1014"
+kind = "text"
+page = 1
+rect = [127.2, 105.88, 254.4, 122.88]
+pii = false
+
+[[fields]]
+id = "ca.f3514.l11.0"
+field = "3514_Form_1015"
+kind = "text"
+page = 1
+rect = [127.44, 69.3, 153.75, 86.3]
+pii = false
+
+[[fields]]
+id = "ca.f3514.l12a.0"
+field = "3514_Form_2001"
+kind = "text"
+page = 2
+rect = [105.36, 681.5, 362.64, 698.46]
+pii = true
+
+[[fields]]
+id = "ca.f3514.l12b.0"
+field = "3514_Form_2002"
+kind = "text"
+page = 2
+rect = [105.36, 645.243, 232.8, 662.5]
+pii = true
+
+[[fields]]
+id = "ca.f3514.l12c.0"
+field = "3514_Form_2003"
+kind = "text"
+page = 2
+rect = [256.3, 645.5, 275.88, 662.5]
+pii = false
+
+[[fields]]
+id = "ca.f3514.l12d.0"
+field = "3514_Form_2004"
+kind = "text"
+page = 2
+rect = [298.8, 646.6, 440.64, 663.6]
+pii = true
+
+[[fields]]
+id = "ca.f3514.l5.1"
+field = "3514_Form_1016"
+kind = "text"
+page = 1
+rect = [285.6, 334.08, 413.1, 350.88]
+pii = true
+
+[[fields]]
+id = "ca.f3514.l6.1"
+field = "3514_Form_1017"
+kind = "text"
+page = 1
+rect = [285.6, 310.0, 413.1, 327.12]
+pii = true
+
+[[fields]]
+id = "ca.f3514.l7.1"
+field = "3514_Form_1018"
+kind = "ssn"
+page = 1
+rect = [285.6, 286.0, 413.1, 303.12]
+pii = true
+
+[[fields]]
+id = "ca.f3514.l8.1"
+field = "3514_Form_1019"
+kind = "date"
+page = 1
+rect = [285.6, 238.08, 362.64, 255.12]
+pii = true
+
+[[fields]]
+id = "ca.f3514.l9a.1.yes"
+field = "3514_Form_1020 RB"
+kind = "checkbox"
+page = 1
+rect = [290.94, 190.08, 307.5, 207.12]
+pii = false
+on_value = "0"
+
+[[fields]]
+id = "ca.f3514.l9a.1.no"
+field = "3514_Form_1020 RB"
+kind = "checkbox"
+page = 1
+rect = [341.25, 190.14, 357.84, 207.12]
+pii = false
+on_value = "1"
+
+[[fields]]
+id = "ca.f3514.l9b.1.yes"
+field = "3514_Form_1021 RB"
+kind = "checkbox"
+page = 1
+rect = [290.94, 142.2, 307.74, 159.0]
+pii = false
+on_value = "0"
+
+[[fields]]
+id = "ca.f3514.l9b.1.no"
+field = "3514_Form_1021 RB"
+kind = "checkbox"
+page = 1
+rect = [341.25, 142.2, 358.05, 159.0]
+pii = false
+on_value = "1"
+
+[[fields]]
+id = "ca.f3514.l10.1"
+field = "3514_Form_1022"
+kind = "text"
+page = 1
+rect = [285.6, 105.88, 412.8, 122.88]
+pii = false
+
+[[fields]]
+id = "ca.f3514.l11.1"
+field = "3514_Form_1023"
+kind = "text"
+page = 1
+rect = [285.6, 69.3, 312.18, 86.3]
+pii = false
+
+[[fields]]
+id = "ca.f3514.l12a.1"
+field = "3514_Form_2005"
+kind = "text"
+page = 2
+rect = [105.36, 609.24, 362.5, 626.4]
+pii = true
+
+[[fields]]
+id = "ca.f3514.l12b.1"
+field = "3514_Form_2006"
+kind = "text"
+page = 2
+rect = [105.24, 573.0, 233.0, 590.0]
+pii = true
+
+[[fields]]
+id = "ca.f3514.l12c.1"
+field = "3514_Form_2007"
+kind = "text"
+page = 2
+rect = [256.5, 572.8, 276.0, 589.8]
+pii = false
+
+[[fields]]
+id = "ca.f3514.l12d.1"
+field = "3514_Form_2008"
+kind = "text"
+page = 2
+rect = [299.76, 573.4, 441.72, 590.4]
+pii = true
+
+[[fields]]
+id = "ca.f3514.l5.2"
+field = "3514_Form_1024"
+kind = "text"
+page = 1
+rect = [444.24, 334.08, 571.44, 350.88]
+pii = true
+
+[[fields]]
+id = "ca.f3514.l6.2"
+field = "3514_Form_1025"
+kind = "text"
+page = 1
+rect = [444.24, 310.0, 571.44, 327.12]
+pii = true
+
+[[fields]]
+id = "ca.f3514.l7.2"
+field = "3514_Form_1026"
+kind = "ssn"
+page = 1
+rect = [444.24, 286.0, 571.44, 303.12]
+pii = true
+
+[[fields]]
+id = "ca.f3514.l8.2"
+field = "3514_Form_1027"
+kind = "date"
+page = 1
+rect = [444.0, 238.08, 521.04, 255.12]
+pii = true
+
+[[fields]]
+id = "ca.f3514.l9a.2.yes"
+field = "3514_Form_1028 RB"
+kind = "checkbox"
+page = 1
+rect = [448.75, 190.08, 465.36, 207.12]
+pii = false
+on_value = "0"
+
+[[fields]]
+id = "ca.f3514.l9a.2.no"
+field = "3514_Form_1028 RB"
+kind = "checkbox"
+page = 1
+rect = [499.45, 190.14, 516.0, 207.12]
+pii = false
+on_value = "1"
+
+[[fields]]
+id = "ca.f3514.l9b.2.yes"
+field = "3514_Form_1029 RB"
+kind = "checkbox"
+page = 1
+rect = [448.75, 142.2, 465.55, 159.0]
+pii = false
+on_value = "0"
+
+[[fields]]
+id = "ca.f3514.l9b.2.no"
+field = "3514_Form_1029 RB"
+kind = "checkbox"
+page = 1
+rect = [499.45, 142.2, 516.25, 159.0]
+pii = false
+on_value = "1"
+
+[[fields]]
+id = "ca.f3514.l10.2"
+field = "3514_Form_1030"
+kind = "text"
+page = 1
+rect = [444.24, 105.4, 571.44, 122.4]
+pii = false
+
+[[fields]]
+id = "ca.f3514.l11.2"
+field = "3514_Form_1031"
+kind = "text"
+page = 1
+rect = [444.1, 69.3, 470.88, 86.3]
+pii = false
+
+[[fields]]
+id = "ca.f3514.l12a.2"
+field = "3514_Form_2009"
+kind = "text"
+page = 2
+rect = [105.24, 537.5, 362.64, 554.3]
+pii = true
+
+[[fields]]
+id = "ca.f3514.l12b.2"
+field = "3514_Form_2010"
+kind = "text"
+page = 2
+rect = [105.24, 501.16, 233.04, 518.16]
+pii = true
+
+[[fields]]
+id = "ca.f3514.l12c.2"
+field = "3514_Form_2011"
+kind = "text"
+page = 2
+rect = [256.32, 500.92, 276.0, 517.92]
+pii = false
+
+[[fields]]
+id = "ca.f3514.l12d.2"
+field = "3514_Form_2012"
+kind = "text"
+page = 2
+rect = [299.8, 501.5, 441.6, 518.5]
+pii = true
+
+[[fields]]
+id = "ca.f3514.l13"
+field = "3514_Form_2013"
+kind = "money-dollars"
+page = 2
+rect = [458.4, 453.52, 549.6, 470.52]
+pii = false
+
+[[fields]]
+id = "ca.f3514.l14"
+field = "3514_Form_2014"
+kind = "money-dollars"
+page = 2
+rect = [458.4, 429.4, 549.6, 446.4]
+pii = false
+
+[[fields]]
+id = "ca.f3514.l15"
+field = "3514_Form_2015"
+kind = "money-dollars"
+page = 2
+rect = [458.4, 405.4, 549.6, 422.4]
+pii = false
+
+[[fields]]
+id = "ca.f3514.l16"
+field = "3514_Form_2016"
+kind = "money-dollars"
+page = 2
+rect = [458.4, 381.4, 549.6, 398.4]
+pii = false
+
+[[fields]]
+id = "ca.f3514.l17"
+field = "3514_Form_2017"
+kind = "money-dollars"
+page = 2
+rect = [458.4, 357.4, 549.6, 374.4]
+pii = false
+
+[[fields]]
+id = "ca.f3514.l18"
+field = "3514_Form_2018"
+kind = "money-dollars"
+page = 2
+rect = [458.4, 333.4, 549.6, 350.4]
+pii = false
+
+[[fields]]
+id = "ca.f3514.l19"
+field = "3514_Form_2027"
+kind = "money-dollars"
+page = 2
+rect = [458.46, 141.4, 549.6, 158.4]
+pii = false
+
+[[fields]]
+id = "ca.f3514.l20"
+field = "3514_Form_2028"
+kind = "money-dollars"
+page = 2
+rect = [458.4, 93.5, 549.6, 110.5]
+pii = false
+
+[[fields]]
+id = "ca.f3514.l23"
+field = "3514_Form_3003"
+kind = "money-dollars"
+page = 3
+rect = [458.5, 597.5, 549.6, 614.5]
+pii = false
+
+[[fields]]
+id = "ca.f3514.l28"
+field = "3514_Form_3012"
+kind = "money-dollars"
+page = 3
+rect = [458.52, 332.68, 549.66, 349.68]
+pii = false
+
+[[fields]]
+id = "ca.f3514.l34"
+field = "3514_Form_4003"
+kind = "money-dollars"
+page = 4
+rect = [458.4, 513.52, 549.6, 530.4]
+pii = false
+
+[[fields]]
+id = "ca.f3514.l39"
+field = "3514_Form_4010"
+kind = "money-dollars"
+page = 4
+rect = [458.64, 153.52, 549.6, 170.4]
+pii = false

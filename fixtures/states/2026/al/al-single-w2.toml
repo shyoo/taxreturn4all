@@ -1,0 +1,26 @@
+[meta]
+id = "al-single-w2"
+tax_year = 2026
+jurisdictions = ["us", "al"]
+provenance = "synthetic"
+source = "research/specs/2026/al/resident.md"
+notes = "Single taxpayer under 65 with $55,000 W-2 income and AL withholding."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1990-05-10"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"al.residency" = "full_year_resident"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "55000.00", "15" = "AL", "16" = "55000.00", "17" = "2100.00" }
+
+[expected]
+"al.f40.l10" = "55000"
+"al.f40.l11" = "2500"
+"al.f40.l13" = "1500"
+"al.summary.agi" = "55000"

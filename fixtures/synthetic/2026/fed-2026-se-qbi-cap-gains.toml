@@ -1,0 +1,50 @@
+[meta]
+id = "fed-2026-se-qbi-cap-gains"
+tax_year = 2026
+jurisdictions = ["us"]
+provenance = "synthetic"
+source = "research/specs/2026/us/f1040-core.md Example 4; irs.f1040es.2026, pp. 2, 9; irs.p505.2026, pp. 34, 38-39; irs.rp-25-32.2025 §§ 4.03, 4.26"
+notes = "MFJ with $184,500 SS wage base SE interaction ($48,000 Schedule C), Form 8995 QBI $9,168, QDCGT 15% cap gains ($52,000), Additional Medicare $39, NIIT $1,976, and $1,000 non-itemizer cash charity."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1982-04-01"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.dob" = "1984-05-01"
+"us.spouse.ssn_valid_for_employment" = true
+"us.schc.0.owner" = "taxpayer"
+"us.schc.0.gross_receipts" = "48000.00"
+"us.schc.0.materially_participated" = true
+"us.schd.filed" = true
+"us.schd.l8a.d" = "60000.00"
+"us.schd.l8a.e" = "20000.00"
+"us.charity.non_itemizer_cash" = "1000.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "160000.00", "2" = "32000.00", "3" = "160000.00", "5" = "160000.00" }
+
+[[documents]]
+kind = "w2"
+owner = "spouse"
+boxes = { "1" = "50000.00", "2" = "10000.00", "3" = "50000.00", "5" = "50000.00" }
+
+[[documents]]
+kind = "1099-div"
+owner = "taxpayer"
+boxes = { "1a" = "12000.00", "1b" = "12000.00" }
+
+[expected]
+"us.schse.l12" = "4324"
+"us.schse.l13" = "2162"
+"us.f1040.l11b" = "307838"
+"us.f8995.l15" = "9168"
+"us.f1040.l15" = "265470"
+"us.f1040.l16" = "44229"
+"us.f8959.l18" = "39"
+"us.f8960.l17" = "1976"
+"us.sch2.l21" = "6339"
+"us.f1040.l24" = "50568"
+"us.f1040.l37" = "8568"

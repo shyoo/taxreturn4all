@@ -1,0 +1,42 @@
+[meta]
+id = "il-resident-schcr-ny"
+tax_year = 2026
+jurisdictions = ["us", "il"]
+provenance = "synthetic"
+source = "ildor.schcr.2025; ildor.schcri.2025; research/specs/2026/il/phase2.md"
+notes = "Single full-year Illinois resident with $100,000 W-2 ($2,900 IL withheld) claiming Schedule CR credit for $40,000 NY-taxed income and $2,500 NY tax paid. Schedule CR ratio 0.400 -> limit $1,922 -> net IL tax $2,883; refund $17."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1988-06-20"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"il.residency" = "full_year_resident"
+"il.estimated_payments" = "0.00"
+"il.other_state_credit_claimed" = true
+"il.ostc.other_state" = "NY"
+"il.ostc.qualifying_income" = "40000.00"
+"il.ostc.tax_paid" = "2500.00"
+"il.use_tax.method" = "none"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "100000.00", "15" = "IL", "16" = "100000.00", "17" = "2900.00" }
+
+[expected]
+"us.f1040.l11a" = "100000"
+"il.il1040.l9" = "100000"
+"il.il1040.l11" = "97075"
+"il.il1040.l12" = "4805"
+"il.schcr.l42a" = "100000"
+"il.schcr.l42b" = "40000"
+"il.schcr.l52" = "4805"
+"il.schcr.l54" = "1922"
+"il.schcr.l55" = "1922"
+"il.il1040.l15" = "1922"
+"il.il1040.l25" = "2900"
+"il.summary.agi" = "100000"
+"il.summary.total_tax" = "2883"
+"il.summary.refund_or_owed" = "17"

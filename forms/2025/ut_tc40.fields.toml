@@ -1,0 +1,408 @@
+form = "tc40"
+jurisdiction = "ut"
+year = 2025
+source = "ut-stc.tc40.2025"
+pdf = "research/cache/ut-stc.tc40.2025.pdf"
+sequence = "0"
+complete = false
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "40 Your SSN"
+kind = "ssn"
+page = 1
+rect = [48.2036, 659.005, 117.025, 671.609]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.first"
+field = "40 Your first name"
+kind = "text"
+page = 1
+rect = [137.383, 659.005, 266.988, 671.609]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.last"
+field = "40 Your last name"
+kind = "text"
+page = 1
+rect = [274.029, 671.609, 525.948, 659.005]
+pii = true
+
+[[fields]]
+id = "ut.tc40.l0.residency_tp"
+field = "40 Residency 1"
+kind = "text"
+page = 1
+rect = [541.651, 659.005, 561.735, 671.609]
+pii = false
+
+[[fields]]
+id = "id.spouse.ssn"
+field = "40 Spouse SSN"
+kind = "ssn"
+page = 1
+rect = [48.9536, 634.943, 116.575, 647.547]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.first"
+field = "40 Spouse first name"
+kind = "text"
+page = 1
+rect = [137.464, 634.943, 266.608, 647.547]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.last"
+field = "40 Spouse last name"
+kind = "text"
+page = 1
+rect = [274.769, 647.547, 526.006, 634.943]
+pii = true
+
+[[fields]]
+id = "id.address.street"
+field = "40 Address 1"
+kind = "text"
+page = 1
+rect = [137.545, 610.758, 410.811, 623.362]
+pii = true
+
+[[fields]]
+id = "id.address.city"
+field = "40 City"
+kind = "text"
+page = 1
+rect = [138.627, 586.294, 297.16, 598.898]
+pii = true
+
+[[fields]]
+id = "id.address.state"
+field = "40 State"
+kind = "text"
+page = 1
+rect = [305.257, 586.294, 328.761, 598.898]
+pii = true
+
+[[fields]]
+id = "id.address.zip"
+field = "40 Zip code"
+kind = "text"
+page = 1
+rect = [339.352, 586.294, 410.895, 598.898]
+pii = true
+
+[[fields]]
+id = "ut.tc40.l1.code"
+field = "40 Filing status"
+kind = "text"
+page = 1
+rect = [44.7248, 538.591, 64.8081, 551.195]
+pii = false
+
+[[fields]]
+id = "ut.tc40.l2a"
+field = "40 Exemption a"
+kind = "text"
+page = 1
+rect = [216.924, 563.693, 236.408, 551.089]
+pii = false
+
+[[fields]]
+id = "ut.tc40.l2b"
+field = "40 Exemption b"
+kind = "text"
+page = 1
+rect = [217.124, 538.591, 236.608, 551.195]
+pii = false
+
+[[fields]]
+id = "ut.tc40.l2c"
+field = "40 Exemption total c"
+kind = "text"
+page = 1
+rect = [217.124, 525.989, 236.608, 538.593]
+pii = false
+
+[[fields]]
+id = "ut.tc40.l2d"
+field = "40 Exemption total d"
+kind = "text"
+page = 1
+rect = [217.124, 515.152, 236.608, 527.756]
+pii = false
+
+[[fields]]
+id = "ut.tc40.l4"
+field = "40 Line 4"
+kind = "money-dollars"
+page = 1
+rect = [483.466, 466.275, 567.642, 478.58]
+pii = false
+
+[[fields]]
+id = "ut.tc40.l5"
+field = "40 Line 5"
+kind = "money-dollars"
+page = 1
+rect = [483.466, 442.302, 567.642, 454.608]
+pii = false
+
+[[fields]]
+id = "ut.tc40.l6"
+field = "40 Line 6"
+kind = "money-dollars"
+page = 1
+rect = [483.466, 417.999, 567.642, 430.967]
+pii = false
+
+[[fields]]
+id = "ut.tc40.l7"
+field = "40 Line 7"
+kind = "money-dollars"
+page = 1
+rect = [483.466, 394.358, 567.642, 406.664]
+pii = false
+
+[[fields]]
+id = "ut.tc40.l8"
+field = "40 Line 8"
+kind = "money-dollars"
+page = 1
+rect = [483.466, 370.386, 567.642, 382.692]
+pii = false
+
+[[fields]]
+id = "ut.tc40.l9"
+field = "40 Line 9"
+kind = "money-dollars"
+page = 1
+rect = [483.466, 346.415, 567.642, 358.72]
+pii = false
+
+[[fields]]
+id = "ut.tc40.l10"
+field = "40 Line 10"
+kind = "money-dollars"
+page = 1
+rect = [483.466, 322.442, 567.642, 334.748]
+pii = false
+
+[[fields]]
+id = "ut.tc40.l11"
+field = "40 Line 11"
+kind = "money-dollars"
+page = 1
+rect = [363.097, 298.485, 445.964, 310.791]
+pii = false
+
+[[fields]]
+id = "ut.tc40.l12"
+field = "40 Line 12"
+kind = "money-dollars"
+page = 1
+rect = [363.188, 274.527, 446.055, 286.833]
+pii = false
+
+[[fields]]
+id = "ut.tc40.l13"
+field = "40 Line 13"
+kind = "money-dollars"
+page = 1
+rect = [363.188, 250.57, 446.055, 262.876]
+pii = false
+
+[[fields]]
+id = "ut.tc40.l14"
+field = "40 Line 14"
+kind = "money-dollars"
+page = 1
+rect = [363.188, 226.612, 446.055, 238.918]
+pii = false
+
+[[fields]]
+id = "ut.tc40.l15"
+field = "40 Line 15"
+kind = "money-dollars"
+page = 1
+rect = [363.188, 202.655, 446.055, 214.961]
+pii = false
+
+[[fields]]
+id = "ut.tc40.l16"
+field = "40 Line 16"
+kind = "money-dollars"
+page = 1
+rect = [363.188, 178.697, 446.055, 191.003]
+pii = false
+
+[[fields]]
+id = "ut.tc40.l17"
+field = "40 Line 17"
+kind = "money-dollars"
+page = 1
+rect = [363.188, 154.74, 446.055, 167.046]
+pii = false
+
+[[fields]]
+id = "ut.tc40.l18"
+field = "40 Line 18"
+kind = "money-dollars"
+page = 1
+rect = [363.188, 130.783, 446.055, 143.089]
+pii = false
+
+[[fields]]
+id = "ut.tc40.l19"
+field = "40 Line 19"
+kind = "money-dollars"
+page = 1
+rect = [363.188, 106.825, 446.055, 119.131]
+pii = false
+
+[[fields]]
+id = "ut.tc40.l20"
+field = "40 Line 20"
+kind = "money-dollars"
+page = 1
+rect = [484.121, 82.8676, 567.642, 95.1736]
+pii = false
+
+[[fields]]
+id = "ut.tc40.l21"
+field = "40 Line 21 Check box"
+kind = "checkbox"
+page = 1
+rect = [362.164, 58.575, 375.639, 71.59]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "ut.tc40.l22"
+field = "40 Line 22"
+kind = "money-dollars"
+page = 1
+rect = [484.121, 35.0603, 567.642, 47.366]
+pii = false
+
+[[fields]]
+id = "id.taxpayer.ssn.page2"
+field = "40 Your SSN"
+kind = "ssn"
+page = 2
+rect = [109.987, 731.356, 196.785, 743.662]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.last.page2"
+field = "40 Your last name"
+kind = "text"
+page = 2
+rect = [290.712, 731.398, 448.666, 743.198]
+pii = true
+
+[[fields]]
+id = "ut.tc40.l23"
+field = "40 Line 23"
+kind = "money-dollars"
+page = 2
+rect = [483.868, 707.444, 567.389, 719.75]
+pii = false
+
+[[fields]]
+id = "ut.tc40.l24"
+field = "40 Line 24"
+kind = "money-dollars"
+page = 2
+rect = [484.699, 684.274, 568.22, 696.58]
+pii = false
+
+[[fields]]
+id = "ut.tc40.l25"
+field = "40 Line 25"
+kind = "money-dollars"
+page = 2
+rect = [484.103, 659.775, 567.624, 672.081]
+pii = false
+
+[[fields]]
+id = "ut.tc40.l26"
+field = "40 Line 26"
+kind = "money-dollars"
+page = 2
+rect = [484.103, 635.868, 567.624, 648.174]
+pii = false
+
+[[fields]]
+id = "ut.tc40.l27"
+field = "40 Line 27"
+kind = "money-dollars"
+page = 2
+rect = [484.103, 612.614, 567.624, 624.92]
+pii = false
+
+[[fields]]
+id = "ut.tc40.l31"
+field = "40 Line 31"
+kind = "money-dollars"
+page = 2
+rect = [484.103, 515.663, 567.624, 527.969]
+pii = false
+
+[[fields]]
+id = "ut.tc40.l32"
+field = "40 Line 32"
+kind = "money-dollars"
+page = 2
+rect = [484.103, 491.913, 567.624, 504.219]
+pii = false
+
+[[fields]]
+id = "ut.tc40.l33"
+field = "40 Line 33"
+kind = "money-dollars"
+page = 2
+rect = [484.103, 468.163, 567.624, 480.469]
+pii = false
+
+[[fields]]
+id = "ut.tc40.l34"
+field = "40 Line 34"
+kind = "money-dollars"
+page = 2
+rect = [484.103, 443.788, 567.624, 456.094]
+pii = false
+
+[[fields]]
+id = "ut.tc40.l38"
+field = "40 Line 38"
+kind = "money-dollars"
+page = 2
+rect = [484.103, 348.384, 567.624, 360.69]
+pii = false
+
+[[fields]]
+id = "ut.tc40.l39"
+field = "40 Line 39"
+kind = "money-dollars"
+page = 2
+rect = [484.103, 323.52, 567.624, 335.826]
+pii = false
+
+[[fields]]
+id = "ut.tc40.l41"
+field = "40 Line 41"
+kind = "money-dollars"
+page = 2
+rect = [484.103, 275.841, 567.624, 288.147]
+pii = false
+
+[[fields]]
+id = "ut.tc40.l42"
+field = "40 Line 42"
+kind = "money-dollars"
+page = 2
+rect = [484.103, 252.066, 567.624, 264.372]
+pii = false

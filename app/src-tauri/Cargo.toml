@@ -1,0 +1,44 @@
+[workspace]
+
+[package]
+name = "taxreturn4all"
+version = "0.1.1"
+description = "Tax Return 4 All desktop application"
+authors = ["Tax Return 4 All contributors"]
+license = "Apache-2.0"
+edition = "2024"
+rust-version = "1.85"
+
+[lib]
+name = "app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.7.4", features = [] }
+
+[dependencies]
+serde_json = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+log = "0.4"
+tauri = { version = "2.12.5", features = [] }
+tauri-plugin-log = "2"
+
+t4a-session = { path = "../../crates/t4a-session" }
+t4a-import = { path = "../../crates/t4a-import" }
+t4a-agent = { path = "../../crates/t4a-agent" }
+t4a-state = { path = "../../crates/t4a-state" }
+t4a-model = { path = "../../crates/t4a-model" }
+t4a-graph = { path = "../../crates/t4a-graph" }
+base64 = "0.23.1"
+tauri-plugin-dialog = "=2.7.3"
+
+[dev-dependencies]
+tempfile = "3"
+t4a-money = { path = "../../crates/t4a-money" }
+tauri = { version = "2.12.5", features = ["test"] }
+
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.test]
+debug = "line-tables-only"

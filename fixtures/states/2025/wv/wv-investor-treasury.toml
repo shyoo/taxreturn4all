@@ -1,0 +1,44 @@
+[meta]
+id = "wv-investor-treasury"
+tax_year = 2025
+jurisdictions = ["us", "wv"]
+provenance = "synthetic"
+source = "wv-tax.i_it140.2025 pp. 24, 26, 35; wv-tax.sch_m.2025 Line 29"
+notes = "Single West Virginia full-year resident with $95,000 W-2 ($4,000 WV withholding), $2,500 bank interest, $6,000 U.S. Treasury interest (subtracted on Schedule M Line 29), and $20,000 long-term capital gain. FAGI = $123,500; WVAGI = $117,500; taxable income = $115,500; WV tax = $4,729; balance due = $729."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1984-07-19"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.capital_sales.0.proceeds" = "60000.00"
+"us.capital_sales.0.basis" = "40000.00"
+"us.capital_sales.0.term" = "long"
+"us.capital_sales.0.records_complete" = true
+"us.capital_sales.0.wash_sale_reviewed" = true
+"wv.residency" = "full_year_resident"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "95000.00", "15" = "WV", "16" = "95000.00", "17" = "4000.00" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "2500.00", "3" = "6000.00" }
+
+[expected]
+"us.schd.l15" = "20000"
+"us.f1040.l11a" = "123500"
+"wv.sch_m.l29" = "6000"
+"wv.f_it140.l4" = "117500"
+"wv.f_it140.l6" = "2000"
+"wv.f_it140.l7" = "115500"
+"wv.f_it140.l8" = "4729"
+"wv.f_it140.l10" = "4729"
+"wv.f_it140.l24" = "729"
+"wv.summary.agi" = "117500"
+"wv.summary.total_tax" = "4729"
+"wv.summary.refund_or_owed" = "-729"

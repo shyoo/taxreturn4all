@@ -1,0 +1,21 @@
+[package]
+name = "t4a-money"
+version = "0.1.0"
+description = "Exact money and rate arithmetic for tax computation (integer cents, no floats)"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+serde.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true
+
+[lib]
+doctest = false

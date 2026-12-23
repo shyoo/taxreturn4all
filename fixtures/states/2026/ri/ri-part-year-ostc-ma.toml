@@ -1,0 +1,52 @@
+[meta]
+id = "ri-part-year-ostc-ma"
+tax_year = 2026
+jurisdictions = ["us", "ri"]
+provenance = "synthetic"
+source = "research/specs/2026/ri/phase2.md Worked Example 3; ri-dot.ri1040nr-sch3.2025 pp.1-2; ri-dot.i1040nr.2025 p.I-9"
+notes = "Single part-year RI resident with $60,000 RI wages ($1,500 RI WH) + $40,000 non-RI W-2 ($100,000 FAGI), claiming Schedule III Part 2 OSTC for $20,000 taxed by MA while a RI resident ($1,000 MA tax paid). alloc_pct = 0.6000, Sch III L16 = $1,889, L20 = 0.3333, L21 = $630, L27 = $630, L28 / RI-1040NR L11 = $1,259, refund = $241."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1989-07-19"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ri.residency" = "part_year_resident"
+"ri.health_coverage.full_year" = true
+"ri.ri1040nr.ri_wages" = "60000.00"
+"ri.other_state_credit_claimed" = true
+"ri.ostc.other_state" = "MA"
+"ri.ostc.qualifying_income" = "20000.00"
+"ri.ostc.tax_paid" = "1000.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "2" = "8000.00", "15" = "RI", "16" = "60000.00", "17" = "1500.00" }
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "40000.00", "2" = "5000.00", "15" = "MA", "16" = "40000.00", "17" = "1800.00" }
+
+[expected]
+"us.f1040.l11b" = "100000"
+"ri.ri1040nr.l7" = "83550"
+"ri.ri1040nr.l8" = "3149"
+"ri.ri1040nr.l10" = "3149"
+"ri.ri1040nr.sch3.l13" = "60000"
+"ri.ri1040nr.sch3.l16" = "1889"
+"ri.ri1040nr.sch3.l18" = "20000"
+"ri.ri1040nr.sch3.l21" = "630"
+"ri.ri1040nr.sch3.l26" = "1000"
+"ri.ri1040nr.sch3.l27" = "630"
+"ri.ri1040nr.sch3.l28" = "1259"
+"ri.ri1040nr.l11" = "1259"
+"ri.ri1040nr.l16b" = "1259"
+"ri.ri1040nr.l17a" = "1500"
+"ri.ri1040nr.l20" = "241"
+"ri.summary.agi" = "100000"
+"ri.summary.taxable_income" = "83550"
+"ri.summary.total_tax" = "1259"
+"ri.summary.refund_or_owed" = "241"

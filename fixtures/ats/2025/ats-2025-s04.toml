@@ -1,0 +1,89 @@
+[meta]
+id = "ats-2025-s04"
+tax_year = 2025
+jurisdictions = ["us"]
+provenance = "irs-ats"
+source = "irs.ats-ty2025-1040.s04"
+notes = """
+Source page numbers below are PDF pages, counting the cover. Blank money boxes
+are zero for the supported portion only; they do not waive a missing attachment.
+No identity fields are transcribed. Missing required forms and the specific engine
+boundaries in expected_unsupported must remain Unsupported, never Error. Lines
+depending on those boundaries are deliberately not asserted as computed zero.
+ATS s04 p.1 DOB is July 8, 1989 (not July 15, 1980 in the old research
+summary). W-2 p.4 wages 36014 and withholding 4581. Final irs.i1040gi.2025
+pp.6,35 standard deduction 15750; 36014-15750=20264; Tax Table p.70
+[20250,20300) single =2195. irs.f1040.2025 carries these through line 18.
+Forms are actually 3800, 8835, 8936 and 8936 Schedule A (not Forms 30/35/36).
+ATS pp.8,15-21: preserve credit inputs, solar 440000 kWh, construction/service
+dates, 2024 new vehicle placed in service January 25, 2025, no dealer transfer.
+The credit/transfer election and business-credit limitations require forms not
+registered here. Credit amounts, Schedule 3 totals, final tax and refund are
+not asserted. Printed values dropped: none; 1040 amounts are blank. No VIN,
+facility registration number or business identity is retained.
+EIC=0: no qualifying children and AGI36014 exceeds19104 (final i1040gi
+p.40 Step1). No dependent, education or adoption claim gives lines19/28/29/30=0.
+"""
+required_forms = ["us.f3800", "us.f8835", "us.f8936"]
+expected_unsupported = ["us.f3800", "us.f8835", "us.f8936"]
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.dob" = "1989-07-08"
+"us.taxpayer.marital_status_dec31" = "unmarried"
+"us.f3800.input.part3.credit_0" = "13200"
+"us.f3800.input.part3.credit_1" = "130"
+"us.f8835.input.solar_kwh" = "440000"
+"us.f8835.input.construction_began" = "2017-08-15"
+"us.f8835.input.placed_in_service" = "2023-09-22"
+"us.f8835.input.nameplate_dc_kw" = "10000"
+"us.f8835.input.nameplate_ac_kw" = "765"
+"us.f8936.input.vehicle_year" = 2024
+"us.f8936.input.placed_in_service" = "2025-01-25"
+"us.f8936.input.is_new" = true
+"us.f8936.input.credit_transferred" = false
+"us.f8936.input.resold_within_30_days" = false
+"us.f8936.input.prior_filing_status" = "single"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "36014.00", "2" = "4581.00", "3" = "36014.00", "4" = "2233.00", "5" = "36014.00", "6" = "522.00" }
+
+[expected]
+"us.f1040.l1a" = "36014"
+"us.f1040.l1z" = "36014"
+"us.f1040.l2a" = "0"
+"us.f1040.l2b" = "0"
+"us.f1040.l3a" = "0"
+"us.f1040.l3b" = "0"
+"us.f1040.l4a" = "0"
+"us.f1040.l4b" = "0"
+"us.f1040.l5a" = "0"
+"us.f1040.l5b" = "0"
+"us.f1040.l6a" = "0"
+"us.f1040.l6b" = "0"
+"us.f1040.l7a" = "0"
+"us.f1040.l8" = "0"
+"us.f1040.l9" = "36014"
+"us.f1040.l10" = "0"
+"us.f1040.l11a" = "36014"
+"us.f1040.l11b" = "36014"
+"us.f1040.l12e" = "15750"
+"us.f1040.l13a" = "0"
+"us.f1040.l13b" = "0"
+"us.f1040.l14" = "15750"
+"us.f1040.l15" = "20264"
+"us.f1040.l16" = "2195"
+"us.f1040.l17" = "0"
+"us.f1040.l18" = "2195"
+"us.f1040.l19" = "0"
+"us.f1040.l25a" = "4581"
+"us.f1040.l25b" = "0"
+"us.f1040.l25c" = "0"
+"us.f1040.l25d" = "4581"
+"us.f1040.l26" = "0"
+"us.f1040.l27a" = "0"
+"us.f1040.l28" = "0"
+"us.f1040.l29" = "0"
+"us.f1040.l30" = "0"

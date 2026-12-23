@@ -1,0 +1,46 @@
+# TY2025 Category B Batch 4 parameters: Form 5695 (§§ 25C/25D), Form 8839 (§§ 23/137),
+# Form 8814 (§ 1(g)(7)), Form 8615 (§ 1(g)), and Form 2555 (§ 911).
+#
+# Every value is copied directly from primary sources verified in research/sources/ and
+# research/cache/ (irs.rp-24-40.2024.pdf, congress.pl119-21.2025.pdf, congress.usc26.2026.zip,
+# irs.i8615.2025.pdf, irs.i1040gi.2025.pdf).
+
+[f5695]
+source = "congress.usc26.2026 §§ 25C, 25D; congress.pl119-21.2025 §§ 70505-70506 (p. 181); irs.i1040gi.2025 (p. 116)"
+credit_rate = "30"
+fuel_cell_per_half_kw = "500.00"
+sec25c_general_annual_cap = "1200.00"
+sec25c_energy_property_item_cap = "600.00"
+sec25c_windows_cap = "600.00"
+sec25c_door_per_item_cap = "250.00"
+sec25c_doors_aggregate_cap = "500.00"
+sec25c_heat_pump_biomass_cap = "2000.00"
+sec25c_home_energy_audit_cap = "150.00"
+
+[f8839]
+source = "irs.rp-24-40.2024 §§ 2.04 (p. 8), 2.19 (p. 13); congress.pl119-21.2025 §§ 70402-70403 (pp. 143-144); irs.i1040gi.2025 (p. 61)"
+max_credit_per_child = "17280.00"
+max_exclusion_per_child = "17280.00"
+refundable_cap_per_child = "5000.00"
+magi_phaseout_start = "259190.00"
+magi_phaseout_span = "40000.00"
+
+[f8814]
+source = "irs.rp-24-40.2024 § 2.02 (p. 7); congress.usc26.2026 § 1(g)(7); irs.i1040gi.2025 (pp. 8, 26, 33)"
+base_amount = "2700.00"
+unearned_threshold = "1350.00"
+gross_income_ceiling = "13500.00"
+child_rate = "10"
+max_tax_per_child = "135.00"
+
+[f8615]
+source = "irs.rp-24-40.2024 § 2.02 (p. 7); irs.i8615.2025 (pp. 1-5); congress.usc26.2026 § 1(g)"
+dep_min_std_deduction = "1350.00"
+unearned_threshold = "2700.00"
+
+[f2555]
+source = "irs.rp-24-40.2024 § 2.39 (p. 18); congress.usc26.2026 § 911; irs.i1040gi.2025 (p. 37)"
+max_exclusion = "130000.00"
+housing_base_rate = "16"
+housing_limit_rate = "30"
+days_in_year = 365

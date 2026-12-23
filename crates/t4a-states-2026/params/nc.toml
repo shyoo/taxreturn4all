@@ -1,0 +1,86 @@
+# North Carolina parameters for tax year 2026 (returns filed in 2027).
+#
+# Every group carries `source`: citations into documents registered in
+# research/sources/nc-2026.toml (and baseline 2025 D-400/D-401 structural references).
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("3.99" = 3.99%).
+
+[flat_tax]
+source = "NC Form NC-30 (2026) p.1 (nc-dor.nc30.2026); N.C.G.S. § 105-153.7(a) (nc-leg.gs105-153-7.2026)"
+over = "0"
+rate = "3.99"
+
+[standard_deduction]
+source = "NCDOR Standard Deduction or Itemized Deductions (nc-dor.std-itemized.2026); N.C.G.S. § 105-153.5(a)(1) (nc-leg.gs105-153-5.2026)"
+single = "12750"
+mfj = "25500"
+mfs_spouse_not_itemizing = "12750"
+mfs_spouse_itemizing = "0"
+hoh = "19125"
+qss = "25500"
+
+[child_deduction]
+source = "N.C.G.S. § 105-153.5(a1) (nc-leg.gs105-153-5.2026); NC Form D-401 (2025) p.13 baseline (nc-dor.d401.2025)"
+mfj = [
+    { up_to = "40000", amount = "3000" },
+    { up_to = "60000", amount = "2500" },
+    { up_to = "80000", amount = "2000" },
+    { up_to = "100000", amount = "1500" },
+    { up_to = "120000", amount = "1000" },
+    { up_to = "140000", amount = "500" },
+]
+qss = [
+    { up_to = "40000", amount = "3000" },
+    { up_to = "60000", amount = "2500" },
+    { up_to = "80000", amount = "2000" },
+    { up_to = "100000", amount = "1500" },
+    { up_to = "120000", amount = "1000" },
+    { up_to = "140000", amount = "500" },
+]
+hoh = [
+    { up_to = "30000", amount = "3000" },
+    { up_to = "45000", amount = "2500" },
+    { up_to = "60000", amount = "2000" },
+    { up_to = "75000", amount = "1500" },
+    { up_to = "90000", amount = "1000" },
+    { up_to = "105000", amount = "500" },
+]
+single = [
+    { up_to = "20000", amount = "3000" },
+    { up_to = "30000", amount = "2500" },
+    { up_to = "40000", amount = "2000" },
+    { up_to = "50000", amount = "1500" },
+    { up_to = "60000", amount = "1000" },
+    { up_to = "70000", amount = "500" },
+]
+mfs = [
+    { up_to = "20000", amount = "3000" },
+    { up_to = "30000", amount = "2500" },
+    { up_to = "40000", amount = "2000" },
+    { up_to = "50000", amount = "1500" },
+    { up_to = "60000", amount = "1000" },
+    { up_to = "70000", amount = "500" },
+]
+
+[itemized_deductions]
+source = "NCDOR Standard Deduction or Itemized Deductions (nc-dor.std-itemized.2026); N.C.G.S. § 105-153.5(a)(2) (nc-leg.gs105-153-5.2026)"
+tier1_supported = false
+real_estate_tax_cap = "10000"
+real_estate_tax_cap_mfs = "5000"
+mortgage_interest_and_property_tax_cap = "20000"
+medical_agi_floor_rate = "7.5"
+claim_of_right_threshold = "3000"
+claim_of_right_floor_rate = "2"
+
+[conformity]
+source = "N.C.G.S. § 105-153.5(b), (c) (nc-leg.gs105-153-5.2026); NC Form D-401 (2025) p.17 baseline (nc-dor.d401.2025)"
+irc_conformity_date = "2023-01-01"
+social_security_exempt_rate = "100"
+us_obligations_interest_exempt_rate = "100"
+
+[tier2]
+source = "NC Form D-400 Schedule PN (2025) Line 24 (nc-dor.d400-schpn.2025); NC Form D-400TC (2025) Part 1 (nc-dor.d400tc.2025); NC Form D-401 (2025) pp.14, 21-24 baseline (nc-dor.d401.2025)"
+note = "Schedule PN Line 24 / D-400 Line 13 taxable percentage rounds to 4 decimal places and is uncapped above 1.0000. Form D-400TC Line 3 out-of-state credit ratio rounds to 4 decimal places and is capped at 1.0000. North Carolina has no wage reciprocity agreements with any state."
+pn_ratio_decimal_places = 4
+pn_ratio_cap_at_one = false
+ostc_ratio_decimal_places = 4
+ostc_ratio_cap_at_one = true

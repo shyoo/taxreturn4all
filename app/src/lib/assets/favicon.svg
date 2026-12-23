@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Tax Return 4 All</title>
+  <defs>
+    <linearGradient id="t4a-bg" x1="8" y1="2" x2="56" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0284c7" />
+      <stop offset="55%" stop-color="#0369a1" />
+      <stop offset="100%" stop-color="#0c4a6e" />
+    </linearGradient>
+    <linearGradient id="t4a-seal" x1="35" y1="35" x2="55" y2="55" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#t4a-bg)" />
+  <path d="M 16 10 L 36 10 L 45 19 L 45 49 Q 45 52 42 52 L 16 52 Q 13 52 13 49 L 13 13 Q 13 10 16 10 Z" fill="#ffffff" />
+  <path d="M 36 10 L 36 17 Q 36 19 38 19 L 45 19 Z" fill="#bae6fd" />
+  <rect x="18" y="16" width="14" height="4" rx="2" fill="#0284c7" />
+  <rect x="18" y="25" width="21" height="4" rx="2" fill="#64748b" />
+  <rect x="18" y="34" width="15" height="4" rx="2" fill="#94a3b8" />
+  <circle cx="45" cy="45" r="15.5" fill="#ffffff" />
+  <circle cx="45" cy="45" r="13.5" fill="url(#t4a-seal)" />
+  <path d="M 38.5 45 L 43 49.5 L 52 40.5" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

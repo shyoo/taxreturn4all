@@ -1,0 +1,47 @@
+[meta]
+id = "ks-resident-ostc-mo"
+tax_year = 2026
+jurisdictions = ["us", "ks"]
+provenance = "synthetic"
+source = "ksdor.k40.2025 Line 13; ksdor.ip25.2025 p.7 Worksheet for Residents; research/specs/2026/ks/phase2.md"
+notes = "Phase 2 Worked Example 4: Single full-year KS resident with $60,000 KS W-2 + $40,000 MO W-2 ($100,000 KAGI) claiming Form K-40 Line 13 OSTC for $1,900 MO tax paid. ks_ratio = 0.400000; max_credit = $1,912; allowable Line 13 = $1,900; total tax = $2,880."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1986-09-08"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ks.residency" = "full_year_resident"
+"ks.estimated_payments" = "0.00"
+"ks.other_state_credit_claimed" = true
+"ks.ostc.other_state" = "MO"
+"ks.ostc.qualifying_income" = "40000.00"
+"ks.ostc.tax_paid" = "1900.00"
+"ks.local_tax_applicable" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "15" = "KS", "16" = "60000.00", "17" = "2880.00" }
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "40000.00", "15" = "MO", "16" = "40000.00", "17" = "1900.00" }
+
+[expected]
+"ks.k40.l3" = "100000"
+"ks.k40.l7" = "87235"
+"ks.k40.l8" = "4780"
+"ks.k40.l12" = "4780"
+"ks.ostc.eligible_tax_paid" = "1900"
+"ks.ostc.double_taxed_income" = "40000"
+"ks.ostc.attributable_other_tax" = "1900"
+"ks.ostc.max_credit" = "1912"
+"ks.k40.l13" = "1900"
+"ks.k40.l16" = "2880"
+"ks.k40.l18" = "2880"
+"ks.summary.agi" = "100000"
+"ks.summary.total_tax" = "2880"
+"ks.summary.refund_or_owed" = "0"

@@ -1,0 +1,43 @@
+[meta]
+id = "ms-resident-ostc-la"
+tax_year = 2026
+jurisdictions = ["us", "ms"]
+provenance = "synthetic"
+source = "ms-dor.f80-160.2025; ms-leg.hb1.2025; Miss. Code Ann. § 27-7-77; research/specs/2026/ms/phase2.md"
+notes = "Single full-year MS resident with $60,000 MS W-2 ($2,000 MS WH) + $40,000 LA W-2 claiming Form 80-160 OSTC for LA ($40,000 qualifying income, $12,838 LA deductions, $815 LA tax paid). LA net taxable = $27,162; MS rate-cap tax = ($27,162 - $10,000) * 4.0% = $686 -> Form 80-160 Line 12 = $686; net MS tax = $3,268 - $686 = $2,582; owed $582."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1984-11-02"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ms.residency" = "full_year_resident"
+"ms.other_state_credit_claimed" = true
+"ms.ostc.other_state" = "LA"
+"ms.ostc.qualifying_income" = "40000.00"
+"ms.ostc.other_state_deductions" = "12838.00"
+"ms.ostc.tax_paid" = "815.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "15" = "MS", "16" = "60000.00", "17" = "2000.00" }
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "40000.00", "15" = "LA", "16" = "40000.00", "17" = "815.00" }
+
+[expected]
+"ms.f80105.l66" = "100000"
+"ms.f80105.l16a" = "91700"
+"ms.f80105.l17" = "3268"
+"ms.f80160.l4" = "27162"
+"ms.f80160.l7" = "686"
+"ms.f80160.l12" = "686"
+"ms.f80105.l18" = "686"
+"ms.f80105.l20" = "2582"
+"ms.summary.agi" = "100000"
+"ms.summary.total_tax" = "2582"
+"ms.summary.refund_or_owed" = "-582"

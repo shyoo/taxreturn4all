@@ -1,0 +1,55 @@
+form = "pitrss"
+jurisdiction = "de"
+year = 2025
+source = "dedor.pitrss.2025"
+pdf = "research/cache/dedor.pitrss.2025.pdf"
+sequence = "1"
+complete = false
+
+[[fields]]
+id = "id.taxpayer.name"
+field = "PIT-RSS_TaxpayerName"
+kind = "text"
+page = 1
+rect = [64.8, 672.0, 439.2, 684.0]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "PIT-RSS_TaxpayerID"
+kind = "ssn"
+page = 1
+rect = [496.8, 672.0, 576.0, 684.0]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.page2"
+field = "PIT-RSS_TaxpayerName"
+kind = "text"
+page = 2
+rect = [64.8, 672.0, 439.2, 684.0]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page2"
+field = "PIT-RSS_TaxpayerID"
+kind = "ssn"
+page = 2
+rect = [496.8, 672.0, 576.0, 684.0]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.page3"
+field = "PIT-RSS_TaxpayerName"
+kind = "text"
+page = 3
+rect = [64.8, 672.0, 439.2, 684.0]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page3"
+field = "PIT-RSS_TaxpayerID"
+kind = "ssn"
+page = 3
+rect = [496.8, 672.0, 576.0, 684.0]
+pii = true

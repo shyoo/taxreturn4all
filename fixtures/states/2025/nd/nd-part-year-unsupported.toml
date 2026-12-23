@@ -1,0 +1,27 @@
+[meta]
+id = "nd-part-year-unsupported"
+tax_year = 2025
+jurisdictions = ["us", "nd"]
+provenance = "synthetic"
+source = "nd-stc.nd1-booklet.2025 pp.4-5, 11; nd-stc.nd1nr.2025"
+required_forms = ["nd.nd1"]
+expected_unsupported = ["nd.residency"]
+notes = "Part-year North Dakota resident boundary scenario. Apportionment on Schedule ND-1NR is outside Tier 1 full-year resident scope, so the engine must emit an Unsupported diagnostic on nd.residency rather than silently computing full-year Form ND-1 tax."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1992-01-19"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"nd.residency" = "part_year_resident"
+"nd.estimated_payments" = "0.00"
+"nd.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "65000.00", "2" = "6500.00", "15" = "ND", "16" = "35000.00", "17" = "300.00" }
+
+[expected]
+"us.f1040.l11a" = "65000"

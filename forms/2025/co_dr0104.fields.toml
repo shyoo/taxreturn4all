@@ -1,0 +1,561 @@
+form = "dr0104"
+jurisdiction = "co"
+year = 2025
+source = "codor.dr0104.2025"
+pdf = "research/cache/codor.dr0104.2025.pdf"
+sequence = "0"
+complete = false
+
+[[fields]]
+id = "id.taxpayer.name.last"
+field = "Last Name"
+kind = "text"
+page = 1
+rect = [36.0, 383.535, 259.2, 408.04]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.first"
+field = "First Name"
+kind = "text"
+page = 1
+rect = [266.4, 383.535, 482.4, 408.04]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.middle"
+field = "Middle Initial"
+kind = "text"
+page = 1
+rect = [489.6, 383.535, 576.0, 408.04]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "Social Security Number"
+kind = "ssn"
+page = 1
+rect = [180.0, 347.535, 273.6, 372.04]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.last"
+field = "Spouse Last Name"
+kind = "text"
+page = 1
+rect = [36.0, 191.535, 259.2, 216.04]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.first"
+field = "Spouse First Name"
+kind = "text"
+page = 1
+rect = [266.4, 191.535, 468.0, 216.04]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.middle"
+field = "Spouse Middle Initial"
+kind = "text"
+page = 1
+rect = [475.2, 191.535, 576.0, 216.04]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn"
+field = "Spouse Social Security Number"
+kind = "ssn"
+page = 1
+rect = [180.0, 155.535, 273.6, 180.04]
+pii = true
+
+[[fields]]
+id = "co.dr0104.l0.residency.full_year"
+field = "RB1"
+kind = "checkbox"
+page = 1
+rect = [36.0, 516.0, 50.4, 528.0]
+pii = false
+on_value = "1"
+
+[[fields]]
+id = "co.dr0104.l0.residency.part_year_or_nonresident"
+field = "RB2"
+kind = "checkbox"
+page = 1
+rect = [36.0, 492.0, 50.4, 504.0]
+pii = false
+on_value = "2"
+
+[[fields]]
+id = "id.taxpayer.name.last.page2"
+field = "Last Name"
+kind = "text"
+page = 2
+rect = [36.0, 671.535, 259.2, 696.04]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.first.page2"
+field = "First Name"
+kind = "text"
+page = 2
+rect = [266.4, 671.535, 482.4, 696.04]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.middle.page2"
+field = "Middle Initial"
+kind = "text"
+page = 2
+rect = [489.6, 671.535, 576.0, 696.04]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page2"
+field = "Social Security Number"
+kind = "ssn"
+page = 2
+rect = [36.0, 635.535, 576.0, 660.04]
+pii = true
+
+[[fields]]
+id = "id.address.street"
+field = "Physical Street Address 2"
+kind = "text"
+page = 2
+rect = [36.1745, 563.535, 439.2, 588.04]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.phone"
+field = "Phone Number 3"
+kind = "text"
+page = 2
+rect = [446.4, 563.535, 576.5, 588.04]
+pii = true
+
+[[fields]]
+id = "id.address.city"
+field = "City 4"
+kind = "text"
+page = 2
+rect = [36.1745, 527.535, 439.158, 552.04]
+pii = true
+
+[[fields]]
+id = "id.address.state"
+field = "State 5"
+kind = "text"
+page = 2
+rect = [446.411, 527.535, 489.6, 552.04]
+pii = true
+
+[[fields]]
+id = "id.address.zip"
+field = "ZIP Code 4"
+kind = "text"
+page = 2
+rect = [496.8, 527.535, 576.5, 552.04]
+pii = true
+
+[[fields]]
+id = "id.address.country"
+field = "Foreign Country"
+kind = "text"
+page = 2
+rect = [36.1745, 491.535, 575.958, 516.04]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.last.page3"
+field = "Last Name"
+kind = "text"
+page = 3
+rect = [36.0, 671.535, 259.2, 696.04]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.first.page3"
+field = "First Name"
+kind = "text"
+page = 3
+rect = [266.4, 671.535, 482.4, 696.04]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.middle.page3"
+field = "Middle Initial"
+kind = "text"
+page = 3
+rect = [489.6, 671.535, 576.0, 696.04]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page3"
+field = "Social Security Number"
+kind = "ssn"
+page = 3
+rect = [36.0, 635.535, 576.0, 660.04]
+pii = true
+
+[[fields]]
+id = "co.dr0104.l1"
+field = "Form Question 1"
+kind = "money-dollars"
+page = 3
+rect = [410.4, 443.995, 554.4, 468.0]
+pii = false
+
+[[fields]]
+id = "co.dr0104.l2"
+field = "Form Question 2"
+kind = "money-dollars"
+page = 3
+rect = [410.4, 383.995, 554.4, 408.0]
+pii = false
+
+[[fields]]
+id = "co.dr0104.l3"
+field = "Form Question 3"
+kind = "money-dollars"
+page = 3
+rect = [410.4, 347.995, 554.4, 372.0]
+pii = false
+
+[[fields]]
+id = "co.dr0104.l4"
+field = "Form Question 4"
+kind = "money-dollars"
+page = 3
+rect = [410.4, 311.995, 554.4, 336.0]
+pii = false
+
+[[fields]]
+id = "co.dr0104.l5"
+field = "Form Question 5"
+kind = "money-dollars"
+page = 3
+rect = [410.4, 275.995, 554.4, 300.0]
+pii = false
+
+[[fields]]
+id = "co.dr0104.l6"
+field = "Form Question 6"
+kind = "money-dollars"
+page = 3
+rect = [410.4, 239.995, 554.4, 264.0]
+pii = false
+
+[[fields]]
+id = "co.dr0104.l7"
+field = "Form Question 7"
+kind = "money-dollars"
+page = 3
+rect = [410.4, 203.995, 554.4, 228.0]
+pii = false
+
+[[fields]]
+id = "co.dr0104.l9"
+field = "Form Question 9"
+kind = "money-dollars"
+page = 3
+rect = [410.4, 131.995, 554.4, 156.0]
+pii = false
+
+[[fields]]
+id = "co.dr0104.l10"
+field = "Form Question 10"
+kind = "money-dollars"
+page = 3
+rect = [381.6, 48.0, 525.6, 72.0048]
+pii = false
+
+[[fields]]
+id = "id.taxpayer.name.last.page4"
+field = "Last Name"
+kind = "text"
+page = 4
+rect = [36.0, 671.535, 259.2, 696.04]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.first.page4"
+field = "First Name"
+kind = "text"
+page = 4
+rect = [266.4, 671.535, 482.4, 696.04]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.middle.page4"
+field = "Middle Initial"
+kind = "text"
+page = 4
+rect = [489.6, 671.535, 576.0, 696.04]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page4"
+field = "Social Security Number"
+kind = "ssn"
+page = 4
+rect = [36.0, 635.535, 576.0, 660.04]
+pii = true
+
+[[fields]]
+id = "co.dr0104.l11"
+field = "Form Question 11"
+kind = "money-dollars"
+page = 4
+rect = [410.4, 575.995, 554.4, 600.0]
+pii = false
+
+[[fields]]
+id = "co.dr0104.l12"
+field = "Form Question 12"
+kind = "money-dollars"
+page = 4
+rect = [410.4, 539.995, 554.4, 564.0]
+pii = false
+
+[[fields]]
+id = "co.dr0104.l13"
+field = "Form Question 13"
+kind = "money-dollars"
+page = 4
+rect = [410.4, 479.995, 554.4, 504.0]
+pii = false
+
+[[fields]]
+id = "co.dr0104.l14"
+field = "Form Question 14"
+kind = "money-dollars"
+page = 4
+rect = [410.4, 444.0, 554.4, 468.005]
+pii = false
+
+[[fields]]
+id = "co.dr0104.l15"
+field = "Form Question 15"
+kind = "money-dollars"
+page = 4
+rect = [410.4, 408.0, 554.4, 432.005]
+pii = false
+
+[[fields]]
+id = "co.dr0104.l16"
+field = "Form Question 16"
+kind = "money-dollars"
+page = 4
+rect = [410.4, 371.995, 554.4, 396.0]
+pii = false
+
+[[fields]]
+id = "co.dr0104.l17"
+field = "Form Question 17"
+kind = "money-dollars"
+page = 4
+rect = [410.4, 323.993, 554.4, 360.0]
+pii = false
+
+[[fields]]
+id = "co.dr0104.l21"
+field = "Form Question 21"
+kind = "money-dollars"
+page = 4
+rect = [410.4, 131.995, 554.4, 156.0]
+pii = false
+
+[[fields]]
+id = "co.dr0104.l22"
+field = "Form Question 22"
+kind = "money-dollars"
+page = 4
+rect = [410.4, 96.0, 554.4, 120.005]
+pii = false
+
+[[fields]]
+id = "co.dr0104.l23"
+field = "Form Question 23"
+kind = "money-dollars"
+page = 4
+rect = [381.6, 60.0, 525.6, 84.0048]
+pii = false
+
+[[fields]]
+id = "id.taxpayer.name.last.page5"
+field = "Last Name"
+kind = "text"
+page = 5
+rect = [36.0, 671.535, 259.2, 696.04]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.first.page5"
+field = "First Name"
+kind = "text"
+page = 5
+rect = [266.4, 671.535, 482.4, 696.04]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.middle.page5"
+field = "Middle Initial"
+kind = "text"
+page = 5
+rect = [489.6, 671.535, 576.0, 696.04]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page5"
+field = "Social Security Number"
+kind = "ssn"
+page = 5
+rect = [36.0, 635.535, 576.0, 660.04]
+pii = true
+
+[[fields]]
+id = "co.dr0104.l24"
+field = "Form Question 24"
+kind = "money-dollars"
+page = 5
+rect = [410.4, 564.1, 554.4, 600.107]
+pii = false
+
+[[fields]]
+id = "co.dr0104.l25"
+field = "Form Question 25"
+kind = "money-dollars"
+page = 5
+rect = [410.4, 528.0, 554.4, 552.005]
+pii = false
+
+[[fields]]
+id = "co.dr0104.l26"
+field = "Form Question 26"
+kind = "money-dollars"
+page = 5
+rect = [410.4, 491.995, 554.4, 516.0]
+pii = false
+
+[[fields]]
+id = "co.dr0104.l27"
+field = "Form Question 27"
+kind = "money-dollars"
+page = 5
+rect = [410.4, 455.9, 554.4, 479.905]
+pii = false
+
+[[fields]]
+id = "co.dr0104.l28"
+field = "Form Question 28"
+kind = "money-dollars"
+page = 5
+rect = [410.4, 420.0, 554.4, 444.005]
+pii = false
+
+[[fields]]
+id = "co.dr0104.l33"
+field = "Form Question 33"
+kind = "money-dollars"
+page = 5
+rect = [410.4, 227.832, 554.4, 251.837]
+pii = false
+
+[[fields]]
+id = "co.dr0104.l34"
+field = "Form Question 34"
+kind = "money-dollars"
+page = 6
+rect = [410.4, 551.995, 554.4, 576.0]
+pii = false
+
+[[fields]]
+id = "co.dr0104.l35"
+field = "Form Question 35"
+kind = "money-dollars"
+page = 6
+rect = [410.4, 515.995, 554.4, 540.0]
+pii = false
+
+[[fields]]
+id = "co.dr0104.l36"
+field = "Form Question 36"
+kind = "money-dollars"
+page = 6
+rect = [410.4, 480.0, 554.4, 504.005]
+pii = false
+
+[[fields]]
+id = "co.dr0104.l37"
+field = "Form Question 37"
+kind = "money-dollars"
+page = 6
+rect = [410.4, 443.995, 554.4, 468.0]
+pii = false
+
+[[fields]]
+id = "co.dr0104.l38"
+field = "Form Question 38"
+kind = "money-dollars"
+page = 6
+rect = [410.4, 227.995, 554.4, 252.0]
+pii = false
+
+[[fields]]
+id = "co.dr0104.l39"
+field = "Form Question 39"
+kind = "money-dollars"
+page = 6
+rect = [410.4, 191.995, 554.4, 216.0]
+pii = false
+
+[[fields]]
+id = "co.dr0104.l40"
+field = "Form Question 40"
+kind = "money-dollars"
+page = 6
+rect = [410.4, 155.995, 554.4, 180.0]
+pii = false
+
+[[fields]]
+id = "co.dr0104.l41"
+field = "Form Question 41"
+kind = "money-dollars"
+page = 6
+rect = [410.4, 119.995, 554.4, 144.0]
+pii = false
+
+[[fields]]
+id = "co.dr0104.l42"
+field = "Form Question 42"
+kind = "money-dollars"
+page = 6
+rect = [410.4, 72.0, 554.4, 108.007]
+pii = false
+
+[[fields]]
+id = "co.dr0104.l43"
+field = "Form Question 43"
+kind = "money-dollars"
+page = 7
+rect = [410.4, 587.995, 554.4, 612.0]
+pii = false
+
+[[fields]]
+id = "co.dr0104.l44"
+field = "Form Question 44"
+kind = "money-dollars"
+page = 7
+rect = [410.4, 551.995, 554.4, 576.0]
+pii = false
+
+[[fields]]
+id = "co.dr0104.l47"
+field = "Form Question 47"
+kind = "money-dollars"
+page = 7
+rect = [410.4, 443.995, 576.0, 468.0]
+pii = false

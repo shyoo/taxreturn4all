@@ -1,0 +1,22 @@
+[package]
+name = "xtask"
+version = "0.1.0"
+description = "Repository maintenance tasks (cargo xtask <task>)"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+regex.workspace = true
+serde.workspace = true
+sha2 = "0.10"
+toml.workspace = true
+# Pure-Rust HTTPS (rustls) so the fetch works without a system TLS library.
+ureq = { version = "3", default-features = false, features = ["rustls", "gzip"] }
+t4a-pdf = { path = "../crates/t4a-pdf" }
+lopdf = { version = "0.38", default-features = false }
+serde_json.workspace = true
+
+[lints]
+workspace = true

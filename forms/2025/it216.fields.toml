@@ -1,0 +1,151 @@
+form = "it216"
+jurisdiction = "ny"
+year = 2025
+source = "nys.blank.it216.2025"
+pdf = "research/cache/nys.blank.it216.2025.pdf"
+sequence = "16"
+complete = false
+
+[[fields]]
+id = "id.taxpayer.name"
+field = "Your last name"
+kind = "text"
+page = 1
+rect = [36.0, 672.0, 435.0, 684.0]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "Your SSN"
+kind = "ssn"
+page = 1
+rect = [435.0, 672.0, 576.0, 684.0]
+pii = true
+
+[[fields]]
+id = "ny.it216.l3"
+field = "3 total qualifying persons"
+kind = "text"
+page = 1
+rect = [540.669, 510.0, 575.575, 522.0]
+pii = false
+
+[[fields]]
+id = "ny.it216.l3a"
+field = "3a dollars16"
+kind = "money-dollars"
+page = 1
+rect = [450.0, 300.0, 564.0, 312.0]
+pii = false
+
+[[fields]]
+id = "ny.it216.l5"
+field = "5 dollars16"
+kind = "money-dollars"
+page = 1
+rect = [450.0, 204.0, 564.0, 216.0]
+pii = false
+
+[[fields]]
+id = "ny.it216.l6"
+field = "6 dollars16"
+kind = "money-dollars"
+page = 1
+rect = [450.0, 192.0, 564.0, 204.0]
+pii = false
+
+[[fields]]
+id = "ny.it216.l7"
+field = "7 dollars16"
+kind = "money-dollars"
+page = 1
+rect = [450.0, 168.0, 564.0, 180.0]
+pii = false
+
+[[fields]]
+id = "ny.it216.l8"
+field = "8 dollars16"
+kind = "money-dollars"
+page = 1
+rect = [450.0, 156.0, 564.0, 168.0]
+pii = false
+
+[[fields]]
+id = "ny.it216.l9"
+field = "9 dollars16"
+kind = "money-dollars"
+page = 1
+rect = [306.0, 132.0, 420.0, 144.0]
+pii = false
+
+[[fields]]
+id = "ny.it216.l11"
+field = "11 dollars16"
+kind = "money-dollars"
+page = 1
+rect = [450.0, 108.0, 564.0, 120.0]
+pii = false
+
+[[fields]]
+id = "ny.it216.l12"
+field = "12 dollars16"
+kind = "money-dollars"
+page = 2
+rect = [450.0, 720.0, 564.0, 730.0]
+pii = false
+
+[[fields]]
+id = "ny.it216.l14"
+field = "14 dollars16"
+kind = "money-dollars"
+page = 2
+rect = [450.0, 648.0, 564.0, 658.0]
+pii = false
+
+[[fields]]
+id = "ny.it216.l20"
+field = "20 dollars16"
+kind = "money-dollars"
+page = 2
+rect = [306.0, 456.0, 420.0, 466.0]
+pii = false
+
+[[fields]]
+id = "ny.it216.l21"
+field = "21 first number16"
+kind = "text"
+page = 2
+rect = [451.0, 432.0, 522.0, 442.0]
+pii = false
+
+[[fields]]
+id = "ny.it216.l22"
+field = "22 dollars16"
+kind = "money-dollars"
+page = 2
+rect = [450.0, 408.0, 564.0, 418.0]
+pii = false
+
+[[fields]]
+id = "ny.it216.l23"
+field = "23 dollars16"
+kind = "money-dollars"
+page = 2
+rect = [450.0, 336.0, 564.0, 346.0]
+pii = false
+
+[[fields]]
+id = "ny.it216.l24"
+field = "24 dollars16"
+kind = "money-dollars"
+page = 2
+rect = [450.0, 300.0, 564.0, 310.0]
+pii = false
+
+[[fields]]
+id = "ny.it216.l25"
+field = "25 dollars16"
+kind = "money-dollars"
+page = 2
+rect = [450.0, 288.0, 564.0, 298.0]
+pii = false

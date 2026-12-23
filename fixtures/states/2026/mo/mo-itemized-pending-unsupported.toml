@@ -1,0 +1,28 @@
+[meta]
+id = "mo-itemized-pending-unsupported"
+tax_year = 2026
+jurisdictions = ["us", "mo"]
+provenance = "synthetic"
+source = "research/specs/2026/mo/resident.md"
+notes = "Federal itemized deductions with SALT > $40,000 triggers mo.itemized_2026_pending unsupported diagnostic."
+expected_unsupported = ["mo.itemized_2026_pending"]
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1985-04-01"
+"us.spouse.dob" = "1986-07-01"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.itemizes_deductions" = true
+"us.scha.salt_real_estate_tax" = "45000.00"
+"mo.residency" = "full_year_resident"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "180000.00", "15" = "MO", "16" = "180000.00", "17" = "7000.00" }
+
+[expected]
+"mo.f1040.l6" = "180000"

@@ -1,0 +1,44 @@
+[meta]
+id = "az-mfj-dependents-charity"
+tax_year = 2026
+jurisdictions = ["us", "az"]
+provenance = "synthetic"
+source = "A.R.S. §§ 43-1041(I)(2), 43-1073.01; H.B. 4168 §§ 16, 18; research/specs/2026/az/resident.md"
+notes = "Spec Example 2: MFJ, FAGI $110,000, 2 children under 17, $2,500 charitable gifts, $1,800 AZ withholding. Std ded $32,200 + $2,000 capped charitable = $34,200 -> AZ taxable $75,800 * 2.5% = $1,895; Dependent Tax Credit 2 * $125 = $250 -> $1,645 total tax; refund +$155."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1987-04-12"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.dob" = "1989-09-20"
+"us.spouse.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.person.0.relationship" = "daughter"
+"us.person.0.dob" = "2015-03-10"
+"us.person.0.citizenship" = "us_citizen"
+"us.person.0.ssn_valid_for_employment" = true
+"us.person.0.months_lived_with_taxpayer" = 12
+"us.person.1.relationship" = "son"
+"us.person.1.dob" = "2018-06-20"
+"us.person.1.citizenship" = "us_citizen"
+"us.person.1.ssn_valid_for_employment" = true
+"us.person.1.months_lived_with_taxpayer" = 12
+"az.residency" = "full_year_resident"
+"az.other_state_credit_claimed" = false
+"az.f140.charitable_cash" = "2500.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "110000.00", "15" = "AZ", "16" = "110000.00", "17" = "1800.00" }
+
+[expected]
+"az.f140.l43" = "32200"
+"az.f140.l44" = "2000"
+"az.f140.l45" = "75800"
+"az.f140.l46" = "1895"
+"az.f140.l49" = "250"
+"az.f140.l52" = "1645"
+"az.summary.total_tax" = "1645"
+"az.summary.refund_or_owed" = "155"

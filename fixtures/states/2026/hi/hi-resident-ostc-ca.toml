@@ -1,0 +1,48 @@
+[meta]
+id = "hi-resident-ostc-ca"
+tax_year = 2026
+jurisdictions = ["us", "hi"]
+provenance = "synthetic"
+source = "hidotax.schcr.2025 Line 12; hidotax.n11ins.2025 p.33; research/specs/2026/hi/phase2.md"
+notes = "Phase 2 Worked Example 4: Single full-year HI resident with $60,000 HI W-2 ($3,000 HI wh) and $40,000 CA W-2 (FAGI = $100,000). Taxable = $90,856; tax = $5,798; CA OSTC incremental tax = $5,798 - $2,758 ($50,856 taxable) = $3,040; total tax = $2,758; refund = $242."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1986-05-12"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"hi.residency" = "full_year_resident"
+"hi.estimated_payments" = "0.00"
+"hi.other_state_credit_claimed" = true
+"hi.ostc.other_state" = "CA"
+"hi.ostc.qualifying_income" = "40000.00"
+"hi.ostc.tax_paid" = "3500.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "15" = "HI", "16" = "60000.00", "17" = "3000.00" }
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "40000.00", "15" = "CA", "16" = "40000.00", "17" = "2000.00" }
+
+[expected]
+"us.f1040.l11a" = "100000"
+"hi.n11.l20" = "100000"
+"hi.n11.l26" = "90856"
+"hi.n11.l27" = "5798"
+"hi.ostc.ws.l10" = "50856"
+"hi.ostc.ws.l14" = "2758"
+"hi.ostc.ws.l17" = "3040"
+"hi.ostc.ws.l20" = "3040"
+"hi.schcr.l12" = "3040"
+"hi.schcr.l33" = "3040"
+"hi.n11.l35" = "3040"
+"hi.n11.l36" = "2758"
+"hi.n11.l47a" = "242"
+"hi.summary.agi" = "100000"
+"hi.summary.total_tax" = "2758"
+"hi.summary.refund_or_owed" = "242"

@@ -1,0 +1,77 @@
+[meta]
+id = "fbar-korea-accounts"
+tax_year = 2025
+jurisdictions = ["us"]
+provenance = "synthetic"
+source = "FinCEN FBAR instructions (v1.4) pp.4, 10-11, 15-16; Treasury Reporting Rates of Exchange 2025-12-31 (Korea-Won 1443.75); i1040sb (2025) pp.2-3; i8938 (Rev. 11-2021) p.4"
+notes = "Married couple, both U.S. citizens, with separately owned accounts in Korea. Taxpayer: KRW savings 20,000,000 / 1,443.75 = 13,852.81 -> 13,853; KRW brokerage 5,000,000 -> 3,463.20 -> 3,464; USD deposit 3,000.00 -> 3,000; aggregate 20,317 > 10,000, so the taxpayer must file an FBAR and every account is listed, including the two under 10,000. Spouse: KRW savings 8,000,000 -> 5,541.13 -> 5,542, not more than 10,000, so no FBAR for the spouse. Schedule B line 7a: Yes / Yes; line 7b: Korea. Form 8938 screen: 25,859 is under the 100,000 joint last-day threshold, so no Form 8938. Institution names and account numbers are identity facts and are not in this file."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1980-06-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.spouse.dob" = "1982-07-01"
+"us.spouse.ssn_valid_for_employment" = true
+"us.foreign.has_accounts" = true
+"us.foreign.taxpayer.is_us_person" = true
+"us.foreign.spouse.is_us_person" = true
+"us.f8938.has_other_assets" = false
+"us.f8938.lives_abroad" = false
+"us.foreign_account.0.owner" = "taxpayer"
+"us.foreign_account.0.interest" = "financial_interest"
+"us.foreign_account.0.account_type" = "bank"
+"us.foreign_account.0.country" = "Korea"
+"us.foreign_account.0.country_code" = "KR"
+"us.foreign_account.0.currency" = "Korea-Won"
+"us.foreign_account.0.max_value" = "20000000"
+"us.foreign_account.1.owner" = "taxpayer"
+"us.foreign_account.1.interest" = "financial_interest"
+"us.foreign_account.1.account_type" = "securities"
+"us.foreign_account.1.country" = "Korea"
+"us.foreign_account.1.country_code" = "KR"
+"us.foreign_account.1.currency" = "Korea-Won"
+"us.foreign_account.1.max_value" = "5000000"
+"us.foreign_account.2.owner" = "taxpayer"
+"us.foreign_account.2.interest" = "financial_interest"
+"us.foreign_account.2.account_type" = "bank"
+"us.foreign_account.2.country" = "Korea"
+"us.foreign_account.2.country_code" = "KR"
+"us.foreign_account.2.currency" = "USD"
+"us.foreign_account.2.max_value" = "3000.00"
+"us.foreign_account.3.owner" = "spouse"
+"us.foreign_account.3.interest" = "financial_interest"
+"us.foreign_account.3.account_type" = "bank"
+"us.foreign_account.3.country" = "Korea"
+"us.foreign_account.3.country_code" = "KR"
+"us.foreign_account.3.currency" = "Korea-Won"
+"us.foreign_account.3.max_value" = "8000000"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "150000.00" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "400.00" }
+
+[expected]
+"us.fbar.account.0.max_value_usd" = "13853"
+"us.fbar.account.1.max_value_usd" = "3464"
+"us.fbar.account.2.max_value_usd" = "3000"
+"us.fbar.account.3.max_value_usd" = "5542"
+"us.fbar.taxpayer.aggregate" = "20317"
+"us.fbar.taxpayer.required" = "true"
+"us.fbar.spouse.aggregate" = "5542"
+"us.fbar.spouse.required" = "false"
+"us.schb.l7a.account" = "true"
+"us.schb.l7a.fbar" = "true"
+"us.schb.l7b" = "Korea"
+"us.schb.required" = "true"
+"us.schb.part3_required" = "true"
+"us.f8938.may_be_required" = "false"
+"us.schb.l4" = "400"
+"us.f1040.l2b" = "400"

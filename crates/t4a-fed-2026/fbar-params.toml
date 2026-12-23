@@ -1,0 +1,33 @@
+# FBAR (FinCEN Report 114), calendar year 2026, and the Form 8938 screen. Spec:
+# research/specs/2026/us/fbar.md. Amounts are strings parsed into Money; dates are YYYY-MM-DD.
+
+[fbar]
+source = "fincen.fbar-instructions.2017 p.4, Who Must File an FBAR; pp.10-11, Monetary amounts; 31 CFR 1010.306(c)"
+# "exceeds $10,000": an aggregate of exactly $10,000 does not require an FBAR.
+threshold = "10000"
+# Item 14: a financial interest in 25 or more accounts lists only the number of accounts.
+many_accounts = 25
+calendar_year = 2026
+
+[fbar.due]
+source = "fincen.fbar-instructions.2017 p.4, Purpose; p.8, When and Where to File, Extension of Time to File; congress.pl114-41.2015 sec. 2006(b)(11)"
+# April 15, 2027 is Thursday; October 15, 2027 is Friday (weekdays; FinCEN Grants automatic Oct 15 extension).
+due_date = "2027-04-15"
+extended_due_date = "2027-10-15"
+
+[f8938]
+source = "irs.i8938.2021 p.4, Types of Reporting Thresholds; p.5, Example 2"
+# Taxpayers living in the United States (no presence abroad test met).
+us_unmarried_last_day = "50000"
+us_unmarried_any_time = "75000"
+us_mfj_last_day = "100000"
+us_mfj_any_time = "150000"
+us_mfs_last_day = "50000"
+us_mfs_any_time = "75000"
+# Taxpayers whose tax home is abroad and who meet a presence abroad test.
+abroad_unmarried_last_day = "200000"
+abroad_unmarried_any_time = "300000"
+abroad_mfj_last_day = "400000"
+abroad_mfj_any_time = "600000"
+abroad_mfs_last_day = "200000"
+abroad_mfs_any_time = "300000"

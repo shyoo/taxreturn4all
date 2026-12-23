@@ -1,0 +1,3 @@
+source = "irs.f1040.2025; irs.i1040gi.2025; irs.i1116.2025"
+direct_credit_limit_single = "300"
+direct_credit_limit_mfj = "600"

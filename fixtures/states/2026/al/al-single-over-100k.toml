@@ -1,0 +1,31 @@
+[meta]
+id = "al-single-over-100k"
+tax_year = 2026
+jurisdictions = ["us", "al"]
+provenance = "synthetic"
+source = "research/specs/2026/al/resident.md"
+notes = "Single taxpayer with $120,000 AGI and 1 dependent ($300 dependent exemption tier over $100k)."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1985-08-14"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.person.0.relationship" = "daughter"
+"us.person.0.dob" = "2015-05-10"
+"us.person.0.citizenship" = "us_citizen"
+"us.person.0.ssn_valid_for_employment" = true
+"us.person.0.months_lived_with_taxpayer" = 12
+"us.eic.opt_out" = true
+"al.residency" = "full_year_resident"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "120000.00", "15" = "AL", "16" = "120000.00", "17" = "5000.00" }
+
+[expected]
+"al.f40.l10" = "120000"
+"al.f40.l11" = "2500"
+"al.f40.l13" = "1500"
+"al.f40.l14" = "300"

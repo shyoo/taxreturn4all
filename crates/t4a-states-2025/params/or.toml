@@ -1,0 +1,127 @@
+# Oregon parameters for tax year 2025 (returns filed in 2026).
+#
+# Every group carries `source`: citations into documents registered in
+# research/sources/or-2025.toml (cache them with `cargo xtask fetch-sources`).
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("8.75" = 8.75%).
+# Filing-status keys: single | mfj | mfs | hoh | qss.
+
+# --- Income tax brackets & tax table ---------------------------------------------------------
+
+[tax_brackets]
+source = "Pub OR-17 (2025) p.143; Form OR-40 Instructions (2025) pp.17, 30–32, 2025 Tax Tables and 2025 Tax Rate Charts"
+note = "Four progressive brackets (4.75%, 6.75%, 8.75%, 9.9%). Statutory bracket thresholds from Pub OR-17 p.143 without printed-base rounding. Form OR-40 Instructions use the Tax Table ($100 buckets) below $50,000 and Tax Rate Charts S/J at $50,000 or more."
+single = [
+    { over = "0", rate = "4.75" },
+    { over = "4400", rate = "6.75" },
+    { over = "11100", rate = "8.75" },
+    { over = "125000", rate = "9.9" },
+]
+mfj = [
+    { over = "0", rate = "4.75" },
+    { over = "8800", rate = "6.75" },
+    { over = "22200", rate = "8.75" },
+    { over = "250000", rate = "9.9" },
+]
+mfs = [
+    { over = "0", rate = "4.75" },
+    { over = "4400", rate = "6.75" },
+    { over = "11100", rate = "8.75" },
+    { over = "125000", rate = "9.9" },
+]
+hoh = [
+    { over = "0", rate = "4.75" },
+    { over = "8800", rate = "6.75" },
+    { over = "22200", rate = "8.75" },
+    { over = "250000", rate = "9.9" },
+]
+qss = [
+    { over = "0", rate = "4.75" },
+    { over = "8800", rate = "6.75" },
+    { over = "22200", rate = "8.75" },
+    { over = "250000", rate = "9.9" },
+]
+
+[tax_table]
+source = "Form OR-40 Instructions (2025) pp.17, 30–32, 2025 Tax Tables for Form OR-40"
+note = "Taxable income below $50,000 uses the 2025 Tax Tables ($20/$30/$50 initial rows, then $100 increments); $50,000 or more uses Tax Rate Charts S/J."
+use_table_below = "50000"
+
+# --- Standard deduction ----------------------------------------------------------------------
+
+[standard_deduction]
+source = "Form OR-40 (2025) p.3, line 17; Form OR-40 Instructions (2025) p.16, Table 5; Pub OR-17 (2025) p.143"
+note = "Additional standard deduction applies per 65+ (born before 1961-01-02) or blind box checked: $1,200 for single/hoh, $1,000 for mfj/mfs/qss. MFS standard deduction is $0 if spouse itemizes. Dependent standard deduction is min(basic, max(1350, earned_income + 450)) plus any age 65+/blind additions."
+basic = { single = "2835", mfj = "5670", mfs = "2835", hoh = "4560", qss = "5670" }
+additional_unmarried = "1200"
+additional_married = "1000"
+aged_born_before = "1961-01-02"
+dependent_min = "1350"
+dependent_earned_add = "450"
+
+# --- Federal tax liability subtraction (Form OR-40 line 10) ----------------------------------
+
+[federal_tax_subtraction]
+source = "Form OR-40 Instructions (2025) pp.14–15, Line 10 and Table 4; Pub OR-17 (2025) p.143"
+note = "Maximum TY2025 federal income tax liability subtraction is $8,500 ($4,250 MFS) and steps down by AGI tier per Table 4."
+max_cap = { single = "8500", mfj = "8500", mfs = "4250", hoh = "8500", qss = "8500" }
+single_tiers = [
+    { agi_below = "125000", max_subtraction = "8500" },
+    { agi_below = "130000", max_subtraction = "6800" },
+    { agi_below = "135000", max_subtraction = "5100" },
+    { agi_below = "140000", max_subtraction = "3400" },
+    { agi_below = "145000", max_subtraction = "1700" },
+]
+mfs_tiers = [
+    { agi_below = "125000", max_subtraction = "4250" },
+    { agi_below = "130000", max_subtraction = "3400" },
+    { agi_below = "135000", max_subtraction = "2550" },
+    { agi_below = "140000", max_subtraction = "1700" },
+    { agi_below = "145000", max_subtraction = "850" },
+]
+joint_hoh_qss_tiers = [
+    { agi_below = "250000", max_subtraction = "8500" },
+    { agi_below = "260000", max_subtraction = "6800" },
+    { agi_below = "270000", max_subtraction = "5100" },
+    { agi_below = "280000", max_subtraction = "3400" },
+    { agi_below = "290000", max_subtraction = "1700" },
+]
+
+# --- Personal exemption credit (Form OR-40 line 25) ------------------------------------------
+
+[exemption_credit]
+source = "Form OR-40 (2025) p.4, line 25; Form OR-40 Instructions (2025) p.18, Line 25; Pub OR-17 (2025) p.143"
+note = "Regular + dependent exemptions phase out completely (cliff) when federal AGI exceeds $100,000 (single/mfs) or $200,000 (mfj/hoh/qss). Additional severe disability and child-with-qualifying-disability exemptions are $0 if federal AGI exceeds $100,000 regardless of filing status."
+amount = "256"
+agi_limit_regular = { single = "100000", mfj = "200000", mfs = "100000", hoh = "200000", qss = "200000" }
+agi_limit_disability = "100000"
+
+# --- Political contribution credit (Form OR-40 line 26) --------------------------------------
+
+[political_contribution_credit]
+source = "Form OR-40 Instructions (2025) p.18, Line 26"
+max_credit = { single = "50", mfj = "100", mfs = "50", hoh = "50", qss = "50" }
+agi_limit = { single = "75000", mfj = "150000", mfs = "75000", hoh = "75000", qss = "75000" }
+
+# --- 2025 Oregon surplus ("kicker") credit (Form OR-40 line 32) ------------------------------
+
+[kicker]
+source = "Form OR-40 Instructions (2025) pp.18–20, Line 32; OR DOR Kicker webpage (or-dor.kicker.2025)"
+note = "Refundable credit equal to 9.863% of TY2024 total Oregon personal income tax liability (before credits other than credit for income taxes paid to another state)."
+rate = "9.863"
+prior_tax_year = 2024
+
+# --- Oregon Earned Income Credit & Oregon Kids Credit ----------------------------------------
+
+[earned_income_credit]
+source = "Form OR-40 Instructions (2025) p.22, Line 37 and Table 9"
+rate_young_child_under_3 = "12"
+rate_other = "9"
+
+[oregon_kids_credit]
+source = "Form OR-40 Instructions (2025) pp.22–23, Line 38 and Oregon Kids Credit Worksheet"
+max_per_child = "1050"
+max_children = 5
+max_child_age = 5
+phaseout_start = "26550"
+phaseout_end = "31550"
+phaseout_divisor = "5000"

@@ -1,0 +1,51 @@
+[meta]
+id = "nj-senior-pension-exclusion-ss"
+tax_year = 2025
+jurisdictions = ["us", "nj"]
+provenance = "synthetic"
+source = "NJ-1040 Instructions (2025) pp.8, 20-21, 23, 25, 41"
+notes = "Single NJ resident age 67 (DOB 1958-04-10): pension $60,000, bank interest $5,000, U.S. Treasury interest $2,000 (exempt in NJ, Line 16b), Social Security $24,000 (exempt in NJ; federal taxable $20,400), NJ property tax $6,000. Total NJ Income Line 27 = $65,000 (<= $100,000). Line 28a Pension Exclusion = $60,000; Worksheet D earned income = $0 <= $3,000 -> Line 28b = $75,000 - $60,000 = $15,000; Line 28c = $75,000 -> Line 29 NJ Gross Income = $0. Age 65+ with Line 29 <= $10,000 qualifies for $50 refundable Property Tax Credit (Line 56). Total tax = $0; refund = $50."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1958-04-10"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"nj.residency" = "full_year_resident"
+"nj.property_tax.residency_type" = "homeowner"
+"nj.property_tax.taxes_paid" = "6000.00"
+"nj.medical_expenses" = "4000.00"
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "2a" = "60000.00", "7" = "7", "7.ira_sep_simple" = "false" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "5000.00", "3" = "2000.00" }
+
+[[documents]]
+kind = "ssa-1099"
+owner = "taxpayer"
+boxes = { "5" = "24000.00" }
+
+[expected]
+"us.f1040.l6b" = "20400"
+"us.f1040.l11a" = "87400"
+"nj.nj1040.l16a" = "5000"
+"nj.nj1040.l16b" = "2000"
+"nj.nj1040.l20a" = "60000"
+"nj.nj1040.l27" = "65000"
+"nj.nj1040.l28a" = "60000"
+"nj.nj1040.l28b" = "15000"
+"nj.nj1040.l28c" = "75000"
+"nj.nj1040.l29" = "0"
+"nj.nj1040.l54" = "0"
+"nj.nj1040.l56" = "50"
+"nj.nj1040.l68" = "50"
+"nj.summary.agi" = "0"
+"nj.summary.total_tax" = "0"
+"nj.summary.refund_or_owed" = "50"

@@ -1,0 +1,40 @@
+[meta]
+id = "mo-nonresident-mixed-w2"
+tax_year = 2026
+jurisdictions = ["us", "mo"]
+provenance = "synthetic"
+source = "modor.monri.2025; modor.mo1040es.2026; research/specs/2026/mo/phase2.md"
+notes = "Phase 2 Worked Example 2: Single MO nonresident with $78,000 TX W-2 and $52,000 MO W-2 ($2,000 MO withheld). MO-1040 L6 $130,000, L29Y $113,900, L30Y $5,173; MO-NRI L1Y $52,000, L32Y 40% -> L33Y / total tax $2,069; balance due $69."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1989-05-12"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"mo.residency" = "nonresident"
+"mo.other_state_credit_claimed" = false
+"mo.local_tax_applicable" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "78000.00", "15" = "TX", "16" = "78000.00", "17" = "0.00" }
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "52000.00", "15" = "MO", "16" = "52000.00", "17" = "2000.00" }
+
+[expected]
+"us.f1040.l11b" = "130000"
+"mo.f1040.l6" = "130000"
+"mo.f1040.l29y" = "113900"
+"mo.f1040.l30y" = "5173"
+"mo.monri.l1y" = "52000"
+"mo.f1040.l32y.pct" = "40"
+"mo.f1040.l33y" = "2069"
+"mo.f1040.l37" = "2000"
+"mo.summary.agi" = "130000"
+"mo.summary.total_tax" = "2069"
+"mo.summary.refund_or_owed" = "-69"

@@ -1,0 +1,48 @@
+[meta]
+id = "ca-hsa-nonconformity"
+tax_year = 2025
+jurisdictions = ["us", "ca"]
+provenance = "synthetic"
+source = "FTB 540 Booklet (2025) pp.11-16,25-26,69-75; Schedule CA instructions; federal i1040gi (2025)"
+notes = "Federal wages/AGI 80,000 exclude employer HSA contribution. CA adds W-2 code W contribution 1,200 and HSA interest 50: AGI 81,250; standard 5,706 gives taxable 75,544. Full-year self-only HDHP coverage keeps the 1,200 employer contribution under the 4,300 federal limit, so Form 8889 adds nothing to federal AGI; there are no personal contributions or distributions. Published table tax 3460 less exemption 153 gives total tax 3307; withholding 7000 yields refund 3693."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1980-06-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ca.residency" = "full_year_resident"
+"ca.health_coverage.full_year" = true
+"ca.use_tax.method" = "none"
+"ca.ftb3514.opt_out" = true
+"ca.hsa.interest" = "50.00"
+"us.hsa.taxpayer.months.january.coverage" = "self_only"
+"us.hsa.taxpayer.months.february.coverage" = "self_only"
+"us.hsa.taxpayer.months.march.coverage" = "self_only"
+"us.hsa.taxpayer.months.april.coverage" = "self_only"
+"us.hsa.taxpayer.months.may.coverage" = "self_only"
+"us.hsa.taxpayer.months.june.coverage" = "self_only"
+"us.hsa.taxpayer.months.july.coverage" = "self_only"
+"us.hsa.taxpayer.months.august.coverage" = "self_only"
+"us.hsa.taxpayer.months.september.coverage" = "self_only"
+"us.hsa.taxpayer.months.october.coverage" = "self_only"
+"us.hsa.taxpayer.months.november.coverage" = "self_only"
+"us.hsa.taxpayer.months.december.coverage" = "self_only"
+"us.hsa.taxpayer.is_eligibility_confirmed" = true
+"us.hsa.taxpayer.year_end_value" = "1250.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "80000.00", "15" = "CA", "16" = "80000.00", "17" = "7000.00", "12a.code" = "W", "12a.amount" = "1200.00" }
+
+[expected]
+"us.f1040.l11a" = "80000"
+"ca.f540.l17" = "81250"
+"ca.f540.l18" = "5706"
+"ca.f540.l19" = "75544"
+"ca.f540.l71" = "7000"
+"ca.f540.l31" = "3460"
+"ca.f540.l64" = "3307"
+"ca.f540.l115" = "3693"

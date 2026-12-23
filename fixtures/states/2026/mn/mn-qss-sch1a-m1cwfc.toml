@@ -1,0 +1,51 @@
+[meta]
+id = "mn-qss-sch1a-m1cwfc"
+tax_year = 2026
+jurisdictions = ["us", "mn"]
+provenance = "synthetic"
+source = "mn-dor.m1.2026 p.1; mn-dor.m1-inst.2026 pp.11, 13-14; mn-dor.m1cwfc.2026 p.1; research/specs/2026/mn/resident.md §§1, 5"
+notes = "QSS full-year MN resident with $42,000 W-2 including $6,000 qualified overtime (Schedule 1-A line 21) and 1 child < 18. Federal Sch 1-A ($6,000) reduces 1040 l15 but does NOT pass through to M1 l1 ($42,000). QSS uses MFJ std ded ($30,600) + $5,300 exemption -> taxable $6,100 -> $329. On M1CWFC l11, QSS uses $32,680 (not $38,770 MFJ) -> $2,188 - round(($42,000 - $32,680) * 12%) = $1,070; refund = $1,941."
+
+[facts]
+"us.filing_status" = "qss"
+"us.taxpayer.marital_status_dec31" = "widowed"
+"us.qss.spouse_died_year" = 2024
+"us.taxpayer.dob" = "1986-04-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.person.0.relationship" = "daughter"
+"us.person.0.dob" = "2018-03-01"
+"us.person.0.citizenship" = "us_citizen"
+"us.person.0.ssn_valid_for_employment" = true
+"us.person.0.has_valid_tin" = true
+"us.person.0.months_lived_with_taxpayer" = 12
+"us.person.0.gross_income" = "0.00"
+"us.person.0.taxpayer_provided_over_half_support" = true
+"mn.residency" = "full_year_resident"
+"mn.estimated_payments" = "0.00"
+"mn.other_state_credit_claimed" = false
+"mn.itemizes" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "42000.00", "12a.code" = "TT", "12a.amount" = "6000.00", "15" = "MN", "16" = "42000.00", "17" = "1200.00" }
+
+[expected]
+"us.sch1a.l21" = "6000"
+"us.f1040.l11a" = "42000"
+"us.f1040.l15" = "3800"
+"mn.m1.l1" = "42000"
+"mn.m1.l4" = "30600"
+"mn.m1.l5" = "5300"
+"mn.m1.l9" = "6100"
+"mn.m1.l10" = "329"
+"mn.m1cwfc.l11" = "32680"
+"mn.m1cwfc.l15" = "1070"
+"mn.m1.l20" = "1200"
+"mn.m1.l22" = "1070"
+"mn.m1.l23" = "2270"
+"mn.m1.l24" = "1941"
+"mn.summary.agi" = "42000"
+"mn.summary.total_tax" = "329"
+"mn.summary.refund_or_owed" = "1941"

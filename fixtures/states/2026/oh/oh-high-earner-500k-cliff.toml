@@ -1,0 +1,48 @@
+[meta]
+id = "oh-high-earner-500k-cliff"
+tax_year = 2026
+jurisdictions = ["us", "oh"]
+provenance = "synthetic"
+source = "ORC § 5747.025, § 5747.05(E)(2) (H.B. 96); research/specs/2026/oh/resident.md"
+notes = "Spec Example 3: High-earner MFJ, each spouse earns $260,000 ($520,000 total), 2 dependents. Tests TY2026 $500,000 MAGI cliff: personal exemptions ($0) and Joint Filing Credit ($0) eliminated; OTI $520,000 -> $13,916 tax; OH withholding $14,000 -> +$84 refund."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1981-02-14"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.dob" = "1983-06-19"
+"us.spouse.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.person.0.relationship" = "son"
+"us.person.0.dob" = "2014-05-01"
+"us.person.0.citizenship" = "us_citizen"
+"us.person.0.ssn_valid_for_employment" = true
+"us.person.0.months_lived_with_taxpayer" = 12
+"us.person.1.relationship" = "daughter"
+"us.person.1.dob" = "2017-09-12"
+"us.person.1.citizenship" = "us_citizen"
+"us.person.1.ssn_valid_for_employment" = true
+"us.person.1.months_lived_with_taxpayer" = 12
+"oh.residency" = "full_year_resident"
+"oh.other_state_credit_claimed" = false
+"oh.local_tax_applicable" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "260000.00", "15" = "OH", "16" = "260000.00", "17" = "7000.00" }
+
+[[documents]]
+kind = "w2"
+owner = "spouse"
+boxes = { "1" = "260000.00", "15" = "OH", "16" = "260000.00", "17" = "7000.00" }
+
+[expected]
+"oh.magi.l3" = "520000"
+"oh.it1040.l4" = "0"
+"oh.schcr.l12" = "0"
+"oh.it1040.l7" = "520000"
+"oh.it1040.l8a" = "13916"
+"oh.summary.total_tax" = "13916"
+"oh.summary.refund_or_owed" = "84"

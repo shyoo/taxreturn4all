@@ -1,0 +1,37 @@
+[meta]
+id = "la-part-year-truncated-ratio"
+tax_year = 2026
+jurisdictions = ["us", "la"]
+provenance = "synthetic"
+source = "LA Form IT-540B (2025) baseline; RIB 26-019 (2026); La. R.S. 47:293(10); research/specs/2026/la/phase2.md"
+notes = "Phase 2 Worked Example 3: Single LA part-year resident with $20,000 LA W-2 and $10,000 prior-state W-2 (FAGI $30,000). IT-540B Line 9 truncates 20000/30000 to 0.6666 (not 0.6667); full $12,838 std ded -> taxable $7,162 -> 3% tax $215."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1991-03-11"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"la.residency" = "part_year_resident"
+"la.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "20000.00", "15" = "LA", "16" = "20000.00", "17" = "0.00" }
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "10000.00", "15" = "TX", "16" = "10000.00", "17" = "0.00" }
+
+[expected]
+"la.it540b.l7" = "30000"
+"la.it540b.l8" = "20000"
+"la.it540.l7" = "20000"
+"la.it540.l8" = "12838"
+"la.it540.l10" = "7162"
+"la.it540.l11" = "215"
+"la.summary.agi" = "20000"
+"la.summary.total_tax" = "215"
+"la.summary.refund_or_owed" = "-215"

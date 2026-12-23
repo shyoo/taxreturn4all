@@ -1,0 +1,54 @@
+[meta]
+id = "ok-part-year-ostc-co"
+tax_year = 2026
+jurisdictions = ["us", "ok"]
+provenance = "synthetic"
+source = "ok-otc.f511nr-pkt.2025; ok-otc.f511tx.2025; ok-leg.hb2764.2025; research/specs/2026/ok/phase2.md"
+notes = "Phase 2 Worked Example 3: Single OK part-year resident with $25,000 OK W-2 + $15,000 CO W-2 (earned while OK resident; ok_wages = $40,000) + $60,000 AZ W-2. Form 511-NR L18 $1,582; Form 511-TX L3 0.3750 -> L5 / L7 $593; net tax $989."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1987-03-11"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ok.residency" = "part_year_resident"
+"ok.f511nr.ok_wages" = "40000.00"
+"ok.other_state_credit_claimed" = true
+"ok.ostc.other_state" = "CO"
+"ok.ostc.qualifying_income" = "15000.00"
+"ok.ostc.tax_paid" = "700.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "25000.00", "15" = "OK", "16" = "25000.00", "17" = "1000.00" }
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "15000.00", "15" = "CO", "16" = "15000.00", "17" = "700.00" }
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "15" = "AZ", "16" = "60000.00", "17" = "1500.00" }
+
+[expected]
+"ok.f511.l1" = "100000"
+"ok.f511nr.l6" = "40000"
+"ok.f511nr.l7" = "100000"
+"ok.f511.l7" = "40000"
+"ok.f511.l13" = "92650"
+"ok.f511.l14" = "3956"
+"ok.f511nr.l18" = "1582"
+"ok.f511tx.l1" = "15000"
+"ok.f511tx.l2" = "40000"
+"ok.f511tx.l4" = "1582"
+"ok.f511tx.l5" = "593"
+"ok.f511tx.l7" = "593"
+"ok.f511.l16" = "593"
+"ok.f511.l18" = "989"
+"ok.summary.agi" = "40000"
+"ok.summary.total_tax" = "989"
+"ok.summary.refund_or_owed" = "11"

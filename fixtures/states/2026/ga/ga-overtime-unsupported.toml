@@ -1,0 +1,26 @@
+[meta]
+id = "ga-overtime-unsupported"
+tax_year = 2026
+jurisdictions = ["us", "ga"]
+provenance = "synthetic"
+source = "ga-leg.hb463.2026; research/specs/2026/ga/resident.md"
+notes = "Boundary check: W-2 Box 12 code TT (qualified overtime under HB 463) emits Unsupported('ga.overtime_tips_exclusion')."
+expected_unsupported = ["ga.overtime_tips_exclusion"]
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1991-06-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ga.residency" = "full_year_resident"
+"ga.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "12a.code" = "TT", "12a.amount" = "2000.00", "15" = "GA", "16" = "60000.00", "17" = "2200.00" }
+
+[expected]
+"us.f1040.l11a" = "60000"
+"ga.f500.l8" = "60000"

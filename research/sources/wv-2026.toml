@@ -1,0 +1,85 @@
+# West Virginia TY2026 official sources (SB 392 5% rate cut under W. Va. Code § 11-21-4j,
+# 100% Social Security modification, IT-100.2.A/B withholding schedules, TSD-411 Rev. July 2026,
+# TSD-413, TSD-418, IT-140ESI). Baseline 2025 IT-140 Booklet and schedules remain in wv-2025.toml.
+
+[[source]]
+id = "wv-tax.sb392-rate-cut.2026"
+title = "West Virginia Tax Division — 2026 Income Tax Rate Cut (SB 392, W. Va. Code § 11-21-4j)"
+publisher = "WV-Tax"
+url = "https://tax.wv.gov/Individuals/Pages/PersonalIncomeTaxReductionBill.aspx"
+revision = "Effective June 12, 2026 (retroactive to Jan 1, 2026)"
+retrieved = "2026-11-26"
+sha256 = "47baaa19a7d4d0ca075fe1d1d6677244d9956d869c50a7e560840c13ec301489"
+format = "html"
+notes = "Official TY2026 Rate Schedule I (2.11%/2.81%/3.16%/4.22%/4.58%) and Rate Schedule II (MFS half thresholds)."
+
+[[source]]
+id = "wv-tax.ss-mod.2026"
+title = "West Virginia Tax Division — Social Security Modification (W. Va. Code § 11-21-12(c)(8)-(9))"
+publisher = "WV-Tax"
+url = "https://tax.wv.gov/Individuals/SeniorCitizens/Pages/SeniorCitizenSocialSecurityModification.aspx"
+revision = "2026 web"
+retrieved = "2026-11-26"
+sha256 = "f488a87eb9f5ae62e41b1334c4ead0133477ac0f768afc135d7352bafcdea196"
+format = "html"
+notes = "Confirms 100% Social Security decreasing modification beginning TY2026 for all FAGI levels and interaction with $8,000 senior citizen modification."
+
+[[source]]
+id = "wv-tax.it100_2a.2026"
+title = "2026 West Virginia Percentage Method of Withholding (IT-100.2.A)"
+publisher = "WV-Tax"
+url = "https://tax.wv.gov/Documents/Withholding/it100.2a.pdf"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "c103bacc00f5d3c6c02ce3831c76d328e3ada5ee8af3746a48100b9001ee68b2"
+notes = "Corroborates TY2026 2.11%-4.58% rate tiers and $2,000 annual personal exemption allowance."
+
+[[source]]
+id = "wv-tax.it100_2b.2026"
+title = "2026 West Virginia Table Method of Withholding (IT-100.2.B)"
+publisher = "WV-Tax"
+url = "https://tax.wv.gov/Documents/Withholding/it100.2b.pdf"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "1db9c2effbfcd02ac5200b0614e6e5a2e9ca0a64aefcbb2291f06af6044058f0"
+notes = "Official TY2026 West Virginia withholding tax tables reflecting SB 392 5% rate reduction."
+
+[[source]]
+id = "wv-tax.tsd411.2026"
+title = "West Virginia Publication TSD-411 — Senior Citizen Tax Credit (Rev. July 2026)"
+publisher = "WV-Tax"
+url = "https://tax.wv.gov/Documents/TSD/tsd411.pdf"
+revision = "Rev. July 2026"
+retrieved = "2026-11-26"
+sha256 = "35715eca1ab16928db4d39b7e2f27e1c20312aa4969071b887c4850ebaf5eeab"
+notes = "Publishes official 2026 150% HHS Federal Poverty Guidelines ($23,940 / $32,460 / $40,980 / +$8,520), establishing 2026 100% FPL base = $15,960 + (n - 1) * $5,680 for Schedule FTC-1."
+
+[[source]]
+id = "wv-tax.tsd413.2026"
+title = "West Virginia Publication TSD-413 — West Virginia Tax Tips for Senior Citizens"
+publisher = "WV-Tax"
+url = "https://tax.wv.gov/Documents/TSD/tsd413.pdf"
+revision = "Rev. Feb 2019 (active)"
+retrieved = "2026-11-26"
+sha256 = "934b662de7f9984cdebe6463e1f7c0d732df44fafbe39919042921ad7db08463"
+notes = "Documents $2,000 personal exemption, surviving spouse extra exemption, and $8,000 age 65+/disabled modification."
+
+[[source]]
+id = "wv-tax.tsd418.2026"
+title = "West Virginia Publication TSD-418 — Personal Income Tax Filing Tips"
+publisher = "WV-Tax"
+url = "https://tax.wv.gov/Documents/TSD/tsd418.pdf"
+revision = "Rev. July 2024 (active)"
+retrieved = "2026-11-26"
+sha256 = "8f83387cb420ac597a1688eb2767d34ea6398fa42d3547d4cf120081cda1c4df"
+notes = "Documents IT-140 filing procedures, MFS Rate Schedule II requirement, and mailing addresses."
+
+[[source]]
+id = "wv-tax.it140esi.2026"
+title = "West Virginia Form IT-140ESI — Estimated Tax Payments Instructions"
+publisher = "WV-Tax"
+url = "https://tax.wv.gov/Documents/TaxForms/it140esi.pdf"
+revision = "Active"
+retrieved = "2026-11-26"
+sha256 = "bfbc1299c6daf3058f624002dd4395734707ac4f33beef0e7f99d453f4f5960e"
+notes = "Documents $600 / 10% estimated tax requirement and Family Tax Credit offset."

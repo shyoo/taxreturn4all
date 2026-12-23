@@ -1,0 +1,119 @@
+# Edition-pinned rental/depreciation references. i1040gi is already registered in
+# us-2025-params.toml; do not duplicate its id here.
+
+[[source]]
+id = "irs.p527.2025"
+title = "2025 Publication 527, Residential Rental Property"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/p527--2025.pdf"
+revision = "2025 (January 8, 2026)"
+retrieved = "2026-10-28"
+sha256 = "20c826e98dce23d20f80ab89da7e668a8ee7162a2194f480ce417cff651201d6"
+
+[[source]]
+id = "irs.p946.2025"
+title = "2025 Publication 946, How To Depreciate Property"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/p946--2025.pdf"
+revision = "2025 (March 13, 2026)"
+retrieved = "2026-10-28"
+sha256 = "07fadfb2a6ee34767d77b9a2d3a28413c4afa2d0bd2f0488fd6a4b1b9b5904c4"
+
+[[source]]
+id = "irs.f1040se.2025"
+title = "2025 Schedule E (Form 1040), Supplemental Income and Loss"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/f1040se--2025.pdf"
+revision = "2025"
+retrieved = "2026-11-14"
+sha256 = "c5e2c8fa0ec5ee9153a0167734df634afe0ea8bb8483040766e5f4b1b12780f3"
+
+[[source]]
+id = "irs.i1040se.2025"
+title = "2025 Instructions for Schedule E (Form 1040), Supplemental Income and Loss"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/i1040se--2025.pdf"
+revision = "2025"
+retrieved = "2026-11-14"
+sha256 = "ad71de356a6250383ab08097582e982c3c3964792be2d4f5e4bd851816867975"
+
+[[source]]
+id = "irs.f8582.2025"
+title = "2025 Form 8582, Passive Activity Loss Limitations"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/f8582--2025.pdf"
+revision = "2025"
+retrieved = "2026-11-14"
+sha256 = "d929884fe07b58aca9561aefbfe9fe2196d9e8526b4726e49460589501080537"
+
+[[source]]
+id = "irs.i8582.2025"
+title = "2025 Instructions for Form 8582, Passive Activity Loss Limitations"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/i8582--2025.pdf"
+revision = "2025"
+retrieved = "2026-11-14"
+sha256 = "76787e11a385d1205faf70a07924cdec4efd5e66628e6f47e5316d29e6035f71"
+
+[[source]]
+id = "irs.p925.2025"
+title = "2025 Publication 925, Passive Activity and At-Risk Rules"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/p925--2025.pdf"
+revision = "2025"
+retrieved = "2026-11-14"
+sha256 = "dda751f07a7059488659c18d3e81afaa1463528b0951b0f8351fa16137cda5d3"
+
+[[source]]
+id = "irs.f4562.2025"
+title = "2025 Form 4562, Depreciation and Amortization"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/f4562--2025.pdf"
+revision = "2025"
+retrieved = "2026-11-14"
+sha256 = "c05f9d1f5e26b1b21e18b0a13adbbcd3d568bb9f3ca53bd7bba7c795c7799b4a"
+
+[[source]]
+id = "irs.i4562.2025"
+title = "2025 Instructions for Form 4562, Depreciation and Amortization"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/i4562--2025.pdf"
+revision = "2025"
+retrieved = "2026-11-14"
+sha256 = "5c1c95b78d557130f2afa0bd192bef352ef65e42ae6210fbc457f1c7ff086020"
+
+[[source]]
+id = "ftb.f3801.2025"
+title = "2025 California Form FTB 3801, Passive Activity Loss Limitations"
+publisher = "FTB"
+url = "https://www.ftb.ca.gov/forms/2025/2025-3801.pdf"
+revision = "2025"
+retrieved = "2026-11-14"
+sha256 = "94adb2f0737cc7ff8a448ac47720d70925e317f310983e066489308ff9643f78"
+
+[[source]]
+id = "ftb.i3801.2025"
+title = "2025 Instructions for Form FTB 3801, Passive Activity Loss Limitations"
+publisher = "FTB"
+url = "https://www.ftb.ca.gov/forms/2025/2025-3801-instructions.html"
+revision = "2025"
+retrieved = "2026-11-14"
+sha256 = "6b24099069bb2d02407bb504ea9faa17040b1eefcc7a2b895053a4bde1aae0f6"
+
+[[source]]
+id = "ftb.f3885a.2025"
+title = "2025 California Form FTB 3885A, Depreciation and Amortization Adjustments"
+publisher = "FTB"
+url = "https://www.ftb.ca.gov/forms/2025/2025-3885a.pdf"
+revision = "2025"
+retrieved = "2026-11-14"
+sha256 = "a28a4518832a488aac8598ade5399fdf7ee7885e0e1da5d9138bef607bb8cebd"
+
+[[source]]
+id = "ftb.i3885a.2025"
+title = "2025 Instructions for Form FTB 3885A, Depreciation and Amortization Adjustments"
+publisher = "FTB"
+url = "https://www.ftb.ca.gov/forms/2025/2025-3885a-instructions.html"
+revision = "2025"
+retrieved = "2026-11-14"
+sha256 = "d171ff69d502b3ca7fae600ecb6c9c95b79726e40bd6fdc4603cda15eba4c5c1"

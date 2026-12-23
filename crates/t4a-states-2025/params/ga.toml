@@ -1,0 +1,53 @@
+# Georgia parameters for tax year 2025 (returns filed in 2026).
+#
+# Every group carries `source`: citations into documents registered in
+# research/sources/ga-2025.toml.
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("5.19" = 5.19%).
+# Filing-status keys: single | mfj | mfs | hoh | qss.
+
+[tax_rate]
+source = "GA IT-511 Booklet (2025) pp.9, 17, Form 500 Line 16; GA Form 500 (2025) p.3, Line 16"
+note = "Flat individual income tax rate reduced to 5.19% retroactive to January 1, 2025 (HB 111)."
+flat_rate = "5.19"
+
+[flat_tax]
+source = "GA IT-511 Booklet (2025) pp.9, 17, Form 500 Line 16; GA Form 500 (2025) p.3, Line 16"
+rate = "5.19"
+over = "0"
+
+[standard_deduction]
+source = "GA IT-511 Booklet (2025) p.16, Form 500 Line 11; GA Form 500 (2025) p.2, Line 11"
+note = "Georgia ties deduction method to federal election: standard deduction must be used if federal return uses standard deduction. No personal exemption or age/blind addition."
+single = "12000"
+mfj = "24000"
+mfs = "12000"
+hoh = "12000"
+qss = "12000"
+
+[exemptions]
+source = "GA IT-511 Booklet (2025) pp.16-17, Form 500 Lines 6, 7a-7c, 14; GA Form 500 (2025) p.3, Line 14"
+note = "Personal exemptions repealed (Line 6 Reserved). Dependent exemption is $4,000 per qualified or unborn dependent."
+dependent = "4000"
+
+[retirement_exclusion]
+source = "GA IT-511 Booklet (2025) pp.21, 24; GA Form 500 Schedule 1 p.2 (2025)"
+note = "Per-spouse exclusion: $35,000 if age 62-64 (or < 62 and permanently disabled), $65,000 if age 65+. Up to $5,000 of the exclusion may come from earned income."
+age_62_born_before = "1964-01-01"
+age_65_born_before = "1961-01-01"
+max_earned_income = "5000"
+cap_age_62_64_or_disabled = "35000"
+cap_age_65_plus = "65000"
+military_under_62_base_cap = "17500"
+military_under_62_additional_cap = "17500"
+
+[subtractions]
+source = "GA IT-511 Booklet (2025) pp.22-23, Schedule 1 Lines 8-10"
+note = "Path2College 529 deduction cap per beneficiary."
+path2college_529_limit_single = "4000"
+path2college_529_limit_mfj = "8000"
+
+[credits]
+source = "GA IT-511 Booklet (2025) pp.9, 17-18, Form 500 Lines 17 and 19"
+note = "Low Income Credit applies if Federal AGI < $20,000 and not dependent (Unsupported in Tier 1). Eligible Itemizer Tax Credit applies up to $300 per taxpayer when itemizing (Unsupported in Tier 1)."
+low_income_credit_agi_limit = "20000"
+eligible_itemizer_credit_max_per_taxpayer = "300"

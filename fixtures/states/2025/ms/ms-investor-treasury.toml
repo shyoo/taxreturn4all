@@ -1,0 +1,52 @@
+[meta]
+id = "ms-investor-treasury"
+tax_year = 2025
+jurisdictions = ["us", "ms"]
+provenance = "synthetic"
+source = "MS Form 80-100 (2025) pp.11, 16, 27 (ms-dor.f80-100.2025); MS Form 80-108 (2025) p.1 Part II (ms-dor.f80-108.2025)"
+notes = "Single Mississippi resident with $50,000 W-2 wages ($2,200 MS withheld), $1,000 bank interest + $4,000 U.S. Treasury interest (1099-INT box 3, exempt in MS), $2,000 ordinary dividends, and $15,000 long-term capital gain (taxed at ordinary MS rate). MS AGI = $50,000 + $1,000 + $2,000 + $15,000 = $68,000; taxable = $68,000 - $2,300 - $6,000 = $59,700; tax = ($59,700 - $10,000) * 4.4% = $2,186.80 -> $2,187; refund = $13."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1983-08-22"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.capital_sales.0.proceeds" = "35000.00"
+"us.capital_sales.0.basis" = "20000.00"
+"us.capital_sales.0.term" = "long"
+"us.capital_sales.0.records_complete" = true
+"us.capital_sales.0.wash_sale_reviewed" = true
+"ms.residency" = "full_year_resident"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "50000.00", "15" = "MS", "16" = "50000.00", "17" = "2200.00" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "1000.00", "3" = "4000.00" }
+
+[[documents]]
+kind = "1099-div"
+owner = "taxpayer"
+boxes = { "1a" = "2000.00", "1b" = "1500.00" }
+
+[expected]
+"us.f1040.l2b" = "5000"
+"us.f1040.l3b" = "2000"
+"us.schd.l15" = "15000"
+"us.f1040.l11a" = "72000"
+"ms.f80108.b.l1" = "5000"
+"ms.f80108.b.l2" = "4000"
+"ms.f80105.l43a" = "1000"
+"ms.f80105.l44a" = "2000"
+"ms.f80105.l40a" = "15000"
+"ms.f80105.l66" = "68000"
+"ms.f80105.l16a" = "59700"
+"ms.f80105.l17" = "2187"
+"ms.summary.agi" = "68000"
+"ms.summary.total_tax" = "2187"
+"ms.summary.refund_or_owed" = "13"

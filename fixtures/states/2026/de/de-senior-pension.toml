@@ -1,0 +1,53 @@
+[meta]
+id = "de-senior-pension"
+tax_year = 2026
+jurisdictions = ["us", "de"]
+provenance = "synthetic"
+source = "dedor.pitest_inst.2026; deleg.title30_c11_sc02.2026; research/specs/2026/de/resident.md"
+notes = "Spec Example 3: MFJ both age 67 (DOB 1959-02-10, 1959-05-20), Primary pension $40,000, Spouse pension $10,000, joint bank interest $4,000 ($2,000 each -> $42,000 capped at $12,500 + $12,000 = $24,500 Line 6 exclusion). DE AGI = $29,500; Standard deduction $6,500 + $5,000 (2 * $2,500) = $11,500; Taxable = $18,000; Tax Table [$18,000, $18,050) midpoint $18,025 = $646; Personal credits $220 + Age 60+ credits $220 = $440; Net tax = $206."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1959-02-10"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.dob" = "1959-05-20"
+"us.spouse.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"de.residency" = "full_year_resident"
+"de.combined_separate_elected" = false
+"de.other_state_credit_claimed" = false
+"de.local_tax_applicable" = false
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "40000.00", "2a" = "40000.00", "7" = "7", "7.ira_sep_simple" = "false" }
+
+[[documents]]
+kind = "1099-r"
+owner = "spouse"
+boxes = { "1" = "10000.00", "2a" = "10000.00", "7" = "7", "7.ira_sep_simple" = "false" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "2000.00" }
+
+[[documents]]
+kind = "1099-int"
+owner = "spouse"
+boxes = { "1" = "2000.00" }
+
+[expected]
+"de.pitres.l1" = "54000"
+"de.pitres.l6" = "24500"
+"de.pitres.l12" = "29500"
+"de.pitres.l20" = "6500"
+"de.pitres.l21" = "5000"
+"de.pitres.l22" = "11500"
+"de.pitres.l23" = "18000"
+"de.pitres.l24" = "646"
+"de.pitres.l27a" = "220"
+"de.pitres.l27b" = "220"
+"de.pitres.l33" = "206"

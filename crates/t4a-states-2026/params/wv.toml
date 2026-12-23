@@ -1,0 +1,94 @@
+# West Virginia parameters for tax year 2026 (returns filed in 2027).
+#
+# Every group carries `source`: citations into documents registered in
+# research/sources/wv-2026.toml (and baseline 2025 IT-140 structural references).
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("4.58" = 4.58%).
+# Filing-status keys: single | mfj | mfs | hoh | qss.
+
+[regime]
+source = "wv-tax.sb392-rate-cut.2026 (W. Va. Code § 11-21-4j); wv-tax.i_it140.2025 baseline"
+regime = "progressive"
+filing_required = true
+
+[tax_brackets]
+source = "wv-tax.sb392-rate-cut.2026 (SB 392, W. Va. Code § 11-21-4j); wv-tax.it100_2a.2026; wv-tax.tsd418.2026"
+note = "Reflects TY2026 5% statutory rate reduction enacted by SB 392 (retroactive to Jan. 1, 2026): Rate Schedule I applies to Single, HOH, MFJ, and Surviving Spouse (QSS); Rate Schedule II applies to MFS (thresholds halved)."
+single = [
+    { over = "0", rate = "2.11" },
+    { over = "10000", rate = "2.81" },
+    { over = "25000", rate = "3.16" },
+    { over = "40000", rate = "4.22" },
+    { over = "60000", rate = "4.58" },
+]
+mfj = [
+    { over = "0", rate = "2.11" },
+    { over = "10000", rate = "2.81" },
+    { over = "25000", rate = "3.16" },
+    { over = "40000", rate = "4.22" },
+    { over = "60000", rate = "4.58" },
+]
+mfs = [
+    { over = "0", rate = "2.11" },
+    { over = "5000", rate = "2.81" },
+    { over = "12500", rate = "3.16" },
+    { over = "20000", rate = "4.22" },
+    { over = "30000", rate = "4.58" },
+]
+hoh = [
+    { over = "0", rate = "2.11" },
+    { over = "10000", rate = "2.81" },
+    { over = "25000", rate = "3.16" },
+    { over = "40000", rate = "4.22" },
+    { over = "60000", rate = "4.58" },
+]
+qss = [
+    { over = "0", rate = "2.11" },
+    { over = "10000", rate = "2.81" },
+    { over = "25000", rate = "3.16" },
+    { over = "40000", rate = "4.22" },
+    { over = "60000", rate = "4.58" },
+]
+
+[exemptions]
+source = "wv-tax.it100_2a.2026; wv-tax.tsd413.2026; wv-tax.i_it140.2025 pp.1, 24 baseline; W. Va. Code § 11-21-16"
+note = "$2,000 per exemption (taxpayer if not dependent, spouse if MFJ and not dependent, each qualifying dependent, surviving spouse within 2 years). If total exemptions Box (e) is zero (taxpayer claimed as dependent), Line 6 is $500."
+per_exemption = "2000"
+zero_exemption_amount = "500"
+
+[social_security]
+source = "wv-tax.ss-mod.2026 (W. Va. Code § 11-21-12(c)(8)-(9)); wv-tax.sch_m.2025 Line 34 baseline"
+note = "Beginning TY2026, 100% of federally taxable Social Security benefits is subtracted on Schedule M Line 34 at ALL FAGI levels, eliminating the TY2025 $50,000/$100,000 cliff."
+subtraction_rate = "100"
+
+[retirement_and_senior]
+source = "wv-tax.tsd413.2026; wv-tax.ss-mod.2026; wv-tax.sch_m.2025 Lines 33, 47, 48 baseline; W. Va. Code § 11-21-12"
+note = "Line 33: WV TRS/PERS + federal retirement (4 U.S.C. § 111) capped at $2,000 per spouse. Line 47: Age 65+ (born on or before 1961-12-31) or disabled deduction up to $8,000 per eligible spouse, reduced dollar-for-dollar by Schedule M Lines 29-34."
+other_retirement_cap_per_spouse = "2000"
+senior_or_disability_cap_per_spouse = "8000"
+senior_born_on_or_before = "1961-12-31"
+surviving_spouse_cap = "8000"
+
+[low_income_earned_income_exclusion]
+source = "wv-tax.i_it140.2025 pp.24, 29 baseline; W. Va. Code § 11-21-12"
+note = "Allowed when FAGI <= $10,000 ($5,000 MFS); exclusion equals min(FAGI, earned_income, max_exclusion)."
+single_fagi_cap = "10000"
+mfj_fagi_cap = "10000"
+mfs_fagi_cap = "5000"
+hoh_fagi_cap = "10000"
+qss_fagi_cap = "10000"
+single_max_exclusion = "10000"
+mfj_max_exclusion = "10000"
+mfs_max_exclusion = "5000"
+hoh_max_exclusion = "10000"
+qss_max_exclusion = "10000"
+
+[family_tax_credit]
+source = "wv-tax.tsd411.2026 (Rev. July 2026); wv-tax.it140esi.2026; wv-tax.ftc1.2025 baseline; W. Va. Code § 11-21-22"
+note = "2026 HHS Federal Poverty Guidelines (150% = $23,940 / $32,460 / $40,980 / +$8,520 -> 100% FPL = $15,960 + (n - 1) * $5,680). Table 1 (Single/HOH/QSS/MFJ) drops 10% per $300 band; Table 2 (MFS) uses half thresholds ($7,980 + (n - 1) * $2,840) and $150 bands."
+table1_base_1 = "15960"
+table1_base_step = "5680"
+table1_band_width = "300"
+table2_base_1 = "7980"
+table2_base_step = "2840"
+table2_band_width = "150"
+max_family_size = 8

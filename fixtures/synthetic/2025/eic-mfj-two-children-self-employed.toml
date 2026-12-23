@@ -1,0 +1,59 @@
+[meta]
+id = "eic-mfj-two-children-self-employed"
+tax_year = 2025
+jurisdictions = ["us"]
+provenance = "synthetic"
+source = "irs.i1040gi.2025 pp.42, 47-48 (Step 5, Worksheet B Parts 1 and 4-7) and pp.49-60 EIC Table; Schedule SE (2025)"
+notes = "MFJ, two qualifying children with valid SSNs. Taxpayer W-2 wages 15000; spouse Schedule C gross receipts 12000, no expenses, line 31 = 12000. Spouse Schedule SE: 12000 x 92.35% = 11082; SS 11082 x 12.4% = 1374, Medicare 11082 x 2.9% = 321, SE tax 1695; line 13 deduction 1695 / 2 = 847.50 -> 848. AGI = 27000 - 848 = 26152 < 64430. Self-employed, so Worksheet B: 1a Sch SE line 3 = 12000; 1b 0; 1c 12000; 1d Sch SE line 13 = 848; 1e 11152; Part 2 none; 4a Step 5 earned income 15000; 4b = 11152 + 15000 = 26152 < 64430. Line 6 26152; line 7 table row 26150-26200, MFJ/2 children = 7152; line 8 AGI 26152 equals line 6, so line 10 is blank; line 11 = 7152 = line 27a."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1987-02-11"
+"us.spouse.dob" = "1989-09-23"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.ssn_valid_for_employment" = true
+"us.taxpayer.ssn_valid_for_eic" = true
+"us.spouse.ssn_valid_for_eic" = true
+"us.eic.prior_disallowance" = "none"
+"us.schc.0.owner" = "spouse"
+"us.schc.0.gross_receipts" = "12000.00"
+"us.person.0.relationship" = "daughter"
+"us.person.0.dob" = "2014-05-02"
+"us.person.0.citizenship" = "us_citizen"
+"us.person.0.ssn_valid_for_employment" = true
+"us.person.0.ssn_valid_for_eic" = true
+"us.person.0.has_valid_tin" = true
+"us.person.0.months_lived_with_taxpayer" = 12
+"us.person.0.eic_home_in_us_confirmed" = true
+"us.person.0.gross_income" = "0.00"
+"us.person.0.taxpayer_provided_over_half_support" = true
+"us.person.1.relationship" = "son"
+"us.person.1.dob" = "2018-11-30"
+"us.person.1.citizenship" = "us_citizen"
+"us.person.1.ssn_valid_for_employment" = true
+"us.person.1.ssn_valid_for_eic" = true
+"us.person.1.has_valid_tin" = true
+"us.person.1.months_lived_with_taxpayer" = 12
+"us.person.1.eic_home_in_us_confirmed" = true
+"us.person.1.gross_income" = "0.00"
+"us.person.1.taxpayer_provided_over_half_support" = true
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "15000", "2" = "200" }
+
+[expected]
+"us.schse.spouse.l12" = "1695"
+"us.schse.l13" = "848"
+"us.f1040.l11b" = "26152"
+"us.eic.n_children" = "2"
+"us.f1040.ws.eic_b.l1a" = "12000"
+"us.f1040.ws.eic_b.l1d" = "848"
+"us.f1040.ws.eic_b.l1e" = "11152"
+"us.f1040.ws.eic_b.l4a" = "15000"
+"us.f1040.ws.eic_b.l4b" = "26152"
+"us.f1040.ws.eic_b.l7" = "7152"
+"us.f1040.ws.eic_b.l11" = "7152"
+"us.f1040.l27a" = "7152"

@@ -1,0 +1,135 @@
+form = "f7206"
+jurisdiction = "us"
+year = 2025
+source = "irs.blank.f7206.2025"
+pdf = "forms/official/2025/f7206.pdf"
+sequence = "206"
+complete = true
+
+[[fields]]
+id = "id.taxpayer.name"
+field = "topmostSubform[0].Page1[0].f1_1[0]"
+kind = "text"
+page = 1
+rect = [36.0, 683.968, 452.85, 697.969]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "topmostSubform[0].Page1[0].f1_2[0]"
+kind = "ssn"
+page = 1
+rect = [453.6, 683.968, 576.0, 697.969]
+pii = true
+
+[[fields]]
+id = "us.f7206.0.l1"
+field = "topmostSubform[0].Page1[0].f1_3[0]"
+kind = "money-dollars"
+page = 1
+rect = [496.8, 635.969, 576.0, 647.968]
+pii = false
+
+[[fields]]
+id = "us.f7206.0.l2"
+field = "topmostSubform[0].Page1[0].f1_4[0]"
+kind = "money-dollars"
+page = 1
+rect = [496.8, 389.97, 576.0, 401.969]
+pii = false
+
+[[fields]]
+id = "us.f7206.0.l3"
+field = "topmostSubform[0].Page1[0].f1_5[0]"
+kind = "money-dollars"
+page = 1
+rect = [496.8, 377.968, 576.0, 389.967]
+pii = false
+
+[[fields]]
+id = "us.f7206.0.l4"
+field = "topmostSubform[0].Page1[0].f1_6[0]"
+kind = "money-dollars"
+page = 1
+rect = [496.8, 341.968, 576.0, 353.967]
+pii = false
+
+[[fields]]
+id = "us.f7206.0.l5"
+field = "topmostSubform[0].Page1[0].f1_7[0]"
+kind = "money-dollars"
+page = 1
+rect = [496.8, 287.968, 576.0, 299.967]
+pii = false
+
+[[fields]]
+id = "us.f7206.0.l6"
+field = "topmostSubform[0].Page1[0].f1_8[0]"
+kind = "money-dollars"
+page = 1
+rect = [496.8, 275.969, 576.0, 287.968]
+pii = false
+
+[[fields]]
+id = "us.f7206.0.l7"
+field = "topmostSubform[0].Page1[0].f1_9[0]"
+kind = "money-dollars"
+page = 1
+rect = [496.8, 251.968, 576.0, 263.967]
+pii = false
+
+[[fields]]
+id = "us.f7206.0.l8"
+field = "topmostSubform[0].Page1[0].f1_10[0]"
+kind = "money-dollars"
+page = 1
+rect = [496.8, 239.969, 576.0, 251.968]
+pii = false
+
+[[fields]]
+id = "us.f7206.0.l9"
+field = "topmostSubform[0].Page1[0].f1_11[0]"
+kind = "money-dollars"
+page = 1
+rect = [496.8, 215.968, 576.0, 227.967]
+pii = false
+
+[[fields]]
+id = "us.f7206.0.l10"
+field = "topmostSubform[0].Page1[0].f1_12[0]"
+kind = "money-dollars"
+page = 1
+rect = [496.8, 203.969, 576.0, 215.968]
+pii = false
+
+[[fields]]
+id = "us.f7206.0.l11"
+field = "topmostSubform[0].Page1[0].f1_13[0]"
+kind = "money-dollars"
+page = 1
+rect = [496.8, 179.968, 576.0, 191.967]
+pii = false
+
+[[fields]]
+id = "us.f7206.0.l12"
+field = "topmostSubform[0].Page1[0].f1_14[0]"
+kind = "money-dollars"
+page = 1
+rect = [496.8, 167.969, 576.0, 179.968]
+pii = false
+
+[[fields]]
+id = "us.f7206.0.l13"
+field = "topmostSubform[0].Page1[0].f1_15[0]"
+kind = "money-dollars"
+page = 1
+rect = [496.8, 155.97, 576.0, 167.969]
+pii = false
+
+[[fields]]
+id = "us.f7206.0.l14"
+field = "topmostSubform[0].Page1[0].f1_16[0]"
+kind = "money-dollars"
+page = 1
+rect = [496.8, 119.97, 576.0, 131.969]
+pii = false

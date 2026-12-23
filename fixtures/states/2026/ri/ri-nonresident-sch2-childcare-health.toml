@@ -1,0 +1,52 @@
+[meta]
+id = "ri-nonresident-sch2-childcare-health"
+tax_year = 2026
+jurisdictions = ["us", "ri"]
+provenance = "synthetic"
+source = "research/specs/2026/ri/phase2.md Worked Example 2 & Conditions 1, 3; ri-dot.ri1040nr.2025 pp.1, 3; ri-dot.i1040nr.2025 pp.I-5..I-6"
+notes = "Single full-year RI nonresident with $40,000 RI W-2 ($1,500 RI WH) + $60,000 MA W-2 ($100,000 FAGI), Form 2441 child care credit $880 ($4,000 expenses * 22% TY2026 rate -> RI Sch I L25 = $220 subtracted BEFORE 0.4000 allocation: ($3,149 - $220) * 0.4000 = $1,172), and ri.health_coverage.full_year = false (nonresidents are exempt from IND-HEALTH so L15b = $0 with zero Unsupported diagnostics)."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1986-09-21"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.dcare.qualifying_persons_count" = 2
+"us.dcare.expenses_paid_2026" = "4000.00"
+"us.dcare.expenses_incurred_2026" = "4000.00"
+"us.dcare.qualifying_persons_confirmed" = true
+"us.dcare.providers_eligible_confirmed" = true
+"us.dcare.work_related_confirmed" = true
+"ri.residency" = "nonresident"
+"ri.health_coverage.full_year" = false
+"ri.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "40000.00", "2" = "5000.00", "15" = "RI", "16" = "40000.00", "17" = "1500.00" }
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "2" = "8000.00", "15" = "MA", "16" = "60000.00", "17" = "2500.00" }
+
+[expected]
+"us.f1040.l11b" = "100000"
+"us.f2441.l11" = "880"
+"ri.ri1040nr.l7" = "83550"
+"ri.ri1040nr.l8" = "3149"
+"ri.ri1040nr.l9" = "220"
+"ri.ri1040nr.l10" = "2929"
+"ri.ri1040nr.sch2.l12a" = "40000"
+"ri.ri1040nr.sch2.l15" = "1172"
+"ri.ri1040nr.l11" = "1172"
+"ri.ri1040nr.l15b" = "0"
+"ri.ri1040nr.l16b" = "1172"
+"ri.ri1040nr.l17a" = "1500"
+"ri.ri1040nr.l20" = "328"
+"ri.summary.agi" = "100000"
+"ri.summary.taxable_income" = "83550"
+"ri.summary.total_tax" = "1172"
+"ri.summary.refund_or_owed" = "328"

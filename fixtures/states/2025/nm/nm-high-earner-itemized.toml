@@ -1,0 +1,51 @@
+[meta]
+id = "nm-high-earner-itemized"
+tax_year = 2025
+jurisdictions = ["us", "nm"]
+provenance = "synthetic"
+source = "nm-trd.pit1.2025; nm-trd.pit1-ins.2025 p.PIT-1-24 Line 10 Worksheet; nm-leg.hb252.2024 §5 (NMSA §7-2-7)"
+notes = "Single high-earner full-year NM resident with $260,000 W-2 wages ($12,000 NM withholding) itemizing on federal Schedule A ($12,000 state income tax + $12,000 real estate tax = $24,000 SALT <= $40,000 cap, plus $16,000 cash charity = $40,000 total itemized). PIT-1 Line 10 SALT addback worksheet: min(12,000 * (24,000/24,000), 40,000 - 15,750) = min(12,000, 24,250) = $12,000. NM taxable income = 260,000 + 12,000 - 40,000 = $232,000 (> $210,000 top 5.9% bracket). Tax = 9,748 + (232,000 - 210,000)*5.9% = 9,748 + 1,298 = $11,046. Less $12,000 withholding -> $954 refund."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1980-08-10"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.itemizes_deductions" = true
+"us.scha.taxes.real_estate" = "12000.00"
+"us.scha.charity.cash_first.0.amount" = "16000.00"
+"us.scha.charity.cash_first.0.benefits" = "0.00"
+"us.scha.charity.cash_first.0.is_eligible" = true
+"us.scha.charity.cash_first.0.has_acknowledgment" = true
+"nm.residency" = "full_year_resident"
+"nm.estimated_payments" = "0.00"
+"nm.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "260000.00", "2" = "52000.00", "3" = "176100.00", "4" = "10918.20", "5" = "260000.00", "6" = "4310.00", "15" = "NM", "16" = "260000.00", "17" = "12000.00" }
+
+[expected]
+"us.f1040.l11a" = "260000"
+"us.scha.l5a" = "12000"
+"us.scha.l5d" = "24000"
+"us.scha.l5e" = "24000"
+"us.f1040.l12e" = "40000"
+"us.f1040.l15" = "220000"
+"nm.pit1.l9" = "260000"
+"nm.pit1.l10" = "12000"
+"nm.pit1.l12" = "40000"
+"nm.pit1.l12a" = "true"
+"nm.pit1.l17" = "232000"
+"nm.pit1.l18" = "11046"
+"nm.pit1.l22" = "11046"
+"nm.pit1.l27" = "12000"
+"nm.pit1.l32" = "12000"
+"nm.pit1.l39" = "954"
+"nm.pit1.l42" = "954"
+"nm.summary.agi" = "260000"
+"nm.summary.taxable_income" = "232000"
+"nm.summary.total_tax" = "11046"
+"nm.summary.refund_or_owed" = "954"

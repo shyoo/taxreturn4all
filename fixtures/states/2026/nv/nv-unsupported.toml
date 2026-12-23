@@ -1,0 +1,28 @@
+[meta]
+id = "nv-unsupported"
+tax_year = 2026
+jurisdictions = ["us", "nv"]
+provenance = "synthetic"
+source = "research/specs/2026/nv/resident.md"
+notes = "Unsupported boundary check for Nevada Commerce Tax flag nv.unsupported.commerce_tax."
+expected_unsupported = ["nv.unsupported.commerce_tax"]
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1986-04-09"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"nv.residency" = "full_year_resident"
+"nv.unsupported.commerce_tax" = true
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "70000.00", "15" = "NV", "16" = "70000.00", "17" = "0.00" }
+
+[expected]
+"us.f1040.l11a" = "70000"
+"nv.summary.agi" = "70000"
+"nv.summary.total_tax" = "0"
+"nv.summary.refund_or_owed" = "0"

@@ -1,0 +1,34 @@
+[meta]
+id = "oh-single-w2"
+tax_year = 2026
+jurisdictions = ["us", "oh"]
+provenance = "synthetic"
+source = "ORC § 5747.02(A)(3)(c), § 5747.025; H.B. 96 LSC Analysis pp.456-457; research/specs/2026/oh/resident.md"
+notes = "Spec Example 1: Single full-year OH resident, $65,000 wages, $1,500 OH withholding (no local/SD tax). MAGI $65,000 -> $2,150 exemption; OTI $62,850 -> TY2026 tax round($332 + ($62,850 - $26,050)*2.75%) = $1,344; refund +$156."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1988-05-10"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"oh.residency" = "full_year_resident"
+"oh.estimated_payments" = "0.00"
+"oh.other_state_credit_claimed" = false
+"oh.local_tax_applicable" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "65000.00", "15" = "OH", "16" = "65000.00", "17" = "1500.00" }
+
+[expected]
+"us.f1040.l11b" = "65000"
+"oh.it1040.l1" = "65000"
+"oh.magi.l3" = "65000"
+"oh.it1040.l4" = "2150"
+"oh.it1040.l7" = "62850"
+"oh.it1040.l8a" = "1344"
+"oh.summary.agi" = "65000"
+"oh.summary.total_tax" = "1344"
+"oh.summary.refund_or_owed" = "156"

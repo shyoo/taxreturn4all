@@ -1,0 +1,46 @@
+[meta]
+id = "vt-nonresident-min-tax-in113"
+tax_year = 2026
+jurisdictions = ["us", "vt"]
+provenance = "synthetic"
+source = "research/specs/2026/vt/phase2.md Example 2; 32 V.S.A. § 5822(a)(6), (e); vt-tax.in113.2025"
+notes = "Spec Phase 2 Example 2: Single nonresident with $80,000 VT W-2 ($3,000 VT withheld) and $120,000 NH W-2 (FAGI = $200,000). Everywhere VT TI = $186,750 -> Schedule X tax = $11,315 (> 3% min tax $6,000). IN-113: $80,000 / $200,000 = 0.400000 (40.0000%) -> IN-111 Line 16 = $4,526; amount due = $1,526."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1986-09-10"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"vt.residency" = "nonresident"
+"vt.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "80000.00", "2" = "11000.00", "15" = "VT", "16" = "80000.00", "17" = "3000.00" }
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "120000.00", "2" = "22000.00", "15" = "NH", "16" = "120000.00", "17" = "0.00" }
+
+[expected]
+"us.f1040.l11b" = "200000"
+"vt.in111.l1" = "200000"
+"vt.in111.l7" = "186750"
+"vt.in111.l8" = "11315"
+"vt.in111.l14" = "11315"
+"vt.in113.l28" = "80000"
+"vt.in113.l34" = "80000"
+"vt.in111.l15.integer" = "40"
+"vt.in111.l15.fraction" = "0000"
+"vt.in111.l16" = "4526"
+"vt.in111.l25" = "4526"
+"vt.in111.l26a" = "3000"
+"vt.in111.l30" = "1526"
+"vt.in111.l32" = "1526"
+"vt.summary.agi" = "200000"
+"vt.summary.taxable_income" = "186750"
+"vt.summary.total_tax" = "4526"
+"vt.summary.refund_or_owed" = "-1526"

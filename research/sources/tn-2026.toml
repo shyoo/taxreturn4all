@@ -1,0 +1,36 @@
+# Tennessee Legislature sources, tax year 2026.
+# Hall Income Tax (T.C.A. Title 67, Chapter 2) repealed effective January 1, 2021; Tenn. Const. art. II, s. 28 prohibits payroll/earned personal income taxes.
+# Note: www.tn.gov / revenue.support.tn.gov blocked automated requests; official TN-Legislature (capitol.tn.gov) records are pinned below.
+
+[[source]]
+id = "tn-leg.sjr1-108.2026"
+title = "108th Tennessee General Assembly, Senate Joint Resolution 1 (SJR0001) — Constitutional Prohibition on Payroll or Earned Personal Income Tax"
+publisher = "TN-Legislature"
+url = "https://www.capitol.tn.gov/Bills/108/Bill/SJR0001.pdf"
+revision = "2014"
+retrieved = "2026-11-26"
+sha256 = "4f56a25b4b2bf85a32c0de7241fd3552b07cb186da04e8fed21c11fbfafcec9d"
+format = "pdf"
+notes = "Ratified Amendment 3 to Tenn. Const. art. II, s. 28 prohibiting state or local taxes upon or measured by payroll or earned personal income."
+
+[[source]]
+id = "tn-leg.hb534-110-sa0402.2026"
+title = "110th Tennessee General Assembly, Senate Amendment SA0402 to SB1221/HB0534 (IMPROVE Act / Public Chapter 181)"
+publisher = "TN-Legislature"
+url = "https://www.capitol.tn.gov/Bills/110/Amend/SA0402.pdf"
+revision = "2017"
+retrieved = "2026-11-26"
+sha256 = "108576448ea5d056108e415ee7a137e853e0c3c256947a23a034dc126a64b789"
+format = "pdf"
+notes = "Enacted amendment setting T.C.A. s. 67-2-102 Hall Income Tax rate to 0% for tax years beginning on or after Jan. 1, 2021 and subsequent tax years."
+
+[[source]]
+id = "tn-leg.hb534-110-fm1477.2026"
+title = "110th Tennessee General Assembly, Fiscal Memorandum FM1477 for Public Chapter 181"
+publisher = "TN-Legislature"
+url = "https://www.capitol.tn.gov/Bills/110/Fiscal/FM1477.pdf"
+revision = "2017"
+retrieved = "2026-11-26"
+sha256 = "249364b6da1d7c0582af0bffd612ce040853ebeee224e729c9f9e9c353d79709"
+format = "pdf"
+notes = "Official legislative fiscal memorandum detailing the Hall Income Tax elimination effective Jan. 1, 2021 and thereafter."

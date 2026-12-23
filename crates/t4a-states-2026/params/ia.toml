@@ -1,0 +1,43 @@
+# Iowa parameters for tax year 2026 (returns filed in 2027).
+#
+# Every group carries `source`: citations into documents registered in
+# research/sources/ia-2026.toml (and baseline 2025 IA 1040 structural references).
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("3.8" = 3.8%).
+
+[regime]
+source = "Iowa Code § 422.7 (ia-leg.code-422-7.2026); 2026 IA 1040ES Line 1 (ia-dor.ia1040es.2026); IA 1040 (2025) baseline"
+regime = "flat_tax"
+starting_point = "federal_taxable_income"
+filing_required = true
+
+[flat_tax]
+source = "Iowa Code § 422.5(1)(a) (ia-leg.code-422-5.2026); 2026 IA Withholding Formula (ia-dor.wh-formula.2026); 2026 IA 1040ES Line 4 (ia-dor.ia1040es.2026)"
+over = "0"
+rate = "3.8"
+
+[exemption_credits]
+source = "Iowa Code § 422.12(2)(a) (ia-leg.code-422-12.2026); 2026 IA Withholding Formula (ia-dor.wh-formula.2026)"
+personal_single_mfs_qss = "40"
+personal_mfj_hoh = "80"
+age_65_or_blind_each = "20"
+dependent_each = "40"
+
+[modifications]
+source = "Iowa Code § 422.7(1), (8), (19) (ia-leg.code-422-7.2026); 2026 IA W-4 (ia-dor.iaw4.2026); IA DOR OBBBA Guidance (ia-dor.obbba-withholding.2026)"
+social_security_exempt = true
+us_govt_interest_exempt = true
+retirement_exclusion_age_min = 55
+retirement_exclusion_full = true
+
+[low_income_thresholds]
+source = "Iowa Code § 422.5(2)-(3) (ia-leg.code-422-5.2026)"
+single_mfs = "9000"
+single_mfs_65_plus = "24000"
+mfj_hoh_qss = "13500"
+mfj_hoh_qss_65_plus = "32000"
+dependent_filer_single = "5000"
+alternate_tax_rate = "4.3"
+
+[local_surtax]
+source = "IA Form 1040 (2025) Line 19 baseline (ia-dor.ia1040.2025)"
+tier1_supported = false

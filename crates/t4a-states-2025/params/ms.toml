@@ -1,0 +1,50 @@
+# Mississippi parameters for tax year 2025 (returns filed in 2026).
+#
+# Every group carries `source`: citations into documents registered in
+# research/sources/ms-2025.toml.
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("4.4" = 4.4%).
+
+[flat_tax]
+source = "MS Form 80-100 (2025) pp.22, 27 (ms-dor.f80-100.2025); MS HB 531 (2022) § 2, Miss. Code Ann. § 27-7-5(1)(b)(ii)(2) (ms-leg.hb531.2022)"
+over = "10000"
+rate = "4.4"
+
+[standard_deduction]
+source = "MS Form 80-100 (2025) pp.5, 7 (ms-dor.f80-100.2025)"
+single = "2300"
+mfj = "4600"
+mfs = "2300"
+hoh = "3400"
+qss = "4600"
+
+[exemptions]
+source = "MS Form 80-105 (2025) p.1 lines 1-12, 15 (ms-dor.f80-105.2025); MS Form 80-100 (2025) pp.5-7 (ms-dor.f80-100.2025)"
+single = "6000"
+mfj = "12000"
+mfs = "6000"
+hoh = "8000"
+qss = "12000"
+dependent = "1500"
+age_65_or_older = "1500"
+blind = "1500"
+
+[itemized_deductions]
+source = "MS Form 80-108 (2025) p.1 Part I (ms-dor.f80-108.2025); MS Form 80-100 (2025) pp.7, 15-16 (ms-dor.f80-100.2025)"
+medical_agi_floor_rate = "7.5"
+salt_cap = "40000"
+salt_cap_mfs = "20000"
+
+[adjustments]
+source = "MS Form 80-100 (2025) pp.11-13 (ms-dor.f80-100.2025); MS Form 80-105 (2025) p.2 lines 55-64 (ms-dor.f80-105.2025)"
+national_guard_reserve_exclusion_max = "15000"
+macs_max_single = "10000"
+macs_max_mfj = "20000"
+organ_donation_expense_max = "10000"
+social_security_exempt_rate = "100"
+qualified_retirement_exempt_rate = "100"
+
+[filing_thresholds]
+source = "MS Form 80-100 (2025) p.4 (ms-dor.f80-100.2025)"
+single = "8300"
+mfj = "16600"
+per_dependent = "1500"

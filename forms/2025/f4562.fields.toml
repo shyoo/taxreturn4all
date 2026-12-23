@@ -1,0 +1,725 @@
+# Form 4562 (2025) — Depreciation and Amortization AcroForm Field Map
+# Source: research/cache/irs.f4562.2025.pdf
+
+form = "f4562"
+jurisdiction = "us"
+year = 2025
+source = "irs.f4562.2025"
+pdf = "research/cache/irs.f4562.2025.pdf"
+sequence = "179"
+complete = false
+
+# Header
+[[fields]]
+id = "id.taxpayer.name"
+field = "topmostSubform[0].Page1[0].f1_1[0]"
+kind = "text"
+page = 1
+rect = [36.0, 683.968, 251.25, 697.969]
+pii = true
+
+[[fields]]
+id = "id.f4562.activity_name"
+field = "topmostSubform[0].Page1[0].f1_2[0]"
+kind = "text"
+page = 1
+rect = [253.0, 683.968, 481.65, 697.969]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "topmostSubform[0].Page1[0].f1_3[0]"
+kind = "ssn"
+page = 1
+rect = [482.4, 683.968, 576.0, 697.969]
+pii = true
+
+# Part I — Election To Expense Certain Property Under Section 179
+[[fields]]
+id = "us.f4562.l1"
+field = "topmostSubform[0].Page1[0].f1_4[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 647.968, 576.0, 659.967]
+pii = false
+
+[[fields]]
+id = "us.f4562.l2"
+field = "topmostSubform[0].Page1[0].f1_5[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 635.969, 576.0, 647.968]
+pii = false
+
+[[fields]]
+id = "us.f4562.l3"
+field = "topmostSubform[0].Page1[0].f1_6[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 623.97, 576.0, 635.969]
+pii = false
+
+[[fields]]
+id = "us.f4562.l4"
+field = "topmostSubform[0].Page1[0].f1_7[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 611.968, 576.0, 623.967]
+pii = false
+
+[[fields]]
+id = "us.f4562.l5"
+field = "topmostSubform[0].Page1[0].f1_8[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 587.97, 576.0, 599.969]
+pii = false
+
+[[fields]]
+id = "us.f4562.l6.0.a"
+field = "topmostSubform[0].Page1[0].Table_Ln6[0].BodyRow1[0].f1_9[0]"
+kind = "text"
+page = 1
+rect = [36.0, 563.969, 280.05, 575.968]
+pii = false
+
+[[fields]]
+id = "us.f4562.l6.0.b"
+field = "topmostSubform[0].Page1[0].Table_Ln6[0].BodyRow1[0].f1_10[0]"
+kind = "money-dollars"
+page = 1
+rect = [280.8, 563.969, 380.85, 575.968]
+pii = false
+
+[[fields]]
+id = "us.f4562.l6.0.c"
+field = "topmostSubform[0].Page1[0].Table_Ln6[0].BodyRow1[0].f1_11[0]"
+kind = "money-dollars"
+page = 1
+rect = [381.6, 563.969, 503.25, 575.968]
+pii = false
+
+[[fields]]
+id = "us.f4562.l6.1.a"
+field = "topmostSubform[0].Page1[0].Table_Ln6[0].BodyRow2[0].f1_12[0]"
+kind = "text"
+page = 1
+rect = [36.0, 551.97, 280.05, 563.969]
+pii = false
+
+[[fields]]
+id = "us.f4562.l6.1.b"
+field = "topmostSubform[0].Page1[0].Table_Ln6[0].BodyRow2[0].f1_13[0]"
+kind = "money-dollars"
+page = 1
+rect = [280.8, 551.97, 380.85, 563.969]
+pii = false
+
+[[fields]]
+id = "us.f4562.l6.1.c"
+field = "topmostSubform[0].Page1[0].Table_Ln6[0].BodyRow2[0].f1_14[0]"
+kind = "money-dollars"
+page = 1
+rect = [381.6, 551.97, 503.25, 563.969]
+pii = false
+
+[[fields]]
+id = "us.f4562.l7"
+field = "topmostSubform[0].Page1[0].f1_15[0]"
+kind = "money-dollars"
+page = 1
+rect = [381.6, 539.968, 503.25, 551.967]
+pii = false
+
+[[fields]]
+id = "us.f4562.l8"
+field = "topmostSubform[0].Page1[0].f1_16[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 527.969, 576.0, 539.968]
+pii = false
+
+[[fields]]
+id = "us.f4562.l9"
+field = "topmostSubform[0].Page1[0].f1_17[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 515.97, 576.0, 527.969]
+pii = false
+
+[[fields]]
+id = "us.f4562.l10"
+field = "topmostSubform[0].Page1[0].f1_18[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 503.968, 576.0, 515.967]
+pii = false
+
+[[fields]]
+id = "us.f4562.l11"
+field = "topmostSubform[0].Page1[0].f1_19[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 491.969, 576.0, 503.968]
+pii = false
+
+[[fields]]
+id = "us.f4562.l12"
+field = "topmostSubform[0].Page1[0].f1_20[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 479.97, 576.0, 491.969]
+pii = false
+
+[[fields]]
+id = "us.f4562.l13"
+field = "topmostSubform[0].Page1[0].f1_21[0]"
+kind = "money-dollars"
+page = 1
+rect = [410.4, 467.968, 481.65, 479.967]
+pii = false
+
+# Part II — Special Depreciation Allowance and Other Depreciation
+[[fields]]
+id = "us.f4562.l14"
+field = "topmostSubform[0].Page1[0].f1_22[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 419.969, 576.0, 431.968]
+pii = false
+
+[[fields]]
+id = "us.f4562.l15"
+field = "topmostSubform[0].Page1[0].f1_23[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 407.97, 576.0, 419.969]
+pii = false
+
+[[fields]]
+id = "us.f4562.l16"
+field = "topmostSubform[0].Page1[0].f1_24[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 395.968, 576.0, 407.967]
+pii = false
+
+# Part III — MACRS Depreciation
+[[fields]]
+id = "us.f4562.l17"
+field = "topmostSubform[0].Page1[0].f1_25[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 359.968, 576.0, 371.967]
+pii = false
+
+[[fields]]
+id = "us.f4562.l18"
+field = "topmostSubform[0].Page1[0].c1_1[0]"
+kind = "checkbox"
+page = 1
+rect = [460.799, 339.97, 468.799, 347.97]
+pii = false
+on_value = "1"
+
+# Line 19a — 3-year property
+[[fields]]
+id = "us.f4562.l19a.c"
+field = "topmostSubform[0].Page1[0].SectionBTable[0].Line19a[0].f1_27[0]"
+kind = "money-dollars"
+page = 1
+rect = [194.4, 287.971, 280.8, 299.97]
+pii = false
+
+[[fields]]
+id = "us.f4562.l19a.g"
+field = "topmostSubform[0].Page1[0].SectionBTable[0].Line19a[0].f1_31[0]"
+kind = "money-dollars"
+page = 1
+rect = [482.4, 287.971, 576.0, 299.97]
+pii = false
+
+# Line 19b — 5-year property
+[[fields]]
+id = "us.f4562.l19b.c"
+field = "topmostSubform[0].Page1[0].SectionBTable[0].Line19b[0].f1_33[0]"
+kind = "money-dollars"
+page = 1
+rect = [194.4, 275.972, 280.8, 287.971]
+pii = false
+
+[[fields]]
+id = "us.f4562.l19b.g"
+field = "topmostSubform[0].Page1[0].SectionBTable[0].Line19b[0].f1_37[0]"
+kind = "money-dollars"
+page = 1
+rect = [482.4, 275.972, 576.0, 287.971]
+pii = false
+
+# Line 19c — 7-year property
+[[fields]]
+id = "us.f4562.l19c.c"
+field = "topmostSubform[0].Page1[0].SectionBTable[0].Line19c[0].f1_39[0]"
+kind = "money-dollars"
+page = 1
+rect = [194.4, 263.973, 280.8, 275.972]
+pii = false
+
+[[fields]]
+id = "us.f4562.l19c.g"
+field = "topmostSubform[0].Page1[0].SectionBTable[0].Line19c[0].f1_43[0]"
+kind = "money-dollars"
+page = 1
+rect = [482.4, 263.973, 576.0, 275.972]
+pii = false
+
+# Line 19d — 10-year property
+[[fields]]
+id = "us.f4562.l19d.c"
+field = "topmostSubform[0].Page1[0].SectionBTable[0].Line19d[0].f1_45[0]"
+kind = "money-dollars"
+page = 1
+rect = [194.4, 251.974, 280.8, 263.973]
+pii = false
+
+[[fields]]
+id = "us.f4562.l19d.g"
+field = "topmostSubform[0].Page1[0].SectionBTable[0].Line19d[0].f1_49[0]"
+kind = "money-dollars"
+page = 1
+rect = [482.4, 251.974, 576.0, 263.973]
+pii = false
+
+# Line 19e — 15-year property
+[[fields]]
+id = "us.f4562.l19e.c"
+field = "topmostSubform[0].Page1[0].SectionBTable[0].Line19e[0].f1_51[0]"
+kind = "money-dollars"
+page = 1
+rect = [194.4, 239.975, 280.8, 251.974]
+pii = false
+
+[[fields]]
+id = "us.f4562.l19e.g"
+field = "topmostSubform[0].Page1[0].SectionBTable[0].Line19e[0].f1_55[0]"
+kind = "money-dollars"
+page = 1
+rect = [482.4, 239.975, 576.0, 251.974]
+pii = false
+
+# Line 19f — 20-year property
+[[fields]]
+id = "us.f4562.l19f.c"
+field = "topmostSubform[0].Page1[0].SectionBTable[0].Line19f[0].f1_57[0]"
+kind = "money-dollars"
+page = 1
+rect = [194.4, 227.976, 280.8, 239.975]
+pii = false
+
+[[fields]]
+id = "us.f4562.l19f.g"
+field = "topmostSubform[0].Page1[0].SectionBTable[0].Line19f[0].f1_61[0]"
+kind = "money-dollars"
+page = 1
+rect = [482.4, 227.976, 576.0, 239.975]
+pii = false
+
+# Line 19g — 25-year property
+[[fields]]
+id = "us.f4562.l19g.c"
+field = "topmostSubform[0].Page1[0].SectionBTable[0].Line19g[0].f1_63[0]"
+kind = "money-dollars"
+page = 1
+rect = [194.4, 215.977, 280.8, 227.976]
+pii = false
+
+[[fields]]
+id = "us.f4562.l19g.g"
+field = "topmostSubform[0].Page1[0].SectionBTable[0].Line19g[0].f1_67[0]"
+kind = "money-dollars"
+page = 1
+rect = [482.4, 215.977, 576.0, 227.976]
+pii = false
+
+# Line 19h — Residential rental property (27.5 yrs)
+[[fields]]
+id = "us.f4562.l19h.c"
+field = "topmostSubform[0].Page1[0].SectionBTable[0].Line19h[0].f1_69[0]"
+kind = "money-dollars"
+page = 1
+rect = [194.4, 203.978, 280.8, 215.977]
+pii = false
+
+[[fields]]
+id = "us.f4562.l19h.g"
+field = "topmostSubform[0].Page1[0].SectionBTable[0].Line19h[0].f1_73[0]"
+kind = "money-dollars"
+page = 1
+rect = [482.4, 203.978, 576.0, 215.977]
+pii = false
+
+# Line 19i — Residential rental property (rows 1 & 2)
+[[fields]]
+id = "us.f4562.l19i.0.b"
+field = "topmostSubform[0].Page1[0].SectionBTable[0].Line19i_1[0].f1_74[0]"
+kind = "text"
+page = 1
+rect = [136.8, 191.979, 194.4, 203.978]
+pii = false
+
+[[fields]]
+id = "us.f4562.l19i.0.c"
+field = "topmostSubform[0].Page1[0].SectionBTable[0].Line19i_1[0].f1_75[0]"
+kind = "money-dollars"
+page = 1
+rect = [194.4, 191.979, 280.8, 203.978]
+pii = false
+
+[[fields]]
+id = "us.f4562.l19i.0.g"
+field = "topmostSubform[0].Page1[0].SectionBTable[0].Line19i_1[0].f1_79[0]"
+kind = "money-dollars"
+page = 1
+rect = [482.4, 191.979, 576.0, 203.978]
+pii = false
+
+[[fields]]
+id = "us.f4562.l19i.1.b"
+field = "topmostSubform[0].Page1[0].SectionBTable[0].Line19i_2[0].f1_80[0]"
+kind = "text"
+page = 1
+rect = [136.8, 179.98, 194.4, 191.979]
+pii = false
+
+[[fields]]
+id = "us.f4562.l19i.1.c"
+field = "topmostSubform[0].Page1[0].SectionBTable[0].Line19i_2[0].f1_81[0]"
+kind = "money-dollars"
+page = 1
+rect = [194.4, 179.98, 280.8, 191.979]
+pii = false
+
+[[fields]]
+id = "us.f4562.l19i.1.g"
+field = "topmostSubform[0].Page1[0].SectionBTable[0].Line19i_2[0].f1_85[0]"
+kind = "money-dollars"
+page = 1
+rect = [482.4, 179.98, 576.0, 191.979]
+pii = false
+
+# Line 19j — Nonresidential real property (39 yrs)
+[[fields]]
+id = "us.f4562.l19j.0.b"
+field = "topmostSubform[0].Page1[0].SectionBTable[0].Line19j_1[0].f1_86[0]"
+kind = "text"
+page = 1
+rect = [136.8, 167.981, 194.4, 179.98]
+pii = false
+
+[[fields]]
+id = "us.f4562.l19j.0.c"
+field = "topmostSubform[0].Page1[0].SectionBTable[0].Line19j_1[0].f1_87[0]"
+kind = "money-dollars"
+page = 1
+rect = [194.4, 167.981, 280.8, 179.98]
+pii = false
+
+[[fields]]
+id = "us.f4562.l19j.0.g"
+field = "topmostSubform[0].Page1[0].SectionBTable[0].Line19j_1[0].f1_91[0]"
+kind = "money-dollars"
+page = 1
+rect = [482.4, 167.981, 576.0, 179.98]
+pii = false
+
+[[fields]]
+id = "us.f4562.l19j.1.b"
+field = "topmostSubform[0].Page1[0].SectionBTable[0].Line19j_2[0].f1_92[0]"
+kind = "text"
+page = 1
+rect = [136.8, 155.982, 194.4, 167.981]
+pii = false
+
+[[fields]]
+id = "us.f4562.l19j.1.c"
+field = "topmostSubform[0].Page1[0].SectionBTable[0].Line19j_2[0].f1_93[0]"
+kind = "money-dollars"
+page = 1
+rect = [194.4, 155.982, 280.8, 167.981]
+pii = false
+
+[[fields]]
+id = "us.f4562.l19j.1.g"
+field = "topmostSubform[0].Page1[0].SectionBTable[0].Line19j_2[0].f1_97[0]"
+kind = "money-dollars"
+page = 1
+rect = [482.4, 155.982, 576.0, 167.981]
+pii = false
+
+# Section C — Assets Placed in Service During 2025 Tax Year Using the Alternative Depreciation System
+[[fields]]
+id = "us.f4562.l20a.c"
+field = "topmostSubform[0].Page1[0].SectionCTable[0].Line20a[0].f1_99[0]"
+kind = "money-dollars"
+page = 1
+rect = [194.4, 131.969, 280.8, 143.968]
+pii = false
+
+[[fields]]
+id = "us.f4562.l20a.g"
+field = "topmostSubform[0].Page1[0].SectionCTable[0].Line20a[0].f1_103[0]"
+kind = "money-dollars"
+page = 1
+rect = [482.4, 131.969, 576.0, 143.968]
+pii = false
+
+[[fields]]
+id = "us.f4562.l20b.c"
+field = "topmostSubform[0].Page1[0].SectionCTable[0].Line20b[0].f1_105[0]"
+kind = "money-dollars"
+page = 1
+rect = [194.4, 119.97, 280.8, 131.969]
+pii = false
+
+[[fields]]
+id = "us.f4562.l20b.g"
+field = "topmostSubform[0].Page1[0].SectionCTable[0].Line20b[0].f1_109[0]"
+kind = "money-dollars"
+page = 1
+rect = [482.4, 119.97, 576.0, 131.969]
+pii = false
+
+[[fields]]
+id = "us.f4562.l20c.b"
+field = "topmostSubform[0].Page1[0].SectionCTable[0].Line20c[0].f1_110[0]"
+kind = "text"
+page = 1
+rect = [136.8, 107.971, 194.4, 119.97]
+pii = false
+
+[[fields]]
+id = "us.f4562.l20c.c"
+field = "topmostSubform[0].Page1[0].SectionCTable[0].Line20c[0].f1_111[0]"
+kind = "money-dollars"
+page = 1
+rect = [194.4, 107.971, 280.8, 119.97]
+pii = false
+
+[[fields]]
+id = "us.f4562.l20c.g"
+field = "topmostSubform[0].Page1[0].SectionCTable[0].Line20c[0].f1_115[0]"
+kind = "money-dollars"
+page = 1
+rect = [482.4, 107.971, 576.0, 119.97]
+pii = false
+
+[[fields]]
+id = "us.f4562.l20d.b"
+field = "topmostSubform[0].Page1[0].SectionCTable[0].Line20d[0].f1_116[0]"
+kind = "text"
+page = 1
+rect = [136.8, 95.972, 194.4, 107.971]
+pii = false
+
+[[fields]]
+id = "us.f4562.l20d.c"
+field = "topmostSubform[0].Page1[0].SectionCTable[0].Line20d[0].f1_117[0]"
+kind = "money-dollars"
+page = 1
+rect = [194.4, 95.972, 280.8, 107.971]
+pii = false
+
+[[fields]]
+id = "us.f4562.l20d.g"
+field = "topmostSubform[0].Page1[0].SectionCTable[0].Line20d[0].f1_121[0]"
+kind = "money-dollars"
+page = 1
+rect = [482.4, 95.972, 576.0, 107.971]
+pii = false
+
+[[fields]]
+id = "us.f4562.l20e.b"
+field = "topmostSubform[0].Page1[0].SectionCTable[0].Line20e[0].f1_122[0]"
+kind = "text"
+page = 1
+rect = [136.8, 83.973, 194.4, 95.972]
+pii = false
+
+[[fields]]
+id = "us.f4562.l20e.c"
+field = "topmostSubform[0].Page1[0].SectionCTable[0].Line20e[0].f1_123[0]"
+kind = "money-dollars"
+page = 1
+rect = [194.4, 83.973, 280.8, 95.972]
+pii = false
+
+[[fields]]
+id = "us.f4562.l20e.g"
+field = "topmostSubform[0].Page1[0].SectionCTable[0].Line20e[0].f1_127[0]"
+kind = "money-dollars"
+page = 1
+rect = [482.4, 83.973, 576.0, 95.972]
+pii = false
+
+# Part IV — Summary (Page 2)
+[[fields]]
+id = "us.f4562.l21"
+field = "topmostSubform[0].Page2[0].f2_1[0]"
+kind = "money-dollars"
+page = 2
+rect = [504.0, 719.968, 576.0, 731.967]
+pii = false
+
+[[fields]]
+id = "us.f4562.l22"
+field = "topmostSubform[0].Page2[0].f2_2[0]"
+kind = "money-dollars"
+page = 2
+rect = [504.0, 695.97, 576.0, 707.969]
+pii = false
+
+[[fields]]
+id = "us.f4562.l23"
+field = "topmostSubform[0].Page2[0].f2_3[0]"
+kind = "money-dollars"
+page = 2
+rect = [410.4, 659.97, 481.65, 671.969]
+pii = false
+
+# Part V — Listed Property (Page 2)
+[[fields]]
+id = "us.f4562.l25"
+field = "topmostSubform[0].Page2[0].f2_5[0]"
+kind = "money-dollars"
+page = 2
+rect = [432.0, 467.968, 503.25, 479.967]
+pii = false
+
+[[fields]]
+id = "us.f4562.l28"
+field = "topmostSubform[0].Page2[0].f2_57[0]"
+kind = "money-dollars"
+page = 2
+rect = [432.0, 359.968, 503.25, 371.967]
+pii = false
+
+[[fields]]
+id = "us.f4562.l29"
+field = "topmostSubform[0].Page2[0].f2_58[0]"
+kind = "money-dollars"
+page = 2
+rect = [504.0, 347.969, 576.0, 359.968]
+pii = false
+
+# Part VI — Amortization (Page 3)
+[[fields]]
+id = "us.f4562.l42.0.a"
+field = "topmostSubform[0].Page3[0].PartVITable[0].BodyRow1[0].f3_1[0]"
+kind = "text"
+page = 3
+rect = [36.0, 491.969, 180.0, 503.968]
+pii = false
+
+[[fields]]
+id = "us.f4562.l42.0.b"
+field = "topmostSubform[0].Page3[0].PartVITable[0].BodyRow1[0].f3_2[0]"
+kind = "text"
+page = 3
+rect = [180.0, 491.969, 252.0, 503.968]
+pii = false
+
+[[fields]]
+id = "us.f4562.l42.0.c"
+field = "topmostSubform[0].Page3[0].PartVITable[0].BodyRow1[0].f3_3[0]"
+kind = "money-dollars"
+page = 3
+rect = [252.0, 491.969, 352.05, 503.968]
+pii = false
+
+[[fields]]
+id = "us.f4562.l42.0.d"
+field = "topmostSubform[0].Page3[0].PartVITable[0].BodyRow1[0].f3_4[0]"
+kind = "text"
+page = 3
+rect = [352.8, 491.969, 424.8, 503.968]
+pii = false
+
+[[fields]]
+id = "us.f4562.l42.0.e"
+field = "topmostSubform[0].Page3[0].PartVITable[0].BodyRow1[0].f3_5[0]"
+kind = "text"
+page = 3
+rect = [424.8, 491.969, 481.65, 503.968]
+pii = false
+
+[[fields]]
+id = "us.f4562.l42.0.f"
+field = "topmostSubform[0].Page3[0].PartVITable[0].BodyRow1[0].f3_6[0]"
+kind = "money-dollars"
+page = 3
+rect = [482.4, 491.969, 576.0, 503.968]
+pii = false
+
+[[fields]]
+id = "us.f4562.l42.1.a"
+field = "topmostSubform[0].Page3[0].PartVITable[0].BodyRow2[0].f3_7[0]"
+kind = "text"
+page = 3
+rect = [36.0, 479.97, 180.0, 491.969]
+pii = false
+
+[[fields]]
+id = "us.f4562.l42.1.b"
+field = "topmostSubform[0].Page3[0].PartVITable[0].BodyRow2[0].f3_8[0]"
+kind = "text"
+page = 3
+rect = [180.0, 479.97, 252.0, 491.969]
+pii = false
+
+[[fields]]
+id = "us.f4562.l42.1.c"
+field = "topmostSubform[0].Page3[0].PartVITable[0].BodyRow2[0].f3_9[0]"
+kind = "money-dollars"
+page = 3
+rect = [252.0, 479.97, 352.05, 491.969]
+pii = false
+
+[[fields]]
+id = "us.f4562.l42.1.d"
+field = "topmostSubform[0].Page3[0].PartVITable[0].BodyRow2[0].f3_10[0]"
+kind = "text"
+page = 3
+rect = [352.8, 479.97, 424.8, 491.969]
+pii = false
+
+[[fields]]
+id = "us.f4562.l42.1.e"
+field = "topmostSubform[0].Page3[0].PartVITable[0].BodyRow2[0].f3_11[0]"
+kind = "text"
+page = 3
+rect = [424.8, 479.97, 481.65, 491.969]
+pii = false
+
+[[fields]]
+id = "us.f4562.l42.1.f"
+field = "topmostSubform[0].Page3[0].PartVITable[0].BodyRow2[0].f3_12[0]"
+kind = "money-dollars"
+page = 3
+rect = [482.4, 479.97, 576.0, 491.969]
+pii = false
+
+[[fields]]
+id = "us.f4562.l43"
+field = "topmostSubform[0].Page3[0].f3_13[0]"
+kind = "money-dollars"
+page = 3
+rect = [482.4, 467.968, 576.0, 479.967]
+pii = false
+
+[[fields]]
+id = "us.f4562.l44"
+field = "topmostSubform[0].Page3[0].f3_14[0]"
+kind = "money-dollars"
+page = 3
+rect = [482.4, 455.969, 576.0, 467.968]
+pii = false

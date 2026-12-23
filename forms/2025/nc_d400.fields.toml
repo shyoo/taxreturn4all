@@ -1,0 +1,319 @@
+form = "d400"
+jurisdiction = "nc"
+year = 2025
+source = "nc-dor.d400.2025"
+pdf = "research/cache/nc-dor.d400.2025.pdf"
+sequence = "0"
+complete = false
+
+# ---------------------------------------------------------------------------
+# Page 2 (Form D-400 Page 1) — Identity, Address, Income, Deductions & Tax
+# ---------------------------------------------------------------------------
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "y_d400wf_ssn1"
+kind = "ssn"
+page = 2
+rect = [58.4959, 633.865, 217.16, 653.94]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn"
+field = "y_d400wf_ssn2"
+kind = "ssn"
+page = 2
+rect = [376.832, 633.865, 541.163, 653.94]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.first"
+field = "y_d400wf_fname1"
+kind = "text"
+page = 2
+rect = [69.5689, 598.928, 283.898, 618.764]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.middle"
+field = "y_d400wf_mi1"
+kind = "text"
+page = 2
+rect = [293.268, 598.928, 316.267, 618.764]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.last"
+field = "y_d400wf_lname1"
+kind = "text"
+page = 2
+rect = [325.685, 598.928, 565.376, 618.764]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.first"
+field = "y_d400wf_fname2"
+kind = "text"
+page = 2
+rect = [69.5689, 569.118, 283.898, 588.892]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.middle"
+field = "y_d400wf_mi2"
+kind = "text"
+page = 2
+rect = [293.268, 569.118, 316.601, 588.283]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.last"
+field = "y_d400wf_lname2"
+kind = "text"
+page = 2
+rect = [325.685, 569.118, 565.376, 588.802]
+pii = true
+
+[[fields]]
+id = "id.address.street"
+field = "y_d400wf_add"
+kind = "text"
+page = 2
+rect = [69.5689, 540.219, 495.563, 559.728]
+pii = true
+
+[[fields]]
+id = "id.address.apartment"
+field = "y_d400wf_apartment number"
+kind = "text"
+page = 2
+rect = [503.589, 540.219, 565.376, 559.728]
+pii = true
+
+[[fields]]
+id = "id.address.city"
+field = "y_d400wf_city"
+kind = "text"
+page = 2
+rect = [69.5689, 509.673, 300.898, 529.746]
+pii = true
+
+[[fields]]
+id = "id.address.zip"
+field = "y_d400wf_zip"
+kind = "text"
+page = 2
+rect = [356.682, 509.673, 404.009, 529.746]
+pii = true
+
+[[fields]]
+id = "id.address.country"
+field = "y_d400wf_country"
+kind = "text"
+page = 2
+rect = [415.439, 509.673, 495.646, 529.746]
+pii = true
+
+[[fields]]
+id = "nc.d400.l6"
+field = "y_d400wf_li6_good"
+kind = "money-dollars"
+page = 2
+rect = [375.03, 271.483, 507.385, 292.187]
+pii = false
+
+[[fields]]
+id = "nc.d400.l7"
+field = "y_d400wf_li7_good"
+kind = "money-dollars"
+page = 2
+rect = [374.703, 247.14, 507.058, 268.077]
+pii = false
+
+[[fields]]
+id = "nc.d400.l8"
+field = "y_d400wf_li8_good"
+kind = "money-dollars"
+page = 2
+rect = [374.703, 223.011, 507.058, 243.752]
+pii = false
+
+[[fields]]
+id = "nc.d400.l9"
+field = "y_d400wf_li9_good"
+kind = "money-dollars"
+page = 2
+rect = [374.703, 198.869, 507.058, 219.442]
+pii = false
+
+[[fields]]
+id = "nc.d400.l10a"
+field = "y_d400wf_li10a_good"
+kind = "text"
+page = 2
+rect = [355.61, 173.988, 382.191, 194.416]
+pii = false
+
+[[fields]]
+id = "nc.d400.l10b"
+field = "y_d400wf_li10b_good"
+kind = "money-dollars"
+page = 2
+rect = [422.306, 173.715, 507.011, 194.143]
+pii = false
+
+[[fields]]
+id = "nc.d400.l11"
+field = "y_d400wf_li11_page1_good"
+kind = "money-dollars"
+page = 2
+rect = [374.703, 147.489, 507.058, 167.916]
+pii = false
+
+[[fields]]
+id = "nc.d400.l12a"
+field = "y_d400wf_li12a_pg1_good"
+kind = "money-dollars"
+page = 2
+rect = [137.55, 119.216, 269.905, 139.838]
+pii = false
+
+[[fields]]
+id = "nc.d400.l12b"
+field = "y_d400wf_li12b_pg1_good"
+kind = "money-dollars"
+page = 2
+rect = [374.703, 119.165, 507.058, 139.787]
+pii = false
+
+[[fields]]
+id = "nc.d400.l14"
+field = "y_d400wf_li14_pg1_good"
+kind = "money-dollars"
+page = 2
+rect = [374.703, 65.2929, 507.058, 85.7185]
+pii = false
+
+[[fields]]
+id = "nc.d400.l15"
+field = "y_d400wf_li15_pg1_good"
+kind = "money-dollars"
+page = 2
+rect = [374.535, 39.9995, 506.89, 60.4251]
+pii = false
+
+# ---------------------------------------------------------------------------
+# Page 3 (Form D-400 Page 2) — Credits, Payments, Tax Due & Refund
+# ---------------------------------------------------------------------------
+
+[[fields]]
+id = "id.taxpayer.name.last.page3"
+field = "y_d400wf_lname2_PG2"
+kind = "text"
+page = 3
+rect = [108.445, 728.34, 226.113, 749.298]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page3"
+field = "y_d400wf_ssn1"
+kind = "ssn"
+page = 3
+rect = [413.959, 728.34, 556.96, 749.298]
+pii = true
+
+[[fields]]
+id = "nc.d400.l16"
+field = "y_d400wf_li16_pg2_good"
+kind = "money-dollars"
+page = 3
+rect = [457.989, 700.772, 575.185, 721.632]
+pii = false
+
+[[fields]]
+id = "nc.d400.l17"
+field = "y_d400wf_li17_pg2_good"
+kind = "money-dollars"
+page = 3
+rect = [457.481, 677.182, 574.677, 698.042]
+pii = false
+
+[[fields]]
+id = "nc.d400.l18"
+field = "y_d400wf_li18_pg2_good"
+kind = "money-dollars"
+page = 3
+rect = [457.481, 653.265, 574.677, 673.517]
+pii = false
+
+[[fields]]
+id = "nc.d400.l19"
+field = "y_d400wf_li19_pg2_good"
+kind = "money-dollars"
+page = 3
+rect = [457.481, 628.655, 574.677, 649.688]
+pii = false
+
+[[fields]]
+id = "nc.d400.l20a"
+field = "y_d400wf_li20a_pg2_good"
+kind = "money-dollars"
+page = 3
+rect = [157.991, 601.904, 270.186, 623.0]
+pii = false
+
+[[fields]]
+id = "nc.d400.l20b"
+field = "y_d400wf_li20b_pg2_good"
+kind = "money-dollars"
+page = 3
+rect = [323.573, 601.599, 435.768, 622.753]
+pii = false
+
+[[fields]]
+id = "nc.d400.l21a"
+field = "y_d400wf_li21a_pg2_good"
+kind = "money-dollars"
+page = 3
+rect = [157.991, 568.131, 270.186, 589.091]
+pii = false
+
+[[fields]]
+id = "nc.d400.l23"
+field = "y_d400wf_li23_pg2_good"
+kind = "money-dollars"
+page = 3
+rect = [457.481, 488.919, 574.677, 509.562]
+pii = false
+
+[[fields]]
+id = "nc.d400.l25"
+field = "y_d400wf_li25_pg2_good"
+kind = "money-dollars"
+page = 3
+rect = [457.481, 437.977, 574.677, 459.131]
+pii = false
+
+[[fields]]
+id = "nc.d400.l26a"
+field = "y_d400wf_li26a_pg2_good"
+kind = "money-dollars"
+page = 3
+rect = [457.481, 412.888, 574.677, 433.532]
+pii = false
+
+[[fields]]
+id = "nc.d400.l28"
+field = "y_d400wf_li28_pg2_good"
+kind = "money-dollars"
+page = 3
+rect = [457.481, 310.735, 574.677, 331.533]
+pii = false
+
+[[fields]]
+id = "nc.d400.l34"
+field = "y_d400wf_li34_pg2_good"
+kind = "money-dollars"
+page = 3
+rect = [457.431, 163.472, 574.627, 185.201]
+pii = false

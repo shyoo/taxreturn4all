@@ -1,0 +1,138 @@
+# New Jersey parameters for tax year 2026 (returns filed in 2027).
+#
+# Every group carries `source`: citations into documents registered in
+# research/sources/nj-2026.toml (and baseline 2025 NJ-1040 structural references).
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("5.525" = 5.525%).
+
+[tax_brackets]
+source = "2026 Form NJ-1040-ES Instructions p.3, Table A (Single / MFS) and Table B (MFJ / HOH / QSS) (nj-dot.nj1040esi.2026)"
+note = "Incremental marginal rate brackets (N.J.S.A. 54A:2-1). For taxable income < $100,000, Tier 1 evaluates exact Table A/B brackets and emits a non-blocking Info diagnostic pending printed 2026 $50-bin Tax Table (NJ-1040I (2026))."
+single = [
+    { over = "0", rate = "1.4" },
+    { over = "20000", rate = "1.75" },
+    { over = "35000", rate = "3.5" },
+    { over = "40000", rate = "5.525" },
+    { over = "75000", rate = "6.37" },
+    { over = "500000", rate = "8.97" },
+    { over = "1000000", rate = "10.75" },
+]
+mfs = [
+    { over = "0", rate = "1.4" },
+    { over = "20000", rate = "1.75" },
+    { over = "35000", rate = "3.5" },
+    { over = "40000", rate = "5.525" },
+    { over = "75000", rate = "6.37" },
+    { over = "500000", rate = "8.97" },
+    { over = "1000000", rate = "10.75" },
+]
+mfj = [
+    { over = "0", rate = "1.4" },
+    { over = "20000", rate = "1.75" },
+    { over = "50000", rate = "2.45" },
+    { over = "70000", rate = "3.5" },
+    { over = "80000", rate = "5.525" },
+    { over = "150000", rate = "6.37" },
+    { over = "500000", rate = "8.97" },
+    { over = "1000000", rate = "10.75" },
+]
+hoh = [
+    { over = "0", rate = "1.4" },
+    { over = "20000", rate = "1.75" },
+    { over = "50000", rate = "2.45" },
+    { over = "70000", rate = "3.5" },
+    { over = "80000", rate = "5.525" },
+    { over = "150000", rate = "6.37" },
+    { over = "500000", rate = "8.97" },
+    { over = "1000000", rate = "10.75" },
+]
+qss = [
+    { over = "0", rate = "1.4" },
+    { over = "20000", rate = "1.75" },
+    { over = "50000", rate = "2.45" },
+    { over = "70000", rate = "3.5" },
+    { over = "80000", rate = "5.525" },
+    { over = "150000", rate = "6.37" },
+    { over = "500000", rate = "8.97" },
+    { over = "1000000", rate = "10.75" },
+]
+
+[tax_table]
+source = "2026 Form NJ-1040-ES Instructions p.3 (nj-dot.nj1040esi.2026); NJ-1040I (2025) baseline"
+use_table_below = "100000"
+bin_size = "50"
+
+[filing_threshold]
+source = "2026 Form NJ-1040-ES Instructions p.1 (nj-dot.nj1040esi.2026)"
+single = "10000"
+mfs = "10000"
+mfj = "20000"
+hoh = "20000"
+qss = "20000"
+
+[exemptions]
+source = "2026 Form NJ-1040-ES Instructions p.2 (nj-dot.nj1040esi.2026)"
+regular = "1000"
+senior_65_plus = "1000"
+blind_or_disabled = "1000"
+veteran = "6000"
+dependent_child = "1500"
+other_dependent = "1500"
+dependent_college = "1000"
+
+[medical_deduction]
+source = "2026 Form NJ-1040-ES Instructions p.2, p.4 Line 6 (nj-dot.nj1040esi.2026)"
+agi_floor_rate = "2"
+
+[property_tax]
+source = "NJ Property Tax Deduction/Credit (nj-dot.njit35.2026); 2026 Form NJ-1040-ES Instructions pp.1, 4 (nj-dot.nj1040esi.2026)"
+tenant_rent_rate = "18"
+max_deduction_default = "15000"
+max_deduction_mfs_same_home = "7500"
+credit_amount_default = "50"
+credit_amount_mfs_same_home = "25"
+
+[pension_exclusion]
+source = "2026 Form NJ-1040-ES Instructions p.2, p.4 Lines 2-3 (nj-dot.nj1040esi.2026)"
+tier1_supported = false
+min_age = 62
+income_cliff = "150000"
+other_retirement_earned_income_limit = "3000"
+
+[nj_eitc]
+source = "NJ-1040 Instructions (2025) p.42 baseline (Tier 1 Unsupported boundary)"
+tier1_supported = false
+federal_eic_rate = "40"
+childless_age_18_plus_amount = "260"
+
+[nj_child_tax_credit]
+source = "2026 Form NJ-1040-ES Instructions (nj-dot.nj1040esi.2026); NJ-1040I (2025) p.44 baseline (Tier 1 Unsupported boundary)"
+tier1_supported = false
+max_taxable_income = "80000"
+max_child_age_dec31 = 5
+tier1_income = "30000"
+tier1_amount = "1000"
+tier2_income = "40000"
+tier2_amount = "800"
+tier3_income = "50000"
+tier3_amount = "600"
+tier4_income = "60000"
+tier4_amount = "400"
+tier5_income = "80000"
+tier5_amount = "200"
+
+[nonresident]
+source = "2025 Form NJ-1040NR / NJ-1040NR-I pp.23, 25, 33 (nj-dot.nj1040nr.2025; nj-dot.nj1040nri.2025); NJ-WT (nj-dot.njwt.2026)"
+nr_ratio_decimal_places = 4
+nr_ratio_cap_at_one = false
+reciprocal_wage_states = ["PA"]
+
+[part_year]
+source = "2025 NJ-1040I pp.7, 28-30, 35, 41 (nj-dot.nj1040i.2025); NJ Property Tax Deduction/Credit (nj-dot.njit35.2026)"
+months_in_year = 12
+
+[schedule_coj]
+source = "2025 Schedule NJ-COJ & NJ-1040I pp.31-34 Worksheet I (nj-dot.schedulenjcoj.2025; nj-dot.nj1040i.2025)"
+ratio_decimal_places = 6
+cap_at_one = true
+round_credit_to_dollars = true
+disallowed_wage_tax_states = ["PA"]

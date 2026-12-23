@@ -1,0 +1,249 @@
+# Maryland parameters for tax year 2025 (returns filed in 2026).
+#
+# Every group carries `source`: citations into documents registered in
+# research/sources/md-2025.toml (cache them with `cargo xtask fetch-sources`).
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("6.50" = 6.50%).
+# Filing-status keys: single | mfj | mfs | hoh | qss.
+
+[regime]
+source = "md-comptroller.f502.2025; md-comptroller.resident_booklet.2025; md-comptroller.tax_alert_brfa.2025"
+regime = "progressive"
+filing_required = true
+
+[tax_brackets]
+source = "md-comptroller.resident_booklet.2025 p. 14, 33 (Tax Rate Schedules I & II); md-comptroller.tax_alert_brfa.2025 p. 2 (BRFA 2025, Ch. 604 Acts of 2025)"
+note = "BRFA 2025 added 6.25% and 6.50% upper brackets effective TY2025. Schedule I applies to single, mfs, and dependent taxpayers; Schedule II applies to mfj, hoh, and qss. Taxable net income under $100,000 uses the 2025 Maryland Tax Table (Booklet pp. 26-32)."
+single = [
+    { over = "0", rate = "2.00" },
+    { over = "1000", rate = "3.00" },
+    { over = "2000", rate = "4.00" },
+    { over = "3000", rate = "4.75" },
+    { over = "100000", rate = "5.00" },
+    { over = "125000", rate = "5.25" },
+    { over = "150000", rate = "5.50" },
+    { over = "250000", rate = "5.75" },
+    { over = "500000", rate = "6.25" },
+    { over = "1000000", rate = "6.50" },
+]
+mfs = [
+    { over = "0", rate = "2.00" },
+    { over = "1000", rate = "3.00" },
+    { over = "2000", rate = "4.00" },
+    { over = "3000", rate = "4.75" },
+    { over = "100000", rate = "5.00" },
+    { over = "125000", rate = "5.25" },
+    { over = "150000", rate = "5.50" },
+    { over = "250000", rate = "5.75" },
+    { over = "500000", rate = "6.25" },
+    { over = "1000000", rate = "6.50" },
+]
+mfj = [
+    { over = "0", rate = "2.00" },
+    { over = "1000", rate = "3.00" },
+    { over = "2000", rate = "4.00" },
+    { over = "3000", rate = "4.75" },
+    { over = "150000", rate = "5.00" },
+    { over = "175000", rate = "5.25" },
+    { over = "225000", rate = "5.50" },
+    { over = "300000", rate = "5.75" },
+    { over = "600000", rate = "6.25" },
+    { over = "1200000", rate = "6.50" },
+]
+hoh = [
+    { over = "0", rate = "2.00" },
+    { over = "1000", rate = "3.00" },
+    { over = "2000", rate = "4.00" },
+    { over = "3000", rate = "4.75" },
+    { over = "150000", rate = "5.00" },
+    { over = "175000", rate = "5.25" },
+    { over = "225000", rate = "5.50" },
+    { over = "300000", rate = "5.75" },
+    { over = "600000", rate = "6.25" },
+    { over = "1200000", rate = "6.50" },
+]
+qss = [
+    { over = "0", rate = "2.00" },
+    { over = "1000", rate = "3.00" },
+    { over = "2000", rate = "4.00" },
+    { over = "3000", rate = "4.75" },
+    { over = "150000", rate = "5.00" },
+    { over = "175000", rate = "5.25" },
+    { over = "225000", rate = "5.50" },
+    { over = "300000", rate = "5.75" },
+    { over = "600000", rate = "6.25" },
+    { over = "1200000", rate = "6.50" },
+]
+
+[tax_table]
+source = "md-comptroller.resident_booklet.2025 p. 14, 26-32"
+note = "Taxable net income under $100,000 uses the 2025 Maryland Tax Table ($50 brackets from $100 to $100,000 evaluated at midpoint; $0–$50 -> $0, $50–$75 -> $1, $75–$100 -> $2). At $100,000 or more, use Tax Computation Worksheet Schedules I or II."
+use_table_below = "100000"
+
+[capital_gains_surtax]
+source = "md-comptroller.f502.2025 Lines 20a, 21b; md-comptroller.f502cg.2025; md-comptroller.tax_alert_brfa.2025 p. 2; md-comptroller.tb58.2025"
+note = "BRFA 2025 (Ch. 604 Acts of 2025) imposes an additional 2% tax on non-exempt net capital gain income when FAGI > $350,000 (all filing statuses)."
+fagi_threshold = "350000"
+rate = "2.00"
+
+[standard_deduction]
+source = "md-comptroller.resident_booklet.2025 p. 13 (Instruction 16); md-comptroller.tax_alert_brfa.2025 p. 3"
+note = "BRFA 2025 replaced the 15% income-based standard deduction with flat TY2025 amounts: $3,350 (single/mfs/dependent) and $6,700 (mfj/hoh/qss)."
+single = "3350"
+mfj = "6700"
+mfs = "3350"
+hoh = "6700"
+qss = "6700"
+dependent = "3350"
+
+[itemized_deduction_phaseout]
+source = "md-comptroller.resident_booklet.2025 p. 12-13 (Worksheet 14A); md-comptroller.tax_alert_brfa.2025 p. 3-4"
+note = "BRFA 2025 phases out MD itemized deductions by 7.5% of FAGI exceeding $200,000 ($100,000 MFS). MD taxpayers are not required to itemize on MD simply because they itemized federally."
+fagi_threshold_general = "200000"
+fagi_threshold_mfs = "100000"
+reduction_rate = "7.5"
+
+[exemptions]
+source = "md-comptroller.f502.2025 p. 2; md-comptroller.resident_booklet.2025 p. 4-5, 10 (Exemption Amount Chart 10A, Worksheet 13C)"
+note = "Personal/dependent exemption $3,200 phases down by FAGI (or FAGI minus U.S. obligations per Worksheet 13C): $1,600 then $800 then $0. Dependent taxpayers (FS 6) get $0 Box A. Age 65+ (born <= 1960-12-31) and blind exemptions ($1,000 each) are not phased out."
+base_amount = "3200"
+step1_amount = "1600"
+step2_amount = "800"
+step3_amount = "0"
+age_65_or_blind = "1000"
+age_65_born_on_or_before = "1960-12-31"
+# Single / MFS thresholds
+phaseout_single_step1_over = "100000"
+phaseout_single_step2_over = "125000"
+phaseout_single_zero_over = "150000"
+# MFJ / HOH / QSS thresholds
+phaseout_joint_step1_over = "150000"
+phaseout_joint_step2_over = "175000"
+phaseout_joint_zero_over = "200000"
+
+[subtractions]
+source = "md-comptroller.resident_booklet.2025 p. 6, 8, 10, 13 (Worksheets 13A, 13D)"
+note = "Pension Exclusion (Worksheet 13A) max is $41,200 for TY2025, reduced by total Social Security / Railroad Retirement benefits received, for eligible age 65+ / disabled taxpayers with IRC 401(a)/403/457(b) pension income. Two-Income Married Couple Subtraction (Worksheet 13D) is up to $1,200."
+pension_exclusion_max = "41200"
+two_income_max = "1200"
+
+[eic_and_poverty_credit]
+source = "md-comptroller.resident_booklet.2025 p. 14-15, 18-19 (Worksheets 18A, 18A.1, 18B, 19B, 19C, 21A)"
+note = "State nonrefundable EIC: 50% of fed EIC (with child or married), 100% (unmarried without child); refundable EIC excess over MD tax: 45% (with child or married) or 100% (unmarried without child). State Poverty Level Credit: 5% of earned income below HHS poverty level."
+state_eic_rate_standard = "50"
+state_eic_refundable_rate_standard = "45"
+state_eic_rate_no_child_unmarried = "100"
+poverty_credit_rate = "5"
+poverty_guideline_1 = "15650"
+poverty_guideline_2 = "21150"
+poverty_guideline_3 = "26650"
+poverty_guideline_4 = "32150"
+poverty_guideline_5 = "37650"
+poverty_guideline_6 = "43150"
+poverty_guideline_7 = "48650"
+poverty_guideline_8 = "54150"
+poverty_guideline_per_additional = "5500"
+
+[local_tax_rates]
+source = "md-comptroller.resident_booklet.2025 p. ii, 17 (2025 Local Tax Rate Chart, Instruction 19); md-comptroller.tax_alert_brfa.2025 p. 1-2"
+note = "All 24 Maryland subdivisions (23 counties + Baltimore City) for TY2025. Dorchester County retroactively increased to 3.30% for TY2025 under BRFA 2025. Allegany (3.03%) and Kent (3.20%) remained at their TY2025 rates before rising in TY2026. Anne Arundel and Frederick use graduated local brackets."
+allegany = "3.03"
+baltimore_city = "3.20"
+baltimore_county = "3.20"
+calvert = "3.20"
+caroline = "3.20"
+carroll = "3.03"
+cecil = "2.74"
+charles = "3.03"
+dorchester = "3.30"
+garrett = "2.65"
+harford = "3.06"
+howard = "3.20"
+kent = "3.20"
+montgomery = "3.20"
+prince_georges = "3.20"
+queen_annes = "3.20"
+st_marys = "3.20"
+somerset = "3.20"
+talbot = "2.40"
+washington = "2.95"
+wicomico = "3.20"
+worcester = "2.25"
+nonresident = "2.25"
+anne_arundel_eic_rate_proxy = "2.70"
+
+[local_tax_anne_arundel]
+source = "md-comptroller.resident_booklet.2025 p. ii, 17, 34-44 (Instruction 19, Anne Arundel County Tax Table & Worksheet 19D); md-comptroller.tax_alert_brfa.2025 p. 1-2"
+note = "Anne Arundel County TY2025 marginal brackets (middle rate increased to 2.94% for TY2025). Uses Anne Arundel County Tax Table (Booklet pp. 34-43) under $100,000 and Worksheet 19D (p. 44) at $100,000+."
+single = [
+    { over = "0", rate = "2.70" },
+    { over = "50000", rate = "2.94" },
+    { over = "400000", rate = "3.20" },
+]
+mfs = [
+    { over = "0", rate = "2.70" },
+    { over = "50000", rate = "2.94" },
+    { over = "400000", rate = "3.20" },
+]
+mfj = [
+    { over = "0", rate = "2.70" },
+    { over = "75000", rate = "2.94" },
+    { over = "480000", rate = "3.20" },
+]
+hoh = [
+    { over = "0", rate = "2.70" },
+    { over = "75000", rate = "2.94" },
+    { over = "480000", rate = "3.20" },
+]
+qss = [
+    { over = "0", rate = "2.70" },
+    { over = "75000", rate = "2.94" },
+    { over = "480000", rate = "3.20" },
+]
+
+[local_tax_frederick]
+source = "md-comptroller.resident_booklet.2025 p. ii, 17 (Instruction 19, Local Tax Worksheet 19A)"
+note = "Frederick County TY2025 bracket-rate schedule: rate determined by taxable net income band and applied on Local Tax Worksheet 19A (Line 1 * Line 2)."
+single = [
+    { over = "0", rate = "2.25" },
+    { over = "25000", rate = "2.75" },
+    { over = "50000", rate = "2.96" },
+    { over = "150000", rate = "3.20" },
+]
+mfs = [
+    { over = "0", rate = "2.25" },
+    { over = "25000", rate = "2.75" },
+    { over = "50000", rate = "2.96" },
+    { over = "150000", rate = "3.20" },
+]
+mfj = [
+    { over = "0", rate = "2.25" },
+    { over = "25000", rate = "2.75" },
+    { over = "100000", rate = "2.96" },
+    { over = "250000", rate = "3.20" },
+]
+hoh = [
+    { over = "0", rate = "2.25" },
+    { over = "25000", rate = "2.75" },
+    { over = "100000", rate = "2.96" },
+    { over = "250000", rate = "3.20" },
+]
+qss = [
+    { over = "0", rate = "2.25" },
+    { over = "25000", rate = "2.75" },
+    { over = "100000", rate = "2.96" },
+    { over = "250000", rate = "3.20" },
+]
+
+[minimum_filing_levels]
+source = "md-comptroller.resident_booklet.2025 p. 1 (Minimum Filing Levels Tables 1 & 2)"
+under_65_single = "15750"
+under_65_mfj = "31500"
+under_65_mfs = "15750"
+under_65_hoh = "23625"
+under_65_qss = "31500"
+age_65_single = "17750"
+age_65_mfj_one = "33100"
+age_65_mfj_both = "34700"
+age_65_mfs = "15750"
+age_65_hoh = "25625"
+age_65_qss = "33100"

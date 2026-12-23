@@ -1,0 +1,56 @@
+[meta]
+id = "parity-2025-p03-hoh-children"
+tax_year = 2025
+jurisdictions = ["us", "ca"]
+provenance = "synthetic"
+source = "Synthetic parity scenario; each computed line cites the engine's registered sources"
+notes = "Head of household, age 34, never married, California resident all year, pays more than half the cost of the home. Two children: a son born 2021-08-09 and a daughter born 2016-02-17, both U.S. citizens with valid SSNs, living with the parent in California all 12 months, no income of their own, fully supported by the parent. One W-2 job and a small savings account. No child care costs. Claims every credit the children qualify for: earned income credit, child tax credit, and the California earned income and young child credits. No earlier credit was ever disallowed."
+
+[facts]
+"us.filing_status" = "hoh"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1991-07-30"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.taxpayer.ssn_valid_for_eic" = true
+"us.taxpayer.is_qualifying_child_of_another" = false
+"us.taxpayer.paid_over_half_home_costs" = true
+"us.eic.prior_disallowance" = "none"
+"us.person.0.relationship" = "son"
+"us.person.0.dob" = "2021-08-09"
+"us.person.0.citizenship" = "us_citizen"
+"us.person.0.ssn_valid_for_employment" = true
+"us.person.0.ssn_valid_for_eic" = true
+"us.person.0.has_valid_tin" = true
+"us.person.0.months_lived_with_taxpayer" = 12
+"us.person.0.eic_home_in_us_confirmed" = true
+"us.person.0.gross_income" = "0.00"
+"us.person.0.taxpayer_provided_over_half_support" = true
+"us.person.1.relationship" = "daughter"
+"us.person.1.dob" = "2016-02-17"
+"us.person.1.citizenship" = "us_citizen"
+"us.person.1.ssn_valid_for_employment" = true
+"us.person.1.ssn_valid_for_eic" = true
+"us.person.1.has_valid_tin" = true
+"us.person.1.months_lived_with_taxpayer" = 12
+"us.person.1.eic_home_in_us_confirmed" = true
+"us.person.1.gross_income" = "0.00"
+"us.person.1.taxpayer_provided_over_half_support" = true
+"ca.residency" = "full_year_resident"
+"ca.health_coverage.full_year" = true
+"ca.use_tax.method" = "none"
+"ca.dependents.count" = 2
+"ca.ftb3514.eligibility_confirmed" = true
+"ca.ftb3514.investment_income" = "85.00"
+"ca.ftb3514.prior_disallowance" = false
+"ca.ftb3514.qualifying_children_count" = 2
+"ca.ftb3514.young_child_qualifies" = true
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "24500.00", "2" = "300.00", "3" = "24500.00", "4" = "1519.00", "5" = "24500.00", "6" = "355.25", "15" = "CA", "16" = "24500.00", "17" = "120.00" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "85.00" }

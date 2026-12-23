@@ -1,0 +1,63 @@
+[meta]
+id = "ar-investor-treasury"
+tax_year = 2025
+jurisdictions = ["us", "ar"]
+provenance = "synthetic"
+source = "AR Form AR1000F (2025) pp.1-3; AR Form AR1000D (2025); AR1000F Instructions pp.10, 13; AR 2025 Regular Tax Table p.28"
+notes = "Single full-year AR investor, age 45. W-2 wages $50,000 (AR withheld $2,000), bank interest $2,000, U.S. Treasury interest (1099-INT box 3) $3,000 (AR exempt), dividends $2,000 ($1,000 qualified), LTCG $20,000 ($40,000 proceeds - $20,000 basis). Form AR1000D 50% LTCG exclusion makes Line 14 = $10,000 -> AR AGI = $64,000. Standard deduction = $2,470 -> taxable income $61,530. Tax Table $61,500-$61,600 = $1,980 less $29 credit = $1,951. Refund = $49."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1980-08-12"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.1099-b.0.records_complete" = true
+"us.1099-b.0.wash_sale_reviewed" = true
+"ar.residency" = "full_year_resident"
+"ar.other_state_credit_claimed" = false
+"ar.border_city_exemption" = false
+"ar.aroi_adjustments_nonzero" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "50000.00", "2" = "5500.00", "3" = "50000.00", "4" = "3100.00", "5" = "50000.00", "6" = "725.00", "15" = "AR", "16" = "50000.00", "17" = "2000.00" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "2000.00", "3" = "3000.00" }
+
+[[documents]]
+kind = "1099-div"
+owner = "taxpayer"
+boxes = { "1a" = "2000.00", "1b" = "1000.00" }
+
+[[documents]]
+kind = "1099-b"
+owner = "taxpayer"
+boxes = { "1d" = "40000.00", "1e" = "20000.00", "2" = "long", "12" = "true" }
+
+[expected]
+"us.f1040.l2b" = "5000"
+"us.f1040.l7a" = "20000"
+"us.f1040.l11a" = "77000"
+"us.f1040.l15" = "61250"
+"ar.f1000f.l7a" = "29"
+"ar.f1000f.l8" = "50000"
+"ar.f1000f.l10" = "2000"
+"ar.f1000f.l11" = "2000"
+"ar.f1000f.l14" = "10000"
+"ar.f1000f.l23" = "64000"
+"ar.f1000f.l25" = "64000"
+"ar.f1000f.l27" = "2470"
+"ar.f1000f.l28" = "61530"
+"ar.f1000f.l29" = "1980"
+"ar.f1000f.l33" = "1980"
+"ar.f1000f.l34" = "29"
+"ar.f1000f.l38" = "1951"
+"ar.f1000f.l39a" = "2000"
+"ar.f1000f.l46" = "2000"
+"ar.f1000f.l47" = "49"
+"ar.f1000f.l50" = "49"

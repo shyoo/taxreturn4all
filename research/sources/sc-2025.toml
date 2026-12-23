@@ -1,0 +1,132 @@
+# South Carolina individual income tax sources, tax year 2025.
+
+[[source]]
+id = "sc-dor.sc1040.2025"
+title = "2025 South Carolina Individual Income Tax Return (Form SC1040)"
+publisher = "SC-DOR"
+url = "https://dor.sc.gov/sites/dor/files/forms/SC1040_2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "f1cc1b2edf2143fabe5f4e5a1b19226fa2b6029c61e9a833309a92c3d963770a"
+notes = "Official TY2025 South Carolina Individual Income Tax Return (Form SC1040)."
+
+[[source]]
+id = "sc-dor.sc1040-instr.2025"
+title = "2025 South Carolina SC1040 Instructions"
+publisher = "SC-DOR"
+url = "https://dor.sc.gov/sites/dor/files/forms/SC1040Instr_2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "e75216d42f37f96c21cb8ca284b13a64b314958d2096c62970212cff94a2b931"
+notes = "Official TY2025 instructions for Form SC1040 (lines, additions, subtractions, exemptions, credits)."
+
+[[source]]
+id = "sc-dor.sc1040-tt.2025"
+title = "2025 South Carolina SC1040 Tax Tables"
+publisher = "SC-DOR"
+url = "https://dor.sc.gov/sites/dor/files/forms/SC1040TT_2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "bf27744d0b7fba462b7ff9f69ec9b66af21073de8b95485b2d50e95bc36726b5"
+notes = "Official TY2025 South Carolina SC1040 tax tables and tax rate schedule."
+
+[[source]]
+id = "sc-dor.geninfo.2025"
+title = "2025 South Carolina Individual Income Tax General Information"
+publisher = "SC-DOR"
+url = "https://dor.sc.gov/sites/dor/files/forms/Geninfo_2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "a0e84f8562ed7938c56475a4acff08a56f58c9f01f033dd3f8bb5a46a4c44c07"
+notes = "Official TY2025 SC general filing information, residency rules, and updates."
+
+[[source]]
+id = "sc-dor.schnr.2025"
+title = "2025 South Carolina Nonresident Schedule (Schedule NR)"
+publisher = "SC-DOR"
+url = "https://dor.sc.gov/sites/dor/files/forms/SchNR_2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "6301e35e37c4e0e14a2068356702cfd31d098d2b53f9b140731463ddb041d6ba"
+notes = "Official TY2025 Schedule NR for part-year residents and nonresidents (Tier 1 boundary)."
+
+[[source]]
+id = "sc-dor.sc1040tc.2025"
+title = "2025 South Carolina Tax Credits (Form SC1040TC)"
+publisher = "SC-DOR"
+url = "https://dor.sc.gov/sites/dor/files/forms/SC1040TC_2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "0802ae79393ba4662a4b9ad4765f751287df5ef692368d0544a5d0963b439857"
+notes = "Official TY2025 Form SC1040TC for nonrefundable/other-state tax credits (Tier 1 boundary)."
+
+[[source]]
+id = "sc-dor.i319.2025"
+title = "2025 South Carolina Tuition Tax Credit (Form I-319)"
+publisher = "SC-DOR"
+url = "https://dor.sc.gov/sites/dor/files/forms/I319_2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "99f52e5bfb627a41e4b07d2e27c54537e4b43d0170371ed3c1ecc0cb5e5bde00"
+notes = "Official TY2025 Form I-319 Tuition Tax Credit (Tier 1 boundary)."
+
+[[source]]
+id = "sc-dor.i330.2025"
+title = "2025 South Carolina Form I-330"
+publisher = "SC-DOR"
+url = "https://dor.sc.gov/sites/dor/files/forms/I330_2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "c3c415d30ccc04a2de2a4f138bff3ed60df7dff2ecfd3cab10e0d0e6dd453a56"
+notes = "Official TY2025 Form I-330 (Two Wage Earner Credit / Motor Fuel Credit / EITC / credit form)."
+
+[[source]]
+id = "sc-dor.i335.2025"
+title = "2025 South Carolina Form I-335"
+publisher = "SC-DOR"
+url = "https://dor.sc.gov/sites/dor/files/forms/I335_2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "535e01a264fef5251965d2eb3601ecf014c9936c4e6b9673ad1461b304b67a79"
+notes = "Official TY2025 Form I-335 (Active Trade or Business Income / Schedule)."
+
+[[source]]
+id = "sc-dor.i361.2025"
+title = "2025 South Carolina Form I-361"
+publisher = "SC-DOR"
+url = "https://dor.sc.gov/sites/dor/files/forms/I361_2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "aca712cfe5b9e5e00025323283d9414fa512c0aa24c1b45c27b4f142b66386e9"
+notes = "Official TY2025 Form I-361 (Motor Fuel Income Tax Credit)."
+
+[[source]]
+id = "sc-dor.tc60.2025"
+title = "2025 South Carolina Earned Income Tax Credit (SC Sch. TC-60)"
+publisher = "SC-DOR"
+url = "https://dor.sc.gov/sites/dor/files/forms/TC60_2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "16f9def57bdd97a338960d5423fafd2b99e68f961229b898936c84094437db2a"
+notes = "Official TY2025 SC Schedule TC-60 (125% nonrefundable EITC for full-year SC residents)."
+
+[[source]]
+id = "sc-dor.il26-4.2025"
+title = "SC Information Letter #26-4 (Revised) — South Carolina Internal Revenue Code Conformity Update"
+publisher = "SC-DOR"
+url = "https://dor.sc.gov/sites/dor/files/policies/IL26-4.pdf"
+revision = "2026-01-30"
+retrieved = "2026-11-21"
+sha256 = "de7ddc52e0fb00851726f289cad08eab12ff46d433ba8955f4ec23d54427f9c3"
+notes = "Official SCDOR guidance on TY2025 nonconformity with P.L. 119-21 (OBBBA) standard deduction, senior deduction, tips/overtime/car loan interest, and $40k SALT cap."
+
+[[source]]
+id = "sc-leg.t12c006.2025"
+title = "South Carolina Code of Laws Title 12, Chapter 6 — South Carolina Income Tax Act"
+publisher = "SC-Legislature"
+url = "https://www.scstatehouse.gov/code/t12c006.php"
+format = "html"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "ada7ea9f82ac792df8c3807ac96bf2f3ac30faca40505f081bad8758ee342c27"
+notes = "Statutory provisions of Title 12 Chapter 6 including §§ 12-6-510, 12-6-1140, 12-6-1150, 12-6-1170, 12-6-3330, and 12-6-3632."

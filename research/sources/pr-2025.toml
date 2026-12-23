@@ -1,0 +1,51 @@
+# Puerto Rico tax sources, tax year 2025.
+
+[[source]]
+id = "pr-hacienda.f482_en.2025"
+title = "2025 Puerto Rico Form 482.0 — Individual Income Tax Return (English, Informative)"
+publisher = "PR-Hacienda"
+url = "https://hacienda.pr.gov/sites/default/files/individuals_2025_rev._jul_18_25_informative.pdf"
+revision = "Rev. Jul 18, 2025"
+retrieved = "2026-11-21"
+sha256 = "176f8fea790caed49e3c16e83f5df954fd44b82735a88b7925bc6c3ba23d7ef0"
+notes = "Official 2025 Puerto Rico Form 482.0 (English informative copy)."
+
+[[source]]
+id = "pr-hacienda.i482_en.2025"
+title = "2025 Puerto Rico Individual Income Tax Return Instructions (English)"
+publisher = "PR-Hacienda"
+url = "https://hacienda.pr.gov/sites/default/files/inst_individuals_2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "46fc83da44a88cd2d9dc32eb04cc34609c54ba755ef4a9f9d9f4e1a4ee081818"
+notes = "Official 2025 Puerto Rico Form 482.0 instructions booklet (English), including tax tables, gradual adjustment, exemptions, deductions, Alternate Basic Tax, Optional Tax, and Schedules."
+
+[[source]]
+id = "pr-hacienda.f482_es.2025"
+title = "2025 Planilla de Contribución sobre Ingresos de Individuos — Formulario 482.0 (Español, Informativo)"
+publisher = "PR-Hacienda"
+url = "https://hacienda.pr.gov/sites/default/files/individuos_2025_rev._20_jun_25_informativo.pdf"
+revision = "Rev. 20 jun 25"
+retrieved = "2026-11-21"
+sha256 = "c17c5ba0d8c0d2751ed3fe7bcb1b0ed10eb94cdf0129a28c6c056e8229b40761"
+notes = "Official 2025 Puerto Rico Form 482.0 (Spanish informative copy)."
+
+[[source]]
+id = "pr-hacienda.i482_es.2025"
+title = "2025 Instrucciones Planilla de Contribución sobre Ingresos de Individuos (Español)"
+publisher = "PR-Hacienda"
+url = "https://hacienda.pr.gov/sites/default/files/inst_individuos_2025_1_abr_26.pdf"
+revision = "Rev. 1 abr 26"
+retrieved = "2026-11-21"
+sha256 = "9afb0f5165dba2dc993571dd06db140745058d3849eb7bd0b4c70636b996ef69"
+notes = "Official 2025 Puerto Rico Form 482.0 instructions booklet (Spanish, updated April 1, 2026)."
+
+[[source]]
+id = "pr-hacienda.sch_ct_en.2025"
+title = "2025 Puerto Rico Schedule CT Individual — Work Opportunity Credit (English, Informative)"
+publisher = "PR-Hacienda"
+url = "https://hacienda.pr.gov/sites/default/files/schedule_ct_rev._jul_18_25-informative.pdf"
+revision = "Rev. Jul 18, 2025"
+retrieved = "2026-11-21"
+sha256 = "2761713af1e93e980f743812d8c58ff5d60e4a8742a9a1bb3c24f358e3804694"
+notes = "Official 2025 Puerto Rico Schedule CT Individual (Crédito por Trabajo / Work Credit)."

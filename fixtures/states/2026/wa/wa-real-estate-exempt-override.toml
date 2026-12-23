@@ -1,0 +1,30 @@
+[meta]
+id = "wa-real-estate-exempt-override"
+tax_year = 2026
+jurisdictions = ["us", "wa"]
+provenance = "synthetic"
+source = "wa-dor.cap-gains-deduction.2026; research/specs/2026/wa/resident.md"
+notes = "MFJ Washington residents with $400,000 federal long-term capital gain from exempt real estate sale, explicitly overriding wa.capital_gains.wa_long_term_gains = 0.00 so no Unsupported boundary triggers and WA tax = $0."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1975-03-11"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.dob" = "1977-09-29"
+"us.spouse.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.capital_sales.0.proceeds" = "650000.00"
+"us.capital_sales.0.basis" = "250000.00"
+"us.capital_sales.0.term" = "long"
+"us.capital_sales.0.records_complete" = true
+"us.capital_sales.0.wash_sale_reviewed" = true
+"wa.residency" = "full_year_resident"
+"wa.capital_gains.wa_long_term_gains" = "0.00"
+
+[expected]
+"us.schd.l15" = "400000"
+"us.f1040.l11a" = "400000"
+"wa.summary.agi" = "400000"
+"wa.summary.total_tax" = "0"
+"wa.summary.refund_or_owed" = "0"

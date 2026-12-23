@@ -1,0 +1,42 @@
+[meta]
+id = "al-part-year-mixed-w2"
+tax_year = 2026
+jurisdictions = ["us", "al"]
+provenance = "synthetic"
+source = "aldor.f40bk.2025 pp. 5, 8; aldor.f40es.2026; research/specs/2026/al/phase2.md"
+notes = "Phase 2 Worked Example 3: Single AL part-year resident with $40,000 AL residency-period W-2 and $60,000 prior-state W-2. Receives full standard deduction ($2,500) and personal exemption ($1,500), plus prorated federal tax deduction ($5,268); taxable $30,732 -> tax $1,498."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1991-03-12"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"al.residency" = "part_year_resident"
+"al.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "40000.00", "15" = "AL", "16" = "40000.00", "17" = "1500.00" }
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "15" = "TX", "16" = "60000.00", "17" = "0.00" }
+
+[expected]
+"us.f1040.l11b" = "100000"
+"us.f1040.l22" = "13170"
+"al.f40nr.l9b" = "100000"
+"al.f40nr.l9c" = "40000"
+"al.f40.l10" = "40000"
+"al.f40.l11" = "2500"
+"al.f40.l12" = "5268"
+"al.f40.l13" = "1500"
+"al.f40.l16" = "30732"
+"al.f40.l17" = "1498"
+"al.f40.l22" = "1500"
+"al.summary.agi" = "40000"
+"al.summary.total_tax" = "1498"
+"al.summary.refund_or_owed" = "2"

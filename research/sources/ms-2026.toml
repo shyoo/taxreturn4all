@@ -1,0 +1,23 @@
+# Mississippi individual income tax sources, tax year 2026.
+
+[[source]]
+id = "ms-leg.hb1.2025"
+title = "Mississippi House Bill 1 (2025 Regular Session, Approved/Enrolled) — Build Up Mississippi Act"
+publisher = "MS-Legislature"
+url = "https://billstatus.ls.state.ms.us/documents/2025/pdf/HB/0001-0099/HB0001SG.pdf"
+format = "pdf"
+revision = "2025RS HB 1"
+retrieved = "2026-11-26"
+sha256 = "04726ec7396a303258c0550efd1ffebf34b7b966768520d6d79a18b06e4a6f19"
+notes = "Enacted Miss. Code Ann. § 27-7-5(1)(b)(ii)(3) setting the TY2026 individual income tax rate at 0% on the first $10,000 of taxable income and 4% on taxable income exceeding $10,000."
+
+[[source]]
+id = "ms-dor.pub89-700.2026"
+title = "Mississippi DOR Pub. 89-700-25-1 — Withholding Income Tax Tables and Employer Instructions (Rev. 07/25, updated Jan. 13, 2026)"
+publisher = "MS-DOR"
+url = "https://www.dor.ms.gov/sites/default/files/tax-forms/business/89700251revised1.13.2026.pdf"
+format = "pdf"
+revision = "Rev. 07/25 (posted 2026-01-13)"
+retrieved = "2026-11-26"
+sha256 = "5eabfe62a2d271ab21f72f741c95d1e0b49021b4ef286a644f4270b512a4d585"
+notes = "Official MS DOR publication explicitly setting Tax Year 2026 rate schedule (0% on first $10,000, 4.0% on excess), standard deductions ($2,300 Single/MFS, $3,400 Head-of-Family, $4,600 Married), and exemptions ($6,000/$8,000/$12,000 plus $1,500 per dependent/65+/blind)."

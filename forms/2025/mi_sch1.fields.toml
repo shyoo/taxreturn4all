@@ -1,0 +1,171 @@
+form = "sch1"
+jurisdiction = "mi"
+year = 2025
+source = "mi-treasury.schedule1.2025"
+pdf = "research/cache/mi-treasury.schedule1.2025.pdf"
+sequence = "1"
+complete = false
+
+# Page 1 — Header, Additions & Subtractions (Lines 9, 10, 14)
+
+[[fields]]
+id = "id.taxpayer.name.first"
+field = "Filer's First Name"
+kind = "text"
+page = 1
+rect = [40.7869, 661.49, 180.649, 689.152]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.middle"
+field = "Filer Initial"
+kind = "text"
+page = 1
+rect = [183.544, 661.49, 199.68, 689.152]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.last"
+field = "Filer's Last Name"
+kind = "text"
+page = 1
+rect = [204.155, 661.49, 378.767, 689.151]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.part1"
+field = "FSSN1"
+kind = "text"
+page = 1
+rect = [383.801, 663.219, 431.056, 687.423]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.part2"
+field = "FSSN2"
+kind = "text"
+page = 1
+rect = [452.09, 663.219, 486.666, 687.423]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.part3"
+field = "FSSN3"
+kind = "text"
+page = 1
+rect = [508.429, 663.219, 572.396, 687.423]
+pii = true
+
+[[fields]]
+id = "mi.sch1.l9"
+field = "Line 9"
+kind = "money-dollars"
+page = 1
+rect = [457.235, 421.545, 561.778, 441.635]
+pii = false
+
+[[fields]]
+id = "mi.sch1.l10"
+field = "Line 10"
+kind = "money-dollars"
+page = 1
+rect = [454.123, 374.184, 560.898, 394.646]
+pii = false
+
+[[fields]]
+id = "mi.sch1.l14"
+field = "Line 14"
+kind = "money-dollars"
+page = 1
+rect = [454.123, 278.36, 560.898, 298.822]
+pii = false
+
+# Page 2 — Header & Retirement / Senior Subtractions (Lines 25-28, 31)
+
+[[fields]]
+id = "id.taxpayer.name.first.page2"
+field = "Filer's First Name"
+kind = "text"
+page = 2
+rect = [38.2463, 683.321, 175.4, 710.983]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.middle.page2"
+field = "Filer Initial"
+kind = "text"
+page = 2
+rect = [182.027, 683.321, 198.163, 710.983]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.last.page2"
+field = "Filer's Last Name"
+kind = "text"
+page = 2
+rect = [202.638, 683.322, 377.25, 710.983]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page2.part1"
+field = "FSSN1"
+kind = "text"
+page = 2
+rect = [382.284, 685.05, 429.539, 709.254]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page2.part2"
+field = "FSSN2"
+kind = "text"
+page = 2
+rect = [450.573, 685.05, 485.149, 709.254]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page2.part3"
+field = "FSSN3"
+kind = "text"
+page = 2
+rect = [506.912, 685.05, 570.879, 709.254]
+pii = true
+
+[[fields]]
+id = "mi.sch1.l25"
+field = "Line 25"
+kind = "money-dollars"
+page = 2
+rect = [455.722, 469.825, 560.683, 490.287]
+pii = false
+
+[[fields]]
+id = "mi.sch1.l26"
+field = "Line 26"
+kind = "money-dollars"
+page = 2
+rect = [456.818, 421.62, 559.872, 442.082]
+pii = false
+
+[[fields]]
+id = "mi.sch1.l27"
+field = "Line 27"
+kind = "money-dollars"
+page = 2
+rect = [458.007, 397.713, 561.061, 418.175]
+pii = false
+
+[[fields]]
+id = "mi.sch1.l28"
+field = "Line 28"
+kind = "money-dollars"
+page = 2
+rect = [455.629, 363.863, 558.683, 384.325]
+pii = false
+
+[[fields]]
+id = "mi.sch1.l31"
+field = "Line 31"
+kind = "money-dollars"
+page = 2
+rect = [457.215, 253.135, 560.269, 273.597]
+pii = false

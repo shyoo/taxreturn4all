@@ -1,0 +1,23 @@
+# Wyoming tax sources, tax year 2026.
+
+[[source]]
+id = "wy-leg.const-title97.2026"
+title = "Constitution of the State of Wyoming (Title 97), Article 15, Section 18"
+publisher = "WY-Legislature"
+url = "https://wyoleg.gov/statutes/compress/title97.pdf"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "63de540304eb0e4c216bf74958835184e8b1e36c6bb9da70c77edd6c3dd1eda2"
+format = "pdf"
+notes = "Wyoming Constitution Article 15, Section 18 (full tax credit allowed against any liability arising from a tax on income)."
+
+[[source]]
+id = "wy-dor.home.2026"
+title = "Wyoming Department of Revenue — Home and Tax Divisions"
+publisher = "WY-DOR"
+url = "https://revenue.wyo.gov/"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "76deb1d16f51dcfea33bfb956314dfdccccdc99577ad0c3382983abc33222bec"
+format = "html"
+notes = "Official Wyoming Department of Revenue portal showing administered tax divisions (Excise, Mineral, Property, Liquor) and no individual income tax."

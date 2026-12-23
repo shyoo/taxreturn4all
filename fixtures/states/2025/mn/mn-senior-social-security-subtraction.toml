@@ -1,0 +1,52 @@
+[meta]
+id = "mn-senior-social-security-subtraction"
+tax_year = 2025
+jurisdictions = ["us", "mn"]
+provenance = "synthetic"
+source = "2025 M1 Instructions (mn-dor.m1-inst.2025) pp.13, 34; Schedule M1M (mn-dor.m1m.2025) pp.3-4; Minn. Stat. §290.0132 subd. 26; research/specs/2025/mn/resident.md"
+notes = "MFJ senior full-year Minnesota residents (ages 67 and 66) with $60,000 pension ($2,000 MN withholding) and $36,000 Social Security ($30,600 federally taxable). Federal AGI = $90,600 (<= $108,320 MFJ full Social Security subtraction threshold) -> M1M line 12 subtracts all $30,600. Standard deduction = $29,900 + 2 * $1,550 = $33,000. MN taxable income = $90,600 - $33,000 - $30,600 = $27,000 -> Tax Table [27,000, 27,100) p.34 = $1,447; refund = $553."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1958-03-10"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.dob" = "1959-06-22"
+"us.spouse.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"mn.residency" = "full_year_resident"
+"mn.estimated_payments" = "0.00"
+"mn.other_state_credit_claimed" = false
+"mn.itemizes" = false
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "2a" = "60000.00", "7" = "7", "7.ira_sep_simple" = "false", "14" = "2000.00", "15" = "MN" }
+
+[[documents]]
+kind = "ssa-1099"
+owner = "taxpayer"
+boxes = { "5" = "20000.00" }
+
+[[documents]]
+kind = "ssa-1099"
+owner = "spouse"
+boxes = { "5" = "16000.00" }
+
+[expected]
+"us.f1040.l6a" = "36000"
+"us.f1040.l6b" = "30600"
+"us.f1040.l11a" = "90600"
+"mn.m1.l1" = "90600"
+"mn.m1.l4" = "33000"
+"mn.m1m.l12" = "30600"
+"mn.m1.l7" = "30600"
+"mn.m1.l9" = "27000"
+"mn.m1.l10" = "1447"
+"mn.m1.l19" = "1447"
+"mn.m1.l20" = "2000"
+"mn.m1.l24" = "553"
+"mn.summary.agi" = "90600"
+"mn.summary.total_tax" = "1447"
+"mn.summary.refund_or_owed" = "553"

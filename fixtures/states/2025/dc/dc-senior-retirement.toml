@@ -1,0 +1,45 @@
+[meta]
+id = "dc-senior-retirement"
+tax_year = 2025
+jurisdictions = ["us", "dc"]
+provenance = "synthetic"
+source = "DC Form D-40 (2025) pp.1-3; DC 2025 D-40 Booklet pp.4, 13, 20, 96; D.C. Code §§ 47-1803.02(a)(2)(L), (N)"
+notes = "Single full-year DC senior age 68 (born 1957-03-10), 1099-R pension $40,025 (DC wh $1,500), SSA-1099 $24,000. Federal: taxable SS $19,821, AGI $59,846, std ded $17,750 + OBBBA senior ded $6,000 = $23,750 -> federal taxable $36,096. DC D-40: Line 4 $59,846 less Line 10 SS subtraction $19,821 = DC AGI $40,025 (note $3,000 general pension exclusion expired after TY2014 under § 47-1803.02(a)(2)(N)(i), and federal Sch 1-A $6,000 senior deduction does not apply). Less DC std ded $15,000 + $2,000 age 65+ = $17,000 -> DC taxable $23,025. Tax = $400 + ($13,025 * 6%) = $1,181.50 -> $1,182 (matches DC Tax Table $23,000-$23,049). Withholding $1,500 yields refund $318."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1957-03-10"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"dc.residency" = "full_year_resident"
+"dc.other_state_credit_claimed" = false
+"dc.has_full_year_health_coverage" = true
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "40025.00", "2a" = "40025.00", "4" = "3000.00", "7" = "7", "7.ira_sep_simple" = "false", "14" = "1500.00", "15" = "DC" }
+
+[[documents]]
+kind = "ssa-1099"
+owner = "taxpayer"
+boxes = { "5" = "24000.00" }
+
+[expected]
+"us.f1040.l6b" = "19821"
+"us.f1040.l11a" = "59846"
+"us.f1040.l12e" = "17750"
+"us.f1040.l13b" = "6000"
+"us.f1040.l15" = "36096"
+"dc.d40.l4" = "59846"
+"dc.d40.l10" = "19821"
+"dc.d40.l15" = "19821"
+"dc.d40.l16" = "40025"
+"dc.d40.l18" = "17000"
+"dc.d40.l19" = "23025"
+"dc.d40.l20" = "1182"
+"dc.d40.l26" = "1182"
+"dc.d40.l31" = "1500"
+"dc.d40.l38" = "318"
+"dc.d40.l43" = "318"

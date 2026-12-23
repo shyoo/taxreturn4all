@@ -1,0 +1,47 @@
+[meta]
+id = "parity-2025-p05-retirees"
+tax_year = 2025
+jurisdictions = ["us", "ca"]
+provenance = "synthetic"
+source = "Synthetic parity scenario; each computed line cites the engine's registered sources"
+notes = "Married filing jointly, both retired (born 1957-04-02 and 1959-10-28), California residents all year, no dependents. Social Security benefits for each (SSA-1099). The taxpayer has a fully taxable employer pension (1099-R, code 7, IRA/SEP/SIMPLE box not checked); the spouse took a traditional IRA distribution with no basis: no nondeductible contributions were ever made, and the IRA was worth 120,000 on 2025-12-31 (1099-R, code 7, IRA/SEP/SIMPLE box checked). Bank interest. Standard deduction, including the additional amount for age 65 and the 2025 senior deduction. No estimated payments."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1957-04-02"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.dob" = "1959-10-28"
+"us.spouse.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.ira.spouse.prior_basis" = "0.00"
+"us.ira.spouse.year_end_value" = "120000.00"
+"ca.residency" = "full_year_resident"
+"ca.health_coverage.full_year" = true
+"ca.use_tax.method" = "none"
+"ca.ftb3514.opt_out" = true
+
+[[documents]]
+kind = "ssa-1099"
+owner = "taxpayer"
+boxes = { "5" = "28800.00" }
+
+[[documents]]
+kind = "ssa-1099"
+owner = "spouse"
+boxes = { "5" = "16200.00" }
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "38000.00", "2a" = "38000.00", "4" = "3800.00", "7" = "7", "7.ira_sep_simple" = "false", "14" = "1500.00", "15" = "CA" }
+
+[[documents]]
+kind = "1099-r"
+owner = "spouse"
+boxes = { "1" = "15000.00", "2a" = "15000.00", "4" = "1500.00", "7" = "7", "7.ira_sep_simple" = "true", "14" = "450.00", "15" = "CA" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "3100.00" }

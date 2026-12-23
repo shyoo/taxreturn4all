@@ -1,0 +1,102 @@
+# Virginia parameters for tax year 2025 (returns filed in 2026).
+#
+# Every group carries `source`: citations into documents registered in
+# research/sources/va-2025.toml (cache them with `cargo xtask fetch-sources`).
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("5.75" = 5.75%).
+# Filing-status keys: single | mfj | mfs | hoh | qss.
+
+[regime]
+source = "va-tax.f760.2025; va-tax.i760.2025; va-leg.vacode-58-1-320.2025 (Va. Code § 58.1-320)"
+regime = "progressive"
+filing_required = true
+
+[tax_brackets]
+source = "va-tax.i760.2025 p. 35, Tax Rate Schedule; va-leg.vacode-58-1-320.2025 (Va. Code § 58.1-320)"
+note = "All Virginia Form 760 filing statuses share the same four progressive brackets. Filing Status 1 (Single) includes federal Head of Household; Filing Status 2 (Joint); Filing Status 3 (MFS). Tax Table (va-tax.tax_table.2025) or Tax Rate Schedule may be used (i760 p. 11, Line 16)."
+single = [
+    { over = "0", rate = "2" },
+    { over = "3000", rate = "3" },
+    { over = "5000", rate = "5" },
+    { over = "17000", rate = "5.75" },
+]
+mfj = [
+    { over = "0", rate = "2" },
+    { over = "3000", rate = "3" },
+    { over = "5000", rate = "5" },
+    { over = "17000", rate = "5.75" },
+]
+mfs = [
+    { over = "0", rate = "2" },
+    { over = "3000", rate = "3" },
+    { over = "5000", rate = "5" },
+    { over = "17000", rate = "5.75" },
+]
+hoh = [
+    { over = "0", rate = "2" },
+    { over = "3000", rate = "3" },
+    { over = "5000", rate = "5" },
+    { over = "17000", rate = "5.75" },
+]
+qss = [
+    { over = "0", rate = "2" },
+    { over = "3000", rate = "3" },
+    { over = "5000", rate = "5" },
+    { over = "17000", rate = "5.75" },
+]
+
+[filing_thresholds]
+source = "va-tax.f760.2025 Line 9; va-tax.i760.2025 p. 3, 11 (Do You Need to File / Line 9)"
+note = "If VAGI (Form 760 Line 9) is strictly below the threshold, Virginia income tax on Lines 16 and 18 is $0.00."
+single = "11950"
+mfj = "23900"
+mfs = "11950"
+hoh = "11950"
+qss = "11950"
+
+[standard_deduction]
+source = "va-tax.i760.2025 p. 1, 11, 13 (What's New / Line 11); va-leg.vacode-58-1-322-03.2025 (Va. Code § 58.1-322.03(1)(b)(v))"
+note = "2025 General Assembly legislation increased TY2025/TY2026 standard deduction from $8,500/$17,000 to $8,750/$17,500. Tied to federal standard/itemized deduction election. Dependent taxpayers are limited to min(earned_income, standard_deduction)."
+single = "8750"
+mfj = "17500"
+mfs = "8750"
+hoh = "8750"
+qss = "8750"
+
+[exemptions]
+source = "va-tax.f760.2025 p. 1; va-tax.i760.2025 p. 9 (Exemptions); va-leg.vacode-58-1-322-03.2025 (Va. Code § 58.1-322.03(2))"
+note = "Section A personal/dependent exemptions: $930 each. Section B age 65+ (born on or before 1961-01-01) and blind exemptions: $800 each; Section B disallowed if claiming either Credit for Low-Income Individuals or Virginia EIC on Line 23 (Va. Code § 58.1-339.8(D)(4))."
+personal = "930"
+dependent = "930"
+age_65_plus = "800"
+blind = "800"
+age_65_born_on_or_before = "1961-01-01"
+
+[age_deduction]
+source = "va-tax.i760.2025 p. 9-11 (Line 4 / Age 65 and Older Deduction Worksheet); va-leg.vacode-58-1-322-03.2025 (Va. Code § 58.1-322.03(5))"
+note = "Taxpayers born on or before 1939-01-01 get unconditional $12,000 each. Born 1939-01-02 through 1961-01-01: $12,000 each reduced $1 per $1 of AFAGI above $50,000 (Single) or $75,000 (all married taxpayers, combined AFAGI). Mutually exclusive with disability subtraction and Low-Income/VA EIC credits."
+max_per_spouse = "12000"
+unconditional_born_on_or_before = "1939-01-01"
+eligible_born_on_or_before = "1961-01-01"
+afagi_threshold_single = "50000"
+afagi_threshold_married = "75000"
+
+[spouse_tax_adjustment]
+source = "va-tax.f760.2025 Line 17; va-tax.i760.2025 p. 12-13 (Line 17 / Spouse Tax Adjustment Worksheet)"
+note = "Filing Status 2 (MFJ) only, when both spouses have positive separate taxable income and combined Form 760 Line 15 > $3,000. Capped at $259."
+max_credit = "259"
+min_combined_taxable_income = "3000"
+
+[low_income_and_eic]
+source = "va-tax.sch_adj.2025 Lines 10-17; va-tax.i760.2025 p. 1, 24-25 (Credit for Low-Income Individuals or Virginia EIC); va-leg.vacode-58-1-339-8.2025 (Va. Code § 58.1-339.8)"
+note = "Taxpayer chooses larger of (a) nonrefundable Credit for Low-Income Individuals ($300 per personal/dependent exemption if family VAGI <= poverty guideline) or (b) refundable Virginia EIC (20% of federal EIC for TY2025/TY2026). Both options disallow Section B ($800 age 65+/blind) exemptions, Line 4 Age Deduction, and dependent filers (Va. Code § 58.1-339.8(B)(1), (D))."
+low_income_credit_per_exemption = "300"
+refundable_eic_rate = "20"
+poverty_guideline_1 = "15650"
+poverty_guideline_2 = "21150"
+poverty_guideline_3 = "26650"
+poverty_guideline_4 = "32150"
+poverty_guideline_5 = "37650"
+poverty_guideline_6 = "43150"
+poverty_guideline_7 = "48650"
+poverty_guideline_8 = "54150"
+poverty_guideline_per_additional = "5500"

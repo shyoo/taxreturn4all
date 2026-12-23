@@ -1,0 +1,86 @@
+# Nebraska parameters for tax year 2025 (returns filed in 2026).
+#
+# Every group carries `source` citing documents registered in
+# `research/sources/ne-2025.toml` (cache them with `cargo xtask fetch-sources`).
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("5.20" = 5.20%).
+# Filing-status keys: single | mfj | mfs | hoh | qss.
+
+[tax_brackets]
+source = "nedor.taxcalc.2025 p.1 (8-460-2025); nedor.booklet.2025 p.39, Nebraska Tax Calculation Schedule; Neb. Rev. Stat. § 77-2715.03 (LB 754)"
+note = "TY2025 Nebraska marginal tax brackets (2.46% / 3.51% / 5.01% / 5.20% top rate under LB 754)."
+single = [
+    { over = "0", rate = "2.46" },
+    { over = "4030", rate = "3.51" },
+    { over = "24120", rate = "5.01" },
+    { over = "38870", rate = "5.20" },
+]
+mfs = [
+    { over = "0", rate = "2.46" },
+    { over = "4030", rate = "3.51" },
+    { over = "24120", rate = "5.01" },
+    { over = "38870", rate = "5.20" },
+]
+hoh = [
+    { over = "0", rate = "2.46" },
+    { over = "7510", rate = "3.51" },
+    { over = "38590", rate = "5.01" },
+    { over = "57630", rate = "5.20" },
+]
+mfj = [
+    { over = "0", rate = "2.46" },
+    { over = "8040", rate = "3.51" },
+    { over = "48250", rate = "5.01" },
+    { over = "77730", rate = "5.20" },
+]
+qss = [
+    { over = "0", rate = "2.46" },
+    { over = "8040", rate = "3.51" },
+    { over = "48250", rate = "5.01" },
+    { over = "77730", rate = "5.20" },
+]
+
+[standard_deduction]
+source = "nedor.f1040n.2025 p.1 Line 6; nedor.booklet.2025 p.13, Nebraska Standard Deduction Chart; Neb. Rev. Stat. § 77-2716.01"
+note = "Base standard deduction plus $2,000 (single/hoh) or $1,650 (mfj/mfs/qss) per checked Line 2a age 65+ or blind box. If taxpayer or spouse can be claimed as dependent for CTC/ODC, limited to min(federal std ded l12e, chart amount)."
+basic = { single = "8600", mfj = "17200", mfs = "8600", hoh = "12600", qss = "17200" }
+additional_unmarried = "2000"
+additional_married = "1650"
+aged_born_before = "1961-01-02"
+
+[personal_exemption_credit]
+source = "nedor.f1040n.2025 p.2 Line 18; nedor.booklet.2025 p.14 Line 18; Neb. Rev. Stat. § 77-2716.01"
+note = "Nonrefundable credit of $171 per Nebraska personal exemption on Form 1040N Line 4 (self, MFJ spouse unless dependent, and CTC/ODC dependents)."
+amount = "171"
+
+[other_tax]
+source = "nedor.f1040n.2025 p.1 Line 16; nedor.booklet.2025 p.14 Line 16"
+note = "Nebraska other tax equal to 29.6% of federal tax on lump-sum distributions (Form 4972) and early retirement distributions (Form 5329 / Sch 2 Line 8)."
+lump_sum_and_early_dist_rate = "29.6"
+
+[eitc]
+source = "nedor.f1040n.2025 p.2 Line 44; nedor.booklet.2025 p.18 Line 44; Neb. Rev. Stat. § 77-2715.07"
+note = "Refundable Nebraska Earned Income Credit equal to 10% of federal EIC for residents."
+rate = "10"
+
+[child_care_credit]
+source = "nedor.f1040n.2025 p.2 Lines 23, 42; nedor.booklet.2025 pp.15, 18; nedor.f2441n.2025 p.1"
+note = "Nonrefundable 25% of federal Form 2441 / Sch 3 Line 2 if FAGI > $29,000; refundable Form 2441N (30%-100% of federal credit) if FAGI <= $29,000."
+agi_refundable_cutoff = "29000"
+nonrefundable_rate_above_cutoff = "25"
+
+[conformity]
+source = "nedor.schs.2025 p.1; nedor.booklet.2025 pp.17, 24-27; Neb. Rev. Stat. § 77-2716"
+social_security_exempt_rate = "100"
+us_obligations_interest_exempt_rate = "100"
+federal_tax_liability_cap_max_net_adj = "5000"
+college_529_limit_other = "10000"
+college_529_limit_mfs = "5000"
+
+[use_tax]
+source = "nedor.f1040n.2025 p.3 Line 58; nedor.booklet.2025 p.21 Line 58"
+state_rate = "5.5"
+
+[payment_thresholds]
+source = "nedor.booklet.2025 pp.21-22 Lines 59 and 63"
+min_payment = "2"
+min_refund = "2"

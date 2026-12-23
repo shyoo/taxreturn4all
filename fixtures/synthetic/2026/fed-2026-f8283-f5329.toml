@@ -1,0 +1,114 @@
+[meta]
+id = "fed-2026-f8283-f5329"
+tax_year = 2026
+jurisdictions = ["us"]
+provenance = "synthetic"
+source = "research/specs/2026/us/phase3-forms.md Examples 1 & 2; irs.f8283.2025; irs.f5329.2026; congress.pl119-21.2025 § 70425"
+notes = "Single itemizer ($200k AGI) combining Form 8283 Section A ($10k public stock) & Section B ($12k painting < $20k) + Schedule A 0.5% floor & 2022 carryforward ($40k total) with Form 5329 Parts I (code 1 w/ Exc 03 + code S = $1,800 -> Sch 2 l5), III ($90), VII ($36), and IX ($900 -> Sch 2 l18 = $1,026)."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1986-04-10"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.itemizes_deductions" = true
+
+# Form 8283 Section A: $10,000 publicly traded stock (cols E/F/G & basis waived)
+"us.f8283.a.l1.0.donee" = "Community Foundation"
+"us.f8283.a.l1.0.description" = "100 sh Public Stock"
+"us.f8283.a.l1.0.date_contributed" = "2026-06-15"
+"us.f8283.a.l1.0.fmv" = "10000.00"
+"us.f8283.a.l1.0.is_publicly_traded_security" = true
+"us.f8283.a.l1.0.held_over_12_months" = true
+
+# Form 8283 Section B: $12,000 oil painting (< $20k art threshold)
+"us.f8283.b.l2.property_type" = "c"
+"us.f8283.b.l3.0.description" = "Oil painting"
+"us.f8283.b.l3.0.condition" = "Excellent"
+"us.f8283.b.l3.0.appraised_fmv" = "12000.00"
+"us.f8283.b.l3.0.date_acquired" = "2020-01-10"
+"us.f8283.b.l3.0.acquisition_manner" = "Purchase"
+"us.f8283.b.l3.0.basis" = "3000.00"
+"us.f8283.b.l3.0.category" = "capital_gain_first"
+"us.f8283.b.l3.0.held_over_12_months" = true
+"us.f8283.b.l3.0.acknowledgment" = true
+"us.f8283.b.p5.unrelated_use" = false
+"us.f8283.b.p4.appraiser_name" = "Jane Appraiser"
+"us.f8283.b.p4.title" = "Certified Appraiser"
+"us.f8283.b.p4.identifying_number" = "12-3456789" # pii-ok: synthetic appraiser TIN
+"us.f8283.b.p4.business_address" = "100 Main St"
+"us.f8283.b.p4.city_state_zip" = "Boston, MA 02101"
+"us.f8283.b.p4.signed" = true
+"us.f8283.b.p4.date_signed" = "2026-09-15"
+"us.f8283.b.p4.appraisal_received_on_time" = true
+"us.f8283.b.p4.fee_not_percentage" = true
+"us.f8283.b.p5.date_received" = "2026-09-20"
+"us.f8283.b.p5.donee_name" = "Civic Art Museum"
+"us.f8283.b.p5.donee_ein" = "12-3456780" # pii-ok: synthetic donee EIN
+"us.f8283.b.p5.donee_address" = "200 Museum Way"
+"us.f8283.b.p5.donee_city_state_zip" = "Boston, MA 02102"
+"us.f8283.b.p5.authorized_title" = "Curator"
+"us.f8283.b.p5.signed" = true
+"us.f8283.b.p5.date_signed" = "2026-09-25"
+
+# Schedule A cash charity + 2022 cash_first carryover
+"us.scha.charity_cash" = "15000.00"
+"us.scha.charity_carryover.cash_first.2022" = "4000.00"
+
+# Form 1099-R Part I metadata + Part III IRA + Part VII HSA + Part IX RMD
+"us.1099-r.0.ira_sep_simple" = true
+"us.1099-r.0.exception_amount" = "2000.00"
+"us.1099-r.0.exception_code" = "03"
+"us.1099-r.0.exception_confirmed" = true
+"us.1099-r.1.ira_sep_simple" = true
+
+"us.ira.taxpayer.traditional_contribution" = "9000.00"
+"us.f5329.taxpayer.dec31_trad_fmv" = "20000.00"
+
+"us.hsa.taxpayer.coverage" = "self_only"
+"us.hsa.taxpayer.months_eligible" = 12
+"us.hsa.taxpayer.is_eligibility_confirmed" = true
+"us.hsa.taxpayer.contributions" = "5000.00"
+"us.f5329.taxpayer.dec31_hsa_fmv" = "5000.00"
+
+"us.f5329.taxpayer.l52a" = "10000.00"
+"us.f5329.taxpayer.l53a" = "6000.00"
+"us.f5329.taxpayer.l52b" = "5000.00"
+"us.f5329.taxpayer.l53b" = "3000.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "190400.00", "2" = "35000.00", "13.retirement" = "true" }
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "10000.00", "2a" = "10000.00", "7" = "1" }
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "4000.00", "2a" = "4000.00", "7" = "S" }
+
+[expected]
+"us.f8889.l13" = "4400"
+"us.sch1.l20" = "0"
+"us.f1040.l11b" = "200000"
+"us.f8283.required" = "true"
+"us.f8283.noncash_before_limits" = "22000"
+"us.scha.l11" = "15000"
+"us.scha.l12" = "22000"
+"us.scha.ws.charity.floor" = "1000"
+"us.scha.l13" = "36000"
+"us.scha.l14" = "4000"
+"us.scha.l15" = "40000"
+"us.f5329.taxpayer.l4" = "1800"
+"us.f5329.taxpayer.l15" = "1500"
+"us.f5329.taxpayer.l17" = "90"
+"us.f5329.taxpayer.l47" = "600"
+"us.f5329.taxpayer.l49" = "36"
+"us.f5329.taxpayer.l55" = "900"
+"us.sch2.l5" = "1800"
+"us.sch2.l18" = "1026"
+"us.sch2.l21" = "2826"

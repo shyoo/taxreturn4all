@@ -1,0 +1,114 @@
+# Explicitly documented statutory tax cliffs and printed-schedule rounding anomalies.
+# Referenced by formal/z3/verify_brackets.py. Every entry must cite a primary source
+# registered in research/sources/*.toml. Any discontinuity or non-monotonicity NOT
+# matching an entry here causes verify_brackets.py to fail.
+
+[[printed_base_rounding]]
+file = "crates/t4a-ny-2025/params.toml"
+section = "tax_brackets"
+source = "IT-201-I (2025) p.33"
+reason = "NYS rate schedule prints cumulative base tax rounded to whole dollars (up to -$0.575 vs exact)."
+max_boundary_gap_dollars = 1
+max_unrounded_dip_dollars = 1
+# Whole-dollar rounded bracket_tax(y) has a $1 dip only at hoh over=5000000:
+# 434163.575 (rounds to 434164) -> 434163 + (1..4)*0.103 <= 434163.412 (rounds to 434163).
+rounded_dips = [
+    { status = "hoh", at_over = 5000000, max_span_dollars = 4, max_dip_dollars = 1 },
+]
+
+[[printed_base_rounding]]
+file = "crates/t4a-ny-2025/nyc_params.toml"
+section = "tax_brackets"
+source = "IT-201-I (2025) p.40"
+reason = "NYC rate schedule prints cumulative base tax rounded to whole dollars (up to -$0.360 vs exact)."
+max_boundary_gap_dollars = 1
+max_unrounded_dip_dollars = 1
+rounded_dips = []
+
+[[printed_base_rounding]]
+file = "crates/t4a-ny-2025/it360_1_params.toml"
+section = "tax_brackets"
+source = "nys.it360-1i.2025; IT-201-I (2025) p.40"
+reason = "Form IT-360.1 NYC rate schedule prints cumulative base tax rounded to whole dollars."
+max_boundary_gap_dollars = 1
+max_unrounded_dip_dollars = 1
+rounded_dips = []
+
+[[statutory_cliff]]
+file = "crates/t4a-ny-2025/params.toml"
+section = "tax_computation_worksheets"
+source = "IT-201-I (2025) pp.34-39, Worksheets 6, 11, and 16"
+threshold_ny_agi = 25000000
+reason = "Above $25,000,000 NYAGI, NYS switches directly from 10.30% recapture to 10.90% flat tax on all taxable income without a $50,000 phase-in ($150,000 cliff at TI=$25M)."
+max_jump_at_25m_dollars = 150000
+
+[[statutory_cliff]]
+file = "crates/t4a-states-2025/params/il.toml"
+section = "exemptions"
+source = "ildor.il1040i.2025 p.8 Income Exceptions; ildor.schilei.2025 p.2"
+threshold_fed_agi_other = 250000
+threshold_fed_agi_mfj = 500000
+reason = "Illinois eliminates the entire Form IL-1040 Line 10 personal/age/blind/dependent exemption allowance ($2,850+ per person) as a hard cliff when federal AGI exceeds $500,000 (MFJ) or $250,000 (single/hoh/mfs/qss). Dependent personal exemption on Line 10a also drops as a cliff when Illinois base income exceeds $2,850 ($5,700 if both MFJ spouses are dependents)."
+
+[[statutory_cliff]]
+file = "crates/t4a-states-2025/params/oh.toml"
+section = "nonbusiness_tax_brackets"
+source = "ORC §5747.02(A)(3)(b) as amended by 2025 H.B. 96 (oh-leg.orc-5747-02.2025); IT 1040 / SD 100 Booklet (2025) p.18 (oh-tax.it1040-booklet.2025)"
+reason = "Ohio ORC §5747.02(A)(3)(b) imposes two upward statutory jumps in the TY2025 nonbusiness income tax schedule: +$342.00 at $26,050 ($0 -> $342.00 + 2.750% over $26,050) and +$18.695 at $100,000 ($342.00 + 2.750% * $73,950 = $2,375.625 -> $2,394.32 + 3.125% over $100,000) because 2025 H.B. 96 lowered the middle bracket base from $360.69 to $342.00 while retaining the $2,394.32 top bracket base."
+cliffs = [
+    { at_over = "26050", jump = "342.00" },
+    { at_over = "100000", jump = "18.695" },
+]
+
+[[statutory_cliff]]
+file = "crates/t4a-states-2025/params/ar.toml"
+section = "regular_tax_recapture"
+source = "AR 2025 Indexed Tax Brackets pp.1-2 (ardfa.taxbrackets.2025); AR 2025 Regular Tax Table p.30 (ardfa.taxtables.2025)"
+threshold_taxable_income = 94701
+jump_dollars = 25
+reason = "Arkansas phases out lower-bracket benefits starting at $94,701 net taxable income by jumping the Regular Tax Table subtraction from $419.96 (at <= $94,700; $94,601-$94,700 tax = $3,271) to $399.30 (at $94,701-$94,800; tax = $3,296), a +$25 upward cliff before stepping the subtraction down by $10.00 per $100 bracket through $97,800 ($99.30) and $89.30 for $97,801-$100,000. Because the jump is strictly positive, Check 6 monotonicity holds."
+
+
+[[printed_base_rounding]]
+file = "crates/t4a-ny-2026/params.toml"
+section = "tax_brackets"
+source = "nys.it2105i.2026 p.10; nys.nys50-nys.2026 p.3"
+reason = "2026 NYS rate schedule (Chapter 59, Laws of 2025) prints cumulative base tax rounded to whole dollars (up to $0.50 vs exact)."
+max_boundary_gap_dollars = 1
+max_unrounded_dip_dollars = 1
+rounded_dips = []
+
+[[printed_base_rounding]]
+file = "crates/t4a-ny-2026/params.toml"
+section = "nyc_tax_brackets"
+source = "nys.it2105i.2026 p.10"
+reason = "2026 NYC rate schedule prints cumulative base tax rounded to whole dollars (up to $0.45 vs exact)."
+max_boundary_gap_dollars = 1
+max_unrounded_dip_dollars = 1
+rounded_dips = []
+
+[[printed_base_rounding]]
+file = "crates/t4a-ny-2026/it360_1_params.toml"
+section = "tax_brackets"
+source = "nys.it360-1i.2025; nys.nys50-nyc.2026"
+reason = "2026 Form IT-360.1 NYC rate schedule prints cumulative base tax rounded to whole dollars."
+max_boundary_gap_dollars = 1
+max_unrounded_dip_dollars = 1
+rounded_dips = []
+
+[[statutory_cliff]]
+file = "crates/t4a-ny-2026/params.toml"
+section = "tax_computation_worksheets"
+source = "nys.it2105i.2026 pp.3-7, Tax Computation Worksheets 6, 11, and 16"
+threshold_ny_agi = 25000000
+reason = "Above $25,000,000 NYAGI, NYS switches directly from 10.30% recapture to 10.90% flat tax on all taxable income without a $50,000 phase-in ($150,000 cliff at TI=$25M)."
+max_jump_at_25m_dollars = 150000
+
+[[statutory_cliff]]
+file = "crates/t4a-states-2026/params/oh.toml"
+section = "nonbusiness_tax_brackets"
+source = "ORC § 5747.02(A)(3)(c) as amended by H.B. 96 (oh-leg.orc-5747-02.2026); LSC H.B. 96 Final Analysis p.456 (oh-leg.hb96-analysis.2026)"
+reason = "Ohio ORC § 5747.02(A)(3)(c) imposes a single upward statutory jump in the TY2026+ nonbusiness income tax schedule: +$332.00 at $26,050 ($0 up to $26,050 -> $332.00 + 2.750% over $26,050)."
+cliffs = [
+    { at_over = "26050", jump = "332.00" },
+]

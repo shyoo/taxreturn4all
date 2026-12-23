@@ -1,0 +1,29 @@
+[meta]
+id = "mo-wftc-pending-unsupported"
+tax_year = 2026
+jurisdictions = ["us", "mo"]
+provenance = "synthetic"
+source = "research/specs/2026/mo/resident.md"
+notes = "Boundary check: single MO resident eligible for federal EITC (us.f1040.l27a > 0) emits Unsupported('mo.mowftc_2026_cap_pending') pending 2026 OBBBA investment cap."
+expected_unsupported = ["mo.mowftc_2026_cap_pending"]
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1992-05-10"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.main_home_in_us_over_half_year" = true
+"mo.residency" = "full_year_resident"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "12000.00", "15" = "MO", "16" = "12000.00", "17" = "100.00" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "1000.00" }
+
+[expected]
+"mo.f1040.l6" = "13000"

@@ -1,0 +1,27 @@
+[meta]
+id = "ct-part-year-unsupported"
+tax_year = 2025
+jurisdictions = ["us", "ct"]
+provenance = "synthetic"
+source = "ctdrs.nrpy.2025; ctdrs.i1040.2025 p.1"
+required_forms = ["ct.f1040"]
+expected_unsupported = ["ct.residency"]
+notes = "Part-year Connecticut resident boundary scenario. Form CT-1040NR/PY part-year and nonresident apportionment is outside Tier 1 Form CT-1040 full-year resident scope, so the engine must emit an Unsupported diagnostic on ct.residency."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1990-07-01"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ct.residency" = "part_year_resident"
+"ct.other_state_credit_claimed" = false
+"ct.estimated_payments" = "0.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "50000.00", "15" = "CT", "16" = "25000.00", "17" = "1100.00" }
+
+[expected]
+"us.f1040.l11a" = "50000"

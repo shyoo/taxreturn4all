@@ -1,0 +1,37 @@
+[meta]
+id = "pa-nonresident-pa-w2-fl-interest"
+tax_year = 2026
+jurisdictions = ["us", "pa"]
+provenance = "synthetic"
+source = "pa-dor.pa40in.2025; pa-dor.pit-guide-overview-pdf.2025; research/specs/2026/pa/phase2.md"
+notes = "Single nonresident with $50,000 PA W-2 ($1,535 PA withheld) and $10,000 FL bank interest. PA exempts nonresident intangible interest (Line 2 = $0); PA tax on $50,000 = $1,535; overpayment = $0."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1990-02-14"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"pa.residency" = "nonresident"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "50000.00", "15" = "PA", "16" = "50000.00", "17" = "1535.00" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "10000.00" }
+
+[expected]
+"us.f1040.l11a" = "60000"
+"pa.pa40.l1c" = "50000"
+"pa.pa40.l2" = "0"
+"pa.pa40.l9" = "50000"
+"pa.pa40.l12" = "1535"
+"pa.pa40.l13" = "1535"
+"pa.pa40.l29" = "0"
+"pa.summary.agi" = "50000"
+"pa.summary.total_tax" = "1535"
+"pa.summary.refund_or_owed" = "0"

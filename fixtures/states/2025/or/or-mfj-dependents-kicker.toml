@@ -1,0 +1,62 @@
+[meta]
+id = "or-mfj-dependents-kicker"
+tax_year = 2025
+jurisdictions = ["us", "or"]
+provenance = "synthetic"
+source = "Form OR-40 Instructions (2025) pp.14–20, 32 (Chart J); OR DOR Kicker (or-dor.kicker.2025); i1040gi (2025)"
+notes = "MFJ Oregon full-year residents with 2 qualifying children (ages 9 and 7), $140,000 W-2 wages ($7,000 OR withholding), and $6,000 TY2024 OR tax liability. Federal TI = $140,000 - $31,500 = $108,500; federal tax $13,698 less $4,400 CTC = $9,298 (capped at $8,500 on OR line 10). OR line 15 = $131,500; less $5,670 standard deduction = $125,830 TI. Chart J: $3,756 + 8.75% * ($125,830 - $50,000) = $10,391.125 -> $10,391 (note: unrounded statutory base $1,322.50 gives $10,390). Less 4 exemptions * $256 = $1,024 -> net tax $9,367. 2025 Kicker = round($6,000 * 9.863%) = $592. Total payments = $7,000 + $592 = $7,592; net tax owed = $9,367 - $7,592 = $1,775."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1984-02-11"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.dob" = "1985-07-23"
+"us.spouse.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.person.0.relationship" = "son"
+"us.person.0.dob" = "2016-05-10"
+"us.person.0.citizenship" = "us_citizen"
+"us.person.0.ssn_valid_for_employment" = true
+"us.person.0.has_valid_tin" = true
+"us.person.0.months_lived_with_taxpayer" = 12
+"us.person.0.gross_income" = "0.00"
+"us.person.0.taxpayer_provided_over_half_support" = true
+"us.person.1.relationship" = "daughter"
+"us.person.1.dob" = "2018-09-12"
+"us.person.1.citizenship" = "us_citizen"
+"us.person.1.ssn_valid_for_employment" = true
+"us.person.1.has_valid_tin" = true
+"us.person.1.months_lived_with_taxpayer" = 12
+"us.person.1.gross_income" = "0.00"
+"us.person.1.taxpayer_provided_over_half_support" = true
+"or.residency" = "full_year_resident"
+"or.estimated_payments" = "0.00"
+"or.other_state_credit_claimed" = false
+"or.local_tax_applicable" = false
+"or.prior_year_tax_liability" = "6000.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "140000.00", "15" = "OR", "16" = "140000.00", "17" = "7000.00" }
+
+[expected]
+"us.f1040.l11a" = "140000"
+"us.f1040.l15" = "108500"
+"us.f1040.l22" = "9298"
+"or.or40.l6e" = "4"
+"or.or40.l7" = "140000"
+"or.or40.l10" = "8500"
+"or.or40.l15" = "131500"
+"or.or40.l17" = "5670"
+"or.or40.l19" = "125830"
+"or.or40.l20" = "10391"
+"or.or40.l25" = "1024"
+"or.or40.l31" = "9367"
+"or.or40.l32" = "592"
+"or.or40.l40" = "7592"
+"or.or40.l42" = "1775"
+"or.summary.agi" = "140000"
+"or.summary.total_tax" = "9367"
+"or.summary.refund_or_owed" = "-1775"

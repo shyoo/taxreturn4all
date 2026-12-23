@@ -1,0 +1,440 @@
+form = "sc1040"
+jurisdiction = "sc"
+year = 2025
+source = "sc-dor.sc1040.2025"
+pdf = "research/cache/sc-dor.sc1040.2025.pdf"
+sequence = "0"
+overlay = true
+complete = false
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "id.taxpayer.ssn"
+kind = "ssn"
+page = 1
+rect = [37.00, 622.00, 175.00, 636.00]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn"
+field = "id.spouse.ssn"
+kind = "ssn"
+page = 1
+rect = [37.00, 586.00, 175.00, 600.00]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.first"
+field = "id.taxpayer.name.first"
+kind = "text"
+page = 1
+rect = [38.00, 474.00, 220.00, 486.00]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.middle"
+field = "id.taxpayer.name.middle"
+kind = "text"
+page = 1
+rect = [225.00, 474.00, 278.00, 486.00]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.last"
+field = "id.taxpayer.name.last"
+kind = "text"
+page = 1
+rect = [284.00, 474.00, 510.00, 486.00]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.first"
+field = "id.spouse.name.first"
+kind = "text"
+page = 1
+rect = [38.00, 450.00, 278.00, 462.00]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.last"
+field = "id.spouse.name.last"
+kind = "text"
+page = 1
+rect = [284.00, 450.00, 510.00, 462.00]
+pii = true
+
+[[fields]]
+id = "id.address.street"
+field = "id.address.street"
+kind = "text"
+page = 1
+rect = [114.00, 426.00, 510.00, 438.00]
+pii = true
+
+[[fields]]
+id = "id.address.city"
+field = "id.address.city"
+kind = "text"
+page = 1
+rect = [38.00, 402.00, 279.00, 414.00]
+pii = true
+
+[[fields]]
+id = "id.address.state"
+field = "id.address.state"
+kind = "text"
+page = 1
+rect = [284.00, 402.00, 314.00, 414.00]
+pii = true
+
+[[fields]]
+id = "id.address.zip"
+field = "id.address.zip"
+kind = "text"
+page = 1
+rect = [318.00, 402.00, 406.00, 414.00]
+pii = true
+
+[[fields]]
+id = "sc.sc1040.l1"
+field = "sc.sc1040.l1"
+kind = "money-dollars"
+page = 2
+rect = [487.56, 685.50, 560.00, 697.50]
+pii = false
+
+[[fields]]
+id = "sc.sc1040.l2"
+field = "sc.sc1040.l2"
+kind = "money-dollars"
+page = 2
+rect = [485.71, 589.84, 559.00, 603.25]
+pii = false
+
+[[fields]]
+id = "sc.sc1040.l3"
+field = "sc.sc1040.l3"
+kind = "money-dollars"
+page = 2
+rect = [485.71, 576.43, 559.00, 589.84]
+pii = false
+
+[[fields]]
+id = "sc.sc1040.l4"
+field = "sc.sc1040.l4"
+kind = "money-dollars"
+page = 2
+rect = [485.71, 162.27, 559.00, 175.68]
+pii = false
+
+[[fields]]
+id = "sc.sc1040.l5"
+field = "sc.sc1040.l5"
+kind = "money-dollars"
+page = 2
+rect = [485.71, 162.27, 559.00, 175.68]
+pii = false
+
+[[fields]]
+id = "sc.sc1040.l10"
+field = "sc.sc1040.l10"
+kind = "money-dollars"
+page = 2
+rect = [485.71, 68.39, 559.00, 81.80]
+pii = false
+
+[[fields]]
+id = "sc.sc1040.la"
+field = "sc.sc1040.la"
+kind = "money-dollars"
+page = 2
+rect = [393.75, 657.37, 452.50, 670.78]
+pii = false
+
+[[fields]]
+id = "sc.sc1040.lb"
+field = "sc.sc1040.lb"
+kind = "money-dollars"
+page = 2
+rect = [393.75, 643.49, 452.50, 657.37]
+pii = false
+
+[[fields]]
+id = "sc.sc1040.lc"
+field = "sc.sc1040.lc"
+kind = "money-dollars"
+page = 2
+rect = [393.75, 630.08, 452.50, 643.49]
+pii = false
+
+[[fields]]
+id = "sc.sc1040.ld"
+field = "sc.sc1040.ld"
+kind = "money-dollars"
+page = 2
+rect = [393.75, 616.66, 452.50, 630.08]
+pii = false
+
+[[fields]]
+id = "sc.sc1040.le"
+field = "sc.sc1040.le"
+kind = "money-dollars"
+page = 2
+rect = [393.75, 603.25, 452.50, 616.66]
+pii = false
+
+[[fields]]
+id = "sc.sc1040.lf"
+field = "sc.sc1040.lf"
+kind = "money-dollars"
+page = 2
+rect = [393.75, 551.19, 452.50, 564.60]
+pii = false
+
+[[fields]]
+id = "sc.sc1040.li"
+field = "sc.sc1040.li"
+kind = "money-dollars"
+page = 2
+rect = [393.75, 497.54, 452.50, 510.95]
+pii = false
+
+[[fields]]
+id = "sc.sc1040.lm"
+field = "sc.sc1040.lm"
+kind = "money-dollars"
+page = 2
+rect = [393.75, 430.49, 452.50, 443.90]
+pii = false
+
+[[fields]]
+id = "sc.sc1040.lo"
+field = "sc.sc1040.lo"
+kind = "money-dollars"
+page = 2
+rect = [393.75, 403.66, 452.50, 417.08]
+pii = false
+
+[[fields]]
+id = "sc.sc1040.lp1"
+field = "sc.sc1040.lp1"
+kind = "money-dollars"
+page = 2
+rect = [393.75, 363.43, 452.50, 376.84]
+pii = false
+
+[[fields]]
+id = "sc.sc1040.lp2"
+field = "sc.sc1040.lp2"
+kind = "money-dollars"
+page = 2
+rect = [393.75, 363.43, 452.50, 376.84]
+pii = false
+
+[[fields]]
+id = "sc.sc1040.lp4"
+field = "sc.sc1040.lp4"
+kind = "money-dollars"
+page = 2
+rect = [393.75, 309.79, 452.50, 323.20]
+pii = false
+
+[[fields]]
+id = "sc.sc1040.lp5"
+field = "sc.sc1040.lp5"
+kind = "money-dollars"
+page = 2
+rect = [393.75, 309.79, 452.50, 323.20]
+pii = false
+
+[[fields]]
+id = "sc.sc1040.lq1"
+field = "sc.sc1040.lq1"
+kind = "money-dollars"
+page = 2
+rect = [393.75, 256.14, 452.50, 269.55]
+pii = false
+
+[[fields]]
+id = "sc.sc1040.lq2"
+field = "sc.sc1040.lq2"
+kind = "money-dollars"
+page = 2
+rect = [393.75, 256.14, 452.50, 269.55]
+pii = false
+
+[[fields]]
+id = "sc.sc1040.lr"
+field = "sc.sc1040.lr"
+kind = "money-dollars"
+page = 2
+rect = [393.75, 242.73, 452.50, 256.14]
+pii = false
+
+[[fields]]
+id = "sc.sc1040.lt"
+field = "sc.sc1040.lt"
+kind = "money-dollars"
+page = 2
+rect = [393.75, 215.91, 452.50, 229.32]
+pii = false
+
+[[fields]]
+id = "sc.sc1040.lw"
+field = "sc.sc1040.lw"
+kind = "money-dollars"
+page = 2
+rect = [393.75, 175.43, 452.50, 189.09]
+pii = false
+
+[[fields]]
+id = "sc.sc1040.l6"
+field = "sc.sc1040.l6"
+kind = "money-dollars"
+page = 2
+rect = [393.75, 108.62, 452.50, 122.03]
+pii = false
+
+[[fields]]
+id = "sc.sc1040.l11"
+field = "sc.sc1040.l11"
+kind = "money-dollars"
+page = 3
+rect = [396.10, 699.57, 452.50, 711.53]
+pii = false
+
+[[fields]]
+id = "sc.sc1040.l12"
+field = "sc.sc1040.l12"
+kind = "money-dollars"
+page = 3
+rect = [396.10, 687.61, 452.50, 699.57]
+pii = false
+
+[[fields]]
+id = "sc.sc1040.l13"
+field = "sc.sc1040.l13"
+kind = "money-dollars"
+page = 3
+rect = [396.10, 675.64, 452.50, 687.61]
+pii = false
+
+[[fields]]
+id = "sc.sc1040.l16"
+field = "sc.sc1040.l16"
+kind = "money-dollars"
+page = 3
+rect = [396.10, 626.35, 452.50, 638.31]
+pii = false
+
+[[fields]]
+id = "sc.sc1040.l17"
+field = "sc.sc1040.l17"
+kind = "money-dollars"
+page = 3
+rect = [396.10, 614.39, 452.50, 626.35]
+pii = false
+
+[[fields]]
+id = "sc.sc1040.l18"
+field = "sc.sc1040.l18"
+kind = "money-dollars"
+page = 3
+rect = [396.10, 602.42, 452.50, 614.38]
+pii = false
+
+[[fields]]
+id = "sc.sc1040.l20"
+field = "sc.sc1040.l20"
+kind = "money-dollars"
+page = 3
+rect = [396.10, 578.50, 452.50, 590.46]
+pii = false
+
+[[fields]]
+id = "sc.sc1040.l26"
+field = "sc.sc1040.l26"
+kind = "money-dollars"
+page = 3
+rect = [396.10, 410.12, 452.50, 422.08]
+pii = false
+
+[[fields]]
+id = "sc.sc1040.l27"
+field = "sc.sc1040.l27"
+kind = "money-dollars"
+page = 3
+rect = [396.10, 374.23, 452.50, 386.20]
+pii = false
+
+[[fields]]
+id = "sc.sc1040.l14"
+field = "sc.sc1040.l14"
+kind = "money-dollars"
+page = 3
+rect = [487.56, 663.68, 559.00, 675.64]
+pii = false
+
+[[fields]]
+id = "sc.sc1040.l15"
+field = "sc.sc1040.l15"
+kind = "money-dollars"
+page = 3
+rect = [487.56, 651.72, 559.00, 663.68]
+pii = false
+
+[[fields]]
+id = "sc.sc1040.l23"
+field = "sc.sc1040.l23"
+kind = "money-dollars"
+page = 3
+rect = [487.56, 482.80, 559.00, 494.76]
+pii = false
+
+[[fields]]
+id = "sc.sc1040.l24"
+field = "sc.sc1040.l24"
+kind = "money-dollars"
+page = 3
+rect = [487.56, 434.91, 559.00, 446.88]
+pii = false
+
+[[fields]]
+id = "sc.sc1040.l25"
+field = "sc.sc1040.l25"
+kind = "money-dollars"
+page = 3
+rect = [487.56, 434.91, 559.00, 446.88]
+pii = false
+
+[[fields]]
+id = "sc.sc1040.l29"
+field = "sc.sc1040.l29"
+kind = "money-dollars"
+page = 3
+rect = [487.56, 350.31, 559.00, 362.27]
+pii = false
+
+[[fields]]
+id = "sc.sc1040.l30"
+field = "sc.sc1040.l30"
+kind = "money-dollars"
+page = 3
+rect = [487.56, 314.43, 559.00, 326.39]
+pii = false
+
+[[fields]]
+id = "sc.sc1040.l31"
+field = "sc.sc1040.l31"
+kind = "money-dollars"
+page = 3
+rect = [487.56, 314.43, 559.00, 326.39]
+pii = false
+
+[[fields]]
+id = "sc.sc1040.l34"
+field = "sc.sc1040.l34"
+kind = "money-dollars"
+page = 3
+rect = [487.56, 266.58, 559.00, 278.54]
+pii = false

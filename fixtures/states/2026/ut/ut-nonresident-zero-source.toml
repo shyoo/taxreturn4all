@@ -1,0 +1,31 @@
+[meta]
+id = "ut-nonresident-zero-source"
+tax_year = 2026
+jurisdictions = ["us", "ut"]
+provenance = "synthetic"
+source = "ut-stc.tc40.2026; ut-stc.tc40inst.2026; research/specs/2026/ut/phase2.md"
+notes = "Phase 2 Worked Example 1: Single Utah nonresident with $100,000 TX W-2 and zero Utah-source income. TC-40_B L38a = $0, L38b = $100,000 -> L39 = 0.0000 -> TC-40 L22 = $0, total tax = $0."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1988-03-14"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ut.residency" = "nonresident"
+"ut.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "100000.00", "15" = "TX", "16" = "100000.00", "17" = "0.00" }
+
+[expected]
+"ut.tc40b.l38a" = "0"
+"ut.tc40b.l38b" = "100000"
+"ut.tc40b.l40" = "4450"
+"ut.tc40b.l41" = "0"
+"ut.tc40.l22" = "0"
+"ut.summary.agi" = "100000"
+"ut.summary.total_tax" = "0"
+"ut.summary.refund_or_owed" = "0"

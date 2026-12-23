@@ -1,0 +1,49 @@
+# Michigan parameters for tax year 2025 (returns filed in 2026).
+#
+# Every group carries `source`: citations into documents registered in
+# research/sources/mi-2025.toml (cache them with `cargo xtask fetch-sources`).
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("4.25" = 4.25%).
+
+[regime]
+source = "mi-treasury.mi1040.2025 p.1; mi-treasury.mi1040-book.2025 p.2 & p.4; mi-leg.mcl206-51.2025"
+regime = "flat_tax"
+primary_form = "MI-1040"
+filing_due_date = "2026-04-15"
+
+[flat_tax]
+source = "mi-treasury.mi1040.2025 p.1, Line 17; mi-treasury.mi1040-book.2025 p.2 & p.10, Line 17; mi-leg.mcl206-51.2025 (MCL 206.51(1)(b)-(c))"
+rate = "4.25"
+
+[exemptions]
+source = "mi-treasury.mi1040.2025 p.1, Lines 9a-9e; mi-treasury.mi1040-book.2025 p.10, Lines 9a-9e; mi-leg.mcl206-30.2025 (MCL 206.30(2)-(4))"
+personal = "5800"
+special_disability = "3400"
+disabled_veteran = "500"
+stillbirth = "5800"
+dependent_filer = "1500"
+
+[retirement]
+source = "mi-treasury.f4884.2025 p.2, Lines 9, 17-19; mi-treasury.f4884-instr.2025 pp.18-25; mi-treasury.schedule1.2025 p.2, Lines 25-28; mi-leg.mcl206-30.2025 (MCL 206.30(9)(c))"
+phase_in_rate_2025 = "75"
+section_a_max_single = "65897"
+section_a_max_mfj = "131794"
+section_b_base_single = "20000"
+section_b_base_mfj = "40000"
+section_c_ssa_exempt_per_person = "15000"
+section_d_max_single = "49423"
+section_d_max_mfj = "98846"
+tier2_tier3_std_ded_single = "20000"
+tier2_tier3_std_ded_mfj = "40000"
+ssa_exempt_addon_one = "15000"
+ssa_exempt_addon_both = "30000"
+senior_investment_max_single = "14688"
+senior_investment_max_mfj = "29376"
+
+[subtractions]
+source = "mi-treasury.schedule1.2025 p.1, Lines 10 & 14; mi-treasury.schedule1-instr.2025 p.14, Lines 10 & 14"
+social_security_exempt_rate = "100"
+us_gov_obligations_exempt_rate = "100"
+
+[credits]
+source = "mi-treasury.mi1040.2025 p.2, Line 28; mi-treasury.mi1040-book.2025 p.11, Line 28"
+eitc_rate = "30"

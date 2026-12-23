@@ -1,0 +1,46 @@
+[meta]
+id = "federal-f2441-expenses"
+tax_year = 2025
+jurisdictions = ["us"]
+provenance = "synthetic"
+source = "Form 2441 (2025) pp.1-2; i2441 (2025) pp.1-6; Pub 503 (2025) pp.8-15"
+notes = "MFJ with 2 qualifying children. Wages: taxpayer 60,000, spouse 50,000 (total 110,000). Dependent care expenses paid 8,000, capped at 6,000 statutory limit for 2+ QPs (line 27 & line 3 = 6,000). AGI 110,000 gives 20% credit rate (line 8 = 0.20). Tentative credit line 9a = 6,000 * 20% = 1,200. Tax liability before credits: 110,000 - 31,500 = 78,500 taxable income; tax table = 8,946. Nonrefundable credit line 11 = 1,200 -> Schedule 3 line 2 = 1,200 -> Form 1040 line 20 = 1,200 -> line 24 = 7,746."
+
+[facts]
+"us.dcare.qualifying_persons_confirmed" = true
+"us.dcare.providers_eligible_confirmed" = true
+"us.dcare.work_related_confirmed" = true
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1980-06-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.dob" = "1982-07-01"
+"us.spouse.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.actc.opt_out" = true
+"us.dcare.qualifying_persons_count" = 2
+"us.dcare.expenses_paid_2025" = "8000.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "60000.00" }
+
+[[documents]]
+kind = "w2"
+owner = "spouse"
+boxes = { "1" = "50000.00" }
+
+[expected]
+"us.f1040.l1z" = "110000"
+"us.f1040.l11a" = "110000"
+"us.f1040.l12e" = "31500"
+"us.f1040.l15" = "78500"
+"us.f2441.l3" = "6000"
+"us.f2441.l4" = "60000"
+"us.f2441.l5" = "50000"
+"us.f2441.l6" = "6000"
+"us.f2441.l9a" = "1200"
+"us.f2441.l11" = "1200"
+"us.sch3.l2" = "1200"
+"us.f1040.l20" = "1200"

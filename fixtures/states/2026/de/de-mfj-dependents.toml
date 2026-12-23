@@ -1,0 +1,57 @@
+[meta]
+id = "de-mfj-dependents"
+tax_year = 2026
+jurisdictions = ["us", "de"]
+provenance = "synthetic"
+source = "dedor.pitest_inst.2026; deleg.title30_c11_sc01.2026; deleg.title30_c11_sc02.2026; research/specs/2026/de/resident.md"
+notes = "Spec Example 2: MFJ, W-2 $120,000 ($5,500 DE wh), 2 dependents. Standard deduction = $6,500 -> taxable = $113,500; Tax = $2,943.50 + 53,500 * 6.6% = $6,474.50 -> $6,475; Personal credits = 4 * $110 = $440; Net tax = $6,035; Balance due = $535."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1988-04-12"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.dob" = "1990-09-20"
+"us.spouse.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.person.0.relationship" = "daughter"
+"us.person.0.dob" = "2016-03-10"
+"us.person.0.citizenship" = "us_citizen"
+"us.person.0.ssn_valid_for_employment" = true
+"us.person.0.has_valid_tin" = true
+"us.person.0.months_lived_with_taxpayer" = 12
+"us.person.0.gross_income" = "0.00"
+"us.person.0.taxpayer_provided_over_half_support" = true
+"us.person.1.relationship" = "son"
+"us.person.1.dob" = "2019-06-20"
+"us.person.1.citizenship" = "us_citizen"
+"us.person.1.ssn_valid_for_employment" = true
+"us.person.1.has_valid_tin" = true
+"us.person.1.months_lived_with_taxpayer" = 12
+"us.person.1.gross_income" = "0.00"
+"us.person.1.taxpayer_provided_over_half_support" = true
+"de.residency" = "full_year_resident"
+"de.combined_separate_elected" = false
+"de.other_state_credit_claimed" = false
+"de.local_tax_applicable" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "80000.00", "15" = "DE", "16" = "80000.00", "17" = "3500.00" }
+
+[[documents]]
+kind = "w2"
+owner = "spouse"
+boxes = { "1" = "40000.00", "15" = "DE", "16" = "40000.00", "17" = "2000.00" }
+
+[expected]
+"de.pitres.l1" = "120000"
+"de.pitres.l12" = "120000"
+"de.pitres.l20" = "6500"
+"de.pitres.l23" = "113500"
+"de.pitres.l24" = "6475"
+"de.pitres.l27a" = "440"
+"de.pitres.l33" = "6035"
+"de.pitres.l35" = "5500"
+"de.pitres.l41" = "535"

@@ -1,0 +1,954 @@
+form = "it203b"
+jurisdiction = "ny"
+year = 2025
+source = "nys.blank.it203b.2025"
+pdf = "research/cache/nys.blank.it203b.2025.pdf"
+sequence = "234"
+complete = false
+
+[[fields]]
+id = "id.taxpayer.name"
+field = "name(s)"
+kind = "text"
+page = 1
+rect = [36.0, 684.0, 258.0, 696.0]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.occupation"
+field = "occupation"
+kind = "text"
+page = 1
+rect = [258.0, 684.0, 432.0, 696.0]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "your ssn"
+kind = "ssn"
+page = 1
+rect = [432.0, 684.0, 576.0, 696.0]
+pii = true
+
+[[fields]]
+id = "ny.it203b.sch_a.1.l1a"
+field = "aA"
+kind = "text"
+page = 1
+rect = [540.0, 551.0, 576.0, 563.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_a.1.l1b"
+field = "bA"
+kind = "text"
+page = 1
+rect = [485.997, 539.0, 521.997, 551.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_a.1.l1c"
+field = "cA"
+kind = "text"
+page = 1
+rect = [485.997, 527.0, 521.997, 539.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_a.1.l1d"
+field = "DA"
+kind = "text"
+page = 1
+rect = [485.997, 515.0, 521.997, 527.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_a.1.l1e"
+field = "eA"
+kind = "text"
+page = 1
+rect = [485.997, 503.0, 521.997, 515.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_a.1.l1f"
+field = "fA"
+kind = "text"
+page = 1
+rect = [485.997, 491.0, 521.997, 503.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_a.1.l1g"
+field = "gA"
+kind = "text"
+page = 1
+rect = [540.0, 479.0, 576.0, 491.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_a.1.l1h"
+field = "hA"
+kind = "text"
+page = 1
+rect = [540.0, 467.0, 576.0, 479.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_a.1.l1i"
+field = "iA"
+kind = "text"
+page = 1
+rect = [485.997, 455.0, 521.997, 467.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_a.1.l1j"
+field = "jA"
+kind = "text"
+page = 1
+rect = [485.997, 443.0, 521.997, 455.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_a.1.l1k"
+field = "kA"
+kind = "text"
+page = 1
+rect = [540.0, 431.0, 576.0, 443.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_a.1.l1l"
+field = "lA"
+kind = "text"
+page = 1
+rect = [540.0, 419.0, 576.0, 431.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_a.1.l1m"
+field = "mA"
+kind = "text"
+page = 1
+rect = [540.0, 407.0, 576.0, 419.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_a.1.l1n"
+field = "1n2A"
+kind = "text"
+page = 1
+rect = [510.0, 383.0, 576.0, 395.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_a.1.l1o"
+field = "o dollarsA"
+kind = "money-dollars"
+page = 1
+rect = [450.0, 359.0, 564.0, 371.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_a.1.l1p"
+field = "p dollarsA"
+kind = "money-dollars"
+page = 1
+rect = [450.0, 335.0, 564.0, 347.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_b.l0.quarters_maintained"
+field = "quarters maintained"
+kind = "checkbox"
+on_value = "Yes"
+page = 1
+rect = [561.0, 276.0, 576.0, 291.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_b.l0.addr1.street"
+field = "Col A1 - address"
+kind = "text"
+page = 1
+rect = [36.0, 204.0, 264.0, 216.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_b.l0.addr1.city"
+field = "Col B1 - City"
+kind = "text"
+page = 1
+rect = [264.0, 204.0, 456.0, 216.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_b.l0.addr1.zip"
+field = "ZIP1"
+kind = "text"
+page = 1
+rect = [480.0, 204.0, 555.0, 216.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_b.l0.addr1.maintained"
+field = "Col E1 - box.0"
+kind = "checkbox"
+on_value = "Yes"
+page = 1
+rect = [561.0, 204.0, 576.0, 219.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_b.l0.addr2.street"
+field = "Col A2 - address"
+kind = "text"
+page = 1
+rect = [36.0, 180.0, 264.0, 192.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_b.l0.addr2.city"
+field = "Col B2 - City"
+kind = "text"
+page = 1
+rect = [264.0, 180.0, 456.0, 192.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_b.l0.addr2.zip"
+field = "ZIP2"
+kind = "text"
+page = 1
+rect = [480.0, 180.0, 555.0, 192.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_b.l0.addr2.maintained"
+field = "Col E2 - box"
+kind = "checkbox"
+on_value = "Yes"
+page = 1
+rect = [561.0, 180.0, 576.0, 195.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_b.l0.addr3.street"
+field = "Col A3 - address"
+kind = "text"
+page = 1
+rect = [36.0, 156.0, 264.0, 168.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_b.l0.addr3.city"
+field = "Col B3 - City"
+kind = "text"
+page = 1
+rect = [264.0, 156.0, 456.0, 168.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_b.l0.addr3.zip"
+field = "ZIP3"
+kind = "text"
+page = 1
+rect = [480.0, 156.0, 555.0, 168.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_b.l0.addr3.maintained"
+field = "Col E3 - box"
+kind = "checkbox"
+on_value = "Yes"
+page = 1
+rect = [561.0, 156.0, 576.0, 171.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_b.l0.addr4.street"
+field = "Col A4 - address"
+kind = "text"
+page = 1
+rect = [36.0, 132.0, 264.0, 144.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_b.l0.addr4.city"
+field = "Col B4 - City"
+kind = "text"
+page = 1
+rect = [264.0, 132.0, 456.0, 144.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_b.l0.addr4.zip"
+field = "ZIP4"
+kind = "text"
+page = 1
+rect = [480.0, 132.0, 555.0, 144.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_b.l0.addr4.maintained"
+field = "Col E4 - box"
+kind = "checkbox"
+on_value = "Yes"
+page = 1
+rect = [561.0, 132.0, 576.0, 147.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_b.l0.days"
+field = "days"
+kind = "text"
+page = 1
+rect = [317.285, 108.024, 362.285, 120.024]
+pii = false
+
+[[fields]]
+id = "id.taxpayer.ssn.page2"
+field = "your ssn"
+kind = "ssn"
+page = 2
+rect = [163.0, 735.0, 299.0, 747.0]
+pii = true
+
+[[fields]]
+id = "ny.it203b.sch_c.l1.yes"
+field = "Check line 1"
+kind = "checkbox"
+on_value = "Yes"
+page = 2
+rect = [518.75, 684.5, 533.25, 699.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_c.l1.no"
+field = "Check line 1"
+kind = "checkbox"
+on_value = "No"
+page = 2
+rect = [561.25, 684.5, 575.75, 699.0]
+pii = false
+
+[[fields]]
+id = "id.student.1.name.first"
+field = "S1_first_name"
+kind = "text"
+page = 2
+rect = [66.5, 612.0, 175.0, 624.0]
+pii = true
+
+[[fields]]
+id = "id.student.1.name.middle"
+field = "S1_MI"
+kind = "text"
+page = 2
+rect = [174.5, 612.0, 192.5, 624.0]
+pii = true
+
+[[fields]]
+id = "id.student.1.name.last"
+field = "S1_last_name"
+kind = "text"
+page = 2
+rect = [192.5, 612.0, 403.0, 624.0]
+pii = true
+
+[[fields]]
+id = "id.student.1.name.suffix"
+field = "S1_suffix"
+kind = "text"
+page = 2
+rect = [402.5, 612.0, 426.0, 624.0]
+pii = true
+
+[[fields]]
+id = "id.student.1.ssn"
+field = "S1_SSN"
+kind = "ssn"
+page = 2
+rect = [426.0, 612.0, 510.0, 624.0]
+pii = true
+
+[[fields]]
+id = "id.student.1.dob"
+field = "S1_DOB"
+kind = "date"
+page = 2
+rect = [510.0, 612.0, 575.0, 624.0]
+pii = true
+
+[[fields]]
+id = "ny.it203b.sch_c.s1.l1d.yes"
+field = "S1_dependent"
+kind = "checkbox"
+on_value = "Yes"
+page = 2
+rect = [438.0, 591.0, 450.0, 603.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_c.s1.l1d.no"
+field = "S1_dependent"
+kind = "checkbox"
+on_value = "No"
+page = 2
+rect = [480.0, 591.0, 492.0, 603.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_c.s1.l1e.ein"
+field = "S1_EIN"
+kind = "text"
+page = 2
+rect = [54.0, 558.0, 197.5, 570.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_c.s1.l1f.college"
+field = "S1_Uni name"
+kind = "text"
+page = 2
+rect = [222.0, 558.0, 569.5, 570.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_c.s1.l1g.yes"
+field = "S1_undergrad"
+kind = "checkbox"
+on_value = "Yes"
+page = 2
+rect = [438.0, 540.0, 450.0, 552.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_c.s1.l1g.no"
+field = "S1_undergrad"
+kind = "checkbox"
+on_value = "No"
+page = 2
+rect = [480.0, 540.0, 492.0, 552.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_c.s1.l1h.expenses"
+field = "S1_expenses"
+kind = "money-dollars"
+page = 2
+rect = [198.0, 516.0, 305.0, 528.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_c.s1.l1i.eligible"
+field = "S1_lesser"
+kind = "money-dollars"
+page = 2
+rect = [450.0, 516.0, 557.0, 528.0]
+pii = false
+
+[[fields]]
+id = "id.student.2.name.first"
+field = "S2_first_name"
+kind = "text"
+page = 2
+rect = [66.5, 480.0, 175.0, 492.0]
+pii = true
+
+[[fields]]
+id = "id.student.2.name.middle"
+field = "S2_MI"
+kind = "text"
+page = 2
+rect = [174.5, 480.0, 192.5, 492.0]
+pii = true
+
+[[fields]]
+id = "id.student.2.name.last"
+field = "S2_last_name"
+kind = "text"
+page = 2
+rect = [192.5, 480.0, 403.0, 492.0]
+pii = true
+
+[[fields]]
+id = "id.student.2.name.suffix"
+field = "S2_suffix"
+kind = "text"
+page = 2
+rect = [402.911, 480.0, 426.411, 492.0]
+pii = true
+
+[[fields]]
+id = "id.student.2.ssn"
+field = "S2_SSN"
+kind = "ssn"
+page = 2
+rect = [426.0, 480.0, 510.0, 492.0]
+pii = true
+
+[[fields]]
+id = "id.student.2.dob"
+field = "S2_DOB"
+kind = "date"
+page = 2
+rect = [510.0, 480.0, 575.0, 492.0]
+pii = true
+
+[[fields]]
+id = "ny.it203b.sch_c.s2.l1d.yes"
+field = "S2_dependent"
+kind = "checkbox"
+on_value = "Yes"
+page = 2
+rect = [438.0, 458.5, 450.0, 470.5]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_c.s2.l1d.no"
+field = "S2_dependent"
+kind = "checkbox"
+on_value = "No"
+page = 2
+rect = [480.0, 458.5, 492.0, 470.5]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_c.s2.l1e.ein"
+field = "S2_EIN"
+kind = "text"
+page = 2
+rect = [54.0, 426.0, 197.5, 438.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_c.s2.l1f.college"
+field = "S2_Uni name"
+kind = "text"
+page = 2
+rect = [222.0, 426.0, 569.5, 438.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_c.s2.l1g.yes"
+field = "S2_undergrad"
+kind = "checkbox"
+on_value = "Yes"
+page = 2
+rect = [438.0, 409.453, 450.0, 422.5]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_c.s2.l1g.no"
+field = "S2_undergrad"
+kind = "checkbox"
+on_value = "No"
+page = 2
+rect = [480.0, 410.5, 492.0, 422.5]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_c.s2.l1h.expenses"
+field = "S2_expenses"
+kind = "money-dollars"
+page = 2
+rect = [198.0, 385.0, 305.0, 397.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_c.s2.l1i.eligible"
+field = "S2_lesser"
+kind = "money-dollars"
+page = 2
+rect = [450.0, 385.0, 557.0, 397.0]
+pii = false
+
+[[fields]]
+id = "id.student.3.name.first"
+field = "S3_first_name"
+kind = "text"
+page = 2
+rect = [66.5, 348.0, 175.0, 360.0]
+pii = true
+
+[[fields]]
+id = "id.student.3.name.middle"
+field = "S3_MI"
+kind = "text"
+page = 2
+rect = [174.5, 348.0, 192.5, 360.0]
+pii = true
+
+[[fields]]
+id = "id.student.3.name.last"
+field = "S3_last_name"
+kind = "text"
+page = 2
+rect = [192.5, 348.0, 403.0, 360.0]
+pii = true
+
+[[fields]]
+id = "id.student.3.name.suffix"
+field = "S3_suffix"
+kind = "text"
+page = 2
+rect = [402.911, 348.0, 426.411, 360.0]
+pii = true
+
+[[fields]]
+id = "id.student.3.ssn"
+field = "S3_SSN"
+kind = "ssn"
+page = 2
+rect = [426.0, 348.0, 510.0, 360.0]
+pii = true
+
+[[fields]]
+id = "id.student.3.dob"
+field = "S3_DOB"
+kind = "date"
+page = 2
+rect = [510.0, 348.0, 575.0, 360.0]
+pii = true
+
+[[fields]]
+id = "ny.it203b.sch_c.s3.l1d.yes"
+field = "S3_dependent"
+kind = "checkbox"
+on_value = "Yes"
+page = 2
+rect = [438.0, 326.0, 450.0, 338.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_c.s3.l1d.no"
+field = "S3_dependent"
+kind = "checkbox"
+on_value = "No"
+page = 2
+rect = [480.0, 326.0, 492.0, 338.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_c.s3.l1e.ein"
+field = "S3_EIN"
+kind = "text"
+page = 2
+rect = [54.0, 294.0, 197.5, 306.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_c.s3.l1f.college"
+field = "S3_Uni name"
+kind = "text"
+page = 2
+rect = [222.0, 294.0, 569.5, 306.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_c.s3.l1g.yes"
+field = "S3_undergrad"
+kind = "checkbox"
+on_value = "Yes"
+page = 2
+rect = [438.0, 278.0, 450.0, 290.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_c.s3.l1g.no"
+field = "S3_undergrad"
+kind = "checkbox"
+on_value = "No"
+page = 2
+rect = [480.0, 278.0, 492.0, 289.476]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_c.s3.l1h.expenses"
+field = "S3_expenses"
+kind = "money-dollars"
+page = 2
+rect = [198.0, 252.0, 305.0, 264.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_c.s3.l1i.eligible"
+field = "S3_lesser"
+kind = "money-dollars"
+page = 2
+rect = [450.0, 252.0, 557.0, 264.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_c.l2"
+field = "Line2_amount"
+kind = "money-dollars"
+page = 2
+rect = [486.0, 204.0, 564.0, 216.0]
+pii = false
+
+[[fields]]
+id = "id.taxpayer.ssn.page3"
+field = "your ssn"
+kind = "ssn"
+page = 3
+rect = [315.0, 735.0, 451.0, 747.0]
+pii = true
+
+[[fields]]
+id = "ny.it203b.sch_a.2.l2a"
+field = "2a"
+kind = "text"
+page = 3
+rect = [540.0, 684.0, 576.0, 696.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_a.2.l2b"
+field = "2b"
+kind = "text"
+page = 3
+rect = [486.0, 672.0, 522.0, 684.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_a.2.l2c"
+field = "2c"
+kind = "text"
+page = 3
+rect = [486.0, 660.0, 522.0, 672.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_a.2.l2d"
+field = "2d"
+kind = "text"
+page = 3
+rect = [486.0, 648.0, 522.0, 660.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_a.2.l2e"
+field = "2e"
+kind = "text"
+page = 3
+rect = [486.0, 636.0, 522.0, 648.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_a.2.l2f"
+field = "2f"
+kind = "text"
+page = 3
+rect = [486.0, 624.0, 522.0, 636.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_a.2.l2g"
+field = "2g"
+kind = "text"
+page = 3
+rect = [540.0, 612.0, 576.0, 624.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_a.2.l2h"
+field = "2h"
+kind = "text"
+page = 3
+rect = [540.0, 600.0, 576.0, 612.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_a.2.l2i"
+field = "2i"
+kind = "text"
+page = 3
+rect = [486.0, 588.0, 522.0, 600.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_a.2.l2j"
+field = "2j"
+kind = "text"
+page = 3
+rect = [486.0, 576.0, 522.0, 588.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_a.2.l2k"
+field = "2k"
+kind = "text"
+page = 3
+rect = [540.0, 564.0, 576.0, 576.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_a.2.l2l"
+field = "2l"
+kind = "text"
+page = 3
+rect = [540.0, 552.0, 576.0, 564.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_a.2.l2m"
+field = "2m"
+kind = "text"
+page = 3
+rect = [540.0, 540.0, 576.0, 552.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_a.2.l2n"
+field = "2m2"
+kind = "text"
+page = 3
+rect = [510.0, 516.0, 576.0, 528.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_a.2.l2o"
+field = "2n dollars"
+kind = "money-dollars"
+page = 3
+rect = [450.0, 492.0, 564.0, 504.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_a.2.l2p"
+field = "2o dollars"
+kind = "money-dollars"
+page = 3
+rect = [450.0, 468.0, 564.0, 480.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_a.3.l3a"
+field = "3a"
+kind = "text"
+page = 3
+rect = [540.0, 396.0, 576.0, 408.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_a.3.l3b"
+field = "3b"
+kind = "text"
+page = 3
+rect = [486.0, 384.0, 522.0, 396.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_a.3.l3c"
+field = "3c"
+kind = "text"
+page = 3
+rect = [486.0, 372.0, 522.0, 384.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_a.3.l3d"
+field = "3d"
+kind = "text"
+page = 3
+rect = [486.0, 360.0, 522.0, 372.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_a.3.l3e"
+field = "3e"
+kind = "text"
+page = 3
+rect = [486.0, 348.0, 522.0, 360.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_a.3.l3f"
+field = "3f"
+kind = "text"
+page = 3
+rect = [486.0, 336.0, 522.0, 348.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_a.3.l3g"
+field = "3g"
+kind = "text"
+page = 3
+rect = [540.0, 324.0, 576.0, 336.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_a.3.l3h"
+field = "3h"
+kind = "text"
+page = 3
+rect = [540.0, 312.0, 576.0, 324.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_a.3.l3i"
+field = "3i"
+kind = "text"
+page = 3
+rect = [486.0, 300.0, 522.0, 312.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_a.3.l3j"
+field = "3j"
+kind = "text"
+page = 3
+rect = [486.0, 288.0, 522.0, 300.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_a.3.l3k"
+field = "3k"
+kind = "text"
+page = 3
+rect = [540.0, 276.0, 576.0, 288.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_a.3.l3l"
+field = "3l"
+kind = "text"
+page = 3
+rect = [540.0, 264.0, 576.0, 276.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_a.3.l3m"
+field = "3m"
+kind = "text"
+page = 3
+rect = [540.0, 252.0, 576.0, 264.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_a.3.l3n"
+field = "3m2"
+kind = "text"
+page = 3
+rect = [510.0, 228.0, 576.0, 240.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_a.3.l3o"
+field = "3n dollars"
+kind = "money-dollars"
+page = 3
+rect = [450.0, 204.0, 564.0, 216.0]
+pii = false
+
+[[fields]]
+id = "ny.it203b.sch_a.3.l3p"
+field = "3o dollars"
+kind = "money-dollars"
+page = 3
+rect = [450.0, 180.0, 564.0, 192.0]
+pii = false

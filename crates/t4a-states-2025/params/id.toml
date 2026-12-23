@@ -1,0 +1,106 @@
+# Idaho parameters for tax year 2025 (returns filed in 2026).
+#
+# Every group carries `source` citing documents registered in
+# `research/sources/id-2025.toml` (cache them with `cargo xtask fetch-sources`).
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("5.3" = 5.3%).
+# Filing-status keys: single | mfj | mfs | hoh | qss.
+
+[tax]
+source = "idstc.i40.2025 p.2 What's New for 2025, p.9 Form 40 Line 20 Tax Worksheet"
+note = "Flat rate of 5.3% applies to Idaho taxable income (Form 40 Line 19) above the filing-status zero-bracket threshold."
+rate = "5.3"
+zero_bracket_threshold = { single = "4811", mfs = "4811", mfj = "9622", hoh = "9622", qss = "9622" }
+
+[flat_tax]
+source = "idstc.i40.2025 p.2 What's New for 2025, p.9 Form 40 Line 20 Tax Worksheet"
+note = "Z3 flat-tax verification schedule: 5.3% rate above the filing-status zero-bracket threshold."
+rate = "5.3"
+over = { single = "4811", mfs = "4811", mfj = "9622", hoh = "9622", qss = "9622" }
+
+[standard_deduction]
+source = "idstc.f40.2025 p.2 Standard Deduction for Most People; idstc.i40.2025 pp.8-9 Form 40 Lines 12-16 and Standard Deduction Worksheet"
+note = "Idaho conforms to the IRC as of Jan 1, 2026 (i40 p.2), matching TY2025 federal standard deduction amounts."
+basic = { single = "15750", mfj = "31500", mfs = "15750", hoh = "23625", qss = "31500" }
+additional_unmarried = "2000"
+additional_married = "1600"
+aged_born_before = "1961-01-02"
+dependent_min = "1350"
+dependent_earned_threshold = "900"
+dependent_earned_add = "450"
+
+[itemized_deduction]
+source = "idstc.i40.2025 p.8 Form 40 Lines 13-15 Itemized Deductions"
+note = "Trigger on federal Schedule A Line 5d to determine state/local income or sales tax addback."
+salt_cap_trigger = { single = "40000", mfj = "40000", mfs = "20000", hoh = "40000", qss = "40000" }
+
+[child_tax_credit]
+source = "idstc.i40.2025 pp.9-10 Form 40 Line 24 Idaho Child Tax Credit Worksheet"
+note = "Nonrefundable credit of $205 per qualifying child age 16 or under as of December 31, 2025."
+per_child = "205"
+max_age_dec31 = 16
+
+[permanent_building_fund]
+source = "idstc.f40.2025 p.2 Line 31; idstc.i40.2025 p.10 Form 40 Line 31"
+note = "Flat $10 tax for required filers unless blind or receiving Idaho public assistance at year-end."
+tax = "10"
+
+[filing_requirements]
+source = "idstc.i40.2025 pp.4-5 Idaho Resident Filing Requirements"
+note = "Gross income thresholds for full-year Idaho residents."
+single_under_65 = "15750"
+single_65_plus = "17750"
+hoh_under_65 = "23625"
+hoh_65_plus = "25625"
+mfj_under_65 = "31500"
+mfj_one_65_plus = "33100"
+mfj_both_65_plus = "34700"
+qss_under_65 = "31500"
+qss_65_plus = "33100"
+mfs = "5"
+
+[food_tax_credit]
+source = "idstc.i40.2025 p.2 What's New, pp.11-12 Form 40 Line 43 Food Tax Credit Worksheet"
+note = "Refundable credit of $155 per qualifying full-year resident ($12.92 per qualified month), or actual Idaho food sales tax receipts up to $250 per person."
+per_person = "155"
+per_month = "12.92"
+receipts_max_per_person = "250"
+
+[home_for_aged_or_disabled]
+source = "idstc.i40.2025 p.12 Form 40 Line 44; idstc.f39r.2025 Part B Line 15 and Part E, Instructions pp.33-34, 39"
+note = "Taxpayer may claim either the $100/person credit (up to $300) or the $1,000/person deduction (up to 3), not both."
+credit_per_person = "100"
+credit_max = "300"
+credit_per_month = "8.33"
+deduction_per_person = "1000"
+deduction_max_count = 3
+deduction_per_month = "83.33"
+
+[retirement_deduction]
+source = "idstc.f39r.2025 Part B Line 8a; idstc.i40.2025 p.31 Form 39R Instructions"
+note = "Qualifying retired service members, pre-1984 CSRS/FSRDS, Idaho Firefighters FRF, and qualifying Idaho city police plans only; reduced by gross SS and RRB benefits."
+max_single = "48216"
+max_mfj = "72324"
+
+[savings_accounts]
+source = "idstc.f39r.2025 Part B Lines 13, 14, 22; idstc.i40.2025 pp.33, 36"
+msa_limit_single = "10000"
+msa_limit_mfj = "20000"
+college_529_limit_single = "6000"
+college_529_limit_mfj = "12000"
+first_time_home_limit_single = "15000"
+first_time_home_limit_mfj = "30000"
+
+[use_tax]
+source = "idstc.i40.2025 p.10 Form 40 Line 28 Sales/Use Tax Due"
+rate = "6"
+
+[capital_gains_deduction]
+source = "idstc.f39r.2025 Part B Line 10; idstc.i40.2025 p.32; idstc.cg.2025 p.1"
+note = "60% deduction applies only to qualifying Idaho real/tangible/livestock/timber/partnership property, not stocks or intangibles."
+rate = "60"
+
+[payment_thresholds]
+source = "idstc.i40.2025 p.13 Form 40 Lines 54 and 56"
+note = "Payments of less than $1 are not required; refunds of less than $1 are not issued."
+min_payment = "1"
+min_refund = "1"

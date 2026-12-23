@@ -1,0 +1,13 @@
+# Florida parameters for tax year 2026 (returns filed in 2027).
+#
+# Citations refer to documents registered in research/sources/fl-2026.toml.
+
+state_code = "fl"
+display_name = "Florida"
+tax_year = 2026
+tax_regime = "no_income_tax"
+individual_income_tax = false
+source = "Fla. Const. art. VII, § 5(a); Florida DOR GT-800025 (R. 08/25) p. 3"
+source_ids = ["fl-dor.gt800025.2026", "fl-leg.const-art7-s5.2026"]
+primary_form = ""
+note = "Florida constitutionally prohibits a personal income tax on natural persons under Fla. Const. art. VII, s. 5(a) and GT-800025 (R. 08/25) p. 3."

@@ -1,0 +1,239 @@
+form = "schs"
+jurisdiction = "dc"
+year = 2025
+source = "dc-otr.schs_fillable.2025"
+pdf = "research/cache/dc-otr.schs_fillable.2025.pdf"
+sequence = "2"
+complete = false
+
+# ---------------------------------------------------------------------------
+# Page 1 — Header & Dependents
+# ---------------------------------------------------------------------------
+
+[[fields]]
+id = "id.taxpayer.name.last"
+field = "LAST NAME"
+kind = "text"
+page = 1
+rect = [114.932, 666.904, 285.479, 688.226]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "SSN"
+kind = "ssn"
+page = 1
+rect = [397.459, 666.489, 566.179, 687.963]
+pii = true
+
+[[fields]]
+id = "id.dependent.0.name.first"
+field = "FIRST NAME #1"
+kind = "text"
+page = 1
+rect = [49.9383, 608.351, 275.219, 627.724]
+pii = true
+
+[[fields]]
+id = "id.dependent.0.name.middle"
+field = "M.I #1"
+kind = "text"
+page = 1
+rect = [282.981, 608.51, 298.766, 627.555]
+pii = true
+
+[[fields]]
+id = "id.dependent.0.name.last"
+field = "LAST NAME #1"
+kind = "text"
+page = 1
+rect = [305.798, 608.183, 565.964, 627.555]
+pii = true
+
+[[fields]]
+id = "id.dependent.0.ssn"
+field = "SSN #1"
+kind = "ssn"
+page = 1
+rect = [48.8531, 580.287, 193.607, 597.976]
+pii = true
+
+[[fields]]
+id = "id.dependent.0.relationship"
+field = "RELATIONSHIP #1"
+kind = "text"
+page = 1
+rect = [206.126, 579.351, 402.003, 597.351]
+pii = true
+
+[[fields]]
+id = "id.dependent.0.dob"
+field = "DOB #1"
+kind = "date"
+page = 1
+rect = [417.196, 579.481, 536.724, 597.481]
+pii = true
+
+[[fields]]
+id = "id.dependent.1.name.first"
+field = "FIRST NAME #2"
+kind = "text"
+page = 1
+rect = [49.9383, 545.351, 275.219, 564.724]
+pii = true
+
+[[fields]]
+id = "id.dependent.1.name.middle"
+field = "M.I #2"
+kind = "text"
+page = 1
+rect = [282.981, 546.492, 298.766, 564.555]
+pii = true
+
+[[fields]]
+id = "id.dependent.1.name.last"
+field = "LAST NAME #2"
+kind = "text"
+page = 1
+rect = [305.798, 545.183, 565.964, 564.555]
+pii = true
+
+[[fields]]
+id = "id.dependent.1.ssn"
+field = "SSN #2"
+kind = "ssn"
+page = 1
+rect = [48.4651, 517.627, 193.219, 535.317]
+pii = true
+
+[[fields]]
+id = "id.dependent.1.relationship"
+field = "RELATIONSHIP #2"
+kind = "text"
+page = 1
+rect = [206.55, 517.351, 401.652, 535.351]
+pii = true
+
+[[fields]]
+id = "id.dependent.1.dob"
+field = "DOB #2"
+kind = "date"
+page = 1
+rect = [417.196, 516.481, 536.724, 534.481]
+pii = true
+
+[[fields]]
+id = "id.dependent.2.name.first"
+field = "FIRST NAME #3"
+kind = "text"
+page = 1
+rect = [49.8686, 482.465, 274.821, 501.511]
+pii = true
+
+[[fields]]
+id = "id.dependent.2.name.middle"
+field = "M.I #3"
+kind = "text"
+page = 1
+rect = [282.912, 482.624, 298.697, 501.342]
+pii = true
+
+[[fields]]
+id = "id.dependent.2.name.last"
+field = "LAST NAME #3"
+kind = "text"
+page = 1
+rect = [305.729, 481.97, 565.895, 501.342]
+pii = true
+
+[[fields]]
+id = "id.dependent.2.ssn"
+field = "SSN #3"
+kind = "ssn"
+page = 1
+rect = [48.1289, 454.091, 192.884, 471.781]
+pii = true
+
+[[fields]]
+id = "id.dependent.2.relationship"
+field = "RELATIONSHIP #3"
+kind = "text"
+page = 1
+rect = [206.481, 454.138, 401.583, 472.138]
+pii = true
+
+[[fields]]
+id = "id.dependent.2.dob"
+field = "DOB #3"
+kind = "date"
+page = 1
+rect = [417.127, 453.655, 536.655, 471.655]
+pii = true
+
+[[fields]]
+id = "id.dependent.3.name.first"
+field = "FIRST NAME #4"
+kind = "text"
+page = 1
+rect = [50.2323, 419.138, 275.185, 438.511]
+pii = true
+
+[[fields]]
+id = "id.dependent.3.name.middle"
+field = "M.I #4"
+kind = "text"
+page = 1
+rect = [282.912, 419.952, 298.697, 438.342]
+pii = true
+
+[[fields]]
+id = "id.dependent.3.name.last"
+field = "LAST NAME #4"
+kind = "text"
+page = 1
+rect = [305.729, 418.97, 565.895, 438.342]
+pii = true
+
+[[fields]]
+id = "id.dependent.3.ssn"
+field = "SSN #4"
+kind = "ssn"
+page = 1
+rect = [49.3239, 391.568, 194.078, 409.258]
+pii = true
+
+[[fields]]
+id = "id.dependent.3.relationship"
+field = "RELATIONSHIP #4"
+kind = "text"
+page = 1
+rect = [206.831, 391.138, 401.933, 409.138]
+pii = true
+
+[[fields]]
+id = "id.dependent.3.dob"
+field = "DOB #4"
+kind = "date"
+page = 1
+rect = [417.127, 391.577, 536.655, 408.268]
+pii = true
+
+# ---------------------------------------------------------------------------
+# Page 2 — Header
+# ---------------------------------------------------------------------------
+
+[[fields]]
+id = "id.taxpayer.name.last.page2"
+field = "LAST NAME"
+kind = "text"
+page = 2
+rect = [114.725, 736.819, 259.934, 754.819]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page2"
+field = "SSN"
+kind = "ssn"
+page = 2
+rect = [261.218, 736.769, 349.378, 754.769]
+pii = true

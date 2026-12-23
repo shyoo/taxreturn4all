@@ -1,0 +1,129 @@
+# Vermont Department of Taxes and Vermont General Assembly sources, tax year 2026.
+# Structural form/schedule baseline IDs carry forward from vt-2025.toml pending release
+# of the final TY2026 Form IN-111 / Schedule IN-112 / Tax Tables PDFs.
+
+[[source]]
+id = "vt-tax.in114.2026"
+title = "2026 Form IN-114, Vermont Individual Income Estimated Tax Payment Voucher"
+publisher = "VT-Tax"
+url = "https://tax.vermont.gov/sites/tax/files/documents/IN-114-2026.pdf"
+revision = "2026 (Rev. 10/25)"
+retrieved = "2026-11-26"
+sha256 = "562af6b3d5a964e8eb05d4e24142767e27830b83b685e12d0ddfe1fcac4d6e27"
+notes = "Official 2026 Form IN-114 estimated payment voucher."
+
+[[source]]
+id = "vt-tax.in114-instr.2026"
+title = "2026 Form IN-114 Instructions (2026 Preliminary Vermont Tax Rates)"
+publisher = "VT-Tax"
+url = "https://tax.vermont.gov/sites/tax/files/documents/IN-114-Instr-2026.pdf"
+revision = "2026 (Rev. 10/25)"
+retrieved = "2026-11-26"
+sha256 = "8221e653b2b557ffc23b7f6ee443b5ea283d58860fc383394f5eaf89d2db5ca4"
+notes = "Official TY2026 Vermont progressive tax rate schedules (Schedules X, Y-1, Y-2, Z at 3.35%/6.60%/7.60%/8.75% with base tax constants) and $500 estimated tax safe-harbor threshold."
+
+[[source]]
+id = "vt-tax.gb1210.2026"
+title = "2026 Form GB-1210, Vermont Income Tax Withholding Instructions, Tables, and Charts"
+publisher = "VT-Tax"
+url = "https://tax.vermont.gov/sites/tax/files/documents/GB-1210-2026.pdf"
+revision = "2026 (Eff. 2026-01-01)"
+retrieved = "2026-11-26"
+sha256 = "4656760209691fdd4404f2a10fa4edf57622e24dc7dbaa10ac113f2775f9687d"
+notes = "Official TY2026 Vermont withholding guide effective Jan. 1, 2026 ($450/month = $5,400 annual personal exemption allowance)."
+
+[[source]]
+id = "vt-tax.withholding-tables.2026"
+title = "2026 Vermont Percentage Method Withholding Tables"
+publisher = "VT-Tax"
+url = "https://tax.vermont.gov/sites/tax/files/documents/TaxTables-2026.pdf"
+revision = "2026 (Eff. 2026-01-01)"
+retrieved = "2026-11-26"
+sha256 = "cdbd8a03e2b544f6a23d207bd28746c78b0b0d1e9a8ba2e2b698ec164ca231e4"
+notes = "Official TY2026 Vermont withholding tables confirming $5,400 annual personal allowance ($450/month) and 3.35%/6.60%/7.60%/8.75% indexed wage brackets."
+
+[[source]]
+id = "vt-tax.fall-symposium.2026"
+title = "2026 Vermont Tax Practitioner Fall Symposium Slides (What Preparers Need to Know for 2027 Filing Season)"
+publisher = "VT-Tax"
+url = "https://tax.vermont.gov/sites/tax/files/documents/2026%20Fall%20Symposium%20-%20All%20Slides%20w%20alt%20text.pdf"
+revision = "2026-10-22"
+retrieved = "2026-11-26"
+sha256 = "d15024dfcd22115e7173608c33f85b2c089cddc9751facecdd3d718cf961ffdf"
+notes = "Official Oct. 22, 2026 VT Dept. of Taxes slide deck (pp. 131-135) publishing TY2026 standard deductions ($7,850 Single/MFS, $11,800 HoH, $15,700 MFJ/QSS, $1,300 65+/blind additional), $5,400 personal exemption, IN-111 line updates, and Schedule IN-112 Part I Lines 17(a)-(c) Student Loan Interest Deduction (AGI <= $120k Single / $200k Joint)."
+
+[[source]]
+id = "vt-tax.legislative-highlights.2026"
+title = "2026 Vermont Legislative Highlights"
+publisher = "VT-Tax"
+url = "https://tax.vermont.gov/sites/tax/files/documents/2026%20Legislative%20Highlights.pdf"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "b53c6f4c995d6aa7b989dbfb43ccda09941e46c7437323fdc9ce06efd3a402f4"
+notes = "Official TY2026 VT legislative summary covering Act 164 (H.933): annual IRC tie-up through Dec. 31, 2025, selective decoupling from OBBBA § 168(k)/(n) accelerated depreciation, and decoupling from § 174A immediate domestic R&E expensing for large businesses above IRC § 448(c)."
+
+[[source]]
+id = "vt-tax.legislative-highlights-web.2026"
+title = "Vermont Department of Taxes — 2026 Legislative Highlights Web Page"
+publisher = "VT-Tax"
+url = "https://tax.vermont.gov/tax-law-and-guidance/tax-legislation/2026"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "f3a97954237cd81a3506b419aa253857965669eea95c79502ddf23c4aa9513a4"
+format = "html"
+notes = "Official HTML legislative guidance summary for 2026 Vermont tax acts."
+
+[[source]]
+id = "vt-leg.vsa32-5822.2026"
+title = "32 V.S.A. § 5822 — Tax on income of individuals, trusts, and estates"
+publisher = "VT-Legislature"
+url = "https://legislature.vermont.gov/statutes/section/32/151/05822"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "c2b151e8a6b2a685e00182bb93fb04cf235e7c71e2829067f2652a3e3d518dae"
+format = "html"
+notes = "Vermont Statutes Title 32 § 5822 establishing individual progressive rates, 3% minimum tax above $150,000 AGI, and 24% federal tax adjustments."
+
+[[source]]
+id = "vt-leg.vsa32-5824.2026"
+title = "32 V.S.A. § 5824 — Adoption of federal income tax laws"
+publisher = "VT-Legislature"
+url = "https://legislature.vermont.gov/statutes/section/32/151/05824"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "b9a236580c1ed3b99fcc27af1f0b23160fc5e898e2d7ee51817631fe0e5eadc4"
+format = "html"
+notes = "Vermont Statutes Title 32 § 5824 establishing IRC tie-in date (updated to Dec. 31, 2025 by Act 164 of 2026)."
+
+[[source]]
+id = "vt-leg.vsa32-5828b.2026"
+title = "32 V.S.A. § 5828b — Earned Income Tax Credit"
+publisher = "VT-Legislature"
+url = "https://legislature.vermont.gov/statutes/section/32/151/05828b"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "672e5368c17fc693b52e2f5a6f858881393bf75410655850eff2fde86ce3eaa7"
+format = "html"
+notes = "Vermont Statutes Title 32 § 5828b setting refundable VT EITC at 38% (with qualifying children) and 100% (without qualifying children) of federal EITC."
+
+[[source]]
+id = "vt-leg.vsa32-5830e.2026"
+title = "32 V.S.A. § 5830e — Retirement income; Social Security income"
+publisher = "VT-Legislature"
+url = "https://legislature.vermont.gov/statutes/section/32/151/05830e"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "90cac5d67329ad3e872e6d58fdcdacf257f310e0ca0256c8a4fbdac229e94956"
+format = "html"
+notes = "Vermont Statutes Title 32 § 5830e establishing full Social Security exemption below $55k ($70k MFJ) with linear phaseout to $65k ($80k MFJ), plus $10,000 qualifying pension/CSRS/railroad/military retirement exemption."
+
+[[source]]
+id = "vt-leg.vsa32-5830f.2026"
+title = "32 V.S.A. § 5830f — Vermont Child Tax Credit"
+publisher = "VT-Legislature"
+url = "https://legislature.vermont.gov/statutes/section/32/151/05830f"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "a80bb367a202f35460d2e8de0efac140066eadc7d6beacdfdbed7d9379126709"
+format = "html"
+notes = "Vermont Statutes Title 32 § 5830f establishing $1,000 refundable credit per qualifying child age 6 or under on Dec. 31, phased out by $20 per $1,000 (or fraction) of AGI over $125,000."

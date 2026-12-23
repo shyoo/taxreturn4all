@@ -1,0 +1,55 @@
+[meta]
+id = "mt-mfj-eitc"
+tax_year = 2025
+jurisdictions = ["us", "mt"]
+provenance = "synthetic"
+source = "mtdor.f2.2025; mtdor.i2.2025 pp.7-8 Line 15 Montana EITC"
+notes = "MFJ full-year Montana residents with $28,000 W-2 wages ($400 MT withholding) and 1 qualifying child (age 6). Federal AGI $28,000 < $31,500 standard deduction -> Form 2 Line 3 = $0, Line 7 = $0, Line 8 = $0. Federal EIC (Line 27a) = $4,328; Montana EITC (Line 15) = round($4,328 * 10%) = $433 (refundable). Total payments = $400 + $433 = $833 -> $833 refund."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1990-02-14"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.taxpayer.ssn_valid_for_eic" = true
+"us.taxpayer.is_qualifying_child_of_another" = false
+"us.spouse.dob" = "1991-07-20"
+"us.spouse.ssn_valid_for_employment" = true
+"us.spouse.ssn_valid_for_eic" = true
+"us.eic.prior_disallowance" = "none"
+"us.person.0.relationship" = "daughter"
+"us.person.0.dob" = "2019-06-10"
+"us.person.0.citizenship" = "us_citizen"
+"us.person.0.ssn_valid_for_employment" = true
+"us.person.0.ssn_valid_for_eic" = true
+"us.person.0.has_valid_tin" = true
+"us.person.0.months_lived_with_taxpayer" = 12
+"us.person.0.eic_home_in_us_confirmed" = true
+"us.person.0.gross_income" = "0.00"
+"us.person.0.taxpayer_provided_over_half_support" = true
+"mt.residency" = "full_year_resident"
+"mt.estimated_payments" = "0.00"
+"mt.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "28000.00", "15" = "MT", "16" = "28000.00", "17" = "400.00" }
+
+[expected]
+"us.f1040.l11b" = "28000"
+"us.f1040.l27a" = "4328"
+"mt.f2.l1" = "28000"
+"mt.f2.l2" = "31500"
+"mt.f2.l3" = "0"
+"mt.f2.l7" = "0"
+"mt.f2.l8" = "0"
+"mt.f2.l10" = "0"
+"mt.f2.l11a" = "400"
+"mt.f2.l15" = "433"
+"mt.f2.l21" = "833"
+"mt.f2.l23" = "833"
+"mt.f2.l26" = "833"
+"mt.summary.agi" = "28000"
+"mt.summary.total_tax" = "0"
+"mt.summary.refund_or_owed" = "833"

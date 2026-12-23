@@ -1,0 +1,25 @@
+[meta]
+id = "vt-act164-qsbs-boundary"
+tax_year = 2026
+jurisdictions = ["us", "vt"]
+provenance = "synthetic"
+source = "vt-tax.legislative-highlights.2026 p.7; vt-tax.fall-symposium.2026 p.31; vt-leg.vsa32-5824.2026"
+notes = "Tier 1 boundary test: Act 164 (H.933) Sec. 55a TY2026 add-back of federal IRC § 1202(a) Qualified Small Business Stock (QSBS) exclusion (vt.act164_qsbs_addback = true) is outside Tier 1 scope; vt.scope must emit Diagnostic::unsupported 'vt.act164_qsbs_addback'."
+expected_unsupported = ["vt.act164_qsbs_addback"]
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1985-03-11"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"vt.residency" = "full_year_resident"
+"vt.act164_qsbs_addback" = true
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "95000.00", "2" = "12000.00", "15" = "VT", "16" = "95000.00", "17" = "3200.00" }
+
+[expected]
+"us.f1040.l11b" = "95000"

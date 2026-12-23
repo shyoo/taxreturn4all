@@ -1,0 +1,60 @@
+[meta]
+id = "ga-senior-retirement"
+tax_year = 2025
+jurisdictions = ["us", "ga"]
+provenance = "synthetic"
+source = "GA Form 500 (2025) pp.2-4, 6-7; GA IT-511 Booklet (2025) pp.16-19, 21-22, 24"
+notes = "MFJ full-year GA retirees: taxpayer born 1958-02-15 (age 67, $65,000 retirement exclusion cap), spouse born 1962-08-20 (age 63, $35,000 cap). Taxpayer SSA-1099 $20,000, taxpayer pension $80,000 (GA withheld $300), taxpayer bank interest $3,000; spouse pension $45,000 (GA withheld $200). Federal: taxable SS = $17,000, Federal AGI = $145,000, std ded $33,100 + senior ded $6,000 = $39,100 -> Federal Taxable Income = $105,900. GA Schedule 1: Line 7a taxpayer = min($83,000, $65,000) = $65,000; Line 7d spouse = min($45,000, $35,000) = $35,000; Line 8 SS = $17,000 -> total subtractions $117,000 (Line 14 = -$117,000). GA AGI = $28,000 less $24,000 std ded = $4,000 taxable. Tax 5.19%: $4,000 * 5.19% = $207.60 -> $208. Withholding $500 yields refund $292."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1958-02-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.dob" = "1962-08-20"
+"us.spouse.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ga.residency" = "full_year_resident"
+"ga.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "ssa-1099"
+owner = "taxpayer"
+boxes = { "5" = "20000.00" }
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "80000.00", "2a" = "80000.00", "4" = "8000.00", "7" = "7", "7.ira_sep_simple" = "false", "14" = "300.00", "15" = "GA" }
+
+[[documents]]
+kind = "1099-r"
+owner = "spouse"
+boxes = { "1" = "45000.00", "2a" = "45000.00", "4" = "4500.00", "7" = "7", "7.ira_sep_simple" = "false", "14" = "200.00", "15" = "GA" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "3000.00" }
+
+[expected]
+"us.f1040.l6b" = "17000"
+"us.f1040.l11a" = "145000"
+"us.f1040.l15" = "105900"
+"ga.sch1.l7a" = "65000"
+"ga.sch1.l7d" = "35000"
+"ga.sch1.l7" = "100000"
+"ga.sch1.l8" = "17000"
+"ga.sch1.l13" = "117000"
+"ga.sch1.l14" = "-117000"
+"ga.f500.l8" = "145000"
+"ga.f500.l9" = "-117000"
+"ga.f500.l10" = "28000"
+"ga.f500.l11" = "24000"
+"ga.f500.l13" = "4000"
+"ga.f500.l15c" = "4000"
+"ga.f500.l16" = "208"
+"ga.f500.l23" = "208"
+"ga.f500.l24" = "500"
+"ga.f500.l30" = "292"
+"ga.f500.l46" = "292"

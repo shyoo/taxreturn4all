@@ -1,0 +1,21 @@
+# Colorado Department of Revenue sources, tax year 2026.
+
+[[source]]
+id = "codor.dr0104ep.2026"
+title = "2026 Colorado Individual Estimated Income Tax Payment Form and Instructions (DR 0104EP)"
+publisher = "CO-DOR"
+url = "https://tax.colorado.gov/sites/tax/files/documents/DR_0104EP_2026.pdf"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "2b4e33fe2bdc4f5e3b324687f11ef7a0b22698673341a7a8b07764203946b12c"
+notes = "Official TY2026 Colorado DOR Individual Estimated Income Tax form and worksheet confirming the 4.4% individual income tax rate for 2026."
+
+[[source]]
+id = "codor.dr0004.2026"
+title = "2026 Colorado Employee Withholding Certificate (DR 0004)"
+publisher = "CO-DOR"
+url = "https://tax.colorado.gov/sites/tax/files/documents/DR_0004_2026.pdf"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "1a80db7f68059e0cf337740bcf82fab9939f743b4d5078111c2c9880a38ba48a"
+notes = "Official TY2026 Colorado DOR Employee Withholding Certificate confirming the 4.40% tax rate for 2026."

@@ -1,0 +1,71 @@
+[meta]
+id = "vt-part-year-in113-in112-in117"
+tax_year = 2026
+jurisdictions = ["us", "vt"]
+provenance = "synthetic"
+source = "research/specs/2026/vt/phase2.md Example 3; vt-tax.in113.2025; vt-tax.in112.2025 p.2; vt-tax.in117.2025; 32 V.S.A. §§ 5828b, 5830f"
+notes = "HoH part-year VT resident with $20,000 VT W-2 ($1,000 VT wh), $20,000 NY W-2 ($10,000 earned while VT resident -> vt.in113.vt_wages = $30,000), 1 child DOB 2022-05-01, federal EIC $1,853 (1 child, $40k earned income), and Schedule IN-117 NY credit ($10,000 qualifying income, $500 NY tax paid). VT TI = $17,400 -> Line 8 = $585. IN-113 = 30,000 / 40,000 = 0.750000 -> Line 16 = $439. IN-117 limit = $585 * 25% = $146 -> Line 20 = $293. IN-112 Part II: ($1,000 CTC + $704 VT EITC) * 0.7500 = $1,278 -> total payments = $2,278 -> refund = $1,985."
+
+[facts]
+"us.filing_status" = "hoh"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1991-07-10"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = false
+"us.main_home_in_us_over_half_year" = true
+"us.person.0.relationship" = "daughter"
+"us.person.0.dob" = "2022-05-01"
+"us.person.0.citizenship" = "us_citizen"
+"us.person.0.ssn_valid_for_employment" = true
+"us.person.0.has_valid_tin" = true
+"us.person.0.months_lived_with_taxpayer" = 12
+"us.person.0.gross_income" = "0.00"
+"us.person.0.taxpayer_provided_over_half_support" = true
+"vt.residency" = "part_year_resident"
+"vt.in113.vt_wages" = "30000.00"
+"vt.other_state_credit_claimed" = true
+"vt.ostc.other_state" = "NY"
+"vt.ostc.qualifying_income" = "10000.00"
+"vt.ostc.tax_paid" = "500.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "20000.00", "2" = "500.00", "15" = "VT", "16" = "20000.00", "17" = "1000.00" }
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "20000.00", "2" = "500.00", "15" = "NY", "16" = "20000.00", "17" = "500.00" }
+
+[expected]
+"us.f1040.l11b" = "40000"
+"us.f1040.l27a" = "1853"
+"vt.in111.l1" = "40000"
+"vt.in111.l4" = "11800"
+"vt.in111.l5d" = "2"
+"vt.in111.l5e" = "10800"
+"vt.in111.l7" = "17400"
+"vt.in111.l8" = "585"
+"vt.in113.l14a" = "40000"
+"vt.in113.l14b" = "30000"
+"vt.in113.l28" = "30000"
+"vt.in113.l34" = "30000"
+"vt.in111.l15.integer" = "75"
+"vt.in111.l15.fraction" = "0000"
+"vt.in111.l16" = "439"
+"vt.in117.l19" = "146"
+"vt.in117.l26" = "146"
+"vt.in111.l17" = "146"
+"vt.in111.l20" = "293"
+"vt.in111.l25" = "293"
+"vt.in112.ii.l4" = "1000"
+"vt.in112.ii.l7" = "704"
+"vt.in112.ii.l13" = "1704"
+"vt.in112.ii.l17" = "1278"
+"vt.in111.l26a" = "1000"
+"vt.in111.l26c" = "1278"
+"vt.in111.l26f" = "2278"
+"vt.in111.l29" = "1985"
+"vt.summary.total_tax" = "293"
+"vt.summary.refund_or_owed" = "1985"

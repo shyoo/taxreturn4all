@@ -1,0 +1,26 @@
+[meta]
+id = "wy-erroneous-withholding"
+tax_year = 2026
+jurisdictions = ["us", "wy"]
+provenance = "synthetic"
+source = "wy-dor.taxes-overview.2026; research/specs/2026/wy/resident.md"
+notes = "Single full-year WY resident with erroneous $800 WY Box 17 withholding. WY tax is $0, refund_or_owed = $800, and wy.scope emits Warning."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1991-01-17"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"wy.residency" = "full_year_resident"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "15" = "WY", "16" = "60000.00", "17" = "800.00" }
+
+[expected]
+"us.f1040.l11a" = "60000"
+"wy.summary.agi" = "60000"
+"wy.summary.total_tax" = "0"
+"wy.summary.refund_or_owed" = "800"

@@ -1,0 +1,80 @@
+[meta]
+id = "ny-nonresident-it203"
+tax_year = 2025
+jurisdictions = ["us", "ny"]
+provenance = "synthetic"
+source = "nys.blank.it203.2025; nys.blank.it203b.2025; nys.it203i.2025 pp.1-45"
+notes = "Single full-year nonresident commuter with $80,000 W-2 wages ($3,000 NY withholding) and $1,200 non-NY interest. Form IT-203-B Schedule A allocates 180/240 working days (75.00%) = $60,000 to NYS. Federal NYAGI $81,200; std ded $8,000; TI $73,200; base NYS tax $3,862. Income percentage $60,000 / $81,200 = 0.7389; allocated NYS tax $2,854 -> $146 refund."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1987-09-25"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.taxpayer.can_be_claimed_as_dependent" = false
+"us.eic.opt_out" = true
+"ny.filing_status" = "single"
+"ny.residency" = "nonresident"
+"ny.it203.required" = true
+"ny.deduction_choice" = "standard"
+"ny.foreign_financial_account" = false
+"ny.it203.item_h" = false
+"ny.living_quarters_in_nys" = false
+"ny.it203.item_d2_1" = false
+"ny.it203.item_d2_4" = false
+"ny.it203b.sch_a.1.l1a" = 365
+"ny.it203b.sch_a.1.l1b" = 104
+"ny.it203b.sch_a.1.l1c" = 10
+"ny.it203b.sch_a.1.l1d" = 5
+"ny.it203b.sch_a.1.l1e" = 6
+"ny.it203b.sch_a.1.l1f" = 0
+"ny.it203b.sch_a.1.l1i" = 60
+"ny.it203b.sch_a.1.l1j" = 0
+"ny.it203b.sch_a.1.l1o" = "80000.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "80000.00", "2" = "8500.00", "15" = "NY", "16" = "80000.00", "17" = "3000.00" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "1200.00" }
+
+[expected]
+"us.f1040.l11a" = "81200"
+"ny.it203b.sch_a.1.l1g" = "125"
+"ny.it203b.sch_a.1.l1h" = "240"
+"ny.it203b.sch_a.1.l1k" = "60"
+"ny.it203b.sch_a.1.l1l" = "180"
+"ny.it203b.sch_a.1.l1m" = "240"
+"ny.it203b.sch_a.1.l1n" = "3/4"
+"ny.it203b.sch_a.1.l1p" = "60000"
+"ny.it203.l1.fed" = "80000"
+"ny.it203.l1.nys" = "60000"
+"ny.it203.l2.fed" = "1200"
+"ny.it203.l17.fed" = "81200"
+"ny.it203.l17.nys" = "60000"
+"ny.it203.l19.fed" = "81200"
+"ny.it203.l19.nys" = "60000"
+"ny.it203.l31.fed" = "81200"
+"ny.it203.l31.nys" = "60000"
+"ny.it203.l32" = "81200"
+"ny.it203.l33" = "8000"
+"ny.it203.l34" = "73200"
+"ny.it203.l37" = "73200"
+"ny.it203.l38" = "3862"
+"ny.it203.l40" = "3862"
+"ny.it203.l44" = "3862"
+"ny.it203.l45" = "7389/10000"
+"ny.it203.l46" = "2854"
+"ny.it203.l50" = "2854"
+"ny.it203.l58" = "2854"
+"ny.it203.l59" = "2854"
+"ny.it203.l62" = "3000"
+"ny.it203.l66" = "3000"
+"ny.it203.l67" = "146"
+"ny.it203.l68" = "146"
+"ny.it203.l70" = "0"
+"ny.it203.refund_or_owed" = "146"

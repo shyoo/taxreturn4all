@@ -1,0 +1,63 @@
+[meta]
+id = "ri-nonresident-prorated-eic"
+tax_year = 2026
+jurisdictions = ["us", "ri"]
+provenance = "synthetic"
+source = "research/specs/2026/ri/phase2.md Schedule EIC; ri-dot.ri1040nr.2025 pp.2-3 Lines 35-39, 17d; ri-dot.i1040nr.2025 p.I-9"
+notes = "MFJ part-year RI residents with $16,000 RI W-2 ($200 RI WH) + $16,000 MA W-2 ($32,000 FAGI -> alloc_pct = 0.5000) and two qualifying children. RI taxable income = $0 ($0 tax); RI 16% EIC on Schedule EIC Line 37 is prorated by 0.5000 on Line 39 -> RI-1040NR Line 17d."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1990-05-10"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.taxpayer.ssn_valid_for_eic" = true
+"us.spouse.dob" = "1991-07-20"
+"us.spouse.ssn_valid_for_employment" = true
+"us.spouse.ssn_valid_for_eic" = true
+"us.eic.prior_disallowance" = "none"
+"us.person.0.relationship" = "son"
+"us.person.0.dob" = "2017-03-15"
+"us.person.0.citizenship" = "us_citizen"
+"us.person.0.ssn_valid_for_employment" = true
+"us.person.0.ssn_valid_for_eic" = true
+"us.person.0.has_valid_tin" = true
+"us.person.0.months_lived_with_taxpayer" = 12
+"us.person.0.eic_home_in_us_confirmed" = true
+"us.person.0.gross_income" = "0.00"
+"us.person.0.taxpayer_provided_over_half_support" = true
+"us.person.1.relationship" = "daughter"
+"us.person.1.dob" = "2020-11-02"
+"us.person.1.citizenship" = "us_citizen"
+"us.person.1.ssn_valid_for_employment" = true
+"us.person.1.ssn_valid_for_eic" = true
+"us.person.1.has_valid_tin" = true
+"us.person.1.months_lived_with_taxpayer" = 12
+"us.person.1.eic_home_in_us_confirmed" = true
+"us.person.1.gross_income" = "0.00"
+"us.person.1.taxpayer_provided_over_half_support" = true
+"ri.residency" = "part_year_resident"
+"ri.health_coverage.full_year" = true
+"ri.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "16000.00", "2" = "250.00", "15" = "RI", "16" = "16000.00", "17" = "200.00" }
+
+[[documents]]
+kind = "w2"
+owner = "spouse"
+boxes = { "1" = "16000.00", "2" = "250.00", "15" = "MA", "16" = "16000.00", "17" = "250.00" }
+
+[expected]
+"us.f1040.l11b" = "32000"
+"ri.ri1040nr.l7" = "0"
+"ri.ri1040nr.l8" = "0"
+"ri.ri1040nr.sch3.l13" = "16000"
+"ri.ri1040nr.l11" = "0"
+"ri.ri1040nr.l16b" = "0"
+"ri.ri1040nr.l17a" = "200"
+"ri.summary.agi" = "32000"
+"ri.summary.taxable_income" = "0"
+"ri.summary.total_tax" = "0"

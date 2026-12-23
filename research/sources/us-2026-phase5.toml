@@ -1,0 +1,76 @@
+# IRS TY2026 Phase-5 primary, draft, and structural baseline sources:
+# Form 1116 Multi-Basket / AMT FTC (Form 6251 Line 8) and Form 4797 / Schedule D.
+# Existing TY2026 & statutory sources (irs.dft.f1116.2026, irs.dft.i1116.2026,
+# irs.dft.f6251.2026, irs.dft.f1040s1.2026, irs.dft.f1040s3.2026, irs.i6251.2025,
+# irs.i1040sd.2025, irs.rp-25-32.2025, congress.pl119-21.2025, congress.usc26.2026)
+# remain registered in us-2026-params.toml and us-2025-params.toml.
+
+[[source]]
+id = "irs.dft.i6251.2026"
+title = "2026 Instructions for Form 6251 (Early Release Draft), Alternative Minimum Tax--Individuals"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-dft/i6251--dft.pdf"
+revision = "2026 draft (Nov 19, 2026)"
+retrieved = "2026-11-26"
+sha256 = "e8d862034f9bffbd63a9111ee493d2e72e4d6df9919dd6454addb447f906c6dc"
+notes = "Early-release draft TY2026 Instructions for Form 6251 including Line 8 AMTFTC, Simplified Limitation Election, and P.L. 119-21 § 70107 / Sch 1-A line 43 rules."
+
+[[source]]
+id = "irs.dft.f4797.2026"
+title = "2026 Form 4797 (Early Release Draft), Sales of Business Property"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-dft/f4797--dft.pdf"
+revision = "2026 draft (Created 10/1/26)"
+retrieved = "2026-11-26"
+sha256 = "66e57b82213189baa8564ed9cb83e75d6f556edb0bd051df458879280bc1fec9"
+notes = "Early-release draft TY2026 Form 4797 adding livestock lines 7 & 18 (shifting lines 8-37) and Line 27 Qualified Production Property (§ 168(n)) § 1245 checkbox."
+
+[[source]]
+id = "irs.f4797.2025"
+title = "2025 Form 4797, Sales of Business Property"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/f4797--2025.pdf"
+revision = "2025 (Created 4/16/25)"
+retrieved = "2026-11-26"
+sha256 = "e8ab787f2caab6a5f22894e4d13585afafaefcbc59428b70e590a84ea8cf9b54"
+notes = "Official TY2025 Form 4797 retained for TY2025 -> TY2026 line-renumbering reference."
+
+[[source]]
+id = "irs.i4797.2025"
+title = "2025 Instructions for Form 4797, Sales of Business Property"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/i4797--2025.pdf"
+revision = "2025 (Jul 28, 2025)"
+retrieved = "2026-11-26"
+sha256 = "cddf741b95ec1689712aba82936346bd7b7c13dfe593fc66102a31e333b8fae9"
+notes = "Official TY2025 Form 4797 Instructions used as structural baseline pending 2026 i4797 (live i4797--dft.pdf still serves 2025)."
+
+[[source]]
+id = "irs.dft.f1040sd.2026"
+title = "2026 Schedule D (Form 1040) (Early Release Draft), Capital Gains and Losses"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-dft/f1040sd--dft.pdf"
+revision = "2026 draft (Created 4/1/26)"
+retrieved = "2026-11-26"
+sha256 = "0df9af0711964b3198ea04bb0037b29d6afa85578a671553daed46251630b5f1"
+notes = "Early-release draft TY2026 Schedule D (Form 1040) including Line 11 (Form 4797 Part I) and Line 19 (Unrecaptured Section 1250 Gain)."
+
+[[source]]
+id = "irs.p514.2025"
+title = "2025 Publication 514, Foreign Tax Credit for Individuals"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/p514--2025.pdf"
+revision = "2025 (Jan 30, 2026)"
+retrieved = "2026-11-26"
+sha256 = "35061c2d247112cd65654cdcd446aa7bd2d3370f84da2563239b8fe772a462bb"
+notes = "Official 2025 Publication 514 structural reference for Form 1116 carryback/carryover, branch QBUs, and AMTFTC."
+
+[[source]]
+id = "irs.p544.2025"
+title = "2025 Publication 544, Sales and Other Dispositions of Assets"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/p544--2025.pdf"
+revision = "2025 (Feb 6, 2026)"
+retrieved = "2026-11-26"
+sha256 = "b8282a22f637e147b6435787bf9e20db6c24d08d8124386cce75eaab05de0cfd"
+notes = "Official 2025 Publication 544 structural reference for §§ 1231, 1245, and 1250 dispositions and recapture."

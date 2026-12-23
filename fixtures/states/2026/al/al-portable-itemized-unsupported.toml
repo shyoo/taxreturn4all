@@ -1,0 +1,26 @@
+[meta]
+id = "al-portable-itemized-unsupported"
+tax_year = 2026
+jurisdictions = ["us", "al"]
+provenance = "synthetic"
+source = "research/specs/2026/al/resident.md"
+notes = "Act 2025-119 portable benefit contribution and Schedule A itemized deductions emit TY2026 unsupported diagnostics."
+expected_unsupported = ["al.portable_benefit_deduction_2026", "al.itemizes_deductions"]
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1988-11-12"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"al.residency" = "full_year_resident"
+"al.portable_benefit_contributions" = "500.00"
+"al.itemizes_deductions" = true
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "65000.00", "15" = "AL", "16" = "65000.00", "17" = "2500.00" }
+
+[expected]
+"al.f40.l10" = "65000"

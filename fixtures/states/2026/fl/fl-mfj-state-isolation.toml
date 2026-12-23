@@ -1,0 +1,33 @@
+[meta]
+id = "fl-mfj-state-isolation"
+tax_year = 2026
+jurisdictions = ["us", "fl"]
+provenance = "synthetic"
+source = "fl-dor.individual-overview.2026; research/specs/2026/fl/resident.md"
+notes = "MFJ full-year Florida residents with $85,000 FL W-2 ($0 FL withholding) and $45,000 NY W-2 ($2,200 NY withholding). FL ignores NY Box 17 withholding."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1981-11-08"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.dob" = "1983-05-19"
+"us.spouse.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"fl.residency" = "full_year_resident"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "85000.00", "15" = "FL", "16" = "85000.00", "17" = "0.00" }
+
+[[documents]]
+kind = "w2"
+owner = "spouse"
+boxes = { "1" = "45000.00", "15" = "NY", "16" = "45000.00", "17" = "2200.00" }
+
+[expected]
+"us.f1040.l11a" = "130000"
+"fl.summary.agi" = "130000"
+"fl.summary.total_tax" = "0"
+"fl.summary.refund_or_owed" = "0"

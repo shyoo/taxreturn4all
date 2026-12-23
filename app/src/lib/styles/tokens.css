@@ -1,0 +1,391 @@
+/* Design Token System — Hybrid Civic Ledger for Tax Return 4 All */
+:root {
+	/* Font Families */
+	--font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	--font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+	/* Spacing Scale */
+	--space-0-5: 2px;
+	--space-1: 4px;
+	--space-1-5: 6px;
+	--space-2: 8px;
+	--space-2-5: 10px;
+	--space-3: 12px;
+	--space-3-5: 14px;
+	--space-4: 16px;
+	--space-5: 20px;
+	--space-6: 24px;
+	--space-8: 32px;
+	--space-10: 40px;
+	--space-12: 48px;
+	--space-16: 64px;
+
+	/* Typography Scale */
+	--text-2xs: 0.7rem;
+	--text-xs: 0.75rem;
+	--text-sm: 0.8125rem;
+	--text-base: 0.875rem;
+	--text-lg: 1.0625rem;
+	--text-xl: 1.2rem;
+	--text-2xl: 1.4rem;
+	--text-3xl: 1.65rem;
+
+	/* Border Radius */
+	--radius-sm: 5px;
+	--radius-md: 7px;
+	--radius-lg: 10px;
+	--radius-xl: 13px;
+	--radius-full: 9999px;
+	--control-height: 32px;
+
+	/* Shell Dimensions */
+	--sidebar-width: 232px;
+	--sidebar-collapsed-width: 64px;
+	--topbar-height: 48px;
+	--inspector-width: 296px;
+
+	/* Light Theme — Warm Paper & Crisp Ledger Surfaces */
+	--bg-canvas: #f7f6f3;
+	--bg-sidebar: #f0efe9;
+	--bg-surface: #ffffff;
+	--bg-surface-elevated: #ffffff;
+	--bg-surface-sunken: #f3f2ed;
+	--bg-hover: rgba(15, 23, 42, 0.045);
+
+	--border-subtle: #e7e5df;
+	--border-default: #d6d3cb;
+	--border-strong: #a8a29e;
+
+	--text-primary: #18181b;
+	--text-secondary: #44403c;
+	--text-muted: #57534e;
+	--text-inverse: #ffffff;
+
+	/* Civic Blue Brand + High-Trust Ink Accent */
+	--primary: #0369a1;
+	--primary-hover: #075985;
+	--primary-subtle: #e0f2fe;
+	--primary-contrast: #ffffff;
+
+	--accent-ink: #0f172a;
+	--accent-ink-hover: #1e293b;
+
+	--refund: #047857;
+	--refund-bg: #ecfdf5;
+	--refund-border: #a7f3d0;
+
+	--owed: #92400e;
+	--owed-bg: #fffbeb;
+	--owed-border: #fde68a;
+
+	--error: #b91c1c;
+	--error-bg: #fef2f2;
+	--error-border: #fecaca;
+	--error-ring: rgba(185, 28, 28, 0.22);
+
+	--warning: #92400e;
+	--warning-bg: #fffbeb;
+	--warning-border: #fde68a;
+
+	--info: #0369a1;
+	--info-bg: #f0f9ff;
+	--info-border: #bae6fd;
+
+	--unsupported: #7e22ce;
+	--unsupported-bg: #faf5ff;
+	--unsupported-border: #e9d5ff;
+
+	--focus-ring: #0369a1;
+
+	/* Refined Layered Shadows */
+	--shadow-xs: 0 1px 2px 0 rgb(24 24 27 / 0.04);
+	--shadow-sm: 0 1px 3px 0 rgb(24 24 27 / 0.06), 0 1px 2px -1px rgb(24 24 27 / 0.04);
+	--shadow-md: 0 4px 12px -2px rgb(24 24 27 / 0.08), 0 2px 4px -2px rgb(24 24 27 / 0.04);
+	--shadow-lg: 0 12px 24px -4px rgb(24 24 27 / 0.1), 0 4px 8px -4px rgb(24 24 27 / 0.05);
+	--shadow-xl: 0 24px 40px -8px rgb(24 24 27 / 0.14), 0 8px 16px -6px rgb(24 24 27 / 0.06);
+}
+
+.dark {
+	/* Dark Theme — Rich Slate-Zinc Studio */
+	--bg-canvas: #0b0f17;
+	--bg-sidebar: #0e131d;
+	--bg-surface: #141b27;
+	--bg-surface-elevated: #1b2435;
+	--bg-surface-sunken: #090d14;
+	--bg-hover: rgba(248, 250, 252, 0.06);
+
+	--border-subtle: #1e293b;
+	--border-default: #2d3b50;
+	--border-strong: #475569;
+
+	--text-primary: #f8fafc;
+	--text-secondary: #cbd5e1;
+	--text-muted: #94a3b8;
+	--text-inverse: #0f172a;
+
+	--primary: #38bdf8;
+	--primary-hover: #7dd3fc;
+	--primary-subtle: rgba(14, 165, 233, 0.16);
+	--primary-contrast: #0b1120;
+
+	--accent-ink: #f8fafc;
+	--accent-ink-hover: #e2e8f0;
+
+	--refund: #10b981;
+	--refund-bg: rgba(6, 78, 59, 0.35);
+	--refund-border: #065f46;
+
+	--owed: #fbbf24;
+	--owed-bg: rgba(120, 53, 15, 0.35);
+	--owed-border: #92400e;
+
+	--error: #f87171;
+	--error-bg: rgba(127, 29, 29, 0.35);
+	--error-border: #991b1b;
+	--error-ring: rgba(248, 113, 113, 0.28);
+
+	--warning: #fbbf24;
+	--warning-bg: rgba(120, 53, 15, 0.35);
+	--warning-border: #92400e;
+
+	--info: #38bdf8;
+	--info-bg: rgba(8, 47, 73, 0.4);
+	--info-border: #0369a1;
+
+	--unsupported: #c084fc;
+	--unsupported-bg: rgba(88, 28, 135, 0.38);
+	--unsupported-border: #6b21a8;
+
+	--focus-ring: #38bdf8;
+
+	--shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.35);
+	--shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.45);
+	--shadow-md: 0 6px 16px -2px rgb(0 0 0 / 0.55);
+	--shadow-lg: 0 12px 24px -4px rgb(0 0 0 / 0.65);
+	--shadow-xl: 0 24px 40px -8px rgb(0 0 0 / 0.78);
+}
+
+*, *::before, *::after {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	padding: 0;
+	font-family: var(--font-sans);
+	font-size: var(--text-base);
+	color: var(--text-primary);
+	background-color: var(--bg-canvas);
+	line-height: 1.4;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+.tabular-nums {
+	font-variant-numeric: tabular-nums;
+}
+
+/* Accessible focus outline */
+button {
+	min-height: 30px;
+	min-width: 30px;
+	font-family: inherit;
+}
+
+:focus-visible {
+	outline: 2px solid var(--focus-ring);
+	outline-offset: 2px;
+}
+
+/* Subtle desktop scrollbars */
+::-webkit-scrollbar {
+	width: 8px;
+	height: 8px;
+}
+
+::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+	background: var(--border-default);
+	border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+	background: var(--border-strong);
+}
+
+/* Accessibility screen-reader only class */
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border-width: 0;
+}
+
+/* Shared accessible slide switch toggle (<input type="checkbox" role="switch" class="t4a-switch" />) */
+input[type='checkbox'].t4a-switch {
+	appearance: none;
+	-webkit-appearance: none;
+	position: relative;
+	display: inline-block;
+	width: 34px;
+	height: 19px;
+	margin: 0;
+	flex-shrink: 0;
+	border: 1px solid var(--border-default);
+	border-radius: var(--radius-full);
+	background: var(--bg-surface-sunken);
+	cursor: pointer;
+	vertical-align: middle;
+	transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+input[type='checkbox'].t4a-switch::before {
+	content: '';
+	position: absolute;
+	top: 2px;
+	left: 2px;
+	width: 13px;
+	height: 13px;
+	border-radius: var(--radius-full);
+	background: var(--text-muted);
+	transition: transform 0.16s ease, background-color 0.16s ease;
+}
+
+input[type='checkbox'].t4a-switch:checked {
+	background: var(--primary);
+	border-color: var(--primary);
+}
+
+input[type='checkbox'].t4a-switch:checked::before {
+	transform: translateX(15px);
+	background: #ffffff;
+}
+
+input[type='checkbox'].t4a-switch:hover:not(:disabled) {
+	border-color: var(--primary);
+}
+
+input[type='checkbox'].t4a-switch:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+/* Shared accessible checkbox for official paper tax-form checkboxes (e.g., W-2 Box 13) */
+input[type='checkbox'].t4a-checkbox {
+	appearance: none;
+	-webkit-appearance: none;
+	position: relative;
+	display: inline-grid;
+	place-content: center;
+	width: 16px;
+	height: 16px;
+	margin: 0;
+	flex-shrink: 0;
+	border: 1.5px solid var(--border-default);
+	border-radius: 4px;
+	background: var(--bg-surface);
+	cursor: pointer;
+	vertical-align: middle;
+	transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+input[type='checkbox'].t4a-checkbox::after {
+	content: '';
+	width: 9px;
+	height: 5px;
+	border-left: 2px solid #ffffff;
+	border-bottom: 2px solid #ffffff;
+	transform: rotate(-45deg) translate(0.5px, -0.5px) scale(0);
+	transition: transform 0.12s ease;
+}
+
+input[type='checkbox'].t4a-checkbox:checked {
+	background: var(--primary);
+	border-color: var(--primary);
+}
+
+input[type='checkbox'].t4a-checkbox:checked::after {
+	transform: rotate(-45deg) translate(0.5px, -0.5px) scale(1);
+}
+
+input[type='checkbox'].t4a-checkbox:hover:not(:disabled) {
+	border-color: var(--primary);
+}
+
+input[type='checkbox'].t4a-checkbox:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+/* Green verification checkbox for human-reviewed tax confirmations (not slide switches) */
+input[type='checkbox'].t4a-checkbox.is-verified {
+	border-color: var(--border-strong);
+}
+
+input[type='checkbox'].t4a-checkbox.is-verified:checked {
+	background: var(--refund);
+	border-color: var(--refund);
+}
+
+input[type='checkbox'].t4a-checkbox.is-verified:hover:not(:disabled) {
+	border-color: var(--refund);
+}
+
+input[type='checkbox'].t4a-checkbox.is-verified:focus-visible {
+	outline-color: var(--refund);
+}
+
+/* Shared needs-fix field highlighting (labels, controls, and unchecked verification boxes) */
+.t4a-field-attention .field-label,
+.t4a-field-attention .box-label,
+.t4a-field-attention .money-label,
+.t4a-field-attention .owner-question,
+.t4a-field-attention .month-label,
+.t4a-field-attention .foreign-tax-switch-title,
+.t4a-field-attention .gate-question,
+.t4a-field-attention .verify-row-inline strong,
+.t4a-field-attention .verify-row strong,
+.t4a-field-attention .confirm-row strong,
+.t4a-field-attention .substep-title {
+	color: var(--error);
+}
+
+.t4a-field-attention input:not([type='checkbox']):not([type='radio']):not(.money-field),
+.t4a-field-attention select,
+.t4a-field-attention textarea,
+.t4a-field-attention .input-wrapper {
+	border-color: var(--error);
+	background-color: var(--error-bg);
+}
+
+.t4a-field-attention input:not([type='checkbox']):not([type='radio']):not(.money-field):focus,
+.t4a-field-attention select:focus,
+.t4a-field-attention textarea:focus,
+.t4a-field-attention .input-wrapper.focused {
+	border-color: var(--error);
+	box-shadow: 0 0 0 2px var(--error-ring);
+}
+
+.t4a-field-attention input[type='checkbox'].t4a-checkbox:not(:checked) {
+	border-color: var(--error);
+	background-color: var(--error-bg);
+}
+
+.t4a-field-error {
+	margin: 0;
+	font-size: var(--text-2xs);
+	font-weight: 600;
+	color: var(--error);
+	line-height: 1.35;
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-1);
+}

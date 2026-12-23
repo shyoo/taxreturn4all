@@ -1,0 +1,181 @@
+# Maine Revenue Services and Maine Legislature sources, tax year 2025.
+
+[[source]]
+id = "memrs.f1040me.2025"
+title = "2025 Maine Individual Income Tax Return (Form 1040ME)"
+publisher = "ME-MRS"
+url = "https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/25_1040ME_fillable.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "6692450e683dc565a1f6605ce76eebb9244cbee7f02151943f603391593be197"
+notes = "Official 2025 Form 1040ME fillable return (Maine Revenue Services)."
+
+[[source]]
+id = "memrs.i1040me.2025"
+title = "2025 Maine Resident Individual Income Tax Booklet (Form 1040ME Instructions)"
+publisher = "ME-MRS"
+url = "https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/25_1040me_gen_instr_w_cover_pg.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "00f731e053a19cc464595fbf38d61e11daa1e3e5a7bed525708a12d9b426051d"
+notes = "Official 2025 Form 1040ME general instructions, standard deduction chart, phaseout worksheets, Schedule 1A/1S/A instructions, and tax tables up to $52,000 + rate schedules."
+
+[[source]]
+id = "memrs.sch1a.2025"
+title = "2025 Maine Form 1040ME Schedule 1A — Income Addition Modifications"
+publisher = "ME-MRS"
+url = "https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/25_1040me_sch_1a_fillable_0.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "f9d4b7c23768558f043aaadca26770e257cfcc94bbe4e41510d6b1c48c313235"
+notes = "Official 2025 Form 1040ME Schedule 1A (non-Maine municipal bond interest, bonus depreciation add-back, OBBBA R&E add-back)."
+
+[[source]]
+id = "memrs.sch1s.2025"
+title = "2025 Maine Form 1040ME Schedule 1S — Income Subtraction Modifications"
+publisher = "ME-MRS"
+url = "https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/25_1040me_sch_1s_fillable.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "f158b7ef00c8f1bc27c8c35a65d5478dd410804b30afb20f279e3a81d9e5ca0a"
+notes = "Official 2025 Form 1040ME Schedule 1S (U.S. bond interest, state tax refund, Social Security/RRB, Pension Income Deduction Worksheet with $48,216 cap and AGI phaseout)."
+
+[[source]]
+id = "memrs.sch2.2025"
+title = "2025 Maine Form 1040ME Schedule 2 — Itemized Deductions"
+publisher = "ME-MRS"
+url = "https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/25_1040me_sch_2_fillable.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "b2364edb64daba3c4fe1d20e6a15013f288f70e01d763c5aced34c8197acbab7"
+notes = "Official 2025 Form 1040ME Schedule 2 ($36,300 non-medical itemized deduction cap plus uncapped medical/dental expenses)."
+
+[[source]]
+id = "memrs.scha.2025"
+title = "2025 Maine Form 1040ME Schedule A — Adjustments to Tax"
+publisher = "ME-MRS"
+url = "https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/25_1040_sch_a_fillable.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "059942db98662d3c90ef97f0e162bc0ca671cd2a05669c20d1eb26ceef93566c"
+notes = "Official 2025 Form 1040ME Schedule A (refundable and nonrefundable tax credits)."
+
+[[source]]
+id = "memrs.ratesched.2025"
+title = "State of Maine Individual Income Tax 2025 Rates (Tax Rate Schedules, Personal Exemption, Standard Deduction)"
+publisher = "ME-MRS"
+url = "https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/ind_tax_rate_sched_2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "af76db2b2f358f8c19baa35d61d8a0b383613a2503982cd60e519ce393e1ec5e"
+notes = "Official 2025 Maine Individual Income Tax Rate Schedules #1-#3 (5.8% / 6.75% / 7.15%), $5,150 personal exemption, and standard deduction amounts."
+
+[[source]]
+id = "memrs.taxtables.2025"
+title = "2025 Maine Income Tax Table ($0 to $100,000) and Tax Rate Schedules"
+publisher = "ME-MRS"
+url = "https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/25_tax_tables.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "c65c00399a99d92149ad6f558f6493660af2f5c97ea863970e699d1a74128b24"
+notes = "Official 2025 Maine Tax Table up to $100,000 taxable income and 2025 Tax Rate Schedules."
+
+[[source]]
+id = "memrs.std_ded_phaseout.2025"
+title = "2025 Maine Phaseout of Itemized / Standard Deductions Worksheet"
+publisher = "ME-MRS"
+url = "https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/25_item_stand_%20ded_phaseout_wksht.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "e833fd62e66f60dcf3ecb1531a241db65d69ae8af5109044744a96ce0f63adc7"
+notes = "Official 2025 Maine deduction phaseout worksheet (36 M.R.S. §§ 5124-C(2), 5125(7))."
+
+[[source]]
+id = "memrs.pers_exempt_phaseout.2025"
+title = "2025 Maine Phaseout of Personal Exemption Deduction Amount Worksheet"
+publisher = "ME-MRS"
+url = "https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/25_1040es_pers_exempt_phaseout_wksht.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "229caca2f8c3f60ea7030038c4960a11ffe2f3486702f1eeaf94fddeac91fe6e"
+notes = "Official 2025 Maine personal exemption phaseout worksheet (36 M.R.S. § 5126-A(2))."
+
+[[source]]
+id = "memrs.dep_tax_cr.2025"
+title = "2025 Maine Dependent Exemption Tax Credit Worksheet and Instructions"
+publisher = "ME-MRS"
+url = "https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/25_dependent_exemption_tx_cr_fillable.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "8afefe27ff1d6d42088e7cdadc124f4eefb69bc66f79dbb6aab271640ef8ff10"
+notes = "Official 2025 Dependent Exemption Tax Credit Worksheet ($305 age 6+, $610 under age 6, $20/$500 phaseout above $100k/$125k/$150k/$75k; 36 M.R.S. § 5219-SS)."
+
+[[source]]
+id = "memrs.eitc.2025"
+title = "2025 Maine Earned Income Tax Credit Worksheet"
+publisher = "ME-MRS"
+url = "https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/25_earned_income_cred_fillable.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "cde5867ee68835e697b8e9e288e1288b266f28add4591a6e4ca058ee20628234"
+notes = "Official 2025 Maine EITC Worksheet (25% with qualifying child, 50% with no qualifying child; refundable for residents; 36 M.R.S. § 5219-S)."
+
+[[source]]
+id = "me-leg.mrs36-5111.2025"
+title = "36 M.R.S. § 5111 — Imposition and rate of tax"
+publisher = "ME-Legislature"
+url = "https://legislature.maine.gov/statutes/36/title36sec5111.html"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "bbeb4c76ad9e5b6a3bf598ba06e087366812ac0f3f6b7a1fea0a79ded5468cf7"
+notes = "Maine Revised Statutes Title 36, § 5111 establishing individual income tax brackets (5.8%, 6.75%, 7.15%)."
+
+[[source]]
+id = "me-leg.mrs36-5122.2025"
+title = "36 M.R.S. § 5122 — Modifications (Additions and Subtractions to Federal AGI)"
+publisher = "ME-Legislature"
+url = "https://legislature.maine.gov/statutes/36/title36sec5122.html"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "a38f21dc2bcad447aae3ff3f7e4cd7095ae916d312eca4aa73a41c2a71a2a4a9"
+notes = "Maine Revised Statutes Title 36, § 5122 governing U.S. obligation interest, Social Security, pension deduction, and municipal bond additions."
+
+[[source]]
+id = "me-leg.mrs36-5124c.2025"
+title = "36 M.R.S. § 5124-C — Standard deduction; resident"
+publisher = "ME-Legislature"
+url = "https://legislature.maine.gov/statutes/36/title36sec5124-C.html"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "d9d5db470e83b7bfc646ef0c79c28cf3ebf2475d5e9c8e40ba6a8a136cb21786"
+notes = "Maine Revised Statutes Title 36, § 5124-C governing standard deduction and AGI phaseout."
+
+[[source]]
+id = "me-leg.mrs36-5126a.2025"
+title = "36 M.R.S. § 5126-A — Personal exemptions"
+publisher = "ME-Legislature"
+url = "https://legislature.maine.gov/statutes/36/title36sec5126-A.html"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "ec408e1420262e77f6ae6f85b7f68844e14fc1e6365953ec5c205c3a19f5c18e"
+notes = "Maine Revised Statutes Title 36, § 5126-A governing personal exemption amount and phaseout."
+
+[[source]]
+id = "me-leg.mrs36-5219s.2025"
+title = "36 M.R.S. § 5219-S — Earned income credit"
+publisher = "ME-Legislature"
+url = "https://legislature.maine.gov/statutes/36/title36sec5219-S.html"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "c393f6cdada2a894b203c2600af0fcd15ae38ad46baa87de5cd8b491b35cd317"
+notes = "Maine Revised Statutes Title 36, § 5219-S governing the 25%/50% Maine Earned Income Credit."
+
+[[source]]
+id = "me-leg.mrs36-5219ss.2025"
+title = "36 M.R.S. § 5219-SS — Dependent exemption tax credit"
+publisher = "ME-Legislature"
+url = "https://legislature.maine.gov/statutes/36/title36sec5219-SS.html"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "79a1ee9dc6ba1c885de7b7484d468c7c3ed650dadba430ec7da326c2be64a614"
+notes = "Maine Revised Statutes Title 36, § 5219-SS governing the Dependent Exemption Tax Credit."

@@ -1,0 +1,30 @@
+[meta]
+id = "de-hb255-depreciation-boundary"
+tax_year = 2026
+jurisdictions = ["us", "de"]
+provenance = "synthetic"
+source = "deleg.hb255.2026; deleg.title30_c11_sc02.2026 § 1106(d); research/specs/2026/de/resident.md"
+notes = "Boundary test: Delaware H.B. 255 decoupling from OBBBA IRC §§ 168(k)/168(n) accelerated depreciation for post-2025 business assets triggers Unsupported('de.unsupported.hb255_depreciation')."
+expected_unsupported = ["de.unsupported.hb255_depreciation"]
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1985-03-10"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"de.residency" = "full_year_resident"
+"de.combined_separate_elected" = false
+"de.other_state_credit_claimed" = false
+"de.local_tax_applicable" = false
+"de.unsupported.hb255_depreciation" = true
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "75000.00", "15" = "DE", "16" = "75000.00", "17" = "3000.00" }
+
+[expected]
+"de.pitres.l1" = "75000"
+"de.pitres.l3" = "0"
+"de.summary.total_tax" = "3609"

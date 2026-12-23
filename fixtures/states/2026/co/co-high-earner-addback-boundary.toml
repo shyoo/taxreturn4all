@@ -1,0 +1,26 @@
+[meta]
+id = "co-high-earner-addback-boundary"
+tax_year = 2026
+jurisdictions = ["us", "co"]
+provenance = "synthetic"
+source = "CO Book 104 (2025) pp.8-9; research/specs/2026/co/resident.md"
+notes = "Boundary check: FAGI > $300,000 triggers Unsupported('co.deduction_addback_2026_pending') pending Book 104 (2026)."
+expected_unsupported = ["co.deduction_addback_2026_pending"]
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1982-03-10"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"co.residency" = "full_year_resident"
+"co.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "350000.00", "15" = "CO", "16" = "350000.00", "17" = "14000.00" }
+
+[expected]
+"us.f1040.l11b" = "350000"
+"co.dr0104.l4" = "0"

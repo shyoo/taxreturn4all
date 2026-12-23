@@ -1,0 +1,25 @@
+[meta]
+id = "mi-retirement-cap-boundary"
+tax_year = 2026
+jurisdictions = ["us", "mi"]
+provenance = "synthetic"
+source = "mi-treasury.rab2026-1.2026 Example C; research/specs/2026/mi/resident.md"
+notes = "Boundary check: qualifying pension/IRA distributions > $0 emit Unsupported('mi.retirement_2026_cap_pending') until MI-Treasury publishes 2026 Form 4884 CPI-indexed caps."
+expected_unsupported = ["mi.retirement_2026_cap_pending"]
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1957-03-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"mi.residency" = "full_year_resident"
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "15000.00", "2a" = "15000.00", "7" = "7", "14" = "0.00", "15" = "MI" }
+
+[expected]
+"mi.mi1040.l10" = "15000"
+"mi.sch1.l27" = "0"

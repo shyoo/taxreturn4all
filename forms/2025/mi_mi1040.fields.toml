@@ -1,0 +1,389 @@
+form = "mi1040"
+jurisdiction = "mi"
+year = 2025
+source = "mi-treasury.mi1040.2025"
+pdf = "research/cache/mi-treasury.mi1040.2025.pdf"
+sequence = "0"
+complete = false
+
+# Page 1 — Identity, Address & Tax Computation
+
+[[fields]]
+id = "id.taxpayer.name.first"
+field = "Filer's First Name"
+kind = "text"
+page = 1
+rect = [41.9147, 684.479, 173.655, 699.11]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.middle"
+field = "Filer's Initial"
+kind = "text"
+page = 1
+rect = [181.362, 684.212, 200.021, 701.377]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.last"
+field = "Filer's Last Name"
+kind = "text"
+page = 1
+rect = [207.026, 684.479, 375.728, 699.11]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.part1"
+field = "FSSN1"
+kind = "text"
+page = 1
+rect = [383.622, 673.897, 431.389, 697.492]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.part2"
+field = "FSSN2"
+kind = "text"
+page = 1
+rect = [450.392, 673.897, 487.024, 696.621]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.part3"
+field = "FSSN3"
+kind = "text"
+page = 1
+rect = [504.158, 673.897, 551.924, 697.711]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.first"
+field = "Spouse's First Name"
+kind = "text"
+page = 1
+rect = [40.9147, 660.596, 172.132, 675.227]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.middle"
+field = "Spouse's Initial"
+kind = "text"
+page = 1
+rect = [181.362, 660.328, 200.021, 677.495]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.last"
+field = "Spouse's Last Name"
+kind = "text"
+page = 1
+rect = [206.875, 660.596, 376.101, 675.227]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn.part1"
+field = "SpSSN1"
+kind = "text"
+page = 1
+rect = [383.249, 638.565, 431.015, 662.378]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn.part2"
+field = "SpSSN2"
+kind = "text"
+page = 1
+rect = [448.275, 638.565, 487.134, 663.034]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn.part3"
+field = "SpSSN3"
+kind = "text"
+page = 1
+rect = [505.65, 638.565, 553.416, 661.724]
+pii = true
+
+[[fields]]
+id = "id.address.street"
+field = "Home address"
+kind = "text"
+page = 1
+rect = [40.9147, 637.565, 373.539, 652.88]
+pii = true
+
+[[fields]]
+id = "id.address.city"
+field = "City or town"
+kind = "text"
+page = 1
+rect = [41.9147, 612.017, 235.978, 627.932]
+pii = true
+
+[[fields]]
+id = "id.address.state"
+field = "State"
+kind = "text"
+page = 1
+rect = [239.441, 611.837, 266.312, 628.373]
+pii = true
+
+[[fields]]
+id = "id.address.zip"
+field = "Zip Code"
+kind = "text"
+page = 1
+rect = [269.21, 611.217, 329.524, 627.684]
+pii = true
+
+[[fields]]
+id = "id.address.country"
+field = "Country Code"
+kind = "text"
+page = 1
+rect = [335.408, 611.293, 380.668, 627.76]
+pii = true
+
+[[fields]]
+id = "mi.mi1040.l9a"
+field = "Line 9a"
+kind = "money-dollars"
+page = 1
+rect = [475.863, 420.317, 561.298, 440.532]
+pii = false
+
+[[fields]]
+id = "mi.mi1040.l9b"
+field = "Line 9b"
+kind = "money-dollars"
+page = 1
+rect = [475.863, 396.891, 561.298, 415.227]
+pii = false
+
+[[fields]]
+id = "mi.mi1040.l9c"
+field = "Line 9c"
+kind = "money-dollars"
+page = 1
+rect = [475.863, 372.194, 561.298, 393.192]
+pii = false
+
+[[fields]]
+id = "mi.mi1040.l9d"
+field = "Line 9d"
+kind = "money-dollars"
+page = 1
+rect = [475.863, 347.775, 561.298, 369.214]
+pii = false
+
+[[fields]]
+id = "mi.mi1040.l9e"
+field = "Line 9e"
+kind = "money-dollars"
+page = 1
+rect = [475.863, 324.439, 561.298, 342.583]
+pii = false
+
+[[fields]]
+id = "mi.mi1040.l9f"
+field = "Line 9f"
+kind = "money-dollars"
+page = 1
+rect = [475.863, 299.785, 561.298, 317.93]
+pii = false
+
+[[fields]]
+id = "mi.mi1040.l10"
+field = "Line 10"
+kind = "money-dollars"
+page = 1
+rect = [455.06, 275.638, 561.298, 296.524]
+pii = false
+
+[[fields]]
+id = "mi.mi1040.l11"
+field = "Line 11"
+kind = "money-dollars"
+page = 1
+rect = [454.504, 252.528, 561.298, 272.254]
+pii = false
+
+[[fields]]
+id = "mi.mi1040.l12"
+field = "Line 12"
+kind = "money-dollars"
+page = 1
+rect = [454.504, 228.082, 561.298, 248.223]
+pii = false
+
+[[fields]]
+id = "mi.mi1040.l13"
+field = "Line 13"
+kind = "money-dollars"
+page = 1
+rect = [455.193, 204.756, 561.298, 225.264]
+pii = false
+
+[[fields]]
+id = "mi.mi1040.l14"
+field = "Line 14"
+kind = "money-dollars"
+page = 1
+rect = [455.193, 179.305, 561.298, 201.116]
+pii = false
+
+[[fields]]
+id = "mi.mi1040.l15"
+field = "Line 15"
+kind = "money-dollars"
+page = 1
+rect = [453.815, 155.037, 561.298, 171.309]
+pii = false
+
+[[fields]]
+id = "mi.mi1040.l16"
+field = "Line 16"
+kind = "money-dollars"
+page = 1
+rect = [453.126, 132.147, 561.298, 148.664]
+pii = false
+
+[[fields]]
+id = "mi.mi1040.l17"
+field = "Line 17"
+kind = "money-dollars"
+page = 1
+rect = [455.193, 107.501, 561.298, 125.511]
+pii = false
+
+# Page 2 — Nonrefundable Credits, Refundable Credits & Payments
+
+[[fields]]
+id = "id.taxpayer.ssn.page2.part1"
+field = "FSSN1"
+kind = "text"
+page = 2
+rect = [375.242, 731.929, 423.009, 755.524]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page2.part2"
+field = "FSSN2"
+kind = "text"
+page = 2
+rect = [442.012, 731.929, 478.644, 754.653]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page2.part3"
+field = "FSSN3"
+kind = "text"
+page = 2
+rect = [507.778, 731.929, 555.544, 755.743]
+pii = true
+
+[[fields]]
+id = "mi.mi1040.l21"
+field = "Line 21"
+kind = "money-dollars"
+page = 2
+rect = [454.468, 612.074, 560.78, 632.947]
+pii = false
+
+[[fields]]
+id = "mi.mi1040.l25"
+field = "Line 25"
+kind = "money-dollars"
+page = 2
+rect = [425.116, 502.877, 560.78, 523.035]
+pii = false
+
+[[fields]]
+id = "mi.mi1040.l28a"
+field = "Line 28a"
+kind = "money-dollars"
+page = 2
+rect = [302.63, 385.195, 402.478, 404.819]
+pii = false
+
+[[fields]]
+id = "mi.mi1040.l28b"
+field = "Line 28b"
+kind = "money-dollars"
+page = 2
+rect = [454.42, 383.447, 560.629, 404.163]
+pii = false
+
+[[fields]]
+id = "mi.mi1040.l31"
+field = "Line 31"
+kind = "money-dollars"
+page = 2
+rect = [452.457, 311.381, 560.629, 327.496]
+pii = false
+
+[[fields]]
+id = "mi.mi1040.l32"
+field = "Line 32"
+kind = "money-dollars"
+page = 2
+rect = [454.317, 287.443, 560.629, 310.881]
+pii = false
+
+[[fields]]
+id = "mi.mi1040.l34"
+field = "Line 34"
+kind = "money-dollars"
+page = 2
+rect = [423.727, 191.797, 562.022, 211.398]
+pii = false
+
+# Page 3 — Refund or Tax Due
+
+[[fields]]
+id = "id.taxpayer.ssn.page3.part1"
+field = "FSSN1"
+kind = "text"
+page = 3
+rect = [375.046, 731.68, 422.812, 755.577]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page3.part2"
+field = "FSSN2"
+kind = "text"
+page = 3
+rect = [441.577, 731.68, 488.956, 754.586]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page3.part3"
+field = "FSSN3"
+kind = "text"
+page = 3
+rect = [506.644, 731.68, 554.411, 756.237]
+pii = true
+
+[[fields]]
+id = "mi.mi1040.l36"
+field = "Line 36"
+kind = "money-dollars"
+page = 3
+rect = [426.574, 529.118, 561.686, 545.545]
+pii = false
+
+[[fields]]
+id = "mi.mi1040.l37"
+field = "Line 37"
+kind = "money-dollars"
+page = 3
+rect = [427.04, 504.262, 561.376, 519.196]
+pii = false
+
+[[fields]]
+id = "mi.mi1040.l39"
+field = "Line 39"
+kind = "money-dollars"
+page = 3
+rect = [427.142, 456.498, 561.693, 472.301]
+pii = false

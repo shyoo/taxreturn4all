@@ -1,0 +1,485 @@
+form = "pa40"
+jurisdiction = "pa"
+year = 2025
+source = "pa-dor.pa40.2025"
+pdf = "research/cache/pa-dor.pa40.2025.pdf"
+sequence = "0"
+complete = false
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "Enter SSN shown first without dashes or spaces"
+kind = "ssn"
+page = 1
+rect = [69.8678, 658.034, 208.518, 676.439]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn"
+field = "Enter SSN of spouse without dashes or spaces"
+kind = "ssn"
+page = 1
+rect = [228.177, 659.034, 367.44, 677.439]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.last"
+field = "Use all caps to enter taxpayer's last name"
+kind = "text"
+page = 1
+rect = [68.5693, 616.703, 356.299, 635.107]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.suffix"
+field = "Use all caps to enter suffixes such as JR, SR, III"
+kind = "text"
+page = 1
+rect = [371.109, 614.236, 414.114, 633.254]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.first"
+field = "Use all caps to enter taxpayer's first name"
+kind = "text"
+page = 1
+rect = [68.5693, 584.801, 299.857, 603.206]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.middle"
+field = "Use Cap For Your Middle Initial"
+kind = "text"
+page = 1
+rect = [311.741, 582.801, 331.366, 601.206]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.first"
+field = "Use all caps to enter spouse's first name"
+kind = "text"
+page = 1
+rect = [68.5693, 552.513, 300.471, 570.917]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.middle"
+field = "Use Cap For Your Spouse's Middle Initial"
+kind = "text"
+page = 1
+rect = [311.741, 551.512, 331.366, 569.917]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.last"
+field = "Use all caps to enter spouse's last name if different from above"
+kind = "text"
+page = 1
+rect = [68.5693, 518.997, 356.913, 539.362]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.suffix"
+field = "Use all caps to enter spouse's suffixes such as JR, SR, III"
+kind = "text"
+page = 1
+rect = [371.109, 520.997, 414.667, 539.402]
+pii = true
+
+[[fields]]
+id = "id.address.street"
+field = "Use all caps to enter First Line of Address"
+kind = "text"
+page = 1
+rect = [68.5693, 489.096, 413.968, 507.5]
+pii = true
+
+[[fields]]
+id = "id.address.apartment"
+field = "Use all caps to enter Second Line of Address"
+kind = "text"
+page = 1
+rect = [68.1527, 457.524, 413.551, 476.016]
+pii = true
+
+[[fields]]
+id = "id.address.city"
+field = "Use all caps to enter City or Post Office"
+kind = "text"
+page = 1
+rect = [68.5693, 425.292, 270.41, 443.697]
+pii = true
+
+[[fields]]
+id = "id.address.state"
+field = "Use all caps to enter two character State abbreviation"
+kind = "text"
+page = 1
+rect = [284.52, 425.292, 315.195, 443.697]
+pii = true
+
+[[fields]]
+id = "id.address.zip"
+field = "Enter five digit Zip Code"
+kind = "text"
+page = 1
+rect = [328.078, 425.292, 399.857, 443.697]
+pii = true
+
+[[fields]]
+id = "id.address.country"
+field = "Use all caps to enter two character Country Code"
+kind = "text"
+page = 1
+rect = [68.9532, 394.074, 114.424, 412.479]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.phone"
+field = "Enter Daytime Telephone Number without parenthesis, dashes or spaces"
+kind = "text"
+page = 1
+rect = [142.569, 393.39, 294.717, 412.409]
+pii = true
+
+[[fields]]
+id = "pa.pa40.l0.residency.resident"
+field = "Residency Status"
+kind = "checkbox"
+page = 1
+rect = [427.233, 641.04, 442.57, 649.629]
+pii = false
+on_value = "1"
+
+[[fields]]
+id = "pa.pa40.l0.residency.nonresident"
+field = "Residency Status"
+kind = "checkbox"
+page = 1
+rect = [427.233, 629.508, 442.57, 638.097]
+pii = false
+on_value = "2"
+
+[[fields]]
+id = "pa.pa40.l0.residency.part_year"
+field = "Residency Status"
+kind = "checkbox"
+page = 1
+rect = [427.233, 619.078, 442.57, 627.667]
+pii = false
+on_value = "3"
+
+[[fields]]
+id = "pa.pa40.l0.filing.single"
+field = "Filing Status"
+kind = "checkbox"
+page = 1
+rect = [427.233, 582.882, 442.57, 591.471]
+pii = false
+on_value = "1"
+
+[[fields]]
+id = "pa.pa40.l0.filing.mfj"
+field = "Filing Status"
+kind = "checkbox"
+page = 1
+rect = [427.233, 571.839, 442.57, 580.428]
+pii = false
+on_value = "2"
+
+[[fields]]
+id = "pa.pa40.l0.filing.mfs"
+field = "Filing Status"
+kind = "checkbox"
+page = 1
+rect = [427.233, 560.719, 442.57, 569.308]
+pii = false
+on_value = "3"
+
+[[fields]]
+id = "pa.pa40.l1a"
+field = "1a. Gross Compensation"
+kind = "money-dollars"
+page = 1
+rect = [420.923, 360.584, 555.391, 378.375]
+pii = false
+
+[[fields]]
+id = "pa.pa40.l1b"
+field = "1b. Unreimbursed Employee Business Expenses"
+kind = "money-dollars"
+page = 1
+rect = [420.923, 339.598, 555.391, 357.389]
+pii = false
+
+[[fields]]
+id = "pa.pa40.l1c"
+field = "1c. Net Compensation"
+kind = "money-dollars"
+page = 1
+rect = [420.543, 318.125, 555.391, 335.917]
+pii = false
+
+[[fields]]
+id = "pa.pa40.l2"
+field = "2. Interest Income"
+kind = "money-dollars"
+page = 1
+rect = [420.543, 296.506, 555.391, 314.591]
+pii = false
+
+[[fields]]
+id = "pa.pa40.l3"
+field = "3. Dividend  and Capital Gains Distributions Income"
+kind = "money-dollars"
+page = 1
+rect = [420.493, 274.461, 554.961, 291.959]
+pii = false
+
+[[fields]]
+id = "pa.pa40.l4.loss"
+field = "4. Loss"
+kind = "checkbox"
+page = 1
+rect = [375.371, 252.348, 392.548, 262.778]
+pii = false
+on_value = "none"
+
+[[fields]]
+id = "pa.pa40.l4"
+field = "4. Net Income or Loss from the Operation of a Business, etc"
+kind = "money-dollars"
+page = 1
+rect = [420.923, 253.561, 555.391, 270.739]
+pii = false
+negative = "preprinted-parentheses"
+
+[[fields]]
+id = "pa.pa40.l5.loss"
+field = "5. Loss"
+kind = "checkbox"
+page = 1
+rect = [375.371, 230.671, 392.548, 241.101]
+pii = false
+on_value = "none"
+
+[[fields]]
+id = "pa.pa40.l5"
+field = "5. Net Gain or Loss from Sale, etc. of Property"
+kind = "money-dollars"
+page = 1
+rect = [420.924, 231.37, 555.391, 249.775]
+pii = false
+negative = "preprinted-parentheses"
+
+[[fields]]
+id = "pa.pa40.l6.loss"
+field = "6. Loss"
+kind = "checkbox"
+page = 1
+rect = [375.371, 208.966, 392.548, 219.396]
+pii = false
+on_value = "none"
+
+[[fields]]
+id = "pa.pa40.l6"
+field = "6. Net Income or Loss from Rents, etc"
+kind = "money-dollars"
+page = 1
+rect = [420.923, 209.75, 555.391, 226.928]
+pii = false
+negative = "preprinted-parentheses"
+
+[[fields]]
+id = "pa.pa40.l7"
+field = "7. Estate or Trust income"
+kind = "money-dollars"
+page = 1
+rect = [420.923, 188.531, 555.391, 206.935]
+pii = false
+
+[[fields]]
+id = "pa.pa40.l8"
+field = "8. Gambling and Lottery Winnings"
+kind = "money-dollars"
+page = 1
+rect = [420.543, 166.806, 555.391, 183.984]
+pii = false
+
+[[fields]]
+id = "pa.pa40.l9"
+field = "9. Total PA Taxable Income"
+kind = "money-dollars"
+page = 1
+rect = [420.164, 144.901, 555.391, 162.693]
+pii = false
+
+[[fields]]
+id = "pa.pa40.l10"
+field = "10.  Other Deductions"
+kind = "money-dollars"
+page = 1
+rect = [420.164, 123.101, 555.391, 140.892]
+pii = false
+
+[[fields]]
+id = "pa.pa40.l11"
+field = "11. Adjusted PA Taxable Income"
+kind = "money-dollars"
+page = 1
+rect = [420.77, 101.964, 555.998, 120.369]
+pii = false
+
+[[fields]]
+id = "id.taxpayer.ssn.page2"
+field = "Enter SSN shown first without dashes or spaces"
+kind = "ssn"
+page = 2
+rect = [120.968, 709.178, 259.619, 727.583]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.page2"
+field = "Name(s)"
+kind = "text"
+page = 2
+rect = [296.788, 707.873, 555.683, 725.052]
+pii = true
+
+[[fields]]
+id = "pa.pa40.l12"
+field = "12. PA Tax Liability. Multiply Line 11 by 3.07%"
+kind = "money-dollars"
+page = 2
+rect = [420.692, 686.45, 556.888, 705.467]
+pii = false
+
+[[fields]]
+id = "pa.pa40.l13"
+field = "13. Total PA Tax Withheld"
+kind = "money-dollars"
+page = 2
+rect = [420.692, 664.729, 556.888, 683.748]
+pii = false
+
+[[fields]]
+id = "pa.pa40.l18"
+field = "18.Total Estimated Payments and Credits"
+kind = "money-dollars"
+page = 2
+rect = [420.692, 557.153, 556.888, 576.171]
+pii = false
+
+[[fields]]
+id = "pa.pa40.l19a.unmarried"
+field = "Tax Forgiveness"
+kind = "checkbox"
+page = 2
+rect = [143.769, 533.645, 161.56, 545.303]
+pii = false
+on_value = "1"
+
+[[fields]]
+id = "pa.pa40.l19a.married"
+field = "Tax Forgiveness"
+kind = "checkbox"
+page = 2
+rect = [238.243, 533.645, 256.034, 545.303]
+pii = false
+on_value = "2"
+
+[[fields]]
+id = "pa.pa40.l19b"
+field = "Dependents"
+kind = "text"
+page = 2
+rect = [526.702, 535.108, 557.969, 553.593]
+pii = false
+
+[[fields]]
+id = "pa.pa40.l20"
+field = "20. Total Eligibility Income"
+kind = "money-dollars"
+page = 2
+rect = [301.387, 513.438, 436.596, 531.883]
+pii = false
+
+[[fields]]
+id = "pa.pa40.l21"
+field = "21. Tax Forgiveness Credit"
+kind = "money-dollars"
+page = 2
+rect = [420.692, 490.886, 556.888, 509.904]
+pii = false
+
+[[fields]]
+id = "pa.pa40.l22"
+field = "22. Resident Credit"
+kind = "money-dollars"
+page = 2
+rect = [420.692, 469.764, 556.888, 488.783]
+pii = false
+
+[[fields]]
+id = "pa.pa40.l23"
+field = "23.Total Other Credits"
+kind = "money-dollars"
+page = 2
+rect = [420.692, 446.508, 556.888, 465.526]
+pii = false
+
+[[fields]]
+id = "pa.pa40.l24"
+field = "24. Total Payments and Credits"
+kind = "money-dollars"
+page = 2
+rect = [420.692, 425.522, 556.888, 444.54]
+pii = false
+
+[[fields]]
+id = "pa.pa40.l25"
+field = "25. USE TAX"
+kind = "money-dollars"
+page = 2
+rect = [420.692, 403.669, 556.888, 422.688]
+pii = false
+
+[[fields]]
+id = "pa.pa40.l26"
+field = "26. TAX DUE"
+kind = "money-dollars"
+page = 2
+rect = [421.105, 382.32, 557.301, 401.339]
+pii = false
+
+[[fields]]
+id = "pa.pa40.l27"
+field = "27.Penalties and Interest"
+kind = "money-dollars"
+page = 2
+rect = [420.692, 362.23, 556.888, 381.248]
+pii = false
+
+[[fields]]
+id = "pa.pa40.l28"
+field = "28. TOTAL PAYMENT"
+kind = "money-dollars"
+page = 2
+rect = [421.175, 340.371, 557.371, 358.776]
+pii = false
+
+[[fields]]
+id = "pa.pa40.l29"
+field = "29. OVERPAYMENT"
+kind = "money-dollars"
+page = 2
+rect = [420.692, 317.309, 556.888, 336.327]
+pii = false
+
+[[fields]]
+id = "pa.pa40.l30"
+field = "30. Refund"
+kind = "money-dollars"
+page = 2
+rect = [420.692, 295.645, 556.888, 314.663]
+pii = false

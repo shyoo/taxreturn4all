@@ -1,0 +1,8 @@
+# Final 2025 Form 5329, lines 4,17,25,49; i5329 (2025) p.5 Line 4.
+source = "Form 5329 (2025) lines 4,17,25,49; i5329 (2025) p.5 Line 4"
+excess_rate = "6"
+simple_early_rate = "25"
+# At least three places permitted by Form 8606 line 10; choose six for stable pro-rata.
+ratio_places = 6
+# Notice 2024-80 p. 5; Form 1040 Instructions (2025) p. 27: IRC § 408(d)(8) annual QCD limit per owner.
+qcd_limit = "108000.00"

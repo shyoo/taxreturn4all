@@ -1,0 +1,55 @@
+# Primary IRS sources for TY2026 Form 8962 (Premium Tax Credit) and Form 1095-A.
+
+[[source]]
+id = "irs.rp-25-25.2025"
+title = "Rev. Proc. 2025-25: 2026 Applicable Percentage Table and Indexed Amounts under IRC Section 36B"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-drop/rp-25-25.pdf"
+revision = "2025"
+retrieved = "2026-12-04"
+sha256 = "ba950034c6d6d7f6ca70b9dc94754d923acc34f3d5646593fd12340fb6b67697"
+
+[[source]]
+id = "irs.dft.f8962.2026"
+title = "Draft 2026 Form 8962, Premium Tax Credit (PTC)"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-dft/f8962--dft.pdf"
+revision = "2026-draft"
+retrieved = "2026-12-04"
+sha256 = "5b692171ee43a4596eabfcaad83bea920e6356c492656a1648f2aaf018cd1d35"
+
+[[source]]
+id = "irs.dft.i8962.2026"
+title = "Draft 2026 Instructions for Form 8962, Premium Tax Credit (PTC)"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-dft/i8962--dft.pdf"
+revision = "2026-draft"
+retrieved = "2026-12-04"
+sha256 = "06eb732540186302b2146e0ac61d86e39e4c9d28dc8b05969043e940797459fe"
+
+[[source]]
+id = "irs.f8962.2025"
+title = "2025 Form 8962, Premium Tax Credit (PTC)"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-pdf/f8962.pdf"
+revision = "2025"
+retrieved = "2026-12-04"
+sha256 = "dc7d2c6b566cac66badae721e2ce47ac47bb4e8b71aafb01721ff7368d803099"
+
+[[source]]
+id = "irs.i8962.2025"
+title = "2025 Instructions for Form 8962, Premium Tax Credit (PTC)"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-pdf/i8962.pdf"
+revision = "2025"
+retrieved = "2026-12-04"
+sha256 = "f4ac86ada178e8aaaf98124b3450cad0cd5d84f7b16bcadd2dd47910e07bf9a2"
+
+[[source]]
+id = "irs.f1095a.2025"
+title = "Form 1095-A, Health Insurance Marketplace Statement"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-pdf/f1095a.pdf"
+revision = "2025"
+retrieved = "2026-12-04"
+sha256 = "161686f5866e18c350c0b4397a72441b26091a2962bc4bab149433762c4efca1"

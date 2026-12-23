@@ -1,0 +1,48 @@
+[meta]
+id = "ia-senior-retirement-ss"
+tax_year = 2026
+jurisdictions = ["us", "ia"]
+provenance = "synthetic"
+source = "ia-leg.code-422-7.2026; ia-dor.obbba-withholding.2026; research/specs/2026/ia/resident.md"
+notes = "Single full-year IA resident age 68 (dob 1958-04-10) with $42,000 W-2 ($900 IA wh), $45,000 pension (1099-R code 7, $900 IA wh), and $24,000 SSA-1099 ($20,400 federally taxable; FAGI = $107,400). 2026 fed std ded $18,150 ($16,100 + $2,050) + Schedule 1-A senior deduction $4,056 -> FTI = $85,194. IA Schedule 1 subtracts $20,400 SS + $45,000 retirement = -$65,400 -> IA taxable income = $19,794; 3.8% tax = $752 less $60 credits = $692; refund $1,108."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1958-04-10"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ia.residency" = "full_year_resident"
+"ia.local_tax_applicable" = false
+"ia.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "42000.00", "2" = "4000.00", "15" = "IA", "16" = "42000.00", "17" = "900.00" }
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "45000.00", "2a" = "45000.00", "7" = "7", "14" = "900.00", "15" = "IA" }
+
+[[documents]]
+kind = "ssa-1099"
+owner = "taxpayer"
+boxes = { "5" = "24000.00" }
+
+[expected]
+"us.f1040.l6b" = "20400"
+"us.f1040.l11b" = "107400"
+"us.f1040.l12e" = "18150"
+"us.sch1a.l37" = "4056"
+"ia.ia1040.l2" = "85194"
+"ia.sch1.l5b" = "20400"
+"ia.sch1.l7b" = "45000"
+"ia.ia1040.l4" = "19794"
+"ia.ia1040.l5" = "752"
+"ia.ia1040.l8" = "60"
+"ia.ia1040.l12" = "692"
+"ia.summary.agi" = "107400"
+"ia.summary.total_tax" = "692"
+"ia.summary.refund_or_owed" = "1108"

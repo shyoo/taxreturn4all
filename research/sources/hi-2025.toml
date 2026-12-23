@@ -1,0 +1,126 @@
+# Hawaii Department of Taxation and Hawaii Legislature sources, tax year 2025.
+
+[[source]]
+id = "hidotax.n11.2025"
+title = "2025 Hawaii Form N-11, Individual Income Tax Return (Resident)"
+publisher = "HI-DOTAX"
+url = "https://files.hawaii.gov/tax/forms/2025/n11_i.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "b8ea0d539a3f75d92f66aff6425b66b3277027dde47a367593aa71bf2e52f01a"
+notes = "Official TY2025 Hawaii Form N-11 resident individual income tax return."
+
+[[source]]
+id = "hidotax.n11ins.2025"
+title = "2025 Hawaii Form N-11 Instructions, Schedules, and Tax Tables"
+publisher = "HI-DOTAX"
+url = "https://files.hawaii.gov/tax/forms/2025/n11ins.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "7160595e466b376ba9c14da1540d21532be9e05d48d01d877f5d953c85e4e4d4"
+notes = "Official TY2025 Form N-11 instructions including Tax Rate Schedules, Tax Table, Capital Gain/Tax Worksheet, and line-by-line rules."
+
+[[source]]
+id = "hidotax.n15.2025"
+title = "2025 Hawaii Form N-15, Individual Income Tax Return (Nonresident and Part-Year Resident)"
+publisher = "HI-DOTAX"
+url = "https://files.hawaii.gov/tax/forms/2025/n15_i.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "54f2b92963188bbbf297784ba1e622d5e301a187497748bafeba51404c5a143d"
+notes = "Official TY2025 Form N-15 for nonresident and part-year resident boundary citations."
+
+[[source]]
+id = "hidotax.n15ins.2025"
+title = "2025 Hawaii Form N-15 Instructions"
+publisher = "HI-DOTAX"
+url = "https://files.hawaii.gov/tax/forms/2025/n15ins.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "b946db310df825bc52c8d8f7c7ba509368f7fa4135972af105f8f90cf15c5357"
+notes = "Official TY2025 Form N-15 instructions for residency/part-year scope boundaries."
+
+[[source]]
+id = "hidotax.schx.2025"
+title = "2025 Hawaii Schedule X, Tax Credits for Hawaii Residents"
+publisher = "HI-DOTAX"
+url = "https://files.hawaii.gov/tax/forms/2025/schx_i.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "43c82bbfe24a73cb5953aec1bfd43cb277fd18c64e8b59be682a22456f3cf39b"
+notes = "Official TY2025 Hawaii Schedule X (refundable food/excise, low-income household renters, and child/dependent care credits)."
+
+[[source]]
+id = "hidotax.schcr.2025"
+title = "2025 Hawaii Schedule CR, Schedule of Tax Credits"
+publisher = "HI-DOTAX"
+url = "https://files.hawaii.gov/tax/forms/2025/schcr_i.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "e1e0eba2515400b7776316c8cd67007376c15f5f9ff417ec011429b4638645e9"
+notes = "Official TY2025 Hawaii Schedule CR summary of nonrefundable and refundable tax credits."
+
+[[source]]
+id = "hidotax.schcrins.2025"
+title = "2025 Hawaii Schedule CR Instructions"
+publisher = "HI-DOTAX"
+url = "https://files.hawaii.gov/tax/forms/2025/schcrins.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "d97d500dcbcf9e405c0a061e6a18cb2e95a105a6564e59e5680b0df005b74a1c"
+notes = "Official TY2025 Hawaii Schedule CR instructions."
+
+[[source]]
+id = "hileg.hrs235_51.2025"
+title = "Hawaii Revised Statutes § 235-51: Tax imposed on individuals; rates"
+publisher = "HI-Legislature"
+url = "https://www.capitol.hawaii.gov/hrscurrent/Vol04_Ch0201-0257/HRS0235/HRS_0235-0051.htm"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "547015d99a6c442b94e47390ab1aa63739e83d030ef1ae3a768031f39bac66e9"
+format = "html"
+notes = "Hawaii statutory individual income tax rate schedules (including Act 46 SLH 2024 widening for TY2025) and 7.25% max capital gains rate."
+
+[[source]]
+id = "hileg.hrs235_54.2025"
+title = "Hawaii Revised Statutes § 235-54: Exemptions"
+publisher = "HI-Legislature"
+url = "https://www.capitol.hawaii.gov/hrscurrent/Vol04_Ch0201-0257/HRS0235/HRS_0235-0054.htm"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "a93b10de5f0533a2606e8e99d0c9b7521db638e8604fae53e57aa3c034f37ef0"
+format = "html"
+notes = "Hawaii statutory $1,144 personal/dependent/age-65+ exemption and $7,000 blind/deaf/totally disabled exemption."
+
+[[source]]
+id = "hileg.hrs235_7.2025"
+title = "Hawaii Revised Statutes § 235-7: Other provisions as to gross income, adjusted gross income, and taxable income"
+publisher = "HI-Legislature"
+url = "https://www.capitol.hawaii.gov/hrscurrent/Vol04_Ch0201-0257/HRS0235/HRS_0235-0007.htm"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "97922b83dcda9bed7670092e3be93994cc04e3a8becb34cc0d66d69ee0dd8e0e"
+format = "html"
+notes = "Hawaii statutory exclusions for Social Security, qualifying employer-funded/government pensions, and U.S. obligations."
+
+[[source]]
+id = "hileg.hrs235_2_4.2025"
+title = "Hawaii Revised Statutes § 235-2.4: Operation of certain Internal Revenue Code provisions; sections 63 to 530"
+publisher = "HI-Legislature"
+url = "https://www.capitol.hawaii.gov/hrscurrent/Vol04_Ch0201-0257/HRS0235/HRS_0235-0002_0004.htm"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "0ab31350f3704d5665a15916ddaa4f112f608e94fb2347be1d83a55ee8c2202d"
+format = "html"
+notes = "Hawaii statutory standard deduction (including Act 46 SLH 2024 increase for TY2025) and IRC conformity modifications."
+
+
+[[source]]
+id = "hidotax.blank.n11.2025"
+title = "2025 Hawaii Form N-11 Fillable Resident Individual Income Tax Return"
+publisher = "HI-DOTAX"
+url = "https://files.hawaii.gov/tax/forms/2025/n11_f.pdf"
+revision = "2025"
+retrieved = "2026-11-23"
+sha256 = "e0e707e1d2b3c58ec1e7bc837fce54ec87e61b8933fd2795dd8014147692b999"
+notes = "Official fillable AcroForm TY2025 Hawaii Form N-11."

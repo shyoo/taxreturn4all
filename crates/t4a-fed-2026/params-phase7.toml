@@ -1,0 +1,30 @@
+# Federal Phase-7 Parameters — Tax Year 2026
+# Every constant cites primary IRS / statutory sources registered in research/sources/*.toml.
+
+[f8995a]
+source = "irs.rp-25-32.2025 § 4.26, pp. 21-22; congress.pl119-21.2025 § 70105, pp. 91-92; congress.usc26.2026 § 199A; irs.dft.f8995a.2026; irs.dft.i8995a.2026"
+threshold_mfj = "403500"
+threshold_mfs = "201775"
+threshold_other = "201750"
+phasein_range_mfj = "150000"
+phasein_range_other = "75000"
+qbi_rate = "0.20"
+w2_only_rate = "0.50"
+w2_mixed_rate = "0.25"
+ubia_rate = "0.025"
+active_qbi_min_threshold = "1000"
+active_qbi_min_deduction = "400"
+
+[f8615]
+source = "irs.rp-25-32.2025 § 4.02, p. 12; congress.usc26.2026 § 1(g); irs.dft.f8615.2026; irs.dft.i8615.2026"
+unearned_threshold = "2700"
+dep_min_std_deduction = "1350"
+
+[f2555]
+source = "irs.rp-25-32.2025 § 4.39, p. 25; congress.usc26.2026 § 911; irs.dft.f2555.2026; irs.dft.i2555.2026; irs.dft.i1040gi.2026, p. 40"
+max_exclusion = "132900"
+tax_year_days = 365
+housing_base_daily = "58.26"
+housing_base_annual = "21264"
+housing_limit_daily = "109.23"
+housing_limit_annual = "39870"

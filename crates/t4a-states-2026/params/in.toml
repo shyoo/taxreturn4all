@@ -1,0 +1,47 @@
+# Indiana parameters for tax year 2026 (returns filed in 2027).
+#
+# Every group carries `source`: citations into documents registered in
+# research/sources/in-2026.toml (and baseline 2025 IT-40 structural references).
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("2.95" = 2.95%).
+
+[regime]
+source = "in-dor.dn01.2026; in-dor.es40.2026; in-dor.ib128.2026; in-dor.it40.2025 baseline"
+regime = "flat_tax"
+starting_point = "federal_agi"
+filing_required = true
+
+[flat_tax]
+source = "IN DOR Departmental Notice #1 p.2 (in-dor.dn01.2026); Form ES-40 (2026) p.2 (in-dor.es40.2026); IB #128 Ex. #11 (in-dor.ib128.2026); IN DOR Tax Rates (in-dor.rates-fees.2026)"
+rate = "2.95"
+over = "0"
+
+[exemptions]
+source = "IN DOR IB #117 pp.2-6 (in-dor.ib117.2025); Form IT-40 Schedule 3 (2025) baseline (in-dor.it40-sch3.2025); IC 6-3-1-3.5"
+personal = "1000"
+personal_mfj = "2000"
+dependent = "1000"
+dependent_gross_income_limit = "4400"
+additional_dependent_child = "1500"
+additional_dependent_child_first_time_total = "3000"
+additional_adopted_child = "3000"
+age_65_or_blind = "1000"
+low_income_65_plus = "500"
+low_income_65_plus_agi_limit = "40000"
+low_income_65_plus_agi_limit_mfs = "20000"
+
+[deductions]
+source = "IN DOR IT-40 Booklet (2025) pp.16-18 baseline (in-dor.it40-booklet.2025); IB #128 (in-dor.ib128.2026)"
+renters_cap = "3000"
+renters_cap_mfs = "1500"
+property_tax_cap = "2500"
+property_tax_cap_mfs = "1250"
+private_school_per_child = "1000"
+social_security_exempt = true
+rrb_exempt = true
+us_govt_interest_exempt = true
+
+[county_tax]
+source = "IN DOR Departmental Notice #1 p.5 (in-dor.dn01.2026); Schedule CT-40 (2025) baseline (in-dor.ct40.2025)"
+tier1_supported = false
+min_county_rate = "0.5"
+max_county_rate = "3"

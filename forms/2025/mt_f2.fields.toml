@@ -1,0 +1,407 @@
+form = "f2"
+jurisdiction = "mt"
+year = 2025
+source = "mtdor.f2.2025"
+pdf = "research/cache/mtdor.f2.2025.pdf"
+sequence = "0"
+complete = false
+
+# ---------------------------------------------------------------------------
+# Page 1 — Identity, Address, Income, Tax, Credits, Payments & Refund/Due
+# ---------------------------------------------------------------------------
+
+[[fields]]
+id = "id.taxpayer.name.first"
+field = "Primary Taxpayer's First Name"
+kind = "text"
+page = 1
+rect = [34.8071, 671.996, 158.189, 684.236]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.middle"
+field = "Primary Taxpayer's Middle Initial"
+kind = "text"
+page = 1
+rect = [158.408, 671.996, 170.375, 684.236]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.last"
+field = "Primary Taxpayer's Last Name"
+kind = "text"
+page = 1
+rect = [170.844, 671.996, 416.898, 684.236]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "Primary Taxpayer's SSN"
+kind = "ssn"
+page = 1
+rect = [417.461, 671.996, 517.28, 684.236]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.first"
+field = "Spouse's First Name"
+kind = "text"
+page = 1
+rect = [34.8071, 647.836, 158.189, 660.076]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.middle"
+field = "Spouse's Middle Initial"
+kind = "text"
+page = 1
+rect = [158.408, 647.836, 170.375, 660.076]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.last"
+field = "Spouse's Last Name"
+kind = "text"
+page = 1
+rect = [170.844, 647.836, 416.898, 660.076]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn"
+field = "Spouse's SSN"
+kind = "ssn"
+page = 1
+rect = [417.461, 647.836, 517.28, 660.076]
+pii = true
+
+[[fields]]
+id = "id.address.street"
+field = "Mailing Address"
+kind = "text"
+page = 1
+rect = [34.8071, 624.083, 287.899, 636.323]
+pii = true
+
+[[fields]]
+id = "id.address.city"
+field = "City"
+kind = "text"
+page = 1
+rect = [288.335, 624.083, 449.516, 636.323]
+pii = true
+
+[[fields]]
+id = "id.address.state"
+field = "State"
+kind = "text"
+page = 1
+rect = [449.989, 624.083, 473.007, 636.323]
+pii = true
+
+[[fields]]
+id = "id.address.zip"
+field = "Zip+4 Code"
+kind = "text"
+page = 1
+rect = [473.631, 624.083, 576.285, 636.323]
+pii = true
+
+[[fields]]
+id = "mt.f2.l1"
+field = "Page 1 Line 1"
+kind = "money-dollars"
+page = 1
+rect = [482.545, 539.855, 561.854, 551.818]
+pii = false
+
+[[fields]]
+id = "mt.f2.l2"
+field = "Page 1 Line 2"
+kind = "money-dollars"
+page = 1
+rect = [482.545, 527.873, 561.854, 539.836]
+pii = false
+
+[[fields]]
+id = "mt.f2.l3"
+field = "Page 1 Line 3"
+kind = "money-dollars"
+page = 1
+rect = [482.545, 515.881, 561.854, 527.844]
+pii = false
+
+[[fields]]
+id = "mt.f2.l4"
+field = "Page 1 Line 4"
+kind = "money-dollars"
+page = 1
+rect = [482.545, 503.89, 561.854, 515.853]
+pii = false
+
+[[fields]]
+id = "mt.f2.l5"
+field = "Page 1 Line 5"
+kind = "money-dollars"
+page = 1
+rect = [482.545, 491.899, 561.854, 503.862]
+pii = false
+
+[[fields]]
+id = "mt.f2.l6"
+field = "Page 1 Line 6"
+kind = "money-dollars"
+page = 1
+rect = [482.545, 467.917, 561.854, 479.88]
+pii = false
+
+[[fields]]
+id = "mt.f2.l7"
+field = "Page 1 Line 7"
+kind = "money-dollars"
+page = 1
+rect = [482.545, 443.926, 561.854, 455.889]
+pii = false
+
+[[fields]]
+id = "mt.f2.l8"
+field = "Page 1 Line 8"
+kind = "money-dollars"
+page = 1
+rect = [482.545, 419.943, 561.854, 431.906]
+pii = false
+
+[[fields]]
+id = "mt.f2.l9"
+field = "Page 1 Line 9"
+kind = "money-dollars"
+page = 1
+rect = [482.545, 419.915, 561.854, 407.952]
+pii = false
+
+[[fields]]
+id = "mt.f2.l10"
+field = "Page 1 Line 10"
+kind = "money-dollars"
+page = 1
+rect = [482.545, 407.924, 561.854, 395.961]
+pii = false
+
+[[fields]]
+id = "mt.f2.l11a"
+field = "Page 1 Line 11a"
+kind = "money-dollars"
+page = 1
+rect = [374.545, 371.978, 453.854, 383.941]
+pii = false
+
+[[fields]]
+id = "mt.f2.l11b"
+field = "Page 1 Line 11b"
+kind = "money-dollars"
+page = 1
+rect = [374.545, 359.987, 453.854, 371.95]
+pii = false
+
+[[fields]]
+id = "mt.f2.l11"
+field = "Page 1 Line 11"
+kind = "money-dollars"
+page = 1
+rect = [482.545, 312.025, 561.854, 323.988]
+pii = false
+
+[[fields]]
+id = "mt.f2.l12"
+field = "Page 1 Line 12"
+kind = "money-dollars"
+page = 1
+rect = [482.545, 300.035, 561.854, 311.998]
+pii = false
+
+[[fields]]
+id = "mt.f2.l15"
+field = "Page 1 Line 15"
+kind = "money-dollars"
+page = 1
+rect = [482.545, 264.063, 561.854, 276.026]
+pii = false
+
+[[fields]]
+id = "mt.f2.l21"
+field = "Page 1 Line 21"
+kind = "money-dollars"
+page = 1
+rect = [482.545, 192.12, 561.854, 204.083]
+pii = false
+
+[[fields]]
+id = "mt.f2.l22"
+field = "Page 1 Line 22"
+kind = "money-dollars"
+page = 1
+rect = [482.545, 168.128, 561.854, 180.091]
+pii = false
+
+[[fields]]
+id = "mt.f2.l23"
+field = "Page 1 Line 23"
+kind = "money-dollars"
+page = 1
+rect = [482.545, 156.137, 561.854, 168.1]
+pii = false
+
+[[fields]]
+id = "mt.f2.l24"
+field = "Page 1 Line 24"
+kind = "money-dollars"
+page = 1
+rect = [482.545, 144.146, 561.854, 156.109]
+pii = false
+
+[[fields]]
+id = "mt.f2.l26"
+field = "Page 1 Line 26"
+kind = "money-dollars"
+page = 1
+rect = [482.545, 120.182, 561.854, 132.146]
+pii = false
+
+# ---------------------------------------------------------------------------
+# Page 2 — Montana Individual Income Tax Calculation & DOBs
+# ---------------------------------------------------------------------------
+
+[[fields]]
+id = "id.taxpayer.name.last.page2"
+field = "Primary Taxpayer's Last Name"
+kind = "text"
+page = 2
+rect = [72.7788, 731.979, 330.942, 744.219]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page2"
+field = "Primary Taxpayer's SSN"
+kind = "ssn"
+page = 2
+rect = [453.276, 731.979, 552.276, 744.219]
+pii = true
+
+[[fields]]
+id = "mt.f2.p2.l1"
+field = "Page 2 Line 1"
+kind = "money-dollars"
+page = 2
+rect = [482.295, 671.885, 561.604, 683.848]
+pii = false
+
+[[fields]]
+id = "mt.f2.p2.l2"
+field = "Page 2 Line 2"
+kind = "money-dollars"
+page = 2
+rect = [482.295, 659.883, 561.604, 671.846]
+pii = false
+
+[[fields]]
+id = "mt.f2.p2.l3"
+field = "Page 2 Line 3"
+kind = "money-dollars"
+page = 2
+rect = [482.295, 647.882, 561.604, 659.845]
+pii = false
+
+[[fields]]
+id = "mt.f2.p2.l4"
+field = "Page 2 Line 4"
+kind = "money-dollars"
+page = 2
+rect = [482.295, 635.88, 561.604, 647.843]
+pii = false
+
+[[fields]]
+id = "mt.f2.p2.l5"
+field = "Page 2 Line 5"
+kind = "money-dollars"
+page = 2
+rect = [482.295, 587.874, 561.604, 599.837]
+pii = false
+
+[[fields]]
+id = "mt.f2.p2.l6"
+field = "Page 2 Line 6"
+kind = "money-dollars"
+page = 2
+rect = [482.295, 575.872, 561.604, 587.835]
+pii = false
+
+[[fields]]
+id = "mt.f2.p2.l7"
+field = "Page 2 Line 7"
+kind = "money-dollars"
+page = 2
+rect = [482.295, 563.871, 561.604, 575.834]
+pii = false
+
+[[fields]]
+id = "mt.f2.p2.l8"
+field = "Page 2 Line 8"
+kind = "money-dollars"
+page = 2
+rect = [482.295, 551.869, 561.604, 563.832]
+pii = false
+
+[[fields]]
+id = "mt.f2.p2.l9"
+field = "Page 2 Line 9"
+kind = "money-dollars"
+page = 2
+rect = [482.295, 539.867, 561.604, 551.83]
+pii = false
+
+[[fields]]
+id = "mt.f2.p2.l10"
+field = "Page 2 Line 10"
+kind = "money-dollars"
+page = 2
+rect = [482.295, 527.866, 561.604, 539.829]
+pii = false
+
+[[fields]]
+id = "mt.f2.p2.l11"
+field = "Page 2 Line 11"
+kind = "money-dollars"
+page = 2
+rect = [482.295, 515.864, 561.604, 527.827]
+pii = false
+
+[[fields]]
+id = "mt.f2.p2.l12"
+field = "Page 2 Line 12"
+kind = "money-dollars"
+page = 2
+rect = [482.295, 467.858, 561.604, 479.821]
+pii = false
+
+[[fields]]
+id = "mt.f2.p2.l13"
+field = "Page 2 Line 13"
+kind = "money-dollars"
+page = 2
+rect = [482.295, 443.855, 561.604, 455.818]
+pii = false
+
+[[fields]]
+id = "id.taxpayer.dob"
+field = "Taxpayer Date of Birth"
+kind = "date"
+page = 2
+rect = [480.082, 227.946, 575.81, 240.186]
+pii = true
+
+[[fields]]
+id = "id.spouse.dob"
+field = "Spouse's Date of Birth"
+kind = "date"
+page = 2
+rect = [480.082, 191.898, 575.81, 204.138]
+pii = true

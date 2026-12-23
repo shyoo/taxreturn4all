@@ -1,0 +1,120 @@
+[meta]
+id = "parity-2025-p08-hoh-dependent-parent"
+tax_year = 2025
+jurisdictions = ["us", "ca"]
+provenance = "synthetic"
+source = "research/P08-DEPENDENT-PARENT-2025.md; independently derived from registered TY2025 IRS/FTB sources"
+notes = "Synthetic qualifying-relative dependent-parent HOH scenario: surviving spouse whose spouse died before 2025 (2020-06-15) and who did not remarry. Dependent parent born 1955-09-20 (age 70) lived with the taxpayer all 12 months (365 days), had $1,800 of gross income (< $5,200 threshold), and received over half of their support from the taxpayer. Exercises Federal HOH with a qualifying-relative parent, the $500 Credit for Other Dependents (ODC) on Schedule 8812 and Form 1040 line 19 (without ACTC on line 28), Form 540 line 10 dependent exemption ($475) against positive California tax, and FTB 3532 lines 1b, 2d, 3a No, 3b No, 4 ($1,800), and 5 (365)."
+
+[facts]
+"us.filing_status" = "hoh"
+"us.taxpayer.marital_status_dec31" = "unmarried"
+"ca.ftb3532.marital_status" = "surviving_spouse"
+"us.taxpayer.dob" = "1983-05-14"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.taxpayer.ssn_valid_for_eic" = true
+"us.taxpayer.is_qualifying_child_of_another" = false
+"us.taxpayer.can_be_claimed_as_dependent" = false
+"us.taxpayer.paid_over_half_home_costs" = true
+"us.eic.prior_disallowance" = "none"
+"us.person.0.relationship" = "parent"
+"us.person.0.dob" = "1955-09-20"
+"us.person.0.is_full_time_student" = false
+"us.person.0.is_permanently_totally_disabled" = false
+"us.person.0.citizenship" = "us_citizen"
+"us.person.0.ssn_valid_for_employment" = true
+"us.person.0.ssn_valid_for_eic" = true
+"us.person.0.has_valid_tin" = true
+"us.person.0.months_lived_with_taxpayer" = 12
+"us.person.0.eic_home_in_us_confirmed" = false
+"us.person.0.gross_income" = "1800.00"
+"us.person.0.taxpayer_provided_over_half_support" = true
+"us.person.0.provided_over_half_own_support" = false
+"us.person.0.is_qc_of_other_taxpayer" = false
+"us.person.0.files_joint_return" = false
+"us.person.0.is_married" = false
+"us.person.0.has_competing_claim" = false
+"us.person.0.custodial_parent_released_claim" = false
+"us.person.0.multiple_support_agreement" = false
+"ca.residency" = "full_year_resident"
+"ca.health_coverage.full_year" = true
+"ca.use_tax.method" = "none"
+"ca.dependents.count" = 1
+"ca.ftb3532.person.0.days" = 365
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "56000.00", "2" = "3800.00", "3" = "56000.00", "4" = "3472.00", "5" = "56000.00", "6" = "812.00", "15" = "CA", "16" = "56000.00", "17" = "1100.00" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "250.00" }
+
+# Independent TY2025 derivation: research/P08-DEPENDENT-PARENT-2025.md.
+# Derived from registered sources (irs.p501.2025, irs.i1040gi.2025, irs.f1040s8.2025,
+# irs.i1040s8.2025, ftb.p540.2025, ftb.f3532.2025, ftb.i3532.2025, ftb.p1540.2025).
+[expected]
+"ca.f3532.l1a" = "false"
+"ca.f3532.l1b" = "true"
+"ca.f3532.l2a" = "false"
+"ca.f3532.l2d" = "true"
+"ca.f3532.l3a.yes" = "false"
+"ca.f3532.l3a.no" = "true"
+"ca.f3532.l3b.yes" = "false"
+"ca.f3532.l3b.no" = "true"
+"ca.f3532.l4" = "1800"
+"ca.f3532.l5" = "365"
+
+"us.dependents.count" = "1"
+"us.dependents.ctc_count" = "0"
+"us.dependents.odc_count" = "1"
+"us.f1040.l0.dependent.0.lived" = "true"
+"us.f1040.l0.dependent.0.us" = "false"
+"us.f1040.l0.dependent.0.ctc" = "false"
+"us.f1040.l0.dependent.0.odc" = "true"
+"us.f1040.l1a" = "56000"
+"us.f1040.l2b" = "250"
+"us.f1040.l9" = "56250"
+"us.f1040.l11b" = "56250"
+"us.f1040.l12e" = "23625"
+"us.f1040.l15" = "32625"
+"us.f1040.l16" = "3575"
+"us.sch8812.l4" = "0"
+"us.sch8812.l6" = "1"
+"us.sch8812.l7" = "500"
+"us.sch8812.l8" = "500"
+"us.sch8812.l12" = "500"
+"us.sch8812.l13" = "3575"
+"us.sch8812.l14" = "500"
+"us.f1040.l19" = "500"
+"us.f1040.l24" = "3075"
+"us.f1040.l25a" = "3800"
+"us.f1040.l27a" = "0"
+"us.f1040.l28" = "0"
+"us.f1040.l32" = "0"
+"us.f1040.l33" = "3800"
+"us.f1040.l34" = "725"
+"us.f1040.l35a" = "725"
+"ca.f540.l7" = "153"
+"ca.f540.l10" = "475"
+"ca.f540.l11" = "628"
+"ca.f540.l13" = "56250"
+"ca.f540.l17" = "56250"
+"ca.f540.l18" = "11412"
+"ca.f540.l19" = "44838"
+"ca.f540.l31" = "674"
+"ca.f540.l32" = "628"
+"ca.f540.l33" = "46"
+"ca.f540.l35" = "46"
+"ca.f540.l48" = "46"
+"ca.f540.l64" = "46"
+"ca.f540.l71" = "1100"
+"ca.f540.l75" = "0"
+"ca.f540.l78" = "1100"
+"ca.f540.l91" = "0"
+"ca.f540.l95" = "1100"
+"ca.f540.l97" = "1054"
+"ca.f540.l99" = "1054"
+"ca.f540.l115" = "1054"

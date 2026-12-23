@@ -1,0 +1,27 @@
+[meta]
+id = "nm-part-year-unsupported"
+tax_year = 2025
+jurisdictions = ["us", "nm"]
+provenance = "synthetic"
+source = "nm-trd.pit1-ins.2025 pp.PIT-1-4, PIT-1-21; nm-trd.pit-b.2025"
+required_forms = ["nm.pit1"]
+expected_unsupported = ["nm.residency"]
+notes = "Part-year New Mexico resident boundary scenario. Allocation and apportionment on Schedule PIT-B is outside Tier 1 full-year resident scope, so the engine must emit an Unsupported diagnostic on nm.residency rather than computing full-year PIT-1 tax."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1991-09-10"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"nm.residency" = "part_year_resident"
+"nm.estimated_payments" = "0.00"
+"nm.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "50000.00", "2" = "4500.00", "15" = "NM", "16" = "25000.00", "17" = "900.00" }
+
+[expected]
+"us.f1040.l11a" = "50000"

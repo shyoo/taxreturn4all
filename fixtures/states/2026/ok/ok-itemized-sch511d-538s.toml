@@ -1,0 +1,31 @@
+[meta]
+id = "ok-itemized-sch511d-538s"
+tax_year = 2026
+jurisdictions = ["us", "ok"]
+provenance = "synthetic"
+source = "research/specs/2026/ok/resident.md"
+notes = "Oklahoma Schedule 511-D $17,000 itemized deduction cap and Form 538-S sales tax relief at $20,000 household gross income cliff."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1984-05-10"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.itemizes_deductions" = true
+"us.scha.medical_expenses" = "6500.00"
+"us.scha.salt_real_estate_tax" = "18000.00"
+"us.scha.charity_cash" = "19000.00"
+"ok.residency" = "full_year_resident"
+"ok.sales_tax_relief.claimed" = true
+"ok.sales_tax_relief.physical_disability" = true
+"ok.household_gross_income" = "35000.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "35000.00", "15" = "OK", "16" = "35000.00", "17" = "500.00" }
+
+[expected]
+"ok.f511.l10" = "39700"
+"ok.f511.l25" = "40"

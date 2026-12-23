@@ -1,0 +1,38 @@
+[meta]
+id = "nh-mfj-retiree-investments"
+tax_year = 2025
+jurisdictions = ["us", "nh"]
+provenance = "synthetic"
+source = "nh-leg.rsa77.2025; nh-leg.hb2-2023.2023 (Laws 2023, ch. 79, §§ 79:87-79:88); research/specs/2025/nh/resident.md"
+notes = "MFJ full-year NH residents (both age 65+) with $48,000 pension distribution, $15,000 interest, and $25,000 qualified dividends. Despite $40,000 of interest and dividends (above historical pre-repeal RSA 77 thresholds), TY2025 NH tax is $0 following full repeal of RSA Ch. 77."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1957-03-10"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.dob" = "1958-08-22"
+"us.spouse.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"nh.residency" = "full_year_resident"
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "48000", "2a" = "48000", "7" = "7", "7.ira_sep_simple" = "false" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "15000.00" }
+
+[[documents]]
+kind = "1099-div"
+owner = "taxpayer"
+boxes = { "1a" = "25000.00", "1b" = "25000.00" }
+
+[expected]
+"us.f1040.l11a" = "88000"
+"nh.summary.agi" = "88000"
+"nh.summary.total_tax" = "0"
+"nh.summary.refund_or_owed" = "0"

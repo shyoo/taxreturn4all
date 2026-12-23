@@ -1,0 +1,603 @@
+form = "f40"
+jurisdiction = "id"
+year = 2025
+source = "idstc.f40.2025"
+pdf = "research/cache/idstc.f40.2025.pdf"
+sequence = "0"
+complete = false
+
+[[fields]]
+id = "id.taxpayer.name.first"
+field = "FirstName1"
+kind = "text"
+page = 1
+rect = [55.7065, 577.208, 157.24, 593.048]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.middle"
+field = "Initial1"
+kind = "text"
+page = 1
+rect = [161.56, 577.208, 207.28, 593.048]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.last"
+field = "LastName1"
+kind = "text"
+page = 1
+rect = [211.706, 577.746, 315.386, 593.586]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.suffix"
+field = "Suffix1"
+kind = "text"
+page = 1
+rect = [318.426, 577.746, 364.146, 593.586]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "SSN"
+kind = "ssn"
+page = 1
+rect = [368.233, 577.496, 514.36, 593.336]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.first"
+field = "FirstName2"
+kind = "text"
+page = 1
+rect = [55.7065, 546.164, 157.24, 562.004]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.middle"
+field = "MiddleInitial2"
+kind = "text"
+page = 1
+rect = [161.56, 546.164, 207.28, 562.004]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.last"
+field = "LastName2"
+kind = "text"
+page = 1
+rect = [211.619, 546.164, 315.299, 562.004]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.suffix"
+field = "Suffix2"
+kind = "text"
+page = 1
+rect = [318.426, 546.178, 364.146, 562.018]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn"
+field = "SpouseSSN"
+kind = "ssn"
+page = 1
+rect = [368.233, 546.164, 514.36, 562.004]
+pii = true
+
+[[fields]]
+id = "id.address.street"
+field = "CurrentMailing"
+kind = "text"
+page = 1
+rect = [55.7065, 514.581, 363.146, 530.421]
+pii = true
+
+[[fields]]
+id = "id.address.city"
+field = "City"
+kind = "text"
+page = 1
+rect = [55.7065, 486.991, 259.186, 502.831]
+pii = true
+
+[[fields]]
+id = "id.address.state"
+field = "StateAbbrv"
+kind = "text"
+page = 1
+rect = [264.52, 486.991, 292.6, 502.831]
+pii = true
+
+[[fields]]
+id = "id.address.zip"
+field = "ZIPcode"
+kind = "text"
+page = 1
+rect = [297.934, 486.991, 364.174, 502.831]
+pii = true
+
+[[fields]]
+id = "id.address.country"
+field = "Country"
+kind = "text"
+page = 1
+rect = [369.725, 486.991, 571.24, 502.831]
+pii = true
+
+[[fields]]
+id = "id.f40.l0.filing.single"
+field = "FilingStatusSingle"
+kind = "checkbox"
+page = 1
+rect = [58.275, 447.083, 72.315, 461.123]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "id.f40.l0.filing.mfj"
+field = "FilingStatusMarriedJoint"
+kind = "checkbox"
+page = 1
+rect = [131.795, 447.083, 145.835, 461.123]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "id.f40.l0.filing.mfs"
+field = "FilingStatusMarriedSeparate"
+kind = "checkbox"
+page = 1
+rect = [229.655, 447.083, 243.695, 461.123]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "id.f40.l0.filing.hoh"
+field = "FilingStatusHead"
+kind = "checkbox"
+page = 1
+rect = [337.705, 447.083, 351.745, 461.123]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "id.f40.l0.filing.qss"
+field = "SpouseDeceased"
+kind = "checkbox"
+page = 1
+rect = [430.755, 447.083, 444.795, 461.123]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "id.f40.l6a"
+field = "6aYourself"
+kind = "text"
+page = 1
+rect = [120.931, 396.5, 152.431, 410.0]
+pii = false
+
+[[fields]]
+id = "id.f40.l6b"
+field = "6bSpouse"
+kind = "text"
+page = 1
+rect = [225.411, 396.5, 256.911, 410.0]
+pii = false
+
+[[fields]]
+id = "id.f40.l6c"
+field = "6cDependents"
+kind = "text"
+page = 1
+rect = [353.471, 396.5, 384.971, 410.0]
+pii = false
+
+[[fields]]
+id = "id.f40.l6d"
+field = "6dTotalHousehold"
+kind = "text"
+page = 1
+rect = [490.771, 396.5, 522.271, 410.0]
+pii = false
+
+[[fields]]
+id = "id.f40.l7"
+field = "IncomeL7"
+kind = "money-dollars"
+page = 1
+rect = [496.346, 193.116, 556.298, 206.616]
+pii = false
+
+[[fields]]
+id = "id.f40.l8"
+field = "IncomeL8"
+kind = "money-dollars"
+page = 1
+rect = [496.141, 175.46, 556.093, 188.96]
+pii = false
+
+[[fields]]
+id = "id.f40.l9"
+field = "IncomeL9"
+kind = "money-dollars"
+page = 1
+rect = [496.367, 157.09, 556.338, 170.59]
+pii = false
+
+[[fields]]
+id = "id.f40.l10"
+field = "IncomeL10"
+kind = "money-dollars"
+page = 1
+rect = [496.367, 138.793, 556.319, 152.293]
+pii = false
+
+[[fields]]
+id = "id.f40.l11"
+field = "IncomeL11"
+kind = "money-dollars"
+page = 1
+rect = [496.367, 121.065, 556.319, 134.565]
+pii = false
+
+[[fields]]
+id = "id.f40.l12a.taxpayer"
+field = "L12aYourself "
+kind = "checkbox"
+page = 2
+rect = [327.96, 672.108, 338.76, 682.908]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "id.f40.l12a.spouse"
+field = "L12aSpouse"
+kind = "checkbox"
+page = 2
+rect = [394.12, 672.108, 404.92, 682.908]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "id.f40.l12b.taxpayer"
+field = "L12bYourself"
+kind = "checkbox"
+page = 2
+rect = [327.96, 653.888, 338.76, 664.688]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "id.f40.l12b.spouse"
+field = "L12bSpouse"
+kind = "checkbox"
+page = 2
+rect = [394.12, 653.888, 404.92, 664.688]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "id.f40.l12c"
+field = "L12cDependent"
+kind = "checkbox"
+page = 2
+rect = [374.098, 624.868, 384.898, 635.668]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "id.f40.l13"
+field = "TxCompL13"
+kind = "money-dollars"
+page = 2
+rect = [501.921, 603.382, 559.521, 617.0]
+pii = false
+
+[[fields]]
+id = "id.f40.l14"
+field = "TxCompL14"
+kind = "money-dollars"
+page = 2
+rect = [501.921, 585.28, 559.521, 598.899]
+pii = false
+
+[[fields]]
+id = "id.f40.l15"
+field = "TxCompL15"
+kind = "money-dollars"
+page = 2
+rect = [501.921, 567.061, 559.521, 580.679]
+pii = false
+
+[[fields]]
+id = "id.f40.l16"
+field = "TxCompL16"
+kind = "money-dollars"
+page = 2
+rect = [501.921, 549.73, 559.521, 563.348]
+pii = false
+
+[[fields]]
+id = "id.f40.l17"
+field = "TxCompL17"
+kind = "money-dollars"
+page = 2
+rect = [501.921, 531.521, 559.521, 545.136]
+pii = false
+
+[[fields]]
+id = "id.f40.l18"
+field = "TxCompL18"
+kind = "money-dollars"
+page = 2
+rect = [501.921, 512.977, 559.521, 526.595]
+pii = false
+
+[[fields]]
+id = "id.f40.l19"
+field = "IncomeL19"
+kind = "money-dollars"
+page = 2
+rect = [501.921, 495.58, 559.521, 509.198]
+pii = false
+
+[[fields]]
+id = "id.f40.l20"
+field = "TxCompL20"
+kind = "money-dollars"
+page = 2
+rect = [501.921, 477.318, 559.521, 490.933]
+pii = false
+
+[[fields]]
+id = "id.f40.l21"
+field = "CreditsL21"
+kind = "money-dollars"
+page = 2
+rect = [420.066, 442.21, 477.666, 455.825]
+pii = false
+
+[[fields]]
+id = "id.f40.l22"
+field = "CreditsL22"
+kind = "money-dollars"
+page = 2
+rect = [420.066, 424.151, 477.666, 437.766]
+pii = false
+
+[[fields]]
+id = "id.f40.l23"
+field = "CreditsL23"
+kind = "money-dollars"
+page = 2
+rect = [420.066, 406.091, 477.666, 419.706]
+pii = false
+
+[[fields]]
+id = "id.f40.l24"
+field = "CreditsL24"
+kind = "money-dollars"
+page = 2
+rect = [420.066, 390.031, 477.666, 403.646]
+pii = false
+
+[[fields]]
+id = "id.f40.l25"
+field = "CreditsL25"
+kind = "money-dollars"
+page = 2
+rect = [498.103, 370.084, 556.618, 383.699]
+pii = false
+
+[[fields]]
+id = "id.f40.l26"
+field = "CreditsL26"
+kind = "money-dollars"
+page = 2
+rect = [498.103, 353.584, 556.618, 367.199]
+pii = false
+
+[[fields]]
+id = "id.f40.l27"
+field = "OtherTaxesL27"
+kind = "money-dollars"
+page = 2
+rect = [498.442, 316.543, 556.971, 331.752]
+pii = false
+
+[[fields]]
+id = "id.f40.l28"
+field = "OtherTaxesL28"
+kind = "money-dollars"
+page = 2
+rect = [498.442, 299.464, 556.971, 313.964]
+pii = false
+
+[[fields]]
+id = "id.f40.l29"
+field = "OtherTaxesL29"
+kind = "money-dollars"
+page = 2
+rect = [498.942, 281.589, 557.471, 296.089]
+pii = false
+
+[[fields]]
+id = "id.f40.l30"
+field = "OtherTaxesL30"
+kind = "money-dollars"
+page = 2
+rect = [498.942, 263.453, 557.471, 277.953]
+pii = false
+
+[[fields]]
+id = "id.f40.l31.public_assistance"
+field = "OtherTaxesL31Check"
+kind = "checkbox"
+page = 2
+rect = [463.749, 235.714, 474.551, 246.514]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "id.f40.l32"
+field = "OtherTaxesL32"
+kind = "money-dollars"
+page = 2
+rect = [498.442, 217.489, 556.971, 231.989]
+pii = false
+
+[[fields]]
+id = "id.f40.l41"
+field = "DonationsL41"
+kind = "money-dollars"
+page = 2
+rect = [502.379, 113.398, 560.908, 127.798]
+pii = false
+
+[[fields]]
+id = "id.f40.l42"
+field = "FoodCreditL42 Amount 2"
+kind = "money-dollars"
+page = 3
+rect = [503.064, 681.687, 561.578, 696.087]
+pii = false
+
+[[fields]]
+id = "id.f40.l43.calculated"
+field = "FoodCreditL43-1 Amount 1"
+kind = "money-dollars"
+page = 3
+rect = [251.773, 664.989, 322.373, 678.087]
+pii = false
+
+[[fields]]
+id = "id.f40.l43.donate"
+field = "FoodCreditL43-3 DonateCheckbox"
+kind = "checkbox"
+page = 3
+rect = [462.96, 638.36, 476.012, 650.16]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "id.f40.l43"
+field = "PymntOtherCredit Donate L43-4 Amount 4"
+kind = "money-dollars"
+page = 3
+rect = [503.064, 635.911, 561.578, 650.311]
+pii = false
+
+[[fields]]
+id = "id.f40.l44"
+field = "PymntOtherCreditL44"
+kind = "money-dollars"
+page = 3
+rect = [503.064, 616.073, 561.578, 630.473]
+pii = false
+
+[[fields]]
+id = "id.f40.l45"
+field = "PymntOtherCreditL45-3 Amount 3"
+kind = "money-dollars"
+page = 3
+rect = [503.064, 598.235, 561.578, 612.635]
+pii = false
+
+[[fields]]
+id = "id.f40.l46"
+field = "PymntOtherCreditL46"
+kind = "money-dollars"
+page = 3
+rect = [503.064, 579.397, 561.578, 593.797]
+pii = false
+
+[[fields]]
+id = "id.f40.l47"
+field = "PymntOtherCreditL47"
+kind = "money-dollars"
+page = 3
+rect = [503.064, 560.559, 561.578, 574.959]
+pii = false
+
+[[fields]]
+id = "id.f40.l48"
+field = "PymntOtherCreditL48-4 Amount 3"
+kind = "money-dollars"
+page = 3
+rect = [503.064, 542.721, 561.578, 557.121]
+pii = false
+
+[[fields]]
+id = "id.f40.l49"
+field = "PymntOtherCreditL49-3 Amount 3"
+kind = "money-dollars"
+page = 3
+rect = [503.064, 524.883, 561.578, 539.283]
+pii = false
+
+[[fields]]
+id = "id.f40.l50"
+field = "PymntOtherCreditL50 Total 3"
+kind = "money-dollars"
+page = 3
+rect = [503.137, 507.294, 561.652, 521.694]
+pii = false
+
+[[fields]]
+id = "id.f40.l51"
+field = "TxDueRefundL51"
+kind = "money-dollars"
+page = 3
+rect = [503.137, 470.049, 561.652, 484.449]
+pii = false
+
+[[fields]]
+id = "id.f40.l52"
+field = "TxDueRefundL52-3 Total 3"
+kind = "money-dollars"
+page = 3
+rect = [503.137, 452.825, 561.652, 467.225]
+pii = false
+
+[[fields]]
+id = "id.f40.l53"
+field = "L53"
+kind = "money-dollars"
+page = 3
+rect = [503.137, 414.879, 561.652, 429.279]
+pii = false
+
+[[fields]]
+id = "id.f40.l54"
+field = "TxDueRefundL54"
+kind = "money-dollars"
+page = 3
+rect = [503.137, 397.16, 561.652, 411.56]
+pii = false
+
+[[fields]]
+id = "id.f40.l55"
+field = "TxDueRefundL55"
+kind = "money-dollars"
+page = 3
+rect = [503.137, 379.715, 561.652, 394.115]
+pii = false
+
+[[fields]]
+id = "id.f40.l56a"
+field = "RefundedL56-1"
+kind = "money-dollars"
+page = 3
+rect = [133.132, 362.072, 261.142, 375.688]
+pii = false
+
+[[fields]]
+id = "id.f40.l56b"
+field = "AppliedL56-2"
+kind = "money-dollars"
+page = 3
+rect = [375.398, 361.745, 483.131, 375.36]
+pii = false

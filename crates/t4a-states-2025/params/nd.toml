@@ -1,0 +1,67 @@
+# North Dakota parameters for tax year 2025 (returns filed in 2026).
+#
+# Every group carries `source` citing documents registered in
+# `research/sources/nd-2025.toml` (cache them with `cargo xtask fetch-sources`).
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("1.95" = 1.95%).
+# Filing-status keys: single | mfj | mfs | hoh | qss.
+
+[tax_brackets]
+source = "nd-stc.tax-tables.2025 p.8 (2025 Tax Rate Schedules); nd-stc.nd1-booklet.2025 p.27; N.D.C.C. § 57-38-30.3 (nd-leg.cc-57-38.2025 p.32)"
+note = "TY2025 inflation-adjusted consolidated brackets (0% zero bracket, 1.95%, 2.50%) enacted under 2023 HB 1158. Qualifying surviving spouse uses the MFJ schedule."
+single = [
+    { over = "0", rate = "0" },
+    { over = "48475", rate = "1.95" },
+    { over = "244825", rate = "2.5" },
+]
+mfj = [
+    { over = "0", rate = "0" },
+    { over = "80975", rate = "1.95" },
+    { over = "298075", rate = "2.5" },
+]
+mfs = [
+    { over = "0", rate = "0" },
+    { over = "40475", rate = "1.95" },
+    { over = "149025", rate = "2.5" },
+]
+hoh = [
+    { over = "0", rate = "0" },
+    { over = "64950", rate = "1.95" },
+    { over = "271450", rate = "2.5" },
+]
+qss = [
+    { over = "0", rate = "0" },
+    { over = "80975", rate = "1.95" },
+    { over = "298075", rate = "2.5" },
+]
+
+[exclusions]
+source = "nd-stc.nd1.2025 p.1 Lines 5-15; nd-stc.nd1-booklet.2025 pp.12-13; N.D.C.C. § 57-38-30.3(2) (nd-leg.cc-57-38.2025 pp.33-35)"
+note = "Full-year resident statutory subtractions from federal taxable income (starting point on Form ND-1 Line 1b)."
+us_obligations_interest_rate = "100"
+net_ltcg_exclusion_rate = "40"
+rrb_benefits_rate = "100"
+college_save_limit_single = "5000"
+college_save_limit_mfj = "10000"
+qualified_dividend_exclusion_rate = "40"
+military_retirement_exclusion_rate = "100"
+social_security_exclusion_rate = "100"
+
+[marriage_penalty_credit]
+source = "nd-stc.nd1.2025 p.2 Line 22; nd-stc.nd1-booklet.2025 p.14 Marriage Penalty Credit Worksheet; N.D.C.C. § 57-38-30.3"
+note = "Nonrefundable credit for MFJ filers with ND taxable income > $81,036 where both spouses have qualified income and lower-earning spouse's qualified income > $47,550."
+joint_taxable_income_over = "81036"
+lower_qualified_income_over = "47550"
+max_credit = "312"
+
+[payment_thresholds]
+source = "nd-stc.nd1.2025 p.2 Lines 29, 32, 33"
+note = "Overpayment, refund, and tax due amounts less than $5.00 are entered as $0."
+min_overpayment = "5"
+min_refund = "5"
+min_tax_due = "5"
+
+[primary_residence_credit]
+source = "nd-stc.prc.2025; N.D.C.C. § 57-02-08.9 (nd-leg.cc-57-02.2025 pp.21-22)"
+note = "Primary Residence Credit (up to $1,600 under 2025 HB 1176) is a property tax credit applied directly to the property tax statement via tax.nd.gov/prc, not an income tax credit on Form ND-1."
+max_property_tax_credit = "1600"
+administered_on_nd1 = false

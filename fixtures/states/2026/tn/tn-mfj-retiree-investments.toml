@@ -1,0 +1,38 @@
+[meta]
+id = "tn-mfj-retiree-investments"
+tax_year = 2026
+jurisdictions = ["us", "tn"]
+provenance = "synthetic"
+source = "tn-const.art2-sec28.2026; tn-dor.hall-income-tax.2026"
+notes = "MFJ full-year Tennessee retirees with $60,000 pension, $12,000 interest, and $18,000 dividends. Federal AGI = $90,000 and TN individual tax = $0."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1959-04-08"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.dob" = "1960-09-14"
+"us.spouse.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"tn.residency" = "full_year_resident"
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "2a" = "60000.00", "7" = "7" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "12000.00" }
+
+[[documents]]
+kind = "1099-div"
+owner = "taxpayer"
+boxes = { "1a" = "18000.00", "1b" = "15000.00" }
+
+[expected]
+"us.f1040.l11a" = "90000"
+"tn.summary.agi" = "90000"
+"tn.summary.total_tax" = "0"
+"tn.summary.refund_or_owed" = "0"

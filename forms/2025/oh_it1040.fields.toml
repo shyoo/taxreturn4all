@@ -1,0 +1,475 @@
+form = "it1040"
+jurisdiction = "oh"
+year = 2025
+source = "oh-tax.it1040-bundle.2025"
+pdf = "research/cache/oh-tax.it1040-bundle.2025.pdf"
+sequence = "0"
+complete = false
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "TP_SSN"
+kind = "ssn"
+page = 1
+rect = [39.751, 670.154, 123.298, 656.833]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn"
+field = "SP_SSN"
+kind = "ssn"
+page = 1
+rect = [256.758, 656.833, 338.68, 670.154]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.first"
+field = "TP_FN"
+kind = "text"
+page = 1
+rect = [43.251, 620.984, 155.154, 634.305]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.middle"
+field = "TP_MI"
+kind = "text"
+page = 1
+rect = [250.278, 620.984, 260.895, 634.305]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.last"
+field = "TP_LN"
+kind = "text"
+page = 1
+rect = [273.719, 620.984, 435.641, 634.305]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.first"
+field = "SP_FN"
+kind = "text"
+page = 1
+rect = [43.251, 597.975, 155.154, 584.654]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.middle"
+field = "SP_MI"
+kind = "text"
+page = 1
+rect = [250.278, 584.654, 260.895, 597.975]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.last"
+field = "SP_LN"
+kind = "text"
+page = 1
+rect = [272.83, 597.975, 434.752, 584.654]
+pii = true
+
+[[fields]]
+id = "id.address.street"
+field = "ADDRESS1"
+kind = "text"
+page = 1
+rect = [41.501, 562.152, 296.495, 548.831]
+pii = true
+
+[[fields]]
+id = "id.address.apartment"
+field = "ADDRESS2"
+kind = "text"
+page = 1
+rect = [41.501, 526.714, 296.495, 513.393]
+pii = true
+
+[[fields]]
+id = "id.address.city"
+field = "CITY"
+kind = "text"
+page = 1
+rect = [41.251, 491.779, 188.034, 478.458]
+pii = true
+
+[[fields]]
+id = "id.address.state"
+field = "STATE"
+kind = "text"
+page = 1
+rect = [323.259, 478.458, 340.076, 491.779]
+pii = true
+
+[[fields]]
+id = "id.address.zip"
+field = "ZIP"
+kind = "text"
+page = 1
+rect = [357.637, 478.458, 396.689, 491.779]
+pii = true
+
+[[fields]]
+id = "id.address.country"
+field = "FRGN_COUNTRY"
+kind = "text"
+page = 1
+rect = [41.251, 454.113, 188.816, 440.792]
+pii = true
+
+[[fields]]
+id = "oh.it1040.l0.residency.tp.resident"
+field = "CHK_PRIM_RES"
+kind = "checkbox"
+page = 1
+rect = [36.075, 407.416, 44.25, 420.284]
+pii = false
+on_value = "1"
+
+[[fields]]
+id = "oh.it1040.l0.residency.tp.part_year"
+field = "CHK_PRIM_RES"
+kind = "checkbox"
+page = 1
+rect = [108.374, 407.416, 116.549, 420.284]
+pii = false
+on_value = "2"
+
+[[fields]]
+id = "oh.it1040.l0.residency.tp.nonresident"
+field = "CHK_PRIM_RES"
+kind = "checkbox"
+page = 1
+rect = [179.555, 407.416, 187.73, 420.284]
+pii = false
+on_value = "3"
+
+[[fields]]
+id = "oh.it1040.l0.residency.sp.resident"
+field = "CHK_SP_RES"
+kind = "checkbox"
+page = 1
+rect = [36.075, 370.153, 44.25, 383.021]
+pii = false
+on_value = "1"
+
+[[fields]]
+id = "oh.it1040.l0.residency.sp.part_year"
+field = "CHK_SP_RES"
+kind = "checkbox"
+page = 1
+rect = [108.098, 370.153, 116.273, 383.021]
+pii = false
+on_value = "2"
+
+[[fields]]
+id = "oh.it1040.l0.residency.sp.nonresident"
+field = "CHK_SP_RES"
+kind = "checkbox"
+page = 1
+rect = [179.555, 370.153, 187.73, 383.021]
+pii = false
+on_value = "3"
+
+[[fields]]
+id = "oh.it1040.l0.filing.single_hoh_qss"
+field = "CHK_FILING_STATUS"
+kind = "checkbox"
+page = 1
+rect = [330.723, 419.275, 338.898, 406.407]
+pii = false
+on_value = "1"
+
+[[fields]]
+id = "oh.it1040.l0.filing.mfj"
+field = "CHK_FILING_STATUS"
+kind = "checkbox"
+page = 1
+rect = [330.749, 394.911, 338.924, 382.043]
+pii = false
+on_value = "2"
+
+[[fields]]
+id = "oh.it1040.l0.filing.mfs"
+field = "CHK_FILING_STATUS"
+kind = "checkbox"
+page = 1
+rect = [330.875, 359.348, 339.05, 372.216]
+pii = false
+on_value = "3"
+
+[[fields]]
+id = "oh.it1040.l0.claimed_as_dependent"
+field = "CHK_CLAIM_DEP"
+kind = "checkbox"
+page = 1
+rect = [330.875, 299.484, 339.05, 312.352]
+pii = false
+on_value = "1"
+
+[[fields]]
+id = "oh.it1040.l1.negative"
+field = "L1_NEG"
+kind = "text"
+page = 1
+rect = [395.969, 263.034, 403.85, 275.791]
+pii = false
+
+[[fields]]
+id = "oh.it1040.l1"
+field = "L1"
+kind = "money-dollars"
+page = 1
+rect = [488.486, 263.036, 570.864, 276.357]
+pii = false
+negative = "preprinted-parentheses"
+
+[[fields]]
+id = "oh.it1040.l2a"
+field = "L2A"
+kind = "money-dollars"
+page = 1
+rect = [488.486, 238.855, 570.864, 252.176]
+pii = false
+
+[[fields]]
+id = "oh.it1040.l2b"
+field = "L2B"
+kind = "money-dollars"
+page = 1
+rect = [488.486, 215.227, 570.864, 228.548]
+pii = false
+
+[[fields]]
+id = "oh.it1040.l3.negative"
+field = "L3_NEG"
+kind = "text"
+page = 1
+rect = [395.969, 192.051, 403.85, 204.808]
+pii = false
+
+[[fields]]
+id = "oh.it1040.l3"
+field = "L3"
+kind = "money-dollars"
+page = 1
+rect = [488.486, 190.243, 570.864, 203.564]
+pii = false
+negative = "preprinted-parentheses"
+
+[[fields]]
+id = "oh.it1040.l4.count"
+field = "L4_EXEMPT"
+kind = "text"
+page = 1
+rect = [325.176, 151.882, 351.783, 167.804]
+pii = false
+
+[[fields]]
+id = "oh.it1040.l4"
+field = "L4"
+kind = "money-dollars"
+page = 1
+rect = [488.486, 166.419, 570.864, 179.74]
+pii = false
+
+[[fields]]
+id = "oh.it1040.l5"
+field = "L5"
+kind = "money-dollars"
+page = 1
+rect = [488.486, 142.45, 570.864, 155.771]
+pii = false
+
+[[fields]]
+id = "oh.it1040.l6"
+field = "L6"
+kind = "money-dollars"
+page = 1
+rect = [488.486, 118.453, 570.864, 131.774]
+pii = false
+
+[[fields]]
+id = "oh.it1040.l7"
+field = "L7"
+kind = "money-dollars"
+page = 1
+rect = [488.486, 93.863, 570.864, 107.184]
+pii = false
+
+[[fields]]
+id = "id.taxpayer.ssn.page2"
+field = "TP_SSN1"
+kind = "ssn"
+page = 2
+rect = [60.367, 729.534, 162.471, 743.738]
+pii = true
+
+[[fields]]
+id = "oh.it1040.l7a"
+field = "L7a"
+kind = "money-dollars"
+page = 2
+rect = [488.217, 706.483, 570.283, 718.971]
+pii = false
+
+[[fields]]
+id = "oh.it1040.l8a"
+field = "L8A"
+kind = "money-dollars"
+page = 2
+rect = [488.217, 683.43, 570.283, 695.918]
+pii = false
+
+[[fields]]
+id = "oh.it1040.l8b"
+field = "L8B"
+kind = "money-dollars"
+page = 2
+rect = [488.217, 659.936, 570.283, 672.424]
+pii = false
+
+[[fields]]
+id = "oh.it1040.l8c"
+field = "L8C"
+kind = "money-dollars"
+page = 2
+rect = [488.217, 635.109, 570.283, 647.597]
+pii = false
+
+[[fields]]
+id = "oh.it1040.l9"
+field = "L9"
+kind = "money-dollars"
+page = 2
+rect = [488.217, 611.313, 570.283, 623.801]
+pii = false
+
+[[fields]]
+id = "oh.it1040.l10"
+field = "L10"
+kind = "money-dollars"
+page = 2
+rect = [488.217, 586.268, 570.283, 598.756]
+pii = false
+
+[[fields]]
+id = "oh.it1040.l11"
+field = "L11"
+kind = "money-dollars"
+page = 2
+rect = [488.217, 563.236, 570.283, 575.724]
+pii = false
+
+[[fields]]
+id = "oh.it1040.l12"
+field = "L12"
+kind = "money-dollars"
+page = 2
+rect = [488.217, 539.026, 570.283, 551.514]
+pii = false
+
+[[fields]]
+id = "oh.it1040.l13"
+field = "L13"
+kind = "money-dollars"
+page = 2
+rect = [488.217, 515.205, 570.283, 527.693]
+pii = false
+
+[[fields]]
+id = "oh.it1040.l14"
+field = "L14"
+kind = "money-dollars"
+page = 2
+rect = [488.217, 491.587, 570.283, 504.075]
+pii = false
+
+[[fields]]
+id = "oh.it1040.l15"
+field = "L15"
+kind = "money-dollars"
+page = 2
+rect = [488.217, 467.689, 570.283, 480.177]
+pii = false
+
+[[fields]]
+id = "oh.it1040.l16"
+field = "L16"
+kind = "money-dollars"
+page = 2
+rect = [488.217, 442.979, 570.283, 455.467]
+pii = false
+
+[[fields]]
+id = "oh.it1040.l19"
+field = "L19"
+kind = "money-dollars"
+page = 2
+rect = [488.217, 372.461, 570.283, 384.949]
+pii = false
+
+[[fields]]
+id = "oh.it1040.l20"
+field = "L20"
+kind = "money-dollars"
+page = 2
+rect = [488.217, 347.976, 570.283, 360.464]
+pii = false
+
+[[fields]]
+id = "oh.it1040.l21"
+field = "L21"
+kind = "money-dollars"
+page = 2
+rect = [488.217, 324.025, 570.283, 336.513]
+pii = false
+
+[[fields]]
+id = "oh.it1040.l22"
+field = "L22"
+kind = "money-dollars"
+page = 2
+rect = [488.217, 299.894, 570.283, 312.382]
+pii = false
+
+[[fields]]
+id = "oh.it1040.l23"
+field = "L23"
+kind = "money-dollars"
+page = 2
+rect = [488.217, 275.625, 570.283, 288.113]
+pii = false
+
+[[fields]]
+id = "oh.it1040.l24"
+field = "L24"
+kind = "money-dollars"
+page = 2
+rect = [488.217, 251.939, 570.283, 264.427]
+pii = false
+
+[[fields]]
+id = "oh.it1040.l25g"
+field = "L25G"
+kind = "money-dollars"
+page = 2
+rect = [488.217, 201.922, 570.283, 214.41]
+pii = false
+
+[[fields]]
+id = "oh.it1040.l26"
+field = "L26"
+kind = "money-dollars"
+page = 2
+rect = [488.217, 154.387, 570.283, 166.875]
+pii = false
+
+[[fields]]
+id = "id.taxpayer.phone"
+field = "PHONE_NUM"
+kind = "text"
+page = 2
+rect = [317.124, 104.645, 410.187, 117.133]
+pii = true

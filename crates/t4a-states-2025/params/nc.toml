@@ -1,0 +1,79 @@
+# North Carolina parameters for tax year 2025 (returns filed in 2026).
+#
+# Every group carries `source`: citations into documents registered in
+# research/sources/nc-2025.toml.
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("4.25" = 4.25%).
+
+[flat_tax]
+source = "NC Form D-400 (2025) p.2 Line 15 (nc-dor.d400.2025); NC Form D-401 (2025) p.14 (nc-dor.d401.2025); N.C.G.S. § 105-153.7(a) (nc-leg.gs105-153-7.2025)"
+over = "0"
+rate = "4.25"
+
+[standard_deduction]
+source = "NC Form D-401 (2025) p.14 (nc-dor.d401.2025); NC D-400 Schedule A (2025) p.2 (nc-dor.d400-scha.2025); N.C.G.S. § 105-153.5(a)(1) (nc-leg.gs105-153-5.2025)"
+single = "12750"
+mfj = "25500"
+mfs_spouse_not_itemizing = "12750"
+mfs_spouse_itemizing = "0"
+hoh = "19125"
+qss = "25500"
+
+[child_deduction]
+source = "NC Form D-401 (2025) p.13, Child Deduction Table (nc-dor.d401.2025); N.C.G.S. § 105-153.5(a1) (nc-leg.gs105-153-5.2025)"
+# Each tier lists inclusive upper AGI bound (`up_to`) and per-qualifying-child deduction (`amount`).
+# Above the final `up_to`, the deduction per child is $0.
+mfj = [
+    { up_to = "40000", amount = "3000" },
+    { up_to = "60000", amount = "2500" },
+    { up_to = "80000", amount = "2000" },
+    { up_to = "100000", amount = "1500" },
+    { up_to = "120000", amount = "1000" },
+    { up_to = "140000", amount = "500" },
+]
+qss = [
+    { up_to = "40000", amount = "3000" },
+    { up_to = "60000", amount = "2500" },
+    { up_to = "80000", amount = "2000" },
+    { up_to = "100000", amount = "1500" },
+    { up_to = "120000", amount = "1000" },
+    { up_to = "140000", amount = "500" },
+]
+hoh = [
+    { up_to = "30000", amount = "3000" },
+    { up_to = "45000", amount = "2500" },
+    { up_to = "60000", amount = "2000" },
+    { up_to = "75000", amount = "1500" },
+    { up_to = "90000", amount = "1000" },
+    { up_to = "105000", amount = "500" },
+]
+single = [
+    { up_to = "20000", amount = "3000" },
+    { up_to = "30000", amount = "2500" },
+    { up_to = "40000", amount = "2000" },
+    { up_to = "50000", amount = "1500" },
+    { up_to = "60000", amount = "1000" },
+    { up_to = "70000", amount = "500" },
+]
+mfs = [
+    { up_to = "20000", amount = "3000" },
+    { up_to = "30000", amount = "2500" },
+    { up_to = "40000", amount = "2000" },
+    { up_to = "50000", amount = "1500" },
+    { up_to = "60000", amount = "1000" },
+    { up_to = "70000", amount = "500" },
+]
+
+[itemized_deductions]
+source = "NC Form D-401 (2025) p.20 (nc-dor.d401.2025); NC D-400 Schedule A (2025) p.2 (nc-dor.d400-scha.2025); N.C.G.S. § 105-153.5(a)(2) (nc-leg.gs105-153-5.2025)"
+real_estate_tax_cap = "10000"
+real_estate_tax_cap_mfs = "5000"
+mortgage_interest_and_property_tax_cap = "20000"
+medical_agi_floor_rate = "7.5"
+claim_of_right_threshold = "3000"
+claim_of_right_floor_rate = "2"
+
+[conformity]
+source = "NC Form D-401 (2025) p.17 (nc-dor.d401.2025); N.C.G.S. § 105-228.90"
+irc_conformity_date = "2023-01-01"
+social_security_exempt_rate = "100"
+us_obligations_interest_exempt_rate = "100"

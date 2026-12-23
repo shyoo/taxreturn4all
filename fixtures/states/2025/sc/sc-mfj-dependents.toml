@@ -1,0 +1,61 @@
+[meta]
+id = "sc-mfj-dependents"
+tax_year = 2025
+jurisdictions = ["us", "sc"]
+provenance = "synthetic"
+source = "SC1040 (2025) pp.1-3; SC1040 Instructions (2025) pp.11-12, 14-16; SC1040TT (2025) p.2; SC IL #26-4"
+notes = "MFJ full-year SC residents, ages 36 and 35, W-2 wages $60,040 (SC wh $1,800) and $35,000 (SC wh $900). Two dependents: child born 2022-04-10 (under age 6 -> Line t $4,930 + Line w $4,930) and child born 2016-09-20 (age 9 -> Line w $4,930). Federal taxable income $63,540 + Line e $1,500 = $65,040, less Line t $4,930 + Line w $9,860 ($14,790) = SC taxable $50,250. Tax = $2,373. Two Wage Earner Credit = min($35,000, $50,000) * 0.007 = $245. Net tax = $2,128; total withholding $2,700 yields refund $572."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1989-02-10"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.dob" = "1990-07-22"
+"us.spouse.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.person.0.relationship" = "daughter"
+"us.person.0.dob" = "2022-04-10"
+"us.person.0.citizenship" = "us_citizen"
+"us.person.0.ssn_valid_for_employment" = true
+"us.person.0.has_valid_tin" = true
+"us.person.0.months_lived_with_taxpayer" = 12
+"us.person.0.gross_income" = "0.00"
+"us.person.0.taxpayer_provided_over_half_support" = true
+"us.person.1.relationship" = "son"
+"us.person.1.dob" = "2016-09-20"
+"us.person.1.citizenship" = "us_citizen"
+"us.person.1.ssn_valid_for_employment" = true
+"us.person.1.has_valid_tin" = true
+"us.person.1.months_lived_with_taxpayer" = 12
+"us.person.1.gross_income" = "0.00"
+"us.person.1.taxpayer_provided_over_half_support" = true
+"sc.residency" = "full_year_resident"
+"sc.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "60040.00", "2" = "4200.00", "3" = "60040.00", "4" = "3722.48", "5" = "60040.00", "6" = "870.58", "15" = "SC", "16" = "60040.00", "17" = "1800.00" }
+
+[[documents]]
+kind = "w2"
+owner = "spouse"
+boxes = { "1" = "35000.00", "2" = "2100.00", "3" = "35000.00", "4" = "2170.00", "5" = "35000.00", "6" = "507.50", "15" = "SC", "16" = "35000.00", "17" = "900.00" }
+
+[expected]
+"us.f1040.l11a" = "95040"
+"us.f1040.l12e" = "31500"
+"us.f1040.l15" = "63540"
+"sc.sc1040.l1" = "63540"
+"sc.sc1040.le" = "1500"
+"sc.sc1040.lt" = "4930"
+"sc.sc1040.lw" = "9860"
+"sc.sc1040.l4" = "14790"
+"sc.sc1040.l5" = "50250"
+"sc.sc1040.l6" = "2373"
+"sc.sc1040.l12" = "245"
+"sc.sc1040.l15" = "2128"
+"sc.sc1040.l16" = "2700"
+"sc.sc1040.l24" = "572"
+"sc.sc1040.l30" = "572"

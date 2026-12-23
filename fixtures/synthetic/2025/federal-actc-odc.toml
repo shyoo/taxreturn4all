@@ -1,0 +1,54 @@
+[meta]
+id = "federal-actc-odc"
+tax_year = 2025
+jurisdictions = ["us"]
+provenance = "synthetic"
+source = "IRS i1040gi (2025), Tax Table pp.68-79 and cited form worksheets"
+notes = "25,000 less standard 31,500 leaves zero taxable income. Two children CTC 4,400 plus qualifying adult dependent ODC 500 = 4,900 potential; nonrefundable credit 0. ACTC min(4,900, 2*1,700, (25,000-2,500)*15%)=3,375. EIC explicitly declined for worksheet isolation."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1980-06-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.spouse.dob" = "1982-07-01"
+"us.spouse.ssn_valid_for_employment" = true
+"us.person.0.relationship" = "son"
+"us.person.0.dob" = "2015-08-01"
+"us.person.0.citizenship" = "us_citizen"
+"us.person.0.ssn_valid_for_employment" = true
+"us.person.0.has_valid_tin" = true
+"us.person.0.months_lived_with_taxpayer" = 12
+"us.person.0.gross_income" = "0.00"
+"us.person.0.taxpayer_provided_over_half_support" = true
+"us.person.1.relationship" = "son"
+"us.person.1.dob" = "2015-08-01"
+"us.person.1.citizenship" = "us_citizen"
+"us.person.1.ssn_valid_for_employment" = true
+"us.person.1.has_valid_tin" = true
+"us.person.1.months_lived_with_taxpayer" = 12
+"us.person.1.gross_income" = "0.00"
+"us.person.1.taxpayer_provided_over_half_support" = true
+"us.person.2.relationship" = "son"
+"us.person.2.dob" = "2005-07-01"
+"us.person.2.citizenship" = "us_citizen"
+"us.person.2.ssn_valid_for_employment" = true
+"us.person.2.has_valid_tin" = true
+"us.person.2.months_lived_with_taxpayer" = 12
+"us.person.2.gross_income" = "0.00"
+"us.person.2.taxpayer_provided_over_half_support" = true
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "25000.00" }
+
+[expected]
+"us.sch8812.l5" = "4400"
+"us.sch8812.l7" = "500"
+"us.sch8812.l14" = "0"
+"us.sch8812.l27" = "3375"
+"us.f1040.l24" = "0"
+"us.f1040.l28" = "3375"
+"us.f1040.l35a" = "3375"

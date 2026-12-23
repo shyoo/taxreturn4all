@@ -1,0 +1,29 @@
+[meta]
+id = "az-low-income-excise"
+tax_year = 2026
+jurisdictions = ["us", "az"]
+provenance = "synthetic"
+source = "A.R.S. § 43-1072.01; research/specs/2026/az/resident.md"
+notes = "Spec Example 4: Low-income Single filer, FAGI $12,000, $0 AZ withholding. Std ded $16,100 -> taxable $0 -> tax $0; refundable Increased Excise Tax Credit = $25 -> refund +$25."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1995-04-10"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"az.residency" = "full_year_resident"
+"az.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "12000.00", "15" = "AZ", "16" = "12000.00", "17" = "0.00" }
+
+[expected]
+"az.f140.l43" = "16100"
+"az.f140.l45" = "0"
+"az.f140.l52" = "0"
+"az.f140.l56" = "25"
+"az.summary.total_tax" = "0"
+"az.summary.refund_or_owed" = "25"

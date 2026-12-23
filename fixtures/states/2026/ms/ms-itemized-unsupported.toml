@@ -1,0 +1,25 @@
+[meta]
+id = "ms-itemized-unsupported"
+tax_year = 2026
+jurisdictions = ["us", "ms"]
+provenance = "synthetic"
+source = "ms-dor.f80-108.2025; research/specs/2026/ms/resident.md"
+notes = "Boundary check: claiming Mississippi Form 80-108 itemized deductions emits Unsupported('ms.itemized_deductions') pending 2026 Form 80-100 / 80-108 SALT-cap guidance."
+expected_unsupported = ["ms.itemized_deductions"]
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1982-09-10"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ms.residency" = "full_year_resident"
+"ms.itemized.taxes" = "15000.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "120000.00", "15" = "MS", "16" = "120000.00", "17" = "4500.00" }
+
+[expected]
+"ms.summary.agi" = "120000"

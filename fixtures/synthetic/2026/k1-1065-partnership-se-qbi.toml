@@ -1,0 +1,44 @@
+[meta]
+id = "fed-2026-k1-1065-se-qbi"
+tax_year = 2026
+jurisdictions = ["us"]
+provenance = "synthetic"
+source = "research/specs/2026/us/schedule-k1.md Example 1; irs.dft.i1065sk1.2026 pp. 14-15, 21, 30"
+notes = "MFJ active Form 1065 partner with $80k Box 1 ordinary income, $20k Box 4c guaranteed payments, $100k Box 14A SE earnings, $1k Box 5 interest, and $80k Box 20Z QBI below MFJ threshold."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1984-03-15"
+"us.spouse.dob" = "1985-07-22"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.k1.0.entity_type" = "1065"
+"us.k1.0.entity_name" = "Oak Ridge Partners LP"
+"us.k1.0.owner" = "taxpayer"
+"us.k1.0.materially_participated" = true
+"us.k1.0.basis_at_risk_confirmed" = true
+"us.k1.0.ordinary_income" = "80000.00"
+"us.k1.0.guaranteed_payments" = "20000.00"
+"us.k1.0.se_earnings" = "100000.00"
+"us.k1.0.qbi_income" = "80000.00"
+"us.k1.0.interest" = "1000.00"
+
+[expected]
+"us.sche.l29a_k" = "100000"
+"us.sche.l30" = "100000"
+"us.sche.l32" = "100000"
+"us.sche.l41" = "100000"
+"us.sch1.l5" = "100000"
+"us.schse.taxpayer.l4a" = "92350"
+"us.schse.taxpayer.l10" = "11451"
+"us.schse.taxpayer.l11" = "2678"
+"us.schse.taxpayer.l12" = "14129"
+"us.sch1.l15" = "7065"
+"us.f1040.l2b" = "1000"
+"us.f1040.l11b" = "93935"
+"us.f8995.l11" = "61735"
+"us.f8995.l15" = "12347"
+"us.f1040.l15" = "49388"
+"us.f8960.l17" = "0"

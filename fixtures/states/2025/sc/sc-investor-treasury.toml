@@ -1,0 +1,59 @@
+[meta]
+id = "sc-investor-treasury"
+tax_year = 2025
+jurisdictions = ["us", "sc"]
+provenance = "synthetic"
+source = "SC1040 (2025) pp.1-3; SC1040 Instructions (2025) pp.4, 6-7, Lines d, i, m; SC1040TT (2025) p.2; SC IL #26-4"
+notes = "Single full-year SC resident, age 42, W-2 $60,050 (SC wh $2,500), 1099-INT box 1 $1,500 + box 3 U.S. Treasury $3,500, 1099-DIV $2,000, LTCG $15,000, non-SC municipal bond interest $1,000. Federal AGI $82,050, taxable $66,300. SC: Line d +$1,000, Line e +$750 -> Line 3 $68,050; Line i (44% * $15,000) -$6,600, Line m -$3,500 -> Line 4 $10,100 -> Line 5 $57,950. Tax = $2,835. Less $2,500 withheld = $335 tax due."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1983-08-20"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.1099-b.0.records_complete" = true
+"us.1099-b.0.wash_sale_reviewed" = true
+"sc.residency" = "full_year_resident"
+"sc.other_state_credit_claimed" = false
+"sc.muni_interest_non_sc" = "1000.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "60050.00", "2" = "7500.00", "3" = "60050.00", "4" = "3723.10", "5" = "60050.00", "6" = "870.73", "15" = "SC", "16" = "60050.00", "17" = "2500.00" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "1500.00", "3" = "3500.00" }
+
+[[documents]]
+kind = "1099-div"
+owner = "taxpayer"
+boxes = { "1a" = "2000.00", "1b" = "1600.00" }
+
+[[documents]]
+kind = "1099-b"
+owner = "taxpayer"
+boxes = { "1d" = "25000.00", "1e" = "10000.00", "2" = "long", "12" = "true" }
+
+[expected]
+"us.f1040.l2b" = "5000"
+"us.f1040.l7a" = "15000"
+"us.f1040.l11a" = "82050"
+"us.f1040.l15" = "66300"
+"sc.sc1040.l1" = "66300"
+"sc.sc1040.ld" = "1000"
+"sc.sc1040.le" = "750"
+"sc.sc1040.l3" = "68050"
+"sc.sc1040.li" = "6600"
+"sc.sc1040.lm" = "3500"
+"sc.sc1040.l4" = "10100"
+"sc.sc1040.l5" = "57950"
+"sc.sc1040.l6" = "2835"
+"sc.sc1040.l15" = "2835"
+"sc.sc1040.l16" = "2500"
+"sc.sc1040.l25" = "335"
+"sc.sc1040.l31" = "335"
+"sc.sc1040.l34" = "335"

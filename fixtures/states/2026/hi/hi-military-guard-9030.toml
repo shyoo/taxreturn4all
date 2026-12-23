@@ -1,0 +1,45 @@
+[meta]
+id = "hi-military-guard-9030"
+tax_year = 2026
+jurisdictions = ["us", "hi"]
+provenance = "synthetic"
+source = "hileg.hrs235_7.2026 (a)(7)(E); treasury.eo14368.2026 Sch. 8; hileg.hrs235_2_4.2026; research/specs/2026/hi/resident.md"
+notes = "Spec Example 3: Single HI resident with $50,000 civilian W-2 ($2,100 wh) and $12,000 Hawaii National Guard duty pay ($400 wh). TY2026 EO 14368 E-5 > 8 yrs cap = $9,030 on Line 15 -> HI AGI $52,970; std ded $8,000; exemption $1,144; taxable $43,826; continuous Tax Table [$43,800, $43,850) = $2,239; refund = $261."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1994-02-20"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"hi.residency" = "full_year_resident"
+"hi.estimated_payments" = "0.00"
+"hi.other_state_credit_claimed" = false
+"hi.military_reserve_guard_pay" = "12000.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "50000.00", "15" = "HI", "16" = "50000.00", "17" = "2100.00" }
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "12000.00", "15" = "HI", "16" = "12000.00", "17" = "400.00" }
+
+[expected]
+"us.f1040.l11a" = "62000"
+"hi.n11.l7" = "62000"
+"hi.n11.l15" = "9030"
+"hi.n11.l19" = "9030"
+"hi.n11.l20" = "52970"
+"hi.n11.l23" = "8000"
+"hi.n11.l25" = "1144"
+"hi.n11.l26" = "43826"
+"hi.n11.l27" = "2239"
+"hi.n11.l36" = "2239"
+"hi.n11.l37" = "2500"
+"hi.n11.l47a" = "261"
+"hi.summary.agi" = "52970"
+"hi.summary.total_tax" = "2239"
+"hi.summary.refund_or_owed" = "261"

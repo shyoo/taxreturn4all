@@ -1,0 +1,40 @@
+[meta]
+id = "ms-senior-retirement"
+tax_year = 2026
+jurisdictions = ["us", "ms"]
+provenance = "synthetic"
+source = "ms-leg.hb1.2025; ms-dor.pub89-700.2026; research/specs/2026/ms/resident.md"
+notes = "Single MS resident age 68 (dob 1958-04-10) with $20,000 W-2 ($400 MS wh), $36,000 1099-R Code 7 (100% exempt), and $24,000 SSA-1099 (100% exempt). MS AGI = $20,000; std ded $2,300 + exemptions $7,500 ($6,000 + $1,500) -> taxable $10,200; ($10,200 - $10,000) * 4.0% = $8; refund $392."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1958-04-10"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ms.residency" = "full_year_resident"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "20000.00", "15" = "MS", "16" = "20000.00", "17" = "400.00" }
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "36000.00", "2a" = "36000.00", "7" = "7", "14" = "0.00", "15" = "MS" }
+
+[[documents]]
+kind = "ssa-1099"
+owner = "taxpayer"
+boxes = { "5" = "24000.00" }
+
+[expected]
+"ms.f80105.l66" = "20000"
+"ms.f80105.l14a" = "2300"
+"ms.f80105.l15a" = "7500"
+"ms.f80105.l16a" = "10200"
+"ms.f80105.l17" = "8"
+"ms.summary.agi" = "20000"
+"ms.summary.total_tax" = "8"
+"ms.summary.refund_or_owed" = "392"

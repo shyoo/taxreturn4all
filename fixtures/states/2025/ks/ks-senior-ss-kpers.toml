@@ -1,0 +1,59 @@
+[meta]
+id = "ks-senior-ss-kpers"
+tax_year = 2025
+jurisdictions = ["us", "ks"]
+provenance = "synthetic"
+source = "ksdor.k40.2025; ksdor.schs.2025; ksdor.ip25.2025 pp.6, 11-12, 29; ksleg.ksa79_32_117.2025"
+notes = "Single senior (age 68, DOB 1957-04-10) full-year Kansas resident with $35,000 KPERS pension (exempt via ks.exempt_pension on Sch S Line A14), $20,000 private corporate pension ($600 KS withholding; taxable in KS), $29,990 bank interest, and $25,000 Social Security (federal taxable SS $21,250 -> federal AGI $106,240, above old $75,000 cliff). Under 2024 SB 1, Sch S Line A10 subtracts 100% of taxable SS ($21,250) regardless of AGI + Line A14 ($35,000 KPERS) = $56,250 subtractions -> KAGI $49,990. Standard deduction $4,455 ($3,605 + $850 age 65+); exemption $9,160; taxable income = $36,375. Tax Table [36,351, 36,400] and 2-bracket schedule ($1,196 + 13,375 * 5.58% = 1,942.325) both yield $1,942. Balance due = $1,342."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1957-04-10"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ks.residency" = "full_year_resident"
+"ks.estimated_payments" = "0.00"
+"ks.other_state_credit_claimed" = false
+"ks.local_tax_applicable" = false
+"ks.exempt_pension" = "35000.00"
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "35000.00", "2a" = "35000.00", "7" = "7", "7.ira_sep_simple" = "false" }
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "20000.00", "2a" = "20000.00", "7" = "7", "7.ira_sep_simple" = "false", "15" = "KS", "14" = "600.00" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "29990.00" }
+
+[[documents]]
+kind = "ssa-1099"
+owner = "taxpayer"
+boxes = { "5" = "25000.00", "6" = "0.00" }
+
+[expected]
+"us.f1040.l6b" = "21250"
+"us.f1040.l11a" = "106240"
+"ks.k40.l1" = "106240"
+"ks.schs.a10" = "21250"
+"ks.schs.a14" = "35000"
+"ks.schs.a26" = "56250"
+"ks.schs.a27" = "-56250"
+"ks.k40.l2" = "-56250"
+"ks.k40.l3" = "49990"
+"ks.k40.l4" = "4455"
+"ks.k40.l5" = "9160"
+"ks.k40.l6" = "13615"
+"ks.k40.l7" = "36375"
+"ks.k40.l8" = "1942"
+"ks.k40.l18" = "1942"
+"ks.k40.l19" = "600"
+"ks.k40.l28" = "1342"
+"ks.k40.l32" = "1342"

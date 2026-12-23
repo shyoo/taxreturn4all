@@ -1,0 +1,103 @@
+# Pennsylvania personal income tax sources, tax year 2025.
+
+[[source]]
+id = "pa-dor.pa40in.2025"
+title = "2025 Pennsylvania Personal Income Tax Return Instructions (PA-40 IN)"
+publisher = "PA-DOR"
+url = "https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/pit/documents/2025/2025_pa-40in.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "e8996504a4302a65055e697ba6301a3e41a411a4802645a5fc5f653f7538c172"
+notes = "Official PA DOR instruction booklet for Form PA-40 and supporting schedules for tax year 2025."
+
+[[source]]
+id = "pa-dor.pa40.2025"
+title = "2025 Pennsylvania Income Tax Return (PA-40)"
+publisher = "PA-DOR"
+url = "https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/pit/documents/2025/2025_pa-40.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "fcd7648601f3ce5a7a258be49c54aa1c604e1c61c1fe9175351451ac6087d8b3"
+notes = "Official TY2025 Pennsylvania Personal Income Tax Return (Form PA-40)."
+
+[[source]]
+id = "pa-dor.pa40-schsp.2025"
+title = "2025 Pennsylvania Schedule SP — Special Tax Forgiveness (PA-40 SP)"
+publisher = "PA-DOR"
+url = "https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/pit/documents/2025/2025_pa-40sp.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "cf8c6d0b819f90fa56993f0647895e7e4000e36e42607c36a6a89d9170d82a5b"
+notes = "Official TY2025 PA-40 Schedule SP form and instructions/eligibility income tables for Tax Forgiveness."
+
+[[source]]
+id = "pa-dor.pa40-scha.2025"
+title = "2025 Pennsylvania Schedule A — Interest Income (PA-40 A)"
+publisher = "PA-DOR"
+url = "https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/pit/documents/2025/2025_pa-40a.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "dd32da96a856d033725e772c9a7dc4339131b4abe776e4caa4e7de722c0cbfce"
+notes = "Official TY2025 PA-40 Schedule A (Interest Income, including U.S. government obligations exclusion)."
+
+[[source]]
+id = "pa-dor.pa40-schb.2025"
+title = "2025 Pennsylvania Schedule B — Dividend Income (PA-40 B)"
+publisher = "PA-DOR"
+url = "https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/pit/documents/2025/2025_pa-40b.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "c6d8f5cdd63045e1e40b6deeced2c80b23006b7700befe3b8f0c430f2b40a0d4"
+notes = "Official TY2025 PA-40 Schedule B (Dividend and Capital Gains Distributions Income)."
+
+[[source]]
+id = "pa-dor.pa40-schd.2025"
+title = "2025 Pennsylvania Schedule D — Sale, Exchange, or Disposition of Property (PA-40 D)"
+publisher = "PA-DOR"
+url = "https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/pit/documents/2025/2025_pa-40d.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "154a86698c3c7e81d2487ce518c767a8253781a7aa2b8fcd9974d8bb5ce4b30e"
+notes = "Official TY2025 PA-40 Schedule D (Net Gains or Losses from Disposition of Property)."
+
+[[source]]
+id = "pa-dor.pit-guide-overview.2025"
+title = "PA Personal Income Tax Guide — Brief Overview and Filing Requirements"
+publisher = "PA-DOR"
+url = "https://www.pa.gov/agencies/revenue/forms-and-publications/pa-personal-income-tax-guide/brief-overview-and-filing-requirements"
+format = "html"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "07f76037cdd69a47e20ddbb4ce196e0dd7efcb2767ed9412bebda523bc3e5316"
+notes = "Official PA DOR PIT Guide overview of the 8 classes of income, 3.07% tax rate, and non-offsetting loss rules."
+
+[[source]]
+id = "pa-dor.pit-guide-forgiveness.2025"
+title = "PA Personal Income Tax Guide — Tax Forgiveness"
+publisher = "PA-DOR"
+url = "https://www.pa.gov/agencies/revenue/forms-and-publications/pa-personal-income-tax-guide/tax-forgiveness"
+format = "html"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "6d6ce0cfe7e87e928125af0e5974ebef28a52ccad1df62ad803f94edac39450e"
+notes = "Official PA DOR PIT Guide chapter on Schedule SP Tax Forgiveness eligibility and income tables."
+
+[[source]]
+id = "pa-dor.pit-guide-deductions-credits.2025"
+title = "PA Personal Income Tax Guide — Deductions and Credits (Resident Credit / Schedule G-L)"
+publisher = "PA-DOR"
+url = "https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/papersonalincometaxguide/documents/pitguide_deductionscredits.pdf"
+revision = "2025"
+retrieved = "2026-11-28"
+sha256 = "b4cda1d7beaa1da23386054febbc4c0b87516e210ec4a0da13378f1271afba45"
+notes = "Official PA DOR PIT Guide PDF covering Schedule G-L Resident Credit calculation, reciprocal state exclusions, and political subdivision disallowance."
+
+[[source]]
+id = "pa-dor.pit-guide-overview-pdf.2025"
+title = "PA Personal Income Tax Guide — Brief Overview and Filing Requirements (PDF)"
+publisher = "PA-DOR"
+url = "https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/papersonalincometaxguide/documents/pitguide_overviewrequirements.pdf"
+revision = "2025"
+retrieved = "2026-11-28"
+sha256 = "8dfcf4ab365c215d387129705d1eb2152b48fe1361afe8bd7d409708ecbe5278"
+notes = "Official PA DOR PIT Guide PDF covering nonresident and part-year resident PA taxation rules."

@@ -1,0 +1,122 @@
+# Wisconsin parameters for tax year 2025 (returns filed in 2026).
+#
+# Every group carries `source`: citations into documents registered in
+# research/sources/wi-2025.toml (cache them with `cargo xtask fetch-sources`).
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("4.40" = 4.40%).
+# Filing-status keys: single | mfj | mfs | hoh | qss.
+
+# --- Income tax brackets & tax table ---------------------------------------------------------
+
+[tax_brackets]
+source = "2025 Wis. Act 15 §§ 223, 226, 227 (Wis. Stat. § 71.06(1r), (2)(k), (2)(L)); Form 1 Instructions (2025) p.44, 2025 Tax Computation Worksheet"
+note = "Four progressive brackets (3.50%, 4.40%, 5.30%, 7.65%) reflecting 2025 Wis. Act 15 expansion of the 4.40% bracket effective TY2025. Wisconsin Form 1 has no separate QSS checkbox; federal QSS filers use Head of Household rates (Form 1 Inst. p.13). Taxable income under $100,000 uses the 2025 Tax Table (pp.38–43)."
+single = [
+    { over = "0", rate = "3.50" },
+    { over = "14680", rate = "4.40" },
+    { over = "50480", rate = "5.30" },
+    { over = "323290", rate = "7.65" },
+]
+mfj = [
+    { over = "0", rate = "3.50" },
+    { over = "19580", rate = "4.40" },
+    { over = "67300", rate = "5.30" },
+    { over = "431060", rate = "7.65" },
+]
+mfs = [
+    { over = "0", rate = "3.50" },
+    { over = "9790", rate = "4.40" },
+    { over = "33650", rate = "5.30" },
+    { over = "215530", rate = "7.65" },
+]
+hoh = [
+    { over = "0", rate = "3.50" },
+    { over = "14680", rate = "4.40" },
+    { over = "50480", rate = "5.30" },
+    { over = "323290", rate = "7.65" },
+]
+qss = [
+    { over = "0", rate = "3.50" },
+    { over = "14680", rate = "4.40" },
+    { over = "50480", rate = "5.30" },
+    { over = "323290", rate = "7.65" },
+]
+
+[tax_table]
+source = "Form 1 Instructions (2025) pp.38–44, 2025 Tax Table and 2025 Tax Computation Worksheet"
+note = "Taxable income under $100,000 uses the 2025 Tax Table ($20/$60/$100 increments); $100,000 or more uses the 2025 Tax Computation Worksheet."
+use_table_below = "100000"
+
+# --- Sliding-scale standard deduction (Form 1 line 8) ----------------------------------------
+
+[standard_deduction]
+source = "Form 1 Instructions (2025) pp.15, 35–37, 2025 Standard Deduction Table and Standard Deduction Worksheet for Dependents"
+note = "Wisconsin standard deduction phases out linearly above phaseout_start using $500 table bracket midpoints (verified 0 mismatches across all 287 printed rows); HOH floors at Single. Dependent standard deduction is min(table_amount, max(1350, earned_income + 450))."
+dependent_min = "1350"
+dependent_earned_add = "450"
+table_step = "500"
+single = { max = "13560", phaseout_start = "19550", phaseout_rate = "12", phaseout_end = "132550" }
+mfj = { max = "25110", phaseout_start = "28210", phaseout_rate = "19.778", phaseout_end = "155169" }
+mfs = { max = "11930", phaseout_start = "13390", phaseout_rate = "19.778", phaseout_end = "73710" }
+hoh = { max = "17520", phaseout_start = "19550", phaseout_rate = "22.515", floor_at_single = true }
+
+# --- Personal & senior exemptions (Form 1 lines 10a–10c) -------------------------------------
+
+[exemptions]
+source = "Form 1 (2025) p.1, lines 10a–10c; Form 1 Instructions (2025) pp.3, 15–16"
+personal_and_dependent = "700"
+senior_65_plus = "250"
+aged_born_before = "1961-01-02"
+
+# --- Act 15 age 67+ retirement income subtraction (Schedule SB line 16) ----------------------
+
+[retirement_subtraction_act15]
+source = "2025 Wis. Act 15 § 220 (Wis. Stat. § 71.05(6)(b)54m); Schedule SB Instructions (2025) p.7, Line 16"
+note = "Taxpayers age 67+ as of Dec 31, 2025 may subtract up to $24,000 ($48,000 MFJ if both spouses age 67+) of qualified plan/IRA distributions; claiming this subtraction prohibits claiming any credit on Form 1 lines 13–20 and 30–35 or Schedule CR."
+min_age = 67
+born_before = "1959-01-02"
+max_per_eligible_spouse = "24000"
+max_mfj_both_eligible = "48000"
+restricts_credits = true
+
+# --- $5,000 income-restricted retirement subtraction (Schedule SB line 17) -------------------
+
+[retirement_subtraction_low_income]
+source = "Schedule SB Instructions (2025) p.8, Line 17; Wis. Stat. § 71.05(6)(b)54"
+min_age = 65
+born_before = "1961-01-02"
+max_per_eligible_spouse = "5000"
+agi_limit_single_hoh = "15000"
+agi_limit_mfj_mfs_combined = "30000"
+
+# --- Long-term capital gain exclusion (Schedule SB line 5 / Schedule WD) ---------------------
+
+[capital_gain_exclusion]
+source = "Schedule SB Instructions (2025) p.2, Line 5; Wis. Stat. § 71.05(6)(b)9"
+general_ltcg_rate = "30"
+farm_asset_rate = "60"
+
+# --- School property tax credit (Form 1 lines 16a–16b) ---------------------------------------
+
+[school_property_tax_credit]
+source = "Form 1 Instructions (2025) pp.18–20, Lines 16a–16b"
+rate = "12"
+rent_heat_included_pct = "20"
+rent_heat_not_included_pct = "25"
+max_credit = "300"
+max_credit_mfs = "150"
+
+# --- Married couple credit (Form 1 line 18 / Schedule 2) -------------------------------------
+
+[married_couple_credit]
+source = "Form 1 (2025) p.4, Schedule 2; Form 1 Instructions (2025) pp.20–21, Line 18"
+rate = "3"
+max_qualified_earned_income = "16000"
+max_credit = "480"
+
+# --- Wisconsin Earned Income Credit (Form 1 line 30) -----------------------------------------
+
+[earned_income_credit]
+source = "Form 1 Instructions (2025) pp.26–27, Line 30"
+one_child_rate = "4"
+two_children_rate = "11"
+three_or_more_rate = "34"

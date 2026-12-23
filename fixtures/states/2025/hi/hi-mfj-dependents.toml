@@ -1,0 +1,64 @@
+[meta]
+id = "hi-mfj-dependents"
+tax_year = 2025
+jurisdictions = ["us", "hi"]
+provenance = "synthetic"
+source = "hidotax.n11.2025; hidotax.n11ins.2025 pp.9, 20-23, 48; hileg.hrs235_51.2025; IRS i1040gi (2025)"
+notes = "MFJ full-year Hawaii residents with $120,005 combined W-2 wages ($5,000 HI withholding) and 2 dependent children (ages 12 and 8). Hawaii standard deduction $8,800; 4 exemptions * $1,144 = $4,576; Hawaii taxable income = 120,005 - 8,800 - 4,576 = $106,629 (>= $100,000, Schedule II). Schedule II tax = $5,078.40 + (106,629 - 96,000) * 7.6% = 5,886.204 -> $5,886 (printed base $5,078 + 807.804 = 5,885.804 -> $5,886). Balance due = $886."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1983-04-12"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.dob" = "1985-08-20"
+"us.spouse.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.person.0.relationship" = "son"
+"us.person.0.dob" = "2013-02-14"
+"us.person.0.citizenship" = "us_citizen"
+"us.person.0.ssn_valid_for_employment" = true
+"us.person.0.has_valid_tin" = true
+"us.person.0.months_lived_with_taxpayer" = 12
+"us.person.0.gross_income" = "0.00"
+"us.person.0.taxpayer_provided_over_half_support" = true
+"us.person.1.relationship" = "daughter"
+"us.person.1.dob" = "2017-10-05"
+"us.person.1.citizenship" = "us_citizen"
+"us.person.1.ssn_valid_for_employment" = true
+"us.person.1.has_valid_tin" = true
+"us.person.1.months_lived_with_taxpayer" = 12
+"us.person.1.gross_income" = "0.00"
+"us.person.1.taxpayer_provided_over_half_support" = true
+"hi.residency" = "full_year_resident"
+"hi.estimated_payments" = "0.00"
+"hi.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "80005.00", "15" = "HI", "16" = "80005.00", "17" = "3500.00" }
+
+[[documents]]
+kind = "w2"
+owner = "spouse"
+boxes = { "1" = "40000.00", "15" = "HI", "16" = "40000.00", "17" = "1500.00" }
+
+[expected]
+"us.f1040.l11a" = "120005"
+"hi.n11.l6a" = "1"
+"hi.n11.l6b" = "1"
+"hi.n11.l6c" = "2"
+"hi.n11.l6d" = "0"
+"hi.n11.l6e" = "4"
+"hi.n11.l7" = "120005"
+"hi.n11.l20" = "120005"
+"hi.n11.l23" = "8800"
+"hi.n11.l24" = "111205"
+"hi.n11.l25" = "4576"
+"hi.n11.l26" = "106629"
+"hi.n11.l27" = "5886"
+"hi.n11.l36" = "5886"
+"hi.n11.l37" = "5000"
+"hi.n11.l41" = "5000"
+"hi.n11.l48" = "886"

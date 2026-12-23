@@ -1,0 +1,55 @@
+# Delaware Division of Revenue and Delaware Code sources, tax year 2026.
+
+[[source]]
+id = "dedor.pitest_inst.2026"
+title = "2026 Delaware Declaration of Estimated Income Tax Instructions (PIT-EST, Rev. 11/10/25)"
+publisher = "DE-DOR"
+url = "https://revenuefiles.delaware.gov/2025/PITForms_Instructions/Instructions/PIT-EST_Instructions_2026-01.pdf"
+revision = "2026 (Rev. 11/10/25)"
+retrieved = "2026-11-26"
+sha256 = "08a8e73cf064f2599fd476d199581f71cf0f224da36525a68debc475bc31b8a5"
+notes = "Official 2026 DE estimated tax instructions and Tax Computation Schedule confirming TY2026 brackets (0%-6.60%), $3,250/$6,500 standard deduction, $2,500 age 65+/blind additional deduction, $110 personal/age 60+ credits, and $2,000/$12,500 pension exclusions."
+
+[[source]]
+id = "dedor.pit_faqs.2026"
+title = "Delaware Division of Revenue — Personal Income Tax FAQs"
+publisher = "DE-DOR"
+url = "https://revenue.delaware.gov/frequently-asked-questions/personal-income-tax-faqs/"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "5cdfb703e23605f113515667bb1950c6fab7edf3ca83afc6dced98278efb3fba"
+format = "html"
+notes = "Official DE DOR FAQ confirming 6.60% top marginal rate, $2,000/$12,500 pension exclusion, and 100% Social Security / Railroad Retirement exclusion."
+
+[[source]]
+id = "deleg.title30_c11_sc01.2026"
+title = "Delaware Code Title 30, Chapter 11, Subchapter I — General Provisions (§§ 1101-1104)"
+publisher = "DE-Legislature"
+url = "https://delcode.delaware.gov/title30/c011/sc01/index.html"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "e029d9e79fdd4cd0660425a096346296965def408e821b5fdeb4d4d06962c7fb"
+format = "html"
+notes = "Enacted 30 Del. C. § 1101 (IRC conformity) and § 1102(a)(14) (permanent statutory brackets 0%/2.2%/3.9%/4.8%/5.2%/5.55%/6.60%, with $2,943.50 over $60,000)."
+
+[[source]]
+id = "deleg.title30_c11_sc02.2026"
+title = "Delaware Code Title 30, Chapter 11, Subchapter II — Resident Individuals (§§ 1105-1118)"
+publisher = "DE-Legislature"
+url = "https://delcode.delaware.gov/title30/c011/sc02/index.html"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "3cedf1a6ba1d0393b2006859bad5c92a2dbad64e4c3ffb2248ec168b2d0cd20c"
+format = "html"
+notes = "Enacted 30 Del. C. §§ 1105-1118: modifications (§ 1106 including HB 255 decoupling and $2,000/$12,500 pension & over-60 exclusions), standard deduction ($3,250/$6,500 + $2,500, § 1108), $110 personal/60+ credits (§ 1110), child care credit (§ 1114), and EITC (§ 1117)."
+
+[[source]]
+id = "deleg.hb255.2026"
+title = "Delaware 153rd General Assembly House Bill 255 (Signed Nov. 19, 2025)"
+publisher = "DE-Legislature"
+url = "https://legis.delaware.gov/BillDetail/142718"
+revision = "2026 (Signed 2025-11-19)"
+retrieved = "2026-11-26"
+sha256 = "2d9853b36005e89d0d0d45098b6831037efc3b4159c524cf089c679ecc8253e8"
+format = "html"
+notes = "Enacted HB 255 decoupling Delaware PIT beginning Jan. 1, 2026 from OBBBA (P.L. 119-21) IRC § 168(k) full business property expensing and § 168(n) qualified production property special depreciation for sole proprietorships/S-corps/partnerships."

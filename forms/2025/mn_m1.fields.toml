@@ -1,0 +1,380 @@
+form = "m1"
+jurisdiction = "mn"
+year = 2025
+source = "mn-dor.m1.2025"
+pdf = "research/cache/mn-dor.m1.2025.pdf"
+sequence = "0"
+complete = false
+
+[[fields]]
+id = "id.taxpayer.name.first"
+field = "yourfirstnameandinitial"
+kind = "text"
+page = 1
+rect = [34.6174, 669.542, 210.013, 683.702]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.last"
+field = "LastName"
+kind = "text"
+page = 1
+rect = [223.347, 669.645, 361.767, 683.805]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "YourSocialSecurityNumber"
+kind = "ssn"
+page = 1
+rect = [372.084, 669.542, 469.452, 683.702]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.dob"
+field = "YourDateofBirth"
+kind = "date"
+page = 1
+rect = [482.084, 669.556, 574.658, 684.851]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.first"
+field = "SpousesFirstNameandInitial"
+kind = "text"
+page = 1
+rect = [34.3549, 645.697, 210.078, 659.857]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.last"
+field = "Spouseslastname"
+kind = "text"
+page = 1
+rect = [222.931, 645.821, 362.128, 659.981]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn"
+field = "SpousesSocialSecurityNumber"
+kind = "ssn"
+page = 1
+rect = [372.343, 645.575, 469.286, 659.735]
+pii = true
+
+[[fields]]
+id = "id.spouse.dob"
+field = "spousesdateofbirth"
+kind = "date"
+page = 1
+rect = [481.742, 646.346, 577.028, 662.558]
+pii = true
+
+[[fields]]
+id = "id.address.street"
+field = "CurrentHomeAddress"
+kind = "text"
+page = 1
+rect = [34.0277, 621.77, 361.734, 637.524]
+pii = true
+
+[[fields]]
+id = "id.address.city"
+field = "city"
+kind = "text"
+page = 1
+rect = [35.264, 597.831, 209.81, 611.751]
+pii = true
+
+[[fields]]
+id = "id.address.state"
+field = "state"
+kind = "text"
+page = 1
+rect = [223.054, 598.727, 242.827, 612.647]
+pii = true
+
+[[fields]]
+id = "id.address.zip"
+field = "zipcode"
+kind = "text"
+page = 1
+rect = [260.182, 598.069, 361.372, 612.906]
+pii = true
+
+[[fields]]
+id = "mn.m1.l0.filing.single"
+field = "checkifsingle"
+kind = "checkbox"
+page = 1
+rect = [35.9524, 551.581, 48.3824, 564.369]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "mn.m1.l0.filing.mfj"
+field = "checkifmarriedfilingjoint"
+kind = "checkbox"
+page = 1
+rect = [87.6673, 551.438, 100.097, 564.226]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "mn.m1.l0.filing.mfs"
+field = "checkifmarriedfilingseparately"
+kind = "checkbox"
+page = 1
+rect = [189.239, 550.836, 201.997, 564.933]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "mn.m1.l0.filing.hoh"
+field = "checkifheadofhousehold"
+kind = "checkbox"
+page = 1
+rect = [359.955, 550.604, 373.04, 563.392]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "mn.m1.l0.filing.qss"
+field = "checkifqualifyingwidower"
+kind = "checkbox"
+page = 1
+rect = [461.379, 550.698, 474.791, 563.486]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "mn.m1.l0.fed_wages"
+field = "wages, salaries, tips"
+kind = "money-dollars"
+page = 1
+rect = [33.2508, 406.506, 123.974, 420.426]
+pii = false
+
+[[fields]]
+id = "mn.m1.l0.fed_taxable_income"
+field = "FAGI"
+kind = "money-dollars"
+page = 1
+rect = [302.595, 406.132, 382.017, 420.052]
+pii = false
+
+[[fields]]
+id = "mn.m1.l0.ss_benefits"
+field = "SS benefits"
+kind = "money-dollars"
+page = 1
+rect = [389.089, 405.954, 468.51, 419.874]
+pii = false
+
+[[fields]]
+id = "mn.m1.l0.taxable_ss"
+field = "taxabke SS benefits"
+kind = "money-dollars"
+page = 1
+rect = [475.994, 406.591, 577.598, 420.511]
+pii = false
+
+[[fields]]
+id = "mn.m1.l1"
+field = "m1line1"
+kind = "money-dollars"
+page = 1
+rect = [487.815, 370.504, 572.294, 384.664]
+pii = false
+
+[[fields]]
+id = "mn.m1.l2"
+field = "m1line2"
+kind = "money-dollars"
+page = 1
+rect = [487.228, 346.004, 571.664, 360.164]
+pii = false
+
+[[fields]]
+id = "mn.m1.l3"
+field = "m1line3"
+kind = "money-dollars"
+page = 1
+rect = [487.662, 322.004, 572.098, 336.164]
+pii = false
+
+[[fields]]
+id = "mn.m1.l4"
+field = "m1line4"
+kind = "money-dollars"
+page = 1
+rect = [487.725, 297.907, 571.659, 312.067]
+pii = false
+
+[[fields]]
+id = "mn.m1.l5"
+field = "m1line5"
+kind = "money-dollars"
+page = 1
+rect = [488.971, 274.004, 572.098, 288.164]
+pii = false
+
+[[fields]]
+id = "mn.m1.l6"
+field = "m1line6"
+kind = "money-dollars"
+page = 1
+rect = [489.971, 250.138, 572.444, 264.298]
+pii = false
+
+[[fields]]
+id = "mn.m1.l7"
+field = "m1line7"
+kind = "money-dollars"
+page = 1
+rect = [490.625, 225.658, 572.444, 239.818]
+pii = false
+
+[[fields]]
+id = "mn.m1.l8"
+field = "m1line8"
+kind = "money-dollars"
+page = 1
+rect = [491.316, 202.138, 573.124, 216.298]
+pii = false
+
+[[fields]]
+id = "mn.m1.l9"
+field = "m1line9"
+kind = "money-dollars"
+page = 1
+rect = [491.607, 177.618, 572.771, 191.778]
+pii = false
+
+[[fields]]
+id = "mn.m1.l10"
+field = "m1line10"
+kind = "money-dollars"
+page = 1
+rect = [491.625, 154.618, 572.964, 168.778]
+pii = false
+
+[[fields]]
+id = "mn.m1.l11"
+field = "m1line11"
+kind = "money-dollars"
+page = 1
+rect = [492.954, 131.717, 569.548, 145.877]
+pii = false
+
+[[fields]]
+id = "mn.m1.l12"
+field = "m1line12"
+kind = "money-dollars"
+page = 1
+rect = [493.019, 106.917, 570.959, 121.077]
+pii = false
+
+[[fields]]
+id = "mn.m1.l13"
+field = "m1line13"
+kind = "money-dollars"
+page = 1
+rect = [491.98, 69.567, 569.465, 84.7812]
+pii = false
+
+[[fields]]
+id = "mn.m1.l14a"
+field = "m1line14a"
+kind = "money-dollars"
+page = 2
+rect = [487.778, 680.869, 569.782, 696.108]
+pii = false
+
+[[fields]]
+id = "mn.m1.l14b"
+field = "m1line14b"
+kind = "money-dollars"
+page = 2
+rect = [487.223, 657.622, 569.227, 672.861]
+pii = false
+
+[[fields]]
+id = "mn.m1.l15"
+field = "m1line15"
+kind = "money-dollars"
+page = 2
+rect = [487.411, 633.815, 569.862, 649.055]
+pii = false
+
+[[fields]]
+id = "mn.m1.l16"
+field = "m1line16"
+kind = "money-dollars"
+page = 2
+rect = [489.12, 609.505, 570.404, 624.745]
+pii = false
+
+[[fields]]
+id = "mn.m1.l17"
+field = "m1line17"
+kind = "money-dollars"
+page = 2
+rect = [488.447, 586.487, 570.244, 601.727]
+pii = false
+
+[[fields]]
+id = "mn.m1.l19"
+field = "m1line19"
+kind = "money-dollars"
+page = 2
+rect = [487.985, 538.185, 569.335, 553.425]
+pii = false
+
+[[fields]]
+id = "mn.m1.l20"
+field = "m1line20"
+kind = "money-dollars"
+page = 2
+rect = [488.985, 513.076, 570.062, 528.316]
+pii = false
+
+[[fields]]
+id = "mn.m1.l21"
+field = "m1line21"
+kind = "money-dollars"
+page = 2
+rect = [488.065, 489.076, 569.796, 504.316]
+pii = false
+
+[[fields]]
+id = "mn.m1.l22"
+field = "m1line22"
+kind = "money-dollars"
+page = 2
+rect = [488.865, 465.032, 569.941, 480.272]
+pii = false
+
+[[fields]]
+id = "mn.m1.l23"
+field = "m1line23"
+kind = "money-dollars"
+page = 2
+rect = [488.483, 441.032, 569.559, 456.272]
+pii = false
+
+[[fields]]
+id = "mn.m1.l24"
+field = "m1line24"
+kind = "money-dollars"
+page = 2
+rect = [489.72, 415.749, 570.469, 430.989]
+pii = false
+
+[[fields]]
+id = "mn.m1.l26"
+field = "m1line26"
+kind = "money-dollars"
+page = 2
+rect = [485.12, 368.957, 568.16, 384.197]
+pii = false

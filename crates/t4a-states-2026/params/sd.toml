@@ -1,0 +1,17 @@
+# South Dakota parameters for tax year 2026 (returns filed in 2027).
+#
+# Every group carries `source`: citations into documents registered in
+# research/sources/sd-2026.toml.
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("0" = 0%).
+
+[regime]
+source = "sd-dor.individuals-taxes.2026 (SD DOR Individual Taxes); sd-dor.businesses-taxes.2026; sd-leg.constitution.2026 (S.D. Const. art. XI, §§ 2, 13-15)"
+regime = "no_income_tax"
+filing_required = false
+
+[individual_income_tax]
+source = "sd-dor.individuals-taxes.2026 (South Dakota imposes no individual state income tax)"
+wage_income_rate = "0"
+investment_income_rate = "0"
+standard_deduction = "0"
+personal_exemption = "0"

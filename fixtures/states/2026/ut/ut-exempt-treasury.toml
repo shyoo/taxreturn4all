@@ -1,0 +1,35 @@
+[meta]
+id = "ut-exempt-treasury"
+tax_year = 2026
+jurisdictions = ["us", "ut"]
+provenance = "synthetic"
+source = "ut-leg.hb60.2025; ut-stc.tc40inst.2026; research/specs/2026/ut/resident.md"
+notes = "H.B. 60 (2025) TY2026 Line 19 Qualified Exempt Taxpayer check: Single UT resident with $15,000 W-2 ($500 UT wh) and $3,000 US Treasury interest (SU001PT). FAGI $18,000 exceeds $16,100 base std ded, but Line 7 Utah taxable income ($15,000) <= $16,100, so Line 19 = true and UT tax = $0; refund $500."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1991-06-18"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ut.residency" = "full_year_resident"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "15000.00", "15" = "UT", "16" = "15000.00", "17" = "500.00" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "0.00", "3" = "3000.00" }
+
+[expected]
+"ut.tc40.l2" = "18000"
+"ut.tc40.l6" = "3000"
+"ut.tc40.l7" = "15000"
+"ut.tc40.l19" = "true"
+"ut.tc40.l20" = "0"
+"ut.summary.agi" = "18000"
+"ut.summary.total_tax" = "0"
+"ut.summary.refund_or_owed" = "500"

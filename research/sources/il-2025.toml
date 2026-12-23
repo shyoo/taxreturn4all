@@ -1,0 +1,161 @@
+# Illinois Department of Revenue forms and instructions, tax year 2025.
+
+[[source]]
+id = "ildor.il1040.2025"
+title = "2025 Form IL-1040, Individual Income Tax Return"
+publisher = "IL-DOR"
+url = "https://tax.illinois.gov/content/dam/soi/en/web/tax/forms/incometax/documents/currentyear/individual/il-1040.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "7af662f99b31f6aa0d00df5ae93c2a50c4c15e01a0c1dcf5f722fc0bde0799cd"
+notes = "Official 2025 Form IL-1040 individual income tax return."
+
+[[source]]
+id = "ildor.il1040i.2025"
+title = "2025 Form IL-1040 Instructions"
+publisher = "IL-DOR"
+url = "https://tax.illinois.gov/content/dam/soi/en/web/tax/forms/incometax/documents/currentyear/individual/il-1040-instr.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "e888e819a62d34fba51dae317960c9bb5e12889d21d153ac78ab6bd67646d35a"
+notes = "Official 2025 Form IL-1040 Instructions."
+
+[[source]]
+id = "ildor.schm.2025"
+title = "2025 Schedule M, Other Additions and Subtractions for Individuals"
+publisher = "IL-DOR"
+url = "https://tax.illinois.gov/content/dam/soi/en/web/tax/forms/incometax/documents/currentyear/individual/il-1040-schedule-m.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "831d8b38496ecf9f7697b85cd6c9aa172d6bb5a10d679b998ec0a5088161abfb"
+notes = "Official 2025 Schedule M form for Form IL-1040."
+
+[[source]]
+id = "ildor.schmi.2025"
+title = "2025 Schedule M Instructions"
+publisher = "IL-DOR"
+url = "https://tax.illinois.gov/content/dam/soi/en/web/tax/forms/incometax/documents/currentyear/individual/il-1040-schedule-m-instr.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "d89c7c2f9fe2f5ec24eb93238ccf88eed962d8b9df7d8a18786c792c4bce35e6"
+notes = "Official 2025 Schedule M Instructions."
+
+[[source]]
+id = "ildor.schicr.2025"
+title = "2025 Schedule ICR, Illinois Credits"
+publisher = "IL-DOR"
+url = "https://tax.illinois.gov/content/dam/soi/en/web/tax/forms/incometax/documents/currentyear/individual/il-1040-schedule-icr.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "30d34605e1ce9b46238fb8e900e7157f8065125787ac42e2f97989b5055a823e"
+notes = "Official 2025 Schedule ICR form for property tax credit, K-12 education expense credit, and volunteer emergency worker credit."
+
+[[source]]
+id = "ildor.schicri.2025"
+title = "2025 Schedule ICR Instructions"
+publisher = "IL-DOR"
+url = "https://tax.illinois.gov/content/dam/soi/en/web/tax/forms/incometax/documents/currentyear/individual/il-1040-schedule-icr-instr.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "4176311e9e6ef5bac7b19653c269b97ea5147c200329b2c29449567f2a156dfc"
+notes = "Official 2025 Schedule ICR Instructions."
+
+[[source]]
+id = "ildor.schile.2025"
+title = "2025 Schedule IL-E/EITC, Illinois Exemption and Earned Income Credit"
+publisher = "IL-DOR"
+url = "https://tax.illinois.gov/content/dam/soi/en/web/tax/forms/incometax/documents/currentyear/individual/il-1040-schedule-il-e-eic.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "1b3f6bf8d9e54cbb98001f75eb7031e908a2bbf837ac1bbe8c877c656ca41695"
+notes = "Official 2025 Schedule IL-E/EITC form for personal exemptions, dependent exemptions, and Illinois Earned Income Credit / Child Tax Credit."
+
+[[source]]
+id = "ildor.schilei.2025"
+title = "2025 Schedule IL-E/EITC Instructions"
+publisher = "IL-DOR"
+url = "https://tax.illinois.gov/content/dam/soi/en/web/tax/forms/incometax/documents/currentyear/individual/il-1040-schedule-il-e-eic-instr.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "c680ec2e0f158c3088d2ab1a20a5af6537299b3d642594859fc484e52a98c6e8"
+notes = "Official 2025 Schedule IL-E/EITC Instructions."
+
+[[source]]
+id = "ildor.schwit.2025"
+title = "2025 Schedule IL-WIT, Illinois Income Tax Withheld"
+publisher = "IL-DOR"
+url = "https://tax.illinois.gov/content/dam/soi/en/web/tax/forms/incometax/documents/currentyear/individual/il-1040-schedule-il-wit.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "4fd926e767d546d54047888f7064bc169641db485e830c6e730263e946248190"
+notes = "Official 2025 Schedule IL-WIT form."
+
+[[source]]
+id = "ildor.il1040v.2025"
+title = "2025 Form IL-1040-V, Payment Voucher for Individual Income Tax"
+publisher = "IL-DOR"
+url = "https://tax.illinois.gov/content/dam/soi/en/web/tax/forms/incometax/documents/currentyear/individual/il-1040-v.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "5bd920514b721bebf22af31bd82ec890a344beb3793c150ea05363cae15ff466"
+notes = "Official 2025 Form IL-1040-V payment voucher and mailing addresses."
+
+[[source]]
+id = "ildor.pub101.2025"
+title = "Illinois Publication 101, Income Exempt from Tax"
+publisher = "IL-DOR"
+url = "https://tax.illinois.gov/content/dam/soi/en/web/tax/research/publications/pubs/documents/pub-101.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "686a3dde0a35cc14c5384320a25129e319a476ef152a3f7d1a75ed66648d74d0"
+notes = "Guidance on U.S. government obligations, Illinois bonds, and other exempt income for Schedule M."
+
+[[source]]
+id = "ildor.pub120.2025"
+title = "Illinois Publication 120, Retirement Income"
+publisher = "IL-DOR"
+url = "https://tax.illinois.gov/content/dam/soi/en/web/tax/research/publications/pubs/documents/pub-120.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "c264ca07fb3c12330fa89250079ffa9101d02d2d662d01e92cccf7a0b2bf5e36"
+notes = "Guidance on Form IL-1040 Line 5 subtraction for Social Security benefits, IRAs, pensions, and retirement plans."
+
+[[source]]
+id = "ildor.schnr.2025"
+title = "2025 Schedule NR, Nonresident and Part-Year Resident Computation of Illinois Tax"
+publisher = "IL-DOR"
+url = "https://tax.illinois.gov/content/dam/soi/en/web/tax/forms/incometax/documents/currentyear/individual/il-1040-schedule-nr.pdf"
+revision = "2025"
+retrieved = "2026-11-28"
+sha256 = "752364aeb604fcdc37464d4303cb24d1f5932330a9151d72c4ed090b4343f9f4"
+notes = "Official 2025 Schedule NR form for part-year and nonresident Illinois apportionment."
+
+[[source]]
+id = "ildor.schnri.2025"
+title = "2025 Schedule NR Instructions"
+publisher = "IL-DOR"
+url = "https://tax.illinois.gov/content/dam/soi/en/web/tax/forms/incometax/documents/currentyear/individual/il-1040-schedule-nr-instr.pdf"
+revision = "2025"
+retrieved = "2026-11-28"
+sha256 = "60ec6ed946bf8feaec3c3d42e163ff6363b45ea4f5988cbec3e9adeed8c4441a"
+notes = "Official 2025 Schedule NR instructions, including Illinois-source allocation, reciprocity, and exemption proration."
+
+[[source]]
+id = "ildor.schcr.2025"
+title = "2025 Schedule CR, Credit for Tax Paid to Other States"
+publisher = "IL-DOR"
+url = "https://tax.illinois.gov/content/dam/soi/en/web/tax/forms/incometax/documents/currentyear/individual/il-1040-schedule-cr.pdf"
+revision = "2025"
+retrieved = "2026-11-28"
+sha256 = "9068d913dac8151e2f2f487f7fe8347c7bfa37c74fd14e29f2a41d7ab3d37952"
+notes = "Official 2025 Schedule CR form for resident/part-year other-state tax credit."
+
+[[source]]
+id = "ildor.schcri.2025"
+title = "2025 Schedule CR Instructions"
+publisher = "IL-DOR"
+url = "https://tax.illinois.gov/content/dam/soi/en/web/tax/forms/incometax/documents/currentyear/individual/il-1040-schedule-cr-instr.pdf"
+revision = "2025"
+retrieved = "2026-11-28"
+sha256 = "7d98e00acb8ee9fdecb24580f9194cdcf881b9289edde32e6a58fdc5dd8a450e"
+notes = "Official 2025 Schedule CR instructions, including non-Illinois base income and credit limit formulas."

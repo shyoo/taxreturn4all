@@ -1,0 +1,95 @@
+# FBAR (FinCEN Report 114) for calendar year 2025, and the Form 8938 screen that reuses the
+# same account facts. Spec: research/specs/2025/us/fbar.md.
+
+[[source]]
+id = "fincen.fbar-instructions.2017"
+title = "BSA Electronic Filing Requirements For Report of Foreign Bank and Financial Accounts (FinCEN Form 114)"
+publisher = "FinCEN"
+url = "https://www.fincen.gov/sites/default/files/shared/FBAR%20Line%20Item%20Filing%20Instructions.pdf"
+revision = "Release Date January 2017 (v1.4)"
+retrieved = "2026-11-01"
+sha256 = "8a92baf0824e117225239aa33cc56b9608f22017fb357c0a8910daea89acb7d4"
+notes = "The current FinCEN filing instructions. Page numbers are the printed page numbers, which match the PDF pages. The revision history (pp.2-3) records the April 15 due date and October 15 automatic extension mandated by P.L. 114-41."
+
+[[source]]
+id = "fincen.31cfr1010-350.2025"
+title = "31 CFR 1010.350 Reports of foreign financial accounts (eCFR, point in time 2025-12-31)"
+publisher = "FinCEN"
+url = "https://www.ecfr.gov/api/versioner/v1/full/2025-12-31/title-31.xml?part=1010&section=1010.350"
+revision = "as in effect 2025-12-31 (76 FR 10245, Feb. 24, 2011, as amended at 76 FR 37000, June 24, 2011)"
+retrieved = "2026-11-01"
+sha256 = "a4c3d5bdb80e99ee7c67d327f44a06041d607c2ec7b4ce6a6784a10975e8c09c"
+notes = "eCFR serves this endpoint only with response compression; xtask's downloader accepts gzip."
+
+[[source]]
+id = "fincen.31cfr1010-306.2025"
+title = "31 CFR 1010.306 Filing of reports (eCFR, point in time 2025-12-31)"
+publisher = "FinCEN"
+url = "https://www.ecfr.gov/api/versioner/v1/full/2025-12-31/title-31.xml?part=1010&section=1010.306"
+revision = "as in effect 2025-12-31 (75 FR 65812, Oct. 26, 2010, as amended at 81 FR 76864, Nov. 4, 2016)"
+retrieved = "2026-11-01"
+sha256 = "951edd0c35f7e31728519f9201234937d56d832063e9de0b65df8bdafd88fbf0"
+notes = "Paragraph (c) still prints June 30. P.L. 114-41 sec. 2006(b)(11) directed the April 15 due date with a six-month extension, and FinCEN's instructions (v1.4) apply it; see congress.pl114-41.2015."
+
+[[source]]
+id = "congress.pl114-41.2015"
+title = "Public Law 114-41, Surface Transportation and Veterans Health Care Choice Improvement Act of 2015"
+publisher = "Congress"
+url = "https://www.govinfo.gov/content/pkg/PLAW-114publ41/pdf/PLAW-114publ41.pdf"
+revision = "July 31, 2015 (129 Stat. 443)"
+retrieved = "2026-11-01"
+sha256 = "9dc0360cfacbef2edc59e517cc2616b8e7f86e2b7943312d4e788421eac5b650"
+notes = "Sec. 2006(b)(11), 129 Stat. 458-459: FinCEN Report 114 due April 15 with a maximum extension for a 6-month period ending on October 15."
+
+[[source]]
+id = "treasury.rates-of-exchange.2025-12-31"
+title = "Treasury Reporting Rates of Exchange, record date 2025-12-31 (Fiscal Data API)"
+publisher = "Treasury"
+url = "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/rates_of_exchange?filter=record_date:eq:2025-12-31&page%5Bsize%5D=300"
+revision = "record_date 2025-12-31 (174 rows: 167 effective 2025-12-31, 7 later amendments)"
+retrieved = "2026-11-01"
+sha256 = "ec85f7813d762f1f71f27b5b4d3e40bd0e930b7e043aa28fc631494b270da19a"
+format = "json"
+notes = "Extracted into crates/t4a-fed-2025/fbar-rates-2025.toml by research/extract_treasury_rates_2025.py; only rows effective 2025-12-31 are kept."
+
+[[source]]
+id = "treasury.reporting-rates-exchange.2026"
+title = "Treasury Reporting Rates of Exchange: report description (Bureau of the Fiscal Service)"
+publisher = "Treasury"
+url = "https://fiscal.treasury.gov/resources/reporting-rates-exchange"
+revision = "web page as retrieved 2026-11-01"
+retrieved = "2026-11-01"
+sha256 = "42e2c8b8a33752f28b9e89d20303c3960925191d233507e91601d1a8ca4cebbf"
+format = "html"
+notes = "Rates are those at which the U.S. government can acquire foreign currencies; an amendment appears as a separate line with a new effective date."
+
+[[source]]
+id = "treasury.tfm-v1p2c3200.2026"
+title = "Treasury Financial Manual Volume I, Part 2, Chapter 3200: Foreign Currency Accounting and Reporting"
+publisher = "Treasury"
+url = "https://tfx.treasury.gov/tfm/volume1/part2/chapter-3200-foreign-currency-accounting-and-reporting"
+revision = "web page as retrieved 2026-11-01"
+retrieved = "2026-11-01"
+sha256 = "90cb61cdbf518d5e9442d1756711fef7d24a914e841881b776f280b7a072ab61"
+format = "html"
+notes = "Section 3235.20a describes exchange rates as the number of units of foreign currency corresponding to a given dollar amount; 3235.20c describes Treasury Reporting Rates."
+
+[[source]]
+id = "irs.i8938.2021"
+title = "Instructions for Form 8938, Statement of Specified Foreign Financial Assets"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-pdf/i8938.pdf"
+revision = "Rev. November 2021 (continuous use)"
+retrieved = "2026-11-01"
+sha256 = "6c6a5317c4a5f561b7b96ea48747a340b3cada7406538cbbca899d9eef83d430"
+notes = "Continuous-use edition; there is no separate 2025 edition (p.1, What's New). irs-pdf serves the newest revision, so a later revision would show up as a hash mismatch."
+
+[[source]]
+id = "irs.8938-fbar-comparison.2026"
+title = "Comparison of Form 8938 and FBAR requirements"
+publisher = "IRS"
+url = "https://www.irs.gov/businesses/comparison-of-form-8938-and-fbar-requirements"
+revision = "Page Last Reviewed or Updated: 19-Sep-2026"
+retrieved = "2026-11-01"
+sha256 = "8fc6e164d7c43112752a98df3027472c2bebee3689cc5ae0ceea96282a98fc2c"
+format = "html"

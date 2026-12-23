@@ -1,0 +1,37 @@
+[meta]
+id = "mi-nonresident-reciprocity-oh"
+tax_year = 2026
+jurisdictions = ["us", "mi"]
+provenance = "synthetic"
+source = "mi-treasury.schedule-nr.2025 p.2; mi-treasury.mi1040-book.2025 p.7; research/specs/2026/mi/phase2.md"
+notes = "Phase 2 Worked Example 3: Single MI nonresident domiciled in Ohio (reciprocal state) with $45,000 MI W-2 ($900 MI withheld). Reciprocity excludes MI wages from Schedule NR Col B -> taxable $0, tax $0, refund +$900."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1989-08-22"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"mi.residency" = "nonresident"
+"mi.nr.domicile_state" = "OH"
+"mi.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "45000.00", "15" = "MI", "16" = "45000.00", "17" = "900.00" }
+
+[expected]
+"us.f1040.l11b" = "45000"
+"mi.schnr.l14_a" = "45000"
+"mi.schnr.l14_b" = "0"
+"mi.schnr.l14_c" = "45000"
+"mi.sch1.l13" = "45000"
+"mi.mi1040.l14" = "0"
+"mi.mi1040.l15" = "0"
+"mi.mi1040.l16" = "0"
+"mi.mi1040.l17" = "0"
+"mi.mi1040.l31" = "900"
+"mi.summary.agi" = "45000"
+"mi.summary.total_tax" = "0"
+"mi.summary.refund_or_owed" = "900"

@@ -1,0 +1,39 @@
+[meta]
+id = "nc-senior-retirement"
+tax_year = 2025
+jurisdictions = ["us", "nc"]
+provenance = "synthetic"
+source = "NC Form D-401 (2025) pp.14, 18 (nc-dor.d401.2025); NC D-400 Schedule S (2025) p.2 Line 19 (nc-dor.d400-schs.2025)"
+notes = "Single age-68 North Carolina resident with $30,000 private pension (1099-R Code 7, $800 NC withheld) and $24,000 SSA-1099 Social Security ($11,300 federally taxable; FAGI = $41,300). NC deducts 100% of taxable Social Security ($11,300 on Schedule S Line 19) while private pensions remain taxable; NC grants no extra 65+ standard deduction ($12,750). NC taxable = $41,300 - $11,300 - $12,750 = $17,250; tax = $17,250 * 4.25% = $733.125 -> $733; refund = $67."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1957-05-19"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"nc.residency" = "full_year_resident"
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "30000.00", "2a" = "30000.00", "7" = "7", "7.ira_sep_simple" = "false", "14" = "800.00", "15" = "NC" }
+
+[[documents]]
+kind = "ssa-1099"
+owner = "taxpayer"
+boxes = { "5" = "24000.00" }
+
+[expected]
+"us.f1040.l5b" = "30000"
+"us.f1040.l6b" = "11300"
+"us.f1040.l11a" = "41300"
+"nc.d400.l6" = "41300"
+"nc.d400schs.l19" = "11300"
+"nc.d400.l9" = "11300"
+"nc.d400.l11" = "12750"
+"nc.d400.l14" = "17250"
+"nc.d400.l15" = "733"
+"nc.summary.agi" = "41300"
+"nc.summary.total_tax" = "733"
+"nc.summary.refund_or_owed" = "67"

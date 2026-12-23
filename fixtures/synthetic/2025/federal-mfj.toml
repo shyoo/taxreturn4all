@@ -1,0 +1,27 @@
+[meta]
+id = "federal-mfj"
+tax_year = 2025
+jurisdictions = ["us"]
+provenance = "synthetic"
+source = "IRS i1040gi (2025), Tax Table pp.68-79 and cited form worksheets"
+notes = "150,000 - 31,500 = 118,500. Tax Computation Worksheet: 118,500*22%-10,172=15,898."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1980-06-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.spouse.dob" = "1982-07-01"
+"us.spouse.ssn_valid_for_employment" = true
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "150000.00" }
+
+[expected]
+"us.f1040.l12e" = "31500"
+"us.f1040.l15" = "118500"
+"us.f1040.l16" = "15898"
+"us.f1040.l24" = "15898"

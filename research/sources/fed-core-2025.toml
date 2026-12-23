@@ -1,0 +1,91 @@
+[[source]]
+id = "irs.f1040s1.2025"
+title = "2025 Schedule 1 (Form 1040), Additional Income and Adjustments to Income"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-pdf/f1040s1.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "8dafec719f6a4716c259a2bdaca546d9bb9e262d1eabef885fe116a7327458fa"
+
+[[source]]
+id = "irs.f1040s2.2025"
+title = "2025 Schedule 2 (Form 1040), Additional Taxes"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-pdf/f1040s2.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "64d867b683334cfc533993e37ccb0d143449ec29428a78206be2e4de333941e8"
+
+[[source]]
+id = "irs.f1040s3.2025"
+title = "2025 Schedule 3 (Form 1040), Additional Credits and Payments"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-pdf/f1040s3.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "008cfd3fe3ebd0860452069b90fd0a3d53dda6dd8a5d870278370aa899a63f82"
+
+[[source]]
+id = "irs.f8959.2025"
+title = "2025 Form 8959, Additional Medicare Tax"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-pdf/f8959.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "13e64004948331d2b708c80b1b664bf69675028edd0b84f2de6e3ca9afaa996d"
+
+[[source]]
+id = "irs.f8960.2025"
+title = "2025 Form 8960, Net Investment Income Tax - Individuals, Estates, and Trusts"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-pdf/f8960.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "9b323b7166b5845a776f781b8c82eef94ccd998354e88fc33a1051c3b3789731"
+
+[[source]]
+id = "irs.f6251.2025"
+title = "2025 Form 6251, Alternative Minimum Tax - Individuals"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-pdf/f6251.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "6995bfd29c6fe1b80fdc396c9c4796c7cef58a966070db0346721eae815fea3f"
+
+[[source]]
+id = "irs.f1040v.2025"
+title = "2025 Form 1040-V, Payment Voucher"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-pdf/f1040v.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "2426bb330ac54b765b32fbc3eceb878544aa333a3a823e1170aa8261a40fd251"
+
+[[source]]
+id = "irs.p501.2025"
+title = "2025 Publication 501, Dependents, Standard Deduction, and Filing Information"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-pdf/p501.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "288b62a4917f3bc3df0bade7a22c23a8ae648ba9eb5086df5b8b50e881148ff6"
+
+[[source]]
+id = "irs.f8283.2025"
+title = "2025 Form 8283, Noncash Charitable Contributions"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/f8283--2025.pdf"
+revision = "2025"
+retrieved = "2026-11-15"
+sha256 = "389ab1b7c01b542724092f82a55dd43ab00792770b5254a87c4cd4082d8d4c69"
+
+[[source]]
+id = "irs.i8283.2025"
+title = "2025 Instructions for Form 8283, Noncash Charitable Contributions"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/i8283--2025.pdf"
+revision = "2025"
+retrieved = "2026-11-15"
+sha256 = "2de015f75bcf2fa9222f8ce6f5ab394d1845ec64ec6cb53ce4e60a4c88150073"
+
+

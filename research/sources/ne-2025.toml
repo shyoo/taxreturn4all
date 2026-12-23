@@ -1,0 +1,115 @@
+# Nebraska Department of Revenue and Nebraska Legislature sources, tax year 2025.
+
+[[source]]
+id = "nedor.f1040n.2025"
+title = "2025 Nebraska Individual Income Tax Return (Form 1040N)"
+publisher = "NE-DOR"
+url = "https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2025/f_1040N.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "db5850008b04901cce2a467707cc8db19e0f9194548d610247403ae8a9e078a3"
+notes = "Official 2025 Nebraska Form 1040N (8-417-2025)."
+
+[[source]]
+id = "nedor.booklet.2025"
+title = "2025 Nebraska Individual Income Tax and Amended Return Booklet"
+publisher = "NE-DOR"
+url = "https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2025/f_Individual_Income_Tax_Booklet.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "c3aff5d0f5b99141ae3f69ad9c701bd18e172ef0d17ea641537712638dd57419"
+notes = "Official 2025 Nebraska Form 1040N instructions, Standard Deduction Chart ($8,600/$17,200/$12,600 + age/blind), $171 personal exemption credit, Schedule I-III instructions, Tax Calculation Schedule, and Tax Table."
+
+[[source]]
+id = "nedor.schs.2025"
+title = "2025 Nebraska Schedules I, II, and III (Form 1040N)"
+publisher = "NE-DOR"
+url = "https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2025/f_1040N_Schs.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "a96fcd78d7413b2e6677bb363dddb75bb2ed91b90d6f24a87da821160441a75b"
+notes = "Official 2025 Nebraska Schedule I (adjustments to federal AGI), Schedule II (credit for tax paid to another state), and Schedule III (partial-year/nonresident tax calculation)."
+
+[[source]]
+id = "nedor.taxcalc.2025"
+title = "2025 Nebraska Tax Calculation Schedule for Individual Income Tax"
+publisher = "NE-DOR"
+url = "https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2025/2025_Tax_Calculation_Schedule.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "7564a07deee80c419e47121614d3347f378355b95b3668cd2e76c6e9f6282133"
+notes = "Official 2025 Nebraska Tax Calculation Schedule (LB 754 rates: 2.46% / 3.51% / 5.01% / 5.20%; 8-460-2025)."
+
+[[source]]
+id = "nedor.taxtables.2025"
+title = "2025 Nebraska Tax Table for Individual Income Tax"
+publisher = "NE-DOR"
+url = "https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2025/2025_Tax_Tables.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "a4ce4bfc60966322207eda547b49d4e9d996cdbd3468863c2e8ffebb14513b85"
+notes = "Official 2025 Nebraska Income Tax Table for paper filers."
+
+[[source]]
+id = "nedor.f2441n.2025"
+title = "2025 Nebraska Child and Dependent Care Expenses (Form 2441N)"
+publisher = "NE-DOR"
+url = "https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2025/f_2441N.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "2e1140e173a42101bf351d21fd5162d0bacdc46a771af7318e7ee51385a6c996"
+notes = "Official 2025 Nebraska Form 2441N refundable child/dependent care credit (AGI <= $29,000)."
+
+[[source]]
+id = "nedor.fptc.2025"
+title = "2025 Nebraska Community College Property Tax Credit (Form PTC)"
+publisher = "NE-DOR"
+url = "https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2025/f_PTC.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "f43dc316fe1f14dc7326e96e7dd2c4030c9321d3da0160a965b221a90ee6b33e"
+notes = "Official 2025 Nebraska Form PTC (Credit for Community College Property Taxes Paid)."
+
+[[source]]
+id = "ne-leg.nrs77-2715-03.2025"
+title = "Neb. Rev. Stat. § 77-2715.03 — Income tax brackets and rates (LB 754)"
+publisher = "NE-Legislature"
+url = "https://nebraskalegislature.gov/laws/statutes.php?statute=77-2715.03"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "c23607e167c6274fd0f15bf6565258b32ed3ee187e660555f6777a39cbf61446"
+format = "html"
+notes = "Nebraska Revised Statutes § 77-2715.03 establishing LB 754 rate schedules (5.20% top rate for TY2025) and inflation indexing."
+
+[[source]]
+id = "ne-leg.nrs77-2716.2025"
+title = "Neb. Rev. Stat. § 77-2716 — Income tax; adjustments to federal adjusted gross income"
+publisher = "NE-Legislature"
+url = "https://nebraskalegislature.gov/laws/statutes.php?statute=77-2716"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "74dc6b489b001a6766012c3d5f400bf3f684705f7053407b552d55e167e4963a"
+format = "html"
+notes = "Nebraska Revised Statutes § 77-2716 governing U.S. government obligations, 100% Social Security exemption, state tax refund, and non-Nebraska municipal bond interest."
+
+[[source]]
+id = "ne-leg.nrs77-2716-01.2025"
+title = "Neb. Rev. Stat. § 77-2716.01 — Personal exemptions; standard deduction"
+publisher = "NE-Legislature"
+url = "https://nebraskalegislature.gov/laws/statutes.php?statute=77-2716.01"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "05ff6edfd9c64b14806f9d383283a27565c7dbddfc91be5cb9c95df63417f79b"
+format = "html"
+notes = "Nebraska Revised Statutes § 77-2716.01 governing Nebraska personal exemption credit and standard deduction."
+
+[[source]]
+id = "ne-leg.nrs77-2715-07.2025"
+title = "Neb. Rev. Stat. § 77-2715.07 — Income tax credits (EITC, child care, etc.)"
+publisher = "NE-Legislature"
+url = "https://nebraskalegislature.gov/laws/statutes.php?statute=77-2715.07"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "50f57422b44a4b302d5a1874ef511794f32291f0d50aec10be0190a33a63deb8"
+format = "html"
+notes = "Nebraska Revised Statutes § 77-2715.07 governing 10% Nebraska EITC and other personal income tax credits."

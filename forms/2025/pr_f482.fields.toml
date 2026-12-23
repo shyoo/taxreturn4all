@@ -1,0 +1,256 @@
+form = "f482"
+jurisdiction = "pr"
+year = 2025
+source = "pr-hacienda.f482_en.2025"
+pdf = "research/cache/pr-hacienda.f482_en.2025.pdf"
+sequence = "0"
+overlay = true
+complete = false
+
+[[fields]]
+id = "id.taxpayer.name.first"
+field = "id.taxpayer.name.first"
+kind = "text"
+page = 1
+rect = [26.00, 671.00, 140.00, 682.00]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.last"
+field = "id.taxpayer.name.last"
+kind = "text"
+page = 1
+rect = [145.00, 671.00, 295.00, 682.00]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "id.taxpayer.ssn"
+kind = "ssn"
+page = 1
+rect = [308.00, 671.00, 415.00, 682.00]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn"
+field = "id.spouse.ssn"
+kind = "ssn"
+page = 1
+rect = [308.00, 617.00, 415.00, 628.00]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.first"
+field = "id.spouse.name.first"
+kind = "text"
+page = 1
+rect = [26.00, 594.00, 140.00, 605.00]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.last"
+field = "id.spouse.name.last"
+kind = "text"
+page = 1
+rect = [145.00, 594.00, 295.00, 605.00]
+pii = true
+
+[[fields]]
+id = "id.address.street"
+field = "id.address.street"
+kind = "text"
+page = 1
+rect = [26.00, 646.00, 295.00, 658.00]
+pii = true
+
+[[fields]]
+id = "id.address.zip"
+field = "id.address.zip"
+kind = "text"
+page = 1
+rect = [191.00, 608.00, 260.00, 619.00]
+pii = true
+
+[[fields]]
+id = "pr.f482.l1"
+field = "pr.f482.l1"
+kind = "money-dollars"
+page = 2
+rect = [506.00, 668.53, 579.00, 677.53]
+pii = false
+
+[[fields]]
+id = "pr.f482.l2c"
+field = "pr.f482.l2c"
+kind = "money-dollars"
+page = 2
+rect = [506.00, 550.15, 579.00, 559.15]
+pii = false
+
+[[fields]]
+id = "pr.f482.l3"
+field = "pr.f482.l3"
+kind = "money-dollars"
+page = 2
+rect = [506.00, 284.18, 579.00, 293.18]
+pii = false
+
+[[fields]]
+id = "pr.f482.l5"
+field = "pr.f482.l5"
+kind = "money-dollars"
+page = 2
+rect = [506.00, 256.22, 579.00, 265.22]
+pii = false
+
+[[fields]]
+id = "pr.f482.l6"
+field = "pr.f482.l6"
+kind = "money-dollars"
+page = 2
+rect = [506.00, 242.17, 579.00, 251.17]
+pii = false
+
+[[fields]]
+id = "pr.f482.l7"
+field = "pr.f482.l7"
+kind = "money-dollars"
+page = 2
+rect = [506.00, 228.19, 579.00, 237.19]
+pii = false
+
+[[fields]]
+id = "pr.f482.l8"
+field = "pr.f482.l8"
+kind = "money-dollars"
+page = 2
+rect = [506.00, 186.19, 579.00, 195.19]
+pii = false
+
+[[fields]]
+id = "pr.f482.l9"
+field = "pr.f482.l9"
+kind = "money-dollars"
+page = 2
+rect = [506.00, 172.22, 579.00, 181.22]
+pii = false
+
+[[fields]]
+id = "pr.f482.l10"
+field = "pr.f482.l10"
+kind = "money-dollars"
+page = 2
+rect = [506.00, 158.17, 579.00, 167.17]
+pii = false
+
+[[fields]]
+id = "pr.f482.l13"
+field = "pr.f482.l13"
+kind = "money-dollars"
+page = 2
+rect = [506.00, 116.17, 579.00, 125.17]
+pii = false
+
+[[fields]]
+id = "pr.f482.l14"
+field = "pr.f482.l14"
+kind = "money-dollars"
+page = 3
+rect = [506.00, 737.41, 579.00, 746.41]
+pii = false
+
+[[fields]]
+id = "pr.f482.l15"
+field = "pr.f482.l15"
+kind = "money-dollars"
+page = 3
+rect = [506.00, 723.43, 579.00, 732.43]
+pii = false
+
+[[fields]]
+id = "pr.f482.l16"
+field = "pr.f482.l16"
+kind = "money-dollars"
+page = 3
+rect = [506.00, 709.46, 579.00, 718.46]
+pii = false
+
+[[fields]]
+id = "pr.f482.l17"
+field = "pr.f482.l17"
+kind = "money-dollars"
+page = 3
+rect = [506.00, 695.41, 579.00, 704.41]
+pii = false
+
+[[fields]]
+id = "pr.f482.l19"
+field = "pr.f482.l19"
+kind = "money-dollars"
+page = 3
+rect = [506.00, 667.46, 579.00, 676.46]
+pii = false
+
+[[fields]]
+id = "pr.f482.l22"
+field = "pr.f482.l22"
+kind = "money-dollars"
+page = 3
+rect = [506.00, 625.46, 579.00, 634.46]
+pii = false
+
+[[fields]]
+id = "pr.f482.l26"
+field = "pr.f482.l26"
+kind = "money-dollars"
+page = 3
+rect = [506.00, 569.41, 579.00, 578.41]
+pii = false
+
+[[fields]]
+id = "pr.f482.l27a"
+field = "pr.f482.l27a"
+kind = "money-dollars"
+page = 3
+rect = [425.00, 541.81, 490.00, 550.81]
+pii = false
+
+[[fields]]
+id = "pr.f482.l27b"
+field = "pr.f482.l27b"
+kind = "money-dollars"
+page = 3
+rect = [425.00, 527.83, 490.00, 536.83]
+pii = false
+
+[[fields]]
+id = "pr.f482.l27f"
+field = "pr.f482.l27f"
+kind = "money-dollars"
+page = 3
+rect = [506.00, 473.24, 579.00, 482.24]
+pii = false
+
+[[fields]]
+id = "pr.f482.l28"
+field = "pr.f482.l28"
+kind = "money-dollars"
+page = 3
+rect = [506.00, 459.25, 579.00, 468.25]
+pii = false
+
+[[fields]]
+id = "pr.f482.l29"
+field = "pr.f482.l29"
+kind = "money-dollars"
+page = 3
+rect = [506.00, 445.21, 579.00, 454.21]
+pii = false
+
+[[fields]]
+id = "pr.f482.l31"
+field = "pr.f482.l31"
+kind = "money-dollars"
+page = 3
+rect = [506.00, 386.60, 579.00, 395.60]
+pii = false

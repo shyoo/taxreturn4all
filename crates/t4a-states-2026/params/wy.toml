@@ -1,0 +1,10 @@
+# Wyoming parameters for tax year 2026 (returns filed in 2027).
+#
+# Every group carries `source`: citations into documents registered in
+# research/sources/wy-2026.toml.
+# Amounts are dollar strings (parsed into Money); rates are percent strings.
+
+[individual_income_tax]
+source = "Wyo. Const. art. 15, § 18 (wy-leg.const-title97.2026, PDF p. 60); WY DOR Home (wy-dor.home.2026)"
+has_individual_income_tax = false
+rate = "0"

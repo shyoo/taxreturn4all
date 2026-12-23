@@ -1,0 +1,36 @@
+[meta]
+id = "ca-behavioral-health-million"
+tax_year = 2025
+jurisdictions = ["us", "ca"]
+provenance = "synthetic"
+source = "FTB 540 Booklet (2025) pp.11-16,25-26,69-75; Schedule CA instructions; federal i1040gi (2025)"
+notes = "CA AGI 1,100,000 less standard 11,412 gives taxable 1,088,588. Behavioral Health Services Tax: (1,088,588 - 1,000,000) x 1 percent = 885.88, rounded 886. Exemption credits fully phased out. Withholding 150,000 covers liability. Schedule Y: 77,276.52 + (1,088,588 - 891,542) x 11.3 percent = 99,542.718 rounds 99,543. Add behavioral tax 886 = 100,429. Refund 150,000 - 100,429 = 49,571."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1980-06-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ca.residency" = "full_year_resident"
+"ca.health_coverage.full_year" = true
+"ca.use_tax.method" = "none"
+"ca.ftb3514.opt_out" = true
+"us.spouse.dob" = "1982-05-20"
+"us.spouse.ssn_valid_for_employment" = true
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "1100000.00", "15" = "CA", "16" = "1100000.00", "17" = "150000.00" }
+
+[expected]
+"us.f1040.l11a" = "1100000"
+"ca.f540.l17" = "1100000"
+"ca.f540.l19" = "1088588"
+"ca.f540.l32" = "0"
+"ca.f540.l62" = "886"
+"ca.f540.l71" = "150000"
+"ca.f540.l31" = "99543"
+"ca.f540.l64" = "100429"
+"ca.f540.l115" = "49571"

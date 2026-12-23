@@ -1,0 +1,66 @@
+# South Carolina parameters for tax year 2025 (returns filed in 2026).
+#
+# Every group carries `source`: citations into documents registered in
+# research/sources/sc-2025.toml.
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("6" = 6%).
+# Filing-status keys: single | mfj | mfs | hoh | qss.
+
+[tax_brackets]
+source = "SC1040TT (2025, rev. 6/17/25) pp.1-4; S.C. Code § 12-6-510(B)"
+note = "Identical indexed progressive rate schedule for all filing statuses: 0% on $0-$3,560, 3% on $3,560-$17,840 (cumulative $428.40), 6.0% over $17,840 (matching SC1040TT p.4 formula: 6% * TI - $642)."
+single = [
+    { over = "0", rate = "0" },
+    { over = "3560", rate = "3" },
+    { over = "17840", rate = "6" },
+]
+mfj = [
+    { over = "0", rate = "0" },
+    { over = "3560", rate = "3" },
+    { over = "17840", rate = "6" },
+]
+mfs = [
+    { over = "0", rate = "0" },
+    { over = "3560", rate = "3" },
+    { over = "17840", rate = "6" },
+]
+hoh = [
+    { over = "0", rate = "0" },
+    { over = "3560", rate = "3" },
+    { over = "17840", rate = "6" },
+]
+qss = [
+    { over = "0", rate = "0" },
+    { over = "3560", rate = "3" },
+    { over = "17840", rate = "6" },
+]
+
+[conformity]
+source = "SC Information Letter #26-4 (Revised, 2026-01-30) pp.1-2; S.C. Code § 12-6-40(A)(1)(a)"
+note = "SC conforms to IRC as amended through 2024-12-31. Pre-OBBBA basic standard deduction increments added back on SC1040 Line e if taxpayer claims federal standard deduction; Schedule 1-A and QBI (§ 199A) also added back on Line e."
+irc_conformity_date = "2024-12-31"
+pre_obbba_basic_std_deduction = { single = "15000", mfj = "30000", mfs = "15000", hoh = "22500", qss = "30000" }
+obbba_std_deduction_increment = { single = "750", mfj = "1500", mfs = "750", hoh = "1125", qss = "1500" }
+pre_obbba_salt_cap = { single = "10000", mfj = "10000", mfs = "5000", hoh = "10000", qss = "10000" }
+
+[exemptions_and_deductions]
+source = "SC1040 Instructions (2025) pp.6-12, Lines i, p, q, t, w; S.C. Code §§ 12-6-1140, 12-6-1150, 12-6-1160, 12-6-1170"
+note = "TY2025 SC dependent exemption (Line w) and under-age-6 dependent deduction (Line t) are $4,930 each; age 65+ born before 1961-01-02; under age 6 born on or after 2020-01-01."
+dependent_exemption = "4930"
+under_age_6_deduction = "4930"
+under_age_6_born_on_or_after = "2020-01-01"
+age_65_born_before = "1961-01-02"
+retirement_deduction_under_65 = "3000"
+retirement_deduction_65_plus = "10000"
+age_65_deduction = "15000"
+net_capital_gain_deduction_rate = "44"
+
+[credits]
+source = "SC1040 Instructions (2025) pp.15-16, Lines 11-12; SC Sch. TC-60 (2025); S.C. Code §§ 12-6-3330, 12-6-3380, 12-6-3632"
+note = "All three Tier 1 credits are nonrefundable. SC EITC is 125% of federal EITC with no dollar cap for TY2025 (2026 Act No. 110 $200 cap applies beginning TY2026)."
+child_care_rate = "7"
+child_care_max_one = "210"
+child_care_max_two_plus = "420"
+two_wage_earner_rate = "0.7"
+two_wage_earner_earned_cap = "50000"
+two_wage_earner_max_credit = "350"
+eitc_rate = "125"

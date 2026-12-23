@@ -1,0 +1,39 @@
+[meta]
+id = "oh-single-w2-withholding"
+tax_year = 2025
+jurisdictions = ["us", "oh"]
+provenance = "synthetic"
+source = "IT 1040 / SD 100 Booklet (2025) pp.16-18; ORC §5747.02(A)(3)(b), §5747.025; research/specs/2025/oh/resident.md"
+notes = "Single full-year Ohio resident with $75,000 W-2 wages and $1,800 OH withholding (no taxing school district/local tax). MAGI $75,000 -> $2,150 exemption; taxable nonbusiness income $72,850; 2025 tax = $342.00 + 2.75% * ($72,850 - $26,050) = $1,629; refund = $171."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1988-05-10"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"oh.residency" = "full_year_resident"
+"oh.estimated_payments" = "0.00"
+"oh.other_state_credit_claimed" = false
+"oh.local_tax_applicable" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "75000.00", "15" = "OH", "16" = "75000.00", "17" = "1800.00" }
+
+[expected]
+"us.f1040.l11a" = "75000"
+"oh.it1040.l1" = "75000"
+"oh.it1040.l3" = "75000"
+"oh.it1040.l4" = "2150"
+"oh.it1040.l5" = "72850"
+"oh.it1040.l7" = "72850"
+"oh.it1040.l8a" = "1629"
+"oh.it1040.l10" = "1629"
+"oh.it1040.l13" = "1629"
+"oh.it1040.l14" = "1800"
+"oh.it1040.l26" = "171"
+"oh.summary.agi" = "75000"
+"oh.summary.total_tax" = "1629"
+"oh.summary.refund_or_owed" = "171"

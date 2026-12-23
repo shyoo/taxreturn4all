@@ -1,0 +1,81 @@
+# Montana Department of Revenue forms and instructions, tax year 2025.
+
+[[source]]
+id = "mtdor.f2.2025"
+title = "2025 Montana Individual Income Tax Return (Form 2)"
+publisher = "MT-DOR"
+url = "https://revenue.mt.gov/files/Forms/Montana-Individual-Income-Tax-Return-Form-2/2025_Montana_Individual_Income_Tax_Return_Form_2.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "4671aef667749732670c07fd51cbeed6bc824dc6466cfe19597787b3d6ba2b37"
+notes = "Official 2025 Montana Form 2 pages 1-2 plus Schedules I-V and 2EC (revised 12/2025)."
+
+[[source]]
+id = "mtdor.i2.2025"
+title = "2025 Montana Form 2 Individual Income Tax Return Instructions"
+publisher = "MT-DOR"
+url = "https://revenuefiles.mt.gov/files/Forms/Montana-Individual-Income-Tax-Return-Form-2-Instructions/2025_Montana_Individual_Income_Tax_Return_Form_2_Instructions.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "bed29192ae2fb020272962d8629101f05133ca00ccda04bf508c8bf939d2ef98"
+notes = "Official 2025 Montana Form 2 Instructions booklet (48 PDF pages; Ordinary Income Tax rates 4.7%/5.9%, Net LTCG rates 3.0%/4.1%, $5,660/$11,320 age 65+ subtraction, 10% EITC, Schedule I-V & 2EC)."
+
+[[source]]
+id = "mtdor.sch1.2025"
+title = "2025 Montana Form 2 Schedule I — Adjustments"
+publisher = "MT-DOR"
+url = "https://revenue.mt.gov/files/Forms/Montana-Individual-Income-Tax-Return-Form-2/Form_2_2025_Schedule_I.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "8c2f3e591b1c280ad982562c0108e9f74b6618bd756a8b7f23e8f4d870ebd850"
+notes = "Official 2025 Montana Form 2 Schedule I (additions and subtractions to federal taxable income)."
+
+[[source]]
+id = "mtdor.sch2.2025"
+title = "2025 Montana Form 2 Schedule II — Tax on Montana Source Income"
+publisher = "MT-DOR"
+url = "https://revenue.mt.gov/files/Forms/Montana-Individual-Income-Tax-Return-Form-2/Form_2_2025_Schedule_II.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "1cef5e4d89c36d435bd695dab640061619f2c175f606c521fb0fc045959479a8"
+notes = "Official 2025 Montana Form 2 Schedule II (nonresident, part-year resident, and mixed residency apportionment)."
+
+[[source]]
+id = "mtdor.sch3.2025"
+title = "2025 Montana Form 2 Schedule III — Tax Credits"
+publisher = "MT-DOR"
+url = "https://revenue.mt.gov/files/Forms/Montana-Individual-Income-Tax-Return-Form-2/Form_2_2025_Schedule_III.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "20eb29a9ece80443b06b5c3d66920796f7f77cf250aa944535bf2d4c33515e07"
+notes = "Official 2025 Montana Form 2 Schedule III (nonrefundable credits, credit for taxes paid to another state, refundable credits)."
+
+[[source]]
+id = "mtdor.sch4.2025"
+title = "2025 Montana Form 2 Schedule IV — Contributions, Penalties, Interest, and Other Taxes"
+publisher = "MT-DOR"
+url = "https://revenue.mt.gov/files/Forms/Montana-Individual-Income-Tax-Return-Form-2/Form_2_2025_Schedule_IV.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "3d1fe77ab5456a707830769f258dd67085b281fd3fdf96599dfe54ea4c3298f8"
+notes = "Official 2025 Montana Form 2 Schedule IV."
+
+[[source]]
+id = "mtdor.sch5.2025"
+title = "2025 Montana Form 2 Schedule V — Amended Return Information"
+publisher = "MT-DOR"
+url = "https://revenue.mt.gov/files/Forms/Montana-Individual-Income-Tax-Return-Form-2/Form_2_2025_Schedule_V.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "ff76d143bd794c3af23d8a691d0e3d7c1570bbf70c82c50dca05b4b459a20c34"
+notes = "Official 2025 Montana Form 2 Schedule V."
+
+[[source]]
+id = "mtdor.sch2ec.2025"
+title = "2025 Montana Form 2 Schedule 2EC — Elderly Homeowner/Renter Credit"
+publisher = "MT-DOR"
+url = "https://revenue.mt.gov/files/Forms/Montana-Individual-Income-Tax-Return-Form-2/Form_2_2025_Schedule_2EC.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "26bbaf536960a756831259e2d143645bdbd357fe7b1b5ec4a797a67f6a4b2154"
+notes = "Official 2025 Montana Form 2 Schedule 2EC (Elderly Homeowner/Renter Credit up to $1,150)."

@@ -1,0 +1,44 @@
+[meta]
+id = "ut-resident-ostc-ny"
+tax_year = 2026
+jurisdictions = ["us", "ut"]
+provenance = "synthetic"
+source = "ut-stc.tc40.2026; ut-stc.tc40inst.2026; ut-leg.sb60.2026; research/specs/2026/ut/phase2.md"
+notes = "Phase 2 Worked Example 4: Single full-year Utah resident with $60,000 UT W-2 ($2,700 UT withheld) and $40,000 NY W-2 ($3,000 NY tax paid). TC-40 L7 = $100,000, L20 = $4,450; TC-40_S L3 = 0.4000, L4 = $4,450 -> L5 / L7 / L23 = $1,780; L24 = $2,670; refund $30."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1985-09-19"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ut.residency" = "full_year_resident"
+"ut.other_state_credit_claimed" = true
+"ut.ostc.other_state" = "NY"
+"ut.ostc.qualifying_income" = "40000.00"
+"ut.ostc.tax_paid" = "3000.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "15" = "UT", "16" = "60000.00", "17" = "2700.00" }
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "40000.00", "15" = "NY", "16" = "40000.00", "17" = "3000.00" }
+
+[expected]
+"ut.tc40.l7" = "100000"
+"ut.tc40.l20" = "4450"
+"ut.tc40.l22" = "4450"
+"ut.tc40s.l1" = "40000"
+"ut.tc40s.l2" = "100000"
+"ut.tc40s.l4" = "4450"
+"ut.tc40s.l5" = "1780"
+"ut.tc40s.l7" = "1780"
+"ut.tc40.l23" = "1780"
+"ut.tc40.l24" = "2670"
+"ut.summary.agi" = "100000"
+"ut.summary.total_tax" = "2670"
+"ut.summary.refund_or_owed" = "30"

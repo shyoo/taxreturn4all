@@ -1,0 +1,290 @@
+# Investment, itemized deduction, retirement and health-account sources.
+# Continuous-use editions are identified by their printed revision, not the tax year.
+
+[[source]]
+id = "irs.p936.2025"
+title = "2025 Publication 936, Home Mortgage Interest Deduction"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/p936--2025.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "a4ef802b92ddd40ce2d00331b5012834dd274fd6ce74624586a1ea7dc31c32de"
+
+[[source]]
+id = "irs.p526.2025"
+title = "2025 Publication 526, Charitable Contributions"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/p526--2025.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "607011d9065a39b2fa3e08eda90c6313c581c2d4515f00fc23b0ae0a145435ae"
+
+[[source]]
+id = "irs.f1098.2025"
+title = "f1098: official IRS 2025 edition"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/f1098--2025.pdf"
+revision = "April 2025 (continuous use)"
+retrieved = "2026-10-21"
+sha256 = "304da9c0f67a46ff04ba831359185dc13dde335199cbf7c413dc879e5410dd87"
+
+[[source]]
+id = "irs.i1098.2025"
+title = "i1098: official IRS 2025 edition"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/i1098--2025.pdf"
+revision = "April 2025 (continuous use)"
+retrieved = "2026-10-21"
+sha256 = "d1d6647dd6a3bc6fb6132593fcc04deb4f163faa9cecaf867961e28f96cbe51a"
+
+[[source]]
+id = "irs.i1040sb.2025"
+title = "i1040sb: official IRS 2025 edition"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/i1040sb--2025.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "b92f31ece57a82ea576ac96507fe5df637dbda7489a80eb28aaab88e7c87b287"
+
+[[source]]
+id = "irs.i8949.2025"
+title = "i8949: official IRS 2025 edition"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/i8949--2025.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "f077991c83b086810c46cbad3755e0f126cb8dfd88cf8bf8ab2d5605d6e7ab45"
+
+[[source]]
+id = "irs.p550.2025"
+title = "p550: official IRS 2025 edition"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/p550--2025.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "83552968a07e63d1c81e5b4f311fc0e54728b5ff9654b5a0d2ba6292c5574317"
+
+[[source]]
+id = "irs.f1099b.2025"
+title = "f1099b: official IRS 2025 edition"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/f1099b--2025.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "7e334cea66c2b2be3d88615a56db288a2805cb8705076b3b282a4eabbbd788ad"
+
+[[source]]
+id = "irs.i1099b.2025"
+title = "i1099b: official IRS 2025 edition"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/i1099b--2025.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "55bbe7df46f43f2c305481f303bc9e6518f5874766a2d183f2cb14dc0b91d745"
+
+[[source]]
+id = "irs.i8606.2025"
+title = "i8606: official IRS 2025 edition"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/i8606--2025.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "735fb7aebc36f6c933d0623a5ba680e7133b9fe62549ddd9652319fc8cac7e8f"
+
+[[source]]
+id = "irs.f5329.2025"
+title = "f5329: official IRS 2025 edition"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/f5329--2025.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "2ad77023aebb280c90e4083c29c931b4f0fc9fc6264183e812d2361ba7e916bb"
+
+[[source]]
+id = "irs.i5329.2025"
+title = "i5329: official IRS 2025 edition"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/i5329--2025.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "aec3d325edb26a0d20d3b81030feb97cf62ecc97fa90c9abd91d83dd22749146"
+
+[[source]]
+id = "irs.p590a.2025"
+title = "p590a: official IRS 2025 edition"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/p590a--2025.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "ca0e42873cfd66d2d9bfd082125d381f8a0c2f3b0a441d7d65ab5ccc06a0e1c7"
+
+[[source]]
+id = "irs.p590b.2025"
+title = "p590b: official IRS 2025 edition"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/p590b--2025.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "d18a592e55ce56d43953dc338272ece3984565792d6dca06989a6ca8121f7360"
+
+[[source]]
+id = "irs.p915.2025"
+title = "p915: official IRS 2025 edition"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/p915--2025.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "44c4053dab046c737e4eadff7cf8a8d23fe55d6147bde995c6055b55af6db22b"
+
+[[source]]
+id = "irs.f1099r.2025"
+title = "f1099r: official IRS 2025 edition"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/f1099r--2025.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "d6b7be486a4d7419968df8a7c8cc36284b672d5fe66cff12359255eb56d31f7a"
+
+[[source]]
+id = "irs.f5498.2025"
+title = "f5498: official IRS 2025 edition"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/f5498--2025.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "6c2a599515e81329652ea17c788716952f789f88b3fbc716232f1ef5f345b917"
+
+[[source]]
+id = "irs.i1099r.2025"
+title = "i1099r: official IRS 2025 edition"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/i1099r--2025.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "a2ebc2c5ab6be07cfddefa8941f54138cb4b646f5240db2f1469c4f97a8db61e"
+
+[[source]]
+id = "irs.p969.2025"
+title = "p969: official IRS 2025 edition"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/p969--2025.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "d51681ecae43d517415500efe6f7dcc1bba65fed09b48d416f18d6407a5b522f"
+
+[[source]]
+id = "irs.fw2.2025"
+title = "fw2: official IRS 2025 edition"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/fw2--2025.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "6a52ad63693de54220a3326b22c4d0fb34f4c25084366537087312975a55ae96"
+
+[[source]]
+id = "irs.iw2w3.2025"
+title = "iw2w3: official IRS 2025 edition"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/iw2w3--2025.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "bfecbc99720cc8fbedb50f6e698ac1f6fa758dbfa5df775715446b7cc30bae2b"
+
+[[source]]
+id = "irs.f1099sa.2025"
+title = "f1099sa: official IRS 2025 edition"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/f1099sa--2025.pdf"
+revision = "April 2025 (continuous use)"
+retrieved = "2026-10-21"
+sha256 = "cc2324629a9bd416180c1e10b66ce44d914937a6c4a11cc4bb8e17c22da44bd1"
+
+[[source]]
+id = "irs.f5498sa.2025"
+title = "f5498sa: official IRS 2025 edition"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/f5498sa--2025.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "3506c7849bd7faa89e445ccc800cd34e8fdbd4b970bdb16e7b2fd0c927c38aef"
+
+[[source]]
+id = "irs.i1099sa.2025"
+title = "i1099sa: official IRS 2025 edition"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/i1099sa--2025.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "e2c8bba99bc0d157ae140ce27e897cc112b929c3102cef5a269c00ed2ed4d800"
+
+[[source]]
+id = "irs.i1116.2025"
+title = "i1116: official IRS 2025 edition"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/i1116--2025.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "6998cf8cd04b659b60ccf0b3a3ffaa507cc1dbdb31da40850f38a599dc39e0b1"
+
+[[source]]
+id = "irs.f1099int.2024"
+title = "f1099int: official IRS 2024 edition"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/f1099int--2024.pdf"
+revision = "January 2024"
+retrieved = "2026-10-21"
+sha256 = "ee7697c9b29374596fd9645b157b7312d121ae3c2f76bebf68908c3fc2b739e6"
+
+[[source]]
+id = "irs.f1099oid.2024"
+title = "f1099oid: official IRS 2024 edition"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/f1099oid--2024.pdf"
+revision = "January 2024"
+retrieved = "2026-10-21"
+sha256 = "cc88d18964125c3f69a6fd15afcb5cd8b90fb1c3ea68c7b3b7b91a106e17d756"
+
+[[source]]
+id = "irs.f1099div.2024"
+title = "f1099div: official IRS 2024 edition"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/f1099div--2024.pdf"
+revision = "January 2024"
+retrieved = "2026-10-21"
+sha256 = "4ea1de804ff1db921753bd6319beeccfe4647299e03d79816e04d852a9cd1435"
+
+[[source]]
+id = "irs.i1099int.2024"
+title = "i1099int: official IRS 2024 edition"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/i1099int--2024.pdf"
+revision = "January 2024"
+retrieved = "2026-10-21"
+sha256 = "6f13ff025d4ab270ac53d9f1b60f7f354b1e558366b9d6bfd49cc60bf57fbc63"
+
+[[source]]
+id = "irs.i1099div.2024"
+title = "i1099div: official IRS 2024 edition"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/i1099div--2024.pdf"
+revision = "January 2024"
+retrieved = "2026-10-21"
+sha256 = "af89ec14c288df70092cc2439e0bf215bab9704fc0b70ba3f9bd7d420067e607"
+
+[[source]]
+id = "irs.f1099g.2024"
+title = "f1099g: official IRS 2024 edition"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/f1099g--2024.pdf"
+revision = "March 2024"
+retrieved = "2026-10-21"
+sha256 = "fe46acb40d53442cca67fba55f79aa7683ab8d351e109096c3d6000f60e6226f"
+
+[[source]]
+id = "irs.i1099g.2024"
+title = "i1099g: official IRS 2024 edition"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/i1099g--2024.pdf"
+revision = "March 2024"
+retrieved = "2026-10-21"
+sha256 = "bd1f344b01190496a6a81ae768fb2ff1df8b1d74300a3631a5b6be17eccb9f3a"

@@ -1,0 +1,111 @@
+# New Mexico Taxation and Revenue Department forms, instructions, and statutes, tax year 2025.
+
+[[source]]
+id = "nm-trd.pit1.2025"
+title = "2025 PIT-1 New Mexico Personal Income Tax Return"
+publisher = "NM-TRD"
+url = "https://klvg4oyd4j.execute-api.us-west-2.amazonaws.com/prod/PublicFiles/34821a9573ca43e7b06dfad20f5183fd/1acb11d0-7e9e-4ff9-8c45-a28d9bfc9150/2025pit-1.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "70a37142468c02661f871cb53030a86fa3666492bfb94a09ea8fa801f2a08e03"
+notes = "Official 2025 Form PIT-1 Personal Income Tax Return."
+
+[[source]]
+id = "nm-trd.pit1-ins.2025"
+title = "2025 PIT-1 New Mexico Personal Income Tax Return Instructions"
+publisher = "NM-TRD"
+url = "https://klvg4oyd4j.execute-api.us-west-2.amazonaws.com/prod/PublicFiles/34821a9573ca43e7b06dfad20f5183fd/2d774fd0-be97-4b57-8dae-68aed999da0f/2025pit-1-ins.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "7d578286a047513ef579659b3683cca5818e21e64448e6b442ae217dce27067a"
+notes = "Official 2025 Form PIT-1 Instructions covering HB 252 rate tables, medical care expense deduction, Social Security exemption, Child Tax Credit, and Working Families Tax Credit."
+
+[[source]]
+id = "nm-trd.pit-adj.2025"
+title = "2025 PIT-ADJ Schedule of Additions, Deductions, and Exemptions"
+publisher = "NM-TRD"
+url = "https://klvg4oyd4j.execute-api.us-west-2.amazonaws.com/prod/PublicFiles/34821a9573ca43e7b06dfad20f5183fd/8c6a56f7-eedd-4ab6-a53a-ae0c6d55f8c8/2025pit-adj.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "06ed7d7e55a1c50f0c7a366d6e412fa8e18f0ed60301cd2c42c563c1d7fe38b8"
+notes = "Official 2025 Schedule PIT-ADJ."
+
+[[source]]
+id = "nm-trd.pit-adj-ins.2025"
+title = "2025 PIT-ADJ Instructions"
+publisher = "NM-TRD"
+url = "https://klvg4oyd4j.execute-api.us-west-2.amazonaws.com/prod/PublicFiles/34821a9573ca43e7b06dfad20f5183fd/61f8c5b0-b391-49b5-9d66-6605ef1f0c13/2025pit-adj-ins.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "91a31e36ea933398511ca95a155e84743eb7809726f7fff995c58036b47c22bb"
+notes = "Official 2025 Schedule PIT-ADJ Instructions covering additions, U.S. obligation interest, medical care expense deduction, low/middle-income exemption, age 65+/blind exemption, net capital gain deduction, and Social Security exemption."
+
+[[source]]
+id = "nm-trd.pit-trt.2025"
+title = "2025 New Mexico Personal Income Tax Rate Tables and Look Up Table"
+publisher = "NM-TRD"
+url = "https://klvg4oyd4j.execute-api.us-west-2.amazonaws.com/prod/PublicFiles/34821a9573ca43e7b06dfad20f5183fd/3138d8e6-3d90-4fc8-a0af-ee15d3b395f5/2025trt.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "f5f53d534f065836b2fc277f53d7b1eb4eb4bb78518dcd4d1160eb9e544aea9a"
+notes = "Official 2025 New Mexico Tax Look Up Table and Rate Schedule."
+
+[[source]]
+id = "nm-trd.pit-rc.2025"
+title = "2025 PIT-RC New Mexico Rebate and Credit Schedule"
+publisher = "NM-TRD"
+url = "https://klvg4oyd4j.execute-api.us-west-2.amazonaws.com/prod/PublicFiles/34821a9573ca43e7b06dfad20f5183fd/2f14e34e-7a44-4d3c-97f8-f74600888321/2025pit-rc.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "0663031dc051d7267a94b6c6555131e18c75f3e5a3841f0a65fdc05815c25e1f"
+notes = "Official 2025 Schedule PIT-RC (low-income comprehensive tax rebate, property tax rebate, additional low-income property tax rebate, child/dependent care credit)."
+
+[[source]]
+id = "nm-trd.pit-rc-ins.2025"
+title = "2025 PIT-RC Instructions"
+publisher = "NM-TRD"
+url = "https://klvg4oyd4j.execute-api.us-west-2.amazonaws.com/prod/PublicFiles/34821a9573ca43e7b06dfad20f5183fd/60712e95-e253-4b88-9283-36b2484e541e/2025pit-rc-ins.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "51227a32fd37c11a9ac927db639bdbd564bb5047331d6ae4c6363dd1d8f5390d"
+notes = "Official 2025 Schedule PIT-RC Instructions."
+
+[[source]]
+id = "nm-trd.pit-cr.2025"
+title = "2025 PIT-CR Business-Related Income Tax Credit Schedule"
+publisher = "NM-TRD"
+url = "https://klvg4oyd4j.execute-api.us-west-2.amazonaws.com/prod/PublicFiles/34821a9573ca43e7b06dfad20f5183fd/572cf441-e9ca-4020-9d7e-e764c125d37c/2025pit-cr.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "95a914892f6cea734eb86f01e26c1c1c15a511c772567d3e3e9c5ffdaa07fad5"
+notes = "Official 2025 Schedule PIT-CR (business-related nonrefundable and refundable tax credits)."
+
+[[source]]
+id = "nm-trd.pit-b.2025"
+title = "2025 PIT-B Allocation and Apportionment of Income Schedule"
+publisher = "NM-TRD"
+url = "https://klvg4oyd4j.execute-api.us-west-2.amazonaws.com/prod/PublicFiles/34821a9573ca43e7b06dfad20f5183fd/f4de26c0-0f16-4e63-af09-b06ba25c9475/2025pit-b.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "550d4866c19fca93b3a461483373db7e8516d58b7432178e5cb1a6d08ba9ea3d"
+notes = "Official 2025 Schedule PIT-B (first-year/part-year/nonresident allocation and apportionment)."
+
+[[source]]
+id = "nm-leg.hb252.2024"
+title = "New Mexico Laws 2024, Chapter 67 (HB 252) — Tax Rate Overhaul & Capital Gains Changes"
+publisher = "NM-Legislature"
+url = "https://www.nmlegis.gov/Sessions/24%20Regular/final/HB0252.pdf"
+revision = "2024"
+retrieved = "2026-11-21"
+sha256 = "4d494485bd03db1613d02d70e6eea548b3f2249059bf8fe3c1029aee740dee45"
+notes = "Enacted 2024 HB 252 amending NMSA 1978 § 7-2-7 (TY2025 six-bracket rate schedule 1.5%-5.9%) and § 7-2-34 (net capital gain deduction cap)."
+
+[[source]]
+id = "nm-leg.hb163.2022"
+title = "New Mexico Laws 2022, Chapter 47 (HB 163) — Social Security Income Exemption & Child Tax Credit"
+publisher = "NM-Legislature"
+url = "https://www.nmlegis.gov/Sessions/22%20Regular/final/HB0163.pdf"
+revision = "2022"
+retrieved = "2026-11-21"
+sha256 = "4e99eafa3bfcd7118bc87af3cfe988b4b2231a9a9ec733fff391ec280a035c28"
+notes = "Enacted 2022 HB 163 enacting Social Security income exemption (§ 7-2-5.13) and New Mexico Child Income Tax Credit (§ 7-2-18.34)."

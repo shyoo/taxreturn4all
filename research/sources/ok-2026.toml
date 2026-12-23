@@ -1,0 +1,23 @@
+# Oklahoma TY2026 official sources (2026 Withholding Tables Packet OW-2 and TY2026 Form OW-8-ES).
+# Enacted HB 2764 (68 O.S. § 2355(D) TY2026 4-bracket rate schedule) and baseline Form 511 Packet
+# (511-Pkt, 511-EIC, 538-S) remain registered in research/sources/ok-2025.toml.
+
+[[source]]
+id = "ok-otc.whtables.2026"
+title = "2026 Oklahoma Income Tax Withholding Tables (Packet OW-2)"
+publisher = "OK-OTC"
+url = "https://oklahoma.gov/content/dam/ok/en/tax/documents/resources/publications/businesses/withholding-tables/WHTables-2026.pdf"
+revision = "Rev. 11-2025"
+retrieved = "2026-11-26"
+sha256 = "6accb881c35c7dedc0abf6ef23064e0e02de1f3a3ebebc614370c853ecec95ad"
+notes = "Corroborates HB 2764 TY2026 4-bracket rate schedule (0% / 2.5% / 3.5% / 4.5%) and exact annual bracket offsets ($28.75/$109.25 Single; $57.50/$218.50 Married) alongside $6,350/$12,700 standard deduction and $1,000 allowances."
+
+[[source]]
+id = "ok-otc.ow8es.2026"
+title = "2026 Oklahoma Individual Estimated Tax Declaration and Worksheet (Form OW-8-ES)"
+publisher = "OK-OTC"
+url = "https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/individuals/current/OW-8-ES.pdf"
+revision = "Rev. 6-2025"
+retrieved = "2026-11-26"
+sha256 = "27fbbbfca6443a238732c459f95c47b73e171ee094622a700ac9e2a60331ae1a"
+notes = "Tax Year 2026 individual estimated tax worksheet confirming $1,000 per exemption and estimated tax safe-harbor rules ($500 threshold, 70% / 100% prior year)."

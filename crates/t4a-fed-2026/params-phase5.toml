@@ -1,0 +1,19 @@
+# Federal Phase-5 Parameters — Tax Year 2026
+# Every constant cites primary IRS / statutory sources registered in research/sources/*.toml.
+
+[f1116_phase5]
+source = "irs.dft.f1116.2026, pp. 1-3; irs.dft.i1116.2026, pp. 2-4, 7, 19-28; congress.pl119-21.2025 §§ 70311-70312, 70323; congress.usc26.2026 §§ 904(b)(5), 904(c), 904(d), 960(d)(4)"
+ptep_disallowance_rate = "0.10"
+ptep_creditable_rate = "0.90"
+
+[amt_ftc]
+source = "irs.dft.f6251.2026, Line 8; irs.dft.i6251.2026, pp. 10-12; congress.usc26.2026 §§ 59(a)(1)-(3), 904(b)(2)(B)"
+qdcg_exception_foreign_gain_limit = "20000"
+qdcg_exception_other = "244500"
+qdcg_exception_mfs = "122250"
+
+[f4797]
+source = "irs.dft.f4797.2026, pp. 1-2; irs.i4797.2025, pp. 1-12; irs.i1040sd.2025, pp. 12-13; irs.p544.2025; congress.usc26.2026 §§ 1231, 1245, 1250"
+lookback_years = 5
+sec1250_default_applicable_pct = "1.00"
+long_term_holding_years = 1

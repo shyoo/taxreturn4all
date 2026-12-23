@@ -1,0 +1,52 @@
+# Oregon tax sources, tax year 2025
+
+[[source]]
+id = "or-dor.or40.2025"
+title = "2025 Oregon Form OR-40 — Oregon Individual Income Tax Return for Full-Year Residents (150-101-040)"
+publisher = "OR-DOR"
+url = "https://www.oregon.gov/dor/forms/FormsPubs/form-or-40_101-040_2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "eaa5ca450083c7717e46846ce69d1b71ea64bcc58ae48d7f9c25ed9c8e9a56e6"
+notes = "Official 2025 Form OR-40 for full-year Oregon residents."
+
+[[source]]
+id = "or-dor.or40-inst.2025"
+title = "2025 Oregon Income Tax Full-Year Resident Form OR-40 Instructions (150-101-040-1)"
+publisher = "OR-DOR"
+url = "https://www.oregon.gov/dor/forms/FormsPubs/form-or-40-inst_101-040-1_2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "4ee45bad719499e2b69977b0db15de75ed063ac631b151fdefe3db081fa1eaeb"
+notes = "Official 2025 Form OR-40 instruction booklet: tax rate charts, standard deduction, federal tax liability subtraction, personal exemption credit, 2025 surplus kicker credit, and Schedule OR-ASC codes."
+
+[[source]]
+id = "or-dor.pub-or17.2025"
+title = "2025 Publication OR-17 — Oregon Individual Income Tax Guide (150-101-431)"
+publisher = "OR-DOR"
+url = "https://www.oregon.gov/dor/forms/FormsPubs/publication-or-17_101-431_2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "3ccfb6b46d9e221cefa0f3f867d0799bb53192005486b90446d9205f2b9cc7f6"
+notes = "Comprehensive 2025 Oregon Individual Income Tax Guide supplementing Form OR-40 instructions."
+
+[[source]]
+id = "or-dor.sch-or-asc.2025"
+title = "2025 Schedule OR-ASC — Oregon Adjustments for Form OR-40 (150-101-063)"
+publisher = "OR-DOR"
+url = "https://www.oregon.gov/dor/forms/FormsPubs/schedule-or-asc_101-063_2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "9fd4842a70033f6a78788cd3433000308a66c65d3ec2df12d7ded6f346907f7f"
+notes = "Official 2025 Schedule OR-ASC for Oregon additions, subtractions, modifications, and credits."
+
+[[source]]
+id = "or-dor.kicker.2025"
+title = "Oregon Department of Revenue — What's My Kicker? / Oregon Surplus Kicker Credit"
+publisher = "OR-DOR"
+url = "https://www.oregon.gov/dor/programs/individuals/pages/kicker.aspx"
+format = "html"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "2cc1c328fe177a0520c979625d5fc39e6d49e11f345931c42edfaf6ffcdddf53"
+notes = "Official OR DOR page documenting the 2025 Oregon surplus kicker credit percentage applied to TY2024 Oregon tax liability."

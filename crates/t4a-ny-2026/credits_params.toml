@@ -1,0 +1,94 @@
+# New York State refundable credits parameters for TY2026 (Phase 2: Form IT-213 & Form IT-215).
+# Primary sources: nys.escc.2026, nys.eitc-params.2026, nys.eic.2026, nys.it213i.2025, nys.it215i.2025.
+
+[empire_state_child_credit]
+source = "nys.escc.2026; nys.it213i.2025 p. 1; Tax Law § 606(c-1)"
+credit_per_child_under_4 = "1000"
+credit_per_child_age_4_to_16 = "500"
+phaseout_rate = "0.0165"
+fagi_rounding_divisor = "1000"
+
+[empire_state_child_credit.thresholds]
+mfj = "110000"
+single = "75000"
+hoh = "75000"
+qss = "75000"
+mfs = "55000"
+
+[earned_income_credit]
+source = "nys.eitc-params.2026; nys.eic.2026; nys.it215i.2025 pp. 1–3; Tax Law §§ 606(d), 1310(f)"
+max_investment_income = "12200"
+nys_eic_rate = "0.30"
+nyc_eic_slope = "0.00002"
+
+[[earned_income_credit.nyc_rate_table]]
+over = "0"
+under = "5000"
+is_transition = false
+subtrahend = "0"
+base_rate = "0.30"
+rate = "0.30"
+
+[[earned_income_credit.nyc_rate_table]]
+over = "5000"
+under = "7500"
+is_transition = true
+subtrahend = "4999"
+base_rate = "0.30"
+rate = "0.00"
+
+[[earned_income_credit.nyc_rate_table]]
+over = "7500"
+under = "15000"
+is_transition = false
+subtrahend = "0"
+base_rate = "0.25"
+rate = "0.25"
+
+[[earned_income_credit.nyc_rate_table]]
+over = "15000"
+under = "17500"
+is_transition = true
+subtrahend = "14999"
+base_rate = "0.25"
+rate = "0.00"
+
+[[earned_income_credit.nyc_rate_table]]
+over = "17500"
+under = "20000"
+is_transition = false
+subtrahend = "0"
+base_rate = "0.20"
+rate = "0.20"
+
+[[earned_income_credit.nyc_rate_table]]
+over = "20000"
+under = "22500"
+is_transition = true
+subtrahend = "19999"
+base_rate = "0.20"
+rate = "0.00"
+
+[[earned_income_credit.nyc_rate_table]]
+over = "22500"
+under = "40000"
+is_transition = false
+subtrahend = "0"
+base_rate = "0.15"
+rate = "0.15"
+
+[[earned_income_credit.nyc_rate_table]]
+over = "40000"
+under = "42500"
+is_transition = true
+subtrahend = "39999"
+base_rate = "0.15"
+rate = "0.00"
+
+[[earned_income_credit.nyc_rate_table]]
+over = "42500"
+# no upper limit
+is_transition = false
+subtrahend = "0"
+base_rate = "0.10"
+rate = "0.10"

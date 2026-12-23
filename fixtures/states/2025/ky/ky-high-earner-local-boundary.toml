@@ -1,0 +1,34 @@
+[meta]
+id = "ky-high-earner-local-boundary"
+tax_year = 2025
+jurisdictions = ["us", "ky"]
+provenance = "synthetic"
+source = "ky-dor.f740.2025; ky-dor.f740-instructions.2025 p.14"
+notes = "Tier 1 boundary test: High-earner MFJ Kentucky residents ($300,000 W-2 wages) subject to local occupational/license tax (W-2 box 19 = $6,000, box 20 = LOUISVILLE, and ky.local_tax_applicable = true). KY state tax on $296,730 = $11,869, and local occupational tax is excluded from Form 740 line 31a (Instructions p.14); Tier 1 must emit Diagnostic::unsupported with ID 'ky.local_tax' because local occupational returns are out of scope."
+expected_unsupported = ["ky.local_tax"]
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1975-02-14"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.dob" = "1976-11-03"
+"us.spouse.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ky.residency" = "full_year_resident"
+"ky.local_tax_applicable" = true
+"ky.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "300000.00", "2" = "55000.00", "15" = "KY", "16" = "300000.00", "17" = "11500.00", "19" = "6000.00", "20" = "LOUISVILLE" }
+
+[expected]
+"us.f1040.l11a" = "300000"
+"ky.f740.l5" = "300000"
+"ky.f740.l9" = "300000"
+"ky.f740.l10" = "3270"
+"ky.f740.l11" = "296730"
+"ky.f740.l12" = "11869"
+"ky.summary.agi" = "300000"

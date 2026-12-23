@@ -1,0 +1,824 @@
+form = "form1"
+jurisdiction = "wi"
+year = 2025
+source = "wi-dor.blank.form1.2025"
+pdf = "research/cache/wi-dor.blank.form1.2025.pdf"
+sequence = "0"
+complete = false
+
+[[fields]]
+id = "id.taxpayer.name.last"
+field = "lname"
+kind = "text"
+page = 1
+rect = [52.6329, 670.318, 208.422, 684.882]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.first"
+field = "fname"
+kind = "text"
+page = 1
+rect = [211.222, 670.318, 349.504, 684.882]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.middle"
+field = "mi"
+kind = "text"
+page = 1
+rect = [351.383, 670.318, 372.033, 684.882]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.part1"
+field = "ss3"
+kind = "text"
+page = 1
+rect = [377.471, 670.318, 404.045, 684.882]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.part2"
+field = "ss2"
+kind = "text"
+page = 1
+rect = [407.409, 670.318, 432.076, 684.882]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.part3"
+field = "ss4"
+kind = "text"
+page = 1
+rect = [435.847, 670.318, 471.335, 684.882]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.last"
+field = "splname"
+kind = "text"
+page = 1
+rect = [52.6329, 645.077, 208.422, 659.641]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.first"
+field = "sfname"
+kind = "text"
+page = 1
+rect = [211.222, 645.077, 349.504, 659.641]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.middle"
+field = "smi"
+kind = "text"
+page = 1
+rect = [351.383, 645.077, 372.033, 659.641]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn.part1"
+field = "sss3"
+kind = "text"
+page = 1
+rect = [377.471, 645.077, 404.045, 659.641]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn.part2"
+field = "sss2"
+kind = "text"
+page = 1
+rect = [407.409, 645.077, 432.076, 659.641]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn.part3"
+field = "sss4"
+kind = "text"
+page = 1
+rect = [435.847, 645.077, 471.335, 659.641]
+pii = true
+
+[[fields]]
+id = "id.address.street"
+field = "address"
+kind = "text"
+page = 1
+rect = [52.6329, 619.835, 316.537, 634.399]
+pii = true
+
+[[fields]]
+id = "id.address.apartment"
+field = "apt"
+kind = "text"
+page = 1
+rect = [319.226, 619.835, 372.033, 634.399]
+pii = true
+
+[[fields]]
+id = "id.address.city"
+field = "city"
+kind = "text"
+page = 1
+rect = [52.6329, 594.293, 251.759, 608.857]
+pii = true
+
+[[fields]]
+id = "id.address.state"
+field = "state"
+kind = "text"
+page = 1
+rect = [253.928, 594.293, 286.284, 608.857]
+pii = true
+
+[[fields]]
+id = "id.address.zip"
+field = "zip"
+kind = "text"
+page = 1
+rect = [290.279, 594.293, 372.033, 608.857]
+pii = true
+
+[[fields]]
+id = "wi.form1.l0.filing.single"
+field = "status"
+kind = "checkbox"
+page = 1
+rect = [59.1329, 562.833, 71.9153, 574.896]
+pii = false
+on_value = "Single"
+
+[[fields]]
+id = "wi.form1.l0.filing.mfj"
+field = "status"
+kind = "checkbox"
+page = 1
+rect = [59.1329, 544.527, 71.9153, 557.08]
+pii = false
+on_value = "Joint"
+
+[[fields]]
+id = "wi.form1.l0.filing.mfs"
+field = "status"
+kind = "checkbox"
+page = 1
+rect = [59.1329, 524.979, 71.9153, 537.971]
+pii = false
+on_value = "Married Separate"
+
+[[fields]]
+id = "wi.form1.l0.filing.hoh_not_married"
+field = "status"
+kind = "checkbox"
+page = 1
+rect = [59.1329, 485.645, 71.9153, 498.198]
+pii = false
+on_value = "Head Household NOT Married"
+
+[[fields]]
+id = "wi.form1.l0.filing.hoh_married"
+field = "status"
+kind = "checkbox"
+page = 1
+rect = [59.18, 454.252, 71.847, 466.805]
+pii = false
+on_value = "Head Household Married"
+
+[[fields]]
+id = "wi.form1.l1"
+field = "line1"
+kind = "money-dollars"
+page = 1
+rect = [468.002, 396.935, 563.118, 410.194]
+pii = false
+
+[[fields]]
+id = "wi.form1.l2"
+field = "2"
+kind = "money-dollars"
+page = 1
+rect = [468.002, 374.703, 563.118, 388.109]
+pii = false
+
+[[fields]]
+id = "wi.form1.l3"
+field = "3"
+kind = "money-dollars"
+page = 1
+rect = [468.002, 352.018, 563.118, 365.424]
+pii = false
+
+[[fields]]
+id = "wi.form1.l3.wages"
+field = "3wages"
+kind = "money-dollars"
+page = 1
+rect = [355.227, 330.58, 450.705, 343.629]
+pii = false
+
+[[fields]]
+id = "wi.form1.l4"
+field = "4"
+kind = "money-dollars"
+page = 1
+rect = [468.002, 308.367, 563.118, 321.772]
+pii = false
+
+[[fields]]
+id = "wi.form1.l5"
+field = "5"
+kind = "money-dollars"
+page = 1
+rect = [468.002, 286.019, 563.118, 299.569]
+pii = false
+
+[[fields]]
+id = "wi.form1.l6"
+field = "6"
+kind = "money-dollars"
+page = 1
+rect = [467.582, 253.632, 562.698, 268.232]
+pii = false
+
+[[fields]]
+id = "wi.form1.l7"
+field = "7"
+kind = "money-dollars"
+page = 1
+rect = [468.002, 232.064, 563.118, 245.003]
+pii = false
+
+[[fields]]
+id = "wi.form1.l8"
+field = "8"
+kind = "money-dollars"
+page = 1
+rect = [467.772, 209.779, 562.187, 223.117]
+pii = false
+
+[[fields]]
+id = "wi.form1.l8.claimed_as_dependent"
+field = "8a"
+kind = "checkbox"
+page = 1
+rect = [446.987, 196.589, 462.108, 210.2]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "wi.form1.l9"
+field = "9"
+kind = "money-dollars"
+page = 1
+rect = [468.038, 175.908, 562.453, 190.613]
+pii = false
+
+[[fields]]
+id = "wi.form1.l10a.count"
+field = "10a"
+kind = "text"
+page = 1
+rect = [285.077, 131.743, 313.674, 144.781]
+pii = false
+
+[[fields]]
+id = "wi.form1.l10a"
+field = "line10a"
+kind = "money-dollars"
+page = 1
+rect = [385.274, 131.754, 450.264, 145.482]
+pii = false
+
+[[fields]]
+id = "wi.form1.l10b.you"
+field = "you"
+kind = "checkbox"
+page = 1
+rect = [167.411, 110.835, 184.021, 124.419]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "wi.form1.l10b.spouse"
+field = "spouse"
+kind = "checkbox"
+page = 1
+rect = [218.457, 110.835, 234.128, 124.419]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "wi.form1.l10b.count"
+field = "10b"
+kind = "text"
+page = 1
+rect = [285.077, 110.765, 313.674, 122.909]
+pii = false
+
+[[fields]]
+id = "wi.form1.l10b"
+field = "line10b"
+kind = "money-dollars"
+page = 1
+rect = [385.274, 110.058, 450.264, 123.155]
+pii = false
+
+[[fields]]
+id = "wi.form1.l10c"
+field = "10c"
+kind = "money-dollars"
+page = 1
+rect = [468.002, 89.3613, 563.118, 101.733]
+pii = false
+
+[[fields]]
+id = "id.taxpayer.name.last.page2"
+field = "lnamepg2"
+kind = "text"
+page = 2
+rect = [130.492, 737.182, 249.574, 754.371]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.first.page2"
+field = "fnamepg2"
+kind = "text"
+page = 2
+rect = [249.491, 737.182, 366.573, 754.371]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page2.part1"
+field = "ss3pg2"
+kind = "text"
+page = 2
+rect = [397.858, 738.921, 422.858, 755.171]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page2.part2"
+field = "ss2pg2"
+kind = "text"
+page = 2
+rect = [426.858, 738.921, 451.858, 755.171]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page2.part3"
+field = "ss4pg2"
+kind = "text"
+page = 2
+rect = [455.498, 738.921, 490.61, 755.171]
+pii = true
+
+[[fields]]
+id = "wi.form1.l11"
+field = "11"
+kind = "money-dollars"
+page = 2
+rect = [445.451, 706.428, 541.731, 719.484]
+pii = false
+
+[[fields]]
+id = "wi.form1.l12"
+field = "12"
+kind = "money-dollars"
+page = 2
+rect = [445.976, 684.777, 540.995, 697.649]
+pii = false
+
+[[fields]]
+id = "wi.form1.l16a.rent_heat_included"
+field = "16a"
+kind = "money-dollars"
+page = 2
+rect = [194.778, 562.117, 267.763, 574.41]
+pii = false
+
+[[fields]]
+id = "wi.form1.l16a.rent_heat_not_included"
+field = "16aa"
+kind = "money-dollars"
+page = 2
+rect = [194.778, 545.428, 267.763, 558.688]
+pii = false
+
+[[fields]]
+id = "wi.form1.l16a"
+field = "Line16aaa"
+kind = "money-dollars"
+page = 2
+rect = [367.016, 550.785, 429.428, 562.869]
+pii = false
+
+[[fields]]
+id = "wi.form1.l16b.property_taxes"
+field = "16b"
+kind = "money-dollars"
+page = 2
+rect = [194.778, 528.419, 267.763, 541.962]
+pii = false
+
+[[fields]]
+id = "wi.form1.l16b"
+field = "16bb"
+kind = "money-dollars"
+page = 2
+rect = [367.083, 527.293, 429.495, 540.315]
+pii = false
+
+[[fields]]
+id = "wi.form1.l18"
+field = "18"
+kind = "money-dollars"
+page = 2
+rect = [366.252, 489.666, 429.318, 503.394]
+pii = false
+
+[[fields]]
+id = "wi.form1.l21"
+field = "21"
+kind = "money-dollars"
+page = 2
+rect = [446.665, 435.734, 541.781, 449.084]
+pii = false
+
+[[fields]]
+id = "wi.form1.l22"
+field = "22"
+kind = "money-dollars"
+page = 2
+rect = [446.665, 412.905, 541.781, 425.532]
+pii = false
+
+[[fields]]
+id = "wi.form1.l23"
+field = "23"
+kind = "money-dollars"
+page = 2
+rect = [446.665, 390.863, 541.781, 404.418]
+pii = false
+
+[[fields]]
+id = "wi.form1.l23.no_use_tax"
+field = "23-checkbox"
+kind = "checkbox"
+page = 2
+rect = [422.072, 377.308, 438.407, 390.004]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "wi.form1.l24"
+field = "24"
+kind = "money-dollars"
+page = 2
+rect = [446.049, 357.323, 541.282, 369.681]
+pii = false
+
+[[fields]]
+id = "wi.form1.l27"
+field = "27"
+kind = "money-dollars"
+page = 2
+rect = [446.384, 291.005, 541.617, 304.309]
+pii = false
+
+[[fields]]
+id = "wi.form1.l28"
+field = "line28"
+kind = "money-dollars"
+page = 2
+rect = [367.662, 269.256, 430.907, 282.738]
+pii = false
+
+[[fields]]
+id = "wi.form1.l29"
+field = "line29"
+kind = "money-dollars"
+page = 2
+rect = [367.662, 247.917, 430.907, 261.69]
+pii = false
+
+[[fields]]
+id = "wi.form1.l30.n_children"
+field = "30"
+kind = "text"
+page = 2
+rect = [288.517, 223.792, 317.707, 237.954]
+pii = false
+
+[[fields]]
+id = "wi.form1.l30.fed_eic"
+field = "30a"
+kind = "text"
+page = 2
+rect = [127.874, 203.223, 205.461, 216.723]
+pii = false
+
+[[fields]]
+id = "wi.form1.l30.rate_pct"
+field = "30percent"
+kind = "text"
+page = 2
+rect = [237.219, 203.223, 273.813, 217.469]
+pii = false
+
+[[fields]]
+id = "wi.form1.l30"
+field = "line30"
+kind = "money-dollars"
+page = 2
+rect = [367.662, 203.255, 430.907, 217.365]
+pii = false
+
+[[fields]]
+id = "id.taxpayer.name.last.page3"
+field = "lnamepg3"
+kind = "text"
+page = 3
+rect = [58.6172, 717.197, 224.383, 733.447]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.first.page3"
+field = "fnamepg3"
+kind = "text"
+page = 3
+rect = [232.879, 716.811, 428.917, 733.061]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page3.part1"
+field = "ss3pg3"
+kind = "text"
+page = 3
+rect = [458.752, 716.811, 483.753, 733.565]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page3.part2"
+field = "ss2pg3"
+kind = "text"
+page = 3
+rect = [489.402, 716.811, 514.402, 733.061]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page3.part3"
+field = "ss4pg3"
+kind = "text"
+page = 3
+rect = [519.402, 716.811, 564.096, 733.061]
+pii = true
+
+[[fields]]
+id = "wi.form1.l37"
+field = "37"
+kind = "money-dollars"
+page = 3
+rect = [352.72, 637.892, 444.008, 649.743]
+pii = false
+
+[[fields]]
+id = "wi.form1.l39"
+field = "39"
+kind = "money-dollars"
+page = 3
+rect = [467.853, 594.945, 562.637, 608.285]
+pii = false
+
+[[fields]]
+id = "wi.form1.l40"
+field = "40"
+kind = "money-dollars"
+page = 3
+rect = [467.853, 562.196, 562.637, 576.394]
+pii = false
+
+[[fields]]
+id = "wi.form1.l41"
+field = "41"
+kind = "money-dollars"
+page = 3
+rect = [467.853, 540.006, 562.637, 554.22]
+pii = false
+
+[[fields]]
+id = "wi.form1.l42"
+field = "42"
+kind = "money-dollars"
+page = 3
+rect = [356.196, 506.855, 447.484, 520.676]
+pii = false
+
+[[fields]]
+id = "wi.form1.l43"
+field = "43"
+kind = "money-dollars"
+page = 3
+rect = [467.853, 471.465, 562.637, 485.259]
+pii = false
+
+[[fields]]
+id = "wi.form1.l44"
+field = "44"
+kind = "money-dollars"
+page = 3
+rect = [467.853, 450.394, 562.637, 463.945]
+pii = false
+
+[[fields]]
+id = "wi.form1.l45"
+field = "45"
+kind = "money-dollars"
+page = 3
+rect = [467.952, 428.789, 562.736, 442.34]
+pii = false
+
+[[fields]]
+id = "id.taxpayer.name.last.page4"
+field = "lnamepg4"
+kind = "text"
+page = 4
+rect = [128.152, 739.385, 243.307, 754.052]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.first.page4"
+field = "fnamepg4"
+kind = "text"
+page = 4
+rect = [245.225, 739.385, 365.425, 754.052]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page4.part1"
+field = "ss3pg4"
+kind = "text"
+page = 4
+rect = [398.865, 738.962, 423.866, 754.203]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page4.part2"
+field = "ss2pg4"
+kind = "text"
+page = 4
+rect = [426.876, 738.962, 451.876, 754.204]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page4.part3"
+field = "ss4pg4"
+kind = "text"
+page = 4
+rect = [455.515, 738.962, 491.904, 754.203]
+pii = true
+
+[[fields]]
+id = "wi.form1.l18.sch2_l1_a"
+field = "sch2a-1"
+kind = "money-dollars"
+page = 4
+rect = [335.324, 311.72, 426.701, 326.419]
+pii = false
+
+[[fields]]
+id = "wi.form1.l18.sch2_l1_b"
+field = "sch2b-1"
+kind = "money-dollars"
+page = 4
+rect = [454.236, 311.72, 546.122, 326.419]
+pii = false
+
+[[fields]]
+id = "wi.form1.l18.sch2_l2_a"
+field = "sch2a-2"
+kind = "money-dollars"
+page = 4
+rect = [335.324, 272.186, 426.701, 286.203]
+pii = false
+
+[[fields]]
+id = "wi.form1.l18.sch2_l2_b"
+field = "sch2b-2"
+kind = "money-dollars"
+page = 4
+rect = [454.236, 272.186, 546.122, 286.706]
+pii = false
+
+[[fields]]
+id = "wi.form1.l18.sch2_l3_a"
+field = "sch2a-3"
+kind = "money-dollars"
+page = 4
+rect = [335.324, 251.512, 426.701, 266.065]
+pii = false
+
+[[fields]]
+id = "wi.form1.l18.sch2_l3_b"
+field = "sch2b-3"
+kind = "money-dollars"
+page = 4
+rect = [454.236, 251.512, 546.122, 266.032]
+pii = false
+
+[[fields]]
+id = "wi.form1.l18.sch2_l4_a"
+field = "sch2a-4"
+kind = "money-dollars"
+page = 4
+rect = [335.324, 201.858, 426.701, 215.119]
+pii = false
+
+[[fields]]
+id = "wi.form1.l18.sch2_l4_b"
+field = "sch2b-4"
+kind = "money-dollars"
+page = 4
+rect = [454.236, 201.858, 546.122, 215.119]
+pii = false
+
+[[fields]]
+id = "wi.form1.l18.sch2_l5_a"
+field = "sch2a-5"
+kind = "money-dollars"
+page = 4
+rect = [335.324, 171.499, 426.701, 186.215]
+pii = false
+
+[[fields]]
+id = "wi.form1.l18.sch2_l5_b"
+field = "sch2b-5"
+kind = "money-dollars"
+page = 4
+rect = [454.236, 171.499, 546.122, 186.215]
+pii = false
+
+[[fields]]
+id = "wi.form1.l18.sch2_l6"
+field = "sch2-6"
+kind = "money-dollars"
+page = 4
+rect = [399.304, 142.445, 480.17, 156.365]
+pii = false
+
+[[fields]]
+id = "wi.form1.l18.sch2_l8"
+field = "sch2-8"
+kind = "money-dollars"
+page = 4
+rect = [399.724, 100.453, 480.59, 114.812]
+pii = false
+
+[[fields]]
+id = "id.taxpayer.name.last.page5"
+field = "lnamepg5"
+kind = "text"
+page = 5
+rect = [147.152, 739.385, 262.307, 754.052]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.first.page5"
+field = "fnamepg5"
+kind = "text"
+page = 5
+rect = [264.225, 739.385, 384.425, 754.052]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page5.part1"
+field = "ss3pg4"
+kind = "text"
+page = 5
+rect = [417.865, 738.962, 442.866, 754.203]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page5.part2"
+field = "ss2pg4"
+kind = "text"
+page = 5
+rect = [445.876, 738.962, 470.876, 754.204]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page5.part3"
+field = "ss4pg4"
+kind = "text"
+page = 5
+rect = [474.515, 738.962, 510.904, 754.203]
+pii = true
+
+[[fields]]
+id = "wi.form1.l24.sch3"
+field = "sch3-2"
+kind = "money-dollars"
+page = 5
+rect = [467.944, 567.941, 562.658, 582.379]
+pii = false

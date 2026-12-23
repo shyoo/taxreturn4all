@@ -1,0 +1,48 @@
+[meta]
+id = "mn-investor-treasury-interest-cg"
+tax_year = 2025
+jurisdictions = ["us", "mn"]
+provenance = "synthetic"
+source = "2025 M1 Instructions (mn-dor.m1-inst.2025) pp.13, 39; Schedule M1M (mn-dor.m1m.2025) p.5 line 14; research/specs/2025/mn/resident.md"
+notes = "Single full-year Minnesota resident with $110,000 W-2 ($6,000 MN withholding), $12,000 U.S. Treasury interest (1099-INT box 3), and $35,000 LTCG. Federal AGI = $157,000. M1M line 14 subtracts $12,000 U.S. bond interest; standard deduction = $14,950 -> MN taxable income = $130,050 (>= $86,800 -> Single Rate Schedule p.39): $6,803.055 + 7.85% * ($130,050 - $106,990) = $8,613.265 -> $8,613; owed = $2,613."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1983-01-25"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.capital_sales.0.proceeds" = "85000.00"
+"us.capital_sales.0.basis" = "50000.00"
+"us.capital_sales.0.term" = "long"
+"us.capital_sales.0.records_complete" = true
+"us.capital_sales.0.wash_sale_reviewed" = true
+"mn.residency" = "full_year_resident"
+"mn.estimated_payments" = "0.00"
+"mn.other_state_credit_claimed" = false
+"mn.itemizes" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "110000.00", "15" = "MN", "16" = "110000.00", "17" = "6000.00" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "3" = "12000.00" }
+
+[expected]
+"us.f1040.l11a" = "157000"
+"mn.m1.l1" = "157000"
+"mn.m1.l4" = "14950"
+"mn.m1m.l14" = "12000"
+"mn.m1.l7" = "12000"
+"mn.m1.l9" = "130050"
+"mn.m1.l10" = "8613"
+"mn.m1.l19" = "8613"
+"mn.m1.l20" = "6000"
+"mn.m1.l26" = "2613"
+"mn.summary.agi" = "157000"
+"mn.summary.total_tax" = "8613"
+"mn.summary.refund_or_owed" = "-2613"

@@ -1,0 +1,55 @@
+form = "schi"
+jurisdiction = "dc"
+year = 2025
+source = "dc-otr.schi_fillable.2025"
+pdf = "research/cache/dc-otr.schi_fillable.2025.pdf"
+sequence = "1"
+complete = false
+
+[[fields]]
+id = "id.taxpayer.name.last"
+field = "LAST NAME"
+kind = "text"
+page = 1
+rect = [51.194, 663.14, 243.422, 684.092]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "TIN"
+kind = "ssn"
+page = 1
+rect = [261.563, 662.518, 417.41, 682.569]
+pii = true
+
+[[fields]]
+id = "dc.schi.calc_a.l7"
+field = "A_OTHER"
+kind = "money-dollars"
+page = 1
+rect = [451.296, 486.786, 561.665, 502.914]
+pii = false
+
+[[fields]]
+id = "dc.schi.calc_a.l9"
+field = "A_TOTAL ADD"
+kind = "money-dollars"
+page = 1
+rect = [451.296, 451.659, 561.665, 468.986]
+pii = false
+
+[[fields]]
+id = "dc.schi.calc_b.l1"
+field = "B_TAX INT"
+kind = "money-dollars"
+page = 1
+rect = [451.296, 426.958, 561.665, 443.236]
+pii = false
+
+[[fields]]
+id = "dc.schi.calc_b.l16"
+field = "B_TOTAL SUB"
+kind = "money-dollars"
+page = 1
+rect = [451.693, 65.0789, 562.062, 81.8824]
+pii = false

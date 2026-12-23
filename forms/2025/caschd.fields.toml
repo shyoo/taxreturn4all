@@ -1,0 +1,1033 @@
+form = "schd"
+jurisdiction = "ca"
+year = 2025
+source = "ftb.blank.caschd.2025"
+pdf = "forms/official/2025/caschd.pdf"
+sequence = "5"
+complete = true
+
+[[fields]]
+id = "id.taxpayer.name"
+field = "540 sch D - 1001"
+kind = "text"
+page = 1
+rect = [36.5, 690.535, 453.12, 707.41]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "540 sch D - 1002"
+kind = "ssn"
+page = 1
+rect = [459.768, 690.535, 571.344, 707.41]
+pii = true
+
+[[fields]]
+id = "ca.schd.l1.a.a"
+field = "540 sch D - 1003"
+kind = "text"
+page = 1
+rect = [70.08, 633.5, 571.44, 650.375]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.a.b"
+field = "540 sch D - 1004"
+kind = "money-dollars"
+page = 1
+rect = [70.2, 585.525, 175.32, 602.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.a.c"
+field = "540 sch D - 1005"
+kind = "money-dollars"
+page = 1
+rect = [199.08, 585.625, 304.98, 602.5]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.a.d"
+field = "540 sch D - 1006"
+kind = "money-dollars"
+page = 1
+rect = [328.86, 585.625, 435.12, 602.5]
+pii = false
+negative = "preprinted-parentheses"
+
+[[fields]]
+id = "ca.schd.l1.a.e"
+field = "540 sch D - 1007"
+kind = "money-dollars"
+page = 1
+rect = [465.6, 585.525, 571.44, 602.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.b.a"
+field = "540 sch D - 1008"
+kind = "text"
+page = 1
+rect = [70.08, 537.765, 571.44, 554.64]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.b.b"
+field = "540 sch D - 1009"
+kind = "money-dollars"
+page = 1
+rect = [70.08, 489.525, 175.2, 506.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.b.c"
+field = "540 sch D - 1010"
+kind = "money-dollars"
+page = 1
+rect = [199.08, 489.625, 304.98, 506.5]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.b.d"
+field = "540 sch D - 1011"
+kind = "money-dollars"
+page = 1
+rect = [328.86, 489.625, 435.12, 506.5]
+pii = false
+negative = "preprinted-parentheses"
+
+[[fields]]
+id = "ca.schd.l1.b.e"
+field = "540 sch D - 1012"
+kind = "money-dollars"
+page = 1
+rect = [465.6, 489.525, 571.44, 506.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.c.a"
+field = "540 sch D - 1013"
+kind = "text"
+page = 1
+rect = [70.08, 441.525, 571.44, 458.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.c.b"
+field = "540 sch D - 1014"
+kind = "money-dollars"
+page = 1
+rect = [70.08, 393.525, 175.2, 410.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.c.c"
+field = "540 sch D - 1015"
+kind = "money-dollars"
+page = 1
+rect = [199.08, 393.625, 304.98, 410.5]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.c.d"
+field = "540 sch D - 1016"
+kind = "money-dollars"
+page = 1
+rect = [328.86, 393.625, 435.12, 410.5]
+pii = false
+negative = "preprinted-parentheses"
+
+[[fields]]
+id = "ca.schd.l1.c.e"
+field = "540 sch D - 1017"
+kind = "money-dollars"
+page = 1
+rect = [465.6, 393.525, 571.44, 410.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.d.a"
+field = "540 sch D - 1018"
+kind = "text"
+page = 1
+rect = [70.08, 345.765, 571.44, 362.64]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.d.b"
+field = "540 sch D - 1019"
+kind = "money-dollars"
+page = 1
+rect = [70.08, 297.837, 175.2, 314.712]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.d.c"
+field = "540 sch D - 1020"
+kind = "money-dollars"
+page = 1
+rect = [199.08, 297.937, 304.98, 314.812]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.d.d"
+field = "540 sch D - 1021"
+kind = "money-dollars"
+page = 1
+rect = [328.86, 297.937, 435.12, 314.812]
+pii = false
+negative = "preprinted-parentheses"
+
+[[fields]]
+id = "ca.schd.l1.d.e"
+field = "540 sch D - 1022"
+kind = "money-dollars"
+page = 1
+rect = [465.6, 297.837, 571.44, 314.712]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.e.a"
+field = "540 sch D - 1023"
+kind = "text"
+page = 1
+rect = [70.08, 249.525, 571.44, 266.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.e.b"
+field = "540 sch D - 1024"
+kind = "money-dollars"
+page = 1
+rect = [70.08, 201.952, 175.2, 218.827]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.e.c"
+field = "540 sch D - 1025"
+kind = "money-dollars"
+page = 1
+rect = [199.08, 201.952, 304.98, 218.827]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.e.d"
+field = "540 sch D - 1026"
+kind = "money-dollars"
+page = 1
+rect = [328.86, 201.952, 435.12, 218.827]
+pii = false
+negative = "preprinted-parentheses"
+
+[[fields]]
+id = "ca.schd.l1.e.e"
+field = "540 sch D - 1027"
+kind = "money-dollars"
+page = 1
+rect = [465.6, 202.421, 571.44, 218.827]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.f.a"
+field = "540 sch D - 1028"
+kind = "text"
+page = 1
+rect = [70.08, 153.525, 571.44, 170.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.f.b"
+field = "540 sch D - 1029"
+kind = "money-dollars"
+page = 1
+rect = [70.08, 105.5, 175.2, 122.375]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.f.c"
+field = "540 sch D - 1030"
+kind = "money-dollars"
+page = 1
+rect = [199.08, 105.6, 304.98, 122.475]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.f.d"
+field = "540 sch D - 1031"
+kind = "money-dollars"
+page = 1
+rect = [328.86, 105.6, 435.12, 122.475]
+pii = false
+negative = "preprinted-parentheses"
+
+[[fields]]
+id = "ca.schd.l1.f.e"
+field = "540 sch D - 1032"
+kind = "money-dollars"
+page = 1
+rect = [465.6, 105.5, 571.44, 122.375]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.g.a"
+field = "540 sch D - 2001"
+kind = "text"
+page = 2
+rect = [70.14, 693.5, 571.5, 710.375]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.g.b"
+field = "540 sch D - 2002"
+kind = "money-dollars"
+page = 2
+rect = [70.08, 645.525, 175.2, 662.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.g.c"
+field = "540 sch D - 2003"
+kind = "money-dollars"
+page = 2
+rect = [199.05, 645.525, 305.28, 662.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.g.d"
+field = "540 sch D - 2004"
+kind = "money-dollars"
+page = 2
+rect = [328.8, 645.525, 435.12, 662.4]
+pii = false
+negative = "preprinted-parentheses"
+
+[[fields]]
+id = "ca.schd.l1.g.e"
+field = "540 sch D - 2005"
+kind = "money-dollars"
+page = 2
+rect = [465.45, 645.525, 570.72, 662.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.h.a"
+field = "540 sch D - 2006"
+kind = "text"
+page = 2
+rect = [70.08, 597.765, 571.44, 614.64]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.h.b"
+field = "540 sch D - 2007"
+kind = "money-dollars"
+page = 2
+rect = [70.08, 549.525, 174.582, 566.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.h.c"
+field = "540 sch D - 2008"
+kind = "money-dollars"
+page = 2
+rect = [199.05, 549.525, 305.28, 566.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.h.d"
+field = "540 sch D - 2009"
+kind = "money-dollars"
+page = 2
+rect = [329.425, 549.525, 435.12, 566.4]
+pii = false
+negative = "preprinted-parentheses"
+
+[[fields]]
+id = "ca.schd.l1.h.e"
+field = "540 sch D - 2010"
+kind = "money-dollars"
+page = 2
+rect = [465.45, 549.525, 570.72, 566.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.i.a"
+field = "540 sch D - 2011"
+kind = "text"
+page = 2
+rect = [70.08, 501.525, 571.44, 518.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.i.b"
+field = "540 sch D - 2012"
+kind = "money-dollars"
+page = 2
+rect = [70.08, 453.525, 175.2, 470.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.i.c"
+field = "540 sch D - 2013"
+kind = "money-dollars"
+page = 2
+rect = [199.05, 453.525, 305.28, 470.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.i.d"
+field = "540 sch D - 2014"
+kind = "money-dollars"
+page = 2
+rect = [328.8, 453.525, 435.12, 470.4]
+pii = false
+negative = "preprinted-parentheses"
+
+[[fields]]
+id = "ca.schd.l1.i.e"
+field = "540 sch D - 2015"
+kind = "money-dollars"
+page = 2
+rect = [465.45, 453.525, 570.72, 470.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.j.a"
+field = "540 sch D - 2016"
+kind = "text"
+page = 2
+rect = [70.08, 405.525, 571.44, 422.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.j.b"
+field = "540 sch D - 2017"
+kind = "money-dollars"
+page = 2
+rect = [69.5321, 357.525, 174.652, 374.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.j.c"
+field = "540 sch D - 2018"
+kind = "money-dollars"
+page = 2
+rect = [198.502, 357.525, 304.732, 374.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.j.d"
+field = "540 sch D - 2019"
+kind = "money-dollars"
+page = 2
+rect = [328.252, 357.525, 434.572, 374.4]
+pii = false
+negative = "preprinted-parentheses"
+
+[[fields]]
+id = "ca.schd.l1.j.e"
+field = "540 sch D - 2020"
+kind = "money-dollars"
+page = 2
+rect = [464.902, 357.525, 570.172, 374.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.k.a"
+field = "540 sch D - 2021"
+kind = "text"
+page = 2
+rect = [70.14, 309.525, 571.5, 326.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.k.b"
+field = "540 sch D - 2022"
+kind = "money-dollars"
+page = 2
+rect = [70.08, 261.525, 175.2, 278.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.k.c"
+field = "540 sch D - 2023"
+kind = "money-dollars"
+page = 2
+rect = [198.502, 261.525, 304.732, 278.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.k.d"
+field = "540 sch D - 2024"
+kind = "money-dollars"
+page = 2
+rect = [328.252, 261.525, 434.572, 278.4]
+pii = false
+negative = "preprinted-parentheses"
+
+[[fields]]
+id = "ca.schd.l1.k.e"
+field = "540 sch D - 2025"
+kind = "money-dollars"
+page = 2
+rect = [464.902, 261.525, 570.172, 278.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.l.a"
+field = "540 sch D - 2026"
+kind = "text"
+page = 2
+rect = [70.14, 213.765, 571.5, 230.64]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.l.b"
+field = "540 sch D - 2027"
+kind = "money-dollars"
+page = 2
+rect = [70.08, 165.331, 175.2, 182.206]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.l.c"
+field = "540 sch D - 2028"
+kind = "money-dollars"
+page = 2
+rect = [199.05, 165.331, 305.28, 182.206]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.l.d"
+field = "540 sch D - 2029"
+kind = "money-dollars"
+page = 2
+rect = [328.8, 165.331, 435.12, 182.206]
+pii = false
+negative = "preprinted-parentheses"
+
+[[fields]]
+id = "ca.schd.l1.l.e"
+field = "540 sch D - 2030"
+kind = "money-dollars"
+page = 2
+rect = [465.45, 165.331, 570.72, 182.206]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.m.a"
+field = "540 sch D - 2031"
+kind = "text"
+page = 2
+rect = [70.14, 117.525, 571.5, 134.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.m.b"
+field = "540 sch D - 2032"
+kind = "money-dollars"
+page = 2
+rect = [70.08, 69.525, 175.2, 86.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.m.c"
+field = "540 sch D - 2033"
+kind = "money-dollars"
+page = 2
+rect = [199.05, 69.525, 305.28, 86.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.m.d"
+field = "540 sch D - 2034"
+kind = "money-dollars"
+page = 2
+rect = [328.8, 69.525, 435.12, 86.4]
+pii = false
+negative = "preprinted-parentheses"
+
+[[fields]]
+id = "ca.schd.l1.m.e"
+field = "540 sch D - 2035"
+kind = "money-dollars"
+page = 2
+rect = [465.45, 69.525, 570.72, 86.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.n.a"
+field = "540 sch D - 3001"
+kind = "text"
+page = 3
+rect = [70.08, 693.525, 571.44, 710.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.n.b"
+field = "540 sch D - 3002"
+kind = "money-dollars"
+page = 3
+rect = [70.08, 645.525, 175.35, 662.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.n.c"
+field = "540 sch D - 3003"
+kind = "money-dollars"
+page = 3
+rect = [199.2, 645.525, 305.04, 662.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.n.d"
+field = "540 sch D - 3004"
+kind = "money-dollars"
+page = 3
+rect = [328.68, 645.525, 435.0, 662.4]
+pii = false
+negative = "preprinted-parentheses"
+
+[[fields]]
+id = "ca.schd.l1.n.e"
+field = "540 sch D - 3005"
+kind = "money-dollars"
+page = 3
+rect = [465.6, 645.525, 570.87, 662.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.o.a"
+field = "540 sch D - 3006"
+kind = "text"
+page = 3
+rect = [70.08, 597.765, 571.44, 614.64]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.o.b"
+field = "540 sch D - 3007"
+kind = "money-dollars"
+page = 3
+rect = [70.08, 549.525, 175.35, 566.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.o.c"
+field = "540 sch D - 3008"
+kind = "money-dollars"
+page = 3
+rect = [199.2, 549.525, 305.04, 566.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.o.d"
+field = "540 sch D - 3009"
+kind = "money-dollars"
+page = 3
+rect = [328.68, 549.525, 435.0, 566.4]
+pii = false
+negative = "preprinted-parentheses"
+
+[[fields]]
+id = "ca.schd.l1.o.e"
+field = "540 sch D - 3010"
+kind = "money-dollars"
+page = 3
+rect = [465.6, 549.525, 570.87, 566.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.p.a"
+field = "540 sch D - 3011"
+kind = "text"
+page = 3
+rect = [70.08, 501.525, 571.44, 518.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.p.b"
+field = "540 sch D - 3012"
+kind = "money-dollars"
+page = 3
+rect = [70.08, 453.525, 175.35, 470.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.p.c"
+field = "540 sch D - 3013"
+kind = "money-dollars"
+page = 3
+rect = [199.2, 453.525, 305.04, 470.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.p.d"
+field = "540 sch D - 3014"
+kind = "money-dollars"
+page = 3
+rect = [328.68, 453.525, 435.0, 470.4]
+pii = false
+negative = "preprinted-parentheses"
+
+[[fields]]
+id = "ca.schd.l1.p.e"
+field = "540 sch D - 3015"
+kind = "money-dollars"
+page = 3
+rect = [465.6, 453.525, 570.87, 470.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.q.a"
+field = "540 sch D - 3016"
+kind = "text"
+page = 3
+rect = [70.08, 405.525, 571.44, 422.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.q.b"
+field = "540 sch D - 3017"
+kind = "money-dollars"
+page = 3
+rect = [70.08, 357.405, 175.35, 374.28]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.q.c"
+field = "540 sch D - 3018"
+kind = "money-dollars"
+page = 3
+rect = [199.2, 357.405, 305.04, 374.28]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.q.d"
+field = "540 sch D - 3019"
+kind = "money-dollars"
+page = 3
+rect = [328.68, 357.405, 435.0, 374.28]
+pii = false
+negative = "preprinted-parentheses"
+
+[[fields]]
+id = "ca.schd.l1.q.e"
+field = "540 sch D - 3020"
+kind = "money-dollars"
+page = 3
+rect = [465.6, 357.405, 570.87, 374.28]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.r.a"
+field = "540 sch D - 3021"
+kind = "text"
+page = 3
+rect = [70.08, 309.525, 571.44, 326.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.r.b"
+field = "540 sch D - 3022"
+kind = "money-dollars"
+page = 3
+rect = [70.08, 261.525, 175.35, 278.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.r.c"
+field = "540 sch D - 3023"
+kind = "money-dollars"
+page = 3
+rect = [199.2, 261.525, 305.04, 278.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.r.d"
+field = "540 sch D - 3024"
+kind = "money-dollars"
+page = 3
+rect = [328.68, 261.525, 435.0, 278.4]
+pii = false
+negative = "preprinted-parentheses"
+
+[[fields]]
+id = "ca.schd.l1.r.e"
+field = "540 sch D - 3025"
+kind = "money-dollars"
+page = 3
+rect = [465.6, 261.525, 570.87, 278.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.s.a"
+field = "540 sch D - 3026"
+kind = "text"
+page = 3
+rect = [70.08, 213.765, 571.44, 230.64]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.s.b"
+field = "540 sch D - 3027"
+kind = "money-dollars"
+page = 3
+rect = [70.08, 165.331, 175.35, 182.206]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.s.c"
+field = "540 sch D - 3028"
+kind = "money-dollars"
+page = 3
+rect = [199.2, 165.331, 305.04, 182.206]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.s.d"
+field = "540 sch D - 3029"
+kind = "money-dollars"
+page = 3
+rect = [328.68, 165.331, 435.0, 182.206]
+pii = false
+negative = "preprinted-parentheses"
+
+[[fields]]
+id = "ca.schd.l1.s.e"
+field = "540 sch D - 3030"
+kind = "money-dollars"
+page = 3
+rect = [465.6, 165.331, 570.87, 182.206]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.t.a"
+field = "540 sch D - 3031"
+kind = "text"
+page = 3
+rect = [70.08, 117.525, 571.44, 134.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.t.b"
+field = "540 sch D - 3032"
+kind = "money-dollars"
+page = 3
+rect = [70.08, 69.525, 175.35, 86.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.t.c"
+field = "540 sch D - 3033"
+kind = "money-dollars"
+page = 3
+rect = [199.2, 69.525, 305.04, 86.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.t.d"
+field = "540 sch D - 3034"
+kind = "money-dollars"
+page = 3
+rect = [328.68, 69.525, 435.0, 86.4]
+pii = false
+negative = "preprinted-parentheses"
+
+[[fields]]
+id = "ca.schd.l1.t.e"
+field = "540 sch D - 3035"
+kind = "money-dollars"
+page = 3
+rect = [465.6, 69.525, 570.87, 86.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.u.a"
+field = "540 sch D - 4001"
+kind = "text"
+page = 4
+rect = [70.08, 693.525, 571.44, 710.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.u.b"
+field = "540 sch D - 4002"
+kind = "money-dollars"
+page = 4
+rect = [70.08, 645.525, 175.35, 662.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.u.c"
+field = "540 sch D - 4003"
+kind = "money-dollars"
+page = 4
+rect = [199.2, 645.525, 305.1, 662.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.u.d"
+field = "540 sch D - 4004"
+kind = "money-dollars"
+page = 4
+rect = [328.965, 645.525, 435.12, 662.4]
+pii = false
+negative = "preprinted-parentheses"
+
+[[fields]]
+id = "ca.schd.l1.u.e"
+field = "540 sch D - 4005"
+kind = "money-dollars"
+page = 4
+rect = [465.6, 645.525, 571.68, 662.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.v.a"
+field = "540 sch D - 4006"
+kind = "text"
+page = 4
+rect = [70.08, 597.525, 571.44, 614.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.v.b"
+field = "540 sch D - 4007"
+kind = "money-dollars"
+page = 4
+rect = [70.08, 549.525, 175.35, 566.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.v.c"
+field = "540 sch D - 4008"
+kind = "money-dollars"
+page = 4
+rect = [199.2, 549.525, 305.1, 566.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l1.v.d"
+field = "540 sch D - 4009"
+kind = "money-dollars"
+page = 4
+rect = [328.965, 549.525, 435.12, 566.4]
+pii = false
+negative = "preprinted-parentheses"
+
+[[fields]]
+id = "ca.schd.l1.v.e"
+field = "540 sch D - 4010"
+kind = "money-dollars"
+page = 4
+rect = [465.6, 549.525, 571.68, 566.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l2.d"
+field = "540 sch D - 4011"
+kind = "money-dollars"
+page = 4
+rect = [328.965, 501.525, 435.12, 518.4]
+pii = false
+negative = "preprinted-parentheses"
+
+[[fields]]
+id = "ca.schd.l2.e"
+field = "540 sch D - 4012"
+kind = "money-dollars"
+page = 4
+rect = [465.6, 501.525, 571.68, 518.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l3"
+field = "540 sch D - 4013"
+kind = "money-dollars"
+page = 4
+rect = [465.6, 465.525, 571.68, 482.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l4"
+field = "540 sch D - 4014"
+kind = "money-dollars"
+page = 4
+rect = [465.6, 441.405, 571.68, 458.28]
+pii = false
+
+[[fields]]
+id = "ca.schd.l5"
+field = "540 sch D - 4015"
+kind = "money-dollars"
+page = 4
+rect = [328.965, 417.525, 435.12, 434.4]
+pii = false
+negative = "preprinted-parentheses"
+
+[[fields]]
+id = "ca.schd.l6"
+field = "540 sch D - 4016"
+kind = "money-dollars"
+page = 4
+rect = [328.965, 393.525, 435.12, 410.4]
+pii = false
+negative = "preprinted-parentheses"
+
+[[fields]]
+id = "ca.schd.l7"
+field = "540 sch D - 4017"
+kind = "money-dollars"
+page = 4
+rect = [328.965, 369.525, 435.12, 386.4]
+pii = false
+negative = "preprinted-parentheses"
+
+[[fields]]
+id = "ca.schd.l8"
+field = "540 sch D - 4018"
+kind = "money-dollars"
+page = 4
+rect = [465.6, 345.525, 571.68, 362.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l9"
+field = "540 sch D - 4019"
+kind = "money-dollars"
+page = 4
+rect = [465.6, 309.525, 571.68, 326.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l10"
+field = "540 sch D - 4020"
+kind = "money-dollars"
+page = 4
+rect = [465.6, 285.525, 571.68, 302.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l11"
+field = "540 sch D - 4021"
+kind = "money-dollars"
+page = 4
+rect = [465.6, 261.525, 571.68, 278.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l12a"
+field = "540 sch D - 4022"
+kind = "money-dollars"
+page = 4
+rect = [465.6, 225.525, 571.68, 242.4]
+pii = false
+
+[[fields]]
+id = "ca.schd.l12b"
+field = "540 sch D - 4023"
+kind = "money-dollars"
+page = 4
+rect = [465.6, 201.525, 571.68, 218.4]
+pii = false

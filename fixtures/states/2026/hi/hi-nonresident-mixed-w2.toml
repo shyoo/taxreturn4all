@@ -1,0 +1,44 @@
+[meta]
+id = "hi-nonresident-mixed-w2"
+tax_year = 2026
+jurisdictions = ["us", "hi"]
+provenance = "synthetic"
+source = "hidotax.n15.2025 Lines 35-65; hidotax.n15ins.2025 pp.22, 27-28; research/specs/2026/hi/phase2.md"
+notes = "Phase 2 Worked Example 2: Single HI nonresident with $60,000 CA W-2 and $40,000 HI W-2 ($2,000 HI wh). Line 37 = 0.40; prorated std ded = $3,200; prorated exemption = $458; taxable = $36,342; tax = $1,699; refund = $301."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1986-05-12"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"hi.residency" = "nonresident"
+"hi.estimated_payments" = "0.00"
+"hi.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "15" = "CA", "16" = "60000.00", "17" = "3000.00" }
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "40000.00", "15" = "HI", "16" = "40000.00", "17" = "2000.00" }
+
+[expected]
+"us.f1040.l11a" = "100000"
+"hi.n15.l35_a" = "100000"
+"hi.n15.l35_b" = "40000"
+"hi.n15.l40b" = "3200"
+"hi.n15.l41" = "36800"
+"hi.n15.l42b" = "458"
+"hi.n15.l43" = "36342"
+"hi.n15.l44" = "1699"
+"hi.n15.l53" = "1699"
+"hi.n15.l54" = "2000"
+"hi.n15.l64a" = "301"
+"hi.summary.agi" = "40000"
+"hi.summary.taxable_income" = "36342"
+"hi.summary.total_tax" = "1699"
+"hi.summary.refund_or_owed" = "301"

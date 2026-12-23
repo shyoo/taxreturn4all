@@ -1,0 +1,111 @@
+form = "it215"
+jurisdiction = "ny"
+year = 2025
+source = "nys.blank.it215.2025"
+pdf = "research/cache/nys.blank.it215.2025.pdf"
+sequence = "15"
+complete = false
+
+[[fields]]
+id = "id.taxpayer.name"
+field = "Your last name"
+kind = "text"
+page = 1
+rect = [36.0, 660.0, 435.0, 672.0]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "Your SSN"
+kind = "ssn"
+page = 1
+rect = [435.0, 660.0, 576.0, 672.0]
+pii = true
+
+[[fields]]
+id = "ny.it215.l6"
+field = "6 dollars15"
+kind = "money-dollars"
+page = 1
+rect = [486.0, 306.0, 564.0, 316.0]
+pii = false
+
+[[fields]]
+id = "ny.it215.l7"
+field = "7 dollars15"
+kind = "money-dollars"
+page = 1
+rect = [486.0, 294.0, 564.0, 304.0]
+pii = false
+
+[[fields]]
+id = "ny.it215.l8"
+field = "8 dollars15"
+kind = "money-dollars"
+page = 1
+rect = [486.0, 282.0, 564.0, 292.0]
+pii = false
+
+[[fields]]
+id = "ny.it215.l9"
+field = "9 dollars15"
+kind = "money-dollars"
+page = 1
+rect = [486.0, 258.0, 564.0, 268.0]
+pii = false
+
+[[fields]]
+id = "ny.it215.l10"
+field = "10 dollars15"
+kind = "money-dollars"
+page = 1
+rect = [486.0, 246.0, 564.0, 256.0]
+pii = false
+
+[[fields]]
+id = "ny.it215.l12"
+field = "12 dollars15"
+kind = "money-dollars"
+page = 1
+rect = [486.0, 222.0, 564.0, 232.0]
+pii = false
+
+[[fields]]
+id = "ny.it215.l13"
+field = "13 dollars15"
+kind = "money-dollars"
+page = 1
+rect = [360.0, 198.0, 438.0, 208.0]
+pii = false
+
+[[fields]]
+id = "ny.it215.l14"
+field = "14 dollars15"
+kind = "money-dollars"
+page = 1
+rect = [360.0, 186.0, 438.0, 196.0]
+pii = false
+
+[[fields]]
+id = "ny.it215.l15"
+field = "15 dollars15"
+kind = "money-dollars"
+page = 1
+rect = [486.0, 174.0, 564.0, 184.0]
+pii = false
+
+[[fields]]
+id = "ny.it215.l16"
+field = "16 dollars15"
+kind = "money-dollars"
+page = 1
+rect = [486.0, 162.0, 564.0, 172.0]
+pii = false
+
+[[fields]]
+id = "ny.it215.l27"
+field = "27 dollars15"
+kind = "money-dollars"
+page = 2
+rect = [486.0, 408.0, 564.0, 418.0]
+pii = false

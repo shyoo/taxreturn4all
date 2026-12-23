@@ -1,0 +1,82 @@
+# Kansas parameters for tax year 2026 (returns filed in 2027).
+#
+# Every group carries `source`: citations into documents registered in
+# research/sources/ks-2026.toml (and baseline 2025 Form K-40 structural references).
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("5.2" = 5.2%).
+# Filing-status keys: single | mfj | mfs | hoh | qss.
+
+[tax_brackets]
+source = "ksdor.k40es.2026 p.2; ksdor.notice26_11.2026; ksleg.ksa79_32_110.2026; ksleg.ksa79_32_110c.2026"
+note = "Two-bracket schedule (5.20% and 5.58%) confirmed unchanged for TY2026 by KS-DOR Notice 26-11 (Oct. 15, 2026 revenue determination) and 2026 Form K-40ES. Federal QSS checks Head of Household box on Form K-40. Taxable income <= $100,000 uses the Tax Table."
+single = [
+    { over = "0", rate = "5.2" },
+    { over = "23000", rate = "5.58" },
+]
+mfj = [
+    { over = "0", rate = "5.2" },
+    { over = "46000", rate = "5.58" },
+]
+mfs = [
+    { over = "0", rate = "5.2" },
+    { over = "23000", rate = "5.58" },
+]
+hoh = [
+    { over = "0", rate = "5.2" },
+    { over = "23000", rate = "5.58" },
+]
+qss = [
+    { over = "0", rate = "5.2" },
+    { over = "23000", rate = "5.58" },
+]
+
+[tax_table]
+source = "ksdor.k40es.2026 p.2; ksdor.notice26_11.2026; ksdor.ip25.2025 pp.7, 27-34 baseline"
+note = "Taxable income <= $100,000 uses Tax Table ($0-$25 -> $0; $26-$50 -> $2; $50 bands $51-$100,000 evaluated at band midpoint and rounded to nearest dollar)."
+use_table_at_or_below = "100000"
+zero_tax_max = "25"
+band_width = "50"
+
+[standard_deduction]
+source = "ksdor.k40es.2026 p.2; ksleg.ksa79_32_119.2026 (K.S.A. § 79-32,119); ksdor.ip25.2025 p.6 baseline"
+note = "Federal Qualifying Surviving Spouse (qss) uses Head of Household on Form K-40. Additional $850 (Single/HoH/QSS) or $700 (MFJ/MFS) per 65+ or blind box."
+single = "3605"
+mfj = "8240"
+mfs = "4120"
+hoh = "6180"
+qss = "6180"
+additional_unmarried = "850"
+additional_married = "700"
+
+[exemptions]
+source = "ksleg.ksa79_32_121.2026 (K.S.A. § 79-32,121); ksdor.k40.2025 p.1 & ksdor.ip25.2025 p.6 baseline"
+note = "K.S.A. § 79-32,121 personal exemption: $18,320 MFJ; $9,160 Single/MFS/HoH/QSS (plus additional $2,320 for HoH/QSS); $2,320 per dependent; $2,320 additional for child born in 2026, stillbirth, or 100% permanent VA disabled veteran."
+single = "9160"
+mfj = "18320"
+mfs = "9160"
+hoh = "9160"
+qss = "9160"
+hoh_additional = "2320"
+dependent = "2320"
+born_in_year_additional = "2320"
+stillborn_additional = "2320"
+disabled_veteran_additional = "2320"
+
+[credits]
+source = "ksleg.ksa79_32_205.2026 (K.S.A. § 79-32,205); ksdor.notice26_06.2026; ksdor.k40.2025 p.2 & ksdor.ip25.2025 p.8 baseline"
+note = "KS EITC is 17% of federal EITC for full-year residents (nonrefundable up to Line 16 on Line 17, refundable excess on Line 22). Resident child/dependent care credit is 50% of federal Form 2441 credit (nonrefundable on Line 14). Notice 26-06 Gun Storage credit is out of Tier 1 scope."
+ks_eitc_rate = "17"
+child_dependent_care_rate = "50"
+
+[modifications]
+source = "ksleg.ksa79_32_117.2026 (K.S.A. § 79-32,117); ksdor.notice26_07.2026; ksdor.notice26_08.2026; ksdor.schs.2025 baseline"
+note = "100% of federally taxable Social Security benefits exempt regardless of AGI. Health care sharing ministry and portable benefit account subtractions (Notices 26-07 and 26-08) take effect TY2027 and do not apply in TY2026."
+social_security_exempt_rate = "100"
+us_obligations_exempt_rate = "100"
+college_529_limit_single = "3000"
+college_529_limit_mfj = "6000"
+
+[payment_thresholds]
+source = "ksdor.ip25.2025 p.9 baseline (Balance Due & Overpayment)"
+note = "Balance due under $5 need not be paid; overpayment under $5 is not refunded."
+min_payment = "5"
+min_refund = "5"

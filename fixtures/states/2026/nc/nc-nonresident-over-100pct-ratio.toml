@@ -1,0 +1,37 @@
+[meta]
+id = "nc-nonresident-over-100pct-ratio"
+tax_year = 2026
+jurisdictions = ["us", "nc"]
+provenance = "synthetic"
+source = "nc-dor.d400-schpn.2025; nc-dor.d401.2025; nc-leg.gs105-153-7.2026; research/specs/2026/nc/phase2.md"
+notes = "Single North Carolina nonresident with $50,000 NC W-2 ($1,300 NC withheld) and -$10,000 non-NC Schedule 1 loss (FAGI $40,000). Schedule PN Line 24 / D-400 Line 13 is uncapped at 1.2500 -> prorated NC taxable income $34,063 -> 3.99% tax $1,359; owed $59."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1987-07-22"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.sch1.other_income" = "-10000.00"
+"nc.residency" = "nonresident"
+"nc.estimated_payments" = "0.00"
+"nc.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "50000.00", "15" = "NC", "16" = "50000.00", "17" = "1300.00" }
+
+[expected]
+"us.f1040.l11a" = "40000"
+"nc.d400.l6" = "40000"
+"nc.d400.l11" = "12750"
+"nc.d400.l12b" = "27250"
+"nc.schpn.l22" = "50000"
+"nc.schpn.l23" = "40000"
+"nc.d400.l14" = "34063"
+"nc.d400.l15" = "1359"
+"nc.d400.l20a" = "1300"
+"nc.summary.agi" = "40000"
+"nc.summary.total_tax" = "1359"
+"nc.summary.refund_or_owed" = "-59"

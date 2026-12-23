@@ -1,0 +1,46 @@
+[meta]
+id = "pr-resident-schedule-c-ostc"
+tax_year = 2026
+jurisdictions = ["us", "pr"]
+provenance = "synthetic"
+source = "research/specs/2026/pr/phase2.md; pr-hacienda.convocatoria_efile.2026; pr-hacienda.f482_en.2025 pp. 3, 15-16; pr-hacienda.i482_en.2025 pp. 39-42; PR IRC § 1051.01"
+notes = "Single full-year Puerto Rico resident with $60,000 PR W-2 and $40,000 U.S.-source wages ($100,000 total PR wages), claiming Schedule C Individual OSTC for $8,000 U.S. federal tax paid. NTI $96,500 -> Oval 1 tax $19,980, 92% factor -> $18,382. Schedule C Part I ratio 0.4000 -> $1,400 pro rata exemption -> $38,600 net outside income; Part IV ratio 0.4000 -> $7,353 limitation/credit -> net PR tax $11,029."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1985-11-03"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"pr.residency" = "full_year_resident"
+"pr.is_us_citizen" = true
+"pr.f482.pr_wages" = "100000.00"
+"pr.other_state_credit_claimed" = true
+"pr.ostc.other_state" = "US"
+"pr.ostc.qualifying_income" = "40000.00"
+"pr.ostc.tax_paid" = "8000.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "15" = "PR", "16" = "60000.00", "17" = "0.00" }
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "40000.00", "15" = "US", "16" = "40000.00", "17" = "8000.00" }
+
+[expected]
+"pr.f482.l5" = "100000"
+"pr.f482.l13" = "96500"
+"pr.f482.l14" = "19980"
+"pr.f482.l17" = "18382"
+"pr.sch_c.p1.l2cvii" = "1400"
+"pr.sch_c.p1.l3" = "38600"
+"pr.sch_c.p4.l5a" = "7353"
+"pr.f482.l18" = "7353"
+"pr.f482.l19" = "11029"
+"pr.f482.l26" = "11029"
+"pr.summary.agi" = "100000"
+"pr.summary.total_tax" = "11029"
+"pr.summary.refund_or_owed" = "-11029"

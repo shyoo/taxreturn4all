@@ -1,0 +1,27 @@
+[package]
+name = "t4a-pdf"
+version = "0.1.0"
+description = "Official tax form field maps, filling, flattening and filing packages"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+flate2 = "1.1.10"
+lopdf = { version = "0.38", default-features = false }
+serde.workspace = true
+toml.workspace = true
+thiserror.workspace = true
+regex.workspace = true
+ttf-parser = "0.25.1"
+t4a-money = { path = "../t4a-money" }
+
+[dev-dependencies]
+sha2 = "0.10"
+
+[lints]
+workspace = true
+
+[lib]
+doctest = false

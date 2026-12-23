@@ -1,0 +1,101 @@
+# Arkansas Department of Finance and Administration forms, instructions, and tax tables, tax year 2025.
+
+[[source]]
+id = "ardfa.ar1000f.2025"
+title = "2025 Arkansas Form AR1000F, Full Year Resident Individual Income Tax Return"
+publisher = "AR-DFA"
+url = "https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR1000F_FullYearResidentIndividualIncomeTaxReturn_1.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "30265c7d372966307b6086aca5d95a9918202349a42c126d887ba4e6ec3d86b0"
+notes = "Official TY2025 Arkansas Form AR1000F full-year resident individual income tax return."
+
+[[source]]
+id = "ardfa.i1000f.2025"
+title = "2025 Arkansas Individual Income Tax Instructions (Form AR1000F and Form AR1000NR)"
+publisher = "AR-DFA"
+url = "https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR1000F_and_AR1000NR_Instructions.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "9f24e23cfcfcc35633b288253f6d7e89ec7384f836010619798c105fddbf4857"
+notes = "Official TY2025 Arkansas Form AR1000F and AR1000NR instruction booklet."
+
+[[source]]
+id = "ardfa.taxbrackets.2025"
+title = "2025 Arkansas Individual Income Tax Brackets and Rates"
+publisher = "AR-DFA"
+url = "https://www.dfa.arkansas.gov/wp-content/uploads/2025_TaxBrackets.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "a54fb139ba2b997b5545217474a0558c94e943f62f5d089c81299a81e30c9f02"
+notes = "Official TY2025 Arkansas indexed income tax brackets and rates (Act 1 of 2024 2nd Ex. Sess.)."
+
+[[source]]
+id = "ardfa.taxtables.2025"
+title = "2025 Arkansas Individual Income Tax Tables (Low Income and Regular Tax Tables)"
+publisher = "AR-DFA"
+url = "https://www.dfa.arkansas.gov/wp-content/uploads/2025_TaxTables.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "4fcca7d4cc483781067dbef7059a04dc05a8e5c2f1eea622825de7a42dcb9b42"
+notes = "Official TY2025 Arkansas Low Income Tax Tables and Regular Tax Table."
+
+[[source]]
+id = "ardfa.whatsnew.2025"
+title = "2025 Arkansas Individual Income Tax - What's New"
+publisher = "AR-DFA"
+url = "https://www.dfa.arkansas.gov/wp-content/uploads/Whatsnew2025_1.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "1742e7644f0130f3bcdcc61976549310f7823eebc18410acb467b1bc2bc1e800"
+notes = "Official TY2025 summary of Arkansas legislative and inflation-indexed changes."
+
+[[source]]
+id = "ardfa.ar1000adj.2025"
+title = "2025 Arkansas Form AR1000ADJ, Schedule of Other Adjustments"
+publisher = "AR-DFA"
+url = "https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR1000ADJ_AdjustmentsSchedule.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "bd6c69f4b6fdadd770ec4c25874bfc44bb9a8f3c6ec4c207284a626249afc769"
+notes = "Official TY2025 Arkansas Schedule AR1000ADJ."
+
+[[source]]
+id = "ardfa.iar1000adj.2025"
+title = "2025 Arkansas Form AR1000ADJ Instructions"
+publisher = "AR-DFA"
+url = "https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR1000ADJ_AdjustmentsSchedule_Instructions.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "24793c22d18a2e2e79fb767f9315886624238ef8768cd8b38bd2c2a027948864"
+notes = "Official TY2025 Arkansas Schedule AR1000ADJ instructions."
+
+[[source]]
+id = "ardfa.ar1000d.2025"
+title = "2025 Arkansas Form AR1000D, Capital Gains Schedule"
+publisher = "AR-DFA"
+url = "https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR1000D_CapitalGains.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "33a188b7895927212a3ecc48680006c251455cd5db10f6bc4ba178ebb737eb9d"
+notes = "Official TY2025 Arkansas Form AR1000D Capital Gains Schedule (50% exclusion and >$10M 100% exclusion)."
+
+[[source]]
+id = "ardfa.ar3.2025"
+title = "2025 Arkansas Form AR3, Itemized Deduction Schedule"
+publisher = "AR-DFA"
+url = "https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR3_ItemizedDeduction.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "82716c4f1435cc727a4ba48f346cf29e8de2807819f08b5b5150a5ecb093e70e"
+notes = "Official TY2025 Arkansas Form AR3 Itemized Deduction Schedule."
+
+[[source]]
+id = "ardfa.aroi_inst.2025"
+title = "2025 Arkansas Form AR-OI Instructions (Other Income/Loss and Depreciation Differences)"
+publisher = "AR-DFA"
+url = "https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR-OI_Instructions.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "68f1b273512dc9134ba3d5e17cb9ce0d40f1fa795f15cc39d24b1b1ee0081a65"
+notes = "Official TY2025 Arkansas Form AR-OI instructions."

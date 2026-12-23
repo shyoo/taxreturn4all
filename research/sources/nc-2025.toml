@@ -1,0 +1,87 @@
+# North Carolina individual income tax sources, tax year 2025.
+
+[[source]]
+id = "nc-dor.d401.2025"
+title = "2025 North Carolina Individual Income Tax Instructions (Form D-401)"
+publisher = "NC-DOR"
+url = "https://www.ncdor.gov/2025-d-401-individual-income-tax-instructions/open"
+format = "pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "ceaade9246b24d4f7e504919fafd74787ebec17db6d6bbcf1c954f71cfdc185b"
+notes = "Official NCDOR instruction booklet for Form D-400 and accompanying schedules for tax year 2025."
+
+[[source]]
+id = "nc-dor.d400.2025"
+title = "2025 North Carolina Individual Income Tax Return (Form D-400)"
+publisher = "NC-DOR"
+url = "https://www.ncdor.gov/2025-d-400-web-filled-version/open"
+format = "pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "2bf6e0b44e628a05cc401d22f7cf6f8c7b39db529d345f4bcf7d93ccfe170d63"
+notes = "Official TY2025 North Carolina Individual Income Tax Return (Form D-400)."
+
+[[source]]
+id = "nc-dor.d400-schs.2025"
+title = "2025 North Carolina Supplemental Schedule (D-400 Schedule S)"
+publisher = "NC-DOR"
+url = "https://www.ncdor.gov/2025-d-400-schedule-s-web-fill-version/open"
+format = "pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "69f5c9f6f4b84a875855a5136d68dbed7face370c26df533c0938210df79bc01"
+notes = "Official TY2025 Form D-400 Schedule S (Additions, Deductions including Child Deduction and U.S. government interest/Social Security)."
+
+[[source]]
+id = "nc-dor.d400-scha.2025"
+title = "2025 North Carolina Itemized Deductions (D-400 Schedule A)"
+publisher = "NC-DOR"
+url = "https://www.ncdor.gov/2025-d-400-schedule-web-fill-version/open"
+format = "pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "f8b7869a40f8f3ca717bf57ba830e708fa58a8ed1972ae6e11fdfd8b3cd9929f"
+notes = "Official TY2025 Form D-400 Schedule A (N.C. Itemized Deductions)."
+
+[[source]]
+id = "nc-dor.d400-schpn.2025"
+title = "2025 North Carolina Part-Year Resident and Nonresident Schedule (D-400 Schedule PN)"
+publisher = "NC-DOR"
+url = "https://www.ncdor.gov/2025-d-400-schedule-pn-web-fill-version/open"
+format = "pdf"
+revision = "2025"
+retrieved = "2026-11-28"
+sha256 = "4863fc22c1d24ca62c790ea9a32d4bd701a10b8ca6eef712cf473796f93ddc65"
+notes = "Official TY2025 Form D-400 Schedule PN for part-year resident and nonresident allocation and taxable percentage."
+
+[[source]]
+id = "nc-dor.d400tc.2025"
+title = "2025 North Carolina Individual Income Tax Credits (Form D-400TC)"
+publisher = "NC-DOR"
+url = "https://www.ncdor.gov/2025-d-400tc-web-fill-version/open"
+format = "pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "ad5e5572836392707b47afc0d279ef1826f2fe63f60643b48b1c9305df4d10aa"
+notes = "Official TY2025 Form D-400TC (Individual Income Tax Credits, including credit for income tax paid to another state)."
+
+[[source]]
+id = "nc-leg.gs105-153-7.2025"
+title = "North Carolina General Statutes § 105-153.7 — Individual income tax imposed"
+publisher = "NC-Legislature"
+url = "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_105/GS_105-153.7.html"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "32b3852efdedb19b585193c53e5f3c4fe5941301ca9d49f3c75977437d52ecfe"
+notes = "Statutory flat rate schedule (4.25% for taxable years beginning in 2025)."
+
+[[source]]
+id = "nc-leg.gs105-153-5.2025"
+title = "North Carolina General Statutes § 105-153.5 — Modifications to adjusted gross income"
+publisher = "NC-Legislature"
+url = "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_105/GS_105-153.5.html"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "f1a24c9f7aa3af6225491b88f08e75d10a471c74642bee63d2966f79ffbbf44f"
+notes = "Statutory NC standard deduction, child deduction, itemized deductions, and additions/deductions from federal AGI."

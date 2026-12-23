@@ -1,0 +1,47 @@
+[meta]
+id = "fed-2026-f2210-regular"
+tax_year = 2026
+jurisdictions = ["us"]
+provenance = "synthetic"
+source = "research/specs/2026/us/phase3-forms.md Example 3; irs.dft.f2210.2026; irs.rr-26-15.2026; irs.rr-26-25.2026"
+notes = "Single filer with $0 withholding, $20,000 2026 tax, $16,000 2025 safe harbor ($4,000/quarter), and 4 late/underpaid estimated tax payments computed under Regular Method (6%/7%/7%/8%): $207.28 -> $207 -> Form 1040 line 38."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1985-03-20"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.prior.agi_2025" = "140000.00"
+"us.prior.tax_2025" = "16000.00"
+"us.prior.return_filed_12_months" = true
+"us.estimated_payments_made" = "13000.00"
+"us.estimated_payment.0.date" = "2026-04-30"
+"us.estimated_payment.0.amount" = "2000.00"
+"us.estimated_payment.1.date" = "2026-06-15"
+"us.estimated_payment.1.amount" = "3000.00"
+"us.estimated_payment.2.date" = "2026-09-15"
+"us.estimated_payment.2.amount" = "4000.00"
+"us.estimated_payment.3.date" = "2027-01-15"
+"us.estimated_payment.3.amount" = "4000.00"
+"us.f2210.compute_regular_penalty" = true
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "130275.00", "2" = "0.00" }
+
+[expected]
+"us.f1040.l15" = "114175"
+"us.f1040.l16" = "20000"
+"us.f2210.l4" = "20000"
+"us.f2210.l5" = "18000"
+"us.f2210.l6" = "0"
+"us.f2210.l8" = "16000"
+"us.f2210.l9" = "16000"
+"us.f2210.l17.a" = "4000"
+"us.f2210.l17.b" = "3000"
+"us.f2210.l17.c" = "3000"
+"us.f2210.l17.d" = "3000"
+"us.f2210.ws.b.l14" = "207.28"
+"us.f2210.l19" = "207"
+"us.f1040.l38" = "207"

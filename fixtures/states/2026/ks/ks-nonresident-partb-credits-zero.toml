@@ -1,0 +1,67 @@
+[meta]
+id = "ks-nonresident-partb-credits-zero"
+tax_year = 2026
+jurisdictions = ["us", "ks"]
+provenance = "synthetic"
+source = "ksleg.ksa79_32_110.2026 (b); ksleg.ksa79_32_205.2026; ksdor.ip25.2025 pp.8, 13-14; research/specs/2026/ks/phase2.md"
+notes = "Nonresident MFJ + 2 qualifying children with $16,000 KS W-2 + $16,275 MO W-2 ($32,275 KAGI) and $7,081 federal EITC. Verifies Schedule S Part B allocation (B21=$16,000, B23=0.495740, Line 8=$56, Line 10=$28) AND resident-only zeroing of Line 14 CDCTC and Lines 17/22 KS EITC."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1988-03-14"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.dob" = "1989-09-20"
+"us.spouse.ssn_valid_for_employment" = true
+"us.person.0.relationship" = "son"
+"us.person.0.dob" = "2016-05-01"
+"us.person.0.citizenship" = "us_citizen"
+"us.person.0.ssn_valid_for_employment" = true
+"us.person.0.has_valid_tin" = true
+"us.person.0.months_lived_with_taxpayer" = 12
+"us.person.0.gross_income" = "0.00"
+"us.person.0.taxpayer_provided_over_half_support" = true
+"us.person.1.relationship" = "daughter"
+"us.person.1.dob" = "2019-08-15"
+"us.person.1.citizenship" = "us_citizen"
+"us.person.1.ssn_valid_for_employment" = true
+"us.person.1.has_valid_tin" = true
+"us.person.1.months_lived_with_taxpayer" = 12
+"us.person.1.gross_income" = "0.00"
+"us.person.1.taxpayer_provided_over_half_support" = true
+"ks.residency" = "nonresident"
+"ks.estimated_payments" = "0.00"
+"ks.other_state_credit_claimed" = false
+"ks.local_tax_applicable" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "16000.00", "15" = "KS", "16" = "16000.00", "17" = "100.00" }
+
+[[documents]]
+kind = "w2"
+owner = "spouse"
+boxes = { "1" = "16275.00", "15" = "MO", "16" = "16275.00", "17" = "400.00" }
+
+[expected]
+"us.f1040.l27a" = "7081"
+"ks.k40.l3" = "32275"
+"ks.k40.l4" = "8240"
+"ks.k40.l5" = "22960"
+"ks.k40.l7" = "1075"
+"ks.k40.l8" = "56"
+"ks.schs.b12" = "16000"
+"ks.schs.b21" = "16000"
+"ks.k40.l10" = "28"
+"ks.k40.l12" = "28"
+"ks.k40.l14" = "0"
+"ks.k40.l17" = "0"
+"ks.k40.l22" = "0"
+"ks.k40.l18" = "28"
+"ks.k40.l19" = "100"
+"ks.k40.l33" = "72"
+"ks.k40.l43" = "72"
+"ks.summary.agi" = "32275"
+"ks.summary.total_tax" = "28"
+"ks.summary.refund_or_owed" = "72"

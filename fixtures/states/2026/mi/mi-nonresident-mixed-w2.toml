@@ -1,0 +1,44 @@
+[meta]
+id = "mi-nonresident-mixed-w2"
+tax_year = 2026
+jurisdictions = ["us", "mi"]
+provenance = "synthetic"
+source = "mi-treasury.schedule-nr.2025 lines 5-19; mi-treasury.f446.2026; research/specs/2026/mi/phase2.md"
+notes = "Phase 2 Worked Example 2: Single MI nonresident (TX domicile) with $60,000 TX W-2 and $40,000 MI W-2 ($1,500 MI withheld). Schedule NR ratio 40% (0.40) -> prorated exemption $2,360 -> taxable $37,640 * 4.25% = $1,600; owed $100."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1990-04-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"mi.residency" = "nonresident"
+"mi.nr.domicile_state" = "TX"
+"mi.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "15" = "TX", "16" = "60000.00", "17" = "0.00" }
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "40000.00", "15" = "MI", "16" = "40000.00", "17" = "1500.00" }
+
+[expected]
+"us.f1040.l11b" = "100000"
+"mi.mi1040.l9f" = "5900"
+"mi.schnr.l14_a" = "100000"
+"mi.schnr.l14_b" = "40000"
+"mi.schnr.l14_c" = "60000"
+"mi.sch1.l13" = "60000"
+"mi.mi1040.l14" = "40000"
+"mi.schnr.l19" = "2360"
+"mi.mi1040.l15" = "2360"
+"mi.mi1040.l16" = "37640"
+"mi.mi1040.l17" = "1600"
+"mi.mi1040.l31" = "1500"
+"mi.summary.agi" = "100000"
+"mi.summary.total_tax" = "1600"
+"mi.summary.refund_or_owed" = "-100"

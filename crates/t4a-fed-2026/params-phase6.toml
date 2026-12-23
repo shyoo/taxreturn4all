@@ -1,0 +1,24 @@
+# Federal Phase-6 Parameters — Tax Year 2026
+# Every constant cites primary IRS / statutory sources registered in research/sources/*.toml.
+
+[f8839]
+source = "irs.rp-25-32.2025 §§ 4.04(1)-(3), 4.18, pp. 13-14, 19-20; congress.pl119-21.2025 §§ 70402-70403, pp. 143-144; congress.usc26.2026 §§ 23, 137; irs.dft.f8839.2026; irs.dft.i8839.2026"
+max_credit_per_child = "17670"
+max_exclusion_per_child = "17670"
+refundable_cap_per_child = "5120"
+magi_phaseout_start = "265080"
+magi_phaseout_span = "40000"
+
+[f461]
+source = "irs.rp-25-32.2025 § 4.31, p. 23; congress.pl119-21.2025 § 70601, pp. 213-214; congress.usc26.2026 § 461(l); irs.dft.f461.2026; irs.dft.i461.2026"
+ebl_threshold_mfj = "512000"
+ebl_threshold_other = "256000"
+single_line_trigger = "128000"
+
+[f8814]
+source = "irs.rp-25-32.2025 § 4.02, p. 12; congress.usc26.2026 § 1(g)(7); irs.dft.f8814.2026; irs.dft.i8814.2026"
+unearned_threshold = "1350"
+base_amount = "2700"
+max_tax_per_child = "135"
+gross_income_ceiling = "13500"
+child_rate = "0.10"

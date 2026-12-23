@@ -1,0 +1,48 @@
+[meta]
+id = "mn-nonresident-mixed-w2"
+tax_year = 2026
+jurisdictions = ["us", "mn"]
+provenance = "synthetic"
+source = "mn-dor.m1nr.2026 pp.1-4; mn-dor.m1.2026 Lines 13, 13a, 13b; research/specs/2026/mn/phase2.md"
+notes = "Phase 2 Worked Example 2: Single MN nonresident (TX domicile) with $60,000 TX W-2 and $40,000 MN W-2 ($1,500 MN withheld). Full-year taxable = $84,700 -> tax table midpoint $84,750 = $5,280; Schedule M1NR ratio = 40,000 / 100,000 = 0.40000 -> apportioned tax = $2,112; owed = $612."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1990-04-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"mn.residency" = "nonresident"
+"mn.nr.domicile_state" = "TX"
+"mn.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "15" = "TX", "16" = "60000.00", "17" = "0.00" }
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "40000.00", "15" = "MN", "16" = "40000.00", "17" = "1500.00" }
+
+[expected]
+"us.f1040.l11a" = "100000"
+"mn.m1.l1" = "100000"
+"mn.m1.l4" = "15300"
+"mn.m1.l9" = "84700"
+"mn.m1.l12" = "5280"
+"mn.m1nr.l15_a" = "100000"
+"mn.m1nr.l15_b" = "40000"
+"mn.m1nr.l28" = "40000"
+"mn.m1nr.l29" = "100000"
+"mn.m1nr.l31" = "5280"
+"mn.m1nr.l32" = "2112"
+"mn.m1.l13a" = "40000"
+"mn.m1.l13b" = "100000"
+"mn.m1.l13" = "2112"
+"mn.m1.l20" = "1500"
+"mn.m1.l26" = "612"
+"mn.summary.agi" = "100000"
+"mn.summary.total_tax" = "2112"
+"mn.summary.refund_or_owed" = "-612"

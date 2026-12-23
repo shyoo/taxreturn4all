@@ -1,0 +1,98 @@
+[meta]
+id = "ats-2025-s13"
+tax_year = 2025
+jurisdictions = ["us"]
+provenance = "irs-ats"
+source = "irs.ats-ty2025-1040.s13"
+notes = """
+Source page numbers below are PDF pages, counting the cover. Blank money boxes
+are zero for the supported portion only; they do not waive a missing attachment.
+No identity fields are transcribed. Missing required forms and the specific engine
+boundaries in expected_unsupported must remain Unsupported, never Error. Lines
+depending on those boundaries are deliberately not asserted as computed zero.
+ATS s13 pp.2-6,9: wages31620, withholding609 (NOT the W-2 box4 SS tax1960).
+Final irs.i1040gi.2025 pp.6,35: MFJ standard31500, taxable31620-31500=120;
+Tax Table p.68 [100,125) MFJ=11, not 12 from multiplying income by 10%.
+Final irs.f6251.2025 lines 1-11: 1a31500,1b120,2a31500,AMTI31620;
+exemption137000, taxable AMTI0, tentative minimum tax0, regular tax11, AMT0.
+ATS Form 8911 p.7 / its Sch A p.8: cost1000; potential credit300, NOT1000;
+draft regular tax162 limits allowed credit162. Under the final tax calculation,
+the same limitation could allow only11, reducing net regular tax to0 and leaving
+refund609. That attachment calculation/output is not implemented, so do not
+feed a guessed credit into the engine or assert its provisional net tax11.
+Printed dropped/replaced: 1040 12e/14 30000->31500; 15 1620->120;
+16/18 162->11; 6251 1a/2a 30000->31500,1b1620->120,10 162->11.
+1040 22/24=0 and34=609 are omitted from engine expectations because Form8911
+is unsupported (they remain the conditional source result in this note).
+Form8911 5/7/9/10=162 are draft-dependent and not usable final expectations;
+its potential300 and source cost1000 are retained as raw inputs. All unchanged
+printed 1040 income/withholding and supported AMT lines are retained.
+EIC=0: no qualifying children and AGI31620 exceeds MFJ26214 (final
+i1040gi p.40 Step1). No dependent/education/adoption claim gives
+lines19/28/29/30=0.
+"""
+required_forms = ["us.f8911"]
+expected_unsupported = ["us.f8911"]
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.f8911.input.property_cost" = "1000"
+"us.f8911.input.construction_began" = "2025-03-01"
+"us.f8911.input.personal_use_cost" = "1000"
+"us.f8911.input.credit_before_tax_limit" = "300"
+"us.f8911.input.qualifying_property" = true
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "31620.00", "2" = "609.00", "3" = "31620.00", "4" = "1960.00", "5" = "31620.00", "6" = "458.00" }
+
+[expected]
+"us.f1040.l1a" = "31620"
+"us.f1040.l1z" = "31620"
+"us.f1040.l2a" = "0"
+"us.f1040.l2b" = "0"
+"us.f1040.l3a" = "0"
+"us.f1040.l3b" = "0"
+"us.f1040.l4a" = "0"
+"us.f1040.l4b" = "0"
+"us.f1040.l5a" = "0"
+"us.f1040.l5b" = "0"
+"us.f1040.l6a" = "0"
+"us.f1040.l6b" = "0"
+"us.f1040.l7a" = "0"
+"us.f1040.l8" = "0"
+"us.f1040.l9" = "31620"
+"us.f1040.l10" = "0"
+"us.f1040.l11a" = "31620"
+"us.f1040.l11b" = "31620"
+"us.f1040.l12e" = "31500"
+"us.f1040.l13a" = "0"
+"us.f1040.l13b" = "0"
+"us.f1040.l14" = "31500"
+"us.f1040.l15" = "120"
+"us.f1040.l16" = "11"
+"us.f1040.l17" = "0"
+"us.f1040.l18" = "11"
+"us.f1040.l19" = "0"
+"us.f1040.l25a" = "609"
+"us.f1040.l25b" = "0"
+"us.f1040.l25c" = "0"
+"us.f1040.l25d" = "609"
+"us.f1040.l26" = "0"
+"us.f1040.l27a" = "0"
+"us.f1040.l28" = "0"
+"us.f1040.l29" = "0"
+"us.f1040.l30" = "0"
+"us.f6251.l1a" = "31500"
+"us.f6251.l1b" = "120"
+"us.f6251.l2a" = "31500"
+"us.f6251.l4" = "31620"
+"us.f6251.l5" = "137000"
+"us.f6251.l6" = "0"
+"us.f6251.l7" = "0"
+"us.f6251.l8" = "0"
+"us.f6251.l9" = "0"
+"us.f6251.l10" = "11"
+"us.f6251.l11" = "0"

@@ -1,0 +1,46 @@
+[meta]
+id = "wi-senior-act15-retirement"
+tax_year = 2025
+jurisdictions = ["us", "wi"]
+provenance = "synthetic"
+source = "2025 Wis. Act 15 §220 (Wis. Stat. §71.05(6)(b)54m); Schedule SB Instructions (2025) pp.2, 7; Form 1 Instructions (2025) pp.15–16, 35, 38"
+notes = "Single Wisconsin senior (age 67, born 1958-04-10) with $24,000 Social Security benefits and $42,000 qualified pension distribution ($500 WI withholding). Federal taxable SS = $20,400; federal AGI = $62,400. Schedule SB subtracts 100% taxable SS ($20,400, line 4) and the new 2025 Wis. Act 15 age 67+ retirement income subtraction ($24,000, line 16) -> WI income = $18,000. Standard deduction = $13,560; exemptions = $700 personal + $250 age 65+ = $950 -> WI taxable income = $3,490. Tax Table [3,400, 3,500) Single = $121. Claiming Schedule SB line 16 bars credits on Form 1 lines 13–20 and 30–35 (Wis. Stat. §71.05(6)(b)54m.d). Refund = $500 - $121 = $379."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1958-04-10"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"wi.residency" = "full_year_resident"
+"wi.estimated_payments" = "0.00"
+"wi.other_state_credit_claimed" = false
+"wi.claim_act15_retirement_subtraction" = true
+
+[[documents]]
+kind = "ssa-1099"
+owner = "taxpayer"
+boxes = { "5" = "24000.00" }
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "42000.00", "2a" = "42000.00", "7" = "7", "7.ira_sep_simple" = "false", "14" = "500.00", "15" = "WI" }
+
+[expected]
+"us.f1040.l6b" = "20400"
+"us.f1040.l11a" = "62400"
+"wi.form1.l1" = "62400"
+"wi.schsb.l4" = "20400"
+"wi.schsb.l16" = "24000"
+"wi.form1.l6" = "44400"
+"wi.form1.l7" = "18000"
+"wi.form1.l8" = "13560"
+"wi.form1.l10c" = "950"
+"wi.form1.l11" = "3490"
+"wi.form1.l12" = "121"
+"wi.form1.l22" = "121"
+"wi.form1.l40" = "379"
+"wi.summary.agi" = "18000"
+"wi.summary.total_tax" = "121"
+"wi.summary.refund_or_owed" = "379"

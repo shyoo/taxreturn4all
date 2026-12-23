@@ -1,0 +1,32 @@
+[meta]
+id = "la-nonresident-zero-source"
+tax_year = 2026
+jurisdictions = ["us", "la"]
+provenance = "synthetic"
+source = "LA Form IT-540B (2025) baseline; RIB 26-019 (2026); La. R.S. 47:32; research/specs/2026/la/phase2.md"
+notes = "Phase 2 Worked Example 1: Single LA nonresident with $100,000 TX W-2 and zero Louisiana-source income (IT-540B L8 = $0, L9 = 0.0000, total tax = $0)."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1990-01-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"la.residency" = "nonresident"
+"la.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "100000.00", "15" = "TX", "16" = "100000.00", "17" = "0.00" }
+
+[expected]
+"la.it540b.l7" = "100000"
+"la.it540b.l8" = "0"
+"la.it540.l7" = "0"
+"la.it540.l8" = "12838"
+"la.it540.l10" = "0"
+"la.it540.l11" = "0"
+"la.summary.agi" = "0"
+"la.summary.total_tax" = "0"
+"la.summary.refund_or_owed" = "0"

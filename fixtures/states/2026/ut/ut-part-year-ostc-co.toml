@@ -1,0 +1,51 @@
+[meta]
+id = "ut-part-year-ostc-co"
+tax_year = 2026
+jurisdictions = ["us", "ut"]
+provenance = "synthetic"
+source = "ut-stc.tc40.2026; ut-stc.tc40inst.2026; ut-leg.sb60.2026; research/specs/2026/ut/phase2.md"
+notes = "Phase 2 Worked Example 3: Single Utah part-year resident with $25,000 UT W-2, $15,000 CO W-2, and $60,000 AZ W-2 ($40,000 UT-resident-period wages incl. $15,000 also taxed by CO, $700 CO tax paid). TC-40_B L39 = 0.4000 -> L41 = $1,780; TC-40_S L3 = 0.1500, L4 = $1,780 -> L5 / L7 / L23 = $267; L24 = $1,513."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1990-02-11"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ut.residency" = "part_year_resident"
+"ut.tc40b.ut_wages" = "40000.00"
+"ut.other_state_credit_claimed" = true
+"ut.ostc.other_state" = "CO"
+"ut.ostc.qualifying_income" = "15000.00"
+"ut.ostc.tax_paid" = "700.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "25000.00", "15" = "UT", "16" = "25000.00", "17" = "1000.00" }
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "15000.00", "15" = "CO", "16" = "15000.00", "17" = "700.00" }
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "15" = "AZ", "16" = "60000.00", "17" = "1500.00" }
+
+[expected]
+"ut.tc40b.l38a" = "40000"
+"ut.tc40b.l38b" = "100000"
+"ut.tc40b.l41" = "1780"
+"ut.tc40.l22" = "1780"
+"ut.tc40s.l1" = "15000"
+"ut.tc40s.l2" = "100000"
+"ut.tc40s.l4" = "1780"
+"ut.tc40s.l5" = "267"
+"ut.tc40s.l7" = "267"
+"ut.tc40.l23" = "267"
+"ut.tc40.l24" = "1513"
+"ut.summary.agi" = "100000"
+"ut.summary.total_tax" = "1513"
+"ut.summary.refund_or_owed" = "-513"

@@ -1,0 +1,52 @@
+[meta]
+id = "or-investor-cg-treasury"
+tax_year = 2025
+jurisdictions = ["us", "or"]
+provenance = "synthetic"
+source = "Form OR-40 Instructions (2025) pp.14–18, 32 (Chart S); Pub OR-17 (2025) p.77 (Code 315); Schedule OR-ASC (2025)"
+notes = "Single Oregon resident with $80,000 W-2 wages ($6,000 OR withholding), $20,000 long-term capital gain, and $5,000 U.S. Treasury interest (1099-INT box 3). Federal AGI = $105,000; federal TI = $89,250; QDCGT tax = $13,155 (capped at $8,500 on OR line 10). Schedule OR-ASC code 315 subtracts $5,000 U.S. Treasury interest (line 13). OR line 15 = $105,000 - $8,500 - $5,000 = $91,500; less $2,835 standard deduction = $88,665 TI. Chart S: $4,065 + 8.75% * ($88,665 - $50,000) = $7,448.1875 -> $7,448. Because federal AGI ($105,000) exceeds $100,000, OR exemption credit on line 25 is $0. Amount owed = $7,448 - $6,000 = $1,448."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1982-11-03"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.capital_sales.0.proceeds" = "50000.00"
+"us.capital_sales.0.basis" = "30000.00"
+"us.capital_sales.0.term" = "long"
+"us.capital_sales.0.records_complete" = true
+"us.capital_sales.0.wash_sale_reviewed" = true
+"or.residency" = "full_year_resident"
+"or.estimated_payments" = "0.00"
+"or.other_state_credit_claimed" = false
+"or.local_tax_applicable" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "80000.00", "15" = "OR", "16" = "80000.00", "17" = "6000.00" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "0.00", "3" = "5000.00" }
+
+[expected]
+"us.schd.l15" = "20000"
+"us.f1040.l11a" = "105000"
+"us.f1040.l22" = "13155"
+"or.or40.l7" = "105000"
+"or.or40.l10" = "8500"
+"or.schorasc.b.315" = "5000"
+"or.or40.l13" = "5000"
+"or.or40.l15" = "91500"
+"or.or40.l17" = "2835"
+"or.or40.l19" = "88665"
+"or.or40.l20" = "7448"
+"or.or40.l25" = "0"
+"or.or40.l31" = "7448"
+"or.or40.l42" = "1448"
+"or.summary.agi" = "105000"
+"or.summary.total_tax" = "7448"
+"or.summary.refund_or_owed" = "-1448"

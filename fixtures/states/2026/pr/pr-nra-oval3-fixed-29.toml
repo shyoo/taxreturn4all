@@ -1,0 +1,36 @@
+[meta]
+id = "pr-nra-oval3-fixed-29"
+tax_year = 2026
+jurisdictions = ["us", "pr"]
+provenance = "synthetic"
+source = "research/specs/2026/pr/phase2.md; pr-hacienda.convocatoria_efile.2026; pr-hacienda.f482_en.2025 pp. 1-4; pr-hacienda.i482_en.2025 pp. 4, 13, 19-20, 28, 46; PR IRC § 1091.01"
+notes = "Nonresident alien not engaged in PR trade or business (Heading Q.A = No, Q.B = nonresident, Oval 3 fixed 29%). Disallowed Schedule A ($0 even with $10,000 Part I input) and all exemptions ($0). $50,000 PR-source compensation ($14,500 PR withholding) -> NTI $50,000, Oval 3 29% tax $14,500, no 92%/95% reduction, balance due $0."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1987-08-19"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"pr.residency" = "nonresident"
+"pr.is_us_citizen" = false
+"pr.nr.engaged_in_pr_trade_or_business" = false
+"pr.f482.sch_a_part1_total" = "10000.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "50000.00", "15" = "PR", "16" = "50000.00", "17" = "14500.00" }
+
+[expected]
+"pr.f482.l5" = "50000"
+"pr.f482.l6" = "0"
+"pr.f482.l7" = "0"
+"pr.f482.l13" = "50000"
+"pr.f482.l14" = "14500"
+"pr.f482.l17" = "14500"
+"pr.f482.l26" = "14500"
+"pr.f482.l28" = "0"
+"pr.summary.agi" = "50000"
+"pr.summary.total_tax" = "14500"
+"pr.summary.refund_or_owed" = "0"

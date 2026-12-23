@@ -1,0 +1,32 @@
+[meta]
+id = "pa-nonresident-reciprocity-nj"
+tax_year = 2026
+jurisdictions = ["us", "pa"]
+provenance = "synthetic"
+source = "pa-dor.pa40in.2025; research/specs/2026/pa/phase2.md"
+notes = "Single NJ-domiciled nonresident working in PA with $60,000 PA W-2 and $1,842 PA withholding. Under the PA-NJ interstate wage reciprocity agreement, PA compensation (Line 1c) and PA tax (Line 12) are $0, yielding a full $1,842 refund."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1990-02-14"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"pa.residency" = "nonresident"
+"pa.nr.domicile_state" = "NJ"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "15" = "PA", "16" = "60000.00", "17" = "1842.00" }
+
+[expected]
+"us.f1040.l11a" = "60000"
+"pa.pa40.l1c" = "0"
+"pa.pa40.l9" = "0"
+"pa.pa40.l12" = "0"
+"pa.pa40.l13" = "1842"
+"pa.pa40.l30" = "1842"
+"pa.summary.agi" = "0"
+"pa.summary.total_tax" = "0"
+"pa.summary.refund_or_owed" = "1842"

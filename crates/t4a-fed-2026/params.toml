@@ -1,0 +1,447 @@
+# Federal Form 1040 Core Parameters — Tax Year 2026
+# Every constant cites primary IRS / statutory sources registered in research/sources/*.toml.
+
+[meta]
+tax_year = 2026
+jurisdiction = "us"
+
+[standard_deduction]
+source = "irs.rp-25-32.2025 § 4.14, p. 18; irs.p505.2026, Worksheet 2-4, p. 35; congress.pl119-21.2025 § 70102, pp. 88-89"
+single = "16100"
+mfj = "32200"
+mfs = "16100"
+hoh = "24150"
+qss = "32200"
+additional_unmarried = "2050"
+additional_married = "1650"
+dependent_min = "1350"
+dependent_earned_add = "450"
+senior_born_before = "1962-01-02"
+
+[tax_brackets]
+source = "irs.rp-25-32.2025 § 4.01, Tables 1-4, pp. 10-12; irs.f1040es.2026, p. 10; irs.p505.2026, p. 31; congress.pl119-21.2025 § 70101, p. 88"
+
+[[tax_brackets.single]]
+over = "0"
+rate = "0.10"
+
+[[tax_brackets.single]]
+over = "12400"
+rate = "0.12"
+
+[[tax_brackets.single]]
+over = "50400"
+rate = "0.22"
+
+[[tax_brackets.single]]
+over = "105700"
+rate = "0.24"
+
+[[tax_brackets.single]]
+over = "201775"
+rate = "0.32"
+
+[[tax_brackets.single]]
+over = "256225"
+rate = "0.35"
+
+[[tax_brackets.single]]
+over = "640600"
+rate = "0.37"
+
+[[tax_brackets.mfj]]
+over = "0"
+rate = "0.10"
+
+[[tax_brackets.mfj]]
+over = "24800"
+rate = "0.12"
+
+[[tax_brackets.mfj]]
+over = "100800"
+rate = "0.22"
+
+[[tax_brackets.mfj]]
+over = "211400"
+rate = "0.24"
+
+[[tax_brackets.mfj]]
+over = "403550"
+rate = "0.32"
+
+[[tax_brackets.mfj]]
+over = "512450"
+rate = "0.35"
+
+[[tax_brackets.mfj]]
+over = "768700"
+rate = "0.37"
+
+[[tax_brackets.mfs]]
+over = "0"
+rate = "0.10"
+
+[[tax_brackets.mfs]]
+over = "12400"
+rate = "0.12"
+
+[[tax_brackets.mfs]]
+over = "50400"
+rate = "0.22"
+
+[[tax_brackets.mfs]]
+over = "105700"
+rate = "0.24"
+
+[[tax_brackets.mfs]]
+over = "201775"
+rate = "0.32"
+
+[[tax_brackets.mfs]]
+over = "256225"
+rate = "0.35"
+
+[[tax_brackets.mfs]]
+over = "384350"
+rate = "0.37"
+
+[[tax_brackets.hoh]]
+over = "0"
+rate = "0.10"
+
+[[tax_brackets.hoh]]
+over = "17700"
+rate = "0.12"
+
+[[tax_brackets.hoh]]
+over = "67450"
+rate = "0.22"
+
+[[tax_brackets.hoh]]
+over = "105700"
+rate = "0.24"
+
+[[tax_brackets.hoh]]
+over = "201750"
+rate = "0.32"
+
+[[tax_brackets.hoh]]
+over = "256200"
+rate = "0.35"
+
+[[tax_brackets.hoh]]
+over = "640600"
+rate = "0.37"
+
+[[tax_brackets.qss]]
+over = "0"
+rate = "0.10"
+
+[[tax_brackets.qss]]
+over = "24800"
+rate = "0.12"
+
+[[tax_brackets.qss]]
+over = "100800"
+rate = "0.22"
+
+[[tax_brackets.qss]]
+over = "211400"
+rate = "0.24"
+
+[[tax_brackets.qss]]
+over = "403550"
+rate = "0.32"
+
+[[tax_brackets.qss]]
+over = "512450"
+rate = "0.35"
+
+[[tax_brackets.qss]]
+over = "768700"
+rate = "0.37"
+
+[tax_table]
+source = "irs.rp-25-32.2025 § 4.01, pp. 10-12; irs.f1040es.2026, p. 10; irs.p505.2026, p. 31"
+use_table_below = "100000"
+
+[capital_gains]
+source = "irs.rp-25-32.2025 § 4.03, p. 13; irs.p505.2026, Worksheet 2-7, pp. 38-39"
+
+[capital_gains.zero_ceiling]
+single = "49450"
+mfj = "98900"
+mfs = "49450"
+hoh = "66200"
+qss = "98900"
+
+[capital_gains.fifteen_ceiling]
+single = "545500"
+mfj = "613700"
+mfs = "306850"
+hoh = "579600"
+qss = "613700"
+
+[capital_gains.rates]
+zero = "0.00"
+fifteen = "0.15"
+twenty = "0.20"
+unrecaptured_1250_max = "0.25"
+collectibles_28_max = "0.28"
+
+[charity_non_itemizer]
+source = "congress.pl119-21.2025 §§ 70424, 70425(a)(3), pp. 165-166; congress.usc26.2026 §§ 63(b)(4), 170(p), 170(b)(1)(G)(i), 170(b)(1)(I); irs.f1040es.2026, pp. 3, 12"
+cap_single = "1000"
+cap_mfj = "2000"
+cap_mfs = "1000"
+cap_hoh = "1000"
+cap_qss = "1000"
+agi_limit_rate = "0.60"
+
+[child_tax_credit]
+source = "irs.rp-25-32.2025 § 4.05, p. 14; congress.pl119-21.2025 § 70104, pp. 90-91; congress.usc26.2026 § 24(c)(1); irs.f1040s8.2025; irs.i1040s8.2025"
+amount_per_child = "2200"
+other_dependent_amount = "500"
+actc_max_per_child = "1700"
+actc_earned_income_floor = "2500"
+actc_earned_income_rate = "0.15"
+phaseout_threshold_mfj = "400000"
+phaseout_threshold_other = "200000"
+phaseout_step = "1000"
+phaseout_reduction = "50"
+qualifying_child_under_age = 17
+qualifying_child_min_dob = "2010-01-01"
+
+[dependents]
+source = "irs.rp-25-32.2025 § 4.23, p. 20; irs.p501.2025, Table 5, pp. 11-21"
+qualifying_relative_gross_income_limit = "5300"
+child_age_limit = 19
+student_age_limit = 24
+
+[eitc]
+source = "irs.rp-25-32.2025 § 4.06(1)-(2), pp. 14-15; congress.usc26.2026 § 32; irs.p596.2025, p. 17"
+investment_income_limit = "12200"
+no_child_min_age = 25
+no_child_max_age = 65
+no_child_min_dob = "1962-01-01"
+no_child_max_dob = "2002-01-01"
+
+[eitc.credit_rate]
+children_0 = "0.0765"
+children_1 = "0.34"
+children_2 = "0.40"
+children_3 = "0.45"
+
+[eitc.earned_income_amount]
+children_0 = "8680"
+children_1 = "13020"
+children_2 = "18290"
+children_3 = "18290"
+
+[eitc.max_credit]
+children_0 = "664"
+children_1 = "4427"
+children_2 = "7316"
+children_3 = "8231"
+
+[eitc.phaseout_rate]
+children_0 = "0.0765"
+children_1 = "0.1598"
+children_2 = "0.2106"
+children_3 = "0.2106"
+
+[eitc.phaseout_start_other]
+children_0 = "10860"
+children_1 = "23890"
+children_2 = "23890"
+children_3 = "23890"
+
+[eitc.phaseout_start_mfj]
+children_0 = "18140"
+children_1 = "31160"
+children_2 = "31160"
+children_3 = "31160"
+
+[eitc.phaseout_complete_other]
+children_0 = "19540"
+children_1 = "51593"
+children_2 = "58629"
+children_3 = "62974"
+
+[eitc.phaseout_complete_mfj]
+children_0 = "26820"
+children_1 = "58863"
+children_2 = "65899"
+children_3 = "70244"
+
+[hsa]
+source = "irs.rp-25-19.2025 §§ 2.01-2.02, pp. 1-2; congress.usc26.2026 § 223(b)(3); irs.p969.2025, pp. 4-9"
+self_only = "4400"
+family = "8750"
+catch_up_55_plus = "1000"
+catch_up_age = 55
+catch_up_born_before = "1972-01-02"
+hdhp_min_deductible_self_only = "1700"
+hdhp_min_deductible_family = "3400"
+hdhp_max_oop_self_only = "8500"
+hdhp_max_oop_family = "17000"
+excepted_hra = "2200"
+nonqualified_penalty_rate = "0.20"
+
+[ira]
+source = "irs.n-25-67.2025, pp. 1, 4-5; congress.usc26.2026 § 219(b)(5)(B); irs.p590a.2025, pp. 11-16"
+limit = "7500"
+catch_up_50_plus = "1100"
+catch_up_age = 50
+catch_up_born_before = "1977-01-02"
+qcd_limit = "111000"
+qcd_split_interest_limit = "55000"
+trad_covered_single = ["81000", "91000"]
+trad_covered_mfj = ["129000", "149000"]
+trad_covered_mfs = ["0", "10000"]
+trad_spouse_covered_mfj = ["242000", "252000"]
+roth_single = ["153000", "168000"]
+roth_mfj = ["242000", "252000"]
+roth_mfs = ["0", "10000"]
+
+[savers_credit]
+source = "irs.n-25-67.2025, pp. 3-4; congress.pl119-21.2025 § 70116, pp. 96-97; irs.f8880.2025, p. 1"
+max_contribution_per_person = "2000"
+eligible_born_on_or_before = "2009-01-01"
+tiers_mfj = [
+    { max_agi = "48500", rate = "0.50" },
+    { max_agi = "52500", rate = "0.20" },
+    { max_agi = "80500", rate = "0.10" },
+]
+tiers_hoh = [
+    { max_agi = "36375", rate = "0.50" },
+    { max_agi = "39375", rate = "0.20" },
+    { max_agi = "60375", rate = "0.10" },
+]
+tiers_other = [
+    { max_agi = "24250", rate = "0.50" },
+    { max_agi = "26250", rate = "0.20" },
+    { max_agi = "40250", rate = "0.10" },
+]
+
+[adjustments]
+source = "irs.rp-25-32.2025 §§ 4.12, 4.29, pp. 17, 23; irs.p970.2025, pp. 30-33"
+educator_expense_max = "350"
+student_loan_interest_max = "2500"
+sli_phaseout_single = ["85000", "100000"]
+sli_phaseout_mfj = ["175000", "205000"]
+
+[se_tax]
+source = "irs.f1040es.2026, pp. 2, 9; irs.p505.2026, pp. 2, 23-24; irs.f1040sse.2025; irs.i1040sse.2025"
+ss_wage_base = "184500"
+net_earnings_factor = "0.9235"
+min_net_earnings = "400"
+ss_rate = "0.124"
+medicare_rate = "0.029"
+deductible_fraction = "0.50"
+max_employee_ss_tax = "11439"
+
+[medicare_niit]
+source = "irs.p505.2026, p. 34; irs.f8959.2025; irs.i8959.2025; irs.f8960.2025; irs.i8960.2025"
+addl_medicare_rate = "0.009"
+addl_medicare_threshold_single = "200000"
+addl_medicare_threshold_mfj = "250000"
+addl_medicare_threshold_mfs = "125000"
+niit_rate = "0.038"
+niit_threshold_single = "200000"
+niit_threshold_mfj = "250000"
+niit_threshold_mfs = "125000"
+
+[amt]
+source = "irs.rp-25-32.2025 §§ 4.10-4.11, pp. 16-17; congress.pl119-21.2025 § 70107, pp. 92-93; congress.usc26.2026 § 55(d)(2),(4); irs.f6251.2025; irs.i6251.2025"
+exemption_single = "90100"
+exemption_mfj = "140200"
+exemption_mfs = "70100"
+exemption_hoh = "90100"
+exemption_qss = "140200"
+phaseout_start_single = "500000"
+phaseout_start_mfj = "1000000"
+phaseout_start_mfs = "500000"
+phaseout_start_hoh = "500000"
+phaseout_start_qss = "1000000"
+phaseout_rate = "0.50"
+mfs_addback_start = "640200"
+mfs_addback_rate = "0.50"
+rate_26 = "0.26"
+rate_28 = "0.28"
+breakpoint_other = "244500"
+breakpoint_mfs = "122250"
+breakpoint_offset_other = "4890"
+breakpoint_offset_mfs = "2445"
+
+[qbi]
+source = "irs.rp-25-32.2025 § 4.26, pp. 21-22; congress.pl119-21.2025 § 70105, pp. 91-92; congress.usc26.2026 § 199A(a),(i); irs.i8995.2025; irs.i8995a.2025"
+threshold_mfj = "403500"
+threshold_mfs = "201775"
+threshold_other = "201750"
+phasein_range_mfj = "150000"
+phasein_range_other = "75000"
+rate = "0.20"
+active_qbi_min_threshold = "1000"
+active_qbi_min_deduction = "400"
+
+[social_security]
+source = "irs.p505.2026, Worksheet 2-2, p. 33; irs.p915.2025, pp. 15-16"
+base_single = "25000"
+base_mfj = "32000"
+base_mfs_lived_together = "0"
+adjusted_base_single = "34000"
+adjusted_base_mfj = "44000"
+adjusted_base_mfs_lived_together = "0"
+tier1_rate = "0.50"
+tier2_rate = "0.85"
+max_taxable_rate = "0.85"
+
+[senior_deduction]
+source = "congress.pl119-21.2025 § 70103, pp. 89-90; irs.f1040s1a.2025, p. 2; irs.p505.2026, p. 3"
+amount = "6000"
+phaseout_single = "75000"
+phaseout_mfj = "150000"
+phaseout_rate = "0.06"
+born_before = "1962-01-02"
+
+[qualified_tips]
+source = "congress.pl119-21.2025 § 70201, pp. 100-104; irs.f1040es.2026, p. 3; irs.p505.2026, p. 2; irs.f1040s1a.2025, p. 1"
+max_deduction = "25000"
+phaseout_single = "150000"
+phaseout_mfj = "300000"
+reduction_per_thousand = "100"
+step = "1000"
+
+[qualified_overtime]
+source = "congress.pl119-21.2025 § 70202, pp. 104-106; irs.f1040es.2026, p. 3; irs.p505.2026, p. 2; irs.f1040s1a.2025, p. 1"
+max_single = "12500"
+max_mfj = "25000"
+phaseout_single = "150000"
+phaseout_mfj = "300000"
+reduction_per_thousand = "100"
+step = "1000"
+
+[car_loan_interest]
+source = "congress.pl119-21.2025 § 70203, pp. 106-109; irs.f1040es.2026, p. 3; irs.p505.2026, p. 3; irs.f1040s1a.2025, p. 2"
+max_deduction = "10000"
+phaseout_single = "100000"
+phaseout_mfj = "200000"
+reduction_per_thousand = "200"
+step = "1000"
+min_lender_reporting = "600"
+originated_after = "2024-12-31"
+
+[ltc]
+source = "irs.rp-25-32.2025 § 4.27, p. 22; irs.i7206.2025"
+age_40_or_less = "500"
+age_41_to_50 = "930"
+age_51_to_60 = "1860"
+age_61_to_70 = "4960"
+age_71_or_older = "6200"
+
+[kiddie_tax]
+source = "irs.rp-25-32.2025 § 4.02, p. 12; irs.p505.2026, p. 23; irs.i8615.2025"
+unearned_threshold = "2700"
+standard_deduction_earned_add = "1350"
+form_8814_upper = "13500"

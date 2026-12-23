@@ -1,0 +1,64 @@
+[meta]
+id = "de-mfj-dependents"
+tax_year = 2025
+jurisdictions = ["us", "de"]
+provenance = "synthetic"
+source = "DE Form PIT-RES (2025) pp.1-3; DE PIT-RES Instructions (2025) pp.8-10; DE Tax Schedule p.3"
+notes = "MFJ full-year DE residents, W-2 wages $80,000 + $40,000 = $120,000, DE withholding $5,500, two child dependents. DE AGI = $120,000; MFJ standard deduction = $6,500 -> taxable income $113,500. Over-$60,000 tax schedule: $2,943.50 + ($113,500 - $60,000) * 6.6% = $6,474.50 -> $6,475. Personal credits = 4 * $110 = $440 -> net tax = $6,035. Balance due = $535."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1987-04-12"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.dob" = "1989-09-20"
+"us.spouse.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.person.0.relationship" = "daughter"
+"us.person.0.dob" = "2015-03-10"
+"us.person.0.citizenship" = "us_citizen"
+"us.person.0.ssn_valid_for_employment" = true
+"us.person.0.has_valid_tin" = true
+"us.person.0.months_lived_with_taxpayer" = 12
+"us.person.0.gross_income" = "0.00"
+"us.person.0.taxpayer_provided_over_half_support" = true
+"us.person.1.relationship" = "son"
+"us.person.1.dob" = "2018-06-20"
+"us.person.1.citizenship" = "us_citizen"
+"us.person.1.ssn_valid_for_employment" = true
+"us.person.1.has_valid_tin" = true
+"us.person.1.months_lived_with_taxpayer" = 12
+"us.person.1.gross_income" = "0.00"
+"us.person.1.taxpayer_provided_over_half_support" = true
+"de.residency" = "full_year_resident"
+"de.combined_separate_elected" = false
+"de.other_state_credit_claimed" = false
+"de.local_tax_applicable" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "80000.00", "2" = "6500.00", "3" = "80000.00", "4" = "4960.00", "5" = "80000.00", "6" = "1160.00", "15" = "DE", "16" = "80000.00", "17" = "3500.00" }
+
+[[documents]]
+kind = "w2"
+owner = "spouse"
+boxes = { "1" = "40000.00", "2" = "3000.00", "3" = "40000.00", "4" = "2480.00", "5" = "40000.00", "6" = "580.00", "15" = "DE", "16" = "40000.00", "17" = "2000.00" }
+
+[expected]
+"us.f1040.l11a" = "120000"
+"us.f1040.l15" = "88500"
+"de.pitres.l1" = "120000"
+"de.pitres.l12" = "120000"
+"de.pitres.l20" = "6500"
+"de.pitres.l22" = "6500"
+"de.pitres.l23" = "113500"
+"de.pitres.l24" = "6475"
+"de.pitres.l26" = "6475"
+"de.pitres.l27a" = "440"
+"de.pitres.l32" = "440"
+"de.pitres.l33" = "6035"
+"de.pitres.l35" = "5500"
+"de.pitres.l40" = "5500"
+"de.pitres.l41" = "535"
+"de.pitres.l46" = "535"

@@ -1,0 +1,78 @@
+# Utah individual income tax sources, tax year 2026.
+
+[[source]]
+id = "ut-stc.tc40.2026"
+title = "2026 Utah TC-40 Individual Income Tax Return and Schedules A, B, S, W (Final 11/24/26)"
+publisher = "UT-STC"
+url = "https://files.tax.utah.gov/tax/forms/drafts/tc-40.pdf"
+format = "pdf"
+revision = "2026 (FINAL 11/24/26)"
+retrieved = "2026-11-26"
+sha256 = "3af5ec980e9cdff43043c13c4ec4ec9b15d07f0f06493fbb7aa59b2659903bab"
+notes = "Official Utah State Tax Commission 2026 TC-40 return packet marked FINAL 11/24/26, showing redesigned line numbering, 4.45% rate (Line 8), $2,167 personal exemption (Line 9), base phase-out $18,696/$28,045/$37,392 (Line 15), and 7-character Schedule A codes."
+
+[[source]]
+id = "ut-stc.tc40inst.2026"
+title = "2026 Utah TC-40 Individual Income Tax Return Instructions (Draft 11/17/26)"
+publisher = "UT-STC"
+url = "https://files.tax.utah.gov/tax/forms/drafts/tc-40inst.pdf"
+format = "pdf"
+revision = "2026 (DRAFT 11/17/26)"
+retrieved = "2026-11-26"
+sha256 = "dfe3e482614b0c49999f3857f650494bd546153ecd57ea539ea915bd1c7c899e"
+notes = "Official UT STC 2026 TC-40 instructions (Draft 11/17/26) documenting Line 19 Qualified Exempt Taxpayer Worksheet (testing TC-40 Line 7 Utah taxable income against $16,100/$24,150/$32,200 + Schedule 1-A line 37), AD007PT, and SU001PT."
+
+[[source]]
+id = "ut-stc.tc150.2026"
+title = "2026 Utah TC-150 Credits, Recaptures and Use Tax Worksheets (Final 11/24/26)"
+publisher = "UT-STC"
+url = "https://files.tax.utah.gov/tax/forms/drafts/tc-150.pdf"
+format = "pdf"
+revision = "2026 (FINAL 11/24/26)"
+retrieved = "2026-11-26"
+sha256 = "4ef471ca14d0ecb6ba64bf290900b60b2d1aaa2d17a28ce90049ff3e52439ce5"
+notes = "Official UT STC 2026 TC-150 worksheets marked FINAL 11/24/26 containing AN001PT (Utah EITC), AN002PT (Child Tax Credit with $30,500/$49,000/$61,000 phase-out thresholds), AN003PT (Retirement Credit), AN004PT (Military Retirement Credit at 4.45%), and AN005PT (Social Security Credit at 4.45%)."
+
+[[source]]
+id = "ut-stc.pub14.2026"
+title = "Utah State Tax Commission Publication 14 — Withholding Tax Guide (2026)"
+publisher = "UT-STC"
+url = "https://files.tax.utah.gov/tax/forms/pubs/pub-14.pdf"
+format = "pdf"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "a7662517232b93b21774666e703123d398916a0a1dd1f1791eccca10f4a8d56f"
+notes = "Official UT STC Publication 14 confirming 4.45% individual income tax rate and indexed Taxpayer Tax Credit thresholds for 2026."
+
+[[source]]
+id = "ut-leg.sb60.2026"
+title = "Utah S.B. 60 (2026 General Session, Enrolled) — Income Tax Rate Amendments"
+publisher = "UT-Legislature"
+url = "https://le.utah.gov/Session/2026/bills/enrolled/SB0060.pdf"
+format = "pdf"
+revision = "2026GS Enrolled"
+retrieved = "2026-11-26"
+sha256 = "fb07140ca79b8f192273a0083bc02ec8b0810105acb9bd3d4a7beb1310fab45a"
+notes = "Enrolled S.B. 60 amending UCA § 59-10-104(2)(b) to lower the Utah individual income tax rate from 4.5% to 4.45% with retrospective operation to Jan. 1, 2026."
+
+[[source]]
+id = "ut-leg.hb290.2026"
+title = "Utah H.B. 290 (2026 General Session, Enrolled) — Child Tax Credit Income Threshold Amendments"
+publisher = "UT-Legislature"
+url = "https://le.utah.gov/Session/2026/bills/enrolled/HB0290.pdf"
+format = "pdf"
+revision = "2026GS Enrolled"
+retrieved = "2026-11-26"
+sha256 = "dcf9e181972edfa176d8a2ef72f5109d15dac5a75dd5c3a0b905efa21d15bb02"
+notes = "Enrolled H.B. 290 amending UCA § 59-10-1047 to raise the Child Tax Credit MAGI phase-out thresholds to $30,500 (MFS), $49,000 (Single/HOH), and $61,000 (MFJ/QSS) for TY2026."
+
+[[source]]
+id = "ut-leg.hb60.2025"
+title = "Utah H.B. 60 (2025 General Session, Enrolled) — Tax Amendments (Exempt Taxpayer Base Effective 2026)"
+publisher = "UT-Legislature"
+url = "https://le.utah.gov/Session/2025/bills/enrolled/HB0060.pdf"
+format = "pdf"
+revision = "2025GS Enrolled (eff. 2026-01-01)"
+retrieved = "2026-11-26"
+sha256 = "7483fd6df9216bf9f73cca925e50aa0ce0ab93e96e0d22daf2446b75e1e02b64"
+notes = "Enrolled H.B. 60 (2025) amending UCA § 59-10-104.1 effective for taxable years beginning on or after Jan. 1, 2026 to compare Utah taxable income (instead of FAGI) against the federal base standard deduction."

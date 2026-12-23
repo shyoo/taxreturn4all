@@ -1,0 +1,4 @@
+# i1040sd (2025) pp.15-16, Schedule D Tax Worksheet lines 19 and 43.
+source = "irs.i1040sd.2025 pp.15-16, Schedule D Tax Worksheet lines 19,43"
+collectibles_rate = "28"
+ordinary_ceiling = { single = "197300", mfj = "394600", mfs = "197300", hoh = "197300", qss = "394600" }

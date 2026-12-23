@@ -1,0 +1,205 @@
+# California parameters for tax year 2026 (returns filed in 2027).
+#
+# Every group carries `source`: citations into documents registered in
+# research/sources/ca-2026.toml and research/sources/ca-2025.toml.
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("9.3" = 9.3%).
+# Filing-status keys: single | mfj | mfs | hoh | qss.
+
+# --- Regular tax rate schedules --------------------------------------------------------------
+
+[tax_brackets]
+source = "ftb.taxnews-2026-10.2026, 2026 California tax rate schedules (Schedules X, Y, Z)"
+note = "Each row is the bottom of a bracket ('over') and its marginal rate. Taxable income <= $100,000 uses Schedule X/Y/Z with an Info diagnostic until the printed 2026 Tax Table ships in late December 2026."
+single = [
+    { over = "0", base = "0", rate = "1" },
+    { over = "11456", base = "114.56", rate = "2" },
+    { over = "27157", base = "428.58", rate = "4" },
+    { over = "42861", base = "1056.74", rate = "6" },
+    { over = "59498", base = "2054.96", rate = "8" },
+    { over = "75197", base = "3310.88", rate = "9.3" },
+    { over = "384109", base = "32039.70", rate = "10.3" },
+    { over = "460927", base = "39951.95", rate = "11.3" },
+    { over = "768213", base = "74675.27", rate = "12.3" },
+]
+mfj = [
+    { over = "0", base = "0", rate = "1" },
+    { over = "22912", base = "229.12", rate = "2" },
+    { over = "54314", base = "857.16", rate = "4" },
+    { over = "85722", base = "2113.48", rate = "6" },
+    { over = "118996", base = "4109.92", rate = "8" },
+    { over = "150394", base = "6621.76", rate = "9.3" },
+    { over = "768218", base = "64079.39", rate = "10.3" },
+    { over = "921854", base = "79903.90", rate = "11.3" },
+    { over = "1536426", base = "149350.54", rate = "12.3" },
+]
+mfs = [
+    { over = "0", base = "0", rate = "1" },
+    { over = "11456", base = "114.56", rate = "2" },
+    { over = "27157", base = "428.58", rate = "4" },
+    { over = "42861", base = "1056.74", rate = "6" },
+    { over = "59498", base = "2054.96", rate = "8" },
+    { over = "75197", base = "3310.88", rate = "9.3" },
+    { over = "384109", base = "32039.70", rate = "10.3" },
+    { over = "460927", base = "39951.95", rate = "11.3" },
+    { over = "768213", base = "74675.27", rate = "12.3" },
+]
+hoh = [
+    { over = "0", base = "0", rate = "1" },
+    { over = "22927", base = "229.27", rate = "2" },
+    { over = "54316", base = "857.05", rate = "4" },
+    { over = "70018", base = "1485.13", rate = "6" },
+    { over = "86654", base = "2483.29", rate = "8" },
+    { over = "102356", base = "3739.45", rate = "9.3" },
+    { over = "522385", base = "42802.15", rate = "10.3" },
+    { over = "626864", base = "53563.49", rate = "11.3" },
+    { over = "1044771", base = "100786.98", rate = "12.3" },
+]
+qss = [
+    { over = "0", base = "0", rate = "1" },
+    { over = "22912", base = "229.12", rate = "2" },
+    { over = "54314", base = "857.16", rate = "4" },
+    { over = "85722", base = "2113.48", rate = "6" },
+    { over = "118996", base = "4109.92", rate = "8" },
+    { over = "150394", base = "6621.76", rate = "9.3" },
+    { over = "768218", base = "64079.39", rate = "10.3" },
+    { over = "921854", base = "79903.90", rate = "11.3" },
+    { over = "1536426", base = "149350.54", rate = "12.3" },
+]
+
+[tax_table]
+source = "ftb.taxnews-2026-10.2026; ftb.p540.2025 pp.13, 69-75"
+note = "Printed 2026 FTB Tax Table (<= $100,000) is expected late December 2026; Schedule X/Y/Z is used with an Info diagnostic when 0 < taxable_income <= $100,000."
+use_table_below = "100000"
+
+# --- Standard deduction ----------------------------------------------------------------------
+
+[standard_deduction]
+source = "ftb.taxnews-2026-10.2026, 2026 Indexing (+3.4% CCPI)"
+note = "Basic standard deduction for TY2026. Dependent standard deduction minimum/add-on are Unsupported pending late-December 2026 FTB Booklet release."
+basic = { single = "5900", mfj = "11800", mfs = "5900", hoh = "11800", qss = "11800" }
+
+# --- Exemption credits & conservative TY2025 phaseout floor ----------------------------------
+
+[exemption_credits]
+source = "ftb.taxnews-2026-10.2026, 2026 Indexing; R&TC § 17054; ftb.p540.2025 pp.11, 14 (conservative TY2025 phaseout floor)"
+note = "Personal/senior/blind $158 ($316 joint), dependent $491. 2026 AGI phaseout thresholds not yet published; returns with federal AGI above the TY2025 floor emit Unsupported."
+personal = "158"
+blind = "158"
+senior = "158"
+dependent = "491"
+phaseout_floor_2025 = { single = "252203", mfj = "504411", mfs = "252203", hoh = "378310", qss = "504411" }
+
+# --- Nonrefundable Renter's Credit -----------------------------------------------------------
+
+[renters_credit]
+source = "ftb.taxnews-2026-10.2026; ftb.p540.2025 pp.25-26; R&TC § 17053.5"
+note = "California AGI must not exceed the 2026 indexed cap. Single/MFS: $60; MFJ/HOH/QSS: $120."
+agi_limit_single = "55830"
+agi_limit_mfs = "55830"
+agi_limit_mfj = "111660"
+agi_limit_hoh = "111660"
+agi_limit_qss = "111660"
+amount_single = "60"
+amount_mfs = "60"
+amount_mfj = "120"
+amount_hoh = "120"
+amount_qss = "120"
+
+# --- Behavioral Health Services Tax ----------------------------------------------------------
+
+[mental_health_tax]
+source = "ftb.i540es.2026 Section D; ftb.f540es.2026; R&TC § 17043 (Proposition 63 / Proposition 1)"
+note = "1% additional tax on California taxable income exceeding $1,000,000."
+threshold = "1000000"
+rate = "1"
+
+# --- Itemized deduction limitation floor -----------------------------------------------------
+
+[itemized_deductions_limitation]
+source = "ftb.p540.2025 p.68; R&TC § 17077; ftb.taxnews-2026-10.2026"
+note = "2026 itemized deduction phaseout thresholds not yet published; CA-only itemizers with federal AGI above the TY2025 floor emit Unsupported."
+phaseout_floor_2025 = { single = "252203", mfj = "504411", mfs = "252203", hoh = "378310", qss = "504411" }
+
+# --- Charitable percentage limits (SB 711 Jan 1, 2025 conformity) ----------------------------
+
+[charity]
+source = "ftb.taxnews-2026-10.2026 (SB 711 / SB 1435 Jan 1, 2025 IRC conformity); ftb.p540.2025 pp.57, 66-67; ftb.p1001.2025 p.24"
+note = "California retains 50%/30%/20% federal-AGI limits without P.L. 119-21 0.5% AGI floor or 2/37 cap."
+cash_rate = "50"
+ordinary_rate = "50"
+other_rate = "30"
+capital_gain_other_rate = "20"
+carryover_years = 5
+
+# --- Capital loss deduction limit (IRC § 1211(b)) -------------------------------------------
+
+[capital_loss]
+source = "ftb.schd.2025, Line 9b; ftb.ischd.2025, Line 9; IRC § 1211(b)"
+note = "Annual California net capital loss deduction limit (unindexed statutory cap; MFS is half of regular)."
+regular = "3000"
+mfs = "1500"
+
+# --- Child and Dependent Care Expenses Credit (FTB 3506) -------------------------------------
+
+[dependent_care]
+source = "ftb.f3506.2025; R&TC § 17052.6 (statutory unindexed limits and rate tables)"
+note = "Federal AGI must be $100,000 or less. Credit is allowable expenses x Line 7 decimal x Line 9 decimal."
+expense_limit_one = "3000"
+expense_limit_two_or_more = "6000"
+max_federal_agi = "100000"
+benefit_exclusion_limit = "5000"
+rate_table_line7 = [
+    { agi_up_to = "15000", rate = "35" },
+    { agi_up_to = "17000", rate = "34" },
+    { agi_up_to = "19000", rate = "33" },
+    { agi_up_to = "21000", rate = "32" },
+    { agi_up_to = "23000", rate = "31" },
+    { agi_up_to = "25000", rate = "30" },
+    { agi_up_to = "27000", rate = "29" },
+    { agi_up_to = "29000", rate = "28" },
+    { agi_up_to = "31000", rate = "27" },
+    { agi_up_to = "33000", rate = "26" },
+    { agi_up_to = "35000", rate = "25" },
+    { agi_up_to = "37000", rate = "24" },
+    { agi_up_to = "39000", rate = "23" },
+    { agi_up_to = "41000", rate = "22" },
+    { agi_up_to = "43000", rate = "21" },
+    { rate = "20" },
+]
+rate_table_line9 = [
+    { agi_up_to = "40000", rate = "50" },
+    { agi_up_to = "70000", rate = "43" },
+    { agi_up_to = "100000", rate = "34" },
+]
+
+# --- FTB 3532 Head of Household Filing Status Schedule ----------------------------------------
+
+[hoh_schedule]
+source = "ftb.f3532.2025; irs.rp-25-32.2025 § 4.23"
+note = "A qualifying relative's gross income must be less than the $5,300 TY2026 federal exemption amount (Rev. Proc. 2025-32 § 4.23). A year has 365 days and more than half the year is 183 days."
+qualifying_relative_gross_income_limit = "5300"
+days_in_year = 365
+more_than_half_year_days = 183
+
+# --- Form 540NR Part-Year Resident Renter's Credit --------------------------------------------
+
+[f540nr]
+source = "ftb.f540nr.2025; ftb.b540nr.2025 pp.23-26; R&TC § 17053.5"
+note = "Form 540NR part-year resident Nonrefundable Renter's Credit statutory monthly proration ($30-$60 Single/MFS; $60-$120 MFJ/HOH/QSS for 6..=12 months). CCPI-indexed special credits on Lines 51-53 emit Unsupported pending 2026 FTB Booklet."
+renters_credit_min_months = 6
+renters_credit_min_days = 183
+renters_credit_single_by_months = ["30", "35", "40", "45", "50", "55", "60"]
+renters_credit_mfj_by_months = ["60", "70", "80", "90", "100", "110", "120"]
+
+# --- Schedule P (540) AMT conservative 2025 floor --------------------------------------------
+
+[amt_floor_2025]
+source = "ftb.schp.2025 Sides 1-2, Part I lines 1-21 & Part II lines 22-26; ftb.ischp.2025 Line 22 Exemption Worksheet (conservative 2025 floor pending 2026 FTB booklet)"
+note = "Uses TY2025 Schedule P exemption/phaseout thresholds as a conservative floor until FTB publishes TY2026 indexed AMT thresholds. Zero AMT clears cleanly; positive floor AMT emits Unsupported."
+exemption = { single = "92749", hoh = "92749", mfj = "123667", qss = "123667", mfs = "61830" }
+phaseout_start = { single = "347808", hoh = "347808", mfj = "463745", qss = "463745", mfs = "231868" }
+zero_exemption_at = { single = "718804", hoh = "718804", mfj = "958413", qss = "958413", mfs = "479188" }
+mfs_addback_threshold = "479188"
+child_earned_add = "9750"
+phaseout_rate = "25"
+tax_rate = "7"

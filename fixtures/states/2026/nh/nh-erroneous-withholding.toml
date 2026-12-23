@@ -1,0 +1,26 @@
+[meta]
+id = "nh-erroneous-withholding"
+tax_year = 2026
+jurisdictions = ["us", "nh"]
+provenance = "synthetic"
+source = "nh-leg.rsa77.2026; nh-dra.interest-dividends.2026; research/specs/2026/nh/resident.md"
+notes = "Single full-year NH resident whose employer erroneously withheld $1,200 in W-2 Box 17 for state NH. NH tax is $0 and refund_or_owed reflects the $1,200 overwithholding with Warning diagnostic."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1990-11-05"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"nh.residency" = "full_year_resident"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "2" = "6500.00", "15" = "NH", "16" = "60000.00", "17" = "1200.00" }
+
+[expected]
+"us.f1040.l11a" = "60000"
+"nh.summary.agi" = "60000"
+"nh.summary.total_tax" = "0"
+"nh.summary.refund_or_owed" = "1200"

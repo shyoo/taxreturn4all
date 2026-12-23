@@ -1,0 +1,38 @@
+# California FTB Schedule D (540) and Schedule CA (540) primary sources for TY2026.
+#
+# Note: 2026 Schedule D (540) and Schedule CA (540) forms/instructions are pending late-December 2026
+# FTB release (2026-540-d.pdf / 2026-540-d-instructions.html currently return HTTP 404). The 2025
+# editions below serve as the structural/line-layout baseline alongside TY2026 conformity sources in
+# `ca-2026.toml` (`ftb.taxnews-2026-10.2026`, `ftb.whats-new.2026`, `ftb.sb711-final.2025`).
+
+[[source]]
+id = "ftb.schd.2025"
+title = "2025 California Schedule D (540), California Capital Gain or Loss Adjustment"
+publisher = "FTB"
+url = "https://www.ftb.ca.gov/forms/2025/2025-540-d.pdf"
+revision = "2025"
+retrieved = "2026-11-26"
+sha256 = "cec2e32a42f67573d564434140428856f8ae19822264c085a1a6a8eb2a0ddf86"
+notes = "Official FTB Schedule D (540) form (lines 1a-1d, 2-12). Structural baseline pending late-December 2026 Schedule D (540)."
+
+[[source]]
+id = "ftb.ischd.2025"
+title = "2025 Instructions for California Schedule D (540), California Capital Gain or Loss Adjustment"
+publisher = "FTB"
+url = "https://www.ftb.ca.gov/forms/2025/2025-540-d-instructions.html"
+revision = "2025"
+retrieved = "2026-11-26"
+sha256 = "5fc4e8ccc69c105021869c88e769d3f57b98555c3439d94e3df4e7f523eed096"
+format = "html"
+notes = "Official FTB line-by-line instructions for Schedule D (540), Capital Loss Carryover Worksheet, and Schedule CA (540) Line 7a flow."
+
+[[source]]
+id = "ftb.ischca.2025"
+title = "2025 Instructions for Schedule CA (540), California Adjustments — Residents"
+publisher = "FTB"
+url = "https://www.ftb.ca.gov/forms/2025/2025-540-ca-instructions.html"
+revision = "2025"
+retrieved = "2026-11-26"
+sha256 = "61fc48311eee95f3aacfff5734342b03c671b04806756f7079d3ba61550a53e7"
+format = "html"
+notes = "Official FTB standalone HTML instructions for Schedule CA (540), including Part I Section A Line 7a Capital Gain or (Loss) and HSA/QSBS/carryover coordination."

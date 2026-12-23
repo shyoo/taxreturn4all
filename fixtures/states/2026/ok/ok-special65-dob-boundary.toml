@@ -1,0 +1,25 @@
+[meta]
+id = "ok-special65-dob-boundary"
+tax_year = 2026
+jurisdictions = ["us", "ok"]
+provenance = "synthetic"
+source = "research/specs/2026/ok/resident.md"
+notes = "Special 65+ exemption boundary: dob = 1962-01-01 with $15,000 FAGI qualifies for 2 exemptions ($2,000)."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1962-01-01"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ok.residency" = "full_year_resident"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "15000.00", "15" = "OK", "16" = "15000.00", "17" = "200.00" }
+
+[expected]
+"ok.f511.exemptions_count" = "2"
+"ok.f511.l11" = "2000"
+"ok.f511.l13" = "6650"

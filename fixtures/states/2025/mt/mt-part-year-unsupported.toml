@@ -1,0 +1,27 @@
+[meta]
+id = "mt-part-year-unsupported"
+tax_year = 2025
+jurisdictions = ["us", "mt"]
+provenance = "synthetic"
+source = "mtdor.i2.2025 pp.5-6; mtdor.sch2.2025 Schedule II Part-Year/Nonresident scope boundary"
+required_forms = ["mt.f2"]
+expected_unsupported = ["mt.residency"]
+notes = "Part-year Montana resident boundary scenario. Form 2 Schedule II part-year/nonresident/mixed-residency apportionment is outside Tier 1 full-year resident scope, so the engine must emit Unsupported on mt.residency."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1992-07-07"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"mt.residency" = "part_year_resident"
+"mt.estimated_payments" = "0.00"
+"mt.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "45000.00", "15" = "MT", "16" = "25000.00", "17" = "1000.00" }
+
+[expected]
+"us.f1040.l11b" = "45000"

@@ -1,0 +1,54 @@
+[meta]
+id = "in-senior-social-security"
+tax_year = 2025
+jurisdictions = ["us", "in"]
+provenance = "synthetic"
+source = "in-dor.it40.2025; in-dor.it40-sch2.2025; in-dor.it40-sch3.2025; in-dor.it40-booklet.2025 pp.17, 25; in-dor.ib117.2025 pp.5-6"
+notes = "Single full-year IN resident age 68 with $24,000 taxable pension and $22,000 gross Social Security ($5,350 federally taxable; federal AGI = $29,350). IN Schedule 2 subtracts $5,350 taxable SS; Schedule 3 allows $1,000 personal + $1,000 age 65+ + $500 low-income 65+ (AGI < $40,000) = $2,500. Taxable AGI = $21,500; 3.00% tax = $645; $600 IN withholding leaves $45 owed."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1957-04-10"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"in.residency" = "full_year_resident"
+"in.local_tax_applicable" = false
+"in.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "24000.00", "2a" = "24000.00", "7" = "7", "7.ira_sep_simple" = "false", "14" = "600.00", "15" = "IN" }
+
+[[documents]]
+kind = "ssa-1099"
+owner = "taxpayer"
+boxes = { "5" = "22000.00" }
+
+[expected]
+"us.f1040.l6a" = "22000"
+"us.f1040.l6b" = "5350"
+"us.f1040.l11a" = "29350"
+"us.f1040.l12e" = "17750"
+"us.sch1a.l37" = "6000"
+"us.f1040.l15" = "5600"
+"in.it40.l1" = "29350"
+"in.sch2.l5" = "5350"
+"in.it40.l4" = "5350"
+"in.it40.l5" = "24000"
+"in.sch3.l1" = "1000"
+"in.sch3.l4" = "1000"
+"in.sch3.l5" = "500"
+"in.sch3.l7" = "2500"
+"in.it40.l6" = "2500"
+"in.it40.l7" = "21500"
+"in.it40.l8" = "645"
+"in.it40.l11" = "645"
+"in.sch5.l1" = "600"
+"in.it40.l14" = "600"
+"in.it40.l23" = "45"
+"in.summary.agi" = "29350"
+"in.summary.taxable_income" = "21500"
+"in.summary.total_tax" = "645"
+"in.summary.refund_or_owed" = "-45"

@@ -1,0 +1,95 @@
+[meta]
+id = "fed-2026-family-f2441-f8863"
+tax_year = 2026
+jurisdictions = ["us"]
+provenance = "synthetic"
+source = "research/specs/2026/us/phase2-forms.md Example 3; congress.pl119-21.2025 §§ 70404-70405, 70606; irs.dft.f2441.2026; irs.dft.i2441.2026; irs.dft.f8863.2026"
+notes = "MFJ family claiming Form 2441 ($4,500 § 129 exclusion + 31% Tier-2 credit $465 on $1,500 remaining limit), Form 8863 AOTC (0.800 MAGI phaseout -> $800 refundable + $1,200 nonrefundable with § 70606 SSN & EIN gates), and Schedule 8812 CTC/ODC ($4,900)."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1982-06-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.dob" = "1983-08-20"
+"us.spouse.ssn_valid_for_employment" = true
+
+"us.person.0.relationship" = "daughter"
+"us.person.0.dob" = "2022-03-10"
+"us.person.0.citizenship" = "us_citizen"
+"us.person.0.ssn_valid_for_employment" = true
+"us.person.0.has_valid_tin" = true
+"us.person.0.months_lived_with_taxpayer" = 12
+"us.person.0.taxpayer_provided_over_half_support" = true
+
+"us.person.1.relationship" = "son"
+"us.person.1.dob" = "2019-07-22"
+"us.person.1.citizenship" = "us_citizen"
+"us.person.1.ssn_valid_for_employment" = true
+"us.person.1.has_valid_tin" = true
+"us.person.1.months_lived_with_taxpayer" = 12
+"us.person.1.taxpayer_provided_over_half_support" = true
+
+"us.person.2.relationship" = "son"
+"us.person.2.dob" = "2007-02-01"
+"us.person.2.citizenship" = "us_citizen"
+"us.person.2.full_time_student" = true
+"us.person.2.ssn_valid_for_employment" = true
+"us.person.2.has_valid_tin" = true
+"us.person.2.months_lived_with_taxpayer" = 12
+"us.person.2.taxpayer_provided_over_half_support" = true
+
+"us.taxpayer.dcare.benefits_in_box1" = "0.00"
+"us.spouse.dcare.benefits_in_box1" = "0.00"
+"us.dcare.plan_max" = "7500.00"
+"us.dcare.qualifying_persons_count" = 2
+"us.dcare.expenses_incurred_2026" = "9000.00"
+"us.dcare.expenses_paid_2026" = "4500.00"
+"us.dcare.qualifying_persons_confirmed" = true
+"us.dcare.providers_eligible_confirmed" = true
+"us.dcare.work_related_confirmed" = true
+
+"us.edu.filer_not_claimed_confirmed" = true
+"us.edu.residency_confirmed" = true
+"us.edu.filer_tin_confirmed" = true
+"us.edu.student.0.is_dependent" = true
+"us.edu.student.0.person_index" = 2
+"us.edu.student.0.qee_paid_2026" = "5200.00"
+"us.edu.student.0.aotc_prior_years" = 0
+"us.edu.student.0.half_time_degree" = true
+"us.edu.student.0.completed_4_years_before_2026" = false
+"us.edu.student.0.felony_drug" = false
+"us.edu.student.0.eligible_person_confirmed" = true
+"us.edu.student.0.tin_by_due_date_confirmed" = true
+"us.edu.student.0.institution_eligible_confirmed" = true
+"us.edu.student.0.form_1098t_requirement_confirmed" = true
+"us.edu.student.0.aotc_ein_confirmed" = true
+"us.edu.student.0.institution.0.ein" = "94-1156365" # pii-ok: public university EIN for synthetic Form 8863 fixture
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "104000.00" }
+
+[[documents]]
+kind = "w2"
+owner = "spouse"
+boxes = { "1" = "60000.00", "10" = "4500.00" }
+
+[expected]
+"us.f1040.l11b" = "164000"
+"us.f2441.l25" = "4500"
+"us.f2441.l26" = "0"
+"us.f1040.l1e" = "0"
+"us.f2441.l11" = "465"
+"us.sch3.l2" = "465"
+"us.f8863.l8" = "800"
+"us.f1040.l29" = "800"
+"us.f8863.l19" = "1200"
+"us.sch3.l3" = "1200"
+"us.sch3.l8" = "1665"
+"us.sch8812.l14" = "4900"
+"us.f1040.l15" = "131800"
+"us.f1040.l16" = "18420"
+"us.f1040.l24" = "11855"
+"us.f1040.l32" = "800"

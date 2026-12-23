@@ -1,0 +1,982 @@
+form = "f8283"
+jurisdiction = "us"
+year = 2025
+source = "irs.f8283.2025"
+pdf = "research/cache/irs.f8283.2025.pdf"
+sequence = "36"
+complete = false
+
+[[fields]]
+id = "id.taxpayer.name"
+field = "Form8283[0].Page1[0].f1_1[0]"
+kind = "text"
+page = 1
+rect = [36.0, 683.968, 460.05, 697.969]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "Form8283[0].Page1[0].f1_2[0]"
+kind = "ssn"
+page = 1
+rect = [460.8, 683.968, 576.0, 697.969]
+pii = true
+
+[[fields]]
+id = "us.f8283.l0.entity_name"
+field = "Form8283[0].Page1[0].f1_3[0]"
+kind = "text"
+page = 1
+rect = [64.8, 647.968, 360.0, 659.967]
+pii = false
+
+[[fields]]
+id = "us.f8283.l0.entity_tin"
+field = "Form8283[0].Page1[0].f1_4[0]"
+kind = "text"
+page = 1
+rect = [453.6, 647.968, 576.0, 659.967]
+pii = false
+
+[[fields]]
+id = "us.f8283.l0.family_passthrough"
+field = "Form8283[0].Page1[0].c1_1[0]"
+kind = "checkbox"
+page = 1
+rect = [564.0, 637.969, 572.0, 645.969]
+pii = false
+on_value = "1"
+
+# Section A Line 1 — Row A (r = 0)
+[[fields]]
+id = "us.f8283.a.l1.0.donee"
+field = "Form8283[0].Page1[0].Table_Line1_ColsA-C[0].Row1A[0].f1_5[0]"
+kind = "text"
+page = 1
+rect = [58.35, 503.968, 229.65, 527.969]
+pii = false
+
+[[fields]]
+id = "us.f8283.a.l1.0.is_vehicle"
+field = "Form8283[0].Page1[0].Table_Line1_ColsA-C[0].Row1A[0].ColB[0].c1_2[0]"
+kind = "checkbox"
+page = 1
+rect = [312.798, 517.97, 320.798, 525.97]
+pii = false
+on_value = "1"
+
+[[fields]]
+id = "us.f8283.a.l1.0.vin"
+field = "Form8283[0].Page1[0].Table_Line1_ColsA-C[0].Row1A[0].ColB[0].f1_6[0]"
+kind = "text"
+page = 1
+rect = [230.4, 503.971, 403.2, 515.97]
+pii = false
+
+[[fields]]
+id = "us.f8283.a.l1.0.description"
+field = "Form8283[0].Page1[0].Table_Line1_ColsA-C[0].Row1A[0].f1_7[0]"
+kind = "text"
+page = 1
+rect = [403.95, 503.968, 576.0, 527.969]
+pii = false
+
+[[fields]]
+id = "us.f8283.a.l1.0.date_contributed"
+field = "Form8283[0].Page1[0].Table_Line1_ColsD-I[0].Row1A[0].f1_17[0]"
+kind = "text"
+page = 1
+rect = [58.35, 383.969, 121.65, 395.968]
+pii = false
+
+[[fields]]
+id = "us.f8283.a.l1.0.date_acquired"
+field = "Form8283[0].Page1[0].Table_Line1_ColsD-I[0].Row1A[0].f1_18[0]"
+kind = "text"
+page = 1
+rect = [123.15, 383.969, 186.45, 395.968]
+pii = false
+
+[[fields]]
+id = "us.f8283.a.l1.0.acquisition_manner"
+field = "Form8283[0].Page1[0].Table_Line1_ColsD-I[0].Row1A[0].f1_19[0]"
+kind = "text"
+page = 1
+rect = [188.2, 383.969, 280.05, 395.968]
+pii = false
+
+[[fields]]
+id = "us.f8283.a.l1.0.basis"
+field = "Form8283[0].Page1[0].Table_Line1_ColsD-I[0].Row1A[0].f1_20[0]"
+kind = "money-dollars"
+page = 1
+rect = [280.8, 383.969, 352.05, 395.968]
+pii = false
+
+[[fields]]
+id = "us.f8283.a.l1.0.fmv"
+field = "Form8283[0].Page1[0].Table_Line1_ColsD-I[0].Row1A[0].f1_21[0]"
+kind = "money-dollars"
+page = 1
+rect = [352.8, 383.969, 424.05, 395.968]
+pii = false
+
+[[fields]]
+id = "us.f8283.a.l1.0.fmv_method"
+field = "Form8283[0].Page1[0].Table_Line1_ColsD-I[0].Row1A[0].f1_22[0]"
+kind = "text"
+page = 1
+rect = [425.8, 383.969, 576.0, 395.968]
+pii = false
+
+# Section A Line 1 — Row B (r = 1)
+[[fields]]
+id = "us.f8283.a.l1.1.donee"
+field = "Form8283[0].Page1[0].Table_Line1_ColsA-C[0].Row1B[0].f1_8[0]"
+kind = "text"
+page = 1
+rect = [58.35, 479.967, 229.65, 503.968]
+pii = false
+
+[[fields]]
+id = "us.f8283.a.l1.1.is_vehicle"
+field = "Form8283[0].Page1[0].Table_Line1_ColsA-C[0].Row1B[0].ColB[0].c1_3[0]"
+kind = "checkbox"
+page = 1
+rect = [312.798, 493.969, 320.798, 501.969]
+pii = false
+on_value = "1"
+
+[[fields]]
+id = "us.f8283.a.l1.1.vin"
+field = "Form8283[0].Page1[0].Table_Line1_ColsA-C[0].Row1B[0].ColB[0].f1_9[0]"
+kind = "text"
+page = 1
+rect = [230.4, 479.97, 403.2, 491.969]
+pii = false
+
+[[fields]]
+id = "us.f8283.a.l1.1.description"
+field = "Form8283[0].Page1[0].Table_Line1_ColsA-C[0].Row1B[0].f1_10[0]"
+kind = "text"
+page = 1
+rect = [403.95, 479.967, 576.0, 503.968]
+pii = false
+
+[[fields]]
+id = "us.f8283.a.l1.1.date_contributed"
+field = "Form8283[0].Page1[0].Table_Line1_ColsD-I[0].Row1B[0].f1_23[0]"
+kind = "text"
+page = 1
+rect = [58.35, 371.97, 121.65, 383.969]
+pii = false
+
+[[fields]]
+id = "us.f8283.a.l1.1.date_acquired"
+field = "Form8283[0].Page1[0].Table_Line1_ColsD-I[0].Row1B[0].f1_24[0]"
+kind = "text"
+page = 1
+rect = [123.15, 371.97, 186.45, 383.969]
+pii = false
+
+[[fields]]
+id = "us.f8283.a.l1.1.acquisition_manner"
+field = "Form8283[0].Page1[0].Table_Line1_ColsD-I[0].Row1B[0].f1_25[0]"
+kind = "text"
+page = 1
+rect = [188.2, 371.97, 280.05, 383.969]
+pii = false
+
+[[fields]]
+id = "us.f8283.a.l1.1.basis"
+field = "Form8283[0].Page1[0].Table_Line1_ColsD-I[0].Row1B[0].f1_26[0]"
+kind = "money-dollars"
+page = 1
+rect = [280.8, 371.97, 352.05, 383.969]
+pii = false
+
+[[fields]]
+id = "us.f8283.a.l1.1.fmv"
+field = "Form8283[0].Page1[0].Table_Line1_ColsD-I[0].Row1B[0].f1_27[0]"
+kind = "money-dollars"
+page = 1
+rect = [352.8, 371.97, 424.05, 383.969]
+pii = false
+
+[[fields]]
+id = "us.f8283.a.l1.1.fmv_method"
+field = "Form8283[0].Page1[0].Table_Line1_ColsD-I[0].Row1B[0].f1_28[0]"
+kind = "text"
+page = 1
+rect = [425.8, 371.97, 576.0, 383.969]
+pii = false
+
+# Section A Line 1 — Row C (r = 2)
+[[fields]]
+id = "us.f8283.a.l1.2.donee"
+field = "Form8283[0].Page1[0].Table_Line1_ColsA-C[0].Row1C[0].f1_11[0]"
+kind = "text"
+page = 1
+rect = [58.35, 455.966, 229.65, 479.967]
+pii = false
+
+[[fields]]
+id = "us.f8283.a.l1.2.is_vehicle"
+field = "Form8283[0].Page1[0].Table_Line1_ColsA-C[0].Row1C[0].ColB[0].c1_4[0]"
+kind = "checkbox"
+page = 1
+rect = [312.798, 469.968, 320.798, 477.968]
+pii = false
+on_value = "1"
+
+[[fields]]
+id = "us.f8283.a.l1.2.vin"
+field = "Form8283[0].Page1[0].Table_Line1_ColsA-C[0].Row1C[0].ColB[0].f1_12[0]"
+kind = "text"
+page = 1
+rect = [230.4, 455.972, 403.2, 467.971]
+pii = false
+
+[[fields]]
+id = "us.f8283.a.l1.2.description"
+field = "Form8283[0].Page1[0].Table_Line1_ColsA-C[0].Row1C[0].f1_13[0]"
+kind = "text"
+page = 1
+rect = [403.95, 455.966, 576.0, 479.967]
+pii = false
+
+[[fields]]
+id = "us.f8283.a.l1.2.date_contributed"
+field = "Form8283[0].Page1[0].Table_Line1_ColsD-I[0].Row1C[0].f1_29[0]"
+kind = "text"
+page = 1
+rect = [58.35, 359.971, 121.65, 371.97]
+pii = false
+
+[[fields]]
+id = "us.f8283.a.l1.2.date_acquired"
+field = "Form8283[0].Page1[0].Table_Line1_ColsD-I[0].Row1C[0].f1_30[0]"
+kind = "text"
+page = 1
+rect = [123.15, 359.971, 186.45, 371.97]
+pii = false
+
+[[fields]]
+id = "us.f8283.a.l1.2.acquisition_manner"
+field = "Form8283[0].Page1[0].Table_Line1_ColsD-I[0].Row1C[0].f1_31[0]"
+kind = "text"
+page = 1
+rect = [188.2, 359.971, 280.05, 371.97]
+pii = false
+
+[[fields]]
+id = "us.f8283.a.l1.2.basis"
+field = "Form8283[0].Page1[0].Table_Line1_ColsD-I[0].Row1C[0].f1_32[0]"
+kind = "money-dollars"
+page = 1
+rect = [280.8, 359.971, 352.05, 371.97]
+pii = false
+
+[[fields]]
+id = "us.f8283.a.l1.2.fmv"
+field = "Form8283[0].Page1[0].Table_Line1_ColsD-I[0].Row1C[0].f1_33[0]"
+kind = "money-dollars"
+page = 1
+rect = [352.8, 359.971, 424.05, 371.97]
+pii = false
+
+[[fields]]
+id = "us.f8283.a.l1.2.fmv_method"
+field = "Form8283[0].Page1[0].Table_Line1_ColsD-I[0].Row1C[0].f1_34[0]"
+kind = "text"
+page = 1
+rect = [425.8, 359.971, 576.0, 371.97]
+pii = false
+
+# Section A Line 1 — Row D (r = 3)
+[[fields]]
+id = "us.f8283.a.l1.3.donee"
+field = "Form8283[0].Page1[0].Table_Line1_ColsA-C[0].Row1D[0].f1_14[0]"
+kind = "text"
+page = 1
+rect = [58.35, 431.965, 229.65, 455.966]
+pii = false
+
+[[fields]]
+id = "us.f8283.a.l1.3.is_vehicle"
+field = "Form8283[0].Page1[0].Table_Line1_ColsA-C[0].Row1D[0].ColB[0].c1_5[0]"
+kind = "checkbox"
+page = 1
+rect = [312.798, 445.967, 320.798, 453.967]
+pii = false
+on_value = "1"
+
+[[fields]]
+id = "us.f8283.a.l1.3.vin"
+field = "Form8283[0].Page1[0].Table_Line1_ColsA-C[0].Row1D[0].ColB[0].f1_15[0]"
+kind = "text"
+page = 1
+rect = [230.4, 431.971, 403.2, 443.97]
+pii = false
+
+[[fields]]
+id = "us.f8283.a.l1.3.description"
+field = "Form8283[0].Page1[0].Table_Line1_ColsA-C[0].Row1D[0].f1_16[0]"
+kind = "text"
+page = 1
+rect = [403.95, 431.965, 576.0, 455.966]
+pii = false
+
+[[fields]]
+id = "us.f8283.a.l1.3.date_contributed"
+field = "Form8283[0].Page1[0].Table_Line1_ColsD-I[0].Row1D[0].f1_35[0]"
+kind = "text"
+page = 1
+rect = [58.35, 347.972, 121.65, 359.971]
+pii = false
+
+[[fields]]
+id = "us.f8283.a.l1.3.date_acquired"
+field = "Form8283[0].Page1[0].Table_Line1_ColsD-I[0].Row1D[0].f1_36[0]"
+kind = "text"
+page = 1
+rect = [123.15, 347.972, 186.45, 359.971]
+pii = false
+
+[[fields]]
+id = "us.f8283.a.l1.3.acquisition_manner"
+field = "Form8283[0].Page1[0].Table_Line1_ColsD-I[0].Row1D[0].f1_37[0]"
+kind = "text"
+page = 1
+rect = [188.2, 347.972, 280.05, 359.971]
+pii = false
+
+[[fields]]
+id = "us.f8283.a.l1.3.basis"
+field = "Form8283[0].Page1[0].Table_Line1_ColsD-I[0].Row1D[0].f1_38[0]"
+kind = "money-dollars"
+page = 1
+rect = [280.8, 347.972, 352.05, 359.971]
+pii = false
+
+[[fields]]
+id = "us.f8283.a.l1.3.fmv"
+field = "Form8283[0].Page1[0].Table_Line1_ColsD-I[0].Row1D[0].f1_39[0]"
+kind = "money-dollars"
+page = 1
+rect = [352.8, 347.972, 424.05, 359.971]
+pii = false
+
+[[fields]]
+id = "us.f8283.a.l1.3.fmv_method"
+field = "Form8283[0].Page1[0].Table_Line1_ColsD-I[0].Row1D[0].f1_40[0]"
+kind = "text"
+page = 1
+rect = [425.8, 347.972, 576.0, 359.971]
+pii = false
+
+# Section B Part I Line 2 — Property Type Checkboxes & NPS #
+[[fields]]
+id = "us.f8283.b.l2.a"
+field = "Form8283[0].Page1[0].Lines2a-c[0].c1_6[0]"
+kind = "checkbox"
+page = 1
+rect = [79.2, 253.968, 87.2, 261.968]
+pii = false
+on_value = "1"
+
+[[fields]]
+id = "us.f8283.b.l2.b"
+field = "Form8283[0].Page1[0].Lines2a-c[0].c1_6[1]"
+kind = "checkbox"
+page = 1
+rect = [79.2, 241.969, 87.2, 249.969]
+pii = false
+on_value = "2"
+
+[[fields]]
+id = "us.f8283.b.l2.b1"
+field = "Form8283[0].Page1[0].Lines2a-c[0].c1_7[0]"
+kind = "checkbox"
+page = 1
+rect = [93.6, 229.97, 101.6, 237.97]
+pii = false
+on_value = "1"
+
+[[fields]]
+id = "us.f8283.b.l2.nps_number"
+field = "Form8283[0].Page1[0].Lines2a-c[0].f1_41[0]"
+kind = "text"
+page = 1
+rect = [122.4, 215.968, 244.8, 227.967]
+pii = false
+
+[[fields]]
+id = "us.f8283.b.l2.c"
+field = "Form8283[0].Page1[0].Lines2a-c[0].c1_6[2]"
+kind = "checkbox"
+page = 1
+rect = [79.2, 205.969, 87.2, 213.969]
+pii = false
+on_value = "3"
+
+[[fields]]
+id = "us.f8283.b.l2.d"
+field = "Form8283[0].Page1[0].Lines2d-h[0].c1_6[0]"
+kind = "checkbox"
+page = 1
+rect = [280.8, 253.968, 288.8, 261.968]
+pii = false
+on_value = "4"
+
+[[fields]]
+id = "us.f8283.b.l2.e"
+field = "Form8283[0].Page1[0].Lines2d-h[0].c1_6[1]"
+kind = "checkbox"
+page = 1
+rect = [280.8, 241.969, 288.8, 249.969]
+pii = false
+on_value = "5"
+
+[[fields]]
+id = "us.f8283.b.l2.f"
+field = "Form8283[0].Page1[0].Lines2d-h[0].c1_6[2]"
+kind = "checkbox"
+page = 1
+rect = [280.8, 229.97, 288.8, 237.97]
+pii = false
+on_value = "6"
+
+[[fields]]
+id = "us.f8283.b.l2.g"
+field = "Form8283[0].Page1[0].Lines2d-h[0].c1_6[3]"
+kind = "checkbox"
+page = 1
+rect = [280.8, 217.968, 288.8, 225.968]
+pii = false
+on_value = "7"
+
+[[fields]]
+id = "us.f8283.b.l2.h"
+field = "Form8283[0].Page1[0].Lines2d-h[0].c1_6[4]"
+kind = "checkbox"
+page = 1
+rect = [280.8, 205.969, 288.8, 213.969]
+pii = false
+on_value = "8"
+
+[[fields]]
+id = "us.f8283.b.l2.i"
+field = "Form8283[0].Page1[0].Lines2i-l[0].c1_6[0]"
+kind = "checkbox"
+page = 1
+rect = [424.8, 253.968, 432.8, 261.968]
+pii = false
+on_value = "9"
+
+[[fields]]
+id = "us.f8283.b.l2.j"
+field = "Form8283[0].Page1[0].Lines2i-l[0].c1_6[1]"
+kind = "checkbox"
+page = 1
+rect = [424.8, 241.969, 432.8, 249.969]
+pii = false
+on_value = "10"
+
+[[fields]]
+id = "us.f8283.b.l2.k"
+field = "Form8283[0].Page1[0].Lines2i-l[0].c1_6[2]"
+kind = "checkbox"
+page = 1
+rect = [424.8, 229.97, 432.8, 237.97]
+pii = false
+on_value = "11"
+
+[[fields]]
+id = "us.f8283.b.l2.l"
+field = "Form8283[0].Page1[0].Lines2i-l[0].c1_6[3]"
+kind = "checkbox"
+page = 1
+rect = [424.8, 217.968, 432.8, 225.968]
+pii = false
+on_value = "12"
+
+# Section B Part I Line 3 — Row A (r = 0)
+[[fields]]
+id = "us.f8283.b.l3.0.description"
+field = "Form8283[0].Page1[0].Table_Line3_ColsA-C[0].Row3A[0].f1_42[0]"
+kind = "text"
+page = 1
+rect = [58.6, 161.968, 258.45, 173.967]
+pii = false
+
+[[fields]]
+id = "us.f8283.b.l3.0.condition"
+field = "Form8283[0].Page1[0].Table_Line3_ColsA-C[0].Row3A[0].f1_43[0]"
+kind = "text"
+page = 1
+rect = [260.2, 161.968, 503.25, 173.967]
+pii = false
+
+[[fields]]
+id = "us.f8283.b.l3.0.appraised_fmv"
+field = "Form8283[0].Page1[0].Table_Line3_ColsA-C[0].Row3A[0].f1_44[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 161.968, 576.0, 173.967]
+pii = false
+
+[[fields]]
+id = "us.f8283.b.l3.0.date_acquired"
+field = "Form8283[0].Page1[0].Table_Line3_ColsD-I[0].Row3A[0].f1_51[0]"
+kind = "text"
+page = 1
+rect = [57.6, 77.969, 129.6, 89.968]
+pii = false
+
+[[fields]]
+id = "us.f8283.b.l3.0.acquisition_manner"
+field = "Form8283[0].Page1[0].Table_Line3_ColsD-I[0].Row3A[0].f1_52[0]"
+kind = "text"
+page = 1
+rect = [130.6, 77.969, 287.25, 89.968]
+pii = false
+
+[[fields]]
+id = "us.f8283.b.l3.0.basis"
+field = "Form8283[0].Page1[0].Table_Line3_ColsD-I[0].Row3A[0].f1_53[0]"
+kind = "money-dollars"
+page = 1
+rect = [288.0, 77.969, 359.25, 89.968]
+pii = false
+
+[[fields]]
+id = "us.f8283.b.l3.0.bargain_sale_received"
+field = "Form8283[0].Page1[0].Table_Line3_ColsD-I[0].Row3A[0].f1_54[0]"
+kind = "money-dollars"
+page = 1
+rect = [360.0, 77.969, 431.25, 89.968]
+pii = false
+
+[[fields]]
+id = "us.f8283.b.l3.0.qcc_relevant_basis"
+field = "Form8283[0].Page1[0].Table_Line3_ColsD-I[0].Row3A[0].f1_55[0]"
+kind = "money-dollars"
+page = 1
+rect = [432.0, 77.969, 503.25, 89.968]
+pii = false
+
+[[fields]]
+id = "us.f8283.b.l3.0.amount_claimed"
+field = "Form8283[0].Page1[0].Table_Line3_ColsD-I[0].Row3A[0].f1_56[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 77.969, 576.0, 89.968]
+pii = false
+
+# Section B Part I Line 3 — Row B (r = 1)
+[[fields]]
+id = "us.f8283.b.l3.1.description"
+field = "Form8283[0].Page1[0].Table_Line3_ColsA-C[0].Line3B[0].f1_45[0]"
+kind = "text"
+page = 1
+rect = [58.6, 149.969, 258.45, 161.968]
+pii = false
+
+[[fields]]
+id = "us.f8283.b.l3.1.condition"
+field = "Form8283[0].Page1[0].Table_Line3_ColsA-C[0].Line3B[0].f1_46[0]"
+kind = "text"
+page = 1
+rect = [260.2, 149.969, 503.25, 161.968]
+pii = false
+
+[[fields]]
+id = "us.f8283.b.l3.1.appraised_fmv"
+field = "Form8283[0].Page1[0].Table_Line3_ColsA-C[0].Line3B[0].f1_47[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 149.969, 576.0, 161.968]
+pii = false
+
+[[fields]]
+id = "us.f8283.b.l3.1.date_acquired"
+field = "Form8283[0].Page1[0].Table_Line3_ColsD-I[0].Row3B[0].f1_57[0]"
+kind = "text"
+page = 1
+rect = [57.6, 65.97, 129.6, 77.969]
+pii = false
+
+[[fields]]
+id = "us.f8283.b.l3.1.acquisition_manner"
+field = "Form8283[0].Page1[0].Table_Line3_ColsD-I[0].Row3B[0].f1_58[0]"
+kind = "text"
+page = 1
+rect = [130.6, 65.97, 287.25, 77.969]
+pii = false
+
+[[fields]]
+id = "us.f8283.b.l3.1.basis"
+field = "Form8283[0].Page1[0].Table_Line3_ColsD-I[0].Row3B[0].f1_59[0]"
+kind = "money-dollars"
+page = 1
+rect = [288.0, 65.97, 359.25, 77.969]
+pii = false
+
+[[fields]]
+id = "us.f8283.b.l3.1.bargain_sale_received"
+field = "Form8283[0].Page1[0].Table_Line3_ColsD-I[0].Row3B[0].f1_60[0]"
+kind = "money-dollars"
+page = 1
+rect = [360.0, 65.97, 431.25, 77.969]
+pii = false
+
+[[fields]]
+id = "us.f8283.b.l3.1.qcc_relevant_basis"
+field = "Form8283[0].Page1[0].Table_Line3_ColsD-I[0].Row3B[0].f1_61[0]"
+kind = "money-dollars"
+page = 1
+rect = [432.0, 65.97, 503.25, 77.969]
+pii = false
+
+[[fields]]
+id = "us.f8283.b.l3.1.amount_claimed"
+field = "Form8283[0].Page1[0].Table_Line3_ColsD-I[0].Row3B[0].f1_62[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 65.97, 576.0, 77.969]
+pii = false
+
+# Section B Part I Line 3 — Row C (r = 2)
+[[fields]]
+id = "us.f8283.b.l3.2.description"
+field = "Form8283[0].Page1[0].Table_Line3_ColsA-C[0].Line3C[0].f1_48[0]"
+kind = "text"
+page = 1
+rect = [58.6, 137.97, 258.45, 149.969]
+pii = false
+
+[[fields]]
+id = "us.f8283.b.l3.2.condition"
+field = "Form8283[0].Page1[0].Table_Line3_ColsA-C[0].Line3C[0].f1_49[0]"
+kind = "text"
+page = 1
+rect = [260.2, 137.97, 503.25, 149.969]
+pii = false
+
+[[fields]]
+id = "us.f8283.b.l3.2.appraised_fmv"
+field = "Form8283[0].Page1[0].Table_Line3_ColsA-C[0].Line3C[0].f1_50[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 137.97, 576.0, 149.969]
+pii = false
+
+[[fields]]
+id = "us.f8283.b.l3.2.date_acquired"
+field = "Form8283[0].Page1[0].Table_Line3_ColsD-I[0].Row3C[0].f1_63[0]"
+kind = "text"
+page = 1
+rect = [57.6, 53.971, 129.6, 65.97]
+pii = false
+
+[[fields]]
+id = "us.f8283.b.l3.2.acquisition_manner"
+field = "Form8283[0].Page1[0].Table_Line3_ColsD-I[0].Row3C[0].f1_64[0]"
+kind = "text"
+page = 1
+rect = [130.6, 53.971, 287.25, 65.97]
+pii = false
+
+[[fields]]
+id = "us.f8283.b.l3.2.basis"
+field = "Form8283[0].Page1[0].Table_Line3_ColsD-I[0].Row3C[0].f1_65[0]"
+kind = "money-dollars"
+page = 1
+rect = [288.0, 53.971, 359.25, 65.97]
+pii = false
+
+[[fields]]
+id = "us.f8283.b.l3.2.bargain_sale_received"
+field = "Form8283[0].Page1[0].Table_Line3_ColsD-I[0].Row3C[0].f1_66[0]"
+kind = "money-dollars"
+page = 1
+rect = [360.0, 53.971, 431.25, 65.97]
+pii = false
+
+[[fields]]
+id = "us.f8283.b.l3.2.qcc_relevant_basis"
+field = "Form8283[0].Page1[0].Table_Line3_ColsD-I[0].Row3C[0].f1_67[0]"
+kind = "money-dollars"
+page = 1
+rect = [432.0, 53.971, 503.25, 65.97]
+pii = false
+
+[[fields]]
+id = "us.f8283.b.l3.2.amount_claimed"
+field = "Form8283[0].Page1[0].Table_Line3_ColsD-I[0].Row3C[0].f1_68[0]"
+kind = "money-dollars"
+page = 1
+rect = [504.0, 53.971, 576.0, 65.97]
+pii = false
+
+# Page 2 Header
+[[fields]]
+id = "id.taxpayer.name.page2"
+field = "Form8283[0].Page2[0].f2_1[0]"
+kind = "text"
+page = 2
+rect = [36.0, 719.968, 460.05, 733.969]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page2"
+field = "Form8283[0].Page2[0].f2_2[0]"
+kind = "ssn"
+page = 2
+rect = [460.8, 719.968, 576.0, 733.969]
+pii = true
+
+# Section B Part II — Partial Interests and Restricted Use Property
+[[fields]]
+id = "us.f8283.b.l4a"
+field = "Form8283[0].Page2[0].f2_3[0]"
+kind = "text"
+page = 2
+rect = [511.2, 665.968, 576.0, 677.967]
+pii = false
+
+[[fields]]
+id = "us.f8283.b.l4b.1"
+field = "Form8283[0].Page2[0].f2_4[0]"
+kind = "money-dollars"
+page = 2
+rect = [499.2, 641.97, 576.0, 653.969]
+pii = false
+
+[[fields]]
+id = "us.f8283.b.l4b.2"
+field = "Form8283[0].Page2[0].f2_5[0]"
+kind = "money-dollars"
+page = 2
+rect = [499.2, 629.968, 576.0, 641.967]
+pii = false
+
+[[fields]]
+id = "us.f8283.b.l4c.name"
+field = "Form8283[0].Page2[0].f2_6[0]"
+kind = "text"
+page = 2
+rect = [64.8, 581.966, 576.0, 593.968]
+pii = false
+
+[[fields]]
+id = "us.f8283.b.l4c.address"
+field = "Form8283[0].Page2[0].f2_7[0]"
+kind = "text"
+page = 2
+rect = [64.8, 557.968, 330.45, 569.97]
+pii = false
+
+[[fields]]
+id = "us.f8283.b.l4c.city_state_zip"
+field = "Form8283[0].Page2[0].f2_8[0]"
+kind = "text"
+page = 2
+rect = [332.2, 557.968, 576.0, 569.97]
+pii = false
+
+[[fields]]
+id = "us.f8283.b.l4d"
+field = "Form8283[0].Page2[0].f2_9[0]"
+kind = "text"
+page = 2
+rect = [367.2, 545.969, 576.0, 557.968]
+pii = false
+
+[[fields]]
+id = "us.f8283.b.l4e"
+field = "Form8283[0].Page2[0].f2_10[0]"
+kind = "text"
+page = 2
+rect = [460.8, 533.97, 576.0, 545.969]
+pii = false
+
+[[fields]]
+id = "us.f8283.b.l4e.cont"
+field = "Form8283[0].Page2[0].f2_11[0]"
+kind = "text"
+page = 2
+rect = [64.8, 521.968, 576.0, 533.967]
+pii = false
+
+[[fields]]
+id = "us.f8283.b.l5a.yes"
+field = "Form8283[0].Page2[0].c2_1[0]"
+kind = "checkbox"
+page = 2
+rect = [538.1, 498.47, 549.1, 509.47]
+pii = false
+on_value = "1"
+
+[[fields]]
+id = "us.f8283.b.l5a.no"
+field = "Form8283[0].Page2[0].c2_1[1]"
+kind = "checkbox"
+page = 2
+rect = [559.7, 498.47, 570.7, 509.47]
+pii = false
+on_value = "2"
+
+[[fields]]
+id = "us.f8283.b.l5b.yes"
+field = "Form8283[0].Page2[0].c2_2[0]"
+kind = "checkbox"
+page = 2
+rect = [538.1, 456.469, 549.1, 467.469]
+pii = false
+on_value = "1"
+
+[[fields]]
+id = "us.f8283.b.l5b.no"
+field = "Form8283[0].Page2[0].c2_2[1]"
+kind = "checkbox"
+page = 2
+rect = [559.7, 456.469, 570.7, 467.469]
+pii = false
+on_value = "2"
+
+[[fields]]
+id = "us.f8283.b.l5c.yes"
+field = "Form8283[0].Page2[0].c2_3[0]"
+kind = "checkbox"
+page = 2
+rect = [538.1, 444.47, 549.1, 455.47]
+pii = false
+on_value = "1"
+
+[[fields]]
+id = "us.f8283.b.l5c.no"
+field = "Form8283[0].Page2[0].c2_3[1]"
+kind = "checkbox"
+page = 2
+rect = [559.7, 444.47, 570.7, 455.47]
+pii = false
+on_value = "2"
+
+# Section B Part III — Taxpayer (Donor) Statement
+[[fields]]
+id = "us.f8283.b.p3.l0.items"
+field = "Form8283[0].Page2[0].f2_12[0]"
+kind = "text"
+page = 2
+rect = [36.0, 383.969, 576.0, 395.968]
+pii = false
+
+# Section B Part IV — Declaration of Appraiser
+[[fields]]
+id = "us.f8283.b.p4.l0.appraiser_name"
+field = "Form8283[0].Page2[0].f2_13[0]"
+kind = "text"
+page = 2
+rect = [129.6, 233.968, 352.05, 245.967]
+pii = false
+
+[[fields]]
+id = "us.f8283.b.p4.l0.title"
+field = "Form8283[0].Page2[0].f2_14[0]"
+kind = "text"
+page = 2
+rect = [374.4, 233.968, 576.0, 245.967]
+pii = false
+
+[[fields]]
+id = "us.f8283.b.p4.l0.business_address"
+field = "Form8283[0].Page2[0].f2_15[0]"
+kind = "text"
+page = 2
+rect = [36.0, 209.967, 460.05, 221.969]
+pii = false
+
+[[fields]]
+id = "us.f8283.b.p4.l0.identifying_number"
+field = "Form8283[0].Page2[0].f2_16[0]"
+kind = "text"
+page = 2
+rect = [460.8, 209.967, 576.0, 221.969]
+pii = false
+
+[[fields]]
+id = "us.f8283.b.p4.l0.city_state_zip"
+field = "Form8283[0].Page2[0].f2_17[0]"
+kind = "text"
+page = 2
+rect = [36.0, 185.966, 576.0, 197.968]
+pii = false
+
+# Section B Part V — Donee Acknowledgment
+[[fields]]
+id = "us.f8283.b.p5.l0.date_received"
+field = "Form8283[0].Page2[0].f2_18[0]"
+kind = "text"
+page = 2
+rect = [324.0, 149.969, 554.4, 161.968]
+pii = false
+
+[[fields]]
+id = "us.f8283.b.p5.l0.unrelated_use.yes"
+field = "Form8283[0].Page2[0].c2_4[0]"
+kind = "checkbox"
+page = 2
+rect = [511.2, 109.968, 519.2, 117.968]
+pii = false
+on_value = "1"
+
+[[fields]]
+id = "us.f8283.b.p5.l0.unrelated_use.no"
+field = "Form8283[0].Page2[0].c2_4[1]"
+kind = "checkbox"
+page = 2
+rect = [547.2, 109.968, 555.2, 117.968]
+pii = false
+on_value = "2"
+
+[[fields]]
+id = "us.f8283.b.p5.l0.donee_name"
+field = "Form8283[0].Page2[0].f2_19[0]"
+kind = "text"
+page = 2
+rect = [36.0, 83.967, 316.05, 95.969]
+pii = false
+
+[[fields]]
+id = "us.f8283.b.p5.l0.donee_ein"
+field = "Form8283[0].Page2[0].f2_20[0]"
+kind = "text"
+page = 2
+rect = [316.8, 83.967, 576.0, 95.969]
+pii = false
+
+[[fields]]
+id = "us.f8283.b.p5.l0.donee_address"
+field = "Form8283[0].Page2[0].f2_21[0]"
+kind = "text"
+page = 2
+rect = [36.0, 59.966, 316.05, 71.968]
+pii = false
+
+[[fields]]
+id = "us.f8283.b.p5.l0.donee_city_state_zip"
+field = "Form8283[0].Page2[0].f2_22[0]"
+kind = "text"
+page = 2
+rect = [317.8, 59.966, 576.0, 71.968]
+pii = false
+
+[[fields]]
+id = "us.f8283.b.p5.l0.authorized_title"
+field = "Form8283[0].Page2[0].f2_23[0]"
+kind = "text"
+page = 2
+rect = [317.8, 35.968, 460.05, 47.97]
+pii = false

@@ -1,0 +1,19 @@
+# New Hampshire parameters for tax year 2026 (returns filed in 2027).
+#
+# Every group carries `source`: citations into documents registered in
+# research/sources/nh-2026.toml.
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("0" = 0%).
+
+[regime]
+source = "nh-leg.rsa77.2026 (RSA Ch. 77 repealed eff. Jan. 1, 2025); nh-leg.rsa77-toc.2026; nh-leg.hb2-2023.2026 (Laws 2023, ch. 79, §§ 79:85-79:88)"
+regime = "no_income_tax"
+filing_required = false
+
+[individual_income_tax]
+source = "nh-leg.rsa77.2026; nh-leg.hb2-2023.2026 (Laws 2023, ch. 79, §§ 79:85-79:88)"
+wage_income_rate = "0"
+interest_and_dividends_rate = "0"
+interest_and_dividends_repeal_effective_date = "2025-01-01"
+prior_year_2024_interest_and_dividends_rate = "3"
+standard_deduction = "0"
+personal_exemption = "0"

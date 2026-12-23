@@ -1,0 +1,54 @@
+[meta]
+id = "id-senior-social-security"
+tax_year = 2025
+jurisdictions = ["us", "id"]
+provenance = "synthetic"
+source = "idstc.f40.2025; idstc.i40.2025 pp.8-12, 30-31; idstc.f39r.2025 Part B Line 7; IRS Pub 915 (2025); P.L. 119-21 §70103"
+notes = "Single senior (age 67, DOB 1958-05-15) with $30,000 private pension ($400 ID withholding), $5,000 bank interest, and $20,000 Social Security. Federal provisional income = 35,000 + 10,000 = 45,000 -> taxable SS = 4,500 + 0.85*(45,000 - 34,000) = $13,850; federal AGI = $48,850; federal standard deduction = $17,750 ($15,750 + $2,000); federal Schedule 1-A senior deduction = $6,000. Idaho Form 39R Part B Line 7 subtracts $13,850 taxable SS (private pension is NOT deductible on 39R Line 8) -> ID adjusted income $35,000. Less $17,750 std ded = $17,250; less Line 18 ($6,000 Sch 1-A conformity) = $11,250 taxable. Tax = round((11,250 - 4,811) * 5.3%) = round(341.267) = $341 + $10 PBF = $351. Food Tax Credit $155 + $400 withholding = $555 -> $204 refund."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1958-05-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"id.residency" = "full_year_resident"
+"id.estimated_payments" = "0.00"
+"id.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "30000.00", "2a" = "30000.00", "7" = "7", "7.ira_sep_simple" = "false", "15" = "ID", "14" = "400.00" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "5000.00" }
+
+[[documents]]
+kind = "ssa-1099"
+owner = "taxpayer"
+boxes = { "5" = "20000.00", "6" = "0.00" }
+
+[expected]
+"us.f1040.l6b" = "13850"
+"us.f1040.l11a" = "48850"
+"us.f1040.l13b" = "6000"
+"id.f40.l7" = "48850"
+"id.f39r.b.l7" = "13850"
+"id.f39r.b.l24" = "13850"
+"id.f40.l10" = "13850"
+"id.f40.l11" = "35000"
+"id.f40.l16" = "17750"
+"id.f40.l17" = "17250"
+"id.f40.l18" = "6000"
+"id.f40.l19" = "11250"
+"id.f40.l20" = "341"
+"id.f40.l31" = "10"
+"id.f40.l32" = "351"
+"id.f40.l43" = "155"
+"id.f40.l46" = "400"
+"id.f40.l50" = "555"
+"id.f40.l55" = "204"
+"id.f40.l56a" = "204"

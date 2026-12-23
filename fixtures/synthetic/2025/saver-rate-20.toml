@@ -1,0 +1,27 @@
+[meta]
+id = "saver-rate-20"
+tax_year = 2025
+jurisdictions = ["us"]
+provenance = "synthetic"
+source = "irs.f8880.2025 pp.1-2"
+notes = "Single adult, not dependent or student, no look-back distributions. W-2 code D employee deferral 1500; wages/AGI 24000. Line 6 min(1500,2000)=1500; line 9 20%; credit 1500*20/100=300, below available income tax. EIC declined to isolate saver credit."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1980-06-01"
+"us.taxpayer.claimed_as_dependent" = false
+"us.taxpayer.is_student_5_months" = false
+"us.taxpayer.saver_distributions" = "0"
+"us.eic.opt_out" = true
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "24000", "12a.code" = "D", "12a.amount" = "1500" }
+
+[expected]
+"us.f8880.l6.a" = "1500"
+"us.f8880.l10" = "300"
+"us.f8880.l12" = "300"
+"us.sch3.l4" = "300"

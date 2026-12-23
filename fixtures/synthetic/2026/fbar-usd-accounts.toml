@@ -1,0 +1,56 @@
+[meta]
+id = "fbar-usd-accounts-2026"
+tax_year = 2026
+jurisdictions = ["us"]
+provenance = "synthetic"
+source = "research/specs/2026/us/fbar.md; FinCEN FBAR instructions (v1.4) pp.4, 10-11, 15-16; 31 CFR 1010.350; irs.i1040sb.2025 pp.2-3"
+notes = "Single U.S. citizen in TY2026 with two USD-denominated foreign bank accounts ($14,500.00 in Canada and $2,100.50 -> $2,101 in United Kingdom) totaling $16,601 > $10,000, triggering FBAR requirement, Schedule B Part III 7a/7b, and under Form 8938 $50,000 last-day threshold."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1985-05-10"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.foreign.has_accounts" = true
+"us.foreign.taxpayer.is_us_person" = true
+"us.f8938.has_other_assets" = false
+"us.f8938.lives_abroad" = false
+"us.foreign_account.0.owner" = "taxpayer"
+"us.foreign_account.0.interest" = "financial_interest"
+"us.foreign_account.0.account_type" = "bank"
+"us.foreign_account.0.country" = "Canada"
+"us.foreign_account.0.country_code" = "CA"
+"us.foreign_account.0.currency" = "USD"
+"us.foreign_account.0.max_value" = "14500.00"
+"us.foreign_account.1.owner" = "taxpayer"
+"us.foreign_account.1.interest" = "financial_interest"
+"us.foreign_account.1.account_type" = "bank"
+"us.foreign_account.1.country" = "United Kingdom"
+"us.foreign_account.1.country_code" = "GB"
+"us.foreign_account.1.currency" = "USD"
+"us.foreign_account.1.max_value" = "2100.50"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "85000.00" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "350.00" }
+
+[expected]
+"us.fbar.account.0.max_value_usd" = "14500"
+"us.fbar.account.1.max_value_usd" = "2101"
+"us.fbar.taxpayer.aggregate" = "16601"
+"us.fbar.taxpayer.required" = "true"
+"us.schb.l7a.account" = "true"
+"us.schb.l7a.fbar" = "true"
+"us.schb.l7b" = "Canada, United Kingdom"
+"us.schb.l7b.countries.0" = "Canada, United Kingdom"
+"us.schb.required" = "true"
+"us.f8938.may_be_required" = "false"
+"us.schb.l4" = "350"
+"us.f1040.l2b" = "350"

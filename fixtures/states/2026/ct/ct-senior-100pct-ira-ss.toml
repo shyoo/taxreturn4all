@@ -1,0 +1,62 @@
+[meta]
+id = "ct-senior-100pct-ira-ss"
+tax_year = 2026
+jurisdictions = ["us", "ct"]
+provenance = "synthetic"
+source = "ctdrs.f1040.2026; ctdrs.i1040.2026 pp.8-10, 24-25; ctdrs.tcs.2026 pp.1-5; research/specs/2026/ct/resident.md"
+notes = "Spec Example 2: Single senior (age 67, DOB 1959-03-10), $40,000 pension ($800 CT wh), $10,000 non-Roth IRA (100% eligible in TY2026!), $10,000 bank interest, $24,000 SS (l6b = $20,400 -> FAGI $80,400). Line 41 SS subtraction = $14,400; Line 48b = round(($40,000 + $10,000) * 0.55) = $27,500; CT AGI = $38,500; Table A = $6,000; CT taxable = $32,500; Table B = $1,213; Table E 10% = $121; CT tax = $1,092; Tax due = $292."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1959-03-10"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.1099-r.0.ira_sep_simple" = false
+"us.1099-r.1.ira_sep_simple" = true
+"ct.residency" = "full_year_resident"
+"ct.other_state_credit_claimed" = false
+"ct.estimated_payments" = "0.00"
+"ct.use_tax.amount" = "0.00"
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "40000.00", "2a" = "40000.00", "7" = "7", "15" = "CT", "14" = "800.00" }
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "10000.00", "2a" = "10000.00", "7" = "7" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "10000.00" }
+
+[[documents]]
+kind = "ssa-1099"
+owner = "taxpayer"
+boxes = { "5" = "24000.00", "6" = "0.00" }
+
+[expected]
+"us.f1040.l4b" = "10000"
+"us.f1040.l5b" = "40000"
+"us.f1040.l6b" = "20400"
+"us.f1040.l11a" = "80400"
+"ct.f1040.l1" = "80400"
+"ct.sch1.l41" = "14400"
+"ct.sch1.l48b" = "27500"
+"ct.sch1.l50" = "41900"
+"ct.f1040.l4" = "41900"
+"ct.f1040.l5" = "38500"
+"ct.tcs.l2" = "6000"
+"ct.tcs.l3" = "32500"
+"ct.tcs.l4" = "1213"
+"ct.tcs.l9" = "121"
+"ct.tcs.l10" = "1092"
+"ct.f1040.l6" = "1092"
+"ct.f1040.l16" = "1092"
+"ct.f1040.l18" = "800"
+"ct.f1040.l26" = "292"
+"ct.f1040.l30" = "292"

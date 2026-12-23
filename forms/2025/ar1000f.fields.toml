@@ -1,0 +1,619 @@
+form = "f1000f"
+jurisdiction = "ar"
+year = 2025
+source = "ardfa.ar1000f.2025"
+pdf = "research/cache/ardfa.ar1000f.2025.pdf"
+sequence = "0"
+complete = false
+
+[[fields]]
+id = "id.taxpayer.name.first"
+field = "F_NR-1-4"
+kind = "text"
+page = 1
+rect = [56.2192, 641.25, 211.293, 655.067]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.middle"
+field = "F_NR-1-5"
+kind = "text"
+page = 1
+rect = [221.729, 641.087, 245.947, 654.863]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.last"
+field = "F_NR-1-6"
+kind = "text"
+page = 1
+rect = [257.682, 640.713, 369.541, 654.532]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "F_NR-1-8"
+kind = "ssn"
+page = 1
+rect = [431.802, 640.923, 577.328, 654.74]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.first"
+field = "F_NR-1-9"
+kind = "text"
+page = 1
+rect = [56.0013, 614.508, 210.749, 628.205]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.middle"
+field = "F_NR-1-10"
+kind = "text"
+page = 1
+rect = [221.015, 614.454, 245.343, 628.191]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.last"
+field = "F_NR-1-11"
+kind = "text"
+page = 1
+rect = [256.953, 614.03, 368.692, 627.847]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn"
+field = "F_NR-1-13"
+kind = "ssn"
+page = 1
+rect = [432.102, 614.512, 577.925, 628.33]
+pii = true
+
+[[fields]]
+id = "id.address.street"
+field = "F_NR-1-14"
+kind = "text"
+page = 1
+rect = [55.8919, 588.019, 417.964, 601.837]
+pii = true
+
+[[fields]]
+id = "id.address.city"
+field = "F_NR-1-15"
+kind = "text"
+page = 1
+rect = [55.8784, 560.225, 185.746, 574.043]
+pii = true
+
+[[fields]]
+id = "id.address.state"
+field = "F_NR-1-16"
+kind = "text"
+page = 1
+rect = [197.219, 560.734, 312.19, 574.552]
+pii = true
+
+[[fields]]
+id = "id.address.zip"
+field = "F_NR-1-17"
+kind = "text"
+page = 1
+rect = [324.203, 560.258, 405.557, 574.074]
+pii = true
+
+[[fields]]
+id = "id.address.country"
+field = "F_NR-1-19"
+kind = "text"
+page = 1
+rect = [424.584, 560.322, 577.97, 574.14]
+pii = true
+
+[[fields]]
+id = "ar.f1000f.l0.filing.single"
+field = "F_NR-1-33"
+kind = "checkbox"
+page = 1
+rect = [65.9844, 422.7, 79.7505, 435.887]
+pii = false
+on_value = "1"
+
+[[fields]]
+id = "ar.f1000f.l0.filing.mfj"
+field = "F_NR-1-33"
+kind = "checkbox"
+page = 1
+rect = [66.1172, 405.77, 79.8832, 419.449]
+pii = false
+on_value = "2"
+
+[[fields]]
+id = "ar.f1000f.l0.filing.hoh"
+field = "F_NR-1-33"
+kind = "checkbox"
+page = 1
+rect = [66.2344, 388.656, 79.9113, 402.012]
+pii = false
+on_value = "3"
+
+[[fields]]
+id = "ar.f1000f.l0.filing.mfs_same"
+field = "F_NR-1-33"
+kind = "checkbox"
+page = 1
+rect = [338.251, 423.384, 351.914, 436.386]
+pii = false
+on_value = "4"
+
+[[fields]]
+id = "ar.f1000f.l0.filing.mfs"
+field = "F_NR-1-33"
+kind = "checkbox"
+page = 1
+rect = [338.378, 406.077, 352.362, 419.085]
+pii = false
+on_value = "5"
+
+[[fields]]
+id = "ar.f1000f.l0.filing.qss"
+field = "F_NR-1-33"
+kind = "checkbox"
+page = 1
+rect = [338.456, 378.724, 351.949, 392.223]
+pii = false
+on_value = "6"
+
+[[fields]]
+id = "ar.f1000f.l7a.taxpayer"
+field = "F_NR-1-37"
+kind = "checkbox"
+page = 1
+rect = [62.3488, 346.498, 75.8761, 359.916]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "ar.f1000f.l7a.spouse"
+field = "F_NR-1-43"
+kind = "checkbox"
+page = 1
+rect = [62.5669, 328.716, 76.0942, 342.134]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "ar.f1000f.l7a.taxpayer_65"
+field = "F_NR-1-38"
+kind = "checkbox"
+page = 1
+rect = [136.149, 345.88, 149.676, 359.298]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "ar.f1000f.l7a.spouse_65"
+field = "F_NR-1-44"
+kind = "checkbox"
+page = 1
+rect = [136.331, 328.571, 149.858, 341.989]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "ar.f1000f.l7a.taxpayer_65_special"
+field = "F_NR-1-39"
+kind = "checkbox"
+page = 1
+rect = [217.185, 345.771, 230.712, 359.189]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "ar.f1000f.l7a.spouse_65_special"
+field = "F_NR-1-45"
+kind = "checkbox"
+page = 1
+rect = [217.204, 328.789, 230.731, 342.207]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "ar.f1000f.l7a.taxpayer_blind"
+field = "F_NR-1-40"
+kind = "checkbox"
+page = 1
+rect = [297.585, 346.244, 311.112, 359.444]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "ar.f1000f.l7a.spouse_blind"
+field = "F_NR-1-46"
+kind = "checkbox"
+page = 1
+rect = [297.603, 328.553, 311.13, 341.972]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "ar.f1000f.l7a.taxpayer_deaf"
+field = "F_NR-1-41"
+kind = "checkbox"
+page = 1
+rect = [360.658, 346.208, 374.185, 359.626]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "ar.f1000f.l7a.spouse_deaf"
+field = "F_NR-1-47"
+kind = "checkbox"
+page = 1
+rect = [361.004, 328.953, 374.531, 342.153]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "ar.f1000f.l7a.hoh_qss"
+field = "F_NR-1-42"
+kind = "checkbox"
+page = 1
+rect = [415.73, 346.389, 429.585, 359.807]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "ar.f1000f.l7a.boxes"
+field = "F_NR-1-48"
+kind = "text"
+page = 1
+rect = [449.734, 308.546, 463.172, 321.758]
+pii = false
+
+[[fields]]
+id = "ar.f1000f.l7a"
+field = "F_NR-1-49"
+kind = "money-dollars"
+page = 1
+rect = [497.747, 306.341, 567.817, 319.069]
+pii = false
+
+[[fields]]
+id = "ar.f1000f.l7b.count"
+field = "F_NR-1-68"
+kind = "text"
+page = 1
+rect = [450.529, 143.413, 463.815, 157.038]
+pii = false
+
+[[fields]]
+id = "ar.f1000f.l7b"
+field = "F_NR-1-69"
+kind = "money-dollars"
+page = 1
+rect = [497.225, 145.154, 566.892, 158.692]
+pii = false
+
+[[fields]]
+id = "ar.f1000f.l7c"
+field = "F_NR-1-70"
+kind = "money-dollars"
+page = 1
+rect = [497.568, 124.801, 567.106, 136.809]
+pii = false
+
+[[fields]]
+id = "id.taxpayer.ssn.page2"
+field = "F_NR-1-8"
+kind = "ssn"
+page = 2
+rect = [102.218, 701.492, 247.744, 715.309]
+pii = true
+
+[[fields]]
+id = "ar.f1000f.l8"
+field = "F_NR0-2-1"
+kind = "money-dollars"
+page = 2
+rect = [425.539, 662.661, 482.214, 673.462]
+pii = false
+
+[[fields]]
+id = "ar.f1000f.l10"
+field = "F_NR0-2-6"
+kind = "money-dollars"
+page = 2
+rect = [427.101, 634.184, 482.201, 643.293]
+pii = false
+
+[[fields]]
+id = "ar.f1000f.l11"
+field = "F_NR0-2-9"
+kind = "money-dollars"
+page = 2
+rect = [426.705, 616.546, 482.05, 626.854]
+pii = false
+
+[[fields]]
+id = "ar.f1000f.l12"
+field = "F_NR0-2-12"
+kind = "money-dollars"
+page = 2
+rect = [426.945, 599.418, 482.29, 609.318]
+pii = false
+
+[[fields]]
+id = "ar.f1000f.l13"
+field = "F_NR0-2-15"
+kind = "money-dollars"
+page = 2
+rect = [426.865, 582.298, 482.189, 592.743]
+pii = false
+
+[[fields]]
+id = "ar.f1000f.l14"
+field = "F_NR0-2-18"
+kind = "money-dollars"
+page = 2
+rect = [426.862, 564.92, 482.126, 574.794]
+pii = false
+
+[[fields]]
+id = "ar.f1000f.l15"
+field = "F_NR0-2-21"
+kind = "money-dollars"
+page = 2
+rect = [426.86, 547.854, 482.144, 558.327]
+pii = false
+
+[[fields]]
+id = "ar.f1000f.l16"
+field = "F_NR0-2-24"
+kind = "money-dollars"
+page = 2
+rect = [426.731, 530.384, 482.055, 540.856]
+pii = false
+
+[[fields]]
+id = "ar.f1000f.l18a"
+field = "F_NR0-2-31"
+kind = "money-dollars"
+page = 2
+rect = [425.822, 486.516, 482.198, 497.316]
+pii = false
+
+[[fields]]
+id = "ar.f1000f.l18b"
+field = "F_NR0-2-35"
+kind = "money-dollars"
+page = 2
+rect = [425.962, 460.225, 482.337, 471.025]
+pii = false
+
+[[fields]]
+id = "ar.f1000f.l19"
+field = "F_NR0-2-38"
+kind = "money-dollars"
+page = 2
+rect = [427.011, 441.931, 482.337, 451.939]
+pii = false
+
+[[fields]]
+id = "ar.f1000f.l20"
+field = "F_NR0-2-41"
+kind = "money-dollars"
+page = 2
+rect = [427.092, 424.565, 482.376, 434.52]
+pii = false
+
+[[fields]]
+id = "ar.f1000f.l21"
+field = "F_NR0-2-44"
+kind = "money-dollars"
+page = 2
+rect = [427.838, 407.266, 482.283, 417.384]
+pii = false
+
+[[fields]]
+id = "ar.f1000f.l22"
+field = "F_NR0-2-47"
+kind = "money-dollars"
+page = 2
+rect = [427.213, 390.386, 482.538, 400.613]
+pii = false
+
+[[fields]]
+id = "ar.f1000f.l23"
+field = "F_NR0-2-50"
+kind = "money-dollars"
+page = 2
+rect = [427.165, 373.076, 482.46, 383.058]
+pii = false
+
+[[fields]]
+id = "ar.f1000f.l24"
+field = "F_NR0-2-53"
+kind = "money-dollars"
+page = 2
+rect = [427.0, 356.056, 482.336, 365.765]
+pii = false
+
+[[fields]]
+id = "ar.f1000f.l25"
+field = "F_NR0-2-56"
+kind = "money-dollars"
+page = 2
+rect = [426.941, 333.738, 482.277, 344.538]
+pii = false
+
+[[fields]]
+id = "ar.f1000f.l26.low_income"
+field = "F_NR0-2-59"
+kind = "checkbox"
+page = 2
+rect = [71.818, 308.761, 81.9468, 318.905]
+pii = false
+on_value = "Choice1"
+
+[[fields]]
+id = "ar.f1000f.l26.standard"
+field = "F_NR0-2-59"
+kind = "checkbox"
+page = 2
+rect = [71.7906, 297.716, 81.8786, 307.778]
+pii = false
+on_value = "Choice2"
+
+[[fields]]
+id = "ar.f1000f.l26.itemized"
+field = "F_NR0-2-59"
+kind = "checkbox"
+page = 2
+rect = [71.9588, 286.572, 82.0468, 296.634]
+pii = false
+on_value = "Choice3"
+
+[[fields]]
+id = "ar.f1000f.l27"
+field = "F_NR0-2-60"
+kind = "money-dollars"
+page = 2
+rect = [426.85, 287.006, 482.169, 297.806]
+pii = false
+
+[[fields]]
+id = "ar.f1000f.l28"
+field = "F_NR0-2-62"
+kind = "money-dollars"
+page = 2
+rect = [426.884, 269.664, 482.224, 280.328]
+pii = false
+
+[[fields]]
+id = "ar.f1000f.l29"
+field = "F_NR0-2-64"
+kind = "money-dollars"
+page = 2
+rect = [426.89, 252.458, 482.201, 263.013]
+pii = false
+
+[[fields]]
+id = "ar.f1000f.l30"
+field = "F_NR0-2-66"
+kind = "money-dollars"
+page = 2
+rect = [509.005, 235.6, 565.163, 246.4]
+pii = false
+
+[[fields]]
+id = "ar.f1000f.l33"
+field = "F_NR0-2-69"
+kind = "money-dollars"
+page = 2
+rect = [508.462, 182.149, 564.65, 192.867]
+pii = false
+
+[[fields]]
+id = "ar.f1000f.l34"
+field = "F_NR0-2-70"
+kind = "money-dollars"
+page = 2
+rect = [425.952, 167.14, 482.088, 177.777]
+pii = false
+
+[[fields]]
+id = "ar.f1000f.l37"
+field = "F_NR0-2-73"
+kind = "money-dollars"
+page = 2
+rect = [508.658, 115.422, 564.851, 126.222]
+pii = false
+
+[[fields]]
+id = "ar.f1000f.l38"
+field = "F_NR0-2-74"
+kind = "money-dollars"
+page = 2
+rect = [508.633, 96.5887, 564.838, 107.225]
+pii = false
+
+[[fields]]
+id = "id.taxpayer.ssn.page3"
+field = "F_NR-1-8"
+kind = "ssn"
+page = 3
+rect = [102.218, 700.928, 247.744, 714.745]
+pii = true
+
+[[fields]]
+id = "ar.f1000f.l39a"
+field = "F_NR-3-1"
+kind = "money-dollars"
+page = 3
+rect = [512.51, 678.248, 567.192, 688.829]
+pii = false
+
+[[fields]]
+id = "ar.f1000f.l39b"
+field = "F_NR-3-1B"
+kind = "money-dollars"
+page = 3
+rect = [512.496, 660.955, 567.178, 671.536]
+pii = false
+
+[[fields]]
+id = "ar.f1000f.l40"
+field = "F_NR-3-2"
+kind = "money-dollars"
+page = 3
+rect = [512.613, 642.972, 567.192, 653.389]
+pii = false
+
+[[fields]]
+id = "ar.f1000f.l46"
+field = "F_NR-3-9"
+kind = "money-dollars"
+page = 3
+rect = [512.305, 535.49, 567.203, 546.29]
+pii = false
+
+[[fields]]
+id = "ar.f1000f.l47"
+field = "F_NR-3-10"
+kind = "money-dollars"
+page = 3
+rect = [512.015, 518.919, 567.172, 529.474]
+pii = false
+
+[[fields]]
+id = "ar.f1000f.l48"
+field = "F_NR-3-11"
+kind = "money-dollars"
+page = 3
+rect = [421.343, 500.302, 470.897, 509.575]
+pii = false
+
+[[fields]]
+id = "ar.f1000f.l50"
+field = "F_NR-3-13"
+kind = "money-dollars"
+page = 3
+rect = [515.479, 465.361, 566.818, 475.698]
+pii = false
+
+[[fields]]
+id = "ar.f1000f.l51"
+field = "F_NR-3-14"
+kind = "money-dollars"
+page = 3
+rect = [515.513, 447.869, 566.824, 458.288]
+pii = false
+
+[[fields]]
+id = "ar.f1000f.l52c"
+field = "F_NR-3-17"
+kind = "money-dollars"
+page = 3
+rect = [512.436, 412.803, 567.189, 423.603]
+pii = false

@@ -1,0 +1,42 @@
+[meta]
+id = "mo-mfc-senior-ss-pension"
+tax_year = 2026
+jurisdictions = ["us", "mo"]
+provenance = "synthetic"
+source = "research/specs/2026/mo/resident.md"
+notes = "MFJ combined return: taxpayer public pension ($48,967 indexed cap) and spouse age 62 (1964-12-31) Social Security exemption."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1960-05-01"
+"us.spouse.dob" = "1964-12-31"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"mo.residency" = "full_year_resident"
+"mo.moa.p3.public_pension.taxpayer" = "30000.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "50000.00", "15" = "MO", "16" = "50000.00", "17" = "1500.00" }
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "30000.00", "2a" = "30000.00", "7" = "7" }
+
+[[documents]]
+kind = "w2"
+owner = "spouse"
+boxes = { "1" = "30000.00", "15" = "MO", "16" = "30000.00", "17" = "800.00" }
+
+[[documents]]
+kind = "ssa-1099"
+owner = "spouse"
+boxes = { "5" = "25000.00" }
+
+[expected]
+"mo.moa.p3.a.l4y" = "30000"
+"mo.f1040.l8" = "51250"

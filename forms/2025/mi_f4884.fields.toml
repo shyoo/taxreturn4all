@@ -1,0 +1,163 @@
+form = "f4884"
+jurisdiction = "mi"
+year = 2025
+source = "mi-treasury.f4884.2025"
+pdf = "research/cache/mi-treasury.f4884.2025.pdf"
+sequence = "23"
+complete = false
+
+# Page 1 — Header
+
+[[fields]]
+id = "id.taxpayer.name.first"
+field = "Filer's First name"
+kind = "text"
+page = 1
+rect = [41.3174, 637.543, 178.298, 662.918]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.middle"
+field = "Filers Initial"
+kind = "text"
+page = 1
+rect = [180.962, 636.755, 200.983, 663.706]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.last"
+field = "Filer's Last name"
+kind = "text"
+page = 1
+rect = [205.546, 637.543, 378.923, 662.918]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.part1"
+field = "FSSN1"
+kind = "text"
+page = 1
+rect = [383.437, 639.1, 431.204, 662.695]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.part2"
+field = "FSSN2"
+kind = "text"
+page = 1
+rect = [450.207, 639.1, 486.839, 661.824]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.part3"
+field = "FSSN3"
+kind = "text"
+page = 1
+rect = [507.789, 639.1, 551.739, 662.914]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.first"
+field = "Spouse's First name"
+kind = "text"
+page = 1
+rect = [41.0147, 601.431, 179.48, 626.806]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.middle"
+field = "Spouse's Initial"
+kind = "text"
+page = 1
+rect = [180.962, 601.642, 200.983, 628.594]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.last"
+field = "Spouse's Last name"
+kind = "text"
+page = 1
+rect = [206.701, 601.431, 380.078, 626.806]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn.part1"
+field = "SpSSN1"
+kind = "text"
+page = 1
+rect = [383.243, 603.145, 431.009, 626.958]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn.part2"
+field = "SpSSN2"
+kind = "text"
+page = 1
+rect = [448.269, 603.145, 487.128, 627.614]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn.part3"
+field = "SpSSN3"
+kind = "text"
+page = 1
+rect = [505.644, 603.145, 553.41, 626.304]
+pii = true
+
+# Page 2 — Retirement and Pension Benefits Subtractions (Lines 16-19)
+
+[[fields]]
+id = "id.taxpayer.ssn.page2.part1"
+field = "FSSN1"
+kind = "text"
+page = 2
+rect = [387.171, 720.744, 431.834, 744.615]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page2.part2"
+field = "FSSN2"
+kind = "text"
+page = 2
+rect = [446.739, 721.488, 489.092, 745.36]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page2.part3"
+field = "FSSN3"
+kind = "text"
+page = 2
+rect = [505.202, 720.797, 547.555, 744.668]
+pii = true
+
+[[fields]]
+id = "mi.f4884.l16"
+field = "Line 16"
+kind = "money-dollars"
+page = 2
+rect = [460.211, 468.088, 560.289, 488.178]
+pii = false
+
+[[fields]]
+id = "mi.f4884.l17"
+field = "Line  17"
+kind = "money-dollars"
+page = 2
+rect = [459.443, 408.294, 559.521, 428.756]
+pii = false
+
+[[fields]]
+id = "mi.f4884.l18"
+field = "Line 18"
+kind = "money-dollars"
+page = 2
+rect = [458.65, 335.839, 558.728, 356.301]
+pii = false
+
+[[fields]]
+id = "mi.f4884.l19"
+field = "Line 19"
+kind = "money-dollars"
+page = 2
+rect = [459.646, 276.336, 559.724, 296.798]
+pii = false

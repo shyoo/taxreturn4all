@@ -1,0 +1,40 @@
+[meta]
+id = "fed-2026-f2555-feie"
+tax_year = 2026
+jurisdictions = ["us"]
+provenance = "synthetic"
+source = "research/specs/2026/us/phase7-forms.md Section 3.3; irs.dft.f2555.2026; irs.dft.i2555.2026; irs.dft.i1040gi.2026 p. 41; irs.rp-25-32.2025 § 4.39"
+notes = "Single taxpayer abroad all 365 days of 2026 with $160,000 foreign wages and $30,000 employer-provided housing -> $8,736 housing exclusion + $132,900 FEIE = $141,636 excluded (-$141,636 Schedule 1 line 8d), $18,364 AGI, $2,264 taxable income, and $543 FEITW tax."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1986-08-20"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.f2555.qualifies_test" = true
+"us.f2555.qualifying_days" = 365
+"us.f2555.l19" = "160000.00"
+"us.f2555.claiming_housing" = true
+"us.f2555.l28" = "30000.00"
+"us.f2555.l34" = "160000.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "160000.00" }
+
+[expected]
+"us.f2555.l29b" = "39870"
+"us.f2555.l30" = "30000"
+"us.f2555.l32" = "21264"
+"us.f2555.l33" = "8736"
+"us.f2555.l36" = "8736"
+"us.f2555.l40" = "132900"
+"us.f2555.l42" = "132900"
+"us.f2555.l45" = "141636"
+"us.sch1.l8d" = "-141636"
+"us.f1040.l9" = "18364"
+"us.f1040.l11b" = "18364"
+"us.f1040.l15" = "2264"
+"us.f2555.feiw_tax" = "543"
+"us.f1040.l16" = "543"

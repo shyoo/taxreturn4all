@@ -1,0 +1,39 @@
+[meta]
+id = "de-nonresident-zero-de"
+tax_year = 2026
+jurisdictions = ["us", "de"]
+provenance = "synthetic"
+source = "dedor.pitnon.2025; dedor.ipitnon.2025; research/specs/2026/de/phase2.md"
+notes = "Phase 2 Worked Example 1: Single age 35 nonresident with $100,000 PA W-2 and $0 DE-source income. DE AGI Col B (l30a) = $0, Col A (l38) = $100,000, unprorated std ded $3,250 -> taxable = $96,750, tentative tax = $5,369, ratio = 0.0000 -> prorated tax = $0, prorated personal credit = $0, total tax = $0."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1991-06-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"de.residency" = "nonresident"
+"de.combined_separate_elected" = false
+"de.other_state_credit_claimed" = false
+"de.local_tax_applicable" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "100000.00", "15" = "PA", "16" = "100000.00", "17" = "3070.00" }
+
+[expected]
+"de.pitnon.l17_col_a" = "100000"
+"de.pitnon.l17_col_b" = "0"
+"de.pitnon.l30a" = "0"
+"de.pitnon.l30b" = "100000"
+"de.pitnon.l38" = "100000"
+"de.pitnon.l39" = "3250"
+"de.pitnon.l42" = "96750"
+"de.pitnon.l43.tentative_tax" = "5369"
+"de.pitnon.l43" = "0"
+"de.pitnon.l44a" = "0"
+"de.pitnon.l48" = "0"
+"de.summary.agi" = "0"
+"de.summary.total_tax" = "0"
+"de.summary.refund_or_owed" = "0"

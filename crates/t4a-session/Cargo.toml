@@ -1,0 +1,42 @@
+[package]
+name = "t4a-session"
+version = "0.1.0"
+description = "Session engine implementing the UI API commands with optional AEAD encryption"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+t4a-ca-2025 = { path = "../t4a-ca-2025" }
+t4a-ca-2026 = { path = "../t4a-ca-2026" }
+t4a-fed-2025 = { path = "../t4a-fed-2025" }
+t4a-fed-2026 = { path = "../t4a-fed-2026" }
+t4a-ny-2025 = { path = "../t4a-ny-2025" }
+t4a-ny-2026 = { path = "../t4a-ny-2026" }
+t4a-graph = { path = "../t4a-graph" }
+t4a-model = { path = "../t4a-model" }
+t4a-state = { path = "../t4a-state" }
+t4a-states-2025 = { path = "../t4a-states-2025" }
+t4a-states-2026 = { path = "../t4a-states-2026" }
+t4a-money = { path = "../t4a-money" }
+t4a-pdf = { path = "../t4a-pdf" }
+lopdf = { version = "0.38", default-features = false }
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+chacha20poly1305.workspace = true
+argon2.workspace = true
+getrandom.workspace = true
+sha2 = "0.10"
+
+[dev-dependencies]
+t4a-extract = { path = "../t4a-extract" }
+t4a-import = { path = "../t4a-import" }
+base64 = "0.23.1"
+
+[lints]
+workspace = true
+
+[lib]
+doctest = false

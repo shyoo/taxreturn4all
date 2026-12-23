@@ -1,0 +1,35 @@
+[meta]
+id = "wv-nonresident-reciprocity-oh"
+tax_year = 2026
+jurisdictions = ["us", "wv"]
+provenance = "synthetic"
+source = "wv-tax.sch_a.2025 Part II; wv-tax.i_it140.2025 pp.17, 30; research/specs/2026/wv/phase2.md"
+notes = "Worked Example 2: Single Ohio domiciliary working in West Virginia with $60,000 WV W-2 wages and $2,400 WV withholding (<= 183 days). Under 5-state reciprocity (Schedule A Part II Special Nonresident), WV wages are exempt -> l26 = $0, IT-140 Line 8 = $0, refund = $2,400."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1990-06-20"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"wv.residency" = "nonresident"
+"wv.nr.domicile_state" = "OH"
+"wv.nr.more_than_183_days" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "15" = "WV", "16" = "60000.00", "17" = "2400.00" }
+
+[expected]
+"us.f1040.l11b" = "60000"
+"wv.f_it140.l6" = "2000"
+"wv.f_it140.l7" = "58000"
+"wv.sch_a.l24" = "0"
+"wv.sch_a.l26" = "0"
+"wv.sch_a.part1.l4" = "0"
+"wv.f_it140.l8" = "0"
+"wv.f_it140.l15" = "2400"
+"wv.f_it140.l28" = "2400"
+"wv.summary.total_tax" = "0"
+"wv.summary.refund_or_owed" = "2400"

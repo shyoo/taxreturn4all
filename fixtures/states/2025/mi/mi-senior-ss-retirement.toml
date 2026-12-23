@@ -1,0 +1,46 @@
+[meta]
+id = "mi-senior-ss-retirement"
+tax_year = 2025
+jurisdictions = ["us", "mi"]
+provenance = "synthetic"
+source = "mi-treasury.f4884.2025 p.2, Line 19; mi-treasury.f4884-instr.2025 pp.20, 22, 25 (Worksheet 3.3); mi-treasury.schedule1.2025 Lines 14, 27; mi-treasury.mi1040-book.2025 pp.5, 10; mi-leg.mcl206-30.2025 (MCL 206.30(9)(c)); IRS Pub 915 (2025); research/specs/2025/mi/resident.md"
+notes = "Single full-year Michigan retiree born 1961-06-15 (age 64) with $60,000 private pension (1099-R), $5,000 bank interest, and $24,000 Social Security (SSA-1099). Federal taxable SS = $20,400; Federal AGI = $85,400. MI Schedule 1 Line 14 subtracts $20,400 SS; Form 4884 Section D (TY2025 75% Lowering MI Costs Act phase-in) subtracts min($60,000, $49,423) = $49,423. Total subtractions = $69,823; MI income subject to tax = $15,577; less $5,800 personal exemption = $9,777 taxable income; 4.25% tax = $415.5225 rounded half-away to $416."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1961-06-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"mi.residency" = "full_year_resident"
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "2a" = "60000.00", "7" = "7", "7.ira_sep_simple" = "false" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "5000.00" }
+
+[[documents]]
+kind = "ssa-1099"
+owner = "taxpayer"
+boxes = { "5" = "24000.00", "6" = "0.00" }
+
+[expected]
+"us.f1040.l6a" = "24000"
+"us.f1040.l6b" = "20400"
+"us.f1040.l11a" = "85400"
+"mi.summary.agi" = "85400"
+"mi.sch1.l14" = "20400"
+"mi.f4884.l19" = "49423"
+"mi.sch1.l27" = "49423"
+"mi.sch1.l31" = "69823"
+"mi.mi1040.l14" = "15577"
+"mi.mi1040.l15" = "5800"
+"mi.mi1040.l16" = "9777"
+"mi.mi1040.l17" = "416"
+"mi.summary.total_tax" = "416"
+"mi.summary.refund_or_owed" = "-416"

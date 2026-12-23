@@ -1,0 +1,51 @@
+[meta]
+id = "ma-senior-ss-treasury-exempt"
+tax_year = 2025
+jurisdictions = ["us", "ma"]
+provenance = "synthetic"
+source = "2025 Form 1 Instructions pp.6, 10-11, 25; M.G.L. c. 62, §§ 2, 3"
+notes = "Single MA full-year resident age 68 (DOB 1957-08-12): private pension $40,000, MA bank interest $1,500 (100% taxable after TY2024 repeal of $100/$200 exemption), U.S. Treasury interest $3,000 (federally taxable, exempt in MA), Social Security $28,000 (federal taxable $23,800 -> fed AGI $68,300; exempt in MA). MA Total 5% income = $41,500. Exemptions: $4,400 personal + $700 age 65+ = $5,100. Taxable 5% income = $36,400. Tax at 5% = $1,820. No withholding -> $1,820 owed."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1957-08-12"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ma.residency" = "full_year_resident"
+"ma.bank_interest" = "1500.00"
+"ma.health_coverage.mcc_full_year" = true
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "40000.00", "2a" = "40000.00", "7" = "7", "7.ira_sep_simple" = "false" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "1500.00", "3" = "3000.00" }
+
+[[documents]]
+kind = "ssa-1099"
+owner = "taxpayer"
+boxes = { "5" = "28000.00" }
+
+[expected]
+"us.f1040.l6b" = "23800"
+"us.f1040.l11a" = "68300"
+"ma.f1.l2a" = "4400"
+"ma.f1.l2c" = "700"
+"ma.f1.l2g" = "5100"
+"ma.f1.l4" = "40000"
+"ma.f1.l5" = "1500"
+"ma.f1.l10" = "41500"
+"ma.f1.l17" = "41500"
+"ma.f1.l19" = "36400"
+"ma.f1.l21" = "36400"
+"ma.f1.l22" = "1820"
+"ma.f1.l28" = "1820"
+"ma.f1.l55" = "1820"
+"ma.summary.agi" = "41500"
+"ma.summary.total_tax" = "1820"
+"ma.summary.refund_or_owed" = "-1820"

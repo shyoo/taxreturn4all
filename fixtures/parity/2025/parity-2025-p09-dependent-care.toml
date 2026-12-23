@@ -1,0 +1,210 @@
+[meta]
+id = "parity-2025-p09-dependent-care"
+tax_year = 2025
+jurisdictions = ["us", "ca"]
+provenance = "synthetic"
+source = "research/P09-DEPENDENT-CARE-2025.md; independently derived from registered TY2025 IRS/FTB sources"
+notes = "Synthetic MFJ household in California with 2 qualifying children, exercising Form 2441 monthly earned-income/student deemed income and employer dependent care benefits allocation (Part III lines 12-31, Part II lines 3-11), Schedule 3 line 2, Form 1040 line 20, FTB 3506 Part IV lines 13-33, Side 1 lines 3-12, and Form 540 line 40."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1988-03-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.taxpayer.ssn_valid_for_eic" = true
+"us.taxpayer.is_qualifying_child_of_another" = false
+"us.taxpayer.can_be_claimed_as_dependent" = false
+"us.spouse.dob" = "1990-07-22"
+"us.spouse.ssn_valid_for_employment" = true
+"us.spouse.ssn_valid_for_eic" = true
+"us.eic.prior_disallowance" = "none"
+
+"us.person.0.relationship" = "son"
+"us.person.0.dob" = "2021-04-10"
+"us.person.0.citizenship" = "us_citizen"
+"us.person.0.ssn_valid_for_employment" = true
+"us.person.0.ssn_valid_for_eic" = true
+"us.person.0.has_valid_tin" = true
+"us.person.0.months_lived_with_taxpayer" = 12
+"us.person.0.is_full_time_student" = false
+"us.person.0.is_permanently_totally_disabled" = false
+"us.person.0.provided_over_half_own_support" = false
+"us.person.0.is_qc_of_other_taxpayer" = false
+"us.person.0.is_married" = false
+"us.person.0.has_competing_claim" = false
+"us.person.0.custodial_parent_released_claim" = false
+"us.person.0.multiple_support_agreement" = false
+
+"us.person.1.relationship" = "daughter"
+"us.person.1.dob" = "2023-08-15"
+"us.person.1.citizenship" = "us_citizen"
+"us.person.1.ssn_valid_for_employment" = true
+"us.person.1.ssn_valid_for_eic" = true
+"us.person.1.has_valid_tin" = true
+"us.person.1.months_lived_with_taxpayer" = 12
+"us.person.1.is_full_time_student" = false
+"us.person.1.is_permanently_totally_disabled" = false
+"us.person.1.provided_over_half_own_support" = false
+"us.person.1.is_qc_of_other_taxpayer" = false
+"us.person.1.is_married" = false
+"us.person.1.has_competing_claim" = false
+"us.person.1.custodial_parent_released_claim" = false
+"us.person.1.multiple_support_agreement" = false
+
+"us.dcare.qualifying_persons_count" = 2
+"us.dcare.expenses_incurred_2025" = "7000.00"
+"us.dcare.expenses_paid_2025" = "4000.00"
+"us.dcare.qualifying_persons_confirmed" = true
+"us.dcare.providers_eligible_confirmed" = true
+"us.dcare.work_related_confirmed" = true
+"us.dcare.provider_count" = 1
+"us.dcare.provider.0.household_employee" = false
+"us.dcare.provider.0.amount_paid" = "4000.00"
+"us.dcare.qp.0.expenses_paid_2025" = "2000.00"
+"us.dcare.qp.0.over12_disabled" = false
+"us.dcare.qp.1.expenses_paid_2025" = "2000.00"
+"us.dcare.qp.1.over12_disabled" = false
+"us.taxpayer.dcare.benefits_in_box1" = "0.00"
+
+"us.spouse.dcare.month.1.earned_income" = "800.00"
+"us.spouse.dcare.month.1.student_or_disabled" = false
+"us.spouse.dcare.month.2.earned_income" = "800.00"
+"us.spouse.dcare.month.2.student_or_disabled" = false
+"us.spouse.dcare.month.3.earned_income" = "800.00"
+"us.spouse.dcare.month.3.student_or_disabled" = false
+"us.spouse.dcare.month.4.earned_income" = "800.00"
+"us.spouse.dcare.month.4.student_or_disabled" = false
+"us.spouse.dcare.month.5.earned_income" = "0.00"
+"us.spouse.dcare.month.5.student_or_disabled" = true
+"us.spouse.dcare.month.6.earned_income" = "0.00"
+"us.spouse.dcare.month.6.student_or_disabled" = true
+"us.spouse.dcare.month.7.earned_income" = "0.00"
+"us.spouse.dcare.month.7.student_or_disabled" = true
+"us.spouse.dcare.month.8.earned_income" = "0.00"
+"us.spouse.dcare.month.8.student_or_disabled" = true
+"us.spouse.dcare.month.9.earned_income" = "0.00"
+"us.spouse.dcare.month.9.student_or_disabled" = true
+"us.spouse.dcare.month.10.earned_income" = "0.00"
+"us.spouse.dcare.month.10.student_or_disabled" = true
+"us.spouse.dcare.month.11.earned_income" = "0.00"
+"us.spouse.dcare.month.11.student_or_disabled" = true
+"us.spouse.dcare.month.12.earned_income" = "0.00"
+"us.spouse.dcare.month.12.student_or_disabled" = true
+
+"ca.residency" = "full_year_resident"
+"ca.health_coverage.full_year" = true
+"ca.use_tax.method" = "none"
+"ca.dependents.count" = 2
+"ca.taxpayer.earned_income" = "76800.00"
+"ca.spouse.earned_income" = "7200.00"
+"ca.ftb3506.qualifying_persons_count" = 2
+"ca.ftb3506.qualified_expenses" = "7000.00"
+"ca.ftb3506.eligibility_confirmed" = true
+"ca.ftb3506.benefits_calculation_confirmed" = true
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "76800.00", "2" = "3500.00", "3" = "76800.00", "4" = "4761.60", "5" = "76800.00", "6" = "1113.60", "10" = "3000.00", "15" = "CA", "16" = "76800.00", "17" = "1500.00" }
+
+[[documents]]
+kind = "w2"
+owner = "spouse"
+boxes = { "1" = "3200.00", "2" = "100.00", "3" = "3200.00", "4" = "198.40", "5" = "3200.00", "6" = "46.40", "15" = "CA", "16" = "3200.00", "17" = "50.00" }
+
+# Independent TY2025 derivation: research/P09-DEPENDENT-CARE-2025.md.
+# Derived from registered sources (irs.f2441.2025, irs.i2441.2025, irs.p503.2025,
+# irs.f1040.2025, irs.i1040gi.2025, irs.f1040s3.2025, irs.f1040s8.2025,
+# ftb.f540.2025, ftb.p540.2025, ftb.f3506.2025, ftb.i3506.2025).
+[expected]
+"us.dependents.count" = "2"
+"us.dependents.ctc_count" = "2"
+"us.dependents.odc_count" = "0"
+"us.f1040.l1a" = "80000"
+"us.f1040.l1z" = "80000"
+"us.f1040.l9" = "80000"
+"us.f1040.l11a" = "80000"
+"us.f1040.l11b" = "80000"
+"us.f1040.l12e" = "31500"
+"us.f1040.l15" = "48500"
+"us.f1040.l16" = "5346"
+"us.f2441.box_b" = "true"
+"us.f2441.l12" = "3000"
+"us.f2441.l15" = "3000"
+"us.f2441.l16" = "7000"
+"us.f2441.l17" = "3000"
+"us.f2441.l18" = "76800"
+"us.f2441.l19" = "7200"
+"us.f2441.l20" = "3000"
+"us.f2441.l21" = "5000"
+"us.f2441.l24" = "0"
+"us.f2441.l25" = "3000"
+"us.f2441.l26" = "0"
+"us.f2441.l27" = "6000"
+"us.f2441.l28" = "3000"
+"us.f2441.l29" = "3000"
+"us.f2441.l30" = "4000"
+"us.f2441.l31" = "3000"
+"us.f2441.l3" = "3000"
+"us.f2441.l4" = "76800"
+"us.f2441.l5" = "7200"
+"us.f2441.l6" = "3000"
+"us.f2441.l7" = "80000"
+"us.f2441.l8" = "0.20"
+"us.f2441.l9a" = "600"
+"us.f2441.l9c" = "600"
+"us.f2441.l10" = "5346"
+"us.f2441.l11" = "600"
+"us.sch3.l2" = "600"
+"us.sch8812.l12" = "4400"
+"us.sch8812.l13" = "4746"
+"us.sch8812.l14" = "4400"
+"us.f1040.l19" = "4400"
+"us.f1040.l20" = "600"
+"us.f1040.l21" = "5000"
+"us.f1040.l22" = "346"
+"us.f1040.l24" = "346"
+"us.f1040.l25a" = "3600"
+"us.f1040.l25d" = "3600"
+"us.f1040.l33" = "3600"
+"us.f1040.l34" = "3254"
+"us.f1040.l35a" = "3254"
+
+"ca.f540.l13" = "80000"
+"ca.f540.l18" = "11412"
+"ca.f540.l19" = "68588"
+"ca.f540.l31" = "1472"
+"ca.f540.l32" = "1256"
+"ca.f540.l35" = "216"
+"ca.f3506.l13" = "3000"
+"ca.f3506.l16" = "3000"
+"ca.f3506.l17" = "7000"
+"ca.f3506.l18" = "3000"
+"ca.f3506.l19" = "76800"
+"ca.f3506.l20" = "7200"
+"ca.f3506.l21" = "3000"
+"ca.f3506.l22" = "5000"
+"ca.f3506.l24" = "3000"
+"ca.f3506.l25" = "0"
+"ca.f3506.l26" = "3000"
+"ca.f3506.l27" = "0"
+"ca.f3506.l28" = "6000"
+"ca.f3506.l29" = "3000"
+"ca.f3506.l30" = "3000"
+"ca.f3506.l31" = "7000"
+"ca.f3506.l32" = "3000"
+"ca.f3506.l33" = "3000"
+"ca.f3506.l3" = "3000"
+"ca.f3506.l4" = "76800"
+"ca.f3506.l5" = "7200"
+"ca.f3506.l6" = "3000"
+"ca.f3506.l8" = "600"
+"ca.f3506.l10" = "204"
+"ca.f3506.l12" = "204"
+"ca.f540.l40" = "204"
+"ca.f540.l48" = "12"
+"ca.f540.l64" = "12"
+"ca.f540.l71" = "1550"
+"ca.f540.l78" = "1550"
+"ca.f540.l99" = "1538"
+"ca.f540.l115" = "1538"

@@ -1,0 +1,71 @@
+# Mississippi individual income tax sources, tax year 2025.
+
+[[source]]
+id = "ms-dor.f80-100.2025"
+title = "2025 Mississippi Individual Income Tax Instructions (Form 80-100)"
+publisher = "MS-DOR"
+url = "https://www.dor.ms.gov/sites/default/files/tax-forms/individual/80100251%202.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "f0d2eb70d26f0934dba9d7dbceb21ee519d038061210f703c084cfcc85f85824"
+notes = "Official MS DOR instruction booklet for Forms 80-105 (Resident) and 80-205 (Non-Resident/Part-Year), including TY2025 tax rates, standard deduction, exemptions, and retirement/Social Security exclusions."
+
+[[source]]
+id = "ms-dor.f80-105.2025"
+title = "2025 Mississippi Resident Individual Income Tax Return (Form 80-105)"
+publisher = "MS-DOR"
+url = "https://www.dor.ms.gov/sites/default/files/tax-forms/individual/80105258%201.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "57fa91016bf72d1ad734b83528985d8ea0a85501e4a0dbf1f44db83c6827d4fa"
+notes = "Official TY2025 Mississippi Resident Individual Income Tax Return (Form 80-105)."
+
+[[source]]
+id = "ms-dor.f80-107.2025"
+title = "2025 Mississippi Income/Withholding Tax Schedule (Form 80-107)"
+publisher = "MS-DOR"
+url = "https://www.dor.ms.gov/sites/default/files/tax-forms/individual/80107258%201.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "4e9aea160e43f6d93e7d1451eaaf1c1353a7c90c22189a9d215ab118db57039a"
+notes = "Supporting W-2/1099 income and Mississippi withholding schedule for Form 80-105."
+
+[[source]]
+id = "ms-dor.f80-108.2025"
+title = "2025 Mississippi Adjustments and Contributions Schedule (Form 80-108)"
+publisher = "MS-DOR"
+url = "https://www.dor.ms.gov/sites/default/files/tax-forms/individual/80108258%201.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "91fd67c2c1402671f1eea524abe98f10bf338d6cf05c8001d8efa68068fd86ed"
+notes = "Supporting adjustments, itemized deductions, and voluntary contributions schedule for Form 80-105."
+
+[[source]]
+id = "ms-leg.hb531.2022"
+title = "Mississippi House Bill 531 (2022 Regular Session) — Mississippi Tax Freedom Act of 2022"
+publisher = "MS-Legislature"
+url = "https://billstatus.ls.state.ms.us/documents/2022/pdf/HB/0500-0599/HB0531SG.pdf"
+revision = "2022"
+retrieved = "2026-11-21"
+sha256 = "ee4ff59c8b042765e8d08dd8a211e25e25925ae8a32f085471c5603d6c425e24"
+notes = "Enacted bill amending Miss. Code Ann. § 27-7-5 to phase down the rate on taxable income over $10,000 (4.4% for calendar year 2025)."
+
+[[source]]
+id = "ms-dor.f80-160.2025"
+title = "2025 Mississippi Credit for Income Tax Paid to One or More Other States (Form 80-160)"
+publisher = "MS-DOR"
+url = "https://www.dor.ms.gov/sites/default/files/tax-forms/individual/80160258%201.pdf"
+revision = "2025"
+retrieved = "2026-12-02"
+sha256 = "33bfbc6f193a0ffd1c10237797b53ad52ec3768840d940841558217f5bbaf73f"
+notes = "Official TY2025 Mississippi Form 80-160 computing resident/part-year credit for income taxes paid to another state."
+
+[[source]]
+id = "ms-dor.f80-205.2025"
+title = "2025 Mississippi Non-Resident / Part-Year Resident Individual Income Tax Return (Form 80-205)"
+publisher = "MS-DOR"
+url = "https://www.dor.ms.gov/sites/default/files/tax-forms/individual/80205258%201.pdf"
+revision = "2025"
+retrieved = "2026-12-02"
+sha256 = "2966f4cf997afa9b03e4c9ff6063161c466b72b171ef021333e4f69ef45bfcdc"
+notes = "Official TY2025 Mississippi Form 80-205 Non-Resident / Part-Year Resident return with standard deduction and personal exemption proration."

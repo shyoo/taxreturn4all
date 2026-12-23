@@ -1,0 +1,10 @@
+# Texas parameters for tax year 2025 (returns filed in 2026).
+#
+# Every group carries `source`: citations into documents registered in
+# research/sources/tx-2025.toml.
+# Amounts are dollar strings (parsed into Money); rates are percent strings.
+
+[individual_income_tax]
+source = "Tex. Const. art. VIII, § 24-a (tx-leg.txconst.2025, p. 163); Tex. Const. art. VIII, § 24-b (tx-leg.txconst.2025, pp. 163-164); TX Comptroller Texas Taxes directory (tx-comptroller.taxes.2025)"
+has_individual_income_tax = false
+rate = "0"

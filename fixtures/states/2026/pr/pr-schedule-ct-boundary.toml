@@ -1,0 +1,25 @@
+[meta]
+id = "pr-schedule-ct-boundary"
+tax_year = 2026
+jurisdictions = ["us", "pr"]
+provenance = "synthetic"
+source = "research/specs/2026/pr/resident.md; pr-hacienda.convocatoria_efile.2026; pr-hacienda.sch_ct_en.2025"
+notes = "Tier 1 boundary test: Puerto Rico Schedule CT (Crédito por Trabajo) is CPI-indexed annually and unpublished for TY2026, so claiming it must emit Diagnostic::unsupported with ID 'pr.schedule_ct'."
+expected_unsupported = ["pr.schedule_ct"]
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1992-07-12"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"pr.residency" = "full_year_resident"
+"pr.schedule_ct_claimed" = true
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "18000.00", "15" = "PR", "16" = "18000.00", "17" = "100.00" }
+
+[expected]
+"us.f1040.l11a" = "18000"

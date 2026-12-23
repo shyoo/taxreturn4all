@@ -1,0 +1,30 @@
+.warmstart/project.json
+
+# Build output
+target/
+/target/
+node_modules/
+dist/
+build/
+.svelte-kit/
+
+# Downloaded IRS/FTB source documents (reproducible via `cargo xtask fetch-sources`)
+/research/cache/
+
+# Real taxpayer data must never live in the repo. Keep it outside, e.g. under %USERPROFILE%\.taxreturn4all\
+/private/
+*.t4a
+
+# Synthetic browser scenario diagnostics
+playwright-report/
+test-results/
+
+# Private developed tools and provenance
+/internal_tools/
+
+# Formal verification caches and build artifacts
+/formal/.cache/
+/formal/lean/.lake/
+formal/tla/states/
+**/__pycache__/
+*.pyc

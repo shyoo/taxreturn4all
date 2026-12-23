@@ -1,0 +1,49 @@
+[meta]
+id = "ne-resident-ostc-ia"
+tax_year = 2026
+jurisdictions = ["us", "ne"]
+provenance = "synthetic"
+source = "nedor.f1040n.2026 p.2 Line 19; nedor.schs.2026 p.3 Schedule II; nedor.taxcalc.2026; research/specs/2026/ne/phase2.md"
+notes = "Phase 2 Worked Example 4: Single full-year NE resident with $60,000 NE W-2 ($2,000 NE WH) and $30,000 IA W-2 ($1,500 IA tax paid). Taxable = $81,150; L15 = $3,391; Sch II L3 = 0.33333; L4 = $1,130; L6 / L19 = $1,130; L18 = $176; L34 = $1,306; L35 = $2,085; due = $85."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1986-04-05"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ne.residency" = "full_year_resident"
+"ne.estimated_payments" = "0.00"
+"ne.other_state_credit_claimed" = true
+"ne.ostc.other_state" = "IA"
+"ne.ostc.qualifying_income" = "30000.00"
+"ne.ostc.tax_paid" = "1500.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "15" = "NE", "16" = "60000.00", "17" = "2000.00" }
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "30000.00", "15" = "IA", "16" = "30000.00", "17" = "1500.00" }
+
+[expected]
+"ne.f1040n.l5" = "90000"
+"ne.f1040n.l14" = "81150"
+"ne.f1040n.l15" = "3391"
+"ne.sch2.l1" = "3391"
+"ne.sch2.l2" = "30000"
+"ne.sch2.l4" = "1130"
+"ne.sch2.l5" = "1500"
+"ne.sch2.l6" = "1130"
+"ne.f1040n.l18" = "176"
+"ne.f1040n.l19" = "1130"
+"ne.f1040n.l34" = "1306"
+"ne.f1040n.l35" = "2085"
+"ne.f1040n.l36" = "2000"
+"ne.f1040n.l60" = "85"
+"ne.summary.agi" = "90000"
+"ne.summary.total_tax" = "2085"
+"ne.summary.refund_or_owed" = "-85"

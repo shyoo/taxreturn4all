@@ -1,0 +1,75 @@
+# Louisiana TY2026 official sources (RIB 26-019 CPI-U adjustments, IT-540ESi, R-1306, La. R.S.).
+# Baseline TY2025 Form IT-540/Instructions and Act 11 (2024 3ES) remain in research/sources/la-2025.toml.
+
+[[source]]
+id = "la-ldor.rib26-019.2026"
+title = "Louisiana Revenue Information Bulletin No. 26-019 — Inflation Adjustment to Standard Deduction and Retirement Income Exemption"
+publisher = "LA-LDOR"
+url = "https://dam.ldr.la.gov/lawspolicies/RIB%2026-019.pdf"
+revision = "RIB 26-019 (September 28, 2026)"
+retrieved = "2026-11-26"
+sha256 = "f22663cde2ebdf56eed6688779d25583e1c8fb86feaa773c8454b8735dd71067"
+notes = "Sets official TY2026 2.7% CPI-U indexed standard deduction ($12,838 Single/MFS; $25,676 MFJ/HOH/QSS) and Age 65+ retirement exemption ($12,324 per qualifying person)."
+
+[[source]]
+id = "la-ldor.it540esi.2026"
+title = "2026 Louisiana Form IT-540ESi — Declaration of Estimated Tax for Individuals Instructions"
+publisher = "LA-LDOR"
+url = "https://dam.ldr.la.gov/taxforms/IT540ESi-2026.pdf"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "5733a329213809222d304e87ab6ce17200790843490fc21240ce415ceb5947dd"
+notes = "Confirms 3% flat individual income tax rate and 2026 estimated tax worksheet."
+
+[[source]]
+id = "la-ldor.r1306.2026"
+title = "Louisiana Form R-1306 (1/26) — Employee Withholding Exemption Certificate (2026 Pre-RIB Revision)"
+publisher = "LA-LDOR"
+url = "https://dam.ldr.la.gov/taxforms/1306-1-26.pdf"
+revision = "1/26"
+retrieved = "2026-11-26"
+sha256 = "894da1932daa836b9817ccb1515ba81913838cb2957f7948368c4e67a2daab27"
+notes = "Earlier Jan 2026 withholding tables showing 3% withholding rate; standard deduction figures ($12,875/$25,750) superseded for IT-540 by RIB 26-019 ($12,838/$25,676)."
+
+[[source]]
+id = "la-leg.rs47-32.2026"
+title = "Louisiana Revised Statutes § 47:32 — Rates of tax (Individual 3%)"
+publisher = "LA-Legislature"
+url = "https://legis.la.gov/Legis/Law.aspx?d=101946"
+revision = "Current through Acts 2024, 3rd Ex. Sess., No. 11"
+retrieved = "2026-11-26"
+sha256 = "1739622410cc991a68d6502f2051a7cbb1f26c39c0efeb87285b009d3185cc0c"
+format = "html"
+notes = "Enacted 3% flat tax rate on individual net income."
+
+[[source]]
+id = "la-leg.rs47-44-1.2026"
+title = "Louisiana Revised Statutes § 47:44.1 — Annual retirement or disability income exemption"
+publisher = "LA-Legislature"
+url = "https://legis.la.gov/Legis/Law.aspx?d=102133"
+revision = "Current through Acts 2024, 3rd Ex. Sess., No. 11"
+retrieved = "2026-11-26"
+sha256 = "67878643446e7b14d71572c653fa19cdfd111b93b18921d64062d43cb0c5b2ff"
+format = "html"
+notes = "Base $12,000 age 65+ retirement exemption indexed annually by CPI-U starting Jan 1, 2026 (RIB 26-019 sets $12,324 for TY2026)."
+
+[[source]]
+id = "la-leg.rs47-297-8.2026"
+title = "Louisiana Revised Statutes § 47:297.8 — Earned income tax credit (5% refundable through Dec 31, 2030)"
+publisher = "LA-Legislature"
+url = "https://legis.la.gov/Legis/Law.aspx?d=453085"
+revision = "Current through Acts 2021, No. 453"
+retrieved = "2026-11-26"
+sha256 = "102eb8e0cad3c2b46426a96570c29564c827b9956ff6148bcf16ea7d65b9e637"
+format = "html"
+notes = "5% refundable Louisiana EIC matching IRC § 32 through 2030."
+
+[[source]]
+id = "la-ldor.r10606.2026"
+title = "Louisiana Form R-10606 (1/26) — Supplemental Worksheet for Credit for Taxes Paid to Other States"
+publisher = "LA-LDOR"
+url = "https://dam.ldr.la.gov/taxforms/10606-1-26-F.pdf"
+revision = "1/26"
+retrieved = "2026-11-30"
+sha256 = "40f3d61438112e46fc72af299025bcbedf6595ffbfa0ade1e75200770dc0e79b"
+notes = "Official LDOR Form R-10606 and instructions computing Schedule C Line 1A/1B Credit for Taxes Paid to Other States (La. R.S. 47:33)."

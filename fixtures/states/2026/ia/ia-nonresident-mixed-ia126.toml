@@ -1,0 +1,41 @@
+[meta]
+id = "ia-nonresident-mixed-ia126"
+tax_year = 2026
+jurisdictions = ["us", "ia"]
+provenance = "synthetic"
+source = "ia-leg.code-422-5.2026; ia-dor.ia126.2025; ia-dor.ia1040-instructions.2025; research/specs/2026/ia/phase2.md"
+notes = "Worked Example 3: Single nonresident with $60,000 TX W-2 and $40,000 IA W-2 ($1,200 IA wh). FTI = $83,900; tax = $3,188 less unprorated $40 credit = $3,148. IA 126: $40,000 / $100,000 = 0.400000 -> credit pct 0.600000 -> credit $1,889 -> balance $1,259 -> owed $59."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1990-02-20"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ia.residency" = "nonresident"
+"ia.nr.domicile_state" = "TX"
+"ia.local_tax_applicable" = false
+"ia.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "15" = "TX", "16" = "60000.00" }
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "40000.00", "15" = "IA", "16" = "40000.00", "17" = "1200.00" }
+
+[expected]
+"us.f1040.l11b" = "100000"
+"ia.ia1040.l5" = "3188"
+"ia.ia1040.l12" = "3148"
+"ia.ia126.l13" = "40000"
+"ia.ia126.l27" = "40000"
+"ia.ia126.l28" = "100000"
+"ia.ia126.l34" = "1889"
+"ia.ia1040.l13" = "1889"
+"ia.ia1040.l14" = "1259"
+"ia.summary.total_tax" = "1259"
+"ia.summary.refund_or_owed" = "-59"

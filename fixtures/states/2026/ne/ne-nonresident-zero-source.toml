@@ -1,0 +1,37 @@
+[meta]
+id = "ne-nonresident-zero-source"
+tax_year = 2026
+jurisdictions = ["us", "ne"]
+provenance = "synthetic"
+source = "nedor.f1040n.2026; nedor.schs.2026 p.4 Schedule III; nedor.taxcalc.2026; research/specs/2026/ne/phase2.md"
+notes = "Phase 2 Worked Example 1: Single NE nonresident with $100,000 TX W-2 and zero Nebraska-source income (Sch III L1 = $0, L4 = 0.00000, L6a = $3,846, L8 = $3,670, L9 = $0, Form 1040N L18 = $0, total tax = $0)."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1990-01-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ne.residency" = "nonresident"
+"ne.estimated_payments" = "0.00"
+"ne.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "100000.00", "15" = "TX", "16" = "100000.00", "17" = "0.00" }
+
+[expected]
+"ne.f1040n.l14" = "91150"
+"ne.sch3.l1" = "0"
+"ne.sch3.l3" = "0"
+"ne.sch3.l6a" = "3846"
+"ne.sch3.l7" = "176"
+"ne.sch3.l8" = "3670"
+"ne.sch3.l9" = "0"
+"ne.f1040n.l15" = "0"
+"ne.f1040n.l18" = "0"
+"ne.f1040n.l35" = "0"
+"ne.summary.agi" = "100000"
+"ne.summary.total_tax" = "0"
+"ne.summary.refund_or_owed" = "0"

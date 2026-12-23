@@ -1,0 +1,187 @@
+# District of Columbia individual income tax sources, tax year 2025.
+
+[[source]]
+id = "dc-otr.d40-book.2025"
+title = "2025 District of Columbia Individual Income Tax Forms and Instructions (D-40 Booklet)"
+publisher = "DC-OTR"
+url = "https://otr.cfo.dc.gov/sites/default/files/dc/sites/otr/publication/attachments/2025_D40_Book_082026_v1.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "6c1df426c2a6b4cdbe5182f7b83b3f9c0cf31011ce177f1ce404ed566d1754d0"
+notes = "Official TY2025 DC OTR Individual Income Tax Forms and Instructions Booklet."
+
+[[source]]
+id = "dc-otr.d40.2025"
+title = "2025 District of Columbia Individual Income Tax Return (Form D-40)"
+publisher = "DC-OTR"
+url = "https://otr.cfo.dc.gov/sites/default/files/dc/sites/otr/publication/attachments/2025_D40_Form_030526.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "de6ea48743efaee58c50a517aef5b81406210207062e7e281a705adbdd6453c2"
+notes = "Official TY2025 Form D-40 Individual Income Tax Return."
+
+[[source]]
+id = "dc-otr.d40_fillable.2025"
+title = "2025 District of Columbia Individual Income Tax Return (Form D-40, Fill-in)"
+publisher = "DC-OTR"
+url = "https://otr.cfo.dc.gov/sites/default/files/dc/sites/otr/publication/attachments/2025_D40_Form_0002_030526.pdf"
+revision = "2025"
+retrieved = "2026-11-26"
+sha256 = "bb8898a4fc8fb3895e24b34343dc604dd880e40ca77f35bc9366994b5ab2698e"
+notes = "Official TY2025 fillable AcroForm Form D-40 (Fill-in)."
+
+[[source]]
+id = "dc-otr.schs.2025"
+title = "2025 District of Columbia D-40 Schedule S (Supplemental Information and Dependents)"
+publisher = "DC-OTR"
+url = "https://otr.cfo.dc.gov/sites/default/files/dc/sites/otr/publication/attachments/2025_Schedule_S_030526.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "bcf160f0d088e3cb1da9db16568cebf3d8a7174aac70cca94c88a5af22cd64b4"
+notes = "Official TY2025 D-40 Schedule S."
+
+[[source]]
+id = "dc-otr.schs_fillable.2025"
+title = "2025 District of Columbia D-40 Schedule S (Fill-in)"
+publisher = "DC-OTR"
+url = "https://otr.cfo.dc.gov/sites/default/files/dc/sites/otr/publication/attachments/2025_Schedule_S_0002_030526.pdf"
+revision = "2025"
+retrieved = "2026-11-26"
+sha256 = "0af0dac638f0d02369ace4271f631d6a27f37e9ef76315318481259404a605cb"
+notes = "Official TY2025 fillable AcroForm D-40 Schedule S (Fill-in)."
+
+[[source]]
+id = "dc-otr.schi.2025"
+title = "2025 District of Columbia D-40 Schedule I (Additions to and Subtractions from Federal AGI)"
+publisher = "DC-OTR"
+url = "https://otr.cfo.dc.gov/sites/default/files/dc/sites/otr/publication/attachments/2025_Schedule_I_021226.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "ca727602fba4e4f569403d15c2013752c66c5d6a68e6d395af8657befe2903eb"
+notes = "Official TY2025 D-40 Schedule I."
+
+[[source]]
+id = "dc-otr.schi_fillable.2025"
+title = "2025 District of Columbia D-40 Schedule I (Fill-in)"
+publisher = "DC-OTR"
+url = "https://otr.cfo.dc.gov/sites/default/files/dc/sites/otr/publication/attachments/2025_Schedule_I_0002_021226.pdf"
+revision = "2025"
+retrieved = "2026-11-26"
+sha256 = "6899c94f1577ddb99331b6d983577829360e93556c8077fcef2a24e10b1e8c8d"
+notes = "Official TY2025 fillable AcroForm D-40 Schedule I (Fill-in)."
+
+[[source]]
+id = "dc-otr.schu.2025"
+title = "2025 District of Columbia D-40 Schedule U (Additional Miscellaneous Credits and Contributions)"
+publisher = "DC-OTR"
+url = "https://otr.cfo.dc.gov/sites/default/files/dc/sites/otr/publication/attachments/2025_Schedule_U_021226.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "7a8f1d82674c0d66fbf431a4f8e4d87ce0951a9d24a5f60294d2b583a2c863c5"
+notes = "Official TY2025 D-40 Schedule U."
+
+[[source]]
+id = "dc-otr.schelc.2025"
+title = "2025 District of Columbia Schedule ELC (Keep Child Care Affordable Tax Credit)"
+publisher = "DC-OTR"
+url = "https://otr.cfo.dc.gov/sites/default/files/dc/sites/otr/publication/attachments/2025_Schedule_ELC_021226.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "bbaf5961e8313eb02b540dab3d13039b19c19fa797de78b7fe6209672c4ac661"
+notes = "Official TY2025 Schedule ELC."
+
+[[source]]
+id = "dc-otr.schh.2025"
+title = "2025 District of Columbia Schedule H (Homeowner and Renter Property Tax Credit)"
+publisher = "DC-OTR"
+url = "https://otr.cfo.dc.gov/sites/default/files/dc/sites/otr/publication/attachments/2025_Schedule_H_021226.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "553943f4be10d5a0b68e69570654c52e31c481b3c3257462689a42bed82680b9"
+notes = "Official TY2025 Schedule H (Tier 1 boundary)."
+
+[[source]]
+id = "dc-otr.schhsr.2025"
+title = "2025 District of Columbia Schedule HSR (DC Health Care Shared Responsibility)"
+publisher = "DC-OTR"
+url = "https://otr.cfo.dc.gov/sites/default/files/dc/sites/otr/publication/attachments/2025_Schedule_HSR_021226.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "d98838abc768b6b4bf63a94f2ebf995c455fe86d0dd661cf69f4e4f4733502bb"
+notes = "Official TY2025 Schedule HSR (Tier 1 boundary)."
+
+[[source]]
+id = "dc-otr.d40b.2025"
+title = "2025 District of Columbia Form D-40B (Nonresident Request for Refund)"
+publisher = "DC-OTR"
+url = "https://otr.cfo.dc.gov/sites/default/files/dc/sites/otr/publication/attachments/2025_D40B_Form_012026.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "1cc5bc24e49ef84e3473944103bf8b247986f219957c8e3673e8cd98ef3da7d7"
+notes = "Official TY2025 Form D-40B (Tier 1 boundary)."
+
+[[source]]
+id = "dc-leg.dc47-1801-04.2025"
+title = "D.C. Code § 47-1801.04 — General definitions (including standard deduction)"
+publisher = "DC-Legislature"
+url = "https://code.dccouncil.gov/us/dc/council/code/sections/47-1801.04"
+format = "html"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "3e203731254a5c3c29d34dfbadb981ebacc0d6b086abe8ddc9b19d67debbbbda"
+notes = "Statutory definitions for DC income tax, including IRC conformity and standard deduction."
+
+[[source]]
+id = "dc-leg.dc47-1803-02.2025"
+title = "D.C. Code § 47-1803.02 — Gross income; items included and excluded"
+publisher = "DC-Legislature"
+url = "https://code.dccouncil.gov/us/dc/council/code/sections/47-1803.02"
+format = "html"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "3a3c700e15f47ffb78d5870b6505acff1f91043b3322c58f0c6b464e46f2e7f2"
+notes = "Statutory gross income inclusions and exclusions for District of Columbia income tax."
+
+[[source]]
+id = "dc-leg.dc47-1803-03.2025"
+title = "D.C. Code § 47-1803.03 — Deductions allowed"
+publisher = "DC-Legislature"
+url = "https://code.dccouncil.gov/us/dc/council/code/sections/47-1803.03"
+format = "html"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "ac72a612f55fe1659203c5f95cefbea2391b6cc095bfc4c155ff77f3ddb75392"
+notes = "Statutory standard deduction, itemized deduction limitation, and personal exemption rules."
+
+[[source]]
+id = "dc-leg.dc47-1806-02.2025"
+title = "D.C. Code § 47-1806.02 — Personal exemptions"
+publisher = "DC-Legislature"
+url = "https://code.dccouncil.gov/us/dc/council/code/sections/47-1806.02"
+format = "html"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "be1a4e2693c523009be1e4f20ea28e19e8d3b2f144649f4bf2b71389f4fd72bc"
+notes = "Statutory personal exemption rules (eliminated post-TCJA)."
+
+[[source]]
+id = "dc-leg.dc47-1806-03.2025"
+title = "D.C. Code § 47-1806.03 — Tax on residents and nonresidents"
+publisher = "DC-Legislature"
+url = "https://code.dccouncil.gov/us/dc/council/code/sections/47-1806.03"
+format = "html"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "ffa7b386cde578c8776f1987383731fb63412d5faf20601fe18911f57fd70d27"
+notes = "Statutory DC individual income tax rate schedule and brackets."
+
+[[source]]
+id = "dc-leg.dc47-1806-04.2025"
+title = "D.C. Code § 47-1806.04 — Tax credits"
+publisher = "DC-Legislature"
+url = "https://code.dccouncil.gov/us/dc/council/code/sections/47-1806.04"
+format = "html"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "21d7d2fd7033d32c38fc5bf55697f3023a13acce30096a956e82f6a46cee5f89"
+notes = "Statutory DC EITC, Keep Child Care Affordable credit, and other-state tax credit."

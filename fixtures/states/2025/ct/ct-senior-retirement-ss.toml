@@ -1,0 +1,62 @@
+[meta]
+id = "ct-senior-retirement-ss"
+tax_year = 2025
+jurisdictions = ["us", "ct"]
+provenance = "synthetic"
+source = "ctdrs.f1040.2025; ctdrs.i1040.2025 pp.8-10, 24-25; ctdrs.tcs.2025 pp.1-5"
+notes = "Single senior (age 67, DOB 1958-03-10) with $40,000 private pension ($800 CT withholding), $10,000 non-Roth IRA distribution, $10,000 bank interest, and $24,000 Social Security (federally taxable $20,400 -> FAGI $80,400). Because FAGI is in $80,000-$82,499: Schedule 1 Line 41 SS adjustment caps CT taxable SS at 25% * min($24,000, $47,000) = $6,000 -> subtraction $14,400; Line 48b Pension/IRA = round(($40,000 + 75% * $10,000) * 0.55) = $26,125. CT AGI = $80,400 - $40,525 = $39,875. Table A exemption ($39k-$40k) = $5,000 -> CT taxable $34,875 -> Table B tax = round($200 + $24,875 * 4.5%) = $1,319 -> Table E 10% credit = $132 -> CT tax $1,187 -> $387 tax due."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1958-03-10"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.ira.taxpayer.prior_basis" = "0.00"
+"us.ira.taxpayer.year_end_value" = "0.00"
+"ct.residency" = "full_year_resident"
+"ct.other_state_credit_claimed" = false
+"ct.estimated_payments" = "0.00"
+"ct.use_tax.amount" = "0.00"
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "40000.00", "2a" = "40000.00", "7" = "7", "7.ira_sep_simple" = "false", "15" = "CT", "14" = "800.00" }
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "10000.00", "2a" = "10000.00", "7" = "7", "7.ira_sep_simple" = "true" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "10000.00" }
+
+[[documents]]
+kind = "ssa-1099"
+owner = "taxpayer"
+boxes = { "5" = "24000.00", "6" = "0.00" }
+
+[expected]
+"us.f1040.l4b" = "10000"
+"us.f1040.l5b" = "40000"
+"us.f1040.l6b" = "20400"
+"us.f1040.l11a" = "80400"
+"ct.f1040.l1" = "80400"
+"ct.sch1.l41" = "14400"
+"ct.sch1.l48b" = "26125"
+"ct.sch1.l50" = "40525"
+"ct.f1040.l4" = "40525"
+"ct.f1040.l5" = "39875"
+"ct.tcs.l2" = "5000"
+"ct.tcs.l3" = "34875"
+"ct.tcs.l4" = "1319"
+"ct.tcs.l9" = "132"
+"ct.tcs.l10" = "1187"
+"ct.f1040.l6" = "1187"
+"ct.f1040.l16" = "1187"
+"ct.f1040.l18" = "800"
+"ct.f1040.l26" = "387"
+"ct.f1040.l30" = "387"

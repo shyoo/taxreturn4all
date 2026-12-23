@@ -1,0 +1,47 @@
+[meta]
+id = "az-high-earner-phaseout"
+tax_year = 2026
+jurisdictions = ["us", "az"]
+provenance = "synthetic"
+source = "A.R.S. § 43-1073.01; H.B. 4168 § 18; research/specs/2026/az/resident.md"
+notes = "Spec Example 3: High-income MFJ, FAGI $412,000, 2 children under 17, $0 charitable, $9,500 AZ withholding. Std ded $32,200 -> taxable $379,800 * 2.5% = $9,495; DTC excess $12,000 -> 12 steps -> 60% reduction -> 40% of $250 = $100; tax $9,395; refund +$105."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1981-03-20"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.dob" = "1983-07-11"
+"us.spouse.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.person.0.relationship" = "son"
+"us.person.0.dob" = "2015-05-01"
+"us.person.0.citizenship" = "us_citizen"
+"us.person.0.ssn_valid_for_employment" = true
+"us.person.0.months_lived_with_taxpayer" = 12
+"us.person.1.relationship" = "daughter"
+"us.person.1.dob" = "2018-09-12"
+"us.person.1.citizenship" = "us_citizen"
+"us.person.1.ssn_valid_for_employment" = true
+"us.person.1.months_lived_with_taxpayer" = 12
+"az.residency" = "full_year_resident"
+"az.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "262000.00", "15" = "AZ", "16" = "262000.00", "17" = "6000.00" }
+
+[[documents]]
+kind = "w2"
+owner = "spouse"
+boxes = { "1" = "150000.00", "15" = "AZ", "16" = "150000.00", "17" = "3500.00" }
+
+[expected]
+"az.f140.l43" = "32200"
+"az.f140.l45" = "379800"
+"az.f140.l46" = "9495"
+"az.f140.l49" = "100"
+"az.f140.l52" = "9395"
+"az.summary.total_tax" = "9395"
+"az.summary.refund_or_owed" = "105"

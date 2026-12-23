@@ -1,0 +1,54 @@
+# Michigan Department of Treasury and Michigan Legislature sources, tax year 2026.
+
+[[source]]
+id = "mi-treasury.f446.2026"
+title = "2026 Michigan Income Tax Withholding Guide (Form 446, Rev. 02-26)"
+publisher = "MI-Treasury"
+url = "https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/SUW/TY2026/446_Withholding-Guide_2026.pdf"
+revision = "2026-02"
+retrieved = "2026-11-26"
+sha256 = "5cfe50e6842338649de7f97027f39659d830bb87e64e0c5834cf8e61b3a91b04"
+notes = "Official Michigan Department of Treasury TY2026 withholding guide confirming the 4.25% individual income tax rate and $5,900 indexed personal exemption for tax year 2026."
+
+[[source]]
+id = "mi-treasury.mi1040es.2026"
+title = "2026 Michigan Estimated Income Tax for Individuals (Form MI-1040ES)"
+publisher = "MI-Treasury"
+url = "https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/IIT/TY2025/MI-1040ES-(2026).pdf"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "eabda335b541bb7adebe8b437fff47e941c7d558eb50f1d0c4fb2f7a364265b5"
+notes = "Official 2026 Michigan Form MI-1040ES estimated tax instructions and worksheet confirming the 4.25% (0.0425) individual income tax rate."
+
+[[source]]
+id = "mi-treasury.rab2026-1.2026"
+title = "Michigan Revenue Administrative Bulletin 2026-1: Individual Income Tax Treatment of Retirement and Pension Benefits"
+publisher = "MI-Treasury"
+url = "https://www.michigan.gov/taxes/rep-legal/rab/2026-revenue-administrative-bulletins/revenue-administrative-bulletin-2026-1"
+revision = "2026-01-08"
+retrieved = "2026-11-26"
+sha256 = "eb1ad51083093e894a5fe7766c79639f3b0f15e8c1e940758c850dc993d1c0e0"
+format = "html"
+notes = "Official MI Treasury RAB 2026-1 (approved Jan. 8, 2026) explaining full 100% Lowering MI Costs Act (PA 4 of 2023) retirement subtraction phase-in in TY2026+ and 2025 PA 24 removal of Social Security reduction from the Tier 3 standard deduction for TY2026-2028."
+
+[[source]]
+id = "mi-leg.mcl206-51.2026"
+title = "Michigan Compiled Laws § 206.51 (Individual Income Tax Rate)"
+publisher = "MI-Legislature"
+url = "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-206-51"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "dd7116df325f7e3f890dd09d37163f46e35cdaec43f056702ce40b838e9bb468"
+format = "html"
+notes = "Official Michigan Legislature statute establishing the 4.25% individual income tax rate."
+
+[[source]]
+id = "mi-leg.mcl206-30.2026"
+title = "Michigan Compiled Laws § 206.30 (Taxable Income, Exemptions, Retirement Subtractions, and Tips/Overtime)"
+publisher = "MI-Legislature"
+url = "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-206-30"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "69d7d7283d6284c7cd702b589b4597f16adf2f15a160e0af29eb0793f1c68009"
+format = "html"
+notes = "Enacted MCL § 206.30 (including 2025 PA 24 and 2026 PA 39) covering CPI-indexed exemptions, 100% TY2026 retirement deduction phase-in, Tier 3 standard deduction SS interaction for 2026-2028, TY2026-2028 IRC § 224 tips and § 225 overtime subtraction (§ 206.30(1)(ee)), and federal business nonconformity addbacks (§ 206.30(1)(ff)-(gg))."

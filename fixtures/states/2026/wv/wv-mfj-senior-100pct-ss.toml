@@ -1,0 +1,39 @@
+[meta]
+id = "wv-mfj-senior-100pct-ss"
+tax_year = 2026
+jurisdictions = ["us", "wv"]
+provenance = "synthetic"
+source = "research/specs/2026/wv/resident.md"
+notes = "MFJ seniors (dob <= 1961-12-31) with high FAGI receive 100% SS subtraction (cliff removed TY2026) plus $8,000 senior modification."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1961-05-01"
+"us.spouse.dob" = "1961-12-31"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"wv.residency" = "full_year_resident"
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "90000.00", "2a" = "90000.00", "7" = "7" }
+
+[[documents]]
+kind = "1099-r"
+owner = "spouse"
+boxes = { "1" = "10000.00", "2a" = "10000.00", "7" = "7" }
+
+[[documents]]
+kind = "ssa-1099"
+owner = "taxpayer"
+boxes = { "5" = "35294.00" }
+
+[expected]
+"wv.sch_m.l34" = "30000"
+"wv.sch_m.l47" = "8000"
+"wv.f_it140.l4" = "92000"
+"wv.f_it140.l7" = "88000"
+"wv.f_it140.l8" = "3233"

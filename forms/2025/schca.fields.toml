@@ -1,0 +1,1983 @@
+form = "schca"
+jurisdiction = "ca"
+year = 2025
+source = "ftb.blank.schca.2025"
+pdf = "forms/official/2025/schca.pdf"
+sequence = "1"
+complete = false
+
+[[fields]]
+id = "id.taxpayer.name"
+field = "540ca_form - 1000"
+kind = "text"
+page = 1
+rect = [37.2, 681.5, 461.61, 698.5]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "540ca_form - 1001"
+kind = "ssn"
+page = 1
+rect = [465.6, 681.5, 571.5, 698.5]
+pii = true
+
+[[fields]]
+id = "ca.schca.l1a.a"
+field = "540ca_form - 1002"
+kind = "money-dollars"
+page = 1
+rect = [249.276, 632.88, 340.436, 650.38]
+pii = false
+
+[[fields]]
+id = "ca.schca.l1a.b"
+field = "540ca_form - 1003"
+kind = "money-dollars"
+page = 1
+rect = [364.45, 632.88, 455.61, 650.38]
+pii = false
+
+[[fields]]
+id = "ca.schca.l1a.c"
+field = "540ca_form - 1004"
+kind = "money-dollars"
+page = 1
+rect = [480.34, 632.88, 571.5, 650.38]
+pii = false
+
+[[fields]]
+id = "ca.schca.l1b.a"
+field = "540ca_form - 1005"
+kind = "money-dollars"
+page = 1
+rect = [249.276, 609.0, 340.436, 626.5]
+pii = false
+
+[[fields]]
+id = "ca.schca.l1b.b"
+field = "540ca_form - 1006"
+kind = "money-dollars"
+page = 1
+rect = [364.45, 609.0, 455.61, 626.5]
+pii = false
+
+[[fields]]
+id = "ca.schca.l1b.c"
+field = "540ca_form - 1007"
+kind = "money-dollars"
+page = 1
+rect = [479.74, 609.0, 570.9, 626.5]
+pii = false
+
+[[fields]]
+id = "ca.schca.l1c.a"
+field = "540ca_form - 1008"
+kind = "money-dollars"
+page = 1
+rect = [249.276, 585.12, 340.436, 602.62]
+pii = false
+
+[[fields]]
+id = "ca.schca.l1c.b"
+field = "540ca_form - 1009"
+kind = "money-dollars"
+page = 1
+rect = [364.45, 585.12, 455.61, 602.62]
+pii = false
+
+[[fields]]
+id = "ca.schca.l1c.c"
+field = "540ca_form - 1010"
+kind = "money-dollars"
+page = 1
+rect = [479.74, 585.12, 570.9, 602.62]
+pii = false
+
+[[fields]]
+id = "ca.schca.l1d.a"
+field = "540ca_form - 1011"
+kind = "money-dollars"
+page = 1
+rect = [249.276, 561.24, 340.436, 578.74]
+pii = false
+
+[[fields]]
+id = "ca.schca.l1d.b"
+field = "540ca_form - 1012"
+kind = "money-dollars"
+page = 1
+rect = [364.45, 561.24, 455.61, 578.74]
+pii = false
+
+[[fields]]
+id = "ca.schca.l1d.c"
+field = "540ca_form - 1013"
+kind = "money-dollars"
+page = 1
+rect = [479.74, 561.24, 570.9, 578.74]
+pii = false
+
+[[fields]]
+id = "ca.schca.l1e.a"
+field = "540ca_form - 1014"
+kind = "money-dollars"
+page = 1
+rect = [249.276, 536.9, 340.436, 554.4]
+pii = false
+
+[[fields]]
+id = "ca.schca.l1e.b"
+field = "540ca_form - 1015"
+kind = "money-dollars"
+page = 1
+rect = [364.45, 536.9, 455.61, 554.4]
+pii = false
+
+[[fields]]
+id = "ca.schca.l1e.c"
+field = "540ca_form - 1016"
+kind = "money-dollars"
+page = 1
+rect = [479.74, 536.9, 570.9, 554.4]
+pii = false
+
+[[fields]]
+id = "ca.schca.l1f.a"
+field = "540ca_form - 1017"
+kind = "money-dollars"
+page = 1
+rect = [249.276, 512.9, 340.436, 530.4]
+pii = false
+
+[[fields]]
+id = "ca.schca.l1f.b"
+field = "540ca_form - 1018"
+kind = "money-dollars"
+page = 1
+rect = [364.45, 512.9, 455.61, 530.4]
+pii = false
+
+[[fields]]
+id = "ca.schca.l1f.c"
+field = "540ca_form - 1019"
+kind = "money-dollars"
+page = 1
+rect = [479.74, 512.9, 570.9, 530.4]
+pii = false
+
+[[fields]]
+id = "ca.schca.l1g.a"
+field = "540ca_form - 1020"
+kind = "money-dollars"
+page = 1
+rect = [249.276, 488.84, 340.436, 506.34]
+pii = false
+
+[[fields]]
+id = "ca.schca.l1g.b"
+field = "540ca_form - 1021"
+kind = "money-dollars"
+page = 1
+rect = [363.85, 489.14, 455.01, 506.64]
+pii = false
+
+[[fields]]
+id = "ca.schca.l1g.c"
+field = "540ca_form - 1022"
+kind = "money-dollars"
+page = 1
+rect = [479.74, 489.14, 570.9, 506.64]
+pii = false
+
+[[fields]]
+id = "ca.schca.l1h.description"
+field = "540ca_form - 1023"
+kind = "text"
+page = 1
+rect = [58.8, 464.5, 219.6, 482.0]
+pii = false
+
+[[fields]]
+id = "ca.schca.l1h.a"
+field = "540ca_form - 1023b"
+kind = "money-dollars"
+page = 1
+rect = [249.276, 464.9, 340.436, 482.4]
+pii = false
+
+[[fields]]
+id = "ca.schca.l1h.b"
+field = "540ca_form - 1024"
+kind = "money-dollars"
+page = 1
+rect = [364.45, 464.9, 455.61, 482.4]
+pii = false
+
+[[fields]]
+id = "ca.schca.l1h.c"
+field = "540ca_form - 1025"
+kind = "money-dollars"
+page = 1
+rect = [479.74, 464.9, 570.9, 482.4]
+pii = false
+
+[[fields]]
+id = "ca.schca.l1i.c"
+field = "540ca_form - 1026"
+kind = "money-dollars"
+page = 1
+rect = [480.264, 440.9, 571.424, 458.4]
+pii = false
+
+[[fields]]
+id = "ca.schca.l1z.a"
+field = "540ca_form - 1027"
+kind = "money-dollars"
+page = 1
+rect = [249.276, 416.9, 340.436, 434.4]
+pii = false
+
+[[fields]]
+id = "ca.schca.l1z.b"
+field = "540ca_form - 1028"
+kind = "money-dollars"
+page = 1
+rect = [364.45, 416.9, 455.61, 434.4]
+pii = false
+
+[[fields]]
+id = "ca.schca.l1z.c"
+field = "540ca_form - 1029"
+kind = "money-dollars"
+page = 1
+rect = [480.34, 416.9, 571.5, 434.4]
+pii = false
+
+[[fields]]
+id = "ca.schca.l2a"
+field = "540ca_form - 1030"
+kind = "money-dollars"
+page = 1
+rect = [131.56, 392.5, 219.08, 410.0]
+pii = false
+
+[[fields]]
+id = "ca.schca.l2b.a"
+field = "540ca_form - 1031"
+kind = "money-dollars"
+page = 1
+rect = [249.276, 393.065, 340.436, 410.565]
+pii = false
+
+[[fields]]
+id = "ca.schca.l2b.b"
+field = "540ca_form - 1032"
+kind = "money-dollars"
+page = 1
+rect = [364.45, 393.065, 455.61, 410.565]
+pii = false
+
+[[fields]]
+id = "ca.schca.l2b.c"
+field = "540ca_form - 1033"
+kind = "money-dollars"
+page = 1
+rect = [480.34, 393.065, 571.5, 410.565]
+pii = false
+
+[[fields]]
+id = "ca.schca.l3a"
+field = "540ca_form - 1034"
+kind = "money-dollars"
+page = 1
+rect = [131.56, 368.82, 219.08, 386.32]
+pii = false
+
+[[fields]]
+id = "ca.schca.l3b.a"
+field = "540ca_form - 1035"
+kind = "money-dollars"
+page = 1
+rect = [249.276, 368.973, 340.436, 386.473]
+pii = false
+
+[[fields]]
+id = "ca.schca.l3b.b"
+field = "540ca_form - 1036"
+kind = "money-dollars"
+page = 1
+rect = [364.45, 368.973, 455.61, 386.473]
+pii = false
+
+[[fields]]
+id = "ca.schca.l3b.c"
+field = "540ca_form - 1037"
+kind = "money-dollars"
+page = 1
+rect = [480.34, 368.973, 571.5, 386.473]
+pii = false
+
+[[fields]]
+id = "ca.schca.l4a"
+field = "540ca_form - 1038"
+kind = "money-dollars"
+page = 1
+rect = [131.56, 344.94, 219.08, 362.44]
+pii = false
+
+[[fields]]
+id = "ca.schca.l4b.a"
+field = "540ca_form - 1039"
+kind = "money-dollars"
+page = 1
+rect = [249.276, 344.88, 340.436, 362.38]
+pii = false
+
+[[fields]]
+id = "ca.schca.l4b.b"
+field = "540ca_form - 1040"
+kind = "money-dollars"
+page = 1
+rect = [364.45, 344.88, 455.61, 362.38]
+pii = false
+
+[[fields]]
+id = "ca.schca.l4b.c"
+field = "540ca_form - 1041"
+kind = "money-dollars"
+page = 1
+rect = [480.34, 344.88, 571.5, 362.38]
+pii = false
+
+[[fields]]
+id = "ca.schca.l5a"
+field = "540ca_form - 1042"
+kind = "money-dollars"
+page = 1
+rect = [131.56, 309.06, 219.08, 326.56]
+pii = false
+
+[[fields]]
+id = "ca.schca.l5b.a"
+field = "540ca_form - 1043"
+kind = "money-dollars"
+page = 1
+rect = [249.276, 309.06, 340.436, 326.56]
+pii = false
+
+[[fields]]
+id = "ca.schca.l5b.b"
+field = "540ca_form - 1044"
+kind = "money-dollars"
+page = 1
+rect = [364.45, 309.06, 455.61, 326.56]
+pii = false
+
+[[fields]]
+id = "ca.schca.l5b.c"
+field = "540ca_form - 1045"
+kind = "money-dollars"
+page = 1
+rect = [480.34, 309.06, 571.5, 326.56]
+pii = false
+
+[[fields]]
+id = "ca.schca.l6a"
+field = "540ca_form - 1046"
+kind = "money-dollars"
+page = 1
+rect = [131.56, 284.83, 219.08, 302.33]
+pii = false
+
+[[fields]]
+id = "ca.schca.l6b.a"
+field = "540ca_form - 1047"
+kind = "money-dollars"
+page = 1
+rect = [249.276, 284.83, 340.436, 302.33]
+pii = false
+
+[[fields]]
+id = "ca.schca.l6b.b"
+field = "540ca_form - 1048"
+kind = "money-dollars"
+page = 1
+rect = [364.45, 284.83, 455.61, 302.33]
+pii = false
+
+[[fields]]
+id = "ca.schca.l7a.a"
+field = "540ca_form - 1049"
+kind = "money-dollars"
+page = 1
+rect = [249.87, 261.0, 341.03, 278.5]
+pii = false
+
+[[fields]]
+id = "ca.schca.l7a.b"
+field = "540ca_form - 1050"
+kind = "money-dollars"
+page = 1
+rect = [364.7, 261.0, 455.86, 278.5]
+pii = false
+
+[[fields]]
+id = "ca.schca.l7a.c"
+field = "540ca_form - 1051"
+kind = "money-dollars"
+page = 1
+rect = [480.59, 261.0, 571.75, 278.5]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l1.a"
+field = "540ca_form - 1052"
+kind = "money-dollars"
+page = 1
+rect = [250.1, 225.0, 341.26, 242.5]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l1.b"
+field = "540ca_form - 1053"
+kind = "money-dollars"
+page = 1
+rect = [364.45, 225.0, 455.61, 242.5]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l2a.a"
+field = "540ca_form - 1054"
+kind = "money-dollars"
+page = 1
+rect = [250.1, 189.3, 341.26, 206.8]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l2a.c"
+field = "540ca_form - 1055"
+kind = "money-dollars"
+page = 1
+rect = [479.65, 189.25, 570.81, 206.75]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l3.a"
+field = "540ca_form - 1056"
+kind = "money-dollars"
+page = 1
+rect = [250.1, 165.35, 341.26, 182.85]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l3.b"
+field = "540ca_form - 1057"
+kind = "money-dollars"
+page = 1
+rect = [364.45, 165.05, 455.61, 182.55]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l3.c"
+field = "540ca_form - 1058"
+kind = "money-dollars"
+page = 1
+rect = [479.65, 165.05, 570.81, 182.55]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l4.a"
+field = "540ca_form - 1059"
+kind = "money-dollars"
+page = 1
+rect = [250.1, 141.9, 341.26, 159.4]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l4.b"
+field = "540ca_form - 1060"
+kind = "money-dollars"
+page = 1
+rect = [364.45, 141.9, 455.61, 159.4]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l4.c"
+field = "540ca_form - 1061"
+kind = "money-dollars"
+page = 1
+rect = [479.65, 141.9, 570.81, 159.4]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l5.a"
+field = "540ca_form - 1062"
+kind = "money-dollars"
+page = 1
+rect = [250.1, 117.25, 341.26, 134.75]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l5.b"
+field = "540ca_form - 1063"
+kind = "money-dollars"
+page = 1
+rect = [364.45, 117.3, 455.61, 134.8]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l5.c"
+field = "540ca_form - 1064"
+kind = "money-dollars"
+page = 1
+rect = [479.65, 117.3, 570.81, 134.8]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l6.a"
+field = "540ca_form - 1065"
+kind = "money-dollars"
+page = 1
+rect = [250.1, 93.29, 341.26, 110.79]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l6.b"
+field = "540ca_form - 1066"
+kind = "money-dollars"
+page = 1
+rect = [364.45, 93.9, 455.61, 111.4]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l6.c"
+field = "540ca_form - 1067"
+kind = "money-dollars"
+page = 1
+rect = [479.65, 93.9, 570.81, 111.4]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l7.a"
+field = "540ca_form - 1068"
+kind = "money-dollars"
+page = 1
+rect = [250.1, 69.4, 341.26, 86.9]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l7.b"
+field = "540ca_form - 1069"
+kind = "money-dollars"
+page = 1
+rect = [364.45, 69.3, 455.61, 86.8]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l8a.a"
+field = "540ca_form - 2001"
+kind = "money-dollars"
+page = 2
+rect = [249.13, 669.196, 340.103, 686.696]
+negative = "preprinted-parentheses"
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l8a.c"
+field = "540ca_form - 2002"
+kind = "money-dollars"
+page = 2
+rect = [479.29, 669.196, 571.31, 686.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l8b.a"
+field = "540ca_form - 2003"
+kind = "money-dollars"
+page = 2
+rect = [249.13, 645.196, 341.15, 662.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l8b.b"
+field = "540ca_form - 2004"
+kind = "money-dollars"
+page = 2
+rect = [364.2, 645.196, 456.22, 662.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l8c.a"
+field = "540ca_form - 2005"
+kind = "money-dollars"
+page = 2
+rect = [249.13, 620.956, 341.15, 638.456]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l8c.b"
+field = "540ca_form - 2006"
+kind = "money-dollars"
+page = 2
+rect = [365.2, 620.956, 457.22, 638.456]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l8c.c"
+field = "540ca_form - 2007"
+kind = "money-dollars"
+page = 2
+rect = [478.8, 620.956, 570.82, 638.456]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l8d.a"
+field = "540ca_form - 2008"
+kind = "money-dollars"
+page = 2
+rect = [249.13, 596.956, 340.103, 614.456]
+negative = "preprinted-parentheses"
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l8d.c"
+field = "540ca_form - 2009"
+kind = "money-dollars"
+page = 2
+rect = [479.4, 596.956, 571.42, 614.456]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l8e.a"
+field = "540ca_form - 2010"
+kind = "money-dollars"
+page = 2
+rect = [249.13, 573.196, 341.15, 590.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l8e.c"
+field = "540ca_form - 2011"
+kind = "money-dollars"
+page = 2
+rect = [479.4, 573.196, 570.56, 590.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l8f.a"
+field = "540ca_form - 2012"
+kind = "money-dollars"
+page = 2
+rect = [249.13, 549.26, 341.15, 566.76]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l8f.b"
+field = "540ca_form - 2013"
+kind = "money-dollars"
+page = 2
+rect = [364.2, 549.26, 456.6, 566.76]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l8g.a"
+field = "540ca_form - 2014"
+kind = "money-dollars"
+page = 2
+rect = [249.13, 525.196, 341.15, 542.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l8h.a"
+field = "540ca_form - 2015"
+kind = "money-dollars"
+page = 2
+rect = [249.13, 501.196, 341.15, 518.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l8i.a"
+field = "540ca_form - 2016"
+kind = "money-dollars"
+page = 2
+rect = [249.13, 477.196, 341.15, 494.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l8j.a"
+field = "540ca_form - 2017"
+kind = "money-dollars"
+page = 2
+rect = [249.13, 453.196, 341.15, 470.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l8k.a"
+field = "540ca_form - 2018"
+kind = "money-dollars"
+page = 2
+rect = [249.13, 429.196, 341.15, 446.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l8k.c"
+field = "540ca_form - 2019"
+kind = "money-dollars"
+page = 2
+rect = [480.0, 429.196, 571.16, 446.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l8l.a"
+field = "540ca_form - 2020"
+kind = "money-dollars"
+page = 2
+rect = [248.475, 393.196, 340.495, 410.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l8m.a"
+field = "540ca_form - 2021"
+kind = "money-dollars"
+page = 2
+rect = [249.13, 369.196, 341.15, 386.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l8n.a"
+field = "540ca_form - 2022"
+kind = "money-dollars"
+page = 2
+rect = [249.13, 345.196, 341.15, 362.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l8n.b"
+field = "540ca_form - 2023"
+kind = "money-dollars"
+page = 2
+rect = [364.0, 345.196, 456.02, 362.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l8o.a"
+field = "540ca_form - 2024"
+kind = "money-dollars"
+page = 2
+rect = [249.13, 321.196, 341.15, 338.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l8o.b"
+field = "540ca_form - 2025"
+kind = "money-dollars"
+page = 2
+rect = [364.0, 321.196, 456.02, 338.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l8p.a"
+field = "540ca_form - 2026"
+kind = "money-dollars"
+page = 2
+rect = [249.13, 297.196, 341.15, 314.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l8p.b"
+field = "540ca_form - 2027"
+kind = "money-dollars"
+page = 2
+rect = [364.2, 297.196, 456.22, 314.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l8p.c"
+field = "540ca_form - 2028"
+kind = "money-dollars"
+page = 2
+rect = [479.4, 297.196, 571.42, 314.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l8q.a"
+field = "540ca_form - 2029"
+kind = "money-dollars"
+page = 2
+rect = [249.13, 273.196, 341.15, 290.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l8r.a"
+field = "540ca_form - 2030"
+kind = "money-dollars"
+page = 2
+rect = [249.13, 248.5, 341.15, 266.0]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l8s.a"
+field = "540ca_form - 2031"
+kind = "money-dollars"
+page = 2
+rect = [249.13, 225.196, 340.103, 242.696]
+negative = "preprinted-parentheses"
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l8t.a"
+field = "540ca_form - 2032"
+kind = "money-dollars"
+page = 2
+rect = [249.13, 189.196, 341.15, 206.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l8u.a"
+field = "540ca_form - 2033"
+kind = "money-dollars"
+page = 2
+rect = [249.13, 165.196, 341.15, 182.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l8v.a"
+field = "540ca_form - 2034"
+kind = "money-dollars"
+page = 2
+rect = [249.13, 141.436, 341.15, 158.936]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l8v.b"
+field = "540ca_form - 2035"
+kind = "money-dollars"
+page = 2
+rect = [363.83, 141.436, 455.85, 158.936]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l8v.c"
+field = "540ca_form - 2036"
+kind = "money-dollars"
+page = 2
+rect = [479.28, 141.436, 571.3, 158.936]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l8z.description"
+field = "540ca_form - 2037"
+kind = "text"
+page = 2
+rect = [61.8, 105.196, 219.12, 122.456]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l8z.a"
+field = "540ca_form - 2038"
+kind = "money-dollars"
+page = 2
+rect = [249.36, 104.922, 341.38, 122.422]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l8z.b"
+field = "540ca_form - 2039"
+kind = "money-dollars"
+page = 2
+rect = [363.83, 104.922, 455.85, 122.422]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l8z.c"
+field = "540ca_form - 2040"
+kind = "money-dollars"
+page = 2
+rect = [479.28, 104.922, 571.3, 122.422]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l9a.a"
+field = "540ca_form - 3001"
+kind = "money-dollars"
+page = 3
+rect = [250.24, 668.796, 341.4, 686.296]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l9a.b"
+field = "540ca_form - 3002"
+kind = "money-dollars"
+page = 3
+rect = [365.28, 668.896, 456.44, 686.396]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l9a.c"
+field = "540ca_form - 3003"
+kind = "money-dollars"
+page = 3
+rect = [481.904, 669.096, 573.064, 686.596]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l10.a"
+field = "540ca_form - 3007"
+kind = "money-dollars"
+page = 3
+rect = [249.74, 537.196, 341.4, 554.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l10.b"
+field = "540ca_form - 3008"
+kind = "money-dollars"
+page = 3
+rect = [364.09, 536.796, 456.11, 554.296]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l10.c"
+field = "540ca_form - 3009"
+kind = "money-dollars"
+page = 3
+rect = [480.404, 536.596, 572.064, 554.096]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l11.a"
+field = "540ca_form - 3010"
+kind = "money-dollars"
+page = 3
+rect = [249.3, 476.946, 340.96, 494.446]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l11.b"
+field = "540ca_form - 3011"
+kind = "money-dollars"
+page = 3
+rect = [363.65, 476.946, 455.67, 494.446]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l12.a"
+field = "540ca_form - 3012"
+kind = "money-dollars"
+page = 3
+rect = [249.3, 452.947, 340.96, 470.447]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l12.b"
+field = "540ca_form - 3013"
+kind = "money-dollars"
+page = 3
+rect = [363.65, 452.946, 455.67, 470.446]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l12.c"
+field = "540ca_form - 3014"
+kind = "money-dollars"
+page = 3
+rect = [480.964, 452.946, 572.624, 470.446]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l13.a"
+field = "540ca_form - 3015"
+kind = "money-dollars"
+page = 3
+rect = [249.3, 428.949, 340.96, 446.449]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l13.b"
+field = "540ca_form - 3016"
+kind = "money-dollars"
+page = 3
+rect = [363.65, 428.946, 455.67, 446.446]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l14.a"
+field = "540ca_form - 3017"
+kind = "money-dollars"
+page = 3
+rect = [249.3, 404.95, 340.96, 422.45]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l14.c"
+field = "540ca_form - 3018"
+kind = "money-dollars"
+page = 3
+rect = [480.964, 404.946, 572.624, 422.446]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l15.a"
+field = "540ca_form - 3019"
+kind = "money-dollars"
+page = 3
+rect = [249.3, 380.951, 340.96, 398.451]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l15.b"
+field = "540ca_form - 3020"
+kind = "money-dollars"
+page = 3
+rect = [364.36, 381.176, 455.92, 398.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l16.a"
+field = "540ca_form - 3021"
+kind = "money-dollars"
+page = 3
+rect = [249.3, 356.953, 340.96, 374.453]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l17.a"
+field = "540ca_form - 3022"
+kind = "money-dollars"
+page = 3
+rect = [249.3, 332.954, 340.96, 350.454]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l17.b"
+field = "540ca_form - 3023"
+kind = "money-dollars"
+page = 3
+rect = [363.9, 333.196, 455.92, 350.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l18.a"
+field = "540ca_form - 3024"
+kind = "money-dollars"
+page = 3
+rect = [250.34, 310.434, 342.0, 327.934]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l19a.a"
+field = "540ca_form - 3025"
+kind = "money-dollars"
+page = 3
+rect = [250.34, 285.554, 342.0, 303.054]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l19a.c"
+field = "540ca_form - 3026"
+kind = "money-dollars"
+page = 3
+rect = [479.65, 285.554, 571.31, 303.054]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l20.a"
+field = "540ca_form - 3029"
+kind = "money-dollars"
+page = 3
+rect = [250.34, 177.196, 342.0, 194.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l20.b"
+field = "540ca_form - 3030"
+kind = "money-dollars"
+page = 3
+rect = [363.6, 177.196, 455.62, 194.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l20.c"
+field = "540ca_form - 3031"
+kind = "money-dollars"
+page = 3
+rect = [479.65, 177.196, 571.31, 194.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l21.a"
+field = "540ca_form - 3032"
+kind = "money-dollars"
+page = 3
+rect = [250.34, 153.132, 342.0, 170.632]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l21.c"
+field = "540ca_form - 3033"
+kind = "money-dollars"
+page = 3
+rect = [479.65, 153.132, 571.31, 170.632]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l23.a"
+field = "540ca_form - 3034"
+kind = "money-dollars"
+page = 3
+rect = [250.34, 105.93, 342.0, 123.43]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l24a.a"
+field = "540ca_form - 4001"
+kind = "money-dollars"
+page = 4
+rect = [263.88, 669.436, 355.14, 686.456]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l24b.a"
+field = "540ca_form - 4002"
+kind = "money-dollars"
+page = 4
+rect = [263.88, 633.076, 355.14, 650.096]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l24b.b"
+field = "540ca_form - 4003"
+kind = "money-dollars"
+page = 4
+rect = [371.4, 633.076, 462.66, 650.096]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l24b.c"
+field = "540ca_form - 4004"
+kind = "money-dollars"
+page = 4
+rect = [480.0, 633.076, 571.26, 650.096]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l24c.a"
+field = "540ca_form - 4005"
+kind = "money-dollars"
+page = 4
+rect = [263.88, 597.676, 355.14, 614.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l24c.b"
+field = "540ca_form - 4006"
+kind = "money-dollars"
+page = 4
+rect = [371.4, 597.676, 462.66, 614.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l24d.a"
+field = "540ca_form - 4007"
+kind = "money-dollars"
+page = 4
+rect = [263.88, 573.676, 355.14, 590.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l24d.b"
+field = "540ca_form - 4008"
+kind = "money-dollars"
+page = 4
+rect = [371.4, 573.676, 462.66, 590.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l24e.a"
+field = "540ca_form - 4009"
+kind = "money-dollars"
+page = 4
+rect = [263.88, 549.676, 355.14, 566.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l24f.a"
+field = "540ca_form - 4010"
+kind = "money-dollars"
+page = 4
+rect = [263.88, 525.676, 355.14, 542.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l24f.b"
+field = "540ca_form - 4011"
+kind = "money-dollars"
+page = 4
+rect = [371.4, 525.676, 462.66, 542.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l24f.c"
+field = "540ca_form - 4012"
+kind = "money-dollars"
+page = 4
+rect = [480.0, 525.676, 571.26, 542.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l24g.a"
+field = "540ca_form - 4013"
+kind = "money-dollars"
+page = 4
+rect = [263.88, 501.676, 355.14, 518.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l24g.b"
+field = "540ca_form - 4014"
+kind = "money-dollars"
+page = 4
+rect = [371.4, 501.676, 462.66, 518.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l24g.c"
+field = "540ca_form - 4015"
+kind = "money-dollars"
+page = 4
+rect = [480.0, 501.676, 571.26, 518.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l24h.a"
+field = "540ca_form - 4016"
+kind = "money-dollars"
+page = 4
+rect = [263.88, 477.676, 355.14, 494.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l24i.a"
+field = "540ca_form - 4017"
+kind = "money-dollars"
+page = 4
+rect = [263.88, 441.676, 355.14, 458.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l24i.b"
+field = "540ca_form - 4018"
+kind = "money-dollars"
+page = 4
+rect = [371.4, 441.676, 462.66, 458.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l24j.a"
+field = "540ca_form - 4019"
+kind = "money-dollars"
+page = 4
+rect = [263.88, 417.676, 355.14, 434.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l24j.b"
+field = "540ca_form - 4020"
+kind = "money-dollars"
+page = 4
+rect = [371.4, 417.676, 462.66, 434.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l24k.a"
+field = "540ca_form - 4021"
+kind = "money-dollars"
+page = 4
+rect = [265.88, 393.676, 357.14, 410.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l24z.description"
+field = "540ca_form - 4022"
+kind = "text"
+page = 4
+rect = [63.4, 356.98, 234.4, 374.0]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l24z.a"
+field = "540ca_form - 4023"
+kind = "money-dollars"
+page = 4
+rect = [263.88, 357.676, 355.14, 374.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l24z.b"
+field = "540ca_form - 4024"
+kind = "money-dollars"
+page = 4
+rect = [373.54, 357.676, 464.8, 374.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l24z.c"
+field = "540ca_form - 4025"
+kind = "money-dollars"
+page = 4
+rect = [480.0, 357.676, 571.26, 374.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l25.a"
+field = "540ca_form - 4026"
+kind = "money-dollars"
+page = 4
+rect = [263.88, 334.0, 355.14, 351.02]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l25.b"
+field = "540ca_form - 4027"
+kind = "money-dollars"
+page = 4
+rect = [371.4, 334.0, 462.66, 351.02]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l25.c"
+field = "540ca_form - 4028"
+kind = "money-dollars"
+page = 4
+rect = [480.0, 334.0, 571.26, 351.02]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l26.a"
+field = "540ca_form - 4029"
+kind = "money-dollars"
+page = 4
+rect = [263.88, 309.676, 355.14, 326.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l26.b"
+field = "540ca_form - 4030"
+kind = "money-dollars"
+page = 4
+rect = [371.4, 309.676, 462.66, 326.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l26.c"
+field = "540ca_form - 4031"
+kind = "money-dollars"
+page = 4
+rect = [480.0, 309.676, 571.26, 326.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l27.a"
+field = "540ca_form - 4032"
+kind = "money-dollars"
+page = 4
+rect = [263.88, 285.676, 355.14, 302.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l27.b"
+field = "540ca_form - 4033"
+kind = "money-dollars"
+page = 4
+rect = [371.4, 285.676, 462.66, 302.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s1.l27.c"
+field = "540ca_form - 4034"
+kind = "money-dollars"
+page = 4
+rect = [480.0, 285.676, 571.26, 302.696]
+pii = false
+
+# --- Side 5 (Page 5): Part II Adjustments to Federal Itemized Deductions (Lines 1-10) ---------
+
+[[fields]]
+id = "ca.schca.s2.l0.not_itemized_federal"
+field = "540ca_form - 5000 CB"
+kind = "checkbox"
+page = 5
+rect = [362.08, 681.276, 379.58, 698.776]
+on_value = "Yes"
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l1.a"
+field = "540ca_form - 5001"
+kind = "money-dollars"
+page = 5
+rect = [141.37, 608.913, 233.03, 626.413]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l2.a"
+field = "540ca_form - 5002"
+kind = "money-dollars"
+page = 5
+rect = [141.37, 572.753, 233.03, 590.253]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l3.a"
+field = "540ca_form - 5003"
+kind = "money-dollars"
+page = 5
+rect = [141.37, 548.867, 233.03, 566.367]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l4.a"
+field = "540ca_form - 5004"
+kind = "money-dollars"
+page = 5
+rect = [263.65, 524.987, 355.31, 542.487]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l4.c"
+field = "540ca_form - 5005"
+kind = "money-dollars"
+page = 5
+rect = [479.65, 525.95, 571.31, 543.45]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l5a.a"
+field = "540ca_form - 5006"
+kind = "money-dollars"
+page = 5
+rect = [263.57, 501.08, 355.23, 518.58]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l5a.b"
+field = "540ca_form - 5007"
+kind = "money-dollars"
+page = 5
+rect = [371.33, 501.08, 463.35, 518.58]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l5b.a"
+field = "540ca_form - 5008"
+kind = "money-dollars"
+page = 5
+rect = [263.57, 477.555, 355.23, 495.055]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l5c.a"
+field = "540ca_form - 5009"
+kind = "money-dollars"
+page = 5
+rect = [263.57, 453.03, 355.23, 470.53]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l5d.a"
+field = "540ca_form - 5010"
+kind = "money-dollars"
+page = 5
+rect = [263.57, 428.505, 355.23, 446.005]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l5e.a"
+field = "540ca_form - 5011"
+kind = "money-dollars"
+page = 5
+rect = [263.57, 356.664, 355.23, 374.164]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l5e.b"
+field = "540ca_form - 5012"
+kind = "money-dollars"
+page = 5
+rect = [371.33, 356.664, 463.35, 374.164]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l5e.c"
+field = "540ca_form - 5013"
+kind = "money-dollars"
+page = 5
+rect = [479.57, 356.664, 571.23, 374.164]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l6.type"
+field = "540ca_form - 5014"
+kind = "text"
+page = 5
+rect = [140.77, 333.664, 232.43, 351.164]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l6.a"
+field = "540ca_form - 5015"
+kind = "money-dollars"
+page = 5
+rect = [263.57, 332.664, 355.23, 350.164]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l6.b"
+field = "540ca_form - 5016"
+kind = "money-dollars"
+page = 5
+rect = [371.33, 332.664, 463.35, 350.164]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l6.c"
+field = "540ca_form - 5017"
+kind = "money-dollars"
+page = 5
+rect = [479.57, 332.664, 571.23, 350.164]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l7.a"
+field = "540ca_form - 5018"
+kind = "money-dollars"
+page = 5
+rect = [263.57, 308.664, 355.23, 326.164]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l7.b"
+field = "540ca_form - 5019"
+kind = "money-dollars"
+page = 5
+rect = [371.33, 308.664, 463.35, 326.164]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l7.c"
+field = "540ca_form - 5020"
+kind = "money-dollars"
+page = 5
+rect = [479.57, 308.664, 571.23, 326.164]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l8a.a"
+field = "540ca_form - 5021"
+kind = "money-dollars"
+page = 5
+rect = [263.57, 272.664, 355.23, 290.164]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l8a.c"
+field = "540ca_form - 5022"
+kind = "money-dollars"
+page = 5
+rect = [479.57, 272.664, 571.23, 290.164]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l8b.a"
+field = "540ca_form - 5023"
+kind = "money-dollars"
+page = 5
+rect = [263.57, 248.664, 355.23, 266.164]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l8b.c"
+field = "540ca_form - 5024"
+kind = "money-dollars"
+page = 5
+rect = [479.57, 248.664, 571.23, 266.164]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l8c.a"
+field = "540ca_form - 5025"
+kind = "money-dollars"
+page = 5
+rect = [263.57, 224.664, 355.23, 242.164]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l8c.c"
+field = "540ca_form - 5026"
+kind = "money-dollars"
+page = 5
+rect = [479.57, 224.664, 571.23, 242.164]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l8e.a"
+field = "540ca_form - 5027"
+kind = "money-dollars"
+page = 5
+rect = [263.57, 176.664, 355.23, 194.164]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l8e.b"
+field = "540ca_form - 5028"
+kind = "money-dollars"
+page = 5
+rect = [371.33, 176.664, 463.35, 194.164]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l8e.c"
+field = "540ca_form - 5029"
+kind = "money-dollars"
+page = 5
+rect = [479.57, 176.664, 571.23, 194.164]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l9.a"
+field = "540ca_form - 5030"
+kind = "money-dollars"
+page = 5
+rect = [263.57, 152.664, 355.23, 170.164]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l9.b"
+field = "540ca_form - 5031"
+kind = "money-dollars"
+page = 5
+rect = [371.33, 152.664, 463.35, 170.164]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l9.c"
+field = "540ca_form - 5032"
+kind = "money-dollars"
+page = 5
+rect = [479.57, 152.664, 571.23, 170.164]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l10.a"
+field = "540ca_form - 5033"
+kind = "money-dollars"
+page = 5
+rect = [263.57, 128.664, 355.23, 146.164]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l10.b"
+field = "540ca_form - 5034"
+kind = "money-dollars"
+page = 5
+rect = [371.33, 128.664, 463.35, 146.164]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l10.c"
+field = "540ca_form - 5035"
+kind = "money-dollars"
+page = 5
+rect = [479.57, 128.664, 571.23, 146.164]
+pii = false
+
+# --- Side 6 (Page 6): Part II Itemized Deductions Lines 11-30 --------------------------------
+
+[[fields]]
+id = "ca.schca.s2.l11.a"
+field = "540ca_form - 6001"
+kind = "money-dollars"
+page = 6
+rect = [263.88, 669.436, 355.5, 686.456]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l11.b"
+field = "540ca_form - 6002"
+kind = "money-dollars"
+page = 6
+rect = [372.0, 668.98, 463.26, 686.0]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l11.c"
+field = "540ca_form - 6003"
+kind = "money-dollars"
+page = 6
+rect = [480.6, 668.98, 571.86, 686.0]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l12.a"
+field = "540ca_form - 6004"
+kind = "money-dollars"
+page = 6
+rect = [263.88, 645.676, 355.5, 662.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l12.b"
+field = "540ca_form - 6005"
+kind = "money-dollars"
+page = 6
+rect = [372.0, 645.22, 463.26, 662.24]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l12.c"
+field = "540ca_form - 6006"
+kind = "money-dollars"
+page = 6
+rect = [480.6, 645.22, 571.86, 662.24]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l13.a"
+field = "540ca_form - 6007"
+kind = "money-dollars"
+page = 6
+rect = [263.88, 621.456, 355.5, 638.476]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l13.b"
+field = "540ca_form - 6008"
+kind = "money-dollars"
+page = 6
+rect = [372.0, 621.0, 463.26, 638.02]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l13.c"
+field = "540ca_form - 6009"
+kind = "money-dollars"
+page = 6
+rect = [480.6, 621.0, 571.86, 638.02]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l14.a"
+field = "540ca_form - 6010"
+kind = "money-dollars"
+page = 6
+rect = [263.88, 597.456, 355.5, 614.476]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l14.b"
+field = "540ca_form - 6011"
+kind = "money-dollars"
+page = 6
+rect = [372.0, 597.0, 463.26, 614.02]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l14.c"
+field = "540ca_form - 6012"
+kind = "money-dollars"
+page = 6
+rect = [480.6, 597.0, 571.86, 614.02]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l15.a"
+field = "540ca_form - 6013"
+kind = "money-dollars"
+page = 6
+rect = [263.88, 561.676, 355.5, 578.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l15.b"
+field = "540ca_form - 6014"
+kind = "money-dollars"
+page = 6
+rect = [372.0, 561.22, 463.26, 578.24]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l15.c"
+field = "540ca_form - 6015"
+kind = "money-dollars"
+page = 6
+rect = [480.6, 561.22, 571.86, 578.24]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l16.a"
+field = "540ca_form - 6016"
+kind = "money-dollars"
+page = 6
+rect = [263.88, 525.98, 355.5, 543.0]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l16.b"
+field = "540ca_form - 6017"
+kind = "money-dollars"
+page = 6
+rect = [372.0, 525.524, 463.26, 542.544]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l16.c"
+field = "540ca_form - 6018"
+kind = "money-dollars"
+page = 6
+rect = [480.6, 525.524, 571.86, 542.544]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l17.a"
+field = "540ca_form - 6019"
+kind = "money-dollars"
+page = 6
+rect = [263.88, 501.676, 355.5, 518.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l17.b"
+field = "540ca_form - 6020"
+kind = "money-dollars"
+page = 6
+rect = [372.0, 501.22, 463.26, 518.24]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l17.c"
+field = "540ca_form - 6021"
+kind = "money-dollars"
+page = 6
+rect = [480.6, 501.22, 571.86, 518.24]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l18"
+field = "540ca_form - 6022"
+kind = "money-dollars"
+page = 6
+rect = [480.6, 477.676, 571.86, 494.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l19"
+field = "540ca_form - 6023"
+kind = "money-dollars"
+page = 6
+rect = [372.6, 429.676, 463.86, 446.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l20"
+field = "540ca_form - 6024"
+kind = "money-dollars"
+page = 6
+rect = [372.6, 405.676, 463.86, 422.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l21.type"
+field = "540ca_form - 6025"
+kind = "text"
+page = 6
+rect = [228.0, 381.676, 341.4, 398.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l21"
+field = "540ca_form - 6026"
+kind = "money-dollars"
+page = 6
+rect = [372.6, 381.676, 463.86, 398.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l22"
+field = "540ca_form - 6027"
+kind = "money-dollars"
+page = 6
+rect = [372.6, 357.0, 463.86, 374.02]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l23"
+field = "540ca_form - 6028"
+kind = "money-dollars"
+page = 6
+rect = [228.0, 333.0, 319.26, 350.02]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l24"
+field = "540ca_form - 6029"
+kind = "money-dollars"
+page = 6
+rect = [372.6, 309.676, 463.86, 326.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l25"
+field = "540ca_form - 6030"
+kind = "money-dollars"
+page = 6
+rect = [480.6, 285.076, 571.86, 302.096]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l26"
+field = "540ca_form - 6031"
+kind = "money-dollars"
+page = 6
+rect = [480.6, 261.98, 571.86, 279.0]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l27.specify"
+field = "540ca_form - 6032"
+kind = "text"
+page = 6
+rect = [227.031, 237.98, 448.431, 255.0]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l27"
+field = "540ca_form - 6033"
+kind = "money-dollars"
+page = 6
+rect = [480.6, 237.676, 571.86, 254.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l28"
+field = "540ca_form - 6034"
+kind = "money-dollars"
+page = 6
+rect = [480.6, 213.676, 571.86, 230.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l29"
+field = "540ca_form - 6035"
+kind = "money-dollars"
+page = 6
+rect = [480.6, 129.676, 571.86, 146.696]
+pii = false
+
+[[fields]]
+id = "ca.schca.s2.l30"
+field = "540ca_form - 6036"
+kind = "money-dollars"
+page = 6
+rect = [480.6, 69.0, 571.86, 86.02]
+pii = false

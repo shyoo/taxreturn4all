@@ -1,0 +1,742 @@
+form = "f511"
+jurisdiction = "ok"
+year = 2025
+source = "ok-otc.f511-pkt.2025"
+pdf = "research/cache/ok-otc.f511-pkt.2025.pdf"
+sequence = "0"
+complete = false
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "511 SSN1"
+kind = "ssn"
+page = 42
+rect = [37.3959, 683.262, 150.838, 697.527]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn"
+field = "511 sSSN1"
+kind = "ssn"
+page = 42
+rect = [247.286, 683.274, 361.169, 697.538]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.first"
+field = "511 Your First Name"
+kind = "text"
+page = 42
+rect = [38.2364, 635.512, 151.609, 649.512]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.middle"
+field = "511 Your Middle Initial"
+kind = "text"
+page = 42
+rect = [159.72, 635.512, 187.592, 649.512]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.last"
+field = "511 Your Last Name"
+kind = "text"
+page = 42
+rect = [196.308, 635.512, 295.688, 649.512]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.first"
+field = "511 sFirst Name"
+kind = "text"
+page = 42
+rect = [303.523, 635.512, 418.497, 649.512]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.middle"
+field = "511 sMiddle Initial"
+kind = "text"
+page = 42
+rect = [425.726, 635.512, 454.976, 649.512]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.last"
+field = "511 sLast Name"
+kind = "text"
+page = 42
+rect = [462.315, 635.512, 575.984, 649.512]
+pii = true
+
+[[fields]]
+id = "id.address.street"
+field = "511 Address"
+kind = "text"
+page = 42
+rect = [38.0401, 599.522, 273.988, 613.522]
+pii = true
+
+[[fields]]
+id = "id.address.city"
+field = "511 City"
+kind = "text"
+page = 42
+rect = [282.008, 599.522, 389.648, 613.522]
+pii = true
+
+[[fields]]
+id = "id.address.state"
+field = "511 State"
+kind = "text"
+page = 42
+rect = [398.809, 599.522, 417.966, 613.522]
+pii = true
+
+[[fields]]
+id = "id.address.zip"
+field = "511 ZIP"
+kind = "text"
+page = 42
+rect = [426.38, 599.522, 483.177, 613.522]
+pii = true
+
+[[fields]]
+id = "id.address.country"
+field = "511 Foreign Country if not U.S"
+kind = "text"
+page = 42
+rect = [126.421, 575.304, 273.098, 589.304]
+pii = true
+
+[[fields]]
+id = "ok.f511.l0.filing.single"
+field = "Filing Status"
+kind = "checkbox"
+page = 42
+rect = [42.7217, 539.51, 64.985, 556.916]
+pii = false
+on_value = "Single"
+
+[[fields]]
+id = "ok.f511.l0.filing.mfj"
+field = "Filing Status"
+kind = "checkbox"
+page = 42
+rect = [42.7217, 516.046, 64.985, 533.452]
+pii = false
+on_value = "Married Joint"
+
+[[fields]]
+id = "ok.f511.l0.filing.mfs"
+field = "Filing Status"
+kind = "checkbox"
+page = 42
+rect = [42.7217, 491.842, 64.985, 509.248]
+pii = false
+on_value = "Married Separate"
+
+[[fields]]
+id = "ok.f511.l0.filing.hoh"
+field = "Filing Status"
+kind = "checkbox"
+page = 42
+rect = [42.7217, 431.935, 64.985, 449.341]
+pii = false
+on_value = "HoH"
+
+[[fields]]
+id = "ok.f511.l0.filing.qss"
+field = "Filing Status"
+kind = "checkbox"
+page = 42
+rect = [42.7217, 407.698, 64.985, 425.104]
+pii = false
+on_value = "Widower"
+
+[[fields]]
+id = "ok.f511.l0.exempt.tp_reg"
+field = "Exemptions 1"
+kind = "text"
+page = 42
+rect = [381.548, 515.638, 403.93, 534.045]
+pii = false
+
+[[fields]]
+id = "ok.f511.l0.exempt.tp_spec"
+field = "Exemptions 2"
+kind = "text"
+page = 42
+rect = [417.464, 515.638, 439.19, 533.39]
+pii = false
+
+[[fields]]
+id = "ok.f511.l0.exempt.tp_blind"
+field = "Exemptions 3"
+kind = "text"
+page = 42
+rect = [453.849, 515.638, 475.576, 533.39]
+pii = false
+
+[[fields]]
+id = "ok.f511.l0.exempt.tp_total"
+field = "Exemptions 4"
+kind = "text"
+page = 42
+rect = [497.837, 515.607, 524.925, 537.391]
+pii = false
+
+[[fields]]
+id = "ok.f511.l0.exempt.sp_reg"
+field = "Exemptions 5"
+kind = "text"
+page = 42
+rect = [381.471, 491.723, 403.198, 509.476]
+pii = false
+
+[[fields]]
+id = "ok.f511.l0.exempt.sp_spec"
+field = "Exemptions 6"
+kind = "text"
+page = 42
+rect = [417.494, 491.723, 439.221, 509.476]
+pii = false
+
+[[fields]]
+id = "ok.f511.l0.exempt.sp_blind"
+field = "Exemptions 7"
+kind = "text"
+page = 42
+rect = [453.74, 491.723, 476.122, 509.476]
+pii = false
+
+[[fields]]
+id = "ok.f511.l0.exempt.sp_total"
+field = "Exemptions 8"
+kind = "text"
+page = 42
+rect = [497.837, 492.046, 524.925, 513.83]
+pii = false
+
+[[fields]]
+id = "ok.f511.l0.exempt.deps"
+field = "Exemptions 9"
+kind = "text"
+page = 42
+rect = [497.837, 467.471, 524.925, 489.255]
+pii = false
+
+[[fields]]
+id = "ok.f511.l0.exempt.total"
+field = "Exemptions 10"
+kind = "text"
+page = 42
+rect = [497.837, 443.518, 524.925, 465.302]
+pii = false
+
+[[fields]]
+id = "ok.f511.l0.age65.tp"
+field = "511 65 Yourself?"
+kind = "checkbox"
+page = 42
+rect = [453.862, 395.565, 475.671, 413.007]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "ok.f511.l0.age65.sp"
+field = "511 65 Spouse?"
+kind = "checkbox"
+page = 42
+rect = [518.319, 395.524, 540.17, 412.966]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "ok.f511.l1"
+field = "511 Part 1 1"
+kind = "money-dollars"
+page = 42
+rect = [468.446, 263.482, 574.208, 275.396]
+pii = false
+
+[[fields]]
+id = "ok.f511.l2"
+field = "511 Part 1 2"
+kind = "money-dollars"
+page = 42
+rect = [468.446, 239.591, 574.208, 251.505]
+pii = false
+
+[[fields]]
+id = "ok.f511.l3"
+field = "511 Part 1 3"
+kind = "money-dollars"
+page = 42
+rect = [468.446, 215.386, 574.208, 227.3]
+pii = false
+
+[[fields]]
+id = "ok.f511.l4"
+field = "511 Part 1 4b"
+kind = "money-dollars"
+page = 42
+rect = [468.446, 191.064, 574.208, 202.977]
+pii = false
+
+[[fields]]
+id = "ok.f511.l5"
+field = "511 Part 1 5"
+kind = "money-dollars"
+page = 42
+rect = [468.446, 167.556, 574.208, 179.469]
+pii = false
+
+[[fields]]
+id = "ok.f511.l6"
+field = "511 Part 1 6"
+kind = "money-dollars"
+page = 42
+rect = [468.446, 142.883, 574.208, 154.796]
+pii = false
+
+[[fields]]
+id = "ok.f511.l7"
+field = "511 Part 1 7"
+kind = "money-dollars"
+page = 42
+rect = [468.446, 119.245, 574.208, 131.158]
+pii = false
+
+[[fields]]
+id = "ok.f511.l8"
+field = "511 Part 2 8"
+kind = "money-dollars"
+page = 42
+rect = [468.446, 83.6984, 574.208, 95.6118]
+pii = false
+
+[[fields]]
+id = "ok.f511.l9"
+field = "511 Part 2 9"
+kind = "money-dollars"
+page = 42
+rect = [468.882, 58.6197, 574.644, 70.5331]
+pii = false
+
+[[fields]]
+id = "id.taxpayer.ssn.page2"
+field = "511a SSN1"
+kind = "ssn"
+page = 43
+rect = [144.606, 718.643, 283.211, 736.173]
+pii = true
+
+[[fields]]
+id = "ok.f511.l10"
+field = "511 Part 2 10"
+kind = "money-dollars"
+page = 43
+rect = [468.008, 659.485, 573.225, 671.398]
+pii = false
+
+[[fields]]
+id = "ok.f511.l11.count"
+field = "511 Part 2 11 A"
+kind = "text"
+page = 43
+rect = [345.844, 635.742, 381.275, 653.388]
+pii = false
+
+[[fields]]
+id = "ok.f511.l11"
+field = "511 Part 2 11"
+kind = "money-dollars"
+page = 43
+rect = [468.009, 635.394, 573.225, 647.308]
+pii = false
+
+[[fields]]
+id = "ok.f511.l12"
+field = "511 Part 2 12"
+kind = "money-dollars"
+page = 43
+rect = [468.009, 611.39, 573.225, 623.303]
+pii = false
+
+[[fields]]
+id = "ok.f511.l13"
+field = "511 Part 2 13"
+kind = "money-dollars"
+page = 43
+rect = [468.009, 587.306, 573.225, 599.219]
+pii = false
+
+[[fields]]
+id = "ok.f511.l14a"
+field = "511 Part 2 14a"
+kind = "money-dollars"
+page = 43
+rect = [468.009, 563.481, 573.225, 575.394]
+pii = false
+
+[[fields]]
+id = "ok.f511.l14b"
+field = "511 Part 2 14b"
+kind = "money-dollars"
+page = 43
+rect = [468.009, 515.289, 573.225, 527.202]
+pii = false
+
+[[fields]]
+id = "ok.f511.l14"
+field = "511 Part 2 14"
+kind = "money-dollars"
+page = 43
+rect = [468.009, 491.06, 573.225, 502.974]
+pii = false
+
+[[fields]]
+id = "ok.f511.l15"
+field = "511 Part 2 15"
+kind = "money-dollars"
+page = 43
+rect = [468.009, 455.501, 573.225, 467.415]
+pii = false
+
+[[fields]]
+id = "ok.f511.l16"
+field = "511 Part 2 16"
+kind = "money-dollars"
+page = 43
+rect = [468.009, 431.501, 573.225, 443.414]
+pii = false
+
+[[fields]]
+id = "ok.f511.l17"
+field = "511 Part 2 17"
+kind = "money-dollars"
+page = 43
+rect = [468.009, 407.433, 573.225, 419.347]
+pii = false
+
+[[fields]]
+id = "ok.f511.l18"
+field = "511 Part 2 18"
+kind = "money-dollars"
+page = 43
+rect = [468.009, 383.478, 573.225, 395.391]
+pii = false
+
+[[fields]]
+id = "ok.f511.l19"
+field = "511 Part 2 19"
+kind = "money-dollars"
+page = 43
+rect = [468.009, 335.479, 573.225, 347.392]
+pii = false
+
+[[fields]]
+id = "ok.f511.l20"
+field = "511 Part 3 20"
+kind = "money-dollars"
+page = 43
+rect = [468.009, 311.307, 573.225, 323.22]
+pii = false
+
+[[fields]]
+id = "ok.f511.l21"
+field = "511 Part 3 21"
+kind = "money-dollars"
+page = 43
+rect = [468.009, 287.694, 573.225, 299.607]
+pii = false
+
+[[fields]]
+id = "ok.f511.l22"
+field = "511 Part 3 22"
+kind = "money-dollars"
+page = 43
+rect = [468.009, 263.474, 573.225, 275.387]
+pii = false
+
+[[fields]]
+id = "ok.f511.l23"
+field = "511 Part 3 23"
+kind = "money-dollars"
+page = 43
+rect = [468.009, 239.555, 573.225, 251.468]
+pii = false
+
+[[fields]]
+id = "ok.f511.l25"
+field = "511 Part 3 25"
+kind = "money-dollars"
+page = 43
+rect = [468.009, 191.505, 573.225, 203.418]
+pii = false
+
+[[fields]]
+id = "ok.f511.l28"
+field = "511 Part 3 28"
+kind = "money-dollars"
+page = 43
+rect = [468.009, 118.842, 573.225, 130.755]
+pii = false
+
+[[fields]]
+id = "id.taxpayer.ssn.page3"
+field = "511a SSN1"
+kind = "ssn"
+page = 44
+rect = [145.322, 718.801, 284.467, 736.331]
+pii = true
+
+[[fields]]
+id = "ok.f511.l31"
+field = "511 Part 3 31"
+kind = "money-dollars"
+page = 44
+rect = [469.017, 682.875, 574.233, 694.788]
+pii = false
+
+[[fields]]
+id = "ok.f511.l32"
+field = "511 Part 3 32"
+kind = "money-dollars"
+page = 44
+rect = [469.017, 658.322, 574.233, 670.235]
+pii = false
+
+[[fields]]
+id = "ok.f511.l33"
+field = "511 Part 3 33"
+kind = "money-dollars"
+page = 44
+rect = [469.017, 635.047, 574.233, 646.96]
+pii = false
+
+[[fields]]
+id = "ok.f511.l34"
+field = "511 Part 4 34"
+kind = "money-dollars"
+page = 44
+rect = [469.017, 599.292, 574.233, 611.206]
+pii = false
+
+[[fields]]
+id = "ok.f511.l35"
+field = "511 Part 4 35"
+kind = "money-dollars"
+page = 44
+rect = [469.017, 575.137, 574.233, 587.05]
+pii = false
+
+[[fields]]
+id = "ok.f511.l36"
+field = "511 Part 4 36"
+kind = "money-dollars"
+page = 44
+rect = [469.017, 528.544, 574.233, 540.457]
+pii = false
+
+[[fields]]
+id = "ok.f511.l37"
+field = "511 Part 4 37"
+kind = "money-dollars"
+page = 44
+rect = [469.017, 504.368, 574.233, 516.281]
+pii = false
+
+[[fields]]
+id = "ok.f511.l38"
+field = "511 Part 4 38"
+kind = "money-dollars"
+page = 44
+rect = [469.017, 480.023, 574.233, 491.936]
+pii = false
+
+[[fields]]
+id = "ok.f511.l39"
+field = "511 Part 5 39"
+kind = "money-dollars"
+page = 44
+rect = [469.764, 299.492, 574.98, 311.405]
+pii = false
+
+[[fields]]
+id = "ok.f511.l40"
+field = "511 Part 5 40"
+kind = "money-dollars"
+page = 44
+rect = [469.764, 275.329, 574.98, 287.241]
+pii = false
+
+[[fields]]
+id = "ok.f511.l41a"
+field = "511 Part 5 41a"
+kind = "money-dollars"
+page = 44
+rect = [469.764, 239.473, 574.98, 251.386]
+pii = false
+
+[[fields]]
+id = "ok.f511.l41b"
+field = "511 Part 5 41b"
+kind = "money-dollars"
+page = 44
+rect = [469.764, 215.452, 574.98, 227.365]
+pii = false
+
+[[fields]]
+id = "ok.f511.l42"
+field = "511 Part 5 42"
+kind = "money-dollars"
+page = 44
+rect = [469.764, 191.598, 574.98, 203.511]
+pii = false
+
+[[fields]]
+id = "id.taxpayer.phone"
+field = "T511 Taxpayer Phone"
+kind = "text"
+page = 44
+rect = [36.5596, 73.3888, 214.345, 89.3889]
+pii = true
+
+[[fields]]
+id = "id.spouse.phone"
+field = "511 Spouse Phone"
+kind = "text"
+page = 44
+rect = [219.386, 73.3889, 393.5, 89.3889]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page4"
+field = "511a SSN1"
+kind = "ssn"
+page = 45
+rect = [145.676, 717.874, 284.821, 735.404]
+pii = true
+
+[[fields]]
+id = "ok.f511.sch511a.l1"
+field = "511A 1"
+kind = "money-dollars"
+page = 45
+rect = [468.17, 683.032, 571.641, 694.945]
+pii = false
+
+[[fields]]
+id = "ok.f511.sch511a.l2"
+field = "511A 2"
+kind = "money-dollars"
+page = 45
+rect = [468.17, 659.49, 571.641, 671.403]
+pii = false
+
+[[fields]]
+id = "ok.f511.sch511a.l3"
+field = "511A 3"
+kind = "money-dollars"
+page = 45
+rect = [468.17, 635.427, 571.641, 647.34]
+pii = false
+
+[[fields]]
+id = "ok.f511.sch511a.l4"
+field = "511A 4"
+kind = "money-dollars"
+page = 45
+rect = [468.17, 587.485, 571.641, 599.398]
+pii = false
+
+[[fields]]
+id = "ok.f511.sch511a.l5"
+field = "511A 5"
+kind = "money-dollars"
+page = 45
+rect = [468.17, 563.499, 571.641, 575.412]
+pii = false
+
+[[fields]]
+id = "ok.f511.sch511a.l6"
+field = "511A 6"
+kind = "money-dollars"
+page = 45
+rect = [468.17, 539.586, 571.641, 551.499]
+pii = false
+
+[[fields]]
+id = "ok.f511.sch511a.l7"
+field = "511A 7"
+kind = "money-dollars"
+page = 45
+rect = [468.17, 515.367, 571.641, 527.28]
+pii = false
+
+[[fields]]
+id = "ok.f511.sch511a.l13"
+field = "511A 13"
+kind = "money-dollars"
+page = 45
+rect = [468.17, 371.498, 571.641, 383.411]
+pii = false
+
+[[fields]]
+id = "ok.f511.sch511a.l18"
+field = "511A 18"
+kind = "money-dollars"
+page = 45
+rect = [468.17, 251.15, 571.641, 263.063]
+pii = false
+
+[[fields]]
+id = "ok.f511.sch511b.l1"
+field = "511B 1"
+kind = "money-dollars"
+page = 45
+rect = [468.17, 215.373, 571.641, 227.286]
+pii = false
+
+[[fields]]
+id = "id.taxpayer.ssn.page5"
+field = "511a SSN1"
+kind = "ssn"
+page = 46
+rect = [145.676, 719.306, 284.821, 736.836]
+pii = true
+
+[[fields]]
+id = "ok.f511.sch511b.l10"
+field = "511B 10"
+kind = "money-dollars"
+page = 46
+rect = [467.871, 611.968, 572.427, 623.881]
+pii = false
+
+[[fields]]
+id = "ok.f511.sch511d.l11"
+field = "511D 11"
+kind = "money-dollars"
+page = 46
+rect = [467.871, 83.5693, 572.427, 95.4823]
+pii = false
+
+[[fields]]
+id = "ok.f511.sch511f.l7"
+field = "511F 7"
+kind = "money-dollars"
+page = 47
+rect = [468.154, 131.496, 573.797, 143.409]
+pii = false
+
+[[fields]]
+id = "ok.f511.sch511g.l4"
+field = "511G 4"
+kind = "money-dollars"
+page = 48
+rect = [468.367, 527.529, 573.353, 539.442]
+pii = false

@@ -1,0 +1,3559 @@
+form = "nj1040"
+jurisdiction = "nj"
+year = 2025
+source = "nj-dot.nj1040.2025"
+pdf = "research/cache/nj-dot.nj1040.2025.pdf"
+sequence = "0"
+complete = false
+
+[[fields]]
+id = "id.taxpayer.ssn.digit0"
+field = "undefined"
+kind = "text"
+page = 1
+rect = [56.0358, 654.394, 71.737, 668.434]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.digit1"
+field = "undefined_2"
+kind = "text"
+page = 1
+rect = [73.219, 654.394, 88.9202, 668.434]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.digit2"
+field = "Your Social Security Number required"
+kind = "text"
+page = 1
+rect = [92.263, 654.394, 107.964, 668.434]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.digit3"
+field = "Text3"
+kind = "text"
+page = 1
+rect = [112.553, 654.394, 128.254, 668.434]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.digit4"
+field = "Text4"
+kind = "text"
+page = 1
+rect = [129.096, 654.394, 144.797, 668.434]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.digit5"
+field = "Text5"
+kind = "text"
+page = 1
+rect = [150.641, 654.394, 166.342, 668.434]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.digit6"
+field = "Text6"
+kind = "text"
+page = 1
+rect = [168.723, 654.394, 184.424, 668.434]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.digit7"
+field = "Text7"
+kind = "text"
+page = 1
+rect = [186.804, 654.394, 202.505, 668.434]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.digit8"
+field = "Text8"
+kind = "text"
+page = 1
+rect = [203.732, 654.394, 219.433, 668.434]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn.digit0"
+field = "undefined_3"
+kind = "text"
+page = 1
+rect = [56.8052, 617.049, 72.5064, 631.089]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn.digit1"
+field = "undefined_4"
+kind = "text"
+page = 1
+rect = [74.7579, 617.049, 90.4591, 631.089]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn.digit2"
+field = "undefined_5"
+kind = "text"
+page = 1
+rect = [92.263, 617.049, 107.964, 631.089]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn.digit3"
+field = "Text9"
+kind = "text"
+page = 1
+rect = [113.323, 617.049, 129.024, 631.089]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn.digit4"
+field = "Text10"
+kind = "text"
+page = 1
+rect = [131.02, 617.049, 146.721, 631.089]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn.digit5"
+field = "Text11"
+kind = "text"
+page = 1
+rect = [150.641, 617.049, 166.342, 631.089]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn.digit6"
+field = "Text12"
+kind = "text"
+page = 1
+rect = [169.492, 617.049, 185.193, 631.089]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn.digit7"
+field = "Text13"
+kind = "text"
+page = 1
+rect = [187.189, 617.049, 202.89, 631.089]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn.digit8"
+field = "Text14"
+kind = "text"
+page = 1
+rect = [204.502, 617.049, 220.203, 631.089]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name"
+field = "Last Name First Name Initial Joint Filers enter first name and middle initial of each Enter spousesCU partners last name ONLY if different"
+kind = "text"
+page = 1
+rect = [236.827, 647.234, 555.427, 668.474]
+pii = true
+
+[[fields]]
+id = "id.address.street"
+field = "SpousesCU Partners SSN if filing jointly"
+kind = "text"
+page = 1
+rect = [238.221, 610.969, 556.821, 632.209]
+pii = true
+
+[[fields]]
+id = "id.address.city"
+field = "CountyMunicipality Code See Table page 50"
+kind = "text"
+page = 1
+rect = [237.836, 575.234, 434.276, 602.954]
+pii = true
+
+[[fields]]
+id = "id.address.state"
+field = "State"
+kind = "text"
+page = 1
+rect = [437.036, 575.234, 481.196, 602.954]
+pii = true
+
+[[fields]]
+id = "id.address.zip"
+field = "ZIP Code"
+kind = "text"
+page = 1
+rect = [483.956, 575.234, 556.796, 602.954]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page2"
+field = "Your Social Security Number"
+kind = "ssn"
+page = 2
+rect = [422.855, 723.218, 557.375, 737.858]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.page2"
+field = "Names as shown on Form NJ1040"
+kind = "text"
+page = 2
+rect = [299.015, 701.298, 557.375, 715.818]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page3"
+field = "Your Social Security Number_2"
+kind = "ssn"
+page = 3
+rect = [422.835, 723.921, 557.355, 738.561]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.page3"
+field = "Names as shown on Form NJ1040_2"
+kind = "text"
+page = 3
+rect = [298.995, 702.001, 557.355, 716.521]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page4"
+field = "Your Social Security Number_3"
+kind = "ssn"
+page = 4
+rect = [422.667, 723.773, 557.187, 738.412]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.page4"
+field = "Names as shown on Form NJ1040_3"
+kind = "text"
+page = 4
+rect = [299.675, 700.853, 558.034, 715.373]
+pii = true
+
+[[fields]]
+id = "nj.nj1040.l0.filing.single"
+field = "Group1"
+kind = "checkbox"
+page = 1
+rect = [59.4617, 441.387, 81.6936, 452.078]
+pii = false
+on_value = "Choice1"
+
+[[fields]]
+id = "nj.nj1040.l0.filing.mfj"
+field = "Group1"
+kind = "checkbox"
+page = 1
+rect = [59.4617, 428.613, 81.6936, 439.304]
+pii = false
+on_value = "Choice2"
+
+[[fields]]
+id = "nj.nj1040.l0.filing.mfs"
+field = "Group1"
+kind = "checkbox"
+page = 1
+rect = [59.4617, 412.686, 81.6936, 423.377]
+pii = false
+on_value = "Choice3"
+
+[[fields]]
+id = "nj.nj1040.l0.filing.hoh"
+field = "Group1"
+kind = "checkbox"
+page = 1
+rect = [59.4617, 397.912, 81.6936, 408.603]
+pii = false
+on_value = "Choice4"
+
+[[fields]]
+id = "nj.nj1040.l0.filing.qss"
+field = "Group1"
+kind = "checkbox"
+page = 1
+rect = [59.4617, 382.908, 81.6936, 393.599]
+pii = false
+on_value = "Choice5"
+
+[[fields]]
+id = "nj.nj1040.l6.self"
+field = "Check Box39"
+kind = "checkbox"
+page = 1
+rect = [217.582, 325.43, 240.583, 335.735]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "nj.nj1040.l6.spouse"
+field = "Check Box40"
+kind = "checkbox"
+page = 1
+rect = [316.07, 325.43, 339.071, 335.735]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "nj.nj1040.l6.count"
+field = "Domestic"
+kind = "text"
+page = 1
+rect = [413.48, 324.196, 428.181, 338.554]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l6"
+field = "x  1000"
+kind = "money-dollars"
+page = 1
+rect = [496.581, 322.754, 551.421, 339.914]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l7.self"
+field = "Check Box41"
+kind = "checkbox"
+page = 1
+rect = [141.023, 297.5, 164.024, 307.805]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "nj.nj1040.l7.spouse"
+field = "Check Box42"
+kind = "checkbox"
+page = 1
+rect = [217.582, 297.5, 240.583, 307.805]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "nj.nj1040.l7.count"
+field = "undefined_9"
+kind = "text"
+page = 1
+rect = [413.48, 300.196, 428.181, 314.554]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l7"
+field = "x  1000_2"
+kind = "money-dollars"
+page = 1
+rect = [496.581, 298.754, 551.421, 315.914]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l8.self"
+field = "Check Box43"
+kind = "checkbox"
+page = 1
+rect = [141.023, 273.262, 164.024, 283.567]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "nj.nj1040.l8.spouse"
+field = "Check Box44"
+kind = "checkbox"
+page = 1
+rect = [217.582, 273.262, 240.583, 283.567]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "nj.nj1040.l8.count"
+field = "undefined_10"
+kind = "text"
+page = 1
+rect = [413.48, 276.796, 428.181, 291.154]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l8"
+field = "x  1000_3"
+kind = "money-dollars"
+page = 1
+rect = [496.581, 275.354, 551.421, 292.514]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l9.self"
+field = "Check Box45"
+kind = "checkbox"
+page = 1
+rect = [141.023, 255.565, 164.024, 265.87]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "nj.nj1040.l9.spouse"
+field = "Check Box46"
+kind = "checkbox"
+page = 1
+rect = [217.582, 255.565, 240.583, 265.87]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "nj.nj1040.l9.count"
+field = "undefined_11"
+kind = "text"
+page = 1
+rect = [413.48, 257.476, 428.181, 271.834]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l9"
+field = "x  6000"
+kind = "money-dollars"
+page = 1
+rect = [496.581, 255.914, 551.421, 273.074]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l10.count.d0"
+field = "Text47"
+kind = "text"
+page = 1
+rect = [394.169, 252.251, 408.87, 237.893]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l10.count.d1"
+field = "undefined_12"
+kind = "text"
+page = 1
+rect = [413.48, 237.893, 428.181, 252.251]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l10"
+field = "x  1500"
+kind = "money-dollars"
+page = 1
+rect = [496.581, 236.474, 551.421, 253.634]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l11.count.d0"
+field = "Text48"
+kind = "text"
+page = 1
+rect = [394.169, 217.657, 408.87, 232.015]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l11.count.d1"
+field = "undefined_13"
+kind = "text"
+page = 1
+rect = [413.48, 217.657, 428.181, 232.015]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l11"
+field = "x  1500_2"
+kind = "money-dollars"
+page = 1
+rect = [496.581, 217.154, 551.421, 234.314]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l12.count.d0"
+field = "Text49"
+kind = "text"
+page = 1
+rect = [394.169, 198.19, 408.87, 212.548]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l12.count.d1"
+field = "undefined_14"
+kind = "text"
+page = 1
+rect = [413.48, 198.19, 428.181, 212.548]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l12"
+field = "x  1000_4"
+kind = "money-dollars"
+page = 1
+rect = [496.581, 197.714, 551.421, 214.874]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l40b.homeowner"
+field = "Group182"
+kind = "checkbox"
+page = 2
+rect = [318.705, 81.9774, 341.321, 93.4372]
+pii = false
+on_value = "Choice1"
+
+[[fields]]
+id = "nj.nj1040.l40b.tenant"
+field = "Group182"
+kind = "checkbox"
+page = 2
+rect = [411.577, 81.9774, 433.809, 93.4372]
+pii = false
+on_value = "Choice2"
+
+[[fields]]
+id = "nj.nj1040.l40b.both"
+field = "Group182"
+kind = "checkbox"
+page = 2
+rect = [496.215, 82.7467, 519.216, 93.0523]
+pii = false
+on_value = "Choice3"
+
+[[fields]]
+id = "nj.nj1040.l13.d0"
+field = "undefined_15"
+kind = "text"
+page = 1
+rect = [423.869, 175.236, 438.57, 189.594]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l13.d1"
+field = "undefined_16"
+kind = "text"
+page = 1
+rect = [442.112, 175.236, 456.813, 189.594]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l13.d2"
+field = "undefined_17"
+kind = "text"
+page = 1
+rect = [462.263, 175.236, 476.964, 189.594]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l13.d3"
+field = "Text50"
+kind = "text"
+page = 1
+rect = [479.551, 175.236, 494.252, 189.594]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l13.d4"
+field = "Text51"
+kind = "text"
+page = 1
+rect = [497.659, 189.594, 512.36, 175.236]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l13.c0"
+field = "Text52"
+kind = "text"
+page = 1
+rect = [517.28, 175.236, 531.981, 189.594]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l13.c1"
+field = "Text53"
+kind = "text"
+page = 1
+rect = [535.362, 175.236, 550.063, 189.594]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l15.d0"
+field = "15"
+kind = "text"
+page = 2
+rect = [374.015, 678.778, 390.423, 692.818]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l15.d1"
+field = "undefined_36"
+kind = "text"
+page = 2
+rect = [391.964, 678.778, 408.372, 692.818]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l15.d2"
+field = "undefined_37"
+kind = "text"
+page = 2
+rect = [412.095, 678.778, 428.503, 692.818]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l15.d3"
+field = "undefined_38"
+kind = "text"
+page = 2
+rect = [429.953, 692.818, 446.361, 678.778]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l15.d4"
+field = "Text100"
+kind = "text"
+page = 2
+rect = [447.279, 678.778, 463.687, 692.818]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l15.d5"
+field = "Text101"
+kind = "text"
+page = 2
+rect = [467.483, 678.778, 483.891, 692.818]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l15.d6"
+field = "Text103"
+kind = "text"
+page = 2
+rect = [485.212, 678.778, 501.62, 692.818]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l15.d7"
+field = "Text104"
+kind = "text"
+page = 2
+rect = [502.737, 678.778, 519.145, 692.818]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l15.c0"
+field = "Text105"
+kind = "text"
+page = 2
+rect = [523.249, 678.778, 539.657, 692.818]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l15.c1"
+field = "Text106"
+kind = "text"
+page = 2
+rect = [540.56, 678.778, 556.968, 692.818]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l16a.d0"
+field = "undefined_43"
+kind = "text"
+page = 2
+rect = [374.015, 656.962, 390.423, 671.002]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l16a.d1"
+field = "undefined_39"
+kind = "text"
+page = 2
+rect = [391.964, 656.962, 408.372, 671.002]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l16a.d2"
+field = "undefined_40"
+kind = "text"
+page = 2
+rect = [412.095, 656.962, 428.503, 671.002]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l16a.d3"
+field = "undefined_41"
+kind = "text"
+page = 2
+rect = [429.953, 656.962, 446.361, 671.002]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l16a.d4"
+field = "Text107"
+kind = "text"
+page = 2
+rect = [447.279, 656.962, 463.687, 671.002]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l16a.d5"
+field = "108"
+kind = "text"
+page = 2
+rect = [467.483, 656.962, 483.891, 671.002]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l16a.d6"
+field = "109"
+kind = "text"
+page = 2
+rect = [485.212, 656.962, 501.62, 671.002]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l16a.d7"
+field = "110"
+kind = "text"
+page = 2
+rect = [502.737, 656.962, 519.145, 671.002]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l16a.c0"
+field = "111"
+kind = "text"
+page = 2
+rect = [523.249, 656.962, 539.657, 671.002]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l16a.c1"
+field = "112"
+kind = "text"
+page = 2
+rect = [540.56, 656.962, 556.968, 671.002]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l16b.d0"
+field = "16b"
+kind = "text"
+page = 2
+rect = [341.855, 650.218, 358.263, 636.178]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l16b.d1"
+field = "undefined_42"
+kind = "text"
+page = 2
+rect = [361.895, 636.178, 378.303, 650.218]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l16b.d2"
+field = "16a"
+kind = "text"
+page = 2
+rect = [379.885, 636.178, 396.293, 650.218]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l16b.d3"
+field = "undefined_44"
+kind = "text"
+page = 2
+rect = [397.326, 636.178, 413.734, 650.218]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l16b.d4"
+field = "113"
+kind = "text"
+page = 2
+rect = [417.347, 636.178, 433.755, 650.218]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l16b.d5"
+field = "114"
+kind = "text"
+page = 2
+rect = [435.663, 636.178, 452.071, 650.218]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l16b.d6"
+field = "115"
+kind = "text"
+page = 2
+rect = [453.299, 636.178, 469.707, 650.218]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l16b.c0"
+field = "116"
+kind = "text"
+page = 2
+rect = [473.132, 636.178, 489.54, 650.218]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l16b.c1"
+field = "117"
+kind = "text"
+page = 2
+rect = [490.416, 636.178, 506.824, 650.218]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l17.d0"
+field = "17"
+kind = "text"
+page = 2
+rect = [374.015, 616.738, 390.423, 630.778]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l17.d1"
+field = "undefined_45"
+kind = "text"
+page = 2
+rect = [391.964, 616.738, 408.372, 630.778]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l17.d2"
+field = "undefined_46"
+kind = "text"
+page = 2
+rect = [412.095, 616.738, 428.503, 630.778]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l17.d3"
+field = "undefined_47"
+kind = "text"
+page = 2
+rect = [429.953, 616.738, 446.361, 630.778]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l17.d4"
+field = "118"
+kind = "text"
+page = 2
+rect = [447.279, 616.738, 463.687, 630.778]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l17.d5"
+field = "119"
+kind = "text"
+page = 2
+rect = [467.483, 616.738, 483.891, 630.778]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l17.d6"
+field = "120"
+kind = "text"
+page = 2
+rect = [485.212, 616.738, 501.62, 630.778]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l17.d7"
+field = "121"
+kind = "text"
+page = 2
+rect = [502.737, 616.738, 519.145, 630.778]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l17.c0"
+field = "122"
+kind = "text"
+page = 2
+rect = [523.249, 616.738, 539.657, 630.778]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l17.c1"
+field = "123"
+kind = "text"
+page = 2
+rect = [540.56, 616.738, 556.968, 630.778]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l18.d0"
+field = "18"
+kind = "text"
+page = 2
+rect = [374.015, 594.778, 390.423, 608.818]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l18.d1"
+field = "undefined_48"
+kind = "text"
+page = 2
+rect = [391.964, 594.778, 408.372, 608.818]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l18.d2"
+field = "undefined_49"
+kind = "text"
+page = 2
+rect = [412.095, 594.778, 428.503, 608.818]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l18.d3"
+field = "undefined_50"
+kind = "text"
+page = 2
+rect = [429.953, 594.778, 446.361, 608.818]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l18.d4"
+field = "124"
+kind = "text"
+page = 2
+rect = [447.279, 594.778, 463.687, 608.818]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l18.d5"
+field = "125"
+kind = "text"
+page = 2
+rect = [467.483, 594.778, 483.891, 608.818]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l18.d6"
+field = "126"
+kind = "text"
+page = 2
+rect = [485.212, 594.778, 501.62, 608.818]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l18.d7"
+field = "127"
+kind = "text"
+page = 2
+rect = [502.737, 594.778, 519.145, 608.818]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l18.c0"
+field = "128"
+kind = "text"
+page = 2
+rect = [523.249, 594.778, 539.657, 608.818]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l18.c1"
+field = "129"
+kind = "text"
+page = 2
+rect = [540.56, 594.778, 556.968, 608.818]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l19.d0"
+field = "19"
+kind = "text"
+page = 2
+rect = [374.015, 575.338, 390.423, 589.378]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l19.d1"
+field = "undefined_51"
+kind = "text"
+page = 2
+rect = [391.964, 575.338, 408.372, 589.378]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l19.d2"
+field = "undefined_52"
+kind = "text"
+page = 2
+rect = [412.095, 575.338, 428.503, 589.378]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l19.d3"
+field = "undefined_53"
+kind = "text"
+page = 2
+rect = [429.953, 575.338, 446.361, 589.378]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l19.d4"
+field = "130"
+kind = "text"
+page = 2
+rect = [447.279, 575.338, 463.687, 589.378]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l19.d5"
+field = "131"
+kind = "text"
+page = 2
+rect = [467.483, 575.338, 483.891, 589.378]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l19.d6"
+field = "132"
+kind = "text"
+page = 2
+rect = [485.212, 575.338, 501.62, 589.378]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l19.d7"
+field = "133"
+kind = "text"
+page = 2
+rect = [502.737, 575.338, 519.145, 589.378]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l19.c0"
+field = "134"
+kind = "text"
+page = 2
+rect = [523.249, 575.338, 539.657, 589.378]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l19.c1"
+field = "135"
+kind = "text"
+page = 2
+rect = [540.56, 575.338, 556.968, 589.378]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l20a.d0"
+field = "20a"
+kind = "text"
+page = 2
+rect = [374.015, 555.898, 390.423, 569.938]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l20a.d1"
+field = "undefined_54"
+kind = "text"
+page = 2
+rect = [391.964, 555.898, 408.372, 569.938]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l20a.d2"
+field = "undefined_55"
+kind = "text"
+page = 2
+rect = [412.095, 569.938, 428.503, 555.898]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l20a.d3"
+field = "undefined_56"
+kind = "text"
+page = 2
+rect = [429.953, 569.938, 446.361, 555.898]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l20a.d4"
+field = "136"
+kind = "text"
+page = 2
+rect = [447.74, 555.898, 464.148, 569.938]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l20a.d5"
+field = "137"
+kind = "text"
+page = 2
+rect = [467.483, 569.938, 483.891, 555.898]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l20a.d6"
+field = "138"
+kind = "text"
+page = 2
+rect = [485.212, 569.938, 501.62, 555.898]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l20a.d7"
+field = "139"
+kind = "text"
+page = 2
+rect = [502.737, 569.938, 519.145, 555.898]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l20a.c0"
+field = "140"
+kind = "text"
+page = 2
+rect = [523.249, 569.938, 539.657, 555.898]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l20a.c1"
+field = "141"
+kind = "text"
+page = 2
+rect = [540.56, 569.938, 556.968, 555.898]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l21.d0"
+field = "21"
+kind = "text"
+page = 2
+rect = [374.015, 515.938, 390.423, 529.978]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l21.d1"
+field = "147"
+kind = "text"
+page = 2
+rect = [391.964, 515.938, 408.372, 529.978]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l21.d2"
+field = "undefined_60"
+kind = "text"
+page = 2
+rect = [412.095, 515.938, 428.503, 529.978]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l21.d3"
+field = "148"
+kind = "text"
+page = 2
+rect = [429.953, 515.938, 446.361, 529.978]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l21.d4"
+field = "149"
+kind = "text"
+page = 2
+rect = [447.74, 515.938, 464.148, 529.978]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l21.d5"
+field = "undefined_61"
+kind = "text"
+page = 2
+rect = [467.483, 515.938, 483.891, 529.978]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l21.d6"
+field = "150"
+kind = "text"
+page = 2
+rect = [485.212, 515.938, 501.62, 529.978]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l21.d7"
+field = "151"
+kind = "text"
+page = 2
+rect = [502.737, 515.938, 519.145, 529.978]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l21.c0"
+field = "undefined_62"
+kind = "text"
+page = 2
+rect = [523.249, 515.938, 539.657, 529.978]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l21.c1"
+field = "152"
+kind = "text"
+page = 2
+rect = [540.56, 515.938, 556.968, 529.978]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l22.d0"
+field = "22"
+kind = "text"
+page = 2
+rect = [374.015, 495.298, 390.423, 509.338]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l22.d1"
+field = "153"
+kind = "text"
+page = 2
+rect = [391.964, 495.298, 408.372, 509.338]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l22.d2"
+field = "undefined_63"
+kind = "text"
+page = 2
+rect = [412.095, 495.298, 428.503, 509.338]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l22.d3"
+field = "154"
+kind = "text"
+page = 2
+rect = [429.953, 495.298, 446.361, 509.338]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l22.d4"
+field = "155"
+kind = "text"
+page = 2
+rect = [447.74, 495.298, 464.148, 509.338]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l22.d5"
+field = "undefined_64"
+kind = "text"
+page = 2
+rect = [467.483, 495.298, 483.891, 509.338]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l22.d6"
+field = "156"
+kind = "text"
+page = 2
+rect = [485.212, 495.298, 501.62, 509.338]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l22.d7"
+field = "157"
+kind = "text"
+page = 2
+rect = [502.737, 495.298, 519.145, 509.338]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l22.c0"
+field = "undefined_65"
+kind = "text"
+page = 2
+rect = [523.249, 495.298, 539.657, 509.338]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l22.c1"
+field = "158"
+kind = "text"
+page = 2
+rect = [540.56, 495.298, 556.968, 509.338]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l23.d0"
+field = "23"
+kind = "text"
+page = 2
+rect = [374.015, 473.338, 390.423, 487.378]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l23.d1"
+field = "159"
+kind = "text"
+page = 2
+rect = [391.964, 473.338, 408.372, 487.378]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l23.d2"
+field = "undefined_66"
+kind = "text"
+page = 2
+rect = [412.095, 473.338, 428.503, 487.378]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l23.d3"
+field = "160"
+kind = "text"
+page = 2
+rect = [429.953, 473.338, 446.361, 487.378]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l23.d4"
+field = "161"
+kind = "text"
+page = 2
+rect = [447.74, 473.338, 464.148, 487.378]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l23.d5"
+field = "undefined_67"
+kind = "text"
+page = 2
+rect = [467.483, 473.338, 483.891, 487.378]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l23.d6"
+field = "162"
+kind = "text"
+page = 2
+rect = [485.212, 473.338, 501.62, 487.378]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l23.d7"
+field = "163"
+kind = "text"
+page = 2
+rect = [502.737, 473.338, 519.145, 487.378]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l23.c0"
+field = "undefined_68"
+kind = "text"
+page = 2
+rect = [523.249, 473.338, 539.657, 487.378]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l23.c1"
+field = "164"
+kind = "text"
+page = 2
+rect = [540.56, 473.338, 556.968, 487.378]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l24.d0"
+field = "24"
+kind = "text"
+page = 2
+rect = [374.015, 453.898, 390.423, 467.938]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l24.d1"
+field = "165"
+kind = "text"
+page = 2
+rect = [391.964, 453.898, 408.372, 467.938]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l24.d2"
+field = "undefined_69"
+kind = "text"
+page = 2
+rect = [412.095, 453.898, 428.503, 467.938]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l24.d3"
+field = "166"
+kind = "text"
+page = 2
+rect = [429.953, 453.898, 446.361, 467.938]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l24.d4"
+field = "167"
+kind = "text"
+page = 2
+rect = [447.74, 453.898, 464.148, 467.938]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l24.d5"
+field = "undefined_70"
+kind = "text"
+page = 2
+rect = [467.483, 453.898, 483.891, 467.938]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l24.d6"
+field = "168"
+kind = "text"
+page = 2
+rect = [485.212, 453.898, 501.62, 467.938]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l24.d7"
+field = "169"
+kind = "text"
+page = 2
+rect = [502.737, 453.898, 519.145, 467.938]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l24.c0"
+field = "undefined_71"
+kind = "text"
+page = 2
+rect = [523.249, 453.898, 539.657, 467.938]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l24.c1"
+field = "170"
+kind = "text"
+page = 2
+rect = [540.56, 453.898, 556.968, 467.938]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l25.d0"
+field = "25"
+kind = "text"
+page = 2
+rect = [374.015, 434.578, 390.423, 448.618]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l25.d1"
+field = "171"
+kind = "text"
+page = 2
+rect = [391.964, 434.578, 408.372, 448.618]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l25.d2"
+field = "undefined_72"
+kind = "text"
+page = 2
+rect = [412.095, 434.578, 428.503, 448.618]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l25.d3"
+field = "172"
+kind = "text"
+page = 2
+rect = [429.953, 434.578, 446.361, 448.618]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l25.d4"
+field = "173"
+kind = "text"
+page = 2
+rect = [447.74, 434.578, 464.148, 448.618]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l25.d5"
+field = "undefined_73"
+kind = "text"
+page = 2
+rect = [467.483, 434.578, 483.891, 448.618]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l25.d6"
+field = "174"
+kind = "text"
+page = 2
+rect = [485.212, 434.578, 501.62, 448.618]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l25.d7"
+field = "175"
+kind = "text"
+page = 2
+rect = [502.737, 434.578, 519.145, 448.618]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l25.c0"
+field = "undefined_74"
+kind = "text"
+page = 2
+rect = [523.249, 434.578, 539.657, 448.618]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l25.c1"
+field = "176"
+kind = "text"
+page = 2
+rect = [540.56, 434.578, 556.968, 448.618]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l26.d0"
+field = "26"
+kind = "text"
+page = 2
+rect = [374.015, 415.138, 390.423, 429.178]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l26.d1"
+field = "177"
+kind = "text"
+page = 2
+rect = [391.964, 415.138, 408.372, 429.178]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l26.d2"
+field = "undefined_75"
+kind = "text"
+page = 2
+rect = [412.095, 415.138, 428.503, 429.178]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l26.d3"
+field = "178"
+kind = "text"
+page = 2
+rect = [429.953, 415.138, 446.361, 429.178]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l26.d4"
+field = "179"
+kind = "text"
+page = 2
+rect = [447.74, 415.138, 464.148, 429.178]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l26.d5"
+field = "undefined_76"
+kind = "text"
+page = 2
+rect = [467.483, 415.138, 483.891, 429.178]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l26.d6"
+field = "180"
+kind = "text"
+page = 2
+rect = [485.212, 415.138, 501.62, 429.178]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l26.d7"
+field = "181"
+kind = "text"
+page = 2
+rect = [502.737, 415.138, 519.145, 429.178]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l26.c0"
+field = "undefined_77"
+kind = "text"
+page = 2
+rect = [523.249, 415.138, 539.657, 429.178]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l26.c1"
+field = "182"
+kind = "text"
+page = 2
+rect = [540.56, 415.138, 556.968, 429.178]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l27.d0"
+field = "263"
+kind = "text"
+page = 2
+rect = [356.745, 410.727, 373.153, 396.687]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l27.d1"
+field = "27"
+kind = "text"
+page = 2
+rect = [374.015, 410.727, 390.423, 396.687]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l27.d2"
+field = "183"
+kind = "text"
+page = 2
+rect = [391.964, 410.727, 408.372, 396.687]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l27.d3"
+field = "undefined_78"
+kind = "text"
+page = 2
+rect = [412.095, 410.727, 428.503, 396.687]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l27.d4"
+field = "184"
+kind = "text"
+page = 2
+rect = [429.953, 410.727, 446.361, 396.687]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l27.d5"
+field = "185"
+kind = "text"
+page = 2
+rect = [447.74, 410.727, 464.148, 396.687]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l27.d6"
+field = "undefined_79"
+kind = "text"
+page = 2
+rect = [467.483, 410.727, 483.891, 396.687]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l27.d7"
+field = "186"
+kind = "text"
+page = 2
+rect = [485.212, 410.727, 501.62, 396.687]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l27.d8"
+field = "187"
+kind = "text"
+page = 2
+rect = [502.737, 410.727, 519.145, 396.687]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l27.c0"
+field = "undefined_80"
+kind = "text"
+page = 2
+rect = [523.249, 410.727, 539.657, 396.687]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l27.c1"
+field = "188"
+kind = "text"
+page = 2
+rect = [540.56, 410.727, 556.968, 396.687]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l28a.d0"
+field = "28a"
+kind = "text"
+page = 2
+rect = [341.735, 390.418, 358.143, 376.378]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l28a.d1"
+field = "189"
+kind = "text"
+page = 2
+rect = [359.409, 376.378, 375.817, 390.418]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l28a.d2"
+field = "190"
+kind = "text"
+page = 2
+rect = [377.491, 376.378, 393.899, 390.418]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l28a.d3"
+field = "undefined_81"
+kind = "text"
+page = 2
+rect = [397.295, 376.378, 413.703, 390.418]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l28a.d4"
+field = "191"
+kind = "text"
+page = 2
+rect = [415.039, 376.378, 431.447, 390.418]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l28a.d5"
+field = "192"
+kind = "text"
+page = 2
+rect = [432.506, 376.378, 448.914, 390.418]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l28a.c0"
+field = "undefined_82"
+kind = "text"
+page = 2
+rect = [452.975, 376.378, 469.383, 390.418]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l28a.c1"
+field = "193"
+kind = "text"
+page = 2
+rect = [470.593, 376.378, 487.001, 390.418]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l28b.d0"
+field = "28b"
+kind = "text"
+page = 2
+rect = [342.735, 355.738, 359.143, 369.778]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l28b.d1"
+field = "194"
+kind = "text"
+page = 2
+rect = [360.409, 355.738, 376.817, 369.778]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l28b.d2"
+field = "195"
+kind = "text"
+page = 2
+rect = [377.336, 355.738, 393.744, 369.778]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l28b.d3"
+field = "undefined_83"
+kind = "text"
+page = 2
+rect = [398.295, 355.738, 414.703, 369.778]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l28b.d4"
+field = "196"
+kind = "text"
+page = 2
+rect = [416.809, 355.738, 433.217, 369.778]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l28b.d5"
+field = "197"
+kind = "text"
+page = 2
+rect = [433.89, 355.738, 450.298, 369.778]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l28b.c0"
+field = "undefined_84"
+kind = "text"
+page = 2
+rect = [453.975, 355.738, 470.383, 369.778]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l28b.c1"
+field = "198"
+kind = "text"
+page = 2
+rect = [471.208, 355.738, 487.616, 369.778]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l28c.d0"
+field = "28c"
+kind = "text"
+page = 2
+rect = [412.095, 336.298, 428.503, 350.338]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l28c.d1"
+field = "199"
+kind = "text"
+page = 2
+rect = [429.953, 336.298, 446.361, 350.338]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l28c.d2"
+field = "200"
+kind = "text"
+page = 2
+rect = [447.74, 336.298, 464.148, 350.338]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l28c.d3"
+field = "undefined_85"
+kind = "text"
+page = 2
+rect = [467.483, 336.298, 483.891, 350.338]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l28c.d4"
+field = "201"
+kind = "text"
+page = 2
+rect = [485.212, 336.298, 501.62, 350.338]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l28c.d5"
+field = "202"
+kind = "text"
+page = 2
+rect = [502.737, 336.298, 519.145, 350.338]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l28c.c0"
+field = "undefined_86"
+kind = "text"
+page = 2
+rect = [523.249, 336.298, 539.657, 350.338]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l28c.c1"
+field = "203"
+kind = "text"
+page = 2
+rect = [540.56, 336.298, 556.968, 350.338]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l29.d0"
+field = "270"
+kind = "text"
+page = 2
+rect = [356.745, 315.953, 373.153, 329.993]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l29.d1"
+field = "29"
+kind = "text"
+page = 2
+rect = [374.015, 315.953, 390.423, 329.993]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l29.d2"
+field = "204"
+kind = "text"
+page = 2
+rect = [391.964, 315.953, 408.372, 329.993]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l29.d3"
+field = "undefined_87"
+kind = "text"
+page = 2
+rect = [412.095, 315.953, 428.503, 329.993]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l29.d4"
+field = "205"
+kind = "text"
+page = 2
+rect = [429.953, 315.953, 446.361, 329.993]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l29.d5"
+field = "206"
+kind = "text"
+page = 2
+rect = [447.74, 315.953, 464.148, 329.993]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l29.d6"
+field = "undefined_88"
+kind = "text"
+page = 2
+rect = [467.483, 315.953, 483.891, 329.993]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l29.d7"
+field = "207"
+kind = "text"
+page = 2
+rect = [485.212, 315.953, 501.62, 329.993]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l29.d8"
+field = "208"
+kind = "text"
+page = 2
+rect = [502.737, 315.953, 519.145, 329.993]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l29.c0"
+field = "undefined_89"
+kind = "text"
+page = 2
+rect = [523.249, 315.953, 539.657, 329.993]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l29.c1"
+field = "209"
+kind = "text"
+page = 2
+rect = [540.56, 315.953, 556.968, 329.993]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l30.d0"
+field = "30"
+kind = "text"
+page = 2
+rect = [412.095, 296.338, 428.503, 310.378]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l30.d1"
+field = "210"
+kind = "text"
+page = 2
+rect = [429.953, 296.338, 446.361, 310.378]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l30.d2"
+field = "211"
+kind = "text"
+page = 2
+rect = [447.74, 296.338, 464.148, 310.378]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l30.d3"
+field = "undefined_90"
+kind = "text"
+page = 2
+rect = [467.483, 296.338, 483.891, 310.378]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l30.d4"
+field = "212"
+kind = "text"
+page = 2
+rect = [485.212, 296.338, 501.62, 310.378]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l30.d5"
+field = "213"
+kind = "text"
+page = 2
+rect = [502.737, 296.338, 519.145, 310.378]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l30.c0"
+field = "undefined_91"
+kind = "text"
+page = 2
+rect = [523.249, 296.338, 539.657, 310.378]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l30.c1"
+field = "214"
+kind = "text"
+page = 2
+rect = [540.56, 296.338, 556.968, 310.378]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l31.d0"
+field = "31"
+kind = "text"
+page = 2
+rect = [412.095, 276.898, 428.503, 290.938]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l31.d1"
+field = "215"
+kind = "text"
+page = 2
+rect = [429.953, 276.898, 446.361, 290.938]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l31.d2"
+field = "216"
+kind = "text"
+page = 2
+rect = [447.74, 276.898, 464.148, 290.938]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l31.d3"
+field = "undefined_92"
+kind = "text"
+page = 2
+rect = [467.483, 276.898, 483.891, 290.938]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l31.d4"
+field = "217"
+kind = "text"
+page = 2
+rect = [485.212, 276.898, 501.62, 290.938]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l31.d5"
+field = "218"
+kind = "text"
+page = 2
+rect = [502.737, 276.898, 519.145, 290.938]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l31.c0"
+field = "undefined_93"
+kind = "text"
+page = 2
+rect = [523.249, 276.898, 539.657, 290.938]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l31.c1"
+field = "219"
+kind = "text"
+page = 2
+rect = [540.56, 276.898, 556.968, 290.938]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l38.d0"
+field = "278"
+kind = "text"
+page = 2
+rect = [391.963, 138.301, 408.371, 152.341]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l38.d1"
+field = "undefined_104"
+kind = "text"
+page = 2
+rect = [412.095, 138.301, 428.503, 152.341]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l38.d2"
+field = "246"
+kind = "text"
+page = 2
+rect = [429.953, 138.301, 446.361, 152.341]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l38.d3"
+field = "247"
+kind = "text"
+page = 2
+rect = [447.74, 138.301, 464.148, 152.341]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l38.d4"
+field = "undefined_105"
+kind = "text"
+page = 2
+rect = [467.483, 138.301, 483.891, 152.341]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l38.d5"
+field = "248"
+kind = "text"
+page = 2
+rect = [485.212, 138.301, 501.62, 152.341]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l38.d6"
+field = "249"
+kind = "text"
+page = 2
+rect = [502.737, 138.301, 519.145, 152.341]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l38.c0"
+field = "undefined_106"
+kind = "text"
+page = 2
+rect = [523.249, 138.301, 539.657, 152.341]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l38.c1"
+field = "250"
+kind = "text"
+page = 2
+rect = [540.56, 138.301, 556.968, 152.341]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l39.d0"
+field = "279"
+kind = "text"
+page = 2
+rect = [355.833, 119.049, 372.241, 133.089]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l39.d1"
+field = "38a Total Property Taxes 18 of Rent Paid See instructions page 23 38a"
+kind = "text"
+page = 2
+rect = [373.921, 119.049, 390.329, 133.089]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l39.d2"
+field = "251"
+kind = "text"
+page = 2
+rect = [391.965, 119.049, 408.373, 133.089]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l39.d3"
+field = "undefined_107"
+kind = "text"
+page = 2
+rect = [412.095, 119.049, 428.503, 133.089]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l39.d4"
+field = "252"
+kind = "text"
+page = 2
+rect = [429.953, 119.049, 446.361, 133.089]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l39.d5"
+field = "253"
+kind = "text"
+page = 2
+rect = [447.74, 119.049, 464.148, 133.089]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l39.d6"
+field = "undefined_108"
+kind = "text"
+page = 2
+rect = [467.483, 119.049, 483.891, 133.089]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l39.d7"
+field = "254"
+kind = "text"
+page = 2
+rect = [485.212, 119.049, 501.62, 133.089]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l39.d8"
+field = "255"
+kind = "text"
+page = 2
+rect = [502.737, 119.049, 519.145, 133.089]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l39.c0"
+field = "undefined_109"
+kind = "text"
+page = 2
+rect = [523.249, 119.049, 539.657, 133.089]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l39.c1"
+field = "256"
+kind = "text"
+page = 2
+rect = [540.56, 119.049, 556.968, 133.089]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l40a.d0"
+field = "39"
+kind = "text"
+page = 2
+rect = [333.538, 98.878, 349.946, 112.918]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l40a.d1"
+field = "280"
+kind = "text"
+page = 2
+rect = [351.583, 98.878, 367.991, 112.918]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l40a.d2"
+field = "undefined_112"
+kind = "text"
+page = 2
+rect = [371.338, 98.878, 387.746, 112.918]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l40a.d3"
+field = "281"
+kind = "text"
+page = 2
+rect = [389.34, 98.878, 405.748, 112.918]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l40a.d4"
+field = "282"
+kind = "text"
+page = 2
+rect = [407.178, 98.878, 423.586, 112.918]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l40a.d5"
+field = "undefined_113"
+kind = "text"
+page = 2
+rect = [426.898, 98.878, 443.306, 112.918]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l40a.d6"
+field = "283"
+kind = "text"
+page = 2
+rect = [444.686, 98.878, 461.094, 112.918]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l40a.d7"
+field = "37"
+kind = "text"
+page = 2
+rect = [462.869, 98.878, 479.277, 112.918]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l40a.c0"
+field = "245"
+kind = "text"
+page = 2
+rect = [482.63, 98.878, 499.038, 112.918]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l40a.c1"
+field = "24539a#2"
+kind = "text"
+page = 2
+rect = [501.017, 98.878, 517.425, 112.918]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l41.d0"
+field = "undefined_116"
+kind = "text"
+page = 2
+rect = [429.953, 62.9608, 446.361, 77.0008]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l41.d1"
+field = "41"
+kind = "text"
+page = 2
+rect = [447.74, 62.9608, 464.148, 77.0008]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l41.d2"
+field = "undefined_117"
+kind = "text"
+page = 2
+rect = [467.483, 62.9608, 483.891, 77.0008]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l41.d3"
+field = "undefined_118"
+kind = "text"
+page = 2
+rect = [485.212, 62.9608, 501.62, 77.0008]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l41.d4"
+field = "Text1"
+kind = "text"
+page = 2
+rect = [502.737, 62.9608, 519.145, 77.0008]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l41.c0"
+field = "Text2"
+kind = "text"
+page = 2
+rect = [523.249, 62.9608, 539.657, 77.0008]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l41.c1"
+field = "Text18"
+kind = "text"
+page = 2
+rect = [540.56, 62.9608, 556.968, 77.0008]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l42.d0"
+field = "Enter Code4332"
+kind = "text"
+page = 3
+rect = [357.431, 677.424, 373.839, 691.344]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l42.d1"
+field = "40"
+kind = "text"
+page = 3
+rect = [375.197, 677.364, 391.22, 691.404]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l42.d2"
+field = "undefined_114"
+kind = "text"
+page = 3
+rect = [392.977, 677.364, 409.183, 691.404]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l42.d3"
+field = "Text19"
+kind = "text"
+page = 3
+rect = [413.297, 677.065, 428.045, 691.703]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l42.d4"
+field = "Text20"
+kind = "text"
+page = 3
+rect = [430.61, 677.064, 445.357, 691.704]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l42.d5"
+field = "Text30"
+kind = "text"
+page = 3
+rect = [448.692, 677.065, 463.439, 691.703]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l42.d6"
+field = "Text37"
+kind = "text"
+page = 3
+rect = [468.543, 677.065, 483.29, 691.703]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l42.d7"
+field = "Text38"
+kind = "text"
+page = 3
+rect = [487.394, 677.064, 502.142, 691.704]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l42.d8"
+field = "Text39"
+kind = "text"
+page = 3
+rect = [505.092, 677.065, 519.839, 691.703]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l42.c0"
+field = "Text40"
+kind = "text"
+page = 3
+rect = [524.712, 677.064, 539.459, 691.704]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l42.c1"
+field = "Text41"
+kind = "text"
+page = 3
+rect = [542.794, 677.064, 557.541, 691.704]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l43.d0"
+field = "Enter Code4332243ew"
+kind = "text"
+page = 3
+rect = [375.004, 658.281, 391.413, 672.201]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l43.d1"
+field = "4036y54ethdf"
+kind = "text"
+page = 3
+rect = [393.068, 658.221, 409.091, 672.261]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l43.d2"
+field = "42"
+kind = "text"
+page = 3
+rect = [413.145, 658.281, 428.197, 672.201]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l43.d3"
+field = "undefined_119"
+kind = "text"
+page = 3
+rect = [430.326, 658.281, 445.641, 672.201]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l43.d4"
+field = "undefined_120"
+kind = "text"
+page = 3
+rect = [448.692, 657.922, 463.439, 672.56]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l43.d5"
+field = "Text43"
+kind = "text"
+page = 3
+rect = [468.543, 657.921, 483.29, 672.561]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l43.d6"
+field = "Text44"
+kind = "text"
+page = 3
+rect = [487.394, 657.922, 502.142, 672.56]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l43.d7"
+field = "Text45"
+kind = "text"
+page = 3
+rect = [505.092, 657.921, 519.839, 672.561]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l43.c0"
+field = "Text46"
+kind = "text"
+page = 3
+rect = [524.712, 657.922, 539.459, 672.56]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l43.c1"
+field = "Text63"
+kind = "text"
+page = 3
+rect = [542.794, 657.921, 557.541, 672.561]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l44.d0"
+field = "Enter Code4332243ew56u6yt"
+kind = "text"
+page = 3
+rect = [375.004, 632.297, 391.413, 646.217]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l44.d1"
+field = "4036y54ethdf56tykhj6z3"
+kind = "text"
+page = 3
+rect = [393.068, 632.237, 409.091, 646.277]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l44.d2"
+field = "43"
+kind = "text"
+page = 3
+rect = [412.76, 632.237, 428.581, 646.277]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l44.d3"
+field = "undefined_121"
+kind = "text"
+page = 3
+rect = [430.518, 632.045, 445.449, 646.469]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l44.d4"
+field = "undefined_122"
+kind = "text"
+page = 3
+rect = [448.692, 631.937, 463.439, 646.576]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l44.d5"
+field = "Text64"
+kind = "text"
+page = 3
+rect = [468.543, 631.937, 483.29, 646.576]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l44.d6"
+field = "Text74"
+kind = "text"
+page = 3
+rect = [487.395, 631.937, 502.142, 646.576]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l44.d7"
+field = "Text84"
+kind = "text"
+page = 3
+rect = [505.092, 631.937, 519.839, 646.576]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l44.c0"
+field = "Text94"
+kind = "text"
+page = 3
+rect = [524.712, 631.937, 539.459, 646.577]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l44.c1"
+field = "Text95"
+kind = "text"
+page = 3
+rect = [542.794, 631.937, 557.541, 646.576]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l45.d0"
+field = "Enter Code4332243ewR@434"
+kind = "text"
+page = 3
+rect = [375.005, 612.963, 391.412, 626.883]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l45.d1"
+field = "4036y54ethdf!!!##$$"
+kind = "text"
+page = 3
+rect = [393.069, 612.903, 409.091, 626.943]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l45.d2"
+field = "45"
+kind = "text"
+page = 3
+rect = [412.953, 612.963, 428.389, 626.883]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l45.d3"
+field = "undefined_125"
+kind = "text"
+page = 3
+rect = [430.71, 612.963, 445.257, 626.883]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l45.d4"
+field = "undefined_126"
+kind = "text"
+page = 3
+rect = [448.692, 612.604, 463.439, 627.242]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l45.d5"
+field = "Text99"
+kind = "text"
+page = 3
+rect = [468.543, 612.603, 483.29, 627.243]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l45.d6"
+field = "Text102"
+kind = "text"
+page = 3
+rect = [487.395, 612.603, 502.141, 627.243]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l45.d7"
+field = "Text108"
+kind = "text"
+page = 3
+rect = [505.092, 612.603, 519.839, 627.243]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l45.c0"
+field = "Text109"
+kind = "text"
+page = 3
+rect = [524.712, 612.603, 539.459, 627.243]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l45.c1"
+field = "Text110"
+kind = "text"
+page = 3
+rect = [542.794, 612.603, 557.541, 627.243]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l50.d0"
+field = "Enter Code4332243ew6576z66z##"
+kind = "text"
+page = 3
+rect = [375.004, 513.473, 391.413, 527.393]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l50.d1"
+field = "4036y54ethdf(*H"
+kind = "text"
+page = 3
+rect = [393.069, 513.413, 409.091, 527.453]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l50.d2"
+field = "49"
+kind = "text"
+page = 3
+rect = [412.76, 513.413, 428.582, 527.453]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l50.d3"
+field = "undefined_133"
+kind = "text"
+page = 3
+rect = [430.133, 513.413, 445.834, 527.453]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l50.d4"
+field = "undefined_134"
+kind = "text"
+page = 3
+rect = [448.692, 513.114, 463.439, 527.753]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l50.d5"
+field = "Text126"
+kind = "text"
+page = 3
+rect = [468.543, 513.114, 483.29, 527.753]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l50.d6"
+field = "Text127"
+kind = "text"
+page = 3
+rect = [487.394, 513.113, 502.142, 527.753]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l50.d7"
+field = "Text128"
+kind = "text"
+page = 3
+rect = [505.092, 513.113, 519.839, 527.753]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l50.c0"
+field = "Text129"
+kind = "text"
+page = 3
+rect = [524.712, 513.114, 539.459, 527.752]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l50.c1"
+field = "Text130"
+kind = "text"
+page = 3
+rect = [542.794, 513.114, 557.542, 527.752]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l54.d0"
+field = "Enter Code4332243ew^^%$#"
+kind = "text"
+page = 3
+rect = [374.07, 354.631, 390.478, 368.551]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l54.d1"
+field = "4036y54ethdf%%^87"
+kind = "text"
+page = 3
+rect = [391.836, 354.571, 407.859, 368.611]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l54.d2"
+field = "53"
+kind = "text"
+page = 3
+rect = [412.251, 354.571, 428.457, 368.611]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l54.d3"
+field = "undefined_141"
+kind = "text"
+page = 3
+rect = [431.383, 354.571, 446.699, 368.611]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l54.d4"
+field = "undefined_142"
+kind = "text"
+page = 3
+rect = [447.701, 354.571, 463.339, 368.611]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l54.d5"
+field = "Text148"
+kind = "text"
+page = 3
+rect = [468.567, 354.271, 483.314, 368.911]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l54.d6"
+field = "Text149"
+kind = "text"
+page = 3
+rect = [486.648, 354.271, 501.396, 368.911]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l54.d7"
+field = "Text150"
+kind = "text"
+page = 3
+rect = [503.961, 354.271, 518.708, 368.911]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l54.c0"
+field = "Text151"
+kind = "text"
+page = 3
+rect = [524.351, 354.271, 539.098, 368.911]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l54.c1"
+field = "Text152"
+kind = "text"
+page = 3
+rect = [542.433, 354.271, 557.18, 368.911]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l55.d0"
+field = "undefined_1471qerw"
+kind = "text"
+page = 3
+rect = [374.262, 333.559, 390.083, 347.599]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l55.d1"
+field = "undefined_114"
+kind = "text"
+page = 3
+rect = [391.789, 333.559, 407.995, 347.599]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l55.d2"
+field = "undefined_143"
+kind = "text"
+page = 3
+rect = [412.179, 333.618, 428.0, 347.54]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l55.d3"
+field = "undefined_144"
+kind = "text"
+page = 3
+rect = [430.541, 333.618, 445.857, 347.539]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l55.d4"
+field = "undefined_145"
+kind = "text"
+page = 3
+rect = [448.014, 333.618, 462.882, 347.539]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l55.d5"
+field = "Text153"
+kind = "text"
+page = 3
+rect = [468.11, 333.259, 482.857, 347.899]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l55.d6"
+field = "Text154"
+kind = "text"
+page = 3
+rect = [486.192, 333.259, 500.939, 347.899]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l55.d7"
+field = "Text155"
+kind = "text"
+page = 3
+rect = [504.658, 333.259, 519.405, 347.898]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l55.c0"
+field = "Text156"
+kind = "text"
+page = 3
+rect = [524.664, 333.259, 539.411, 347.898]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l55.c1"
+field = "Text157"
+kind = "text"
+page = 3
+rect = [541.591, 333.259, 556.339, 347.899]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l56.d0"
+field = "Text161"
+kind = "text"
+page = 3
+rect = [486.906, 313.928, 501.653, 328.567]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l56.d1"
+field = "Text162"
+kind = "text"
+page = 3
+rect = [503.834, 313.927, 518.581, 328.568]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l56.c0"
+field = "Text163"
+kind = "text"
+page = 3
+rect = [524.609, 313.928, 539.356, 328.566]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l56.c1"
+field = "Text164"
+kind = "text"
+page = 3
+rect = [541.921, 313.927, 556.668, 328.568]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l57.d0"
+field = "56!#$$"
+kind = "text"
+page = 3
+rect = [373.554, 294.371, 389.514, 308.411]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l57.d1"
+field = "56"
+kind = "text"
+page = 3
+rect = [391.52, 294.372, 407.48, 308.411]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l57.d2"
+field = "undefined_147"
+kind = "text"
+page = 3
+rect = [411.56, 294.372, 427.381, 308.411]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l57.d3"
+field = "undefined_148"
+kind = "text"
+page = 3
+rect = [430.692, 294.371, 445.238, 308.411]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l57.d4"
+field = "undefined_149"
+kind = "text"
+page = 3
+rect = [447.779, 294.371, 462.263, 308.411]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l57.d5"
+field = "Text160"
+kind = "text"
+page = 3
+rect = [467.106, 294.072, 481.853, 308.71]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l57.d6"
+field = "55"
+kind = "text"
+page = 3
+rect = [486.268, 294.372, 502.291, 308.41]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l57.d7"
+field = "undefined_146"
+kind = "text"
+page = 3
+rect = [503.773, 294.372, 518.642, 308.41]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l57.c0"
+field = "Text158"
+kind = "text"
+page = 3
+rect = [524.609, 294.072, 539.356, 308.711]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l57.c1"
+field = "Text159"
+kind = "text"
+page = 3
+rect = [541.921, 294.072, 556.668, 308.711]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l66.d0"
+field = "undefined_167"
+kind = "text"
+page = 3
+rect = [373.876, 93.6753, 389.191, 107.716]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l66.d1"
+field = "66page2!!"
+kind = "text"
+page = 3
+rect = [391.52, 93.6753, 407.48, 107.716]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l66.d2"
+field = "62"
+kind = "text"
+page = 3
+rect = [411.491, 93.6748, 427.45, 107.717]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l66.d3"
+field = "undefined_160"
+kind = "text"
+page = 3
+rect = [430.439, 93.6748, 445.49, 107.717]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l66.d4"
+field = "undefined_161"
+kind = "text"
+page = 3
+rect = [447.748, 93.6753, 462.294, 107.716]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l66.d5"
+field = "66"
+kind = "text"
+page = 3
+rect = [467.106, 93.018, 481.853, 107.656]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l66.d6"
+field = "undefined_172"
+kind = "text"
+page = 3
+rect = [486.269, 93.7353, 502.291, 107.656]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l66.d7"
+field = "Text202"
+kind = "text"
+page = 3
+rect = [503.834, 93.3748, 518.581, 108.017]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l66.c0"
+field = "Text203"
+kind = "text"
+page = 3
+rect = [524.609, 93.3753, 539.356, 108.016]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l66.c1"
+field = "Text204"
+kind = "text"
+page = 3
+rect = [541.922, 93.3748, 556.668, 108.017]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l67.d0"
+field = "67AA12vvff434tei7yt#"
+kind = "text"
+page = 3
+rect = [373.825, 71.0931, 389.243, 84.5906]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l67.d1"
+field = "67AA12vvff434te"
+kind = "text"
+page = 3
+rect = [391.791, 71.0931, 407.209, 84.5906]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l67.d2"
+field = "67AA12133vvve367AA12vvff434te"
+kind = "text"
+page = 3
+rect = [411.491, 70.8218, 427.451, 84.8619]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l67.d3"
+field = "67AA127434ERDFvfr67AA12vvff434te"
+kind = "text"
+page = 3
+rect = [430.439, 70.8218, 445.491, 84.8619]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l67.d4"
+field = "67AA12697TDFGCXDqaffw67AA12vvff434te"
+kind = "text"
+page = 3
+rect = [447.748, 71.0836, 462.294, 84.6001]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l67.d5"
+field = "672wqreafd67AA12vvff434te"
+kind = "text"
+page = 3
+rect = [467.106, 70.5229, 481.853, 85.1609]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l67.d6"
+field = "undefined_173t24wsd67AA12vvff434te"
+kind = "text"
+page = 3
+rect = [486.461, 70.8218, 502.099, 84.8619]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l67.d7"
+field = "Text20523rwefa67AA12vvff434te"
+kind = "text"
+page = 3
+rect = [503.834, 70.5222, 518.581, 85.1616]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l67.c0"
+field = "Text2061ddwQz1267AA12vvff434te"
+kind = "text"
+page = 3
+rect = [524.609, 70.522, 539.356, 85.1617]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l67.c1"
+field = "Text20711231167AA12vvff434te"
+kind = "text"
+page = 3
+rect = [541.921, 70.5222, 556.668, 85.1616]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l68.d0"
+field = "74112###5z5643"
+kind = "text"
+page = 4
+rect = [374.16, 677.86, 390.12, 691.9]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l68.d1"
+field = "7412###5z564312###5z5643"
+kind = "text"
+page = 4
+rect = [391.888, 677.86, 407.847, 691.9]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l68.d2"
+field = "undefined_18112###5z564312###5z5643"
+kind = "text"
+page = 4
+rect = [411.928, 678.052, 426.98, 691.708]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l68.d3"
+field = "undefined_18212###5z564312###5z5643"
+kind = "text"
+page = 4
+rect = [430.29, 677.86, 445.605, 691.9]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l68.d4"
+field = "undefined_18312###5z564312###5z5643"
+kind = "text"
+page = 4
+rect = [447.763, 677.86, 463.786, 691.9]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l68.d5"
+field = "Text22912###5z564312###5z5643"
+kind = "text"
+page = 4
+rect = [468.368, 677.56, 482.605, 692.2]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l68.d6"
+field = "Text23012###5z564312###5z5643"
+kind = "text"
+page = 4
+rect = [486.325, 677.56, 501.073, 692.2]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l68.d7"
+field = "Text23112###5z564312###5z5643"
+kind = "text"
+page = 4
+rect = [504.023, 677.56, 518.384, 692.2]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l68.c0"
+field = "Text23212###5z564312###5z5643"
+kind = "text"
+page = 4
+rect = [524.413, 677.56, 539.159, 692.2]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l68.c1"
+field = "Text23312###5z564312###5z5643"
+kind = "text"
+page = 4
+rect = [541.34, 677.56, 556.087, 692.2]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l78.d0"
+field = "74112###"
+kind = "text"
+page = 4
+rect = [374.984, 458.33, 390.944, 472.37]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l78.d1"
+field = "74"
+kind = "text"
+page = 4
+rect = [392.711, 458.33, 408.671, 472.37]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l78.d2"
+field = "undefined_181"
+kind = "text"
+page = 4
+rect = [412.751, 458.522, 427.803, 472.177]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l78.d3"
+field = "undefined_182"
+kind = "text"
+page = 4
+rect = [431.113, 458.33, 446.429, 472.37]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l78.d4"
+field = "undefined_183"
+kind = "text"
+page = 4
+rect = [448.586, 458.33, 464.609, 472.37]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l78.d5"
+field = "Text229"
+kind = "text"
+page = 4
+rect = [468.113, 458.03, 482.86, 472.669]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l78.d6"
+field = "Text230"
+kind = "text"
+page = 4
+rect = [486.325, 458.03, 501.073, 472.669]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l78.d7"
+field = "Text231"
+kind = "text"
+page = 4
+rect = [504.023, 458.03, 518.385, 472.669]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l78.c0"
+field = "Text232"
+kind = "text"
+page = 4
+rect = [524.413, 458.03, 539.159, 472.669]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l78.c1"
+field = "Text233"
+kind = "text"
+page = 4
+rect = [541.34, 458.03, 556.087, 472.67]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l79.d0"
+field = "754112###"
+kind = "text"
+page = 4
+rect = [374.984, 439.01, 390.944, 452.93]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l79.d1"
+field = "75"
+kind = "text"
+page = 4
+rect = [392.711, 439.01, 408.671, 452.93]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l79.d2"
+field = "undefined_184"
+kind = "text"
+page = 4
+rect = [412.234, 439.01, 428.32, 452.93]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l79.d3"
+field = "undefined_185"
+kind = "text"
+page = 4
+rect = [431.305, 439.01, 446.237, 452.93]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l79.d4"
+field = "undefined_186"
+kind = "text"
+page = 4
+rect = [448.393, 439.01, 464.802, 452.93]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l79.d5"
+field = "Text234"
+kind = "text"
+page = 4
+rect = [468.113, 438.651, 482.86, 453.289]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l79.d6"
+field = "Text235"
+kind = "text"
+page = 4
+rect = [486.325, 438.651, 501.073, 453.289]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l79.d7"
+field = "Text236"
+kind = "text"
+page = 4
+rect = [503.83, 438.65, 518.577, 453.29]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l79.c0"
+field = "Text237"
+kind = "text"
+page = 4
+rect = [524.413, 438.651, 539.16, 453.289]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l79.c1"
+field = "Text238"
+kind = "text"
+page = 4
+rect = [541.147, 438.843, 556.28, 453.097]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l80.d0"
+field = "764112###"
+kind = "text"
+page = 4
+rect = [374.984, 408.85, 390.944, 422.77]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l80.d1"
+field = "76"
+kind = "text"
+page = 4
+rect = [392.711, 408.85, 408.671, 422.77]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l80.d2"
+field = "undefined_187"
+kind = "text"
+page = 4
+rect = [413.136, 408.657, 427.418, 422.963]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l80.d3"
+field = "undefined_188"
+kind = "text"
+page = 4
+rect = [431.497, 408.85, 446.044, 422.77]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l80.d4"
+field = "undefined_189"
+kind = "text"
+page = 4
+rect = [449.163, 408.85, 464.032, 422.77]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l80.d5"
+field = "Text240"
+kind = "text"
+page = 4
+rect = [468.113, 408.49, 482.86, 423.13]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l80.d6"
+field = "Text241"
+kind = "text"
+page = 4
+rect = [486.326, 408.49, 501.073, 423.13]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l80.d7"
+field = "Text242"
+kind = "text"
+page = 4
+rect = [503.638, 408.297, 518.77, 423.323]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l80.c0"
+field = "Text243"
+kind = "text"
+page = 4
+rect = [524.413, 408.49, 539.16, 423.13]
+pii = false
+
+[[fields]]
+id = "nj.nj1040.l80.c1"
+field = "Text244"
+kind = "text"
+page = 4
+rect = [541.34, 408.49, 556.087, 423.13]
+pii = false

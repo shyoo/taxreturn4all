@@ -1,0 +1,244 @@
+# IRS forms and instructions, tax year 2025 (prior-year archive URLs: the irs-pdf/ copies now
+# serve newer editions or soon will). Each edition was checked on the document itself.
+
+[[source]]
+id = "irs.i1040gi.2025"
+title = "2025 Instructions for Form 1040 and 1040-SR"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/i1040gi--2025.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "482e9c487c608f1bbeaceef35bc3c0933e8b35443cfff447e4279d590468364a"
+notes = "Includes the Tax Computation Worksheet, QDCGT worksheet, standard deduction worksheets, Schedule 1 worksheets and the Schedule 1-A instructions."
+
+[[source]]
+id = "irs.f1040.2025"
+title = "2025 Form 1040, U.S. Individual Income Tax Return"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/f1040--2025.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "3d31c226df0d189ced80e039d01cf0f8820c1019681a0f0ca6264de277b7e982"
+
+[[source]]
+id = "irs.f1040s1a.2025"
+title = "2025 Schedule 1-A (Form 1040), Additional Deductions"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/f1040s1a--2025.pdf"
+revision = "2025 (Created 11/4/25)"
+retrieved = "2026-10-21"
+sha256 = "64f97b38ff4218e2f188fd55a8aab7043556687487c82bbefe0b6dd1a956ecd4"
+
+[[source]]
+id = "irs.i1040sca.2025"
+title = "2025 Instructions for Schedule A (Form 1040), Itemized Deductions"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/i1040sca--2025.pdf"
+revision = "2025 (Dec 8, 2025)"
+retrieved = "2026-10-21"
+sha256 = "b0999b12d9dc4b13868501a9c1879011c00d2fc035f13a1391251d355a6242c8"
+
+[[source]]
+id = "irs.f1040s8.2025"
+title = "2025 Schedule 8812 (Form 1040), Credits for Qualifying Children and Other Dependents"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/f1040s8--2025.pdf"
+revision = "2025 (Created 7/30/25)"
+retrieved = "2026-10-21"
+sha256 = "6936462d67e2309d14a795aa0b88ef613cc6d79617431cfda3a2edf44aea52db"
+
+[[source]]
+id = "irs.i1040s8.2025"
+title = "2025 Instructions for Schedule 8812 (Form 1040)"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/i1040s8--2025.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "bb9788cdf068f9d3a666b2fc351b6bd963e1e848f295d0d01df63848628e1794"
+
+[[source]]
+id = "irs.f1040sse.2025"
+title = "2025 Schedule SE (Form 1040), Self-Employment Tax"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/f1040sse--2025.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "05bc2b3e1dfca65d8c6fc6d652af4fa3736e953c6575d6e9f82590484677d347"
+
+[[source]]
+id = "irs.i1040sse.2025"
+title = "2025 Instructions for Schedule SE (Form 1040)"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/i1040sse--2025.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "ea9e3120706f9d5e21ce1c6cbec256b5e2e2bf02c44759773d9236462cf4d800"
+
+[[source]]
+id = "irs.i1040sd.2025"
+title = "2025 Instructions for Schedule D (Form 1040)"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/i1040sd--2025.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "650643a686378b7573e4f4476ee4e7c9f9bab1384314dca32dc336f7b2276002"
+
+[[source]]
+id = "irs.i6251.2025"
+title = "2025 Instructions for Form 6251, Alternative Minimum Tax--Individuals"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/i6251--2025.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "b130e87362006177794ac29affd2637652cc4c8c03e54227891e2d1b9c976753"
+
+[[source]]
+id = "irs.i8959.2025"
+title = "2025 Instructions for Form 8959, Additional Medicare Tax"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/i8959--2025.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "1d223be73b4bac959a00e9b55784297bafa73a986567987c083671abf687b68f"
+
+[[source]]
+id = "irs.i8960.2025"
+title = "2025 Instructions for Form 8960, Net Investment Income Tax"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/i8960--2025.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "b10fbb23ff4a053db197285497a00914c558e3ae0cdf5c956b7c0c7867376428"
+
+[[source]]
+id = "irs.i8889.2025"
+title = "2025 Instructions for Form 8889, Health Savings Accounts"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/i8889--2025.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "da6f2f588b06f3f44cc7177883ce6496dc1bb247d84bc068a79277822410cb0f"
+
+[[source]]
+id = "irs.i8995.2025"
+title = "2025 Instructions for Form 8995, Qualified Business Income Deduction Simplified Computation"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/i8995--2025.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "875843baead68f6fa9aa7c3f6f27d6c1f37cb971ac334bcf414acdb4c1487684"
+
+[[source]]
+id = "irs.i8995a.2025"
+title = "2025 Instructions for Form 8995-A, Qualified Business Income Deduction"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/i8995a--2025.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "6df1301c1ce74ef391219094831accd22cfeac26ce510f4499c4834484f55d97"
+
+[[source]]
+id = "irs.f2441.2025"
+title = "2025 Form 2441, Child and Dependent Care Expenses"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/f2441--2025.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "6c3c2d19163fa4c4de829abf9a89b43f08b4f4f3cb169740fc7da43e914269ce"
+
+[[source]]
+id = "irs.i2441.2025"
+title = "2025 Instructions for Form 2441"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/i2441--2025.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "86f0669e78b1dc00bfb99e956673d4fccee9e40d6c44d53623dd08e62567fd39"
+
+[[source]]
+id = "irs.i2210.2025"
+title = "2025 Instructions for Form 2210, Underpayment of Estimated Tax by Individuals"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/i2210--2025.pdf"
+revision = "2025 (Feb 17, 2026)"
+retrieved = "2026-10-21"
+sha256 = "7bd6a47494e588fcb422a9ae97970a369fe24fd778ad33b224aeb1cd759e831d"
+
+[[source]]
+id = "irs.i8615.2025"
+title = "2025 Instructions for Form 8615, Tax for Certain Children Who Have Unearned Income"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/i8615--2025.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "902ca736f1205e726e80211c40630178c88fa5d57ca9b9bbdbb89189166fc780"
+
+[[source]]
+id = "irs.p596.2025"
+title = "Publication 596 (2025), Earned Income Credit"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/p596--2025.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "29e8c6695912318253743210fcd68aaa10ad874c76edcab4aa7dc4b23ff51dbf"
+
+# IRS guidance issued for tax year 2025 (inflation adjustments, limits, mileage rates).
+
+[[source]]
+id = "irs.rp-24-40.2024"
+title = "Rev. Proc. 2024-40, 2025 inflation-adjusted items"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-drop/rp-24-40.pdf"
+revision = "Rev. Proc. 2024-40"
+retrieved = "2026-10-21"
+sha256 = "4de9db6b6662b5c305a59100a027051628823b42fd5817ea4e383ad4c302af1f"
+notes = "Predates P.L. 119-21: its standard deduction (§2.15(1)) is superseded for 2025; see crates/t4a-fed-2025/params.toml."
+
+[[source]]
+id = "irs.rp-24-25.2024"
+title = "Rev. Proc. 2024-25, 2025 HSA inflation-adjusted amounts"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-drop/rp-24-25.pdf"
+revision = "Rev. Proc. 2024-25"
+retrieved = "2026-10-21"
+sha256 = "6093d2e3923f1f85da962923de667f7fe076b04c61b733e0bd71ebc1ac65dc00"
+
+[[source]]
+id = "irs.n-24-80.2024"
+title = "Notice 2024-80, 2025 amounts relating to retirement plans and IRAs"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-drop/n-24-80.pdf"
+revision = "Notice 2024-80"
+retrieved = "2026-10-21"
+sha256 = "cbf7843c9c25317455e0373ad70381a13b80ab3dd2ff777f05d1d84ed22e59ad"
+
+[[source]]
+id = "irs.n-25-05.2025"
+title = "Notice 2025-5, 2025 standard mileage rates"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-drop/n-25-05.pdf"
+revision = "Notice 2025-5"
+retrieved = "2026-10-21"
+sha256 = "aac49246870a5b943893f9407c7f20094ed887c834341de7ec69ad7a71e67773"
+
+# Federal statutes.
+
+[[source]]
+id = "congress.pl119-21.2025"
+title = "Public Law 119-21 (139 Stat. 72), July 4, 2025"
+publisher = "Congress"
+url = "https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.pdf"
+revision = "Public Law 119-21, July 4, 2025"
+retrieved = "2026-10-21"
+sha256 = "42f86c3d408bccb1a663c11a51a90d207b3dbc25e689240da51726154be51c8b"
+notes = "Enrolled text as published; section numbers cited as P.L. 119-21 §70xxx."
+
+[[source]]
+id = "congress.usc26.2026"
+title = "United States Code, Title 26 (Internal Revenue Code), release point P.L. 119-121"
+publisher = "Congress"
+url = "https://uscode.house.gov/download/releasepoints/us/pl/119/121/htm_usc26@119-121.zip"
+revision = "Release point P.L. 119-121 (current through Oct 7, 2026)"
+retrieved = "2026-10-21"
+sha256 = "78fe5a9d12a979b0c7251ca9d0a224ece6714a94063a63618179ec5db927c0a6"
+notes = "Current-law text, not the text as in force for 2025: cite only provisions unchanged for 2025 (checked against P.L. 119-21). The per-section viewer was under maintenance on 2026-10-21."

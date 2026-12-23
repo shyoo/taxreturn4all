@@ -1,0 +1,76 @@
+# Illinois parameters for tax year 2025 (returns filed in 2026).
+#
+# Every group carries `source` citing documents registered in
+# `research/sources/il-2025.toml` (cache them with `cargo xtask fetch-sources`).
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("4.95" = 4.95%).
+# Filing-status keys: single | mfj | mfs | hoh | qss (Illinois labels QSS as "Widowed").
+
+[tax]
+source = "ildor.il1040.2025 Line 12; ildor.il1040i.2025 p.1 Income Tax Rate"
+rate = "4.95"
+
+[flat_tax]
+source = "ildor.il1040.2025 Line 12; ildor.il1040i.2025 p.1 Income Tax Rate"
+note = "Z3 flat-tax verification schedule: 4.95% rate on Illinois net income (Line 11). Note: Line 10 exemption allowance has a statutory AGI cliff at $500,000 (MFJ) / $250,000 (other) per ildor.il1040i.2025 p.8."
+rate = "4.95"
+
+[exemptions]
+source = "ildor.il1040.2025 Step 4 Lines 10a-10d; ildor.il1040i.2025 pp.1, 8 Line 10 Instructions; ildor.schile.2025 Step 2 Line 1"
+note = "Personal and dependent exemption allowances are $2,850 each. Entire Line 10 exemption allowance is $0 if federal AGI exceeds $500,000 (MFJ) or $250,000 (all other filing statuses)."
+personal_allowance = "2850"
+dependent_allowance = "2850"
+age_65_plus = "1000"
+blind = "1000"
+aged_born_before = "1961-01-02"
+agi_limit_mfj = "500000"
+agi_limit_other = "250000"
+
+[property_tax_and_education_credits]
+source = "ildor.il1040i.2025 p.9 Line 16; ildor.schicr.2025 Sections A-C; ildor.schicri.2025 pp.1-3"
+note = "Property tax and K-12 education credits are disallowed when federal AGI exceeds $500,000 (MFJ) or $250,000 (other). Volunteer Emergency Worker credit ($500 per certified worker) has no AGI limit."
+agi_limit_mfj = "500000"
+agi_limit_other = "250000"
+property_tax_rate = "5"
+k12_education_floor = "250"
+k12_education_rate = "25"
+k12_education_max = "750"
+volunteer_emergency_worker_credit = "500"
+
+[eitc_and_ctc]
+source = "ildor.il1040i.2025 pp.1, 12 Lines 29-30; ildor.schile.2025 Steps 4-5; ildor.schilei.2025 pp.1, 3"
+note = "IL EITC is 20% of federal (or IL expanded) EITC. IL Child Tax Credit increased to 40% of IL EITC for TY2025 if claiming at least one dependent child under age 12 as of Dec 31, 2025."
+il_eitc_rate = "20"
+il_ctc_rate = "40"
+il_ctc_child_age_limit = 12
+investment_income_limit = "11950"
+
+[college_and_able]
+source = "ildor.schm.2025 Step 3 Lines 13 and 20; ildor.schmi.2025 pp.2-3"
+college_529_limit_single = "10000"
+college_529_limit_mfj = "20000"
+able_limit_single = "10000"
+able_limit_mfj = "20000"
+
+[use_tax]
+source = "ildor.il1040i.2025 pp.9-10 Line 21, Use Tax (UT) Worksheet, and Use Tax (UT) Table"
+note = "If annual use tax exceeds $600 ($1,200 MFJ), taxpayer must file Form ST-44 instead of reporting on Form IL-1040."
+general_rate = "6.25"
+food_drug_rate = "1"
+agi_table_rate_above_100k = "0.05"
+il1040_cap_single = "600"
+il1040_cap_mfj = "1200"
+table = [
+    { max_agi = "10000", tax = "3" },
+    { max_agi = "20000", tax = "8" },
+    { max_agi = "30000", tax = "13" },
+    { max_agi = "40000", tax = "18" },
+    { max_agi = "50000", tax = "23" },
+    { max_agi = "75000", tax = "31" },
+    { max_agi = "100000", tax = "44" },
+]
+
+[payment_thresholds]
+source = "ildor.il1040i.2025 pp.14-15 Lines 38 and 41"
+note = "IDOR does not refund less than $1; tax owed under $1 does not have to be paid (return must still be filed)."
+min_refund = "1"
+min_payment = "1"

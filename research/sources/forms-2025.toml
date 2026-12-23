@@ -1,0 +1,314 @@
+[[source]]
+id = "irs.blank.f1040.2025"
+title = "2025 official blank f1040"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-pdf/f1040.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "3d31c226df0d189ced80e039d01cf0f8820c1019681a0f0ca6264de277b7e982"
+
+[[source]]
+id = "irs.blank.f1040s1.2025"
+title = "2025 official blank f1040s1"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-pdf/f1040s1.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "8dafec719f6a4716c259a2bdaca546d9bb9e262d1eabef885fe116a7327458fa"
+
+[[source]]
+id = "irs.blank.f1040s2.2025"
+title = "2025 official blank f1040s2"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-pdf/f1040s2.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "64d867b683334cfc533993e37ccb0d143449ec29428a78206be2e4de333941e8"
+
+[[source]]
+id = "irs.blank.f1040s3.2025"
+title = "2025 official blank f1040s3"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-pdf/f1040s3.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "008cfd3fe3ebd0860452069b90fd0a3d53dda6dd8a5d870278370aa899a63f82"
+
+[[source]]
+id = "irs.blank.f1040sa.2025"
+title = "2025 official blank f1040sa"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-pdf/f1040sa.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "c14acf3478f4c33f27ac6e8ecd9f94b6fb25b16745b341728bd27847d2ef56bb"
+
+[[source]]
+id = "irs.blank.f1040sb.2025"
+title = "2025 official blank f1040sb"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-pdf/f1040sb.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "dd1ec3719954532bd219343d81385a2ada3c8e9573fc755a3893f1fbbecc63e2"
+
+[[source]]
+id = "irs.blank.f1040sc.2025"
+title = "2025 official blank f1040sc"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-pdf/f1040sc.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "ddf401dbe060467d39f90ad2abf645df1de31512821a150dc68a3882bbf19716"
+
+[[source]]
+id = "irs.blank.f1040sd.2025"
+title = "2025 official blank f1040sd"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-pdf/f1040sd.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "90564c8b7e49280363612639b804d113ebedb516c2e87c70649f29c844da1d2e"
+
+[[source]]
+id = "irs.blank.f1040sse.2025"
+title = "2025 official blank f1040sse"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-pdf/f1040sse.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "05bc2b3e1dfca65d8c6fc6d652af4fa3736e953c6575d6e9f82590484677d347"
+
+[[source]]
+id = "irs.blank.f8949.2025"
+title = "2025 official blank f8949"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-pdf/f8949.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "274513891e4e281d11e14286f14b9df724c24b6030fca0f0681da64fb2e7f525"
+
+[[source]]
+id = "irs.blank.f8889.2025"
+title = "2025 official blank f8889"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-pdf/f8889.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "15ed4587f75bec57b0b343dfd001b4016f09698af970afee633ca1a364d5f49f"
+
+[[source]]
+id = "irs.blank.f8606.2025"
+title = "2025 official blank f8606"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-pdf/f8606.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "748a2bf2ef45918eac8d48fab8b1958c8c0c24102b7d2103c78f6f92a69486ae"
+
+[[source]]
+id = "irs.blank.f8995.2025"
+title = "2025 official blank f8995"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-pdf/f8995.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "55380ad230303e1586ce97f0f224265b8337ad18c9204f0fb7325e95a76b5cde"
+
+[[source]]
+id = "irs.blank.f8995a.2025"
+title = "2025 official blank f8995a"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/f8995a--2025.pdf"
+revision = "2025"
+retrieved = "2026-12-22"
+sha256 = "3362db81b8ef60cfaa93354858c6c92bac16e63984be0805c6479d272a6ec9aa"
+
+[[source]]
+id = "irs.blank.f1040s8.2025"
+title = "2025 official blank f1040s8"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-pdf/f1040s8.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "6936462d67e2309d14a795aa0b88ef613cc6d79617431cfda3a2edf44aea52db"
+
+[[source]]
+id = "irs.blank.f8959.2025"
+title = "2025 official blank f8959"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-pdf/f8959.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "13e64004948331d2b708c80b1b664bf69675028edd0b84f2de6e3ca9afaa996d"
+
+[[source]]
+id = "irs.blank.f8960.2025"
+title = "2025 official blank f8960"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-pdf/f8960.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "9b323b7166b5845a776f781b8c82eef94ccd998354e88fc33a1051c3b3789731"
+
+[[source]]
+id = "irs.blank.f2441.2025"
+title = "2025 official blank f2441"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-pdf/f2441.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "6c3c2d19163fa4c4de829abf9a89b43f08b4f4f3cb169740fc7da43e914269ce"
+
+[[source]]
+id = "irs.blank.f1040v.2025"
+title = "2025 official blank f1040v"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-pdf/f1040v.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "2426bb330ac54b765b32fbc3eceb878544aa333a3a823e1170aa8261a40fd251"
+
+[[source]]
+id = "irs.blank.f1040s1a.2025"
+title = "2025 official blank f1040s1a"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-pdf/f1040s1a.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "64f97b38ff4218e2f188fd55a8aab7043556687487c82bbefe0b6dd1a956ecd4"
+
+[[source]]
+id = "ftb.blank.f540.2025"
+title = "2025 official blank f540"
+publisher = "FTB"
+url = "https://www.ftb.ca.gov/forms/2025/2025-540.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "3be81dcc5d2be3d303596f6fa528e8fdb7cda6644afac6ccf869fc5ebeb7bf1c"
+
+[[source]]
+id = "ftb.blank.schca.2025"
+title = "2025 official blank schca"
+publisher = "FTB"
+url = "https://www.ftb.ca.gov/forms/2025/2025-540-ca.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "0927485bff61e49f21623c2df4f1e92b3b4d20ed52377814684f9bf814980660"
+
+[[source]]
+id = "ftb.blank.f3514.2025"
+title = "2025 official blank f3514"
+publisher = "FTB"
+url = "https://www.ftb.ca.gov/forms/2025/2025-3514.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "6aebc0e26320bd3cf06b601b6437a29f63237b14ac86ab1b1406bf292e0e37a4"
+
+[[source]]
+id = "irs.blank.f5329.2025"
+title = "2025 official blank f5329"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-pdf/f5329.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "2ad77023aebb280c90e4083c29c931b4f0fc9fc6264183e812d2361ba7e916bb"
+
+[[source]]
+id = "irs.blank.f7206.2025"
+title = "2025 official blank f7206"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-pdf/f7206.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "822203c9bbd958e651e243bbf6353c4c8e78abbde412e06caf6db5f88fe68ee1"
+
+[[source]]
+id = "irs.blank.f2210.2025"
+title = "2025 official blank f2210"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-pdf/f2210.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "6899ce672648b280bf00ab47200f1b0fbf40368cfbf137df507b945b8577159a"
+
+[[source]]
+id = "irs.blank.f6251.2025"
+title = "2025 official blank f6251"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-pdf/f6251.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "6995bfd29c6fe1b80fdc396c9c4796c7cef58a966070db0346721eae815fea3f"
+
+[[source]]
+id = "irs.blank.f8863.2025"
+title = "2025 official blank f8863"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-pdf/f8863.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "a251a1cfbd613d5dd81646b276b1cc3562d7efb8bed969491eada7c8eb0d8e00"
+
+[[source]]
+id = "irs.blank.f8880.2025"
+title = "2025 official blank f8880"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-pdf/f8880.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "ba2b28770bc82d318ab0b884e56a572771030ce1a3ec80d85bafd2eea3a2778e"
+
+[[source]]
+id = "irs.blank.f1040sei.2025"
+title = "2025 official blank f1040sei"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-pdf/f1040sei.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "b6dab52511ece16e710899542d952db578bf6c872d2580ee6760fb88ed77c4ba"
+
+[[source]]
+id = "ftb.blank.f3506.2025"
+title = "2025 official blank f3506"
+publisher = "FTB"
+url = "https://www.ftb.ca.gov/forms/2025/2025-3506.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "7b1c6f970da6cf8f4204741d695754cce0fb91bbd2b1d72d0d4ee0a12651856c"
+
+[[source]]
+id = "ftb.blank.f5805.2025"
+title = "2025 official blank f5805"
+publisher = "FTB"
+url = "https://www.ftb.ca.gov/forms/2025/2025-5805.pdf"
+revision = "2025"
+retrieved = "2026-10-21"
+sha256 = "cf9a00556393ef16056d2f84dd2d579f845a8f8978580c75c5df4451fd675467"
+
+[[source]]
+id = "ftb.blank.f3532.2025"
+title = "2025 official blank f3532"
+publisher = "FTB"
+url = "https://www.ftb.ca.gov/forms/2025/2025-3532.pdf"
+revision = "2025"
+retrieved = "2026-11-02"
+sha256 = "3a63e4eed0b8668fcffad9879f0c0f3d46f15f39834b485d2a10cbac3ce679b5"
+
+[[source]]
+id = "irs.blank.f1040sr.2025"
+title = "2025 official blank f1040sr"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-pdf/f1040s.pdf"
+revision = "2025"
+retrieved = "2026-11-03"
+sha256 = "162a646c25af23338d103193f1a82a058ae61f9086b41d445edfb8672d5d0072"
+
+[[source]]
+id = "ftb.blank.caschd.2025"
+title = "2025 official blank caschd"
+publisher = "FTB"
+url = "https://www.ftb.ca.gov/forms/2025/2025-540-d.pdf"
+revision = "2025"
+retrieved = "2026-12-22"
+sha256 = "cec2e32a42f67573d564434140428856f8ae19822264c085a1a6a8eb2a0ddf86"

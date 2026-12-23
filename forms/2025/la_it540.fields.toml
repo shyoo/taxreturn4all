@@ -1,0 +1,516 @@
+form = "it540"
+jurisdiction = "la"
+year = 2025
+source = "la-ldor.it540.2025"
+pdf = "research/cache/la-ldor.it540.2025.pdf"
+sequence = "0"
+complete = false
+
+[[fields]]
+id = "id.taxpayer.name.first"
+field = "PRMFN"
+kind = "text"
+page = 2
+rect = [95.8057, 696.051, 243.946, 711.327]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.middle"
+field = "PRMMN"
+kind = "text"
+page = 2
+rect = [246.046, 696.051, 259.786, 711.327]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.last"
+field = "PRMLN"
+kind = "text"
+page = 2
+rect = [261.982, 696.051, 381.13, 711.327]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.suffix"
+field = "PRMSFX"
+kind = "text"
+page = 2
+rect = [383.683, 696.051, 409.911, 711.327]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "PRMSSN"
+kind = "ssn"
+page = 2
+rect = [446.02, 693.637, 574.654, 709.347]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.first"
+field = "SPOFN"
+kind = "text"
+page = 2
+rect = [95.8057, 672.054, 243.946, 687.33]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.middle"
+field = "SPOMN"
+kind = "text"
+page = 2
+rect = [246.046, 672.054, 259.786, 687.33]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.last"
+field = "SPOLN"
+kind = "text"
+page = 2
+rect = [261.982, 672.054, 381.13, 687.33]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.suffix"
+field = "SPOSFX"
+kind = "text"
+page = 2
+rect = [383.683, 672.054, 409.911, 687.33]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn"
+field = "SPOSSN"
+kind = "ssn"
+page = 2
+rect = [445.543, 657.831, 574.962, 673.972]
+pii = true
+
+[[fields]]
+id = "id.address.street"
+field = "STADDR"
+kind = "text"
+page = 2
+rect = [95.8057, 648.057, 323.309, 663.333]
+pii = true
+
+[[fields]]
+id = "id.address.apartment"
+field = "UN"
+kind = "text"
+page = 2
+rect = [368.969, 648.057, 409.273, 663.333]
+pii = true
+
+[[fields]]
+id = "id.address.city"
+field = "CITY"
+kind = "text"
+page = 2
+rect = [95.8057, 624.06, 321.706, 639.336]
+pii = true
+
+[[fields]]
+id = "id.address.state"
+field = "STATE"
+kind = "text"
+page = 2
+rect = [326.59, 624.06, 352.81, 639.336]
+pii = true
+
+[[fields]]
+id = "id.address.zip"
+field = "ZIPCD"
+kind = "text"
+page = 2
+rect = [355.486, 624.06, 410.026, 639.336]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.phone"
+field = "PHNNUM"
+kind = "text"
+page = 2
+rect = [430.794, 621.494, 574.85, 637.534]
+pii = true
+
+[[fields]]
+id = "id.address.country"
+field = "FOREIGNNATION"
+kind = "text"
+page = 2
+rect = [95.8057, 600.063, 409.84, 615.339]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.dob"
+field = "YDOB"
+kind = "date"
+page = 2
+rect = [55.0683, 573.375, 169.558, 589.415]
+pii = true
+
+[[fields]]
+id = "id.spouse.dob"
+field = "SDOB"
+kind = "date"
+page = 2
+rect = [183.699, 573.065, 298.65, 589.105]
+pii = true
+
+[[fields]]
+id = "la.it540.l6a.tp"
+field = "EXM65A"
+kind = "checkbox"
+page = 2
+rect = [299.192, 513.476, 312.824, 530.18]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "la.it540.l6a.sp"
+field = "EXMBA"
+kind = "checkbox"
+page = 2
+rect = [364.286, 513.476, 377.918, 530.244]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "la.it540.l0.filing_status_code"
+field = "FILSTA"
+kind = "text"
+page = 2
+rect = [58.9603, 476.13, 77.5862, 496.686]
+pii = false
+
+[[fields]]
+id = "la.it540.l6b"
+field = "EXMT6B"
+kind = "text"
+page = 2
+rect = [546.367, 405.703, 573.774, 422.152]
+pii = false
+
+[[fields]]
+id = "id.taxpayer.ssn.page3"
+field = "PRMSSN"
+kind = "ssn"
+page = 3
+rect = [446.025, 729.014, 575.136, 746.121]
+pii = true
+
+[[fields]]
+id = "la.it540.l7.sch_e"
+field = "SDE"
+kind = "checkbox"
+page = 3
+rect = [299.022, 656.982, 313.227, 673.018]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "la.it540.l7"
+field = "FEDAGI"
+kind = "money-dollars"
+page = 3
+rect = [423.413, 657.31, 552.812, 673.459]
+pii = false
+
+[[fields]]
+id = "la.it540.l8"
+field = "LASTDED"
+kind = "money-dollars"
+page = 3
+rect = [481.027, 633.42, 552.812, 649.569]
+pii = false
+
+[[fields]]
+id = "la.it540.l9a"
+field = "FEDITM"
+kind = "money-dollars"
+page = 3
+rect = [451.777, 597.096, 552.812, 613.245]
+pii = false
+
+[[fields]]
+id = "la.it540.l9b"
+field = "STDDED"
+kind = "money-dollars"
+page = 3
+rect = [451.777, 573.193, 552.812, 589.342]
+pii = false
+
+[[fields]]
+id = "la.it540.l9c"
+field = "EXCESS"
+kind = "money-dollars"
+page = 3
+rect = [481.027, 549.289, 552.812, 565.438]
+pii = false
+
+[[fields]]
+id = "la.it540.l9d"
+field = "FEDTAX"
+kind = "money-dollars"
+page = 3
+rect = [451.777, 525.386, 552.812, 541.535]
+pii = false
+
+[[fields]]
+id = "la.it540.l10"
+field = "LATXBL"
+kind = "money-dollars"
+page = 3
+rect = [423.522, 501.483, 552.812, 517.632]
+pii = false
+
+[[fields]]
+id = "la.it540.l11"
+field = "LATAX"
+kind = "money-dollars"
+page = 3
+rect = [437.407, 477.58, 552.812, 493.729]
+pii = false
+
+[[fields]]
+id = "la.it540.l12"
+field = "ONRP1CRS"
+kind = "money-dollars"
+page = 3
+rect = [437.54, 453.676, 552.812, 469.825]
+pii = false
+
+[[fields]]
+id = "la.it540.l13"
+field = "TLNRP1CRS"
+kind = "money-dollars"
+page = 3
+rect = [437.54, 429.773, 552.812, 445.922]
+pii = false
+
+[[fields]]
+id = "la.it540.l16"
+field = "LAEIC"
+kind = "money-dollars"
+page = 3
+rect = [508.798, 274.013, 552.812, 290.162]
+pii = false
+
+[[fields]]
+id = "la.it540.l18"
+field = "ORP2CRS"
+kind = "money-dollars"
+page = 3
+rect = [452.108, 226.19, 552.812, 242.339]
+pii = false
+
+[[fields]]
+id = "la.it540.l19"
+field = "TLRFP2CRS"
+kind = "money-dollars"
+page = 3
+rect = [437.407, 190.383, 552.812, 206.532]
+pii = false
+
+[[fields]]
+id = "la.it540.l20"
+field = "OPARP2C"
+kind = "money-dollars"
+page = 3
+rect = [452.325, 166.313, 552.812, 182.462]
+pii = false
+
+[[fields]]
+id = "la.it540.l21"
+field = "NRP3CRS"
+kind = "money-dollars"
+page = 3
+rect = [437.407, 142.244, 552.812, 158.393]
+pii = false
+
+[[fields]]
+id = "la.it540.l22"
+field = "ADLATX"
+kind = "money-dollars"
+page = 3
+rect = [437.54, 118.174, 552.812, 134.323]
+pii = false
+
+[[fields]]
+id = "id.taxpayer.ssn.page4"
+field = "PRMSSN"
+kind = "ssn"
+page = 4
+rect = [446.299, 727.027, 573.98, 745.507]
+pii = true
+
+[[fields]]
+id = "la.it540.l23a.no_use_tax"
+field = "22A_USE_NO"
+kind = "checkbox"
+page = 4
+rect = [284.557, 692.877, 299.277, 709.9]
+pii = false
+on_value = "no"
+
+[[fields]]
+id = "la.it540.l23a"
+field = "USETAX"
+kind = "money-dollars"
+page = 4
+rect = [437.653, 681.069, 552.925, 697.697]
+pii = false
+
+[[fields]]
+id = "la.it540.l23b.no_ev_fee"
+field = "22B_USE_NO"
+kind = "checkbox"
+page = 4
+rect = [284.557, 645.309, 299.277, 662.332]
+pii = false
+on_value = "no"
+
+[[fields]]
+id = "la.it540.l23b"
+field = "E&HVRUFEE"
+kind = "money-dollars"
+page = 4
+rect = [437.653, 633.305, 552.925, 649.933]
+pii = false
+
+[[fields]]
+id = "la.it540.l24"
+field = "INUSTX"
+kind = "money-dollars"
+page = 4
+rect = [437.653, 597.305, 552.925, 613.933]
+pii = false
+
+[[fields]]
+id = "la.it540.l25"
+field = "OPORP2C"
+kind = "money-dollars"
+page = 4
+rect = [451.565, 561.286, 552.925, 577.914]
+pii = false
+
+[[fields]]
+id = "la.it540.l27"
+field = "TAXWTH"
+kind = "money-dollars"
+page = 4
+rect = [451.565, 501.399, 552.925, 518.027]
+pii = false
+
+[[fields]]
+id = "la.it540.l28"
+field = "AMTFWD"
+kind = "money-dollars"
+page = 4
+rect = [451.565, 477.428, 552.925, 494.056]
+pii = false
+
+[[fields]]
+id = "la.it540.l29"
+field = "ESTPAY"
+kind = "money-dollars"
+page = 4
+rect = [451.565, 453.457, 552.925, 470.085]
+pii = false
+
+[[fields]]
+id = "la.it540.l30"
+field = "EXTPAY"
+kind = "money-dollars"
+page = 4
+rect = [451.565, 429.486, 552.925, 446.114]
+pii = false
+
+[[fields]]
+id = "la.it540.l31"
+field = "TTLCR&PAY"
+kind = "money-dollars"
+page = 4
+rect = [451.565, 393.883, 552.925, 410.511]
+pii = false
+
+[[fields]]
+id = "la.it540.l32"
+field = "OPYMNT"
+kind = "money-dollars"
+page = 4
+rect = [451.565, 369.796, 552.925, 386.424]
+pii = false
+
+[[fields]]
+id = "la.it540.l33"
+field = "UNPYMT"
+kind = "money-dollars"
+page = 4
+rect = [451.565, 345.709, 552.925, 362.337]
+pii = false
+
+[[fields]]
+id = "la.it540.l34"
+field = "ADJOPT"
+kind = "money-dollars"
+page = 4
+rect = [451.565, 321.622, 552.925, 338.25]
+pii = false
+
+[[fields]]
+id = "la.it540.l35"
+field = "TOTALDONATIONS"
+kind = "money-dollars"
+page = 4
+rect = [451.565, 297.535, 552.925, 314.163]
+pii = false
+
+[[fields]]
+id = "la.it540.l36"
+field = "SUBTOT"
+kind = "money-dollars"
+page = 4
+rect = [451.565, 261.983, 552.925, 278.611]
+pii = false
+
+[[fields]]
+id = "la.it540.l37"
+field = "CRDFWD"
+kind = "money-dollars"
+page = 4
+rect = [451.565, 236.839, 552.925, 253.467]
+pii = false
+
+[[fields]]
+id = "la.it540.l38"
+field = "REFUND"
+kind = "money-dollars"
+page = 4
+rect = [451.565, 189.911, 552.925, 206.539]
+pii = false
+
+[[fields]]
+id = "id.taxpayer.ssn.page5"
+field = "PRMSSN"
+kind = "ssn"
+page = 5
+rect = [445.514, 727.808, 574.625, 746.316]
+pii = true
+
+[[fields]]
+id = "la.it540.l39"
+field = "TAXDUE"
+kind = "money-dollars"
+page = 5
+rect = [451.952, 692.804, 552.595, 709.615]
+pii = false
+
+[[fields]]
+id = "la.it540.l47"
+field = "TTLDUE"
+kind = "money-dollars"
+page = 5
+rect = [451.952, 501.522, 552.595, 518.333]
+pii = false

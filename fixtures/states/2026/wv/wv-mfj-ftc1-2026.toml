@@ -1,0 +1,33 @@
+[meta]
+id = "wv-mfj-ftc1-2026"
+tax_year = 2026
+jurisdictions = ["us", "wv"]
+provenance = "synthetic"
+source = "research/specs/2026/wv/resident.md"
+notes = "MFJ with 1 dependent (family size 3) and $28,000 FAGI receives 70% FTC-1 under 2026 HHS FPL ($27,320)."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1986-06-15"
+"us.spouse.dob" = "1988-08-20"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.ssn_valid_for_employment" = true
+"us.person.0.relationship" = "daughter"
+"us.person.0.dob" = "2016-05-10"
+"us.person.0.citizenship" = "us_citizen"
+"us.person.0.ssn_valid_for_employment" = true
+"us.person.0.months_lived_with_taxpayer" = 12
+"us.eic.opt_out" = true
+"wv.residency" = "full_year_resident"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "28000.00", "15" = "WV", "16" = "28000.00", "17" = "500.00" }
+
+[expected]
+"wv.f_it140.l8" = "548"
+"wv.ftc1.l8" = "384"
+"wv.f_it140.l10" = "164"
+"wv.summary.total_tax" = "164"

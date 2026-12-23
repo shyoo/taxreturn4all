@@ -1,0 +1,45 @@
+[meta]
+id = "ms-investor-treasury"
+tax_year = 2026
+jurisdictions = ["us", "ms"]
+provenance = "synthetic"
+source = "ms-leg.hb1.2025; ms-dor.pub89-700.2026; research/specs/2026/ms/resident.md"
+notes = "Single MS resident with $50,000 W-2 ($2,200 MS wh), $1,000 bank interest + $4,000 US Treasury interest (exempt), $2,000 dividends, and $15,000 LTCG. MS AGI = $68,000; std ded $2,300 + exemption $6,000 -> taxable $59,700; ($59,700 - $10,000) * 4.0% = $1,988; refund $212."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1983-06-14"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.capital_sales.0.proceeds" = "35000.00"
+"us.capital_sales.0.basis" = "20000.00"
+"us.capital_sales.0.term" = "long"
+"us.capital_sales.0.records_complete" = true
+"us.capital_sales.0.wash_sale_reviewed" = true
+"ms.residency" = "full_year_resident"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "50000.00", "15" = "MS", "16" = "50000.00", "17" = "2200.00" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "1000.00", "3" = "4000.00" }
+
+[[documents]]
+kind = "1099-div"
+owner = "taxpayer"
+boxes = { "1a" = "2000.00", "1b" = "1500.00" }
+
+[expected]
+"ms.f80105.l66" = "68000"
+"ms.f80105.l14a" = "2300"
+"ms.f80105.l15a" = "6000"
+"ms.f80105.l16a" = "59700"
+"ms.f80105.l17" = "1988"
+"ms.summary.agi" = "68000"
+"ms.summary.total_tax" = "1988"
+"ms.summary.refund_or_owed" = "212"

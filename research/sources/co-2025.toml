@@ -1,0 +1,51 @@
+# Colorado Department of Revenue forms and instructions, tax year 2025
+
+[[source]]
+id = "codor.book104.2025"
+title = "2025 Colorado Individual Income Tax Filing Guide (Book 104)"
+publisher = "CO-DOR"
+url = "https://tax.colorado.gov/sites/tax/files/documents/Book104_2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "69c80c89118eccd21dc18e564237539e647c623a361a7f0beebed99ef5b0c7f8"
+notes = "Complete TY2025 Colorado Individual Income Tax Filing Guide including DR 0104, DR 0104AD, DR 0104CR, instructions, and TABOR refund tables."
+
+[[source]]
+id = "codor.dr0104.2025"
+title = "2025 Colorado Individual Income Tax Return (Form DR 0104)"
+publisher = "CO-DOR"
+url = "https://tax.colorado.gov/sites/tax/files/documents/DR0104_2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "6deb6c181848797505c80ffc351ee973778cbb834ba18ea7007f78fa26ecb49c"
+notes = "TY2025 Colorado Form DR 0104."
+
+[[source]]
+id = "codor.dr0104ad.2025"
+title = "2025 Colorado Subtractions from Income Schedule (Form DR 0104AD)"
+publisher = "CO-DOR"
+url = "https://tax.colorado.gov/sites/tax/files/documents/DR0104AD_2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "1b4430618a9df3f9d748b3e18bedc8ae3309abd1cf070475603ea5cdd1be38f2"
+notes = "TY2025 Colorado Schedule DR 0104AD for subtractions from federal taxable income."
+
+[[source]]
+id = "codor.dr0104cr.2025"
+title = "2025 Colorado Individual Credit Schedule (Form DR 0104CR)"
+publisher = "CO-DOR"
+url = "https://tax.colorado.gov/sites/tax/files/documents/DR0104CR_2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "1e74d19593a456f92ecb3560f56a283d4fe0dc49402f555416e92eb778b86363"
+notes = "TY2025 Colorado Individual Credit Schedule (Form DR 0104CR)."
+
+[[source]]
+id = "codor.dr0104pn.2025"
+title = "2025 Colorado Part-Year Resident/Nonresident Tax Calculation Schedule (Form DR 0104PN)"
+publisher = "CO-DOR"
+url = "https://tax.colorado.gov/sites/tax/files/documents/DR0104PN_2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "caba6d564e48bac314ccd66f2981d189ee03f1990b00da377ed304e1b52c822d"
+notes = "TY2025 Colorado Part-Year Resident and Nonresident schedule (for scope boundary citations)."

@@ -1,0 +1,48 @@
+[meta]
+id = "wi-senior-act15-retirement"
+tax_year = 2026
+jurisdictions = ["us", "wi"]
+provenance = "synthetic"
+source = "wi-dor.sch-sb-inst.2026 p.7 Line 16; wi-dor.form1-inst.2026 pp.15, 35, 38; research/specs/2026/wi/resident.md"
+notes = "Spec Example 3: Single senior (age 67, DOB 1959-04-10) with $24,000 Social Security (l6b = $20,400) and $42,000 pension ($500 WI wh), Act 15 retirement subtraction elected. Sch SB subtracts $20,400 SS (Line 4) + $24,000 Act 15 (Line 16) -> WI income = $18,000; std ded = $13,960; exemptions = $950 ($700 + $250); taxable = $3,090; Tax Table = $107; refund = $393."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1959-04-10"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"wi.residency" = "full_year_resident"
+"wi.estimated_payments" = "0.00"
+"wi.other_state_credit_claimed" = false
+"wi.claim_act15_retirement_subtraction" = true
+"us.1099-r.0.ira_sep_simple" = false
+
+[[documents]]
+kind = "ssa-1099"
+owner = "taxpayer"
+boxes = { "5" = "24000.00" }
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "42000.00", "2a" = "42000.00", "7" = "7", "14" = "500.00", "15" = "WI" }
+
+[expected]
+"us.f1040.l6b" = "20400"
+"us.f1040.l11a" = "62400"
+"wi.form1.l1" = "62400"
+"wi.schsb.l4" = "20400"
+"wi.schsb.l16" = "24000"
+"wi.form1.l6" = "44400"
+"wi.form1.l7" = "18000"
+"wi.form1.l8" = "13960"
+"wi.form1.l10c" = "950"
+"wi.form1.l11" = "3090"
+"wi.form1.l12" = "107"
+"wi.form1.l23" = "107"
+"wi.form1.l41" = "393"
+"wi.form1.l42" = "393"
+"wi.summary.agi" = "18000"
+"wi.summary.total_tax" = "107"
+"wi.summary.refund_or_owed" = "393"

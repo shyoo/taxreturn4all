@@ -1,0 +1,57 @@
+[meta]
+id = "va-mfj-dependents-sta"
+tax_year = 2026
+jurisdictions = ["us", "va"]
+provenance = "synthetic"
+source = "va-tax.f760.2025; va-tax.i760.2025; research/specs/2026/va/resident.md"
+notes = "MFJ full-year VA residents with 2 dependents and separate W-2 incomes ($90,000 with $4,200 withheld + $40,000 with $1,800 withheld). Exemptions: 4 * $930 = $3,720; std ded $17,500 -> taxable $108,780 -> gross tax $5,997, Spouse Tax Adjustment $259 -> net tax $5,738; refund $262."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1983-06-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.dob" = "1985-08-22"
+"us.spouse.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.person.0.relationship" = "son"
+"us.person.0.dob" = "2018-04-01"
+"us.person.0.citizenship" = "us_citizen"
+"us.person.0.ssn_valid_for_employment" = true
+"us.person.0.has_valid_tin" = true
+"us.person.0.months_lived_with_taxpayer" = 12
+"us.person.0.gross_income" = "0.00"
+"us.person.0.taxpayer_provided_over_half_support" = true
+"us.person.1.relationship" = "daughter"
+"us.person.1.dob" = "2020-09-10"
+"us.person.1.citizenship" = "us_citizen"
+"us.person.1.ssn_valid_for_employment" = true
+"us.person.1.has_valid_tin" = true
+"us.person.1.months_lived_with_taxpayer" = 12
+"us.person.1.gross_income" = "0.00"
+"us.person.1.taxpayer_provided_over_half_support" = true
+"va.residency" = "full_year_resident"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "90000.00", "15" = "VA", "16" = "90000.00", "17" = "4200.00" }
+
+[[documents]]
+kind = "w2"
+owner = "spouse"
+boxes = { "1" = "40000.00", "15" = "VA", "16" = "40000.00", "17" = "1800.00" }
+
+[expected]
+"us.f1040.l11a" = "130000"
+"va.f760.l9" = "130000"
+"va.f760.l11" = "17500"
+"va.f760.l12" = "3720"
+"va.f760.l15" = "108780"
+"va.f760.l16" = "5997"
+"va.f760.l17" = "259"
+"va.f760.l18" = "5738"
+"va.f760.l36" = "262"
+"va.summary.agi" = "130000"
+"va.summary.total_tax" = "5738"
+"va.summary.refund_or_owed" = "262"

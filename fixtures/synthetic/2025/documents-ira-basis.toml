@@ -1,0 +1,29 @@
+[meta]
+id = "documents-ira-basis"
+tax_year = 2025
+jurisdictions = ["us"]
+provenance = "synthetic"
+source = "irs.blank.f8606.2025 lines 2,6-15"
+notes = "Prior basis 2000; year-end value 5000 plus distribution 5000 gives denominator 10000. Ratio .2; nontaxable 1000; taxable 4000; remaining basis 1000. Income 40000+4000=44000."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1960-06-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.ira.taxpayer.prior_basis" = "2000"
+"us.ira.taxpayer.year_end_value" = "5000"
+
+[[documents]]
+kind = "w2"
+boxes = { "1" = "40000" }
+[[documents]]
+kind = "1099-r"
+boxes = { "1" = "5000", "7" = "7", "7.ira_sep_simple" = "true" }
+
+[expected]
+"us.f1040.l4a" = "5000"
+"us.f1040.l4b" = "4000"
+"us.f8606.taxpayer.l14" = "1000"
+"us.f1040.l11a" = "44000"

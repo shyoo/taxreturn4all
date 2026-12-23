@@ -1,0 +1,13 @@
+# Fictitious identity for fixtures/synthetic/2025/fbar-korea-accounts.toml. Every institution
+# name, address and account number here is invented; none is a real bank or account.
+"id.foreign_account.0.institution.name" = "Synthetic Example Savings Bank"
+"id.foreign_account.0.number" = "SYNTHACCT0000001"
+"id.foreign_account.0.institution.address" = "1 Fictional Avenue"
+"id.foreign_account.0.institution.city" = "Exampleville"
+"id.foreign_account.0.institution.postal_code" = "00000"
+"id.foreign_account.1.institution.name" = "Synthetic Example Securities"
+"id.foreign_account.1.number" = "SYNTHACCT0000002"
+"id.foreign_account.2.institution.name" = "Synthetic Example Savings Bank"
+"id.foreign_account.2.number" = "SYNTHACCT0000003"
+"id.foreign_account.3.institution.name" = "Synthetic Example Credit Union"
+"id.foreign_account.3.number" = "SYNTHACCT0000004"

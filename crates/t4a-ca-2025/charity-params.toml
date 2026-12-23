@@ -1,0 +1,11 @@
+# Dedicated California Schedule CA (540 & 540NR) charitable contribution & carryover parameters for TY2025.
+# Kept separate from params.toml to avoid shared file edits.
+
+[charity]
+source = "ftb.p540.2025 pp.13, 57, 66-67; ftb.p1001.2025 p.24; ftb.b540nr.2025 p.65; irs.p526.2025 pp.23-29"
+cash_rate = "50"
+ordinary_rate = "50"
+other_rate = "30"
+capital_gain_other_rate = "20"
+qcc_rate = "30"
+carryover_years = 5

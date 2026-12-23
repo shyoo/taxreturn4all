@@ -1,0 +1,50 @@
+[meta]
+id = "md-investor-cg-surtax-treasury"
+tax_year = 2025
+jurisdictions = ["us", "md"]
+provenance = "synthetic"
+source = "md-comptroller.f502.2025 Lines 13, 20a, 21b; md-comptroller.f502cg.2025; md-comptroller.tax_alert_brfa.2025 p. 2; md-comptroller.tb58.2025"
+notes = "Single Maryland full-year resident (Montgomery County 3.20%) with $420,000 W-2 ($45,000 MD withheld), $5,000 bank interest, $20,000 U.S. Treasury interest (Form 502SU Line ab subtraction), and $200,000 non-exempt long-term capital gain. FAGI = $645,000 (> $350,000 triggers Form 502CG 2% surtax = $4,000); MAGI = $625,000; std ded $3,350; exemptions $0; taxable net income $621,650 -> BRFA 2025 6.25% bracket regular MD tax $34,738 + 2% CG surtax $4,000 = $38,738 state tax + $19,893 local tax = $58,631 total tax; balance due $13,631."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1978-06-20"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.capital_sales.0.proceeds" = "350000.00"
+"us.capital_sales.0.basis" = "150000.00"
+"us.capital_sales.0.term" = "long"
+"us.capital_sales.0.records_complete" = true
+"us.capital_sales.0.wash_sale_reviewed" = true
+"md.residency" = "full_year_resident"
+"md.local_tax_applicable" = true
+"md.county" = "montgomery"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "420000.00", "15" = "MD", "16" = "420000.00", "17" = "45000.00" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "5000.00", "3" = "20000.00" }
+
+[expected]
+"us.schd.l15" = "200000"
+"us.f1040.l11a" = "645000"
+"md.f502.l13" = "20000"
+"md.f502.l16" = "625000"
+"md.f502.l19" = "0"
+"md.f502.l20" = "621650"
+"md.f502.l21" = "34738"
+"md.f502.l20a" = "200000"
+"md.f502.l21b" = "4000"
+"md.f502.l27" = "38738"
+"md.f502.l28" = "19893"
+"md.f502.l34" = "58631"
+"md.f502.l47" = "13631"
+"md.summary.agi" = "625000"
+"md.summary.total_tax" = "58631"
+"md.summary.refund_or_owed" = "-13631"

@@ -1,0 +1,91 @@
+form = "sch1"
+jurisdiction = "mt"
+year = 2025
+source = "mtdor.sch1.2025"
+pdf = "research/cache/mtdor.sch1.2025.pdf"
+sequence = "1"
+complete = false
+
+# ---------------------------------------------------------------------------
+# Page 1 — Montana Additions and Subtractions (Schedule I, Part I)
+# ---------------------------------------------------------------------------
+
+[[fields]]
+id = "id.taxpayer.name.last"
+field = "Primary Taxpayer's Last Name"
+kind = "text"
+page = 1
+rect = [72.7788, 695.601, 352.274, 707.841]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "Primary Taxpayer's SSN"
+kind = "ssn"
+page = 1
+rect = [476.459, 695.601, 576.278, 707.841]
+pii = true
+
+[[fields]]
+id = "mt.sch1.l1"
+field = "Schedule I, Part I, Line 1"
+kind = "money-dollars"
+page = 1
+rect = [482.412, 660.079, 561.721, 672.042]
+pii = false
+
+[[fields]]
+id = "mt.sch1.l4"
+field = "Schedule I, Part I, Line 4"
+kind = "money-dollars"
+page = 1
+rect = [482.412, 600.066, 561.721, 612.029]
+pii = false
+
+[[fields]]
+id = "mt.sch1.l7"
+field = "Schedule I, Part I, Line 7"
+kind = "money-dollars"
+page = 1
+rect = [482.412, 564.058, 561.721, 576.021]
+pii = false
+
+[[fields]]
+id = "mt.sch1.l8"
+field = "Schedule I, Part I, Line 8"
+kind = "money-dollars"
+page = 1
+rect = [482.412, 540.055, 561.721, 552.018]
+pii = false
+
+[[fields]]
+id = "mt.sch1.l9"
+field = "Schedule I, Part I, Line 9"
+kind = "money-dollars"
+page = 1
+rect = [482.412, 528.052, 561.721, 540.015]
+pii = false
+
+[[fields]]
+id = "mt.sch1.l22"
+field = "Schedule I, Part I, Line 22"
+kind = "money-dollars"
+page = 1
+rect = [482.412, 348.01, 561.721, 359.973]
+pii = false
+
+[[fields]]
+id = "mt.sch1.l23"
+field = "Schedule I, Part I, Line 23"
+kind = "money-dollars"
+page = 1
+rect = [482.412, 336.007, 561.721, 347.97]
+pii = false
+
+[[fields]]
+id = "mt.sch1.l24"
+field = "Schedule I, Part I, Line 24"
+kind = "money-dollars"
+page = 1
+rect = [482.412, 324.005, 561.721, 335.967]
+pii = false

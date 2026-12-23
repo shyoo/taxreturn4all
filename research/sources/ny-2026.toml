@@ -1,0 +1,91 @@
+# New York State Department of Taxation and Finance primary sources, tax year 2026.
+
+[[source]]
+id = "nys.it2105i.2026"
+title = "Form IT-2105-I (2026), Instructions for Form IT-2105 Estimated Tax Payment Voucher for Individuals"
+publisher = "NYS-DTF"
+url = "https://www.tax.ny.gov/pdf/2026/inc/it2105i_2026.pdf"
+revision = "2026"
+retrieved = "2026-11-23"
+sha256 = "c5476fba20126277bb3556def5655293b3dfa42f7d8ee04c92732b51bbf1823f"
+notes = "Official TY2026 NYS/NYC/Yonkers estimated tax instructions, NYS standard deductions, rate schedules, and high-income recapture worksheets."
+
+[[source]]
+id = "nys.nys50-nys.2026"
+title = "Publication NYS-50-T-NYS (1/26), New York State Withholding Tax Tables and Methods"
+publisher = "NYS-DTF"
+url = "https://www.tax.ny.gov/pdf/publications/withholding/nys50_t_nys.pdf"
+revision = "1/26"
+retrieved = "2026-11-23"
+sha256 = "e1c2b3440572a10019efe8d8e4d727474c55afb37dd5d18a6a73b94463baf3e8"
+notes = "Official NYS-50-T-NYS publication reflecting 2026 statutory rate schedules under Chapter 59 of the Laws of 2025."
+
+[[source]]
+id = "nys.nys50-nyc.2026"
+title = "Publication NYS-50-T-NYC, New York City Withholding Tax Tables and Methods"
+publisher = "NYS-DTF"
+url = "https://www.tax.ny.gov/pdf/publications/withholding/nys50_t_nyc.pdf"
+revision = "2026"
+retrieved = "2026-11-23"
+sha256 = "c380ffaf226332451b4f1609cdf0e0e10dfbf9b976d3961e3e23b09da92a2f4c"
+notes = "Official NYS-DTF New York City resident tax schedule publication."
+
+[[source]]
+id = "nys.nys50-y.2026"
+title = "Publication NYS-50-T-Y, Yonkers Withholding Tax Tables and Methods"
+publisher = "NYS-DTF"
+url = "https://www.tax.ny.gov/pdf/publications/withholding/nys50_t_y.pdf"
+revision = "2026"
+retrieved = "2026-11-23"
+sha256 = "2fb609e46fbd1a7cc481b85558f0c3543aa7c982b6ac4c4402320234d6307858"
+notes = "Official NYS-DTF Yonkers resident/nonresident surcharge publication."
+
+[[source]]
+id = "nys.escc.2026"
+title = "Empire State Child Credit (Tax Law § 606(c-1), L. 2025 ch. 59)"
+publisher = "NYS-DTF"
+url = "https://www.tax.ny.gov/pit/credits/empire_state_child_credit.htm"
+revision = "2026-03-10"
+retrieved = "2026-11-26"
+sha256 = "b570f6fd9b075b532b65ee4458f26767b60ce367a7bc1bb4dfea45262dad446e"
+notes = "Official NYS-DTF guidance for Empire State Child Credit: $1,000 (< age 4) and $500 (ages 4–16) for TY2026–2027 (vs. $330 for TY2025), thresholds $110,000 MFJ / $75,000 Single-HOH-QSS / $55,000 MFS, $16.50 per $1,000 phaseout."
+
+[[source]]
+id = "nys.eic.2026"
+title = "Earned Income Credit (New York State, Tax Law § 606(d))"
+publisher = "NYS-DTF"
+url = "https://www.tax.ny.gov/pit/credits/earned_income_credit.htm"
+revision = "2026-09-24"
+retrieved = "2026-11-26"
+sha256 = "9f2dd810972f0188612271fbbea1698c092c760045b7c94fd69667c6cc4ba1c8"
+notes = "Official NYS-DTF guidance confirming NY EITC is 30% of allowable federal EITC, reduced by household credit, fully refundable for full-year residents."
+
+[[source]]
+id = "nys.eitc-params.2026"
+title = "Earned Income Tax Credit (EITC) Parameters — Tax Year 2026"
+publisher = "NYS-DTF"
+url = "https://www.tax.ny.gov/pit/credits/eitc-parameters.htm"
+revision = "2026-09-24"
+retrieved = "2026-11-26"
+sha256 = "1c2cf84ab5657ef722b95da529a8bef8e569044d20314bf44082a09f08d8d962"
+notes = "Official NYS-DTF TY2026 Federal/NYS/NYC EITC maximum credit amounts, phaseout thresholds, and TY2026 investment income cap ($12,200)."
+
+[[source]]
+id = "nys.n-26-1.2026"
+title = "Important Notice N-26-1: Reporting certain depreciation and research and experimental deductions (2026-2027 NYS Budget OBBBA decoupling)"
+publisher = "NYS-DTF"
+url = "https://www.tax.ny.gov/forms/n-notices/n-26-1.htm"
+revision = "2026-08-03"
+retrieved = "2026-11-26"
+sha256 = "8b88f0c13999aaa56d108ac59d986a8487d177a8947a234eea0e912162a70a19"
+notes = "Official NYS-DTF notice on 2026-2027 Budget decoupling from P.L. 119-21 IRC § 168(n) QPP (Form IT-225 codes A-209/S-213 via Form IT-398) and IRC §§ 174/174A R&E (Form IT-225 codes A-225, S-221, S-222) for TY2025+."
+
+[[source]]
+id = "nys.itemized-info.2026"
+title = "New York State Itemized Deductions Decoupling Guidance"
+publisher = "NYS-DTF"
+url = "https://www.tax.ny.gov/pit/file/itemized-deductions-2025.htm"
+revision = "2026-03-20"
+retrieved = "2026-11-26"
+sha256 = "5655e25675c0dd2218962c3239e20b14cc5025c89662e8faf574245f06da0239"
+notes = "Official NYS-DTF itemized deduction decoupling guidance (no SALT cap, foreign real estate taxes allowed, $1M/$100k mortgage limits, pre-TCJA 2% misc & casualty rules, 100% wagering losses up to winnings)."

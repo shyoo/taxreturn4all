@@ -1,0 +1,384 @@
+# New York State Department of Taxation and Finance forms and instructions, tax year 2025.
+# Phase 4 state pilot (docs/NEXT_STEPS.md §4, research/NY-PILOT-2025.md).
+
+[[source]]
+id = "nys.it201i.2025"
+title = "Instructions for Form IT-201, Full-Year Resident Income Tax Return (2025), including IT-195 and IT-201-ATT"
+publisher = "NYS-DTF"
+url = "https://www.tax.ny.gov/pdf/2025/inc/it201i_2025.pdf"
+revision = "2025"
+retrieved = "2026-11-11"
+sha256 = "29489d6eed7529bc1388e57a5bf0814e6e6d94d02288c5c83a377d21e3773f72"
+notes = "41 pages. Steps 1-11, additions/subtractions, standard deduction table (p.11), household credit tables (p.12), NYS rate schedule (p.33), tax computation for NYAGI over $107,650 (pp.34-39), NYC tax (p.40), where to file (pp.26, 41)."
+
+[[source]]
+id = "nys.taxtables-it201.2025"
+title = "2025 New York State and New York City tax tables for Form IT-201"
+publisher = "NYS-DTF"
+url = "https://www.tax.ny.gov/pit/file/tax-tables/it201i-2025.htm"
+revision = "2025"
+retrieved = "2026-11-11"
+sha256 = "12ee045f60048618b0889ccd1a97f41272a482ba41293d4aa09c4c1e2f669394"
+notes = "IT-201-I line 39 points here for the NYS Tax Table (NYAGI <= $107,650 and taxable income < $65,000). Anchors #nys and #nyc."
+
+[[source]]
+id = "nys.blank.it201.2025"
+title = "2025 official fill-in Form IT-201, Resident Income Tax Return"
+publisher = "NYS-DTF"
+url = "https://www.tax.ny.gov/pdf/2025/inc/it201_2025_fill_in.pdf"
+revision = "2025"
+retrieved = "2026-11-11"
+sha256 = "cfe63039ffa4374f5fff67b7d2b37c5bdb802211fac55c69386e8f15c20d3e08"
+notes = "4 pages, 201 text and 32 checkbox widgets. Static page scanlines 201001250094..201004250094."
+
+[[source]]
+id = "nys.blank.it201att.2025"
+title = "2025 official fill-in Form IT-201-ATT, Other Tax Credits and Taxes"
+publisher = "NYS-DTF"
+url = "https://www.tax.ny.gov/pdf/2025/inc/it201att_2025_fill_in.pdf"
+revision = "2025"
+retrieved = "2026-11-11"
+sha256 = "d18cce819f30cbe1eb8917c3cfc78709fe1c8e4c9e0d69d2844dc81adf606ce0"
+
+[[source]]
+id = "nys.blank.it2.2025"
+title = "2025 official fill-in Form IT-2, Summary of W-2 Statements"
+publisher = "NYS-DTF"
+url = "https://www.tax.ny.gov/pdf/2025/inc/it2_2025_fill_in.pdf"
+revision = "2025"
+retrieved = "2026-11-11"
+sha256 = "45f6a7b5e67511c3a72c8c3416edd752f37574222240b2830abe59d02bf03901"
+notes = "IT-201-I Step 11 requires IT-2 with a paper return; federal W-2s are not sent."
+
+[[source]]
+id = "nys.blank.it1099r.2025"
+title = "2025 official fill-in Form IT-1099-R, Summary of Federal Form 1099-R Statements"
+publisher = "NYS-DTF"
+url = "https://www.tax.ny.gov/pdf/2025/inc/it1099r_2025_fill_in.pdf"
+revision = "2025"
+retrieved = "2026-11-11"
+sha256 = "6e84cedfa3033bcc6e4020184ae22256ab92f1f19eecae0e41e566eab9eab97e"
+
+[[source]]
+id = "nys.blank.it225.2025"
+title = "2025 official fill-in Form IT-225, New York State Modifications"
+publisher = "NYS-DTF"
+url = "https://www.tax.ny.gov/pdf/2025/inc/it225_2025_fill_in.pdf"
+revision = "2025"
+retrieved = "2026-11-11"
+sha256 = "61a68dd697edb0fe1a55bd38304f7047c8b96092367dc9898b2e39b9c6d240d3"
+
+[[source]]
+id = "nys.it225i.2025"
+title = "Instructions for Form IT-225, New York State Modifications (2025)"
+publisher = "NYS-DTF"
+url = "https://www.tax.ny.gov/pdf/2025/inc/it225i_2025.pdf"
+revision = "2025"
+retrieved = "2026-11-11"
+sha256 = "4a2de3cfa181bb29fc61a47065b1766334bd4c7ca5940f9777c64c2a5936cb67"
+
+[[source]]
+id = "nys.blank.it196.2025"
+title = "2025 official fill-in Form IT-196, New York Resident, Nonresident, and Part-Year Resident Itemized Deductions"
+publisher = "NYS-DTF"
+url = "https://www.tax.ny.gov/pdf/2025/inc/it196_2025_fill_in.pdf"
+revision = "2025"
+retrieved = "2026-11-11"
+sha256 = "da2499c378a91509fbd0edd8ad3451076f64c2ced649d651c8fea3234a5c9f15"
+
+[[source]]
+id = "nys.it196i.2025"
+title = "Instructions for Form IT-196 (2025)"
+publisher = "NYS-DTF"
+url = "https://www.tax.ny.gov/pdf/2025/inc/it196i_2025.pdf"
+revision = "2025"
+retrieved = "2026-11-11"
+sha256 = "f8e773dda17e48a5a2e51f2fe63285c62a71b92bec9c9e14bc3928091d206b2a"
+
+[[source]]
+id = "nys.blank.it213.2025"
+title = "2025 official fill-in Form IT-213, Claim for Empire State Child Credit"
+publisher = "NYS-DTF"
+url = "https://www.tax.ny.gov/pdf/2025/inc/it213_2025_fill_in.pdf"
+revision = "2025"
+retrieved = "2026-11-11"
+sha256 = "bec59b0410b4098075161320b945a4d91b34337f79f2090b5ec0f42e32415895"
+
+[[source]]
+id = "nys.it213i.2025"
+title = "Instructions for Form IT-213 (2025)"
+publisher = "NYS-DTF"
+url = "https://www.tax.ny.gov/pdf/2025/inc/it213i_2025.pdf"
+revision = "2025"
+retrieved = "2026-11-11"
+sha256 = "2f159e12f0888ea569ea82d62cde0e36c6389a1ae098b3ca9f257d3ef70399e6"
+
+[[source]]
+id = "nys.blank.it214.2025"
+title = "2025 official fill-in Form IT-214, Claim for Real Property Tax Credit"
+publisher = "NYS-DTF"
+url = "https://www.tax.ny.gov/pdf/2025/inc/it214_2025_fill_in.pdf"
+revision = "2025"
+retrieved = "2026-11-11"
+sha256 = "38708017127e49e7dedf4196cd8f25cf263fbda591ea1fcc2f604779c6aba2be"
+
+[[source]]
+id = "nys.it214i.2025"
+title = "Instructions for Form IT-214 (2025)"
+publisher = "NYS-DTF"
+url = "https://www.tax.ny.gov/pdf/2025/inc/it214i_2025.pdf"
+revision = "2025"
+retrieved = "2026-11-11"
+sha256 = "e8cc5a14cb3c464ac3fd82fdf62c2684bd11ae95177f7f6495b01b5bc62881f8"
+
+[[source]]
+id = "nys.blank.it215.2025"
+title = "2025 official fill-in Form IT-215, Claim for Earned Income Credit"
+publisher = "NYS-DTF"
+url = "https://www.tax.ny.gov/pdf/2025/inc/it215_2025_fill_in.pdf"
+revision = "2025"
+retrieved = "2026-11-11"
+sha256 = "a78af9f80c94aa6da2e27f3cbb366582cf65f538d67b070d7d5e0cfe34e787ee"
+
+[[source]]
+id = "nys.it215i.2025"
+title = "Instructions for Form IT-215 (2025)"
+publisher = "NYS-DTF"
+url = "https://www.tax.ny.gov/pdf/2025/inc/it215i_2025.pdf"
+revision = "2025"
+retrieved = "2026-11-11"
+sha256 = "50a119620fd3bf8e6e73386a08a078c7e818db8fc50402dbc1b182d3e53193a3"
+
+[[source]]
+id = "nys.blank.it216.2025"
+title = "2025 official fill-in Form IT-216, Claim for Child and Dependent Care Credit"
+publisher = "NYS-DTF"
+url = "https://www.tax.ny.gov/pdf/2025/inc/it216_2025_fill_in.pdf"
+revision = "2025"
+retrieved = "2026-11-11"
+sha256 = "79ab420915b225cb9c3007c43c3bb825e853ac04d7d31d964cf28e65578b2631"
+
+[[source]]
+id = "nys.it216i.2025"
+title = "Instructions for Form IT-216 (2025)"
+publisher = "NYS-DTF"
+url = "https://www.tax.ny.gov/pdf/2025/inc/it216i_2025.pdf"
+revision = "2025"
+retrieved = "2026-11-11"
+sha256 = "e9ff82820d2a811929b5ce0a90ef160c55a5ac373f88ab30eec64d7a29e5c757"
+
+[[source]]
+id = "nys.blank.it272.2025"
+title = "2025 official fill-in Form IT-272, Claim for College Tuition Credit or Itemized Deduction"
+publisher = "NYS-DTF"
+url = "https://www.tax.ny.gov/pdf/2025/inc/it272_2025_fill_in.pdf"
+revision = "2025"
+retrieved = "2026-11-11"
+sha256 = "df8241fbe6de37fb73250cdafb4c75892a0584a4c4134fb2a7b0429e0066b1b7"
+
+[[source]]
+id = "nys.it272i.2025"
+title = "Instructions for Form IT-272 (2025)"
+publisher = "NYS-DTF"
+url = "https://www.tax.ny.gov/pdf/2025/inc/it272i_2025.pdf"
+revision = "2025"
+retrieved = "2026-11-11"
+sha256 = "81ee44a62101845ae2b41bddbf9cf2e6664091b7f46320a374334195b8019440"
+
+[[source]]
+id = "nys.pub95t.2025"
+title = "Publication 95-T (2/26), NYS PIT, Partnership, and Fiduciary MeF Software Developer Acceptance Test Booklet, Tax Year 2025"
+publisher = "NYS-DTF"
+url = "https://www.tax.ny.gov/pdf/mef/pit/2025/pub95-t-2025.pdf"
+revision = "2/26"
+retrieved = "2026-11-11"
+sha256 = "a6d8f81241bbf30bff8134217d4e185fac998f979c7f4a4fbeb1d2f44f78770a"
+notes = "Says test scenarios are posted separately and provided with calculation lines missing; none were found publicly linked from the software-developer page on 2026-11-11."
+
+[[source]]
+id = "nys.pub75.2025"
+title = "Publication 75 (10/25), New York State Reproduction of Income Tax Forms: A Guide for Software Developers for Tax Year 2025"
+publisher = "NYS-DTF"
+url = "https://www.tax.ny.gov/pdf/publications/income/pub75.pdf"
+revision = "10/25"
+retrieved = "2026-11-12"
+sha256 = "851360c59a0d594dde3d1341ffbd45a8b9a3d46209e6c97d8c50a8c60f710002"
+notes = "18 pages. Reproduction guidelines and testing process for NACTP software developers; Form TR-376-IT letter of intent; covers 1D barcodes and 2D barcode specifications for software-prepared forms."
+
+[[source]]
+id = "nys.blank.it201v.2025"
+title = "2025 official fill-in Form IT-201-V, Payment Voucher for Income Tax Returns"
+publisher = "NYS-DTF"
+url = "https://www.tax.ny.gov/pdf/current_forms/it/it201v_fill_in.pdf"
+revision = "12/25"
+retrieved = "2026-11-12"
+sha256 = "5755f1ea75c2db195640d28cf187a27c599e52d4936e340e57772982b800848e"
+notes = "2 pages, fill-in voucher at bottom of page 1 with instructions; static scanlines 0401250094 and 040001250094."
+
+[[source]]
+id = "nys.swd-paper.2025"
+title = "Income tax information for paper software developers"
+publisher = "NYS-DTF"
+url = "https://www.tax.ny.gov/bus/efile/income-tax-information-for-paper-software-developers.htm"
+revision = "November 19, 2025"
+retrieved = "2026-11-12"
+sha256 = "ad37535307038988e8d29eb5d29b4581e905208eb35de2b45e161b78b9171fe1"
+notes = "NYS-DTF web guidance outlining 1D/2D paper vendor testing, Pub 95 printing requirements, Pub 75 reference, Form TR-376-IT LOI, and testing calendar."
+
+[[source]]
+id = "nys.disclaimer.2021"
+title = "New York State Department of Taxation and Finance Website Disclaimer"
+publisher = "NYS-DTF"
+url = "https://www.tax.ny.gov/help/tech/disclaimer.htm"
+revision = "Updated: April 29, 2021"
+retrieved = "2026-11-12"
+sha256 = "abb07587e2d4a6e18484b341987ccafa084dc40d01c73a11b733897647633555"
+notes = "Official website disclaimer: general disclaimer of liability, as-is terms, and third-party links."
+
+[[source]]
+id = "nys.copyright.2013"
+title = "New York State Department of Taxation and Finance Copyright Notice"
+publisher = "NYS-DTF"
+url = "https://www.tax.ny.gov/help/tech/copyright.htm"
+revision = "Updated: March 6, 2013"
+retrieved = "2026-11-12"
+sha256 = "68d7f7043193a931fa23a6511828d96665342e7248ee2d68acf60456e13aeb77"
+notes = "Official website copyright notice: 'This material is proprietary to the New York State Department of Taxation and Finance. It is not to be reproduced, used, or disclosed except upon written authorization of the New York State Department of Taxation and Finance, WA Harriman State Campus, Albany, NY 12227.'"
+
+[[source]]
+id = "nys.blank.y203.2025"
+title = "2025 official fill-in Form Y-203, Yonkers Nonresident Earnings Tax Return"
+publisher = "NYS-DTF"
+url = "https://www.tax.ny.gov/pdf/2025/inc/y203_2025_fill_in.pdf"
+revision = "2025"
+retrieved = "2026-11-14"
+sha256 = "820576d4d38519f335443d191402fdb63b16a505b55c193531ffd9f2e6c3cc1c"
+
+[[source]]
+id = "nys.y203i.2025"
+title = "Instructions for Form Y-203, Yonkers Nonresident Earnings Tax Return (2025)"
+publisher = "NYS-DTF"
+url = "https://www.tax.ny.gov/pdf/2025/inc/y203i_2025.pdf"
+revision = "2025"
+retrieved = "2026-11-14"
+sha256 = "a7922641d74babdbb7582631dc6b02efc4de6408194ff380cad846b588eb9f8c"
+
+[[source]]
+id = "nys.blank.it112r.2025"
+title = "2025 official fill-in Form IT-112-R, New York State Resident Credit"
+publisher = "NYS-DTF"
+url = "https://www.tax.ny.gov/pdf/2025/inc/it112r_2025_fill_in.pdf"
+revision = "2025"
+retrieved = "2026-11-14"
+sha256 = "eadefeaab85bdafb823a33e83031d238b4d737a84c8ca469cfac35e2110af185"
+
+[[source]]
+id = "nys.it112ri.2025"
+title = "Instructions for Form IT-112-R, New York State Resident Credit (2025)"
+publisher = "NYS-DTF"
+url = "https://www.tax.ny.gov/pdf/2025/inc/it112ri_2025.pdf"
+revision = "2025"
+retrieved = "2026-11-14"
+sha256 = "72e4f80afb606e125fed4123b535ec9b5a89fcc687652d658322cce8ba4819b9"
+
+[[source]]
+id = "nys.blank.it203.2025"
+title = "2025 official fill-in Form IT-203, Nonresident and Part-Year Resident Income Tax Return"
+publisher = "NYS-DTF"
+url = "https://www.tax.ny.gov/pdf/2025/inc/it203_2025_fill_in.pdf"
+revision = "2025"
+retrieved = "2026-11-15"
+sha256 = "a3ded3e726ef2565aa1d63c31527b37b7729723a58b255ca3e3fc5518e77bda9"
+
+[[source]]
+id = "nys.it203i.2025"
+title = "Instructions for Form IT-203, Nonresident and Part-Year Resident Income Tax Return (2025), including IT-203-ATT and IT-203-B"
+publisher = "NYS-DTF"
+url = "https://www.tax.ny.gov/pdf/2025/inc/it203i_2025.pdf"
+revision = "2025"
+retrieved = "2026-11-15"
+sha256 = "1620acdbcc5260521ff259494d5bce314f0d0a9783c3ad797b676f02485a6384"
+
+[[source]]
+id = "nys.blank.it203att.2025"
+title = "2025 official fill-in Form IT-203-ATT, Other Tax Credits and Taxes (Attachment to Form IT-203)"
+publisher = "NYS-DTF"
+url = "https://www.tax.ny.gov/pdf/2025/inc/it203att_2025_fill_in.pdf"
+revision = "2025"
+retrieved = "2026-11-15"
+sha256 = "c2208b110b302a94e7c9be34f4d12df297110325988967ec2c8bb7bda8dc3282"
+
+[[source]]
+id = "nys.blank.it203b.2025"
+title = "2025 official fill-in Form IT-203-B, Nonresident and Part-Year Resident Income Allocation and College Tuition Itemized Deduction Worksheet"
+publisher = "NYS-DTF"
+url = "https://www.tax.ny.gov/pdf/2025/inc/it203b_2025_fill_in.pdf"
+revision = "2025"
+retrieved = "2026-11-15"
+sha256 = "87a053d7d807b9ae1202be31f197e073a34f25bea777b616c8c1f37b81c237ea"
+
+[[source]]
+id = "nys.blank.it360-1.2025"
+title = "2025 official fill-in Form IT-360.1, Change of City Resident Status"
+publisher = "NYS-DTF"
+url = "https://www.tax.ny.gov/pdf/2025/inc/it360_1_2025_fill_in.pdf"
+revision = "2025"
+retrieved = "2026-11-15"
+sha256 = "e302d691172980b3a75bc6335d4b3b93b85dbb550a046781bd9820447e0cdb10"
+
+[[source]]
+id = "nys.it360-1i.2025"
+title = "Instructions for Form IT-360.1, Change of City Resident Status (2025)"
+publisher = "NYS-DTF"
+url = "https://www.tax.ny.gov/pdf/2025/inc/it360_1i_2025.pdf"
+revision = "2025"
+retrieved = "2026-11-15"
+sha256 = "4e758133540d558e5eed78b73870033a826012bc2a7d46feb62efa71991a1828"
+
+[[source]]
+id = "nys.blank.it2105-9.2025"
+title = "2025 official fill-in Form IT-2105.9, Underpayment of Estimated Income Tax by Individuals and Fiduciaries"
+publisher = "NYS-DTF"
+url = "https://www.tax.ny.gov/pdf/2025/inc/it2105_9_2025_fill_in.pdf"
+revision = "2025"
+retrieved = "2026-11-15"
+sha256 = "5e86a7ea75f6f66a3019c03492fdd4836f95fb754feb1623ab006b63ffcf0324"
+
+[[source]]
+id = "nys.it2105-9i.2025"
+title = "Instructions for Form IT-2105.9, Underpayment of Estimated Income Tax by Individuals and Fiduciaries (2025)"
+publisher = "NYS-DTF"
+url = "https://www.tax.ny.gov/pdf/2025/inc/it2105_9i_2025.pdf"
+revision = "2025"
+retrieved = "2026-11-15"
+sha256 = "47f4092f86b2262dbc967dbf1891bb3e3f4e5603c04bd7ecadedade3f8e853a8"
+
+[[source]]
+id = "nys.blank.it209.2025"
+title = "2025 official fill-in Form IT-209, Claim for Noncustodial Parent New York State Earned Income Credit"
+publisher = "NYS-DTF"
+url = "https://www.tax.ny.gov/pdf/2025/inc/it209_2025_fill_in.pdf"
+revision = "2025"
+retrieved = "2026-11-15"
+sha256 = "add54805a9a720ab43a082c4e7dce08c78330ba021c6fe78d7965b10413d7c59"
+
+[[source]]
+id = "nys.it209i.2025"
+title = "Instructions for Form IT-209, Claim for Noncustodial Parent New York State Earned Income Credit (2025)"
+publisher = "NYS-DTF"
+url = "https://www.tax.ny.gov/pdf/2025/inc/it209i_2025.pdf"
+revision = "2025"
+retrieved = "2026-11-15"
+sha256 = "25ab7ba71ba910c78b2996cd03fcbf28c2f2a41dae04712b5df914d52513d5ec"
+
+[[source]]
+id = "nys.blank.it227.2025"
+title = "2025 official fill-in Form IT-227, New York State Voluntary Contributions"
+publisher = "NYS-DTF"
+url = "https://www.tax.ny.gov/pdf/2025/inc/it227_2025_fill_in.pdf"
+revision = "2025"
+retrieved = "2026-11-15"
+sha256 = "62711bca8e11329451fedec6aa154c72c010cd827ba5fcb0df5ba3f25868aea9"
+
+
+

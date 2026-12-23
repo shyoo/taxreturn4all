@@ -1,0 +1,86 @@
+# Ohio State parameters for tax year 2026 (returns filed in 2027).
+#
+# Every group carries `source`: citations into documents registered in
+# research/sources/oh-2026.toml (and baseline 2025 IT 1040 structural references).
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("2.75" = 2.75%).
+
+[nonbusiness_tax_brackets]
+source = "ORC § 5747.02(A)(3)(c) (oh-leg.orc-5747-02.2026); LSC H.B. 96 Final Analysis p.456 (oh-leg.hb96-analysis.2026); 2026 OH WHT Tables (oh-tax.wht-pct.2026, oh-tax.wht-opt.2026)"
+note = "TY2026+ flat 2.75% nonbusiness schedule above $26,050 (IT 1040, line 7). Not stored under [tax_brackets] because ORC § 5747.02(A)(3)(c) retains the statutory cliff at $26,050 ($0 -> $332.00 + 2.750%)."
+zero_threshold = "26050"
+schedule = [
+    { over = "0", up_to = "26050", base = "0", rate = "0.000" },
+    { over = "26050", base = "332.00", rate = "2.750" },
+]
+
+[business_income_tax]
+source = "ORC § 5747.01(A)(28) & § 5747.02(A)(4); IT 1040 / SD 100 Booklet (2025) pp.26-27 baseline (oh-tax.it1040-booklet.2025)"
+note = "Business income deduction up to $250,000 ($125,000 MFS); excess taxable business income taxed at flat 3%. Out-of-scope boundary in Tier 1."
+deduction_cap = { single = "250000", mfj = "250000", mfs = "125000", hoh = "250000", qss = "250000" }
+flat_rate = "3"
+
+[exemptions]
+source = "ORC § 5747.025 (oh-leg.orc-5747-025.2026); H.B. 96 § 757.120(A) LSC Analysis p.457 (oh-leg.hb96-analysis.2026)"
+note = "Personal and dependent exemption amounts remain frozen at $2,400 / $2,150 / $1,900 for TY2025-TY2026 (Section 757.120(A)). H.B. 96 lowers the MAGI cutoff from < $750,000 to < $500,000 for TY2026+."
+tier1_max_magi = "40000"
+tier1_amount = "2400"
+tier2_max_magi = "80000"
+tier2_amount = "2150"
+tier3_max_magi_exclusive = "500000"
+tier3_amount = "1900"
+
+[exemption_credit]
+source = "ORC § 5747.022 (oh-leg.orc-5747-022.2026); IT 1040 / SD 100 Booklet (2025) p.29 baseline (oh-tax.it1040-booklet.2025)"
+note = "$20 per exemption if Ohio MAGI less exemptions is strictly less than $30,000."
+magi_less_exemptions_exclusive = "30000"
+amount_per_exemption = "20"
+
+[joint_filing_credit]
+source = "ORC § 5747.05(E)(1)-(2) (oh-leg.orc-5747-05.2026); H.B. 96 LSC Analysis p.457 (oh-leg.hb96-analysis.2026)"
+note = "Each spouse must have >= $500 qualifying income included in Ohio AGI and Ohio MAGI < $500,000 for TY2026+. Rate is based on MAGI less exemptions (oh.magi.l5), capped at $650."
+min_qualifying_income_per_spouse = "500"
+max_magi_exclusive = "500000"
+max_credit = "650"
+tiers = [
+    { max_magi_less_exemptions = "25000", rate = "20" },
+    { max_magi_less_exemptions = "50000", rate = "15" },
+    { max_magi_less_exemptions = "75000", rate = "10" },
+    { max_magi_less_exemptions = "499999", rate = "5" },
+]
+
+[retirement_income_credit]
+source = "ORC § 5747.055(B) (oh-leg.orc-5747-055.2026); IT 1040 / SD 100 Booklet (2025) pp.28, 44 baseline (oh-tax.it1040-booklet.2025)"
+note = "MAGI less exemptions < $100,000; nonrefundable credit based on eligible retirement income included in Ohio AGI."
+max_magi_less_exemptions_exclusive = "100000"
+tiers = [
+    { min_income = "0", max_income = "500", credit = "0" },
+    { min_income = "501", max_income = "1500", credit = "25" },
+    { min_income = "1501", max_income = "3000", credit = "50" },
+    { min_income = "3001", max_income = "5000", credit = "80" },
+    { min_income = "5001", max_income = "8000", credit = "130" },
+    { min_income = "8001", credit = "200" },
+]
+
+[senior_citizen_credit]
+source = "ORC § 5747.055(F) (oh-leg.orc-5747-055.2026); IT 1040 / SD 100 Booklet (2025) p.28 baseline (oh-tax.it1040-booklet.2025)"
+note = "$50 per return if MAGI less exemptions < $100,000 and taxpayer (or spouse if MFJ) is age 65+ (dob <= 1961-12-31)."
+max_magi_less_exemptions_exclusive = "100000"
+credit = "50"
+senior_age = 65
+
+[earned_income_credit]
+source = "ORC § 5747.71 (oh-leg.orc-5747-71.2026); IT 1040 / SD 100 Booklet (2025) p.30 baseline (oh-tax.it1040-booklet.2025)"
+note = "Nonrefundable Ohio EIC equals 30% of federal EIC (Form 1040 line 27a), capped only by remaining tax liability via ORC § 5747.98."
+percent_of_federal_eic = "30"
+
+[apportionment]
+source = "2025 Form IT NRC Line 19 (oh-tax.itnrc.2025); 2025 Form IT RC Line 4 (oh-tax.itrc.2025); ORC § 5747.05 (oh-leg.orc-5747-05.2026)"
+note = "Form IT NRC Line 19 and Form IT RC Line 4 carry apportionment decimals to 4 decimal places without rounding (truncated toward zero), capped at 1.0000."
+ratio_decimal_places = 4
+truncate_without_rounding = true
+cap_at_one = true
+
+[reciprocity]
+source = "ORC § 5747.01(A)(33) (oh-leg.orc-5747-01.2025); IT 1040 / SD 100 Booklet (2025) pp.20, 35, 40 (oh-tax.it1040-booklet.2025); 2025 Form IT RC p.1 (oh-tax.itrc.2025)"
+note = "Ohio has interstate wage reciprocity agreements with IN, KY, MI, PA, and WV. Nonresident Ohio W-2 compensation is deducted on Schedule of Adjustments line 14; Form IT RC resident credit is disallowed for wages in these states unless non-wage income."
+wage_reciprocity_states = ["in", "ky", "mi", "pa", "wv"]

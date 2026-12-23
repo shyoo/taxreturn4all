@@ -1,0 +1,57 @@
+[meta]
+id = "ri-resident-ostc-ma"
+tax_year = 2026
+jurisdictions = ["us", "ri"]
+provenance = "synthetic"
+source = "research/specs/2026/ri/phase2.md Worked Example 4; ri-dot.ri1040.2025 p.3 Schedule II; ri-dot.i1040.2025 p.I-6"
+notes = "Single full-year RI resident with $80,000 RI W-2 ($2,500 RI WH) + $40,000 MA W-2 ($2,000 MA WH), Form 2441 child/dependent care credit $1,000 (RI Sch I 25% = $250), and MA OSTC ($40,000 qualifying income, $2,000 tax paid). Sch II L23 = $3,848, L26 = 0.3333, L27 = $1,283, RI-1040 L9b = $1,283, L10a = $2,565, amount due = $65."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1988-04-12"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.dcare.qualifying_persons_count" = 2
+"us.dcare.expenses_paid_2026" = "5000.00"
+"us.dcare.expenses_incurred_2026" = "5000.00"
+"us.dcare.qualifying_persons_confirmed" = true
+"us.dcare.providers_eligible_confirmed" = true
+"us.dcare.work_related_confirmed" = true
+"ri.residency" = "full_year_resident"
+"ri.health_coverage.full_year" = true
+"ri.other_state_credit_claimed" = true
+"ri.ostc.other_state" = "MA"
+"ri.ostc.qualifying_income" = "40000.00"
+"ri.ostc.tax_paid" = "2000.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "80000.00", "2" = "10000.00", "15" = "RI", "16" = "80000.00", "17" = "2500.00" }
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "40000.00", "2" = "5000.00", "15" = "MA", "16" = "40000.00", "17" = "2000.00" }
+
+[expected]
+"us.f1040.l11b" = "120000"
+"us.f2441.l11" = "1000"
+"ri.ri1040.l7" = "103550"
+"ri.ri1040.l8" = "4098"
+"ri.ri1040.l9a" = "250"
+"ri.sch2.l23" = "3848"
+"ri.sch2.l24" = "40000"
+"ri.sch2.l27" = "1283"
+"ri.sch2.l29" = "1283"
+"ri.ri1040.l9b" = "1283"
+"ri.ri1040.l9d" = "1533"
+"ri.ri1040.l10a" = "2565"
+"ri.ri1040.l13b" = "2565"
+"ri.ri1040.l14a" = "2500"
+"ri.ri1040.l15a" = "65"
+"ri.summary.agi" = "120000"
+"ri.summary.taxable_income" = "103550"
+"ri.summary.total_tax" = "2565"
+"ri.summary.refund_or_owed" = "-65"

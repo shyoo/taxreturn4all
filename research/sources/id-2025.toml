@@ -1,0 +1,71 @@
+# Idaho State Tax Commission forms and instructions, tax year 2025.
+
+[[source]]
+id = "idstc.f40.2025"
+title = "2025 Idaho Form 40, Individual Income Tax Return"
+publisher = "ID-STC"
+url = "https://tax.idaho.gov/wp-content/uploads/forms/EFO00089/EFO00089_03-02-2026.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "1390489138a7df67095155aaf34e6e8f39a4fd36041594f95b766f5e33bb8a13"
+notes = "Official 2025 Form 40 resident individual income tax return (EFO00089, revised 03-02-2026)."
+
+[[source]]
+id = "idstc.i40.2025"
+title = "2025 Idaho Individual Income Tax Instructions (Form 40, Form 43, Form 39R, Form 39NR)"
+publisher = "ID-STC"
+url = "https://tax.idaho.gov/wp-content/uploads/forms/EIN00046/EIN00046_03-02-2026.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "952263e92f7c096b10aba50555cc7c166c78efc3b6ce6e5029d4837404553005"
+notes = "Official 2025 Idaho Individual Income Tax Instructions booklet (EIN00046, revised 03-02-2026)."
+
+[[source]]
+id = "idstc.f39r.2025"
+title = "2025 Idaho Form 39R, Resident Supplemental Schedule"
+publisher = "ID-STC"
+url = "https://tax.idaho.gov/wp-content/uploads/forms/EFO00088/EFO00088_03-02-2026.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "25d31c120b7858c6b86aadbe046e21423d86dc5415269ef97f36fd329b17e78f"
+notes = "Official 2025 Form 39R additions, subtractions, and credits supplemental schedule for Form 40 (EFO00088)."
+
+[[source]]
+id = "idstc.ws1a.2025"
+title = "2025 Idaho Worksheet 1-A"
+publisher = "ID-STC"
+url = "https://tax.idaho.gov/wp-content/uploads/forms/EFO00341/EFO00341_03-02-2026.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "a997286b0722320047cc5d67384cc390e5312045638660c69980a3eb521a022a"
+notes = "Official 2025 Idaho Worksheet 1-A for federal Schedule 1-A deductions conformity/nonconformity (EFO00341)."
+
+[[source]]
+id = "idstc.itemized_ws.2025"
+title = "Itemized Deduction Worksheet for Idaho"
+publisher = "ID-STC"
+url = "https://tax.idaho.gov/wp-content/uploads/forms/EIS00407/EIS00407_04-29-2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "ae909afd08b2d06a1a4c50dbc24ae91309f26f86ec94494dc5a2d210c6df45b8"
+notes = "Official Idaho Itemized Deduction Worksheet (EIS00407)."
+
+[[source]]
+id = "idstc.f24.2025"
+title = "2025 Idaho Form 24, Food Tax Credit Refund and Instructions"
+publisher = "ID-STC"
+url = "https://tax.idaho.gov/wp-content/uploads/forms/EFO00086/EFO00086_03-02-2026.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "0153e9d491eddae3a5290b4f1c6fe63ee189537c70fdce8a7b8e2eaea5981094"
+notes = "Official 2025 Form 24 Food Tax Credit Refund and Instructions (EFO00086)."
+
+[[source]]
+id = "idstc.cg.2025"
+title = "2025 Idaho Form CG, Capital Gains Deduction and Instructions"
+publisher = "ID-STC"
+url = "https://tax.idaho.gov/wp-content/uploads/forms/EFO00093/EFO00093_09-18-2025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "4a4edc21d4a06bee87828f85ec9f390593250dc0c03506011e4edeb800167c8d"
+notes = "Official 2025 Form CG Idaho Capital Gains Deduction and Instructions (EFO00093)."

@@ -1,0 +1,126 @@
+# IRS TY2026 Phase-4 primary and draft sources: Form 8829, Schedule H, Form 5695,
+# Schedule C, Pub 15, Pub 926, Rev. Proc. 2013-13, and Form 1040 Instructions.
+# Existing TY2026/statutory sources (irs.dft.f2210.2026, irs.i2210.2025, irs.p505.2026,
+# irs.dft.f1040.2026, irs.dft.f1040s1a.2026, irs.dft.f1040sa.2026, irs.dft.f1040s2.2026,
+# irs.dft.f1040s3.2026, irs.dft.f6251.2026, irs.rp-25-32.2025, congress.pl119-21.2025,
+# congress.usc26.2026) remain registered in us-2026-params.toml and us-2025-params.toml.
+
+[[source]]
+id = "irs.f8829.2026"
+title = "2026 Form 8829, Expenses for Business Use of Your Home"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-pdf/f8829.pdf"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "b2b1a269a18d254818ed084f1796223b94c4ea731d81dc2cd9bebd03f9e49c24"
+notes = "Official final TY2026 Form 8829 (Parts I-IV)."
+
+[[source]]
+id = "irs.dft.i8829.2026"
+title = "2026 Instructions for Form 8829 (Early Release Draft), Expenses for Business Use of Your Home"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-dft/i8829--dft.pdf"
+revision = "2026 draft"
+retrieved = "2026-11-26"
+sha256 = "1b6750eec4fb1e613fe3fa5e059f81e0e45b30412933ec986a5bfe7e4e42ac35"
+notes = "Early-release draft TY2026 Instructions for Form 8829."
+
+[[source]]
+id = "irs.rp-13-13.2013"
+title = "Rev. Proc. 2013-13, Safe Harbor Method for Home Office Deduction"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-drop/rp-13-13.pdf"
+revision = "Rev. Proc. 2013-13"
+retrieved = "2026-11-26"
+sha256 = "7adec8f74c2c8325036266a84d5feb13fe60d917d4019f869f7cc5195de4f736"
+notes = "Optional safe harbor method ($5 per sq ft up to 300 sq ft = $1,500 maximum) under IRC § 280A."
+
+[[source]]
+id = "irs.f1040sc.2026"
+title = "2026 Schedule C (Form 1040), Profit or Loss From Business"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-pdf/f1040sc.pdf"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "cc44e7d1150e54d991835814c1191f60a32617730ca9e50e6f532b51293a86b4"
+notes = "Official final TY2026 Schedule C (Form 1040) including Line 30 home office lines."
+
+[[source]]
+id = "irs.dft.i1040sc.2026"
+title = "2026 Instructions for Schedule C (Form 1040) (Early Release Draft), Profit or Loss From Business"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-dft/i1040sc--dft.pdf"
+revision = "2026 draft"
+retrieved = "2026-11-26"
+sha256 = "27a6e185504f442c363b2d659a33cfc61613b669025cb2bd3de2ec81599009f9"
+notes = "Early-release draft TY2026 Instructions for Schedule C including Line 30 Simplified Method Worksheet."
+
+[[source]]
+id = "irs.dft.f1040sh.2026"
+title = "2026 Schedule H (Form 1040) (Early Release Draft), Household Employment Taxes"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-dft/f1040sh--dft.pdf"
+revision = "2026 draft"
+retrieved = "2026-11-26"
+sha256 = "0fbdf600ded379d23f381286a3f9b35d15af062c83072b50de149d5c5afb3077"
+notes = "Early-release draft TY2026 Schedule H (Form 1040)."
+
+[[source]]
+id = "irs.dft.i1040sh.2026"
+title = "2026 Instructions for Schedule H (Form 1040) (Early Release Draft), Household Employment Taxes"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-dft/i1040sh--dft.pdf"
+revision = "2026 draft"
+retrieved = "2026-11-26"
+sha256 = "3060b324e2531a167c4596a1badc79e2d17663795d38b0ae67e892fb965eeda8"
+notes = "Early-release draft TY2026 Instructions for Schedule H including state FUTA credit reduction table."
+
+[[source]]
+id = "irs.p926.2026"
+title = "Publication 926 (2026), Household Employer's Tax Guide"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-pdf/p926.pdf"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "db57fe2911bc0baec40339cd898a2594e28d86eb033f13052786d12fee23e5e7"
+notes = "Official 2026 Household Employer's Tax Guide ($3,000 cash wage threshold, SS/Medicare/FUTA rules)."
+
+[[source]]
+id = "irs.p15.2026"
+title = "Publication 15 (Circular E) (2026), Employer's Tax Guide"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-pdf/p15.pdf"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "b46c3622439d8521e3a0faca4cd5b5ece3451b526f65f06a5e38d5c9f804c88b"
+notes = "Official 2026 Employer's Tax Guide ($184,500 SS wage base, 6.2% SS, 1.45% Medicare, 0.9% Add'l Medicare, 0.6% FUTA)."
+
+[[source]]
+id = "irs.dft.f5695.2026"
+title = "2026 Form 5695 (Early Release Draft), Carryforward of Residential Energy Credit"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-dft/f5695--dft.pdf"
+revision = "2026 draft"
+retrieved = "2026-11-26"
+sha256 = "f01a8e0555c804f5fd9460ba9e19172549f8c311661ab8d0107bd560f63ea586"
+notes = "Early-release draft TY2026 Form 5695 reflecting P.L. 119-21 §§ 70505-70506 termination of §§ 25C/25D and § 25D(c) carryforward."
+
+[[source]]
+id = "irs.dft.i5695.2026"
+title = "2026 Instructions for Form 5695 (Early Release Draft), Carryforward of Residential Energy Credit"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-dft/i5695--dft.pdf"
+revision = "2026 draft"
+retrieved = "2026-11-26"
+sha256 = "1efab06c78f27ce81c7f3ee0335a91e7a195c2702f35d908609e4cfee0db4bf0"
+notes = "Early-release draft TY2026 Instructions for Form 5695."
+
+[[source]]
+id = "irs.dft.i1040gi.2026"
+title = "2026 Instructions for Form 1040 (Early Release Draft)"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-dft/i1040gi--dft.pdf"
+revision = "2026 draft (Nov 24, 2026)"
+retrieved = "2026-11-26"
+sha256 = "d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f"
+notes = "Early-release draft TY2026 Instructions for Form 1040 including QDCGT, Schedule 2, and Schedule 3."

@@ -1,0 +1,105 @@
+# Minnesota State parameters for tax year 2025 (returns filed in 2026).
+#
+# Every group carries `source`: citations into documents registered in
+# research/sources/mn-2025.toml.
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("5.35" = 5.35%).
+
+[tax_brackets]
+source = "2025 M1 Instructions (mn-dor.m1-inst.2025) p.39, Tax Rate Schedules; Minn. Stat. §290.06 subd. 2c (mn-leg.stat-290-06.2025)"
+note = "Taxable income < $86,800 uses the 2025 Tax Tables (pp.32-38, $100 midpoint intervals with [0,20)->$0 and [20,100)->midpoint $60); >= $86,800 uses the Tax Rate Schedules."
+single = [
+    { over = "0", rate = "5.35" },
+    { over = "32570", rate = "6.80" },
+    { over = "106990", rate = "7.85" },
+    { over = "198630", rate = "9.85" },
+]
+mfj = [
+    { over = "0", rate = "5.35" },
+    { over = "47620", rate = "6.80" },
+    { over = "189180", rate = "7.85" },
+    { over = "330410", rate = "9.85" },
+]
+mfs = [
+    { over = "0", rate = "5.35" },
+    { over = "23810", rate = "6.80" },
+    { over = "94590", rate = "7.85" },
+    { over = "165205", rate = "9.85" },
+]
+hoh = [
+    { over = "0", rate = "5.35" },
+    { over = "40100", rate = "6.80" },
+    { over = "161130", rate = "7.85" },
+    { over = "264050", rate = "9.85" },
+]
+qss = [
+    { over = "0", rate = "5.35" },
+    { over = "47620", rate = "6.80" },
+    { over = "189180", rate = "7.85" },
+    { over = "330410", rate = "9.85" },
+]
+
+[tax_table]
+source = "2025 M1 Instructions (mn-dor.m1-inst.2025) pp.16, 32-39"
+use_table_below = "86800"
+first_nonzero_at = "20"
+first_interval_midpoint = "60"
+interval_width = "100"
+
+[net_investment_income_tax]
+source = "2025 Schedule NIIT (mn-dor.niit.2025) pp.1-3; 2025 M1 Instructions p.17; Minn. Stat. §290.033 (mn-leg.stat-290-033.2025)"
+note = "1% tax on Minnesota net investment income exceeding $1,000,000."
+threshold = "1000000"
+rate = "1"
+
+[standard_deduction]
+source = "2025 M1 Instructions (mn-dor.m1-inst.2025) pp.4, 13-14, Line 4 & Worksheets A/B"
+basic = { single = "14950", mfj = "29900", mfs = "14950", hoh = "22500", qss = "29900" }
+additional_age_or_blind = { single = "2000", mfj = "1550", mfs = "1550", hoh = "2000", qss = "1550" }
+dependent_min = "1250"
+dependent_earned_threshold = "900"
+dependent_earned_add = "350"
+dependent_cap_base = "14950"
+phaseout_start_other = "238950"
+phaseout_start_mfs = "119475"
+phaseout_step1_cap_other = "91350"
+phaseout_step1_cap_mfs = "45675"
+phaseout_step1_agi_other = "330300"
+phaseout_step1_agi_mfs = "165150"
+phaseout_step1_rate = "3"
+phaseout_step2_rate = "10"
+phaseout_max_reduction_rate = "80"
+phaseout_full_cap_agi = "1083150"
+
+[dependent_exemptions]
+source = "2025 M1 Instructions (mn-dor.m1-inst.2025) pp.4, 14, Line 5 Worksheet; Schedule M1DQC"
+amount_per_dependent = "5200"
+phaseout_threshold = { single = "239050", mfj = "358550", mfs = "179275", hoh = "298800", qss = "358550" }
+phaseout_max_excess_other = "122500"
+phaseout_max_excess_mfs = "61250"
+phaseout_step_other = "2500"
+phaseout_step_mfs = "1250"
+phaseout_reduction_per_step_pct = "2"
+
+[social_security_subtraction]
+source = "2025 Schedule M1M Instructions (mn-dor.m1m.2025) pp.3-4, Line 12 & Worksheet for Line 12; Minn. Stat. §290.0132 subd. 26"
+simplified_threshold = { single = "84490", mfj = "108320", mfs = "54160", hoh = "84490", qss = "108320" }
+simplified_step_other = "4000"
+simplified_step_mfs = "2000"
+simplified_reduction_per_step_pct = "10"
+alternative_threshold = { single = "69250", mfj = "88630", mfs = "44315", hoh = "69250", qss = "88630" }
+alternative_max_subtraction = { single = "4560", mfj = "5840", mfs = "2920", hoh = "4560", qss = "5840" }
+alternative_phaseout_rate = "20"
+
+[child_and_working_family_credits]
+source = "2025 Schedule M1CWFC (mn-dor.m1cwfc.2025) pp.1-3"
+investment_income_limit = "11950"
+wfc_earned_cap = "9480"
+wfc_earned_rate = "4"
+older_child_1 = "1000"
+older_child_2 = "2270"
+older_child_3_plus = "2710"
+ctc_per_qualifying_child = "1750"
+phaseout_threshold_mfj = "37910"
+phaseout_threshold_other = "31950"
+phaseout_rate_older_only = "9"
+phaseout_rate_default = "12"

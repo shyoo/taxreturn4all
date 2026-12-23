@@ -1,0 +1,44 @@
+[meta]
+id = "oh-nonresident-reciprocity-mi"
+tax_year = 2026
+jurisdictions = ["us", "oh"]
+provenance = "synthetic"
+source = "oh-tax.it1040-booklet.2025 p.20; oh-tax.itnrc.2025; ORC § 5747.01(A)(33); research/specs/2026/oh/phase2.md"
+notes = "Phase 2 Worked Example 3: Single OH nonresident domiciled in MI with $40,000 OH W-2 ($1,000 OH withheld) and $25,000 MI W-2. Schedule of Adjustments L14 reciprocity deduction = $40,000 -> OAGI $25,000 -> exemption $2,400 -> OTI $22,600 <= $26,050 -> total tax $0; refund $1,000."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1989-08-12"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"oh.residency" = "nonresident"
+"oh.nr.domicile_state" = "MI"
+"oh.estimated_payments" = "0.00"
+"oh.other_state_credit_claimed" = false
+"oh.local_tax_applicable" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "40000.00", "15" = "OH", "16" = "40000.00", "17" = "1000.00" }
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "25000.00", "15" = "MI", "16" = "25000.00", "17" = "1062.00" }
+
+[expected]
+"us.f1040.l11b" = "65000"
+"oh.schadj.l14" = "40000"
+"oh.schadj.l47" = "40000"
+"oh.it1040.l2b" = "40000"
+"oh.it1040.l3" = "25000"
+"oh.it1040.l4" = "2400"
+"oh.it1040.l7" = "22600"
+"oh.it1040.l8c" = "0"
+"oh.itnrc.l1" = "0"
+"oh.it1040.l14" = "1000"
+"oh.summary.agi" = "25000"
+"oh.summary.total_tax" = "0"
+"oh.summary.refund_or_owed" = "1000"

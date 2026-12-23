@@ -1,0 +1,39 @@
+[meta]
+id = "ny-2026-single-w2"
+tax_year = 2026
+jurisdictions = ["us", "ny"]
+provenance = "synthetic"
+source = "nys.it2105i.2026 pp.2-10; nys.nys50-nys.2026 p.3 (Chapter 59 Laws of 2025)"
+notes = "Single $62,000 NY W-2 outside NYC/Yonkers: FAGI = NY AGI $62,000, NY std ded $8,000 -> TI $54,000 -> 2026 Chapter 59 reduced rate schedule ($586 + 5.40% * ($54,000 - $13,900)) = $2,751 tax; $3,000 withholding -> $249 refund."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1990-06-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ny.residency" = "full_year_resident"
+"ny.deduction_choice" = "standard"
+"ny.sales_use_tax" = "0"
+"ny.nyc.full_year_resident" = false
+"ny.yonkers.full_year_resident" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "62000.00", "2" = "6000.00", "15" = "NY", "16" = "62000.00", "17" = "3000.00" }
+
+[expected]
+"us.f1040.l11b" = "62000"
+"us.f1040.l12e" = "16100"
+"ny.it201.l19" = "62000"
+"ny.it201.l33" = "62000"
+"ny.it201.l34" = "8000"
+"ny.it201.l38" = "54000"
+"ny.it201.l39" = "2751"
+"ny.it201.l46" = "2751"
+"ny.it201.l61" = "2751"
+"ny.it201.l72" = "3000"
+"ny.summary.agi" = "62000"
+"ny.summary.total_tax" = "2751"
+"ny.summary.refund_or_owed" = "249"

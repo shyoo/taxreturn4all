@@ -1,0 +1,998 @@
+form = "f540nr"
+jurisdiction = "ca"
+year = 2025
+source = "ftb.f540nr.2025"
+pdf = "research/cache/ftb.f540nr.2025.pdf"
+sequence = "0"
+complete = false
+
+# --- Side 1 (Page 1): Identity, Filing Status, Exemptions ------------------------------------
+
+[[fields]]
+id = "id.taxpayer.name.first"
+field = "540NR_form_1003"
+kind = "text"
+page = 1
+rect = [36.4, 666.0, 176.4, 683.5]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.middle"
+field = "540NR_form_1004"
+kind = "text"
+page = 1
+rect = [180.6, 666.5, 198.1, 684.0]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.last"
+field = "540NR_form_1005"
+kind = "text"
+page = 1
+rect = [203.0, 666.25, 380.5, 683.75]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.suffix"
+field = "540NR_form_1006"
+kind = "text"
+page = 1
+rect = [385.25, 666.25, 427.75, 683.75]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "540NR_form_1007"
+kind = "ssn"
+page = 1
+rect = [432.25, 666.25, 539.75, 683.75]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.first"
+field = "540NR_form_1008"
+kind = "text"
+page = 1
+rect = [36.25, 636.25, 176.25, 653.75]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.middle"
+field = "540NR_form_1009"
+kind = "text"
+page = 1
+rect = [180.25, 636.25, 197.75, 653.75]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.last"
+field = "540NR_form_1010"
+kind = "text"
+page = 1
+rect = [203.0, 636.25, 380.5, 653.75]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.suffix"
+field = "540NR_form_1011"
+kind = "text"
+page = 1
+rect = [385.25, 636.25, 427.75, 653.75]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn"
+field = "540NR_form_1012"
+kind = "ssn"
+page = 1
+rect = [432.25, 636.25, 539.75, 653.75]
+pii = true
+
+[[fields]]
+id = "id.address.street"
+field = "540NR_form_1015"
+kind = "text"
+page = 1
+rect = [36.25, 576.25, 383.75, 593.75]
+pii = true
+
+[[fields]]
+id = "id.address.apartment"
+field = "540NR_form_1016"
+kind = "text"
+page = 1
+rect = [388.25, 576.25, 460.75, 593.75]
+pii = true
+
+[[fields]]
+id = "id.address.mailbox"
+field = "540NR_form_1017"
+kind = "text"
+page = 1
+rect = [466.25, 576.25, 539.25, 593.75]
+pii = true
+
+[[fields]]
+id = "id.address.city"
+field = "540NR_form_1018"
+kind = "text"
+page = 1
+rect = [36.25, 546.25, 396.75, 563.75]
+pii = true
+
+[[fields]]
+id = "id.address.state"
+field = "540NR_form_1019"
+kind = "text"
+page = 1
+rect = [401.25, 546.25, 425.87, 563.75]
+pii = true
+
+[[fields]]
+id = "id.address.zip"
+field = "540NR_form_1020"
+kind = "text"
+page = 1
+rect = [430.25, 546.25, 539.75, 563.75]
+pii = true
+
+[[fields]]
+id = "id.address.country"
+field = "540NR_form_1021"
+kind = "text"
+page = 1
+rect = [36.25, 516.25, 248.75, 533.75]
+pii = true
+
+[[fields]]
+id = "id.address.province"
+field = "540NR_form_1022"
+kind = "text"
+page = 1
+rect = [254.25, 516.25, 456.75, 533.75]
+pii = true
+
+[[fields]]
+id = "id.address.postal"
+field = "540NR_form_1023"
+kind = "text"
+page = 1
+rect = [462.25, 516.25, 576.33, 533.75]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.dob"
+field = "540NR_form_1024"
+kind = "date"
+page = 1
+rect = [74.25, 477.45, 170.75, 494.95]
+pii = true
+
+[[fields]]
+id = "id.spouse.dob"
+field = "540NR_form_1025"
+kind = "date"
+page = 1
+rect = [316.25, 477.45, 412.75, 494.95]
+pii = true
+
+[[fields]]
+id = "ca.f540nr.l1.single"
+field = "540NR_form_1029 RB"
+kind = "checkbox"
+page = 1
+rect = [74.76, 393.765, 91.26, 410.265]
+pii = false
+on_value = "Line 1 . Single."
+
+[[fields]]
+id = "ca.f540nr.l2.joint"
+field = "540NR_form_1029 RB"
+kind = "checkbox"
+page = 1
+rect = [74.76, 370.38, 91.26, 386.88]
+pii = false
+on_value = "Line 2 . Married or R D P filing jointly (even if only one spouse or R D P had income). See instructions."
+
+[[fields]]
+id = "ca.f540nr.l3.separate"
+field = "540NR_form_1029 RB"
+kind = "checkbox"
+page = 1
+rect = [74.76, 324.3, 91.26, 340.8]
+pii = false
+on_value = "Line 3 . Married or R D P filing separately."
+
+[[fields]]
+id = "ca.f540nr.l4.hoh"
+field = "540NR_form_1029 RB"
+kind = "checkbox"
+page = 1
+rect = [247.75, 393.72, 264.25, 410.22]
+pii = false
+on_value = "Line 4 . Head of household (with qualifying person). See instructions."
+
+[[fields]]
+id = "ca.f540nr.l5.survivor"
+field = "540NR_form_1029 RB"
+kind = "checkbox"
+page = 1
+rect = [247.75, 370.38, 264.25, 386.88]
+pii = false
+on_value = "Line 5 . Qualifying surviving spouse or R D P."
+
+[[fields]]
+id = "ca.f540nr.l6"
+field = "540NR_form_1033 CB"
+kind = "checkbox"
+page = 1
+rect = [464.92, 294.96, 478.8, 311.88]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "ca.f540nr.l7.count"
+field = "540NR_form_1034"
+kind = "text"
+page = 1
+rect = [378.54, 249.381, 392.52, 264.48]
+pii = false
+
+[[fields]]
+id = "ca.f540nr.l7"
+field = "540NR_form_1035"
+kind = "money-dollars"
+page = 1
+rect = [457.68, 247.5, 573.0, 264.48]
+pii = false
+
+[[fields]]
+id = "ca.f540nr.l8.count"
+field = "540NR_form_1036"
+kind = "text"
+page = 1
+rect = [378.54, 223.51, 392.52, 240.49]
+pii = false
+
+[[fields]]
+id = "ca.f540nr.l8"
+field = "540NR_form_1037"
+kind = "money-dollars"
+page = 1
+rect = [457.68, 223.51, 573.0, 240.49]
+pii = false
+
+[[fields]]
+id = "ca.f540nr.l9.count"
+field = "540NR_form_1038"
+kind = "text"
+page = 1
+rect = [378.54, 199.51, 392.52, 216.49]
+pii = false
+
+[[fields]]
+id = "ca.f540nr.l9"
+field = "540NR_form_1039"
+kind = "money-dollars"
+page = 1
+rect = [457.68, 199.51, 573.0, 216.49]
+pii = false
+
+[[fields]]
+id = "id.dependent.0.name.first"
+field = "540NR_form_1040"
+kind = "text"
+page = 1
+rect = [133.0, 162.72, 263.52, 179.797]
+pii = true
+
+[[fields]]
+id = "id.dependent.0.name.last"
+field = "540NR_form_1041"
+kind = "text"
+page = 1
+rect = [133.0, 138.48, 264.0, 155.5]
+pii = true
+
+[[fields]]
+id = "id.dependent.0.ssn"
+field = "540NR_form_1042"
+kind = "ssn"
+page = 1
+rect = [133.0, 115.08, 263.52, 131.46]
+pii = true
+
+[[fields]]
+id = "id.dependent.0.relationship"
+field = "540NR_form_1043"
+kind = "text"
+page = 1
+rect = [133.0, 91.0, 263.52, 107.52]
+pii = true
+
+[[fields]]
+id = "id.dependent.1.name.first"
+field = "540NR_form_1044"
+kind = "text"
+page = 1
+rect = [284.28, 162.72, 415.26, 179.797]
+pii = true
+
+[[fields]]
+id = "id.dependent.1.name.last"
+field = "540NR_form_1045"
+kind = "text"
+page = 1
+rect = [284.28, 138.58, 415.32, 155.5]
+pii = true
+
+[[fields]]
+id = "id.dependent.1.ssn"
+field = "540NR_form_1046"
+kind = "ssn"
+page = 1
+rect = [284.28, 115.08, 415.2, 131.5]
+pii = true
+
+[[fields]]
+id = "id.dependent.1.relationship"
+field = "540NR_form_1047"
+kind = "text"
+page = 1
+rect = [284.28, 91.0, 415.25, 107.5]
+pii = true
+
+[[fields]]
+id = "id.dependent.2.name.first"
+field = "540NR_form_1048"
+kind = "text"
+page = 1
+rect = [435.3, 162.72, 566.25, 179.797]
+pii = true
+
+[[fields]]
+id = "id.dependent.2.name.last"
+field = "540NR_form_1049"
+kind = "text"
+page = 1
+rect = [435.3, 138.58, 566.28, 155.5]
+pii = true
+
+[[fields]]
+id = "id.dependent.2.ssn"
+field = "540NR_form_1050"
+kind = "ssn"
+page = 1
+rect = [435.3, 115.08, 566.28, 131.5]
+pii = true
+
+[[fields]]
+id = "id.dependent.2.relationship"
+field = "540NR_form_1051"
+kind = "text"
+page = 1
+rect = [435.3, 91.0, 566.25, 107.46]
+pii = true
+
+[[fields]]
+id = "ca.f540nr.l10.count"
+field = "540NR_form_1052"
+kind = "text"
+page = 1
+rect = [355.74, 67.0, 378.78, 84.0]
+pii = false
+
+[[fields]]
+id = "ca.f540nr.l10"
+field = "540NR_form_1053"
+kind = "money-dollars"
+page = 1
+rect = [457.0, 67.02, 573.0, 84.0]
+pii = false
+
+# --- Side 2 (Page 2): Total Taxable Income, CA Taxable Income, Special Credits ---------------
+
+[[fields]]
+id = "id.taxpayer.name.page2"
+field = "540NR_form_2001"
+kind = "text"
+page = 2
+rect = [89.5, 729.25, 220.44, 746.25]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page2"
+field = "540NR_form_2002"
+kind = "ssn"
+page = 2
+rect = [305.52, 729.42, 378.5, 746.25]
+pii = true
+
+[[fields]]
+id = "ca.f540nr.l11"
+field = "540NR_form_2003"
+kind = "money-dollars"
+page = 2
+rect = [457.0, 705.5, 573.0, 722.5]
+pii = false
+
+[[fields]]
+id = "ca.f540nr.l12"
+field = "540NR_form_2004"
+kind = "money-dollars"
+page = 2
+rect = [276.925, 669.6, 393.0, 686.5]
+pii = false
+
+[[fields]]
+id = "ca.f540nr.l13"
+field = "540NR_form_2005"
+kind = "money-dollars"
+page = 2
+rect = [435.0, 645.48, 550.98, 662.5]
+pii = false
+
+[[fields]]
+id = "ca.f540nr.l14"
+field = "540NR_form_2006"
+kind = "money-dollars"
+page = 2
+rect = [435.0, 621.48, 550.98, 638.5]
+pii = false
+
+[[fields]]
+id = "ca.f540nr.l15"
+field = "540NR_form_2007"
+kind = "money-dollars"
+page = 2
+rect = [435.0, 597.08, 550.98, 614.1]
+pii = false
+
+[[fields]]
+id = "ca.f540nr.l16"
+field = "540NR_form_2008"
+kind = "money-dollars"
+page = 2
+rect = [435.0, 573.48, 550.98, 590.5]
+pii = false
+
+[[fields]]
+id = "ca.f540nr.l17"
+field = "540NR_form_2009"
+kind = "money-dollars"
+page = 2
+rect = [435.0, 549.5, 550.98, 566.52]
+pii = false
+
+[[fields]]
+id = "ca.f540nr.l18"
+field = "540NR_form_2010"
+kind = "money-dollars"
+page = 2
+rect = [435.0, 525.32, 550.98, 542.34]
+pii = false
+
+[[fields]]
+id = "ca.f540nr.l19"
+field = "540NR_form_2011"
+kind = "money-dollars"
+page = 2
+rect = [435.0, 501.62, 550.98, 518.64]
+pii = false
+
+[[fields]]
+id = "ca.f540nr.l31.tax_table"
+field = "540NR_form_2012 CB"
+kind = "checkbox"
+page = 2
+rect = [184.08, 477.5, 198.06, 494.5]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "ca.f540nr.l31.tax_rate_schedule"
+field = "540NR_form_2013 CB"
+kind = "checkbox"
+page = 2
+rect = [270.06, 477.5, 284.04, 494.5]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "ca.f540nr.l31.ftb3800"
+field = "540NR_form_2014 CB"
+kind = "checkbox"
+page = 2
+rect = [184.08, 451.5, 198.06, 468.5]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "ca.f540nr.l31.ftb3803"
+field = "540NR_form_2015 CB"
+kind = "checkbox"
+page = 2
+rect = [270.06, 451.5, 284.04, 468.5]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "ca.f540nr.l31"
+field = "540NR_form_2016"
+kind = "money-dollars"
+page = 2
+rect = [435.0, 453.64, 550.98, 470.64]
+pii = false
+
+[[fields]]
+id = "ca.f540nr.l32"
+field = "540NR_form_2017"
+kind = "money-dollars"
+page = 2
+rect = [277.14, 429.5, 393.12, 446.5]
+pii = false
+
+[[fields]]
+id = "ca.f540nr.l35"
+field = "540NR_form_2018"
+kind = "money-dollars"
+page = 2
+rect = [435.0, 405.5, 550.98, 422.5]
+pii = false
+
+[[fields]]
+id = "ca.f540nr.l36.int"
+field = "540NR_form_2019"
+kind = "text"
+page = 2
+rect = [341.64, 381.5, 353.65, 398.5]
+pii = false
+
+[[fields]]
+id = "ca.f540nr.l36.dec"
+field = "540NR_form_2020"
+kind = "text"
+page = 2
+rect = [356.145, 381.5, 393.12, 398.5]
+pii = false
+
+[[fields]]
+id = "ca.f540nr.l37"
+field = "540NR_form_2021"
+kind = "money-dollars"
+page = 2
+rect = [435.0, 357.5, 550.98, 374.5]
+pii = false
+
+[[fields]]
+id = "ca.f540nr.l38.int"
+field = "540NR_form_2022"
+kind = "text"
+page = 2
+rect = [341.64, 321.5, 353.65, 338.5]
+pii = false
+
+[[fields]]
+id = "ca.f540nr.l38.dec"
+field = "540NR_form_2023"
+kind = "text"
+page = 2
+rect = [356.145, 321.5, 393.12, 338.5]
+pii = false
+
+[[fields]]
+id = "ca.f540nr.l39"
+field = "540NR_form_2024"
+kind = "money-dollars"
+page = 2
+rect = [435.0, 297.5, 550.98, 314.5]
+pii = false
+
+[[fields]]
+id = "ca.f540nr.l40"
+field = "540NR_form_2025"
+kind = "money-dollars"
+page = 2
+rect = [435.0, 273.5, 550.98, 290.5]
+pii = false
+
+[[fields]]
+id = "ca.f540nr.l41.sch_g1"
+field = "540NR_form_2026 CB"
+kind = "checkbox"
+page = 2
+rect = [248.1, 249.5, 262.06, 266.5]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "ca.f540nr.l41.ftb5870a"
+field = "540NR_form_2027 CB"
+kind = "checkbox"
+page = 2
+rect = [335.04, 249.5, 349.0, 266.5]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "ca.f540nr.l41"
+field = "540NR_form_2028"
+kind = "money-dollars"
+page = 2
+rect = [435.0, 249.46, 550.98, 266.46]
+pii = false
+
+[[fields]]
+id = "ca.f540nr.l42"
+field = "540NR_form_2029"
+kind = "money-dollars"
+page = 2
+rect = [435.0, 224.5, 550.98, 241.5]
+pii = false
+
+[[fields]]
+id = "ca.f540nr.l50"
+field = "540NR_form_2030"
+kind = "money-dollars"
+page = 2
+rect = [435.0, 188.5, 550.98, 205.5]
+pii = false
+
+[[fields]]
+id = "ca.f540nr.l51"
+field = "540NR_form_2031"
+kind = "money-dollars"
+page = 2
+rect = [277.0, 165.5, 393.0, 182.5]
+pii = false
+
+[[fields]]
+id = "ca.f540nr.l52"
+field = "540NR_form_2032"
+kind = "money-dollars"
+page = 2
+rect = [277.0, 141.5, 393.0, 158.5]
+pii = false
+
+[[fields]]
+id = "ca.f540nr.l53"
+field = "540NR_form_2033"
+kind = "money-dollars"
+page = 2
+rect = [277.0, 117.5, 393.0, 134.5]
+pii = false
+
+[[fields]]
+id = "ca.f540nr.l54.int"
+field = "540NR_form_2034"
+kind = "text"
+page = 2
+rect = [341.64, 92.5, 353.65, 109.5]
+pii = false
+
+[[fields]]
+id = "ca.f540nr.l54.dec"
+field = "540NR_form_2035"
+kind = "text"
+page = 2
+rect = [356.145, 92.5, 393.12, 109.5]
+pii = false
+
+[[fields]]
+id = "ca.f540nr.l55"
+field = "540NR_form_2036"
+kind = "money-dollars"
+page = 2
+rect = [435.0, 69.5, 550.98, 86.5]
+pii = false
+
+# --- Side 3 (Page 3): Credits, Other Taxes, Payments, Overpaid Tax ---------------------------
+
+[[fields]]
+id = "id.taxpayer.name.page3"
+field = "540NR_form_2001"
+kind = "text"
+page = 3
+rect = [89.4, 729.5, 220.8, 746.5]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page3"
+field = "540NR_form_2002"
+kind = "ssn"
+page = 3
+rect = [305.4, 729.5, 378.6, 746.5]
+pii = true
+
+[[fields]]
+id = "ca.f540nr.l58"
+field = "540NR_form_3003"
+kind = "money-dollars"
+page = 3
+rect = [436.68, 705.52, 549.72, 722.52]
+pii = false
+
+[[fields]]
+id = "ca.f540nr.l59"
+field = "540NR_form_3006"
+kind = "money-dollars"
+page = 3
+rect = [436.68, 681.5, 549.72, 698.5]
+pii = false
+
+[[fields]]
+id = "ca.f540nr.l60"
+field = "540NR_form_3007"
+kind = "money-dollars"
+page = 3
+rect = [436.68, 657.64, 549.72, 674.64]
+pii = false
+
+[[fields]]
+id = "ca.f540nr.l61"
+field = "540NR_form_3008"
+kind = "money-dollars"
+page = 3
+rect = [436.68, 633.58, 549.72, 650.58]
+pii = false
+
+[[fields]]
+id = "ca.f540nr.l62"
+field = "540NR_form_3009"
+kind = "money-dollars"
+page = 3
+rect = [436.68, 609.64, 549.72, 626.64]
+pii = false
+
+[[fields]]
+id = "ca.f540nr.l63"
+field = "540NR_form_3010"
+kind = "money-dollars"
+page = 3
+rect = [436.68, 585.64, 549.72, 602.64]
+pii = false
+
+[[fields]]
+id = "ca.f540nr.l71"
+field = "540NR_form_3011"
+kind = "money-dollars"
+page = 3
+rect = [436.68, 549.64, 549.72, 566.64]
+pii = false
+
+[[fields]]
+id = "ca.f540nr.l72"
+field = "540NR_form_3012"
+kind = "money-dollars"
+page = 3
+rect = [436.68, 525.64, 549.72, 542.64]
+pii = false
+
+[[fields]]
+id = "ca.f540nr.l73"
+field = "540NR_form_3013"
+kind = "money-dollars"
+page = 3
+rect = [436.68, 501.64, 549.72, 518.64]
+pii = false
+
+[[fields]]
+id = "ca.f540nr.l74"
+field = "540NR_form_3014"
+kind = "money-dollars"
+page = 3
+rect = [436.68, 477.64, 549.72, 494.64]
+pii = false
+
+[[fields]]
+id = "ca.f540nr.l81"
+field = "540NR_form_3015"
+kind = "money-dollars"
+page = 3
+rect = [436.68, 441.0, 549.72, 458.0]
+pii = false
+
+[[fields]]
+id = "ca.f540nr.l82"
+field = "540NR_form_3016"
+kind = "money-dollars"
+page = 3
+rect = [436.68, 417.0, 549.72, 434.0]
+pii = false
+
+[[fields]]
+id = "ca.f540nr.l83"
+field = "540NR_form_3017"
+kind = "money-dollars"
+page = 3
+rect = [436.68, 393.0, 549.72, 410.0]
+pii = false
+
+[[fields]]
+id = "ca.f540nr.l84"
+field = "540NR_form_3018"
+kind = "money-dollars"
+page = 3
+rect = [436.68, 369.0, 549.72, 386.0]
+pii = false
+
+[[fields]]
+id = "ca.f540nr.l85"
+field = "540NR_form_3019"
+kind = "money-dollars"
+page = 3
+rect = [436.68, 345.0, 549.72, 362.0]
+pii = false
+
+[[fields]]
+id = "ca.f540nr.l86"
+field = "540NR_form_3020"
+kind = "money-dollars"
+page = 3
+rect = [436.68, 320.96, 549.72, 337.96]
+pii = false
+
+[[fields]]
+id = "ca.f540nr.l87"
+field = "540NR_form_3021"
+kind = "money-dollars"
+page = 3
+rect = [436.68, 296.96, 549.72, 313.96]
+pii = false
+
+[[fields]]
+id = "ca.f540nr.l88"
+field = "540NR_form_3022"
+kind = "money-dollars"
+page = 3
+rect = [436.68, 273.0, 549.72, 290.0]
+pii = false
+
+[[fields]]
+id = "ca.f540nr.l97.full_year_health"
+field = "540NR_form_3023 CB"
+kind = "checkbox"
+page = 3
+rect = [420.276, 237.352, 436.884, 254.352]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "ca.f540nr.l97"
+field = "540NR_form_3024"
+kind = "money-dollars"
+page = 3
+rect = [372.3, 213.04, 484.8, 230.04]
+pii = false
+
+[[fields]]
+id = "ca.f540nr.l98"
+field = "540NR_form_3025"
+kind = "money-dollars"
+page = 3
+rect = [436.68, 176.86, 549.72, 193.86]
+pii = false
+
+[[fields]]
+id = "ca.f540nr.l99"
+field = "540NR_form_3026"
+kind = "money-dollars"
+page = 3
+rect = [436.68, 152.98, 549.72, 169.98]
+pii = false
+
+[[fields]]
+id = "ca.f540nr.l101"
+field = "540NR_form_3027"
+kind = "money-dollars"
+page = 3
+rect = [436.68, 128.96, 549.72, 145.96]
+pii = false
+
+[[fields]]
+id = "ca.f540nr.l102"
+field = "540NR_form_3028"
+kind = "money-dollars"
+page = 3
+rect = [436.68, 104.96, 549.72, 121.96]
+pii = false
+
+[[fields]]
+id = "ca.f540nr.l103"
+field = "540NR_form_3029"
+kind = "money-dollars"
+page = 3
+rect = [436.38, 82.12, 549.42, 99.12]
+pii = false
+
+# --- Side 4 (Page 4): Tax Due & Voluntary Contributions --------------------------------------
+
+[[fields]]
+id = "id.taxpayer.name.page4"
+field = "540NR_form_2001"
+kind = "text"
+page = 4
+rect = [89.52, 729.25, 220.5, 746.25]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page4"
+field = "540NR_form_2002"
+kind = "ssn"
+page = 4
+rect = [305.5, 729.25, 378.5, 746.25]
+pii = true
+
+[[fields]]
+id = "ca.f540nr.l104"
+field = "540NR_form_4003"
+kind = "money-dollars"
+page = 4
+rect = [436.68, 705.22, 549.75, 722.22]
+pii = false
+
+[[fields]]
+id = "ca.f540nr.l120"
+field = "540NR_form_4022"
+kind = "money-dollars"
+page = 4
+rect = [436.88, 213.42, 549.95, 230.42]
+pii = false
+
+# --- Side 5 (Page 5): Amount You Owe, Refund & Direct Deposit --------------------------------
+
+[[fields]]
+id = "id.taxpayer.name.page5"
+field = "540NR_form_2001"
+kind = "text"
+page = 5
+rect = [89.5, 729.25, 220.56, 746.25]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page5"
+field = "540NR_form_2002"
+kind = "ssn"
+page = 5
+rect = [305.5, 729.36, 378.54, 746.25]
+pii = true
+
+[[fields]]
+id = "ca.f540nr.l121"
+field = "540NR_form_5001"
+kind = "money-dollars"
+page = 5
+rect = [435.0, 693.099, 550.92, 710.099]
+pii = false
+
+[[fields]]
+id = "ca.f540nr.l122"
+field = "540NR_form_5002"
+kind = "money-dollars"
+page = 5
+rect = [435.0, 657.354, 550.92, 674.354]
+pii = false
+
+[[fields]]
+id = "ca.f540nr.l123"
+field = "540NR_form_5005"
+kind = "money-dollars"
+page = 5
+rect = [435.0, 620.854, 550.92, 637.854]
+pii = false
+
+[[fields]]
+id = "ca.f540nr.l124"
+field = "540NR_form_5006"
+kind = "money-dollars"
+page = 5
+rect = [435.0, 596.354, 550.92, 613.354]
+pii = false
+
+[[fields]]
+id = "ca.f540nr.l125"
+field = "540NR_form_5007"
+kind = "money-dollars"
+page = 5
+rect = [435.0, 560.5, 550.92, 577.5]
+pii = false

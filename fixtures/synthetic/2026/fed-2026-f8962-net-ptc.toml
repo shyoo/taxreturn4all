@@ -1,0 +1,38 @@
+[meta]
+id = "fed-2026-f8962-net-ptc"
+tax_year = 2026
+jurisdictions = ["us"]
+provenance = "synthetic"
+source = "research/specs/2026/us/f8962.md Section 5 Example 1; irs.rp-25-25.2025 § 3.01; irs.dft.i8962.2026"
+notes = "Single taxpayer in contiguous US at 250% FPL ($39,125 / $15,650) with Form 1095-A Line 33 annual totals ($6,600 / $7,200 / $3,000) receives $898 net PTC on Line 26 -> Schedule 3 Line 9 -> Form 1040 Line 31."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1990-05-10"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.1095a.0.annual.a" = "6600.00"
+"us.1095a.0.annual.b" = "7200.00"
+"us.1095a.0.annual.c" = "3000.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "39125.00" }
+
+[expected]
+"us.f8962.l1" = "1"
+"us.f8962.l3" = "39125"
+"us.f8962.l4" = "15650"
+"us.f8962.l5" = "250"
+"us.f8962.l6" = "false"
+"us.f8962.l8a" = "3302"
+"us.f8962.l8b" = "275"
+"us.f8962.l11e" = "3898"
+"us.f8962.l24" = "3898"
+"us.f8962.l25" = "3000"
+"us.f8962.l26" = "898"
+"us.f8962.l27" = "0"
+"us.sch3.l9" = "898"
+"us.f1040.l31" = "898"

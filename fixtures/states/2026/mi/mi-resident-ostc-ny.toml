@@ -1,0 +1,49 @@
+[meta]
+id = "mi-resident-ostc-ny"
+tax_year = 2026
+jurisdictions = ["us", "mi"]
+provenance = "synthetic"
+source = "mi-treasury.mi1040-book.2025 pp.10-11; mi-treasury.f446.2026; research/specs/2026/mi/phase2.md"
+notes = "Phase 2 Worked Example 4 (adapted Booklet p.11 example w/ TY2026 $5,900 exemption): Single full-year MI resident with $40,000 MI W-2 ($1,700 MI withheld), $10,000 NY W-2 ($700 NY tax paid), and $3,000 interest (FAGI $53,000). Taxable $47,100 -> tax $2,002; OSTC ratio 19% -> limit $380 -> net MI tax $1,622; refund +$78."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1986-03-11"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"mi.residency" = "full_year_resident"
+"mi.other_state_credit_claimed" = true
+"mi.ostc.other_state" = "NY"
+"mi.ostc.qualifying_income" = "10000.00"
+"mi.ostc.tax_paid" = "700.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "40000.00", "15" = "MI", "16" = "40000.00", "17" = "1700.00" }
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "10000.00", "15" = "NY", "16" = "10000.00", "17" = "700.00" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "3000.00" }
+
+[expected]
+"us.f1040.l11b" = "53000"
+"mi.mi1040.l9f" = "5900"
+"mi.mi1040.l14" = "53000"
+"mi.mi1040.l15" = "5900"
+"mi.mi1040.l16" = "47100"
+"mi.mi1040.l17" = "2002"
+"mi.mi1040.l18a" = "700"
+"mi.mi1040.l18b" = "380"
+"mi.mi1040.l21" = "1622"
+"mi.mi1040.l31" = "1700"
+"mi.summary.agi" = "53000"
+"mi.summary.total_tax" = "1622"
+"mi.summary.refund_or_owed" = "78"

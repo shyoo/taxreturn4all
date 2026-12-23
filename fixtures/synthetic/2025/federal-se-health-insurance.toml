@@ -1,0 +1,36 @@
+[meta]
+id = "federal-se-health-insurance"
+tax_year = 2025
+jurisdictions = ["us"]
+provenance = "synthetic"
+source = "IRS Form 1040, Schedule C, Schedule SE, Form 7206, Form 8995 instructions (2025)"
+notes = "Schedule C gross receipts $60,000. Schedule SE: $60,000 * 0.9235 = $55,410 net earnings. SS tax $6,871 + Medicare tax $1,607 = $8,478 SE tax (Sch 2 line 4); 50% deduction $4,239 (Sch 1 line 15). Form 7206: health premiums $5,000 + LTC premiums $1,200 capped at $900 for age 45 = $5,900 total premiums. Profit limitation $60,000 - $4,239 = $55,761; deduction is $5,900 (Sch 1 line 17). AGI = $60,000 - $4,239 - $5,900 = $49,861. Standard deduction $15,750. Form 8995: QBI = $49,861; 20% = $9,972; limited by 20% of taxable income before QBI ($34,111 * 20% = $6,822), deduction = $6,822. Taxable income = $34,111 - $6,822 = $27,289. Regular tax = $3,035. Total tax = $3,035 + $8,478 = $11,513."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1980-05-20"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.schc.0.gross_receipts" = "60000.00"
+"us.schc.0.sehi.premiums" = "5000.00"
+"us.schc.0.sehi.ltc.0.premium" = "1200.00"
+"us.schc.0.sehi.ltc.0.age" = 45
+
+[expected]
+"us.schc.0.l31" = "60000"
+"us.schse.taxpayer.l12" = "8478"
+"us.sch2.l4" = "8478"
+"us.sch1.l15" = "4239"
+"us.f7206.0.l1" = "5000"
+"us.f7206.0.l2" = "900"
+"us.f7206.0.l3" = "5900"
+"us.f7206.0.l14" = "5900"
+"us.sch1.l17" = "5900"
+"us.f1040.l11a" = "49861"
+"us.f1040.l12e" = "15750"
+"us.f8995.l15" = "6822"
+"us.f1040.l13a" = "6822"
+"us.f1040.l15" = "27289"
+"us.f1040.l16" = "3035"
+"us.f1040.l24" = "11513"

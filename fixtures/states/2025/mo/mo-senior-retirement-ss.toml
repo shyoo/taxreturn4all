@@ -1,0 +1,60 @@
+[meta]
+id = "mo-senior-retirement-ss"
+tax_year = 2025
+jurisdictions = ["us", "mo"]
+provenance = "synthetic"
+source = "modor.f1040.2025; modor.moa.2025 p.3 Part 3; modor.i1040.2025 pp.7-8, 17, 29; RSMo § 143.124"
+notes = "Single senior (age 67, DOB 1958-03-10) with $20,000 public pension ($300 MO wh), $7,000 private pension, $1,000 bank interest, and $16,000 Social Security (federally taxable $6,200 -> FAGI $34,200; federal tax $1,048). MO-A Part 3: Sec C SS = $6,200 (100% exempt, age 62+); Sec A public pension = min($20,000, $47,633) - $6,200 = $13,800; Sec B private pension = min($7,000, $6,000) - max(0, ($34,200 - $6,200) - $25,000) = $6,000 - $3,000 = $3,000 -> total Line 8 exemption $23,000. Federal tax deduction = round($1,048 * 25%) = $262; standard deduction = $17,750 ($15,750 + $2,000) -> total deductions $41,012 -> MO taxable income $0 -> $300 refund."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1958-03-10"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"mo.residency" = "full_year_resident"
+"mo.other_state_credit_claimed" = false
+"mo.local_tax_applicable" = false
+"mo.moa.p3.public_pension.taxpayer" = "20000.00"
+"mo.moa.p3.private_pension.taxpayer" = "7000.00"
+"mo.estimated_payments" = "0.00"
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "20000.00", "2a" = "20000.00", "7" = "7", "7.ira_sep_simple" = "false", "15" = "MO", "14" = "300.00" }
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "7000.00", "2a" = "7000.00", "7" = "7", "7.ira_sep_simple" = "false" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "1000.00" }
+
+[[documents]]
+kind = "ssa-1099"
+owner = "taxpayer"
+boxes = { "5" = "16000.00", "6" = "0.00" }
+
+[expected]
+"us.f1040.l6b" = "6200"
+"us.f1040.l11a" = "34200"
+"us.f1040.l22" = "1048"
+"mo.f1040.l6" = "34200"
+"mo.moa.p3.c.l4" = "6200"
+"mo.moa.p3.a.l5" = "13800"
+"mo.moa.p3.b.l9" = "3000"
+"mo.moa.p3.d" = "23000"
+"mo.f1040.l8" = "23000"
+"mo.f1040.l13" = "262"
+"mo.f1040.l14" = "17750"
+"mo.f1040.l25" = "41012"
+"mo.f1040.l26" = "0"
+"mo.f1040.l29y" = "0"
+"mo.f1040.l36" = "0"
+"mo.f1040.l37" = "300"
+"mo.f1040.l49" = "300"
+"mo.f1040.l53" = "300"

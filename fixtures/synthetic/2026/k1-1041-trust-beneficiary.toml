@@ -1,0 +1,42 @@
+[meta]
+id = "fed-2026-k1-1041-trust-beneficiary"
+tax_year = 2026
+jurisdictions = ["us"]
+provenance = "synthetic"
+source = "research/specs/2026/us/schedule-k1.md Example 3; irs.dft.i1041sk1.2026 pp. 2-4"
+notes = "Single Form 1041 trust beneficiary receiving taxable interest, ordinary & qualified dividends, Box 5 royalties/portfolio income, Box 6 passive business income, and $1,500 REIT dividends capped at $0 QBI due to taxable income < net capital gain/qualified dividends."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1990-02-18"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.k1.0.entity_type" = "1041"
+"us.k1.0.entity_name" = "Cedar Family Trust"
+"us.k1.0.materially_participated" = false
+"us.k1.0.interest" = "2500.00"
+"us.k1.0.ordinary_dividends" = "4000.00"
+"us.k1.0.qualified_dividends" = "3000.00"
+"us.k1.0.royalties" = "5000.00"
+"us.k1.0.ordinary_income" = "6000.00"
+"us.k1.0.reit_dividends" = "1500.00"
+
+[expected]
+"us.schb.l4" = "2500"
+"us.schb.l6" = "4000"
+"us.f1040.l2b" = "2500"
+"us.f1040.l3b" = "4000"
+"us.f1040.l3a" = "3000"
+"us.sche.l34a_d" = "6000"
+"us.sche.l34a_f" = "5000"
+"us.sche.l35" = "11000"
+"us.sche.l37" = "11000"
+"us.sche.l41" = "11000"
+"us.f1040.l11b" = "17500"
+"us.f8995.l6" = "1500"
+"us.f8995.l9" = "300"
+"us.f8995.l11" = "1400"
+"us.f8995.l14" = "0"
+"us.f8995.l15" = "0"
+"us.f8960.l17" = "0"

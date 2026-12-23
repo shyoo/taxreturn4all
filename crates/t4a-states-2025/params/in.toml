@@ -1,0 +1,46 @@
+# Indiana parameters for tax year 2025 (returns filed in 2026).
+#
+# Every group carries `source`: citations into documents registered in
+# research/sources/in-2025.toml (cache them with `cargo xtask fetch-sources`).
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("3" = 3%).
+
+[regime]
+source = "in-dor.it40.2025; in-dor.it40-booklet.2025 pp.3, 6"
+regime = "flat_tax"
+starting_point = "federal_agi"
+filing_required = true
+
+[flat_tax]
+source = "in-dor.it40.2025 line 8; in-dor.it40-booklet.2025 p.38; in-leg.hb1001-2023.2023 (IC 6-3-2-1(b))"
+rate = "3"
+
+[exemptions]
+source = "in-dor.it40-sch3.2025 lines 1-6; in-dor.it40-booklet.2025 pp.24-26; in-dor.ib117.2025 pp.2-6"
+personal = "1000"
+personal_mfj = "2000"
+dependent = "1000"
+dependent_gross_income_limit = "4400"
+additional_dependent_child = "1500"
+additional_dependent_child_first_time_total = "3000"
+additional_adopted_child = "3000"
+age_65_or_blind = "1000"
+low_income_65_plus = "500"
+low_income_65_plus_agi_limit = "40000"
+low_income_65_plus_agi_limit_mfs = "20000"
+
+[deductions]
+source = "in-dor.it40-sch2.2025 lines 1-8; in-dor.it40-booklet.2025 pp.16-18"
+renters_cap = "3000"
+renters_cap_mfs = "1500"
+property_tax_cap = "2500"
+property_tax_cap_mfs = "1250"
+private_school_per_child = "1000"
+social_security_exempt = true
+rrb_exempt = true
+us_govt_interest_exempt = true
+
+[county_tax]
+source = "in-dor.ct40.2025; in-dor.it40.2025 line 9"
+tier1_supported = false
+min_county_rate = "0.5"
+max_county_rate = "3"

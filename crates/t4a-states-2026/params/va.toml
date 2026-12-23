@@ -1,0 +1,115 @@
+# Virginia parameters for tax year 2026 (returns filed in 2027).
+#
+# Every group carries `source`: citations into documents registered in
+# research/sources/va-2026.toml (and baseline 2025 Form 760 / i760 structural references).
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("5.75" = 5.75%).
+
+[regime]
+source = "2026 Virginia Form 760ES (va-tax.f760es.2026); Va. Code § 58.1-320 (va-leg.vacode-58-1-320.2026)"
+regime = "progressive"
+filing_required = true
+
+[tax_brackets]
+source = "2026 Virginia Form 760ES p.1 (va-tax.f760es.2026); Va. Code § 58.1-320 (va-leg.vacode-58-1-320.2026)"
+note = "All Virginia Form 760 filing statuses share the same four progressive brackets (2%/3%/5%/5.75%)."
+single = [
+    { over = "0", rate = "2" },
+    { over = "3000", rate = "3" },
+    { over = "5000", rate = "5" },
+    { over = "17000", rate = "5.75" },
+]
+mfj = [
+    { over = "0", rate = "2" },
+    { over = "3000", rate = "3" },
+    { over = "5000", rate = "5" },
+    { over = "17000", rate = "5.75" },
+]
+mfs = [
+    { over = "0", rate = "2" },
+    { over = "3000", rate = "3" },
+    { over = "5000", rate = "5" },
+    { over = "17000", rate = "5.75" },
+]
+hoh = [
+    { over = "0", rate = "2" },
+    { over = "3000", rate = "3" },
+    { over = "5000", rate = "5" },
+    { over = "17000", rate = "5.75" },
+]
+qss = [
+    { over = "0", rate = "2" },
+    { over = "3000", rate = "3" },
+    { over = "5000", rate = "5" },
+    { over = "17000", rate = "5.75" },
+]
+
+[filing_thresholds]
+source = "2026 Virginia Form 760ES p.1 (va-tax.f760es.2026)"
+note = "If VAGI (Form 760 Line 9) is strictly below the threshold, Virginia income tax on Lines 16 and 18 is $0.00."
+single = "11950"
+mfj = "23900"
+mfs = "11950"
+hoh = "11950"
+qss = "11950"
+
+[standard_deduction]
+source = "2026 VA Tax Legislative Summary p.9 (va-tax.leg-summary.2026); VA Tax Deductions (va-tax.deductions.2026); Va. Code § 58.1-322.03(1)(b)(v) (va-leg.vacode-58-1-322-03.2026)"
+note = "TY2026 standard deduction remains $8,750/$17,500 ($9,200/$18,400 deferred to TY2027). Dependent taxpayers are limited to min(earned_income, standard_deduction)."
+single = "8750"
+mfj = "17500"
+mfs = "8750"
+hoh = "8750"
+qss = "8750"
+
+[exemptions]
+source = "2026 Virginia Form 760ES p.3 Line 4 (va-tax.f760es.2026); Va. Code § 58.1-322.03(2) (va-leg.vacode-58-1-322-03.2026)"
+note = "Section A personal/dependent exemptions: $930 each. Section B age 65+ (born on or before 1962-01-01) and blind exemptions: $800 each; disallowed if claiming Line 23 Low-Income/VA EIC credit."
+personal = "930"
+dependent = "930"
+age_65_plus = "800"
+blind = "800"
+age_65_born_on_or_before = "1962-01-01"
+
+[age_deduction]
+source = "Va. Code § 58.1-322.03(5) (va-leg.vacode-58-1-322-03.2026); va-tax.i760.2025 pp.9-11 baseline"
+note = "Born on or before 1939-01-01: unconditional $12,000 each. Born 1939-01-02 through 1962-01-01: $12,000 each reduced $1 per $1 of AFAGI above $50,000 (Single) or $75,000 (married combined AFAGI)."
+max_per_spouse = "12000"
+unconditional_born_on_or_before = "1939-01-01"
+eligible_born_on_or_before = "1962-01-01"
+afagi_threshold_single = "50000"
+afagi_threshold_married = "75000"
+
+[spouse_tax_adjustment]
+source = "2026 Virginia Form 760ES p.2 (va-tax.f760es.2026); va-tax.i760.2025 pp.12-13 baseline"
+note = "Filing Status 2 (MFJ) only, when both spouses have positive separate taxable income and combined Form 760 Line 15 > $3,000. Capped at $259."
+max_credit = "259"
+min_combined_taxable_income = "3000"
+
+[low_income_and_eic]
+source = "2026 VA Tax Legislative Summary p.9 (va-tax.leg-summary.2026); Va. Code § 58.1-339.8 (va-leg.vacode-58-1-339-8.2026)"
+note = "20% refundable VA EIC extended through TY2029. Low-Income Individuals Credit guarded Unsupported in Tier 1 pending 2026 HHS poverty guidelines in i760 (2026) using conservative upper bound $16,500 + (size - 1) * $6,000."
+low_income_credit_per_exemption = "300"
+refundable_eic_rate = "20"
+conservative_poverty_base_1 = "16500"
+conservative_poverty_per_additional = "6000"
+
+[schedule_a]
+source = "va-tax.sch_a.2025; va-tax.i_sch_a.2025 pp.1-2; va-tax.leg-summary.2026 p.8"
+note = "Virginia Schedule A uses a 10% AGI medical floor, caps only Line 5a general sales tax under the OBBBA SALT cap while leaving Lines 5b-5c uncapped, removes state/foreign income taxes on Line 18, and guards Pease limitation above 2025 indexed thresholds."
+medical_floor_rate = "10"
+pease_floor_single = "332700"
+pease_floor_mfj = "399200"
+pease_floor_mfs = "199600"
+pease_floor_hoh = "365950"
+pease_floor_qss = "399200"
+
+[apportionment]
+source = "va-tax.f760py.2025; va-tax.i760py.2025 pp.13-14, 19, 33-34, 39; va-tax.f763.2025; va-tax.i763.2025 p.14"
+note = "Form 760PY and Form 763 round proration/allocation ratios to 3 decimal places clamped to [0, 1]; Form 760PY day proration uses 365 days."
+ratio_decimal_places = 3
+days_in_year = 365
+
+[ostc]
+source = "va-tax.sch_osc.2025; va-tax.i760.2025 pp.32-33; va-tax.i763.2025 pp.14, 34-35"
+note = "Schedule OSC rounds ratios to 3 decimal places (0.001 minimum when qualifying income > 0 for residents/PY); Form 763 reverse credit applies only for AZ, CA, DC, and OR."
+ratio_decimal_places = 3

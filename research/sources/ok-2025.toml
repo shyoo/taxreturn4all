@@ -1,0 +1,61 @@
+# Oklahoma Tax Commission and Oklahoma Legislature sources, tax year 2025.
+
+[[source]]
+id = "ok-otc.f511-pkt.2025"
+title = "2025 Oklahoma Resident Individual Income Tax Forms Packet & Instructions (Form 511, Schedules 511-A..511-I, Form 538-S, 2025 Tax Tables)"
+publisher = "OK-OTC"
+url = "https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/individuals/current/511-Pkt.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "c90cf30381cca6262ec94050acde8db1ee58885360f0af4ec21e045d1cc5a572"
+notes = "Official TY2025 Form 511 packet including Form 511, Schedules 511-A through 511-I, Form 538-S Sales Tax Relief Credit, 2025 Income Tax Table ($0-$99,999), and $100,000+ Tax Computation Worksheets."
+
+[[source]]
+id = "ok-otc.f511-eic.2025"
+title = "2025 Oklahoma Form 511-EIC, Oklahoma Earned Income Credit Worksheet and 2020 EIC Table"
+publisher = "OK-OTC"
+url = "https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/individuals/current/511-EIC.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "bed4b07232f6bcdcd76284fbb1f8a46545f6ec8a6a991b1a319e3c0760cc13f9"
+notes = "Official TY2025 Form 511-EIC worksheet computing 5% refundable Oklahoma EIC under 2020 federal EIC rules."
+
+[[source]]
+id = "ok-otc.f538-s.2025"
+title = "2025 Oklahoma Form 538-S, Claim for Credit/Refund of Sales Tax and Instructions"
+publisher = "OK-OTC"
+url = "https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/individuals/current/538-S.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "852498bda11dd04d1f8298753d8199fb1b5768d9e6671df689bb8d52a0d7e5d2"
+notes = "Official TY2025 Form 538-S ($40/exemption refundable Sales Tax Relief Credit for households at or below $20,000 / $50,000 gross household income)."
+
+[[source]]
+id = "ok-otc.f511nr-pkt.2025"
+title = "2025 Oklahoma Form 511-NR Nonresidents and Part-Year Residents Packet & Instructions"
+publisher = "OK-OTC"
+url = "https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/individuals/current/511-NR-Pkt.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "b9681ba7c4172cf279f173f3ece218c95ae28a7c62bfbaae79938b88e475710d"
+notes = "Official TY2025 Form 511-NR packet for nonresident/part-year computation."
+
+[[source]]
+id = "ok-otc.f511tx.2025"
+title = "2025 Oklahoma Form 511-TX — Credit for Tax Paid to Another State"
+publisher = "OK-OTC"
+url = "https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/individuals/current/511-TX.pdf"
+revision = "2025"
+retrieved = "2026-11-30"
+sha256 = "12efeae1e8e9cc2e79bcecc2f456147052967f8397aaa9be0304ae486a2861d1"
+notes = "Official TY2025 Oklahoma Form 511-TX form and instructions for credit for income tax paid to another state."
+
+[[source]]
+id = "ok-leg.hb2764.2025"
+title = "Oklahoma Enrolled House Bill No. 2764 (2025), Amending 68 O.S. § 2355"
+publisher = "OK-Legislature"
+url = "https://www.oklegislature.gov/cf_pdf/2025-26%20ENR/hB/HB2764%20ENR.PDF"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "4614fc47b255f1a6fea7982785cf127c269103cdcf7040609fe87ef8784195d1"
+notes = "Enrolled HB 2764 confirming 6-bracket 0.25%-4.75% schedule applies for tax years 2024 and 2025 (68 O.S. § 2355(C)), while the 0%/2.5%/3.5%/4.5% restructure begins tax year 2026 (68 O.S. § 2355(D))."

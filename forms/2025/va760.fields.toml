@@ -1,0 +1,488 @@
+form = "f760"
+jurisdiction = "va"
+year = 2025
+source = "va-tax.f760.2025"
+pdf = "research/cache/va-tax.f760.2025.pdf"
+sequence = "0"
+complete = false
+
+[[fields]]
+id = "id.taxpayer.name.first"
+field = "Your Name"
+kind = "text"
+page = 1
+rect = [37.4562, 688.176, 169.492, 703.631]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.middle"
+field = "Middle initial"
+kind = "text"
+page = 1
+rect = [170.522, 688.176, 195.48, 703.631]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.last"
+field = "Last name including suffix"
+kind = "text"
+page = 1
+rect = [196.559, 688.176, 336.814, 703.631]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "SSN 1"
+kind = "ssn"
+page = 1
+rect = [361.675, 683.818, 492.93, 700.498]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.first"
+field = "Spouse Name"
+kind = "text"
+page = 1
+rect = [37.4562, 657.574, 169.492, 673.029]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.middle"
+field = "Middle initial_spouse"
+kind = "text"
+page = 1
+rect = [170.314, 657.574, 195.514, 673.029]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.last"
+field = "Spouse Last Name"
+kind = "text"
+page = 1
+rect = [196.659, 657.574, 336.755, 672.374]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn"
+field = "Spouse SSN"
+kind = "ssn"
+page = 1
+rect = [361.675, 660.475, 492.93, 677.155]
+pii = true
+
+[[fields]]
+id = "id.address.street"
+field = "Address"
+kind = "text"
+page = 1
+rect = [37.3741, 629.11, 336.762, 644.565]
+pii = true
+
+[[fields]]
+id = "id.address.city"
+field = "City, Town OR Post Office"
+kind = "text"
+page = 1
+rect = [37.4562, 601.894, 186.364, 616.695]
+pii = true
+
+[[fields]]
+id = "id.address.state"
+field = "State"
+kind = "text"
+page = 1
+rect = [187.637, 601.894, 261.353, 617.022]
+pii = true
+
+[[fields]]
+id = "id.address.zip"
+field = "Zip Code"
+kind = "text"
+page = 1
+rect = [263.551, 601.894, 336.752, 617.022]
+pii = true
+
+[[fields]]
+id = "va.f760.l0.filing_status"
+field = "Filing Status"
+kind = "text"
+page = 1
+rect = [44.186, 449.781, 54.5274, 465.051]
+pii = false
+
+[[fields]]
+id = "va.f760.l0.hoh"
+field = "Federal Head of household"
+kind = "checkbox"
+page = 1
+rect = [254.873, 462.603, 270.909, 473.334]
+pii = false
+on_value = "spouse"
+
+[[fields]]
+id = "va.f760.l12.sec_a.spouse"
+field = "Spouse if Filing Status 2"
+kind = "text"
+page = 1
+rect = [385.557, 474.437, 398.449, 490.877]
+pii = false
+
+[[fields]]
+id = "va.f760.l12.sec_a.dependents"
+field = "Dependents"
+kind = "text"
+page = 1
+rect = [432.36, 473.914, 448.087, 490.714]
+pii = false
+
+[[fields]]
+id = "va.f760.l12.sec_a.count"
+field = "Total Exemptions Section A"
+kind = "text"
+page = 1
+rect = [476.023, 473.633, 491.961, 491.088]
+pii = false
+
+[[fields]]
+id = "va.f760.l12.sec_a"
+field = "Total Exemptions Dollar Amount Section A"
+kind = "money-dollars"
+page = 1
+rect = [534.818, 474.09, 574.387, 490.737]
+pii = false
+
+[[fields]]
+id = "va.f760.l12.sec_b.you_65"
+field = "You over 65"
+kind = "text"
+page = 1
+rect = [351.724, 437.006, 363.836, 453.774]
+pii = false
+
+[[fields]]
+id = "va.f760.l12.sec_b.spouse_65"
+field = "Spouse over 65"
+kind = "text"
+page = 1
+rect = [386.348, 436.99, 398.469, 453.578]
+pii = false
+
+[[fields]]
+id = "va.f760.l12.sec_b.you_blind"
+field = "You Blind"
+kind = "text"
+page = 1
+rect = [419.31, 437.049, 431.487, 453.314]
+pii = false
+
+[[fields]]
+id = "va.f760.l12.sec_b.spouse_blind"
+field = "Spouse Blind"
+kind = "text"
+page = 1
+rect = [448.981, 437.04, 461.159, 453.353]
+pii = false
+
+[[fields]]
+id = "va.f760.l12.sec_b.count"
+field = "Total Exemptions Section B"
+kind = "text"
+page = 1
+rect = [476.023, 437.213, 491.961, 454.34]
+pii = false
+
+[[fields]]
+id = "va.f760.l12.sec_b"
+field = "Total Exemption Dollar Amount Section B"
+kind = "money-dollars"
+page = 1
+rect = [534.749, 436.352, 574.447, 453.49]
+pii = false
+
+[[fields]]
+id = "va.f760.l1"
+field = "1. Federal Adjusted Gross Income"
+kind = "money-dollars"
+page = 1
+rect = [423.732, 403.164, 554.502, 419.844]
+pii = false
+
+[[fields]]
+id = "va.f760.l2"
+field = "2. Additions"
+kind = "money-dollars"
+page = 1
+rect = [423.567, 378.377, 554.502, 395.177]
+pii = false
+
+[[fields]]
+id = "va.f760.l3"
+field = "3. Add Lines 1 and 2"
+kind = "money-dollars"
+page = 1
+rect = [423.806, 354.989, 554.502, 371.669]
+pii = false
+
+[[fields]]
+id = "va.f760.l4.taxpayer"
+field = "You Age Deduction"
+kind = "money-dollars"
+page = 1
+rect = [93.6178, 323.142, 166.187, 340.937]
+pii = false
+
+[[fields]]
+id = "va.f760.l4.spouse"
+field = "Spouse Age Deduction"
+kind = "money-dollars"
+page = 1
+rect = [258.629, 323.12, 331.199, 340.915]
+pii = false
+
+[[fields]]
+id = "va.f760.l4"
+field = "4. Total Age Deduction"
+kind = "money-dollars"
+page = 1
+rect = [482.411, 327.502, 554.502, 344.182]
+pii = false
+
+[[fields]]
+id = "va.f760.l5"
+field = "5. Soc Sec and Rail benefits"
+kind = "money-dollars"
+page = 1
+rect = [423.177, 303.297, 554.502, 319.977]
+pii = false
+
+[[fields]]
+id = "va.f760.l6"
+field = "6. State Income tax refund or overpayment"
+kind = "money-dollars"
+page = 1
+rect = [423.176, 278.903, 554.502, 295.582]
+pii = false
+
+[[fields]]
+id = "va.f760.l7"
+field = "7. Subtractions"
+kind = "money-dollars"
+page = 1
+rect = [423.175, 253.356, 554.502, 270.036]
+pii = false
+
+[[fields]]
+id = "va.f760.l8"
+field = "8. Add lines 4,5,6 and 7"
+kind = "money-dollars"
+page = 1
+rect = [423.176, 229.462, 554.502, 246.262]
+pii = false
+
+[[fields]]
+id = "va.f760.l9"
+field = "9. Virginia Adjusted Gross Income"
+kind = "money-dollars"
+page = 1
+rect = [423.769, 204.371, 554.502, 221.051]
+pii = false
+
+[[fields]]
+id = "va.f760.l10"
+field = "10. Itemized Deductions"
+kind = "money-dollars"
+page = 1
+rect = [423.175, 180.413, 554.502, 197.094]
+pii = false
+
+[[fields]]
+id = "va.f760.l11"
+field = "11. Standard Deduction"
+kind = "money-dollars"
+page = 1
+rect = [423.77, 155.815, 554.502, 172.616]
+pii = false
+
+[[fields]]
+id = "va.f760.l12"
+field = "12. Total Exemptions Section A plus Section B above"
+kind = "money-dollars"
+page = 1
+rect = [423.731, 129.622, 554.502, 146.302]
+pii = false
+
+[[fields]]
+id = "va.f760.l13"
+field = "13 Total Deductions"
+kind = "money-dollars"
+page = 1
+rect = [423.503, 106.965, 554.502, 123.765]
+pii = false
+
+[[fields]]
+id = "va.f760.l14"
+field = "14. Add Lines 10,11, 12 and 13"
+kind = "money-dollars"
+page = 1
+rect = [424.096, 81.7217, 554.502, 98.4005]
+pii = false
+
+[[fields]]
+id = "va.f760.l15"
+field = "15. Virginia Taxable income"
+kind = "money-dollars"
+page = 1
+rect = [423.178, 58.178, 554.502, 74.8581]
+pii = false
+
+[[fields]]
+id = "id.taxpayer.ssn.page2"
+field = "SSN 1"
+kind = "ssn"
+page = 2
+rect = [418.043, 735.273, 549.497, 752.072]
+pii = true
+
+[[fields]]
+id = "va.f760.l16"
+field = "16. Amount of tax"
+kind = "money-dollars"
+page = 2
+rect = [418.141, 708.489, 549.497, 725.289]
+pii = false
+
+[[fields]]
+id = "va.f760.l17"
+field = "17a Spouse Tax Adjustment Dollar Amount"
+kind = "money-dollars"
+page = 2
+rect = [505.316, 681.788, 549.236, 698.468]
+pii = false
+
+[[fields]]
+id = "va.f760.l18"
+field = "18. Net Amount of Tax"
+kind = "money-dollars"
+page = 2
+rect = [418.099, 657.132, 549.497, 673.931]
+pii = false
+
+[[fields]]
+id = "va.f760.l19a"
+field = "19a Your Virginia Witholding"
+kind = "money-dollars"
+page = 2
+rect = [418.629, 632.131, 549.497, 648.933]
+pii = false
+
+[[fields]]
+id = "va.f760.l19b"
+field = "19b Spouse's Virginia Witholding"
+kind = "money-dollars"
+page = 2
+rect = [418.099, 610.018, 549.497, 626.698]
+pii = false
+
+[[fields]]
+id = "va.f760.l20"
+field = "20. Estimated Payments Made"
+kind = "money-dollars"
+page = 2
+rect = [418.629, 587.092, 549.497, 603.772]
+pii = false
+
+[[fields]]
+id = "va.f760.l21"
+field = "21. 2022 Overpayment applied to 2023"
+kind = "money-dollars"
+page = 2
+rect = [418.691, 562.972, 549.497, 579.652]
+pii = false
+
+[[fields]]
+id = "va.f760.l22"
+field = "22. Extension Payments"
+kind = "money-dollars"
+page = 2
+rect = [418.792, 539.745, 549.497, 556.546]
+pii = false
+
+[[fields]]
+id = "va.f760.l23"
+field = "23. Tax Credit for Low Income or Earned Income"
+kind = "money-dollars"
+page = 2
+rect = [418.305, 515.683, 549.497, 532.364]
+pii = false
+
+[[fields]]
+id = "va.f760.l24"
+field = "24. Credit for Taxes paid to another State"
+kind = "money-dollars"
+page = 2
+rect = [418.792, 490.309, 549.497, 507.109]
+pii = false
+
+[[fields]]
+id = "va.f760.l25"
+field = "25. Credits from SCH CR"
+kind = "money-dollars"
+page = 2
+rect = [418.236, 466.346, 549.497, 483.026]
+pii = false
+
+[[fields]]
+id = "va.f760.l26"
+field = "26. Add Lines 19a Through 25"
+kind = "money-dollars"
+page = 2
+rect = [418.76, 441.975, 549.497, 458.655]
+pii = false
+
+[[fields]]
+id = "va.f760.l27"
+field = "27. Tax you owe"
+kind = "money-dollars"
+page = 2
+rect = [418.099, 417.976, 549.497, 434.656]
+pii = false
+
+[[fields]]
+id = "va.f760.l28"
+field = "28. Overpayment"
+kind = "money-dollars"
+page = 2
+rect = [418.099, 393.497, 549.497, 410.177]
+pii = false
+
+[[fields]]
+id = "va.f760.l34"
+field = "34. Add lines 29 Through 33"
+kind = "money-dollars"
+page = 2
+rect = [417.954, 245.132, 549.147, 262.852]
+pii = false
+
+[[fields]]
+id = "va.f760.l35"
+field = "35. Amount You Owe"
+kind = "money-dollars"
+page = 2
+rect = [417.508, 221.353, 549.497, 238.033]
+pii = false
+
+[[fields]]
+id = "va.f760.l36"
+field = "36. Your Refund"
+kind = "money-dollars"
+page = 2
+rect = [418.059, 196.071, 548.796, 212.871]
+pii = false
+
+[[fields]]
+id = "id.taxpayer.phone"
+field = "Your Phone Number"
+kind = "text"
+page = 2
+rect = [70.2898, 73.7896, 216.049, 90.4697]
+pii = true

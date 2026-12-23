@@ -1,0 +1,68 @@
+[meta]
+id = "ri-mfj-single-fra-ss-proration"
+tax_year = 2026
+jurisdictions = ["us", "ri"]
+provenance = "synthetic"
+source = "ri-dot.pub-2026-01.2026 pp.11, 14-15, 24-27; ri-dot.adv-2026-24.2026 p.4; ri-dot.ss-ws.2025"
+notes = "MFJ return where taxpayer reached FRA (1959-11-01 <= 1960-01-01) and spouse did not (1961-04-01 > 1960-01-01). Federal AGI = $125,500 < $138,100 MFJ limit. Social Security ($25,500 taxable) is prorated by taxpayer's SSA-1099 share ($20,000 / $30,000 = 2/3 -> $17,000). Military pension ($15,000) is exempt on l1v and reduces taxpayer's $50,000 pension cap to $35,000 (civilian pension $25,000 excluded on l1t); spouse's $20,000 pension is ineligible."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1959-11-01"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.dob" = "1961-04-01"
+"us.spouse.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ri.residency" = "full_year_resident"
+"ri.health_coverage.full_year" = true
+"ri.other_state_credit_claimed" = false
+"ri.military_pension" = "15000.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "40000.00", "2" = "4000.00", "15" = "RI", "16" = "40000.00", "17" = "1200.00" }
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "40000.00", "2a" = "40000.00", "7" = "7" }
+
+[[documents]]
+kind = "1099-r"
+owner = "spouse"
+boxes = { "1" = "20000.00", "2a" = "20000.00", "7" = "7" }
+
+[[documents]]
+kind = "ssa-1099"
+owner = "taxpayer"
+boxes = { "5" = "20000.00" }
+
+[[documents]]
+kind = "ssa-1099"
+owner = "spouse"
+boxes = { "5" = "10000.00" }
+
+[expected]
+"us.f1040.l6a" = "30000"
+"us.f1040.l6b" = "25500"
+"us.f1040.l11b" = "125500"
+"ri.ri1040.l1" = "125500"
+"ri.schm.l1s" = "17000"
+"ri.schm.l1t" = "25000"
+"ri.schm.l1v" = "15000"
+"ri.schm.l3" = "-57000"
+"ri.ri1040.l2" = "-57000"
+"ri.ri1040.l3" = "68500"
+"ri.ri1040.l4" = "22400"
+"ri.ri1040.l5" = "46100"
+"ri.ri1040.l6" = "10500"
+"ri.ri1040.l7" = "35600"
+"ri.ri1040.l8" = "1336"
+"ri.ri1040.l13b" = "1336"
+"ri.ri1040.l14a" = "1200"
+"ri.ri1040.l15c" = "136"
+"ri.summary.agi" = "68500"
+"ri.summary.total_tax" = "1336"
+"ri.summary.refund_or_owed" = "-136"

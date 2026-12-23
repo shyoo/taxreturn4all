@@ -1,0 +1,54 @@
+[meta]
+id = "ne-senior-ss-pension"
+tax_year = 2026
+jurisdictions = ["us", "ne"]
+provenance = "synthetic"
+source = "nedor.f1040n.2026; nedor.schs.2026 p.2 Line 34; nedor.f1040nes.2026 p.5; research/specs/2026/ne/resident.md"
+notes = "Spec Example 3: Single senior (age 67, DOB 1959-05-15) with $35,000 pension ($800 NE wh), $3,000 bank interest, $20,000 SS (l6b = $16,400 -> FAGI $54,400). Std ded = $8,850 + $2,050 = $10,900; Sch I Line 34 subtracts $16,400 SS -> taxable = $27,100; tax = $932; credit = $176; net tax = $756; refund = $44."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1959-05-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ne.residency" = "full_year_resident"
+"ne.estimated_payments" = "0.00"
+"ne.other_state_credit_claimed" = false
+"us.1099-r.0.ira_sep_simple" = false
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "35000.00", "2a" = "35000.00", "7" = "7", "15" = "NE", "14" = "800.00" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "3000.00" }
+
+[[documents]]
+kind = "ssa-1099"
+owner = "taxpayer"
+boxes = { "5" = "20000.00", "6" = "0.00" }
+
+[expected]
+"us.f1040.l6b" = "16400"
+"us.f1040.l11a" = "54400"
+"ne.f1040n.l4" = "1"
+"ne.f1040n.l5" = "54400"
+"ne.f1040n.l6" = "10900"
+"ne.sch1.l34" = "16400"
+"ne.sch1.l49" = "16400"
+"ne.f1040n.l13" = "16400"
+"ne.f1040n.l14" = "27100"
+"ne.f1040n.l15" = "932"
+"ne.f1040n.l18" = "176"
+"ne.f1040n.l35" = "756"
+"ne.f1040n.l37" = "800"
+"ne.f1040n.l54" = "800"
+"ne.f1040n.l61" = "44"
+"ne.f1040n.l64" = "44"
+"ne.summary.agi" = "38000"
+"ne.summary.total_tax" = "756"
+"ne.summary.refund_or_owed" = "44"

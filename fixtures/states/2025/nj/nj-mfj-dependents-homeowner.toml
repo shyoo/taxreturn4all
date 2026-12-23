@@ -1,0 +1,55 @@
+[meta]
+id = "nj-mfj-dependents-homeowner"
+tax_year = 2025
+jurisdictions = ["us", "nj"]
+provenance = "synthetic"
+source = "NJ-1040 Instructions (2025) pp.6-7, 25-30, 63"
+notes = "MFJ NJ full-year residents with 2 dependent children ages 9 and 11 (not eligible for NJ Child Tax Credit which requires age <= 5). W-2 $120,000, NJ withholding $4,000, NJ property taxes $12,000. Exemptions: 2 * $1,000 + 2 * $1,500 = $5,000 -> Line 39 = $115,000. Deduction $12,000 -> Line 42 = $103,000 (>= $100,000, uses Table B). Table B tax(103,000) = 103,000 * 0.05525 - 2,775 = $2,915.75 -> rounds $2,916 (vs tax(115,000) = $3,579; savings $663 >= $50). Refund = $4,000 - $2,916 = $1,084."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1983-02-10"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.dob" = "1985-07-22"
+"us.spouse.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.person.0.relationship" = "son"
+"us.person.0.dob" = "2016-05-12"
+"us.person.0.citizenship" = "us_citizen"
+"us.person.0.has_valid_tin" = true
+"us.person.0.months_lived_with_taxpayer" = 12
+"us.person.0.gross_income" = "0.00"
+"us.person.0.taxpayer_provided_over_half_support" = true
+"us.person.1.relationship" = "daughter"
+"us.person.1.dob" = "2014-09-03"
+"us.person.1.citizenship" = "us_citizen"
+"us.person.1.has_valid_tin" = true
+"us.person.1.months_lived_with_taxpayer" = 12
+"us.person.1.gross_income" = "0.00"
+"us.person.1.taxpayer_provided_over_half_support" = true
+"nj.residency" = "full_year_resident"
+"nj.property_tax.residency_type" = "homeowner"
+"nj.property_tax.taxes_paid" = "12000.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "120000.00", "15" = "NJ", "16" = "120000.00", "17" = "4000.00" }
+
+[expected]
+"us.f1040.l11a" = "120000"
+"nj.nj1040.l6" = "2000"
+"nj.nj1040.l10" = "3000"
+"nj.nj1040.l13" = "5000"
+"nj.nj1040.l29" = "120000"
+"nj.nj1040.l39" = "115000"
+"nj.nj1040.l41" = "12000"
+"nj.nj1040.l42" = "103000"
+"nj.nj1040.l43" = "2916"
+"nj.nj1040.l54" = "2916"
+"nj.nj1040.l55" = "4000"
+"nj.nj1040.l68" = "1084"
+"nj.summary.agi" = "120000"
+"nj.summary.total_tax" = "2916"
+"nj.summary.refund_or_owed" = "1084"

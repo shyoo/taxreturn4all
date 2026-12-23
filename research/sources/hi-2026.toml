@@ -1,0 +1,87 @@
+# Hawaii Department of Taxation, Hawaii Revised Statutes, and federal military pay sources, tax year 2026.
+
+[[source]]
+id = "hidotax.ann2026_06.2026"
+title = "Hawaii DOTAX Announcement No. 2026-06 — Tax Law Changes from the 2026 Regular Legislative Session"
+publisher = "HI-DOTAX"
+url = "https://files.hawaii.gov/tax/news/announce/ann26-06.pdf"
+revision = "2026 (2026-07-31)"
+retrieved = "2026-11-26"
+sha256 = "00bcc9dde52812a1a397bff1c082b524e7974e5c3990f83c55ce0a2f05d818f8"
+notes = "Official HI DOTAX summary of Act 35 (IRC conformity updated to Dec. 31, 2025 for TY2026, conforming to IRC §§ 128/139J/170/224 and decoupling from §§ 139K/163(h)/225) and Act 24 (rate changes effective TY2027/2029, not TY2026)."
+
+[[source]]
+id = "hileg.hrs235_51.2026"
+title = "Hawaii Revised Statutes § 235-51 — Tax imposed on individuals; rates"
+publisher = "HI-Legislature"
+url = "https://www.capitol.hawaii.gov/hrscurrent/Vol04_Ch0201-0257/HRS0235/HRS_0235-0051.htm"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "547015d99a6c442b94e47390ab1aa63739e83d030ef1ae3a768031f39bac66e9"
+format = "html"
+notes = "Codified HRS § 235-51: 12-bracket schedules (1.40%-11.00%) for taxable years beginning after Dec. 31, 2024 (applying through TY2026, before the next scheduled step after Dec. 31, 2026) and 7.25% alternative net capital gain tax (§ 235-51(f))."
+
+[[source]]
+id = "hileg.hrs235_2_4.2026"
+title = "Hawaii Revised Statutes § 235-2.4 — Operation of certain Internal Revenue Code provisions (§§ 63 to 530)"
+publisher = "HI-Legislature"
+url = "https://www.capitol.hawaii.gov/hrscurrent/Vol04_Ch0201-0257/HRS0235/HRS_0235-0002_0004.htm"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "0ab31350f3704d5665a15916ddaa4f112f608e94fb2347be1d83a55ee8c2202d"
+format = "html"
+notes = "Codified HRS § 235-2.4(a)(2)(F) increasing Hawaii standard deduction for taxable years beginning after Dec. 31, 2025 (TY2026) to $16,000 (MFJ/QSS), $12,000 (HoH), and $8,000 (Single/MFS), plus $500/earned-income dependent limit (§ 235-2.4(a)(3))."
+
+[[source]]
+id = "hileg.hrs235_2_3.2026"
+title = "Hawaii Revised Statutes § 235-2.3 — Conformance to the federal Internal Revenue Code"
+publisher = "HI-Legislature"
+url = "https://www.capitol.hawaii.gov/hrscurrent/Vol04_Ch0201-0257/HRS0235/HRS_0235-0002_0003.htm"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "3cc65933fde8afa1927068cb757f2e6f2c762f7c7c3ace1826783d6c33ea32e1"
+format = "html"
+notes = "Codified HRS § 235-2.3 baseline statutory IRC nonconformity list (§ 86 Social Security, § 103 municipal bonds, § 151 personal exemptions, § 199A QBID), supplemented by Act 35 SLH 2026."
+
+[[source]]
+id = "hileg.hrs235_54.2026"
+title = "Hawaii Revised Statutes § 235-54 — Personal and disability exemptions"
+publisher = "HI-Legislature"
+url = "https://www.capitol.hawaii.gov/hrscurrent/Vol04_Ch0201-0257/HRS0235/HRS_0235-0054.htm"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "a93b10de5f0533a2606e8e99d0c9b7521db638e8604fae53e57aa3c034f37ef0"
+format = "html"
+notes = "Codified HRS § 235-54: $1,144 per regular/dependent/age-65+ exemption and $7,000 disability exemption in lieu of regular exemptions."
+
+[[source]]
+id = "hileg.hrs235_7.2026"
+title = "Hawaii Revised Statutes § 235-7 — Exclusions and additions (pension, U.S. interest, military reserve/Guard)"
+publisher = "HI-Legislature"
+url = "https://www.capitol.hawaii.gov/hrscurrent/Vol04_Ch0201-0257/HRS0235/HRS_0235-0007.htm"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "97922b83dcda9bed7670092e3be93994cc04e3a8becb34cc0d66d69ee0dd8e0e"
+format = "html"
+notes = "Codified HRS § 235-7(a)(1)-(3), (a)(7) setting military reserve / HI National Guard pay exclusion at 48 drills + 15 annual duty days (63/30 months) at E-5 over 8 years pay grade, and § 235-7(b) taxing non-HI municipal bond interest and federal COLA."
+
+[[source]]
+id = "hileg.hb2329.2026"
+title = "Hawaii 2026 Regular Session HB 2329 CD1 (Act 35, SLH 2026) — IRC Conformity"
+publisher = "HI-Legislature"
+url = "https://www.capitol.hawaii.gov/session/archives/measure_indiv_Archives.aspx?billtype=HB&billnumber=2329&year=2026"
+revision = "2026 (Act 35, 2026-05-26)"
+retrieved = "2026-11-26"
+sha256 = "3a665f0dc159c9f056ab7c5c8d2242ee597b3d1285169486add82e40d91420c9"
+format = "html"
+notes = "Enacted Act 35, SLH 2026 legislative measure status confirming Dec. 31, 2025 IRC conformity effective for TY2026."
+
+[[source]]
+id = "treasury.eo14368.2026"
+title = "Executive Order 14368 (90 FR 60537) — Adjustments of Certain Rates of Pay (Schedule 8: 2026 Uniformed Services Basic Pay)"
+publisher = "Treasury"
+url = "https://www.govinfo.gov/content/pkg/FR-2025-12-23/pdf/2025-23844.pdf"
+revision = "2026 (Eff. 2026-01-01)"
+retrieved = "2026-11-26"
+sha256 = "11566b889ca3cd4cc48394d9462b1f22b0f3e12a58d335434fbfe4c06e2f35cf"
+notes = "Official GPO Federal Register PDF of EO 14368 Schedule 8 setting 2026 E-5 over 8 years monthly basic pay at $4,299.90 (48 drills + 15 days = 63/30 * $4,299.90 = $9,029.79 -> $9,030 HRS § 235-7(a)(7) exclusion limit)."

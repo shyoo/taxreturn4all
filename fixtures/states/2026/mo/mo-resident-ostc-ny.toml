@@ -1,0 +1,41 @@
+[meta]
+id = "mo-resident-ostc-ny"
+tax_year = 2026
+jurisdictions = ["us", "mo"]
+provenance = "synthetic"
+source = "modor.mocr.2025; modor.mo1040es.2026; research/specs/2026/mo/phase2.md"
+notes = "Phase 2 Worked Example 4: Single full-year MO resident with $78,000 MO W-2 and $52,000 NY W-2 (FAGI $130,000), claiming Form MO-CR for $52,000 NY income and $3,000 NY tax paid. MO-1040 L30Y $5,173; MO-CR L8Y 40%, L9Y $2,069, L11Y / L31Y $2,069; L33Y / total tax $3,104."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1987-04-03"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"mo.residency" = "full_year_resident"
+"mo.other_state_credit_claimed" = true
+"mo.ostc.other_state" = "NY"
+"mo.ostc.qualifying_income" = "52000.00"
+"mo.ostc.tax_paid" = "3000.00"
+"mo.local_tax_applicable" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "78000.00", "15" = "MO", "16" = "78000.00", "17" = "0.00" }
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "52000.00", "15" = "NY", "16" = "52000.00", "17" = "3000.00" }
+
+[expected]
+"us.f1040.l11b" = "130000"
+"mo.f1040.l6" = "130000"
+"mo.f1040.l30y" = "5173"
+"mo.mocr.l9y" = "2069"
+"mo.f1040.l31y" = "2069"
+"mo.f1040.l32y.pct" = "100"
+"mo.f1040.l33y" = "3104"
+"mo.summary.agi" = "130000"
+"mo.summary.total_tax" = "3104"

@@ -1,0 +1,45 @@
+# Kentucky parameters for tax year 2026 (returns filed in 2027).
+#
+# Every group carries `source`: citations into documents registered in
+# research/sources/ky-2026.toml (and baseline 2025 Form 740 / Schedule M / Schedule ITC references).
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("3.5" = 3.5%).
+
+[regime]
+source = "HB 757 § 6 (ky-leg.hb757.2026, KRS 141.010(21)); KY Form 740 (2025) baseline (ky-dor.f740.2025)"
+regime = "flat_tax"
+starting_point = "federal_agi"
+filing_required = true
+
+[flat_tax]
+source = "KRS 141.020(2)(f) (ky-leg.krs141-020.2026)"
+over = "0"
+rate = "3.5"
+
+[standard_deduction]
+source = "KY DOR Announces 2026 Standard Deduction (ky-dor.std-deduction.2026); KRS 141.081 (ky-leg.krs141-081.2026)"
+amount_per_column = "3360"
+
+[modifications]
+source = "HB 757 § 7 (ky-leg.hb757.2026, KRS 141.019(1)(a), (c), (e), (g)); Schedule M / Schedule P (2025) baseline"
+irc_conformity_date = "2025-12-31"
+pension_exclusion_per_taxpayer = "31110"
+social_security_exempt = true
+us_govt_interest_exempt = true
+
+[personal_tax_credits]
+source = "KRS 141.020(3)(a)4-8 (ky-leg.krs141-020.2026); KY Schedule ITC Section B (2025) baseline"
+base_personal_credit = "0"
+age_65_plus = "40"
+blind = "40"
+ky_national_guard = "20"
+per_person_cap = "100"
+mfj_cap = "200"
+
+[family_size_tax_credit]
+source = "KRS 141.066 (ky-leg.krs141-066.2026); KY Schedule ITC Section C (2025) baseline"
+note = "2026 Schedule ITC HHS FPL-rounded table not yet published; Tier 1 computes $0 when ky.f740.l19 == $0 or MGI > $45,000 and emits Unsupported ky.family_size_credit otherwise."
+conservative_mgi_upper_bound = "45000"
+
+[local_tax]
+source = "KY Form 740 Instructions (2025) p.14 baseline (ky-dor.f740-instructions.2025)"
+tier1_supported = false

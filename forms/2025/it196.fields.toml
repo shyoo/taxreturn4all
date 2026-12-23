@@ -1,0 +1,475 @@
+form = "it196"
+jurisdiction = "ny"
+year = 2025
+source = "nys.blank.it196.2025"
+pdf = "research/cache/nys.blank.it196.2025.pdf"
+sequence = "196"
+complete = false
+
+[[fields]]
+id = "id.taxpayer.name"
+field = "Name"
+kind = "text"
+page = 1
+rect = [36.0, 660.0, 432.0, 672.0]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "SSN"
+kind = "ssn"
+page = 1
+rect = [432.0, 660.0, 576.0, 672.0]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page2"
+field = "SSN"
+kind = "ssn"
+page = 2
+rect = [238.0, 732.0, 363.0, 744.0]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page3"
+field = "SSN"
+kind = "ssn"
+page = 3
+rect = [309.0, 732.0, 434.0, 744.0]
+pii = true
+
+[[fields]]
+id = "ny.it196.l1"
+field = "Line1"
+kind = "money-dollars"
+page = 1
+rect = [306.0, 606.0, 420.0, 618.0]
+pii = false
+
+[[fields]]
+id = "ny.it196.l2"
+field = "Line2"
+kind = "money-dollars"
+page = 1
+rect = [306.0, 588.0, 420.0, 600.0]
+pii = false
+
+[[fields]]
+id = "ny.it196.l3"
+field = "Line3"
+kind = "money-dollars"
+page = 1
+rect = [306.0, 570.0, 420.0, 582.0]
+pii = false
+
+[[fields]]
+id = "ny.it196.l4"
+field = "Line4"
+kind = "money-dollars"
+page = 1
+rect = [450.0, 552.0, 564.0, 564.0]
+pii = false
+
+[[fields]]
+id = "ny.it196.l5.box_5a"
+field = "Line5ab"
+kind = "checkbox"
+page = 1
+rect = [76.0, 498.0, 86.0, 508.0]
+pii = false
+on_value = "Income"
+
+[[fields]]
+id = "ny.it196.l5.box_5b"
+field = "Line5ab"
+kind = "checkbox"
+page = 1
+rect = [192.0, 498.0, 202.0, 508.0]
+pii = false
+on_value = "General"
+
+[[fields]]
+id = "ny.it196.l5"
+field = "Line5"
+kind = "money-dollars"
+page = 1
+rect = [306.0, 498.0, 420.0, 510.0]
+pii = false
+
+[[fields]]
+id = "ny.it196.l6"
+field = "Line6"
+kind = "money-dollars"
+page = 1
+rect = [306.0, 480.0, 420.0, 492.0]
+pii = false
+
+[[fields]]
+id = "ny.it196.l7"
+field = "Line7"
+kind = "money-dollars"
+page = 1
+rect = [306.0, 462.0, 420.0, 474.0]
+pii = false
+
+[[fields]]
+id = "ny.it196.l8"
+field = "Line8"
+kind = "money-dollars"
+page = 1
+rect = [306.0, 432.0, 420.0, 444.0]
+pii = false
+
+[[fields]]
+id = "ny.it196.l9"
+field = "Line9"
+kind = "money-dollars"
+page = 1
+rect = [450.0, 414.0, 564.0, 426.0]
+pii = false
+
+[[fields]]
+id = "ny.it196.l10"
+field = "Line10"
+kind = "money-dollars"
+page = 1
+rect = [306.0, 365.0, 420.0, 377.0]
+pii = false
+
+[[fields]]
+id = "ny.it196.l11"
+field = "Line11"
+kind = "money-dollars"
+page = 1
+rect = [306.0, 306.0, 420.0, 318.0]
+pii = false
+
+[[fields]]
+id = "ny.it196.l12"
+field = "Line12"
+kind = "money-dollars"
+page = 1
+rect = [306.0, 288.0, 420.0, 300.0]
+pii = false
+
+[[fields]]
+id = "ny.it196.l14"
+field = "Line14"
+kind = "money-dollars"
+page = 1
+rect = [306.0, 252.0, 420.0, 264.0]
+pii = false
+
+[[fields]]
+id = "ny.it196.l15"
+field = "Line15"
+kind = "money-dollars"
+page = 1
+rect = [450.0, 234.0, 564.0, 246.0]
+pii = false
+
+[[fields]]
+id = "ny.it196.l16"
+field = "Line16"
+kind = "money-dollars"
+page = 1
+rect = [306.0, 192.0, 420.0, 204.0]
+pii = false
+
+[[fields]]
+id = "ny.it196.l16a"
+field = "line16a"
+kind = "money-dollars"
+page = 1
+rect = [163.05, 174.21, 273.669, 186.21]
+pii = false
+
+[[fields]]
+id = "ny.it196.l16b"
+field = "line16b"
+kind = "money-dollars"
+page = 1
+rect = [163.05, 126.0, 273.669, 138.0]
+pii = false
+
+[[fields]]
+id = "ny.it196.l17"
+field = "Line17"
+kind = "money-dollars"
+page = 1
+rect = [306.0, 107.0, 420.0, 119.0]
+pii = false
+
+[[fields]]
+id = "ny.it196.l18"
+field = "Line18"
+kind = "money-dollars"
+page = 1
+rect = [306.0, 89.0, 420.0, 101.0]
+pii = false
+
+[[fields]]
+id = "ny.it196.l19"
+field = "Line19"
+kind = "money-dollars"
+page = 1
+rect = [450.0, 71.0, 564.0, 83.0]
+pii = false
+
+[[fields]]
+id = "ny.it196.l20"
+field = "Line20"
+kind = "money-dollars"
+page = 2
+rect = [450.0, 684.0, 564.0, 696.0]
+pii = false
+
+[[fields]]
+id = "ny.it196.l21"
+field = "Line21"
+kind = "money-dollars"
+page = 2
+rect = [306.0, 630.0, 420.0, 642.0]
+pii = false
+
+[[fields]]
+id = "ny.it196.l22"
+field = "Line22"
+kind = "money-dollars"
+page = 2
+rect = [306.0, 612.0, 420.0, 624.0]
+pii = false
+
+[[fields]]
+id = "ny.it196.l23"
+field = "Line23"
+kind = "money-dollars"
+page = 2
+rect = [306.0, 594.0, 420.0, 606.0]
+pii = false
+
+[[fields]]
+id = "ny.it196.l24"
+field = "Line24"
+kind = "money-dollars"
+page = 2
+rect = [306.0, 558.0, 420.0, 570.0]
+pii = false
+
+[[fields]]
+id = "ny.it196.l25"
+field = "Line25"
+kind = "money-dollars"
+page = 2
+rect = [306.0, 540.0, 420.0, 552.0]
+pii = false
+
+[[fields]]
+id = "ny.it196.l26"
+field = "Line26"
+kind = "money-dollars"
+page = 2
+rect = [306.0, 522.0, 420.0, 534.0]
+pii = false
+
+[[fields]]
+id = "ny.it196.l27"
+field = "Line27"
+kind = "money-dollars"
+page = 2
+rect = [306.0, 504.0, 420.0, 516.0]
+pii = false
+
+[[fields]]
+id = "ny.it196.l28"
+field = "Line28"
+kind = "money-dollars"
+page = 2
+rect = [450.0, 486.0, 564.0, 498.0]
+pii = false
+
+[[fields]]
+id = "ny.it196.l29"
+field = "Line29"
+kind = "money-dollars"
+page = 2
+rect = [306.0, 444.0, 420.0, 456.0]
+pii = false
+
+[[fields]]
+id = "ny.it196.l30"
+field = "Line30"
+kind = "money-dollars"
+page = 2
+rect = [306.0, 414.0, 420.0, 426.0]
+pii = false
+
+[[fields]]
+id = "ny.it196.l31"
+field = "Line31"
+kind = "money-dollars"
+page = 2
+rect = [306.0, 390.0, 420.0, 402.0]
+pii = false
+
+[[fields]]
+id = "ny.it196.l32"
+field = "Line32"
+kind = "money-dollars"
+page = 2
+rect = [306.0, 372.0, 420.0, 384.0]
+pii = false
+
+[[fields]]
+id = "ny.it196.l33"
+field = "Line33"
+kind = "money-dollars"
+page = 2
+rect = [306.0, 348.0, 420.0, 360.0]
+pii = false
+
+[[fields]]
+id = "ny.it196.l34"
+field = "Line34"
+kind = "money-dollars"
+page = 2
+rect = [306.0, 324.0, 420.0, 336.0]
+pii = false
+
+[[fields]]
+id = "ny.it196.l35"
+field = "Line35"
+kind = "money-dollars"
+page = 2
+rect = [306.0, 306.0, 420.0, 318.0]
+pii = false
+
+[[fields]]
+id = "ny.it196.l36"
+field = "Line36"
+kind = "money-dollars"
+page = 2
+rect = [306.0, 282.0, 420.0, 294.0]
+pii = false
+
+[[fields]]
+id = "ny.it196.l37"
+field = "Line37"
+kind = "money-dollars"
+page = 2
+rect = [306.0, 264.0, 420.0, 276.0]
+pii = false
+
+[[fields]]
+id = "ny.it196.l38"
+field = "Line38"
+kind = "money-dollars"
+page = 2
+rect = [306.0, 240.0, 420.0, 252.0]
+pii = false
+
+[[fields]]
+id = "ny.it196.l39"
+field = "Line39"
+kind = "money-dollars"
+page = 2
+rect = [450.0, 222.0, 564.0, 234.0]
+pii = false
+
+[[fields]]
+id = "ny.it196.l0.fagi_over_204400.no"
+field = "Over_line19"
+kind = "checkbox"
+page = 2
+rect = [57.0, 164.0, 67.0, 174.0]
+pii = false
+on_value = "No"
+
+[[fields]]
+id = "ny.it196.l0.fagi_over_204400.yes"
+field = "Over_line19"
+kind = "checkbox"
+page = 2
+rect = [57.0, 140.0, 67.0, 150.0]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "ny.it196.l40"
+field = "Line40"
+kind = "money-dollars"
+page = 2
+rect = [450.0, 114.0, 564.0, 126.0]
+pii = false
+
+[[fields]]
+id = "ny.it196.l41"
+field = "Line41"
+kind = "money-dollars"
+page = 3
+rect = [450.0, 684.0, 564.0, 696.0]
+pii = false
+
+[[fields]]
+id = "ny.it196.l42"
+field = "Line42"
+kind = "money-dollars"
+page = 3
+rect = [450.0, 665.0, 564.0, 677.0]
+pii = false
+
+[[fields]]
+id = "ny.it196.l43"
+field = "Line43"
+kind = "money-dollars"
+page = 3
+rect = [450.0, 648.0, 564.0, 660.0]
+pii = false
+
+[[fields]]
+id = "ny.it196.l44"
+field = "Line44"
+kind = "money-dollars"
+page = 3
+rect = [450.0, 630.0, 564.0, 642.0]
+pii = false
+
+[[fields]]
+id = "ny.it196.l45"
+field = "Line45"
+kind = "money-dollars"
+page = 3
+rect = [450.0, 612.0, 564.0, 624.0]
+pii = false
+
+[[fields]]
+id = "ny.it196.l46"
+field = "Line46"
+kind = "money-dollars"
+page = 3
+rect = [450.0, 594.0, 564.0, 606.0]
+pii = false
+
+[[fields]]
+id = "ny.it196.l47"
+field = "Line47"
+kind = "money-dollars"
+page = 3
+rect = [450.0, 576.0, 564.0, 588.0]
+pii = false
+
+[[fields]]
+id = "ny.it196.l48"
+field = "Line48"
+kind = "money-dollars"
+page = 3
+rect = [450.0, 558.0, 564.0, 570.0]
+pii = false
+
+[[fields]]
+id = "ny.it196.l49"
+field = "Line49"
+kind = "money-dollars"
+page = 3
+rect = [450.0, 540.0, 564.0, 552.0]
+pii = false

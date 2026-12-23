@@ -1,0 +1,640 @@
+form = "f8863"
+jurisdiction = "us"
+year = 2025
+source = "irs.blank.f8863.2025"
+pdf = "forms/official/2025/f8863.pdf"
+sequence = "50"
+complete = true
+
+[[fields]]
+id = "id.taxpayer.name"
+field = "topmostSubform[0].Page1[0].f1_1[0]"
+kind = "text"
+page = 1
+rect = [36, 683.968, 460.05, 695.969]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.part1"
+field = "topmostSubform[0].Page1[0].SocialSecurity[0].f1_2[0]"
+kind = "text"
+page = 1
+rect = [461.001, 683.968, 504, 695.967]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.part2"
+field = "topmostSubform[0].Page1[0].SocialSecurity[0].f1_3[0]"
+kind = "text"
+page = 1
+rect = [504, 683.968, 533.001, 695.967]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.part3"
+field = "topmostSubform[0].Page1[0].SocialSecurity[0].f1_4[0]"
+kind = "text"
+page = 1
+rect = [533.001, 683.968, 576, 695.967]
+pii = true
+
+[[fields]]
+id = "us.f8863.l1"
+field = "topmostSubform[0].Page1[0].f1_5[0]"
+kind = "money-dollars"
+page = 1
+rect = [504, 623.97, 576, 635.969]
+pii = false
+
+[[fields]]
+id = "us.f8863.l2"
+field = "topmostSubform[0].Page1[0].f1_6[0]"
+kind = "money-dollars"
+page = 1
+rect = [410.4, 599.969, 481.65, 611.968]
+pii = false
+
+[[fields]]
+id = "us.f8863.l3"
+field = "topmostSubform[0].Page1[0].f1_7[0]"
+kind = "money-dollars"
+page = 1
+rect = [410.4, 563.969, 481.65, 575.968]
+pii = false
+
+[[fields]]
+id = "us.f8863.l4"
+field = "topmostSubform[0].Page1[0].f1_8[0]"
+kind = "money-dollars"
+page = 1
+rect = [410.4, 539.968, 481.65, 551.967]
+pii = false
+
+[[fields]]
+id = "us.f8863.l5"
+field = "topmostSubform[0].Page1[0].f1_9[0]"
+kind = "money-dollars"
+page = 1
+rect = [410.4, 515.97, 481.65, 527.969]
+pii = false
+
+[[fields]]
+id = "us.f8863.l6.integer"
+field = "topmostSubform[0].Page1[0].f1_10[0]"
+kind = "text"
+page = 1
+rect = [504, 479.97, 532.8, 491.969]
+pii = false
+
+[[fields]]
+id = "us.f8863.l6.fraction"
+field = "topmostSubform[0].Page1[0].f1_11[0]"
+kind = "text"
+page = 1
+rect = [540, 479.97, 576, 491.969]
+pii = false
+
+[[fields]]
+id = "us.f8863.l7.restricted"
+field = "topmostSubform[0].Page1[0].c1_1[0]"
+kind = "checkbox"
+page = 1
+rect = [464, 433.968, 472, 441.968]
+pii = false
+on_value = "1"
+
+[[fields]]
+id = "us.f8863.l7"
+field = "topmostSubform[0].Page1[0].f1_12[0]"
+kind = "money-dollars"
+page = 1
+rect = [504, 431.968, 576, 443.967]
+pii = false
+
+[[fields]]
+id = "us.f8863.l8"
+field = "topmostSubform[0].Page1[0].f1_13[0]"
+kind = "money-dollars"
+page = 1
+rect = [504, 407.97, 576, 419.969]
+pii = false
+
+[[fields]]
+id = "us.f8863.l9"
+field = "topmostSubform[0].Page1[0].f1_14[0]"
+kind = "money-dollars"
+page = 1
+rect = [504, 383.969, 576, 395.968]
+pii = false
+
+[[fields]]
+id = "us.f8863.l10"
+field = "topmostSubform[0].Page1[0].f1_15[0]"
+kind = "money-dollars"
+page = 1
+rect = [504, 359.968, 576, 371.967]
+pii = false
+
+[[fields]]
+id = "us.f8863.l11"
+field = "topmostSubform[0].Page1[0].f1_16[0]"
+kind = "money-dollars"
+page = 1
+rect = [504, 347.969, 576, 359.968]
+pii = false
+
+[[fields]]
+id = "us.f8863.l12"
+field = "topmostSubform[0].Page1[0].f1_17[0]"
+kind = "money-dollars"
+page = 1
+rect = [504, 335.97, 576, 347.969]
+pii = false
+
+[[fields]]
+id = "us.f8863.l13"
+field = "topmostSubform[0].Page1[0].f1_18[0]"
+kind = "money-dollars"
+page = 1
+rect = [410.4, 311.969, 481.65, 323.968]
+pii = false
+
+[[fields]]
+id = "us.f8863.l14"
+field = "topmostSubform[0].Page1[0].f1_19[0]"
+kind = "money-dollars"
+page = 1
+rect = [410.4, 275.969, 481.65, 287.968]
+pii = false
+
+[[fields]]
+id = "us.f8863.l15"
+field = "topmostSubform[0].Page1[0].f1_20[0]"
+kind = "money-dollars"
+page = 1
+rect = [410.4, 251.968, 481.65, 263.967]
+pii = false
+
+[[fields]]
+id = "us.f8863.l16"
+field = "topmostSubform[0].Page1[0].f1_21[0]"
+kind = "money-dollars"
+page = 1
+rect = [410.4, 227.97, 481.65, 239.969]
+pii = false
+
+[[fields]]
+id = "us.f8863.l17.integer"
+field = "topmostSubform[0].Page1[0].f1_22[0]"
+kind = "text"
+page = 1
+rect = [504, 191.97, 532.8, 203.969]
+pii = false
+
+[[fields]]
+id = "us.f8863.l17.fraction"
+field = "topmostSubform[0].Page1[0].f1_23[0]"
+kind = "text"
+page = 1
+rect = [540, 191.97, 576, 203.969]
+pii = false
+
+[[fields]]
+id = "us.f8863.l18"
+field = "topmostSubform[0].Page1[0].f1_24[0]"
+kind = "money-dollars"
+page = 1
+rect = [504, 167.969, 576, 179.968]
+pii = false
+
+[[fields]]
+id = "us.f8863.l19"
+field = "topmostSubform[0].Page1[0].f1_25[0]"
+kind = "money-dollars"
+page = 1
+rect = [504, 143.968, 576, 155.967]
+pii = false
+
+[[fields]]
+id = "id.taxpayer.name.page2"
+field = "topmostSubform[0].Page2[0].f2_1[0]"
+kind = "text"
+page = 2
+rect = [36, 719.968, 460.05, 731.969]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page2.part1"
+field = "topmostSubform[0].Page2[0].SSN[0].f2_2[0]"
+kind = "text"
+page = 2
+rect = [460.8, 719.968, 504, 731.967]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page2.part2"
+field = "topmostSubform[0].Page2[0].SSN[0].f2_3[0]"
+kind = "text"
+page = 2
+rect = [504, 719.968, 532.8, 731.967]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page2.part3"
+field = "topmostSubform[0].Page2[0].SSN[0].f2_4[0]"
+kind = "text"
+page = 2
+rect = [532.8, 719.968, 576, 731.967]
+pii = true
+
+[[fields]]
+id = "id.edu.student.name"
+field = "topmostSubform[0].Page2[0].f2-5[0]"
+kind = "text"
+page = 2
+rect = [50.4, 635.969, 308.85, 659.969]
+pii = true
+
+[[fields]]
+id = "id.edu.student.ssn.part1"
+field = "topmostSubform[0].Page2[0].StudentSSN[0].f2_6[0]"
+kind = "text"
+page = 2
+rect = [324, 635.969, 417.6, 647.968]
+pii = true
+
+[[fields]]
+id = "id.edu.student.ssn.part2"
+field = "topmostSubform[0].Page2[0].StudentSSN[0].f2_7[0]"
+kind = "text"
+page = 2
+rect = [417.6, 635.969, 482.4, 647.968]
+pii = true
+
+[[fields]]
+id = "id.edu.student.ssn.part3"
+field = "topmostSubform[0].Page2[0].StudentSSN[0].f2_8[0]"
+kind = "text"
+page = 2
+rect = [482.4, 635.969, 576, 647.968]
+pii = true
+
+[[fields]]
+id = "id.edu.student.institution.0.name"
+field = "topmostSubform[0].Page2[0].Line22a[0].f2_9[0]"
+kind = "text"
+page = 2
+rect = [36, 599.966, 308.85, 611.967]
+pii = true
+
+[[fields]]
+id = "id.edu.student.institution.0.address"
+field = "topmostSubform[0].Page2[0].Line22a[0].f2_10[0]"
+kind = "text"
+page = 2
+rect = [36, 539.968, 308.85, 567.969]
+pii = true
+
+[[fields]]
+id = "us.f8863.student.l22.0.received2025.yes"
+field = "topmostSubform[0].Page2[0].Line22a[0].c2_1[0]"
+kind = "checkbox"
+page = 2
+rect = [226.4, 523.968, 234.4, 531.968]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "us.f8863.student.l22.0.received2025.no"
+field = "topmostSubform[0].Page2[0].Line22a[0].c2_1[1]"
+kind = "checkbox"
+page = 2
+rect = [269.6, 523.968, 277.6, 531.968]
+pii = false
+on_value = "No"
+
+[[fields]]
+id = "us.f8863.student.l22.0.received2024box7.yes"
+field = "topmostSubform[0].Page2[0].Line22a[0].c2_2[0]"
+kind = "checkbox"
+page = 2
+rect = [226.4, 493.967, 234.4, 501.967]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "us.f8863.student.l22.0.received2024box7.no"
+field = "topmostSubform[0].Page2[0].Line22a[0].c2_2[1]"
+kind = "checkbox"
+page = 2
+rect = [269.6, 493.967, 277.6, 501.967]
+pii = false
+on_value = "No"
+
+[[fields]]
+id = "id.edu.student.institution.0.ein.digit0"
+field = "topmostSubform[0].Page2[0].Line22a[0].f2_11[0]"
+kind = "text"
+page = 2
+rect = [64.8, 419.969, 79.2, 431.968]
+pii = true
+
+[[fields]]
+id = "id.edu.student.institution.0.ein.digit1"
+field = "topmostSubform[0].Page2[0].Line22a[0].f2_12[0]"
+kind = "text"
+page = 2
+rect = [86.4, 419.969, 100.8, 431.968]
+pii = true
+
+[[fields]]
+id = "id.edu.student.institution.0.ein.digit2"
+field = "topmostSubform[0].Page2[0].Line22a[0].f2_13[0]"
+kind = "text"
+page = 2
+rect = [122.4, 419.969, 136.8, 431.968]
+pii = true
+
+[[fields]]
+id = "id.edu.student.institution.0.ein.digit3"
+field = "topmostSubform[0].Page2[0].Line22a[0].f2_14[0]"
+kind = "text"
+page = 2
+rect = [144, 419.969, 158.4, 431.968]
+pii = true
+
+[[fields]]
+id = "id.edu.student.institution.0.ein.digit4"
+field = "topmostSubform[0].Page2[0].Line22a[0].f2_15[0]"
+kind = "text"
+page = 2
+rect = [165.6, 419.969, 180, 431.968]
+pii = true
+
+[[fields]]
+id = "id.edu.student.institution.0.ein.digit5"
+field = "topmostSubform[0].Page2[0].Line22a[0].f2_16[0]"
+kind = "text"
+page = 2
+rect = [187.2, 419.969, 201.6, 431.968]
+pii = true
+
+[[fields]]
+id = "id.edu.student.institution.0.ein.digit6"
+field = "topmostSubform[0].Page2[0].Line22a[0].f2_17[0]"
+kind = "text"
+page = 2
+rect = [208.8, 419.969, 223.2, 431.968]
+pii = true
+
+[[fields]]
+id = "id.edu.student.institution.0.ein.digit7"
+field = "topmostSubform[0].Page2[0].Line22a[0].f2_18[0]"
+kind = "text"
+page = 2
+rect = [230.4, 419.969, 244.8, 431.968]
+pii = true
+
+[[fields]]
+id = "id.edu.student.institution.0.ein.digit8"
+field = "topmostSubform[0].Page2[0].Line22a[0].f2_19[0]"
+kind = "text"
+page = 2
+rect = [252, 419.969, 266.4, 431.968]
+pii = true
+
+[[fields]]
+id = "id.edu.student.institution.1.name"
+field = "topmostSubform[0].Page2[0].Line22b[0].f2_20[0]"
+kind = "text"
+page = 2
+rect = [310.6, 599.966, 576, 611.967]
+pii = true
+
+[[fields]]
+id = "id.edu.student.institution.1.address"
+field = "topmostSubform[0].Page2[0].Line22b[0].f2_21[0]"
+kind = "text"
+page = 2
+rect = [310.6, 539.968, 576, 567.969]
+pii = true
+
+[[fields]]
+id = "us.f8863.student.l22.1.received2025.yes"
+field = "topmostSubform[0].Page2[0].Line22b[0].c2_3[0]"
+kind = "checkbox"
+page = 2
+rect = [500, 523.968, 508, 531.968]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "us.f8863.student.l22.1.received2025.no"
+field = "topmostSubform[0].Page2[0].Line22b[0].c2_3[1]"
+kind = "checkbox"
+page = 2
+rect = [543.2, 523.968, 551.2, 531.968]
+pii = false
+on_value = "No"
+
+[[fields]]
+id = "us.f8863.student.l22.1.received2024box7.yes"
+field = "topmostSubform[0].Page2[0].Line22b[0].c2_4[0]"
+kind = "checkbox"
+page = 2
+rect = [500, 493.967, 508, 501.967]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "us.f8863.student.l22.1.received2024box7.no"
+field = "topmostSubform[0].Page2[0].Line22b[0].c2_4[1]"
+kind = "checkbox"
+page = 2
+rect = [543.2, 493.967, 551.2, 501.967]
+pii = false
+on_value = "No"
+
+[[fields]]
+id = "id.edu.student.institution.1.ein.digit0"
+field = "topmostSubform[0].Page2[0].Line22b[0].f2_22[0]"
+kind = "text"
+page = 2
+rect = [338.4, 419.969, 352.8, 431.968]
+pii = true
+
+[[fields]]
+id = "id.edu.student.institution.1.ein.digit1"
+field = "topmostSubform[0].Page2[0].Line22b[0].f2_23[0]"
+kind = "text"
+page = 2
+rect = [360, 419.969, 374.4, 431.968]
+pii = true
+
+[[fields]]
+id = "id.edu.student.institution.1.ein.digit2"
+field = "topmostSubform[0].Page2[0].Line22b[0].f2_24[0]"
+kind = "text"
+page = 2
+rect = [396, 419.969, 410.4, 431.968]
+pii = true
+
+[[fields]]
+id = "id.edu.student.institution.1.ein.digit3"
+field = "topmostSubform[0].Page2[0].Line22b[0].f2_25[0]"
+kind = "text"
+page = 2
+rect = [417.6, 419.969, 432, 431.968]
+pii = true
+
+[[fields]]
+id = "id.edu.student.institution.1.ein.digit4"
+field = "topmostSubform[0].Page2[0].Line22b[0].f2_26[0]"
+kind = "text"
+page = 2
+rect = [439.2, 419.969, 453.6, 431.968]
+pii = true
+
+[[fields]]
+id = "id.edu.student.institution.1.ein.digit5"
+field = "topmostSubform[0].Page2[0].Line22b[0].f2_27[0]"
+kind = "text"
+page = 2
+rect = [460.8, 419.969, 475.2, 431.968]
+pii = true
+
+[[fields]]
+id = "id.edu.student.institution.1.ein.digit6"
+field = "topmostSubform[0].Page2[0].Line22b[0].f2_28[0]"
+kind = "text"
+page = 2
+rect = [482.4, 419.969, 496.8, 431.968]
+pii = true
+
+[[fields]]
+id = "id.edu.student.institution.1.ein.digit7"
+field = "topmostSubform[0].Page2[0].Line22b[0].f2_29[0]"
+kind = "text"
+page = 2
+rect = [504, 419.969, 518.4, 431.968]
+pii = true
+
+[[fields]]
+id = "id.edu.student.institution.1.ein.digit8"
+field = "topmostSubform[0].Page2[0].Line22b[0].f2_30[0]"
+kind = "text"
+page = 2
+rect = [525.6, 419.969, 540, 431.968]
+pii = true
+
+[[fields]]
+id = "us.f8863.student.l23.yes"
+field = "topmostSubform[0].Page2[0].c2_5[0]"
+kind = "checkbox"
+page = 2
+rect = [315.4, 384.967, 325.4, 394.967]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "us.f8863.student.l23.no"
+field = "topmostSubform[0].Page2[0].c2_5[1]"
+kind = "checkbox"
+page = 2
+rect = [452.2, 384.967, 462.2, 394.967]
+pii = false
+on_value = "No"
+
+[[fields]]
+id = "us.f8863.student.l24.yes"
+field = "topmostSubform[0].Page2[0].c2_6[0]"
+kind = "checkbox"
+page = 2
+rect = [315.4, 330.967, 325.4, 340.967]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "us.f8863.student.l24.no"
+field = "topmostSubform[0].Page2[0].c2_6[1]"
+kind = "checkbox"
+page = 2
+rect = [452.2, 330.967, 462.2, 340.967]
+pii = false
+on_value = "No"
+
+[[fields]]
+id = "us.f8863.student.l25.yes"
+field = "topmostSubform[0].Page2[0].c2_7[0]"
+kind = "checkbox"
+page = 2
+rect = [315.4, 276.967, 325.4, 286.967]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "us.f8863.student.l25.no"
+field = "topmostSubform[0].Page2[0].c2_7[1]"
+kind = "checkbox"
+page = 2
+rect = [452.2, 276.967, 462.2, 286.967]
+pii = false
+on_value = "No"
+
+[[fields]]
+id = "us.f8863.student.l26.yes"
+field = "topmostSubform[0].Page2[0].c2_8[0]"
+kind = "checkbox"
+page = 2
+rect = [315.4, 240.967, 325.4, 250.967]
+pii = false
+on_value = "Yes"
+
+[[fields]]
+id = "us.f8863.student.l26.no"
+field = "topmostSubform[0].Page2[0].c2_8[1]"
+kind = "checkbox"
+page = 2
+rect = [452.2, 240.967, 462.2, 250.967]
+pii = false
+on_value = "No"
+
+[[fields]]
+id = "us.f8863.student.l27"
+field = "topmostSubform[0].Page2[0].f2_31[0]"
+kind = "money-dollars"
+page = 2
+rect = [504, 167.969, 576, 179.968]
+pii = false
+
+[[fields]]
+id = "us.f8863.student.l28"
+field = "topmostSubform[0].Page2[0].f2_32[0]"
+kind = "money-dollars"
+page = 2
+rect = [504, 155.97, 576, 167.969]
+pii = false
+
+[[fields]]
+id = "us.f8863.student.l29"
+field = "topmostSubform[0].Page2[0].f2_33[0]"
+kind = "money-dollars"
+page = 2
+rect = [504, 143.968, 576, 155.967]
+pii = false
+
+[[fields]]
+id = "us.f8863.student.l30"
+field = "topmostSubform[0].Page2[0].f2_34[0]"
+kind = "money-dollars"
+page = 2
+rect = [504, 119.97, 576, 131.969]
+pii = false
+
+[[fields]]
+id = "us.f8863.student.l31"
+field = "topmostSubform[0].Page2[0].f2_35[0]"
+kind = "money-dollars"
+page = 2
+rect = [504, 83.97, 576, 95.969]
+pii = false

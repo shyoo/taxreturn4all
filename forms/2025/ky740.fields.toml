@@ -1,0 +1,432 @@
+form = "f740"
+jurisdiction = "ky"
+year = 2025
+source = "ky-dor.f740.2025"
+pdf = "research/cache/ky-dor.f740.2025.pdf"
+sequence = "0"
+complete = false
+
+[[fields]]
+id = "id.spouse.ssn"
+field = "740SpouseSSN"
+kind = "ssn"
+page = 1
+rect = [35.353, 635.849, 172.643, 654.818]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "740PrimarySSN"
+kind = "ssn"
+page = 1
+rect = [186.122, 635.813, 323.412, 654.783]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name"
+field = "740Name"
+kind = "text"
+page = 1
+rect = [29.7397, 598.32, 329.682, 617.851]
+pii = true
+
+[[fields]]
+id = "id.address.street"
+field = "740StreetAddress2"
+kind = "text"
+page = 1
+rect = [30.1728, 561.598, 329.302, 581.129]
+pii = true
+
+[[fields]]
+id = "id.address.city"
+field = "740City"
+kind = "text"
+page = 1
+rect = [30.3446, 525.176, 233.271, 544.708]
+pii = true
+
+[[fields]]
+id = "id.address.state"
+field = "740State"
+kind = "text"
+page = 1
+rect = [234.155, 525.652, 273.445, 544.53]
+pii = true
+
+[[fields]]
+id = "id.address.zip"
+field = "740Zip"
+kind = "text"
+page = 1
+rect = [274.7, 525.689, 329.372, 544.239]
+pii = true
+
+[[fields]]
+id = "ky.f740.l0.filing.single"
+field = "740FilingStatus"
+kind = "checkbox"
+page = 1
+rect = [40.6309, 496.453, 53.6127, 508.453]
+pii = false
+on_value = "Single"
+
+[[fields]]
+id = "ky.f740.l0.filing.combined"
+field = "740FilingStatus"
+kind = "checkbox"
+page = 1
+rect = [40.6309, 480.953, 53.2854, 494.262]
+pii = false
+on_value = "Combined"
+
+[[fields]]
+id = "ky.f740.l0.filing.joint"
+field = "740FilingStatus"
+kind = "checkbox"
+page = 1
+rect = [40.6309, 461.953, 53.6127, 475.262]
+pii = false
+on_value = "Joint"
+
+[[fields]]
+id = "ky.f740.l0.filing.separate"
+field = "740FilingStatus"
+kind = "checkbox"
+page = 1
+rect = [40.6309, 446.953, 53.6127, 459.935]
+pii = false
+on_value = "Separate"
+
+[[fields]]
+id = "ky.f740.l5"
+field = "740Line5B"
+kind = "money-dollars"
+page = 1
+rect = [482.581, 364.371, 563.082, 376.871]
+pii = false
+
+[[fields]]
+id = "ky.f740.l6"
+field = "740Line6B"
+kind = "money-dollars"
+page = 1
+rect = [482.581, 344.546, 563.082, 357.046]
+pii = false
+
+[[fields]]
+id = "ky.f740.l7"
+field = "740Line7B"
+kind = "money-dollars"
+page = 1
+rect = [482.581, 325.046, 563.082, 337.546]
+pii = false
+
+[[fields]]
+id = "ky.f740.l8"
+field = "740Line8B"
+kind = "money-dollars"
+page = 1
+rect = [482.581, 305.546, 563.082, 318.046]
+pii = false
+
+[[fields]]
+id = "ky.f740.l9"
+field = "740Line9B"
+kind = "money-dollars"
+page = 1
+rect = [482.581, 287.046, 563.082, 299.546]
+pii = false
+
+[[fields]]
+id = "ky.f740.l10"
+field = "740Line10B"
+kind = "money-dollars"
+page = 1
+rect = [482.581, 248.546, 563.082, 261.046]
+pii = false
+
+[[fields]]
+id = "ky.f740.l11"
+field = "740Line11B"
+kind = "money-dollars"
+page = 1
+rect = [482.581, 230.046, 563.082, 242.546]
+pii = false
+
+[[fields]]
+id = "ky.f740.l12"
+field = "740Line12B"
+kind = "money-dollars"
+page = 1
+rect = [482.581, 211.546, 563.082, 224.046]
+pii = false
+
+[[fields]]
+id = "ky.f740.l13"
+field = "740Line13B"
+kind = "money-dollars"
+page = 1
+rect = [482.581, 172.546, 563.082, 185.046]
+pii = false
+
+[[fields]]
+id = "ky.f740.l14"
+field = "740Line14B"
+kind = "money-dollars"
+page = 1
+rect = [482.581, 154.546, 563.082, 167.046]
+pii = false
+
+[[fields]]
+id = "ky.f740.l15"
+field = "740Line15B"
+kind = "money-dollars"
+page = 1
+rect = [482.581, 135.546, 563.082, 148.046]
+pii = false
+
+[[fields]]
+id = "ky.f740.l16"
+field = "740Line16B"
+kind = "money-dollars"
+page = 1
+rect = [482.581, 115.546, 563.082, 128.046]
+pii = false
+
+[[fields]]
+id = "ky.f740.l17"
+field = "740Line17B"
+kind = "money-dollars"
+page = 1
+rect = [482.581, 97.5456, 563.082, 110.046]
+pii = false
+
+[[fields]]
+id = "ky.f740.l18"
+field = "740Line18B"
+kind = "money-dollars"
+page = 1
+rect = [482.581, 77.5456, 563.082, 90.0456]
+pii = false
+
+[[fields]]
+id = "ky.f740.l19"
+field = "740Line19"
+kind = "money-dollars"
+page = 1
+rect = [482.581, 59.5456, 563.082, 72.0456]
+pii = false
+
+[[fields]]
+id = "ky.f740.l20.s1"
+field = "740FSCheckbox"
+kind = "checkbox"
+page = 2
+rect = [489.634, 678.426, 505.001, 691.138]
+pii = false
+on_value = "1"
+
+[[fields]]
+id = "ky.f740.l20.s2"
+field = "740FSCheckbox"
+kind = "checkbox"
+page = 2
+rect = [518.61, 678.426, 533.977, 691.138]
+pii = false
+on_value = "2"
+
+[[fields]]
+id = "ky.f740.l20.s3"
+field = "740FSCheckbox"
+kind = "checkbox"
+page = 2
+rect = [546.111, 678.426, 561.477, 691.138]
+pii = false
+on_value = "3"
+
+[[fields]]
+id = "ky.f740.l20.s4"
+field = "740FSCheckbox"
+kind = "checkbox"
+page = 2
+rect = [570.789, 678.426, 586.156, 691.138]
+pii = false
+on_value = "4"
+
+[[fields]]
+id = "ky.f740.l21.decimal"
+field = "740Line21FSTCdecimal"
+kind = "text"
+page = 2
+rect = [256.367, 657.026, 290.158, 671.01]
+pii = false
+
+[[fields]]
+id = "ky.f740.l21.pct"
+field = "740Line21FSTCPercentage"
+kind = "text"
+page = 2
+rect = [295.044, 657.378, 325.278, 670.01]
+pii = false
+
+[[fields]]
+id = "ky.f740.l21"
+field = "740Line21"
+kind = "money-dollars"
+page = 2
+rect = [482.673, 656.936, 563.673, 669.436]
+pii = false
+
+[[fields]]
+id = "ky.f740.l22"
+field = "740Line22"
+kind = "money-dollars"
+page = 2
+rect = [482.673, 637.936, 563.673, 650.436]
+pii = false
+
+[[fields]]
+id = "ky.f740.l23"
+field = "740Line23"
+kind = "money-dollars"
+page = 2
+rect = [482.673, 618.936, 563.673, 631.436]
+pii = false
+
+[[fields]]
+id = "ky.f740.l24"
+field = "740Line24"
+kind = "money-dollars"
+page = 2
+rect = [482.673, 599.936, 563.673, 612.436]
+pii = false
+
+[[fields]]
+id = "ky.f740.l26"
+field = "740Line26"
+kind = "money-dollars"
+page = 2
+rect = [482.673, 561.936, 563.673, 574.436]
+pii = false
+
+[[fields]]
+id = "ky.f740.l27"
+field = "740Line27"
+kind = "money-dollars"
+page = 2
+rect = [482.673, 542.936, 563.673, 555.436]
+pii = false
+
+[[fields]]
+id = "ky.f740.l28"
+field = "740Line28"
+kind = "money-dollars"
+page = 2
+rect = [482.673, 523.936, 563.673, 536.436]
+pii = false
+
+[[fields]]
+id = "ky.f740.l30"
+field = "740Line30"
+kind = "money-dollars"
+page = 2
+rect = [482.673, 485.707, 563.673, 498.418]
+pii = false
+
+[[fields]]
+id = "ky.f740.l31a"
+field = "740Line31a"
+kind = "money-dollars"
+page = 2
+rect = [357.719, 451.253, 435.719, 463.964]
+pii = false
+
+[[fields]]
+id = "ky.f740.l31b"
+field = "740Line31b"
+kind = "money-dollars"
+page = 2
+rect = [357.719, 432.722, 435.719, 445.433]
+pii = false
+
+[[fields]]
+id = "ky.f740.l32"
+field = "740Line32"
+kind = "money-dollars"
+page = 2
+rect = [482.673, 278.463, 563.673, 291.174]
+pii = false
+
+[[fields]]
+id = "ky.f740.l33"
+field = "740Line33"
+kind = "money-dollars"
+page = 2
+rect = [482.673, 258.413, 563.673, 271.124]
+pii = false
+
+[[fields]]
+id = "ky.f740.l35"
+field = "740Line35"
+kind = "money-dollars"
+page = 2
+rect = [482.673, 163.189, 563.673, 175.9]
+pii = false
+
+[[fields]]
+id = "ky.f740.l36"
+field = "740Line36"
+kind = "money-dollars"
+page = 2
+rect = [482.673, 124.846, 563.673, 137.557]
+pii = false
+
+[[fields]]
+id = "ky.f740.l37"
+field = "740Line37"
+kind = "money-dollars"
+page = 2
+rect = [482.673, 87.171, 563.673, 99.882]
+pii = false
+
+[[fields]]
+id = "ky.f740.l39"
+field = "740Line39"
+kind = "money-dollars"
+page = 3
+rect = [481.714, 448.92, 562.714, 461.631]
+pii = false
+
+[[fields]]
+id = "ky.f740.l40"
+field = "740Line40"
+kind = "money-dollars"
+page = 3
+rect = [481.714, 430.209, 562.714, 442.92]
+pii = false
+
+[[fields]]
+id = "ky.f740.l41"
+field = "740Line41"
+kind = "money-dollars"
+page = 3
+rect = [481.714, 392.161, 562.714, 404.871]
+pii = false
+
+[[fields]]
+id = "id.taxpayer.phone"
+field = "740DaytimePhoneNum"
+kind = "text"
+page = 3
+rect = [476.867, 238.555, 580.593, 252.269]
+pii = true
+
+[[fields]]
+id = "ky.f740.l0.no_fed_copy"
+field = "740Enclose1040Checkbox"
+kind = "checkbox"
+page = 3
+rect = [164.76, 102.913, 176.76, 114.913]
+pii = false
+on_value = "Yes"

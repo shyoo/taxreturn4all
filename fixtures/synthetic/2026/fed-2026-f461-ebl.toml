@@ -1,0 +1,40 @@
+[meta]
+id = "fed-2026-f461-ebl"
+tax_year = 2026
+jurisdictions = ["us"]
+provenance = "synthetic"
+source = "research/specs/2026/us/phase6-forms.md Section 2.3; irs.dft.f461.2026; irs.dft.i461.2026 p. 2; irs.rp-25-32.2025 § 4.31"
+notes = "Single filer with -$400,000 Schedule C business loss, $50,000 other trade/business gain (line 8), and $10,000 non-business capital gain (backed out on line 10): -$350,000 net business loss vs $256,000 threshold -> $94,000 disallowed excess business loss on Schedule 1 line 8p."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1980-03-10"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.schc.0.owner" = "taxpayer"
+"us.schc.0.gross_receipts" = "100000.00"
+"us.schc.0.other_expenses" = "500000.00"
+"us.f461.l8_other" = "50000.00"
+"us.schd.filed" = true
+"us.schd.l8a.d" = "20000.00"
+"us.schd.l8a.e" = "10000.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "150000.00", "2" = "0.00" }
+
+[expected]
+"us.f461.l2" = "-400000"
+"us.f461.l3" = "10000"
+"us.f461.l8" = "50000"
+"us.f461.l9" = "-340000"
+"us.f461.l10" = "10000"
+"us.f461.l12" = "10000"
+"us.f461.l13" = "-10000"
+"us.f461.l14" = "-350000"
+"us.f461.l15" = "256000"
+"us.f461.l16" = "-94000"
+"us.f461.excess_business_loss" = "94000"
+"us.sch1.l8p" = "94000"
+"us.sch1.l10" = "-306000"

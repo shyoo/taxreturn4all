@@ -1,0 +1,35 @@
+[meta]
+id = "fed-2026-f8839-adoption"
+tax_year = 2026
+jurisdictions = ["us"]
+provenance = "synthetic"
+source = "research/specs/2026/us/phase6-forms.md Section 1.6; irs.dft.f8839.2026; irs.dft.i8839.2026; irs.rp-25-32.2025 §§ 4.04, 4.18"
+notes = "Single $60,000 W-2 filer with 1 U.S. non-special-needs adoption finalized in 2026 ($20,000 qualified expenses -> capped at $17,670): $5,120 refundable credit (1040 line 30), $5,020 nonrefundable absorbed (Schedule 3 line 6c), and $7,530 carryforward to 2027 (line 18b)."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1985-04-01"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.f8839.child.0.final_in_2026" = true
+"us.f8839.child.0.qualified_expenses" = "20000.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "2" = "5000.00" }
+
+[expected]
+"us.f1040.l11b" = "60000"
+"us.f1040.l15" = "43900"
+"us.f1040.l16" = "5020"
+"us.f8839.child.0.l6" = "17670"
+"us.f8839.l13" = "5120"
+"us.f1040.l30" = "5120"
+"us.f8839.l14" = "12550"
+"us.f8839.l18a" = "5020"
+"us.sch3.l6c" = "5020"
+"us.f1040.l20" = "5020"
+"us.f8839.l18b" = "7530"
+"us.f1040.l32" = "5120"
+"us.f1040.l35a" = "10120"

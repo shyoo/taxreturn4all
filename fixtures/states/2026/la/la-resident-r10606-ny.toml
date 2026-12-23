@@ -1,0 +1,46 @@
+[meta]
+id = "la-resident-r10606-ny"
+tax_year = 2026
+jurisdictions = ["us", "la"]
+provenance = "synthetic"
+source = "LA Form R-10606 (1/26); LA Schedule C Line 1; RIB 26-019 (2026); research/specs/2026/la/phase2.md"
+notes = "Phase 2 Worked Example 4: Single full-year LA resident with $60,000 LA W-2 and $40,000 NY W-2 ($3,000 NY tax paid). R-10606 Col 3 = 0.4000, Col 4 = $5,135, Col 5 = $34,865, Col 6 = 0.4000, Col 7 = $1,046 -> Col 9 / Sch C Line 1B = $1,046 -> net LA tax $1,569."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1986-08-19"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"la.residency" = "full_year_resident"
+"la.other_state_credit_claimed" = true
+"la.ostc.other_state" = "NY"
+"la.ostc.qualifying_income" = "40000.00"
+"la.ostc.tax_paid" = "3000.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "15" = "LA", "16" = "60000.00", "17" = "0.00" }
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "40000.00", "15" = "NY", "16" = "40000.00", "17" = "3000.00" }
+
+[expected]
+"la.it540.l7" = "100000"
+"la.it540.l8" = "12838"
+"la.it540.l10" = "87162"
+"la.it540.l11" = "2615"
+"la.r10606.col2" = "40000"
+"la.r10606.col4" = "5135"
+"la.r10606.col5" = "34865"
+"la.r10606.col7" = "1046"
+"la.r10606.col8" = "3000"
+"la.r10606.col9" = "1046"
+"la.it540.l12" = "1046"
+"la.it540.l13" = "1569"
+"la.summary.agi" = "100000"
+"la.summary.total_tax" = "1569"
+"la.summary.refund_or_owed" = "-1569"

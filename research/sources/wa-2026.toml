@@ -1,0 +1,67 @@
+# Washington State tax sources, tax year 2026.
+
+[[source]]
+id = "wa-dor.income-tax.2026"
+title = "Washington Department of Revenue — Income Tax"
+publisher = "WA-DOR"
+url = "https://dor.wa.gov/taxes-rates/income-tax"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "159fd6f295ac0227529fb857739d7b7bcb20de36bddac38c3ca744cf58253c05"
+format = "html"
+notes = "Confirms Washington does not currently have an individual income tax for TY2026 (new 9.9% tax over $1M under SB 6346 takes effect Jan. 1, 2028, first returns due April 2029)."
+
+[[source]]
+id = "wa-dor.capital-gains-tax.2026"
+title = "Washington Department of Revenue — Capital Gains Tax Overview"
+publisher = "WA-DOR"
+url = "https://dor.wa.gov/taxes-rates/other-taxes/capital-gains-tax"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "0bced095a0109cccbece6bc8e2ae0ef9bf8b75b4cf14464632e18a0fa8534a2e"
+format = "html"
+notes = "Official WA DOR overview of Capital Gains Excise Tax (RCW 82.87), exemptions, deductions, and TY2026 prepayment option."
+
+[[source]]
+id = "wa-dor.capital-gains-owe.2026"
+title = "Washington Department of Revenue — Do you owe capital gains tax?"
+publisher = "WA-DOR"
+url = "https://dor.wa.gov/taxes-rates/other-taxes/capital-gains-tax/do-you-owe-capital-gains-tax"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "465c4d89d6b3339cb10ff7f958f0f04502c79d9615bf88a2cd893c1a419bc4e1"
+format = "html"
+notes = "Publishes official TY2026 inflation-adjusted Capital Gains thresholds: $290,000 standard deduction, $290,000 charitable donation threshold, $116,000 max charitable deduction, and $11,578,000 QFOSB max income."
+
+[[source]]
+id = "wa-dor.capital-gains-faq.2026"
+title = "Washington Department of Revenue — Frequently Asked Questions about Washington's Capital Gains Tax"
+publisher = "WA-DOR"
+url = "https://dor.wa.gov/taxes-rates/other-taxes/capital-gains-tax/frequently-asked-questions-about-washingtons-capital-gains-tax"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "bb29199406375f7d8fbbde7f54df8eca23fec30db225e65a3662610f994eea5e"
+format = "html"
+notes = "Confirms no return filing requirement when gains are exempt or <= standard deduction, and documents TY2026 prepayment availability starting Oct. 15, 2026."
+
+[[source]]
+id = "wa-leg.rcw-82-87-040.2026"
+title = "RCW 82.87.040 — Tax imposed—Long-term capital assets"
+publisher = "WA-Legislature"
+url = "https://app.leg.wa.gov/rcw/default.aspx?cite=82.87.040"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "3621c7fd3f7b3342c96c9f800e7f6e49edee8ec0076459c50e9c52b4ffcdc436"
+format = "html"
+notes = "Statutory tiered rate structure: 7% base tax plus 2.90% additional tax (9.9% total) on Washington capital gains exceeding $1,000,000."
+
+[[source]]
+id = "wa-leg.rcw-82-87-060.2026"
+title = "RCW 82.87.060 — Deductions"
+publisher = "WA-Legislature"
+url = "https://app.leg.wa.gov/rcw/default.aspx?cite=82.87.060"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "97c7ce6ca66a873346f79a0f05ff922367d9ab33bb09a5d858b3705761eaea57"
+format = "html"
+notes = "Statutory standard deduction (shared by spouses/domestic partners regardless of joint or separate returns) and charitable donation deduction."

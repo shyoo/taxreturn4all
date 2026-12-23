@@ -1,0 +1,26 @@
+[meta]
+id = "federal-senior"
+tax_year = 2025
+jurisdictions = ["us"]
+provenance = "synthetic"
+source = "IRS i1040gi (2025), Tax Table pp.68-79 and cited form worksheets"
+notes = "Born 1960: standard 15,750+2,000=17,750; MAGI 70,000 below 75,000 gives senior deduction 6,000. Taxable=46,250. Table midpoint 46,275: 1,192.50+(46,275-11,925)*12%=5,314.50 -> 5,315."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1960-02-14"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "70000.00" }
+
+[expected]
+"us.f1040.l12e" = "17750"
+"us.sch1a.l37" = "6000"
+"us.f1040.l15" = "46250"
+"us.f1040.l16" = "5315"
+"us.f1040.l24" = "5315"

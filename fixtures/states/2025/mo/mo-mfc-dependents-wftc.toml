@@ -1,0 +1,73 @@
+[meta]
+id = "mo-mfc-dependents-wftc"
+tax_year = 2025
+jurisdictions = ["us", "mo"]
+provenance = "synthetic"
+source = "modor.f1040.2025; modor.i1040.2025 pp.6-10; modor.mowftc.2025 pp.1-2; modor.taxchart.2025"
+notes = "Married Filing Combined full-year Missouri residents with $28,000 taxpayer W-2 ($300 MO wh), $12,000 spouse W-2 ($100 MO wh), and 2 qualifying children. MO AGI split: 70% Y ($28k) / 30% S ($12k), total $40,000. Standard deduction $31,500 -> subtotal $8,500 -> allocated $5,950 (Y) / $2,550 (S). Tax: Y = $123 (eval_brackets), S = $25 -> total tax $148. Federal EIC = $5,140 -> MO-WFTC = min(round(20% * $5,140), $148) = $148 (nonrefundable) -> full $400 withholding refunded."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1986-05-12"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.taxpayer.ssn_valid_for_eic" = true
+"us.spouse.dob" = "1988-08-22"
+"us.spouse.ssn_valid_for_employment" = true
+"us.spouse.ssn_valid_for_eic" = true
+"us.eic.opt_out" = false
+"us.person.0.relationship" = "son"
+"us.person.0.dob" = "2014-03-10"
+"us.person.0.citizenship" = "us_citizen"
+"us.person.0.ssn_valid_for_employment" = true
+"us.person.0.ssn_valid_for_eic" = true
+"us.person.0.has_valid_tin" = true
+"us.person.0.months_lived_with_taxpayer" = 12
+"us.person.0.gross_income" = "0.00"
+"us.person.0.taxpayer_provided_over_half_support" = true
+"us.person.0.eic_home_in_us_confirmed" = true
+"us.person.1.relationship" = "daughter"
+"us.person.1.dob" = "2018-09-20"
+"us.person.1.citizenship" = "us_citizen"
+"us.person.1.ssn_valid_for_employment" = true
+"us.person.1.ssn_valid_for_eic" = true
+"us.person.1.has_valid_tin" = true
+"us.person.1.months_lived_with_taxpayer" = 12
+"us.person.1.gross_income" = "0.00"
+"us.person.1.taxpayer_provided_over_half_support" = true
+"us.person.1.eic_home_in_us_confirmed" = true
+"mo.residency" = "full_year_resident"
+"mo.other_state_credit_claimed" = false
+"mo.local_tax_applicable" = false
+"mo.estimated_payments" = "0.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "28000.00", "15" = "MO", "16" = "28000.00", "17" = "300.00" }
+
+[[documents]]
+kind = "w2"
+owner = "spouse"
+boxes = { "1" = "12000.00", "15" = "MO", "16" = "12000.00", "17" = "100.00" }
+
+[expected]
+"us.f1040.l11a" = "40000"
+"us.f1040.l27a" = "5140"
+"mo.f1040.l1y" = "28000"
+"mo.f1040.l1s" = "12000"
+"mo.f1040.l6" = "40000"
+"mo.f1040.l14" = "31500"
+"mo.f1040.l26" = "8500"
+"mo.f1040.l27y" = "5950"
+"mo.f1040.l27s" = "2550"
+"mo.f1040.l29y" = "5950"
+"mo.f1040.l29s" = "2550"
+"mo.f1040.l30y" = "123"
+"mo.f1040.l30s" = "25"
+"mo.f1040.l36" = "148"
+"mo.f1040.l37" = "400"
+"mo.f1040.l44" = "148"
+"mo.f1040.l45" = "548"
+"mo.f1040.l49" = "400"
+"mo.f1040.l53" = "400"

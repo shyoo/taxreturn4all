@@ -1,0 +1,31 @@
+[meta]
+id = "federal-qualified-dividends"
+tax_year = 2025
+jurisdictions = ["us"]
+provenance = "synthetic"
+source = "IRS i1040gi (2025), Tax Table pp.68-79 and cited form worksheets"
+notes = "Wages 65,750 + dividends 10,000 = 75,750. Standard deduction 15,750 yields taxable 60,000. Ordinary 50,000 table midpoint 50,025: 5,919.50 -> 5,920; qualified dividends 10,000*15%=1,500. Total min(7,420, regular table tax 8,120)=7,420."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1980-06-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "65750.00" }
+
+[[documents]]
+kind = "1099-div"
+owner = "taxpayer"
+boxes = { "1a" = "10000.00", "1b" = "10000.00" }
+
+[expected]
+"us.f1040.l11a" = "75750"
+"us.f1040.l15" = "60000"
+"us.f1040.ws.qdcgt.l22" = "5920"
+"us.f1040.l16" = "7420"
+"us.f1040.l24" = "7420"

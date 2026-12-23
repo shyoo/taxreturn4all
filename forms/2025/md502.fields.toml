@@ -1,0 +1,591 @@
+form = "f502"
+jurisdiction = "md"
+year = 2025
+source = "md-comptroller.f502.2025"
+pdf = "research/cache/md-comptroller.f502.2025.pdf"
+sequence = "0"
+complete = false
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "Enter social security number"
+kind = "ssn"
+page = 1
+rect = [36.0, 660.316, 115.2, 672.028]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn"
+field = "Enter spouse's social security number"
+kind = "ssn"
+page = 1
+rect = [143.957, 660.316, 223.211, 672.268]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.first"
+field = "Enter your first name"
+kind = "text"
+page = 1
+rect = [35.856, 636.369, 143.856, 647.889]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.middle"
+field = "Enter your middle initial"
+kind = "text"
+page = 1
+rect = [158.385, 636.408, 172.785, 647.928]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.last"
+field = "Enter your last name"
+kind = "text"
+page = 1
+rect = [36.36, 612.85, 180.432, 624.37]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.first"
+field = "Enter Spouse's First Name"
+kind = "text"
+page = 1
+rect = [37.2526, 588.24, 145.613, 599.76]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.middle"
+field = "Enter Spouse's middle initial"
+kind = "text"
+page = 1
+rect = [158.586, 588.24, 172.872, 599.76]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.last"
+field = "Enter Spouse's last name"
+kind = "text"
+page = 1
+rect = [36.108, 564.51, 179.748, 575.454]
+pii = true
+
+[[fields]]
+id = "id.address.street"
+field = "Enter Current Mailing Address Line 1 (Street No. and Street Name or PO Box)"
+kind = "text"
+page = 1
+rect = [35.88, 540.432, 251.52, 551.682]
+pii = true
+
+[[fields]]
+id = "id.address.apartment"
+field = "Enter Current Mailing Address Line 2 (Street No. and Street Name or PO Box)"
+kind = "text"
+page = 1
+rect = [35.88, 516.49, 251.88, 527.434]
+pii = true
+
+[[fields]]
+id = "id.address.city"
+field = "Enter city or town"
+kind = "text"
+page = 1
+rect = [266.492, 516.49, 410.132, 527.434]
+pii = true
+
+[[fields]]
+id = "id.address.state"
+field = "Enter state"
+kind = "text"
+page = 1
+rect = [423.223, 516.49, 440.417, 527.434]
+pii = true
+
+[[fields]]
+id = "id.address.zip"
+field = "Enter zip code + 4"
+kind = "text"
+page = 1
+rect = [453.6, 516.49, 561.6, 527.434]
+pii = true
+
+[[fields]]
+id = "md.f502.l0.filing.single"
+field = "Check Box - 1"
+kind = "checkbox"
+page = 1
+rect = [129.845, 288.38, 143.578, 299.268]
+pii = false
+on_value = "Single"
+
+[[fields]]
+id = "md.f502.l0.filing.mfj"
+field = "Check Box - 1"
+kind = "checkbox"
+page = 1
+rect = [130.124, 264.628, 144.092, 275.516]
+pii = false
+on_value = "Married filing joint return or spouse had no income"
+
+[[fields]]
+id = "md.f502.l0.filing.mfs"
+field = "Check Box - 1"
+kind = "checkbox"
+page = 1
+rect = [130.032, 240.68, 144.203, 251.568]
+pii = false
+on_value = "Married filing separately"
+
+[[fields]]
+id = "md.f502.l0.filing.hoh"
+field = "Check Box - 1"
+kind = "checkbox"
+page = 1
+rect = [130.032, 216.532, 143.856, 227.42]
+pii = false
+on_value = "Head of household"
+
+[[fields]]
+id = "md.f502.l0.filing.qss"
+field = "Check Box - 1"
+kind = "checkbox"
+page = 1
+rect = [130.176, 192.676, 143.568, 203.564]
+pii = false
+on_value = "Surviving Spouse with dependent child"
+
+[[fields]]
+id = "md.f502.l0.filing.dependent"
+field = "Check Box - 1"
+kind = "checkbox"
+page = 1
+rect = [130.176, 168.68, 143.856, 179.568]
+pii = false
+on_value = "Dependent taxpayer"
+
+[[fields]]
+id = "id.taxpayer.name.last.page2"
+field = "Enter your last name"
+kind = "text"
+page = 2
+rect = [57.51, 696.63, 273.6, 707.574]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page2"
+field = "Enter social security number"
+kind = "ssn"
+page = 2
+rect = [295.2, 696.63, 381.24, 707.574]
+pii = true
+
+[[fields]]
+id = "md.f502.l19.box_a"
+field = "Enter A $"
+kind = "money-dollars"
+page = 2
+rect = [478.23, 672.499, 554.4, 684.019]
+pii = false
+
+[[fields]]
+id = "md.f502.l19.box_b"
+field = "Enter B $ "
+kind = "money-dollars"
+page = 2
+rect = [478.458, 624.24, 554.4, 635.76]
+pii = false
+
+[[fields]]
+id = "md.f502.l19.box_c"
+field = "Enter C $ "
+kind = "money-dollars"
+page = 2
+rect = [478.59, 599.976, 554.4, 610.92]
+pii = false
+
+[[fields]]
+id = "md.f502.l19"
+field = "D. Enter Dollar Amount Total Exemptions (Add A, B and C.) "
+kind = "money-dollars"
+page = 2
+rect = [477.67, 576.576, 554.4, 587.52]
+pii = false
+
+[[fields]]
+id = "md.f502.l1"
+field = "Enter 1"
+kind = "money-dollars"
+page = 2
+rect = [477.276, 468.4, 554.04, 479.92]
+pii = false
+
+[[fields]]
+id = "md.f502.l2"
+field = "Enter 2"
+kind = "money-dollars"
+page = 2
+rect = [475.293, 396.158, 554.4, 407.001]
+pii = false
+
+[[fields]]
+id = "md.f502.l6"
+field = "Enter 6"
+kind = "money-dollars"
+page = 2
+rect = [476.176, 348.053, 554.451, 358.896]
+pii = false
+
+[[fields]]
+id = "md.f502.l7"
+field = "Enter 7"
+kind = "money-dollars"
+page = 2
+rect = [475.962, 336.25, 554.4, 346.296]
+pii = false
+
+[[fields]]
+id = "md.f502.l8"
+field = "Enter 8"
+kind = "money-dollars"
+page = 2
+rect = [475.962, 324.48, 554.4, 334.56]
+pii = false
+
+[[fields]]
+id = "md.f502.l10a"
+field = "Enter 10a"
+kind = "money-dollars"
+page = 2
+rect = [475.831, 300.61, 554.4, 310.71]
+pii = false
+
+[[fields]]
+id = "md.f502.l11"
+field = "Enter 11"
+kind = "money-dollars"
+page = 2
+rect = [475.831, 276.49, 554.832, 286.59]
+pii = false
+
+[[fields]]
+id = "md.f502.l13"
+field = "Enter 13"
+kind = "money-dollars"
+page = 2
+rect = [475.302, 252.624, 554.625, 262.724]
+pii = false
+
+[[fields]]
+id = "md.f502.l14"
+field = "Enter 14"
+kind = "money-dollars"
+page = 2
+rect = [475.06, 241.104, 554.13, 250.636]
+pii = false
+
+[[fields]]
+id = "md.f502.l15"
+field = "Enter 15"
+kind = "money-dollars"
+page = 2
+rect = [475.174, 228.504, 554.328, 238.892]
+pii = false
+
+[[fields]]
+id = "md.f502.l16"
+field = "Enter 16"
+kind = "money-dollars"
+page = 2
+rect = [475.174, 216.336, 554.328, 226.766]
+pii = false
+
+[[fields]]
+id = "md.f502.l17.standard"
+field = "Check Box 34"
+kind = "checkbox"
+page = 2
+rect = [130.032, 192.792, 143.892, 202.872]
+pii = false
+on_value = "Standard"
+
+[[fields]]
+id = "md.f502.l17.itemized"
+field = "Check Box 34"
+kind = "checkbox"
+page = 2
+rect = [130.032, 180.12, 143.568, 190.46]
+pii = false
+on_value = "Itemized"
+
+[[fields]]
+id = "md.f502.l17"
+field = "Enter 17"
+kind = "money-dollars"
+page = 2
+rect = [475.436, 120.672, 554.4, 132.192]
+pii = false
+
+[[fields]]
+id = "md.f502.l18"
+field = "Enter 18"
+kind = "money-dollars"
+page = 2
+rect = [475.436, 108.733, 554.4, 118.617]
+pii = false
+
+[[fields]]
+id = "md.f502.l20"
+field = "Enter 20"
+kind = "money-dollars"
+page = 2
+rect = [475.568, 84.49, 554.4, 95.04]
+pii = false
+
+[[fields]]
+id = "md.f502.l20a"
+field = "Enter 19"
+kind = "money-dollars"
+page = 2
+rect = [475.688, 72.3353, 554.52, 83.8553]
+pii = false
+
+[[fields]]
+id = "id.taxpayer.name.last.page3"
+field = "Enter your last name"
+kind = "text"
+page = 3
+rect = [64.8, 696.752, 280.8, 707.76]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page3"
+field = "Enter social security number"
+kind = "ssn"
+page = 3
+rect = [302.4, 697.21, 381.6, 707.76]
+pii = true
+
+[[fields]]
+id = "md.f502.l21"
+field = "Text Box 30"
+kind = "money-dollars"
+page = 3
+rect = [476.482, 684.36, 554.29, 694.99]
+pii = false
+
+[[fields]]
+id = "md.f502.l21a"
+field = "Text Box 32"
+kind = "money-dollars"
+page = 3
+rect = [476.516, 672.384, 554.2, 684.11]
+pii = false
+
+[[fields]]
+id = "md.f502.l21b"
+field = "Enter 17a  6"
+kind = "money-dollars"
+page = 3
+rect = [476.91, 659.691, 554.488, 671.755]
+pii = false
+
+[[fields]]
+id = "md.f502.l22"
+field = "Text Box 34"
+kind = "money-dollars"
+page = 3
+rect = [477.042, 648.13, 554.2, 659.642]
+pii = false
+
+[[fields]]
+id = "md.f502.l23"
+field = "Text Box 36"
+kind = "money-dollars"
+page = 3
+rect = [476.253, 588.51, 554.464, 600.253]
+pii = false
+
+[[fields]]
+id = "md.f502.l24"
+field = "Text Box 38"
+kind = "money-dollars"
+page = 3
+rect = [476.169, 576.49, 554.192, 588.01]
+pii = false
+
+[[fields]]
+id = "md.f502.l26"
+field = "Text Box 40"
+kind = "money-dollars"
+page = 3
+rect = [476.253, 552.622, 554.218, 563.783]
+pii = false
+
+[[fields]]
+id = "md.f502.l27"
+field = "Text Box 42"
+kind = "money-dollars"
+page = 3
+rect = [476.667, 528.48, 554.205, 539.712]
+pii = false
+
+[[fields]]
+id = "md.f502.l28"
+field = "Text Box 44"
+kind = "money-dollars"
+page = 3
+rect = [476.648, 504.48, 554.312, 516.0]
+pii = false
+
+[[fields]]
+id = "md.f502.l29"
+field = "Text Box 46"
+kind = "money-dollars"
+page = 3
+rect = [476.539, 492.49, 554.2, 503.98]
+pii = false
+
+[[fields]]
+id = "md.f502.l30"
+field = "Text Box 48"
+kind = "money-dollars"
+page = 3
+rect = [476.686, 480.61, 554.088, 492.49]
+pii = false
+
+[[fields]]
+id = "md.f502.l31"
+field = "Text Box 50"
+kind = "money-dollars"
+page = 3
+rect = [476.779, 468.72, 554.222, 480.11]
+pii = false
+
+[[fields]]
+id = "md.f502.l32"
+field = "Text Box 52"
+kind = "money-dollars"
+page = 3
+rect = [476.919, 456.49, 554.625, 468.22]
+pii = false
+
+[[fields]]
+id = "md.f502.l33"
+field = "Text Box 54"
+kind = "money-dollars"
+page = 3
+rect = [477.061, 444.61, 554.666, 456.24]
+pii = false
+
+[[fields]]
+id = "md.f502.l34"
+field = "Text Box 56"
+kind = "money-dollars"
+page = 3
+rect = [477.107, 432.415, 554.666, 444.11]
+pii = false
+
+[[fields]]
+id = "md.f502.l40"
+field = "Text Box 66"
+kind = "money-dollars"
+page = 3
+rect = [475.352, 360.51, 554.328, 371.75]
+pii = false
+
+[[fields]]
+id = "md.f502.l41"
+field = "Text Box 68"
+kind = "money-dollars"
+page = 3
+rect = [475.424, 335.871, 554.137, 347.823]
+pii = false
+
+[[fields]]
+id = "md.f502.l42"
+field = "Text Box 114"
+kind = "money-dollars"
+page = 3
+rect = [475.487, 324.516, 554.4, 335.739]
+pii = false
+
+[[fields]]
+id = "md.f502.l43"
+field = "Text Box 70"
+kind = "money-dollars"
+page = 3
+rect = [475.629, 300.548, 554.328, 312.068]
+pii = false
+
+[[fields]]
+id = "md.f502.l44"
+field = "Text Box 72"
+kind = "money-dollars"
+page = 3
+rect = [475.629, 288.596, 554.328, 299.919]
+pii = false
+
+[[fields]]
+id = "md.f502.l45"
+field = "Text Box 74"
+kind = "money-dollars"
+page = 3
+rect = [475.818, 264.596, 554.328, 275.904]
+pii = false
+
+[[fields]]
+id = "md.f502.l46"
+field = "Text Box 76"
+kind = "money-dollars"
+page = 3
+rect = [475.949, 252.644, 554.328, 264.096]
+pii = false
+
+[[fields]]
+id = "md.f502.l47"
+field = "Text Box 78"
+kind = "money-dollars"
+page = 3
+rect = [475.627, 228.227, 554.4, 240.179]
+pii = false
+
+[[fields]]
+id = "md.f502.l48"
+field = "Text Box 80"
+kind = "money-dollars"
+page = 3
+rect = [475.486, 216.604, 554.784, 227.727]
+pii = false
+
+[[fields]]
+id = "md.f502.l50"
+field = "Text Box 84"
+kind = "money-dollars"
+page = 3
+rect = [475.414, 180.049, 554.47, 191.878]
+pii = false
+
+[[fields]]
+id = "md.f502.l52"
+field = "Text Box 91"
+kind = "money-dollars"
+page = 3
+rect = [474.959, 120.298, 554.339, 131.818]
+pii = false
+
+[[fields]]
+id = "id.taxpayer.name.last.page4"
+field = "Enter your last name"
+kind = "text"
+page = 4
+rect = [64.8, 696.752, 280.8, 707.76]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page4"
+field = "Enter social security number"
+kind = "ssn"
+page = 4
+rect = [302.4, 697.21, 381.6, 707.76]
+pii = true

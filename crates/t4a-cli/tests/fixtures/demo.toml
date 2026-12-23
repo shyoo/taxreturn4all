@@ -1,0 +1,37 @@
+[meta]
+id = "demo-s01"
+tax_year = 2025
+jurisdictions = ["us", "demo_state"]
+provenance = "synthetic"
+source = "Demo Scenario for Engine Verification"
+notes = "Toy numbers proving federal + demo_state execution"
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.dob" = "1980-06-15"
+"us.spouse.dob" = "1982-08-20"
+"demo_state.residency" = "full_year_resident"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "2" = "5000.00", "17" = "2500.00" }
+
+[[documents]]
+kind = "w2"
+owner = "spouse"
+boxes = { "1" = "40000.00", "2" = "3000.00", "17" = "1500.00" }
+
+[expected]
+"us.demo.l1" = "100000"
+"us.demo.l3" = "100000"
+"us.demo.l4" = "20000"
+"us.demo.l5" = "80000"
+"us.demo.l6" = "8000"
+"us.demo.l7" = "8000"
+"us.demo.l8" = "0"
+"demo_state.f1.l1" = "100000"
+"demo_state.f1.l3" = "95000"
+"demo_state.f1.l4" = "4750"
+"demo_state.f1.l5" = "4000"
+"demo_state.f1.l6" = "-750"

@@ -1,0 +1,37 @@
+[meta]
+id = "de-single-w2"
+tax_year = 2026
+jurisdictions = ["us", "de"]
+provenance = "synthetic"
+source = "dedor.pitest_inst.2026; deleg.title30_c11_sc01.2026; deleg.title30_c11_sc02.2026; research/specs/2026/de/resident.md"
+notes = "Spec Example 1: Single age 35, W-2 $75,000 ($3,000 DE wh). DE AGI = $75,000; Standard Deduction = $3,250 -> taxable = $71,750; Tax = $2,943.50 + 11,750 * 6.6% = $3,719; Personal credit = $110 -> Net tax = $3,609; Balance due = $609."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1991-06-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"de.residency" = "full_year_resident"
+"de.combined_separate_elected" = false
+"de.other_state_credit_claimed" = false
+"de.local_tax_applicable" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "75000.00", "15" = "DE", "16" = "75000.00", "17" = "3000.00" }
+
+[expected]
+"de.pitres.l1" = "75000"
+"de.pitres.l12" = "75000"
+"de.pitres.l20" = "3250"
+"de.pitres.l23" = "71750"
+"de.pitres.l24" = "3719"
+"de.pitres.l27a" = "110"
+"de.pitres.l33" = "3609"
+"de.pitres.l35" = "3000"
+"de.pitres.l41" = "609"
+"de.summary.agi" = "75000"
+"de.summary.total_tax" = "3609"
+"de.summary.refund_or_owed" = "-609"

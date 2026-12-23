@@ -1,0 +1,89 @@
+# District of Columbia parameters for tax year 2025 (returns filed in 2026).
+#
+# Every group carries `source`: citations into documents registered in
+# research/sources/dc-2025.toml.
+# Amounts are dollar strings (parsed into Money); rates are percent strings ("8.5" = 8.5%).
+# Filing-status keys: single | mfj | mfs | hoh | qss.
+
+[tax_brackets]
+source = "DC 2025 D-40 Booklet pp.5, 20 (Calculation I); D.C. Code § 47-1806.03(a)(11)"
+note = "7-bracket progressive rate schedule identical across Single, MFJ, MFS, HOH, and QSS (taxable years beginning after 2021-12-31). Personal exemptions are $0 (repealed post-TCJA under D.C. Code § 47-1806.02)."
+single = [
+    { over = "0", rate = "4" },
+    { over = "10000", rate = "6" },
+    { over = "40000", rate = "6.5" },
+    { over = "60000", rate = "8.5" },
+    { over = "250000", rate = "9.25" },
+    { over = "500000", rate = "9.75" },
+    { over = "1000000", rate = "10.75" },
+]
+mfj = [
+    { over = "0", rate = "4" },
+    { over = "10000", rate = "6" },
+    { over = "40000", rate = "6.5" },
+    { over = "60000", rate = "8.5" },
+    { over = "250000", rate = "9.25" },
+    { over = "500000", rate = "9.75" },
+    { over = "1000000", rate = "10.75" },
+]
+mfs = [
+    { over = "0", rate = "4" },
+    { over = "10000", rate = "6" },
+    { over = "40000", rate = "6.5" },
+    { over = "60000", rate = "8.5" },
+    { over = "250000", rate = "9.25" },
+    { over = "500000", rate = "9.75" },
+    { over = "1000000", rate = "10.75" },
+]
+hoh = [
+    { over = "0", rate = "4" },
+    { over = "10000", rate = "6" },
+    { over = "40000", rate = "6.5" },
+    { over = "60000", rate = "8.5" },
+    { over = "250000", rate = "9.25" },
+    { over = "500000", rate = "9.75" },
+    { over = "1000000", rate = "10.75" },
+]
+qss = [
+    { over = "0", rate = "4" },
+    { over = "10000", rate = "6" },
+    { over = "40000", rate = "6.5" },
+    { over = "60000", rate = "8.5" },
+    { over = "250000", rate = "9.25" },
+    { over = "500000", rate = "9.75" },
+    { over = "1000000", rate = "10.75" },
+]
+
+[standard_deduction]
+source = "DC 2025 D-40 Booklet pp.4, 13; DC Schedule S Calculation G-1"
+note = "Beginning TY2025, DC decoupled from OBBBA federal standard deduction amounts and uses $15,000 / $22,500 / $30,000 (married/unmarried dependent uses $15,000). Additional standard deduction for age 65+ (born before 1961-01-02) or blind is $2,000 (single/HOH/unmarried dependent) or $1,600 (MFJ/QSS/MFS/married dependent)."
+single = "15000"
+mfj = "30000"
+mfs = "15000"
+hoh = "22500"
+qss = "30000"
+dependent = "15000"
+age_65_born_before = "1961-01-02"
+additional_unmarried = "2000"
+additional_married = "1600"
+
+[itemized_deductions]
+source = "DC 2025 D-40 Booklet pp.4, 20 (Calculation F); D.C. Code § 47-1803.03(b-4)"
+note = "DC allows full state and local real estate taxes (uncapped by federal $40,000 SALT cap) and disallows state and local income taxes. Itemized deductions other than medical/dental (Sch A Line 4), investment interest (Line 9), and casualty/theft losses (Line 15) are reduced by 5% of DC AGI over threshold."
+phaseout_threshold = { single = "200000", mfj = "200000", mfs = "100000", hoh = "200000", qss = "200000" }
+phaseout_rate = "5"
+
+[credits]
+source = "DC 2025 D-40 Booklet pp.4, 13-14, 20-26; D.C. Code § 47-1806.04"
+note = "Child & Dependent Care Credit is 32% of Form 2441 Line 9c (nonrefundable). DC EITC is 100% of federal EIC for TY2025 (refundable); childless worker worksheet max $649 phasing out at 8.48% above $23,288 (zero above $30,941). DC Child Tax Credit is repealed for TY2025."
+child_care_rate = "32"
+eitc_rate = "100"
+eitc_investment_income_limit = "11950"
+eitc_childless_max = "649"
+eitc_childless_phasein_rate = "7.65"
+eitc_childless_phasein_cap_earned = "8484"
+eitc_childless_phaseout_start = "23288"
+eitc_childless_phaseout_rate = "8.48"
+eitc_childless_phaseout_end = "30941"
+eitc_childless_min_age = 25
+eitc_childless_max_age_exclusive = 65

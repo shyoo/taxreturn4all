@@ -1,0 +1,36 @@
+[meta]
+id = "ms-nonresident-mixed-w2"
+tax_year = 2026
+jurisdictions = ["us", "ms"]
+provenance = "synthetic"
+source = "ms-dor.f80-205.2025; ms-leg.hb1.2025; ms-dor.pub89-700.2026; research/specs/2026/ms/phase2.md"
+notes = "Single nonresident with $60,000 TX W-2 and $40,000 MS W-2 ($1,300 MS WH). Ratio = 0.40000000 -> prorated std ded $920, prorated exemption $2,400, taxable $36,680; ($36,680 - $10,000) * 4.0% = $1,067; refund $233."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1986-07-11"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ms.residency" = "nonresident"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "15" = "TX", "16" = "60000.00", "17" = "0.00" }
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "40000.00", "15" = "MS", "16" = "40000.00", "17" = "1300.00" }
+
+[expected]
+"ms.f80205.l13a" = "40000"
+"ms.f80205.l13b" = "100000"
+"ms.f80205.l14b" = "920"
+"ms.f80205.l15b" = "2400"
+"ms.f80205.l19" = "36680"
+"ms.f80205.l20" = "1067"
+"ms.summary.agi" = "40000"
+"ms.summary.total_tax" = "1067"
+"ms.summary.refund_or_owed" = "233"

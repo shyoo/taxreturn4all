@@ -1,0 +1,143 @@
+[meta]
+id = "parity-2025-p10-education-8863"
+tax_year = 2025
+jurisdictions = ["us", "ca"]
+provenance = "synthetic"
+source = "research/P10-EDUCATION-8863-2025.md; independently derived from registered TY2025 IRS/FTB sources"
+notes = "Synthetic education credits scenario: married couple (MFJ) with two students in postsecondary education in 2025. Student 0 claims AOTC across two academic periods with period 0 excess scholarship. Student 1 claims Lifetime Learning Credit. Exercises per-period AQEE, Form 8863 Parts I-III, Schedule 3 Line 3, Form 1040 Lines 20 & 29, and California Form 540."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1978-04-12"
+"us.spouse.dob" = "1980-08-20"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.actc.opt_out" = true
+
+"ca.residency" = "full_year_resident"
+"ca.health_coverage.full_year" = true
+"ca.use_tax.method" = "none"
+
+# Education Filer Confirmations
+"us.edu.filer_not_claimed_confirmed" = true
+"us.edu.residency_confirmed" = true
+"us.edu.filer_tin_confirmed" = true
+
+# Student 0 (AOTC)
+"us.edu.student.0.eligible_person_confirmed" = true
+"us.edu.student.0.tin_by_due_date_confirmed" = true
+"us.edu.student.0.institution_eligible_confirmed" = true
+"us.edu.student.0.form_1098t_requirement_confirmed" = true
+"us.edu.student.0.aotc_ein_confirmed" = true
+"us.edu.student.0.aotc_prior_years" = 0
+"us.edu.student.0.half_time_degree" = true
+"us.edu.student.0.completed_4_years_before_2025" = false
+"us.edu.student.0.felony_drug" = false
+"us.edu.student.0.period.0.qee_paid_2025" = "1500.00"
+"us.edu.student.0.period.0.tax_free_assistance_2025" = "2500.00"
+"us.edu.student.0.period.1.qee_paid_2025" = "4000.00"
+"us.edu.student.0.period.1.tax_free_assistance_2025" = "0.00"
+"us.edu.student.0.institution.0.received_1098t_2025" = true
+"us.edu.student.0.institution.0.received_1098t_2024_box7" = false
+
+# Student 1 (LLC)
+"us.edu.student.1.eligible_person_confirmed" = true
+"us.edu.student.1.tin_by_due_date_confirmed" = true
+"us.edu.student.1.institution_eligible_confirmed" = true
+"us.edu.student.1.form_1098t_requirement_confirmed" = true
+"us.edu.student.1.credit_choice" = "llc"
+"us.edu.student.1.qee_paid_2025" = "6000.00"
+"us.edu.student.1.tax_free_assistance_2025" = "0.00"
+"us.edu.student.1.institution.0.received_1098t_2025" = true
+"us.edu.student.1.institution.0.received_1098t_2024_box7" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "65000.00", "2" = "6000.00", "3" = "65000.00", "4" = "4030.00", "5" = "65000.00", "6" = "942.50", "15" = "CA", "16" = "65000.00", "17" = "2000.00" }
+
+[[documents]]
+kind = "w2"
+owner = "spouse"
+boxes = { "1" = "45000.00", "2" = "4000.00", "3" = "45000.00", "4" = "2790.00", "5" = "45000.00", "6" = "652.50", "15" = "CA", "16" = "45000.00", "17" = "1200.00" }
+
+[expected]
+"us.f8863.0.aqee" = "4000"
+"us.f8863.0.l23" = "false"
+"us.f8863.0.l24" = "true"
+"us.f8863.0.l25" = "false"
+"us.f8863.0.l26" = "false"
+"us.f8863.0.aotc_eligible" = "true"
+"us.f8863.0.l27" = "4000"
+"us.f8863.0.l28" = "2000"
+"us.f8863.0.l29" = "500"
+"us.f8863.0.l30" = "2500"
+"us.f8863.0.l31" = "0"
+
+"us.f8863.1.aqee" = "6000"
+"us.f8863.1.l27" = "0"
+"us.f8863.1.l28" = "0"
+"us.f8863.1.l29" = "0"
+"us.f8863.1.l30" = "0"
+"us.f8863.1.l31" = "6000"
+
+"us.f8863.l1" = "2500"
+"us.f8863.l2" = "180000"
+"us.f8863.l3" = "110000"
+"us.f8863.l4" = "70000"
+"us.f8863.l5" = "20000"
+"us.f8863.l6" = "1.000"
+"us.f8863.l7" = "2500"
+"us.f8863.l8" = "1000"
+"us.f8863.l9" = "1500"
+"us.f8863.l10" = "6000"
+"us.f8863.l11" = "6000"
+"us.f8863.l12" = "1200"
+"us.f8863.l13" = "180000"
+"us.f8863.l14" = "110000"
+"us.f8863.l15" = "70000"
+"us.f8863.l16" = "20000"
+"us.f8863.l17" = "1.000"
+"us.f8863.l18" = "1200"
+"us.f8863.l19" = "2700"
+
+"us.sch3.l3" = "2700"
+"us.sch3.l8" = "2700"
+
+"us.f1040.l1a" = "110000"
+"us.f1040.l1z" = "110000"
+"us.f1040.l9" = "110000"
+"us.f1040.l11a" = "110000"
+"us.f1040.l11b" = "110000"
+"us.f1040.l12e" = "31500"
+"us.f1040.l15" = "78500"
+"us.f1040.l16" = "8946"
+"us.f1040.l18" = "8946"
+"us.f1040.l19" = "0"
+"us.f1040.l20" = "2700"
+"us.f1040.l21" = "2700"
+"us.f1040.l22" = "6246"
+"us.f1040.l24" = "6246"
+"us.f1040.l25a" = "10000"
+"us.f1040.l25d" = "10000"
+"us.f1040.l29" = "1000"
+"us.f1040.l33" = "11000"
+"us.f1040.l34" = "4754"
+"us.f1040.l35a" = "4754"
+
+"ca.f540.l12" = "110000"
+"ca.f540.l13" = "110000"
+"ca.f540.l17" = "110000"
+"ca.f540.l18" = "11412"
+"ca.f540.l19" = "98588"
+"ca.f540.l31" = "2986"
+"ca.f540.l32" = "306"
+"ca.f540.l35" = "2680"
+"ca.f540.l48" = "2680"
+"ca.f540.l64" = "2680"
+"ca.f540.l71" = "3200"
+"ca.f540.l78" = "3200"
+"ca.f540.l97" = "520"
+"ca.f540.l115" = "520"

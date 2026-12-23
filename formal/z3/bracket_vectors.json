@@ -1,0 +1,5834 @@
+{
+  "entries": [
+    {
+      "file": "crates/t4a-fed-2025/params.toml",
+      "section": "tax_brackets",
+      "kind": "progressive",
+      "rate_unit": "percent",
+      "status": "single",
+      "brackets": [
+        {
+          "over": "0",
+          "rate": "10"
+        },
+        {
+          "over": "11925",
+          "rate": "12"
+        },
+        {
+          "over": "48475",
+          "rate": "22"
+        },
+        {
+          "over": "103350",
+          "rate": "24"
+        },
+        {
+          "over": "197300",
+          "rate": "32"
+        },
+        {
+          "over": "250525",
+          "rate": "35"
+        },
+        {
+          "over": "626350",
+          "rate": "37"
+        }
+      ],
+      "cases": [
+        {
+          "taxable_dollars": 0,
+          "exact_cents": 0,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 1,
+          "exact_cents": 10,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 500,
+          "exact_cents": 5000,
+          "rounded_dollars": 50
+        },
+        {
+          "taxable_dollars": 11925,
+          "exact_cents": 119250,
+          "rounded_dollars": 1193
+        },
+        {
+          "taxable_dollars": 11926,
+          "exact_cents": 119262,
+          "rounded_dollars": 1193
+        },
+        {
+          "taxable_dollars": 12425,
+          "exact_cents": 125250,
+          "rounded_dollars": 1253
+        },
+        {
+          "taxable_dollars": 48475,
+          "exact_cents": 557850,
+          "rounded_dollars": 5579
+        },
+        {
+          "taxable_dollars": 48476,
+          "exact_cents": 557872,
+          "rounded_dollars": 5579
+        },
+        {
+          "taxable_dollars": 48975,
+          "exact_cents": 568850,
+          "rounded_dollars": 5689
+        },
+        {
+          "taxable_dollars": 50000,
+          "exact_cents": 591400,
+          "rounded_dollars": 5914
+        },
+        {
+          "taxable_dollars": 103350,
+          "exact_cents": 1765100,
+          "rounded_dollars": 17651
+        },
+        {
+          "taxable_dollars": 103351,
+          "exact_cents": 1765124,
+          "rounded_dollars": 17651
+        },
+        {
+          "taxable_dollars": 103850,
+          "exact_cents": 1777100,
+          "rounded_dollars": 17771
+        },
+        {
+          "taxable_dollars": 197300,
+          "exact_cents": 4019900,
+          "rounded_dollars": 40199
+        },
+        {
+          "taxable_dollars": 197301,
+          "exact_cents": 4019932,
+          "rounded_dollars": 40199
+        },
+        {
+          "taxable_dollars": 197800,
+          "exact_cents": 4035900,
+          "rounded_dollars": 40359
+        },
+        {
+          "taxable_dollars": 250000,
+          "exact_cents": 5706300,
+          "rounded_dollars": 57063
+        },
+        {
+          "taxable_dollars": 250525,
+          "exact_cents": 5723100,
+          "rounded_dollars": 57231
+        },
+        {
+          "taxable_dollars": 250526,
+          "exact_cents": 5723135,
+          "rounded_dollars": 57231
+        },
+        {
+          "taxable_dollars": 251025,
+          "exact_cents": 5740600,
+          "rounded_dollars": 57406
+        },
+        {
+          "taxable_dollars": 626350,
+          "exact_cents": 18876975,
+          "rounded_dollars": 188770
+        },
+        {
+          "taxable_dollars": 626351,
+          "exact_cents": 18877012,
+          "rounded_dollars": 188770
+        },
+        {
+          "taxable_dollars": 626850,
+          "exact_cents": 18895475,
+          "rounded_dollars": 188955
+        },
+        {
+          "taxable_dollars": 1000000,
+          "exact_cents": 32702025,
+          "rounded_dollars": 327020
+        }
+      ]
+    },
+    {
+      "file": "crates/t4a-fed-2025/params.toml",
+      "section": "tax_brackets",
+      "kind": "progressive",
+      "rate_unit": "percent",
+      "status": "mfj",
+      "brackets": [
+        {
+          "over": "0",
+          "rate": "10"
+        },
+        {
+          "over": "23850",
+          "rate": "12"
+        },
+        {
+          "over": "96950",
+          "rate": "22"
+        },
+        {
+          "over": "206700",
+          "rate": "24"
+        },
+        {
+          "over": "394600",
+          "rate": "32"
+        },
+        {
+          "over": "501050",
+          "rate": "35"
+        },
+        {
+          "over": "751600",
+          "rate": "37"
+        }
+      ],
+      "cases": [
+        {
+          "taxable_dollars": 0,
+          "exact_cents": 0,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 1,
+          "exact_cents": 10,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 500,
+          "exact_cents": 5000,
+          "rounded_dollars": 50
+        },
+        {
+          "taxable_dollars": 23850,
+          "exact_cents": 238500,
+          "rounded_dollars": 2385
+        },
+        {
+          "taxable_dollars": 23851,
+          "exact_cents": 238512,
+          "rounded_dollars": 2385
+        },
+        {
+          "taxable_dollars": 24350,
+          "exact_cents": 244500,
+          "rounded_dollars": 2445
+        },
+        {
+          "taxable_dollars": 50000,
+          "exact_cents": 552300,
+          "rounded_dollars": 5523
+        },
+        {
+          "taxable_dollars": 96950,
+          "exact_cents": 1115700,
+          "rounded_dollars": 11157
+        },
+        {
+          "taxable_dollars": 96951,
+          "exact_cents": 1115722,
+          "rounded_dollars": 11157
+        },
+        {
+          "taxable_dollars": 97450,
+          "exact_cents": 1126700,
+          "rounded_dollars": 11267
+        },
+        {
+          "taxable_dollars": 206700,
+          "exact_cents": 3530200,
+          "rounded_dollars": 35302
+        },
+        {
+          "taxable_dollars": 206701,
+          "exact_cents": 3530224,
+          "rounded_dollars": 35302
+        },
+        {
+          "taxable_dollars": 207200,
+          "exact_cents": 3542200,
+          "rounded_dollars": 35422
+        },
+        {
+          "taxable_dollars": 250000,
+          "exact_cents": 4569400,
+          "rounded_dollars": 45694
+        },
+        {
+          "taxable_dollars": 394600,
+          "exact_cents": 8039800,
+          "rounded_dollars": 80398
+        },
+        {
+          "taxable_dollars": 394601,
+          "exact_cents": 8039832,
+          "rounded_dollars": 80398
+        },
+        {
+          "taxable_dollars": 395100,
+          "exact_cents": 8055800,
+          "rounded_dollars": 80558
+        },
+        {
+          "taxable_dollars": 501050,
+          "exact_cents": 11446200,
+          "rounded_dollars": 114462
+        },
+        {
+          "taxable_dollars": 501051,
+          "exact_cents": 11446235,
+          "rounded_dollars": 114462
+        },
+        {
+          "taxable_dollars": 501550,
+          "exact_cents": 11463700,
+          "rounded_dollars": 114637
+        },
+        {
+          "taxable_dollars": 751600,
+          "exact_cents": 20215450,
+          "rounded_dollars": 202155
+        },
+        {
+          "taxable_dollars": 751601,
+          "exact_cents": 20215487,
+          "rounded_dollars": 202155
+        },
+        {
+          "taxable_dollars": 752100,
+          "exact_cents": 20233950,
+          "rounded_dollars": 202340
+        },
+        {
+          "taxable_dollars": 1000000,
+          "exact_cents": 29406250,
+          "rounded_dollars": 294063
+        }
+      ]
+    },
+    {
+      "file": "crates/t4a-fed-2025/params.toml",
+      "section": "tax_brackets",
+      "kind": "progressive",
+      "rate_unit": "percent",
+      "status": "mfs",
+      "brackets": [
+        {
+          "over": "0",
+          "rate": "10"
+        },
+        {
+          "over": "11925",
+          "rate": "12"
+        },
+        {
+          "over": "48475",
+          "rate": "22"
+        },
+        {
+          "over": "103350",
+          "rate": "24"
+        },
+        {
+          "over": "197300",
+          "rate": "32"
+        },
+        {
+          "over": "250525",
+          "rate": "35"
+        },
+        {
+          "over": "375800",
+          "rate": "37"
+        }
+      ],
+      "cases": [
+        {
+          "taxable_dollars": 0,
+          "exact_cents": 0,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 1,
+          "exact_cents": 10,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 500,
+          "exact_cents": 5000,
+          "rounded_dollars": 50
+        },
+        {
+          "taxable_dollars": 11925,
+          "exact_cents": 119250,
+          "rounded_dollars": 1193
+        },
+        {
+          "taxable_dollars": 11926,
+          "exact_cents": 119262,
+          "rounded_dollars": 1193
+        },
+        {
+          "taxable_dollars": 12425,
+          "exact_cents": 125250,
+          "rounded_dollars": 1253
+        },
+        {
+          "taxable_dollars": 48475,
+          "exact_cents": 557850,
+          "rounded_dollars": 5579
+        },
+        {
+          "taxable_dollars": 48476,
+          "exact_cents": 557872,
+          "rounded_dollars": 5579
+        },
+        {
+          "taxable_dollars": 48975,
+          "exact_cents": 568850,
+          "rounded_dollars": 5689
+        },
+        {
+          "taxable_dollars": 50000,
+          "exact_cents": 591400,
+          "rounded_dollars": 5914
+        },
+        {
+          "taxable_dollars": 103350,
+          "exact_cents": 1765100,
+          "rounded_dollars": 17651
+        },
+        {
+          "taxable_dollars": 103351,
+          "exact_cents": 1765124,
+          "rounded_dollars": 17651
+        },
+        {
+          "taxable_dollars": 103850,
+          "exact_cents": 1777100,
+          "rounded_dollars": 17771
+        },
+        {
+          "taxable_dollars": 197300,
+          "exact_cents": 4019900,
+          "rounded_dollars": 40199
+        },
+        {
+          "taxable_dollars": 197301,
+          "exact_cents": 4019932,
+          "rounded_dollars": 40199
+        },
+        {
+          "taxable_dollars": 197800,
+          "exact_cents": 4035900,
+          "rounded_dollars": 40359
+        },
+        {
+          "taxable_dollars": 250000,
+          "exact_cents": 5706300,
+          "rounded_dollars": 57063
+        },
+        {
+          "taxable_dollars": 250525,
+          "exact_cents": 5723100,
+          "rounded_dollars": 57231
+        },
+        {
+          "taxable_dollars": 250526,
+          "exact_cents": 5723135,
+          "rounded_dollars": 57231
+        },
+        {
+          "taxable_dollars": 251025,
+          "exact_cents": 5740600,
+          "rounded_dollars": 57406
+        },
+        {
+          "taxable_dollars": 375800,
+          "exact_cents": 10107725,
+          "rounded_dollars": 101077
+        },
+        {
+          "taxable_dollars": 375801,
+          "exact_cents": 10107762,
+          "rounded_dollars": 101078
+        },
+        {
+          "taxable_dollars": 376300,
+          "exact_cents": 10126225,
+          "rounded_dollars": 101262
+        },
+        {
+          "taxable_dollars": 1000000,
+          "exact_cents": 33203125,
+          "rounded_dollars": 332031
+        }
+      ]
+    },
+    {
+      "file": "crates/t4a-fed-2025/params.toml",
+      "section": "tax_brackets",
+      "kind": "progressive",
+      "rate_unit": "percent",
+      "status": "hoh",
+      "brackets": [
+        {
+          "over": "0",
+          "rate": "10"
+        },
+        {
+          "over": "17000",
+          "rate": "12"
+        },
+        {
+          "over": "64850",
+          "rate": "22"
+        },
+        {
+          "over": "103350",
+          "rate": "24"
+        },
+        {
+          "over": "197300",
+          "rate": "32"
+        },
+        {
+          "over": "250500",
+          "rate": "35"
+        },
+        {
+          "over": "626350",
+          "rate": "37"
+        }
+      ],
+      "cases": [
+        {
+          "taxable_dollars": 0,
+          "exact_cents": 0,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 1,
+          "exact_cents": 10,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 500,
+          "exact_cents": 5000,
+          "rounded_dollars": 50
+        },
+        {
+          "taxable_dollars": 17000,
+          "exact_cents": 170000,
+          "rounded_dollars": 1700
+        },
+        {
+          "taxable_dollars": 17001,
+          "exact_cents": 170012,
+          "rounded_dollars": 1700
+        },
+        {
+          "taxable_dollars": 17500,
+          "exact_cents": 176000,
+          "rounded_dollars": 1760
+        },
+        {
+          "taxable_dollars": 50000,
+          "exact_cents": 566000,
+          "rounded_dollars": 5660
+        },
+        {
+          "taxable_dollars": 64850,
+          "exact_cents": 744200,
+          "rounded_dollars": 7442
+        },
+        {
+          "taxable_dollars": 64851,
+          "exact_cents": 744222,
+          "rounded_dollars": 7442
+        },
+        {
+          "taxable_dollars": 65350,
+          "exact_cents": 755200,
+          "rounded_dollars": 7552
+        },
+        {
+          "taxable_dollars": 103350,
+          "exact_cents": 1591200,
+          "rounded_dollars": 15912
+        },
+        {
+          "taxable_dollars": 103351,
+          "exact_cents": 1591224,
+          "rounded_dollars": 15912
+        },
+        {
+          "taxable_dollars": 103850,
+          "exact_cents": 1603200,
+          "rounded_dollars": 16032
+        },
+        {
+          "taxable_dollars": 197300,
+          "exact_cents": 3846000,
+          "rounded_dollars": 38460
+        },
+        {
+          "taxable_dollars": 197301,
+          "exact_cents": 3846032,
+          "rounded_dollars": 38460
+        },
+        {
+          "taxable_dollars": 197800,
+          "exact_cents": 3862000,
+          "rounded_dollars": 38620
+        },
+        {
+          "taxable_dollars": 250000,
+          "exact_cents": 5532400,
+          "rounded_dollars": 55324
+        },
+        {
+          "taxable_dollars": 250500,
+          "exact_cents": 5548400,
+          "rounded_dollars": 55484
+        },
+        {
+          "taxable_dollars": 250501,
+          "exact_cents": 5548435,
+          "rounded_dollars": 55484
+        },
+        {
+          "taxable_dollars": 251000,
+          "exact_cents": 5565900,
+          "rounded_dollars": 55659
+        },
+        {
+          "taxable_dollars": 626350,
+          "exact_cents": 18703150,
+          "rounded_dollars": 187032
+        },
+        {
+          "taxable_dollars": 626351,
+          "exact_cents": 18703187,
+          "rounded_dollars": 187032
+        },
+        {
+          "taxable_dollars": 626850,
+          "exact_cents": 18721650,
+          "rounded_dollars": 187217
+        },
+        {
+          "taxable_dollars": 1000000,
+          "exact_cents": 32528200,
+          "rounded_dollars": 325282
+        }
+      ]
+    },
+    {
+      "file": "crates/t4a-fed-2025/params.toml",
+      "section": "tax_brackets",
+      "kind": "progressive",
+      "rate_unit": "percent",
+      "status": "qss",
+      "brackets": [
+        {
+          "over": "0",
+          "rate": "10"
+        },
+        {
+          "over": "23850",
+          "rate": "12"
+        },
+        {
+          "over": "96950",
+          "rate": "22"
+        },
+        {
+          "over": "206700",
+          "rate": "24"
+        },
+        {
+          "over": "394600",
+          "rate": "32"
+        },
+        {
+          "over": "501050",
+          "rate": "35"
+        },
+        {
+          "over": "751600",
+          "rate": "37"
+        }
+      ],
+      "cases": [
+        {
+          "taxable_dollars": 0,
+          "exact_cents": 0,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 1,
+          "exact_cents": 10,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 500,
+          "exact_cents": 5000,
+          "rounded_dollars": 50
+        },
+        {
+          "taxable_dollars": 23850,
+          "exact_cents": 238500,
+          "rounded_dollars": 2385
+        },
+        {
+          "taxable_dollars": 23851,
+          "exact_cents": 238512,
+          "rounded_dollars": 2385
+        },
+        {
+          "taxable_dollars": 24350,
+          "exact_cents": 244500,
+          "rounded_dollars": 2445
+        },
+        {
+          "taxable_dollars": 50000,
+          "exact_cents": 552300,
+          "rounded_dollars": 5523
+        },
+        {
+          "taxable_dollars": 96950,
+          "exact_cents": 1115700,
+          "rounded_dollars": 11157
+        },
+        {
+          "taxable_dollars": 96951,
+          "exact_cents": 1115722,
+          "rounded_dollars": 11157
+        },
+        {
+          "taxable_dollars": 97450,
+          "exact_cents": 1126700,
+          "rounded_dollars": 11267
+        },
+        {
+          "taxable_dollars": 206700,
+          "exact_cents": 3530200,
+          "rounded_dollars": 35302
+        },
+        {
+          "taxable_dollars": 206701,
+          "exact_cents": 3530224,
+          "rounded_dollars": 35302
+        },
+        {
+          "taxable_dollars": 207200,
+          "exact_cents": 3542200,
+          "rounded_dollars": 35422
+        },
+        {
+          "taxable_dollars": 250000,
+          "exact_cents": 4569400,
+          "rounded_dollars": 45694
+        },
+        {
+          "taxable_dollars": 394600,
+          "exact_cents": 8039800,
+          "rounded_dollars": 80398
+        },
+        {
+          "taxable_dollars": 394601,
+          "exact_cents": 8039832,
+          "rounded_dollars": 80398
+        },
+        {
+          "taxable_dollars": 395100,
+          "exact_cents": 8055800,
+          "rounded_dollars": 80558
+        },
+        {
+          "taxable_dollars": 501050,
+          "exact_cents": 11446200,
+          "rounded_dollars": 114462
+        },
+        {
+          "taxable_dollars": 501051,
+          "exact_cents": 11446235,
+          "rounded_dollars": 114462
+        },
+        {
+          "taxable_dollars": 501550,
+          "exact_cents": 11463700,
+          "rounded_dollars": 114637
+        },
+        {
+          "taxable_dollars": 751600,
+          "exact_cents": 20215450,
+          "rounded_dollars": 202155
+        },
+        {
+          "taxable_dollars": 751601,
+          "exact_cents": 20215487,
+          "rounded_dollars": 202155
+        },
+        {
+          "taxable_dollars": 752100,
+          "exact_cents": 20233950,
+          "rounded_dollars": 202340
+        },
+        {
+          "taxable_dollars": 1000000,
+          "exact_cents": 29406250,
+          "rounded_dollars": 294063
+        }
+      ]
+    },
+    {
+      "file": "crates/t4a-fed-2026/params.toml",
+      "section": "tax_brackets",
+      "kind": "progressive",
+      "rate_unit": "decimal",
+      "status": "single",
+      "brackets": [
+        {
+          "over": "0",
+          "rate": "0.10"
+        },
+        {
+          "over": "12400",
+          "rate": "0.12"
+        },
+        {
+          "over": "50400",
+          "rate": "0.22"
+        },
+        {
+          "over": "105700",
+          "rate": "0.24"
+        },
+        {
+          "over": "201775",
+          "rate": "0.32"
+        },
+        {
+          "over": "256225",
+          "rate": "0.35"
+        },
+        {
+          "over": "640600",
+          "rate": "0.37"
+        }
+      ],
+      "cases": [
+        {
+          "taxable_dollars": 0,
+          "exact_cents": 0,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 1,
+          "exact_cents": 10,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 500,
+          "exact_cents": 5000,
+          "rounded_dollars": 50
+        },
+        {
+          "taxable_dollars": 12400,
+          "exact_cents": 124000,
+          "rounded_dollars": 1240
+        },
+        {
+          "taxable_dollars": 12401,
+          "exact_cents": 124012,
+          "rounded_dollars": 1240
+        },
+        {
+          "taxable_dollars": 12900,
+          "exact_cents": 130000,
+          "rounded_dollars": 1300
+        },
+        {
+          "taxable_dollars": 50000,
+          "exact_cents": 575200,
+          "rounded_dollars": 5752
+        },
+        {
+          "taxable_dollars": 50400,
+          "exact_cents": 580000,
+          "rounded_dollars": 5800
+        },
+        {
+          "taxable_dollars": 50401,
+          "exact_cents": 580022,
+          "rounded_dollars": 5800
+        },
+        {
+          "taxable_dollars": 50900,
+          "exact_cents": 591000,
+          "rounded_dollars": 5910
+        },
+        {
+          "taxable_dollars": 105700,
+          "exact_cents": 1796600,
+          "rounded_dollars": 17966
+        },
+        {
+          "taxable_dollars": 105701,
+          "exact_cents": 1796624,
+          "rounded_dollars": 17966
+        },
+        {
+          "taxable_dollars": 106200,
+          "exact_cents": 1808600,
+          "rounded_dollars": 18086
+        },
+        {
+          "taxable_dollars": 201775,
+          "exact_cents": 4102400,
+          "rounded_dollars": 41024
+        },
+        {
+          "taxable_dollars": 201776,
+          "exact_cents": 4102432,
+          "rounded_dollars": 41024
+        },
+        {
+          "taxable_dollars": 202275,
+          "exact_cents": 4118400,
+          "rounded_dollars": 41184
+        },
+        {
+          "taxable_dollars": 250000,
+          "exact_cents": 5645600,
+          "rounded_dollars": 56456
+        },
+        {
+          "taxable_dollars": 256225,
+          "exact_cents": 5844800,
+          "rounded_dollars": 58448
+        },
+        {
+          "taxable_dollars": 256226,
+          "exact_cents": 5844835,
+          "rounded_dollars": 58448
+        },
+        {
+          "taxable_dollars": 256725,
+          "exact_cents": 5862300,
+          "rounded_dollars": 58623
+        },
+        {
+          "taxable_dollars": 640600,
+          "exact_cents": 19297925,
+          "rounded_dollars": 192979
+        },
+        {
+          "taxable_dollars": 640601,
+          "exact_cents": 19297962,
+          "rounded_dollars": 192980
+        },
+        {
+          "taxable_dollars": 641100,
+          "exact_cents": 19316425,
+          "rounded_dollars": 193164
+        },
+        {
+          "taxable_dollars": 1000000,
+          "exact_cents": 32595725,
+          "rounded_dollars": 325957
+        }
+      ]
+    },
+    {
+      "file": "crates/t4a-fed-2026/params.toml",
+      "section": "tax_brackets",
+      "kind": "progressive",
+      "rate_unit": "decimal",
+      "status": "mfj",
+      "brackets": [
+        {
+          "over": "0",
+          "rate": "0.10"
+        },
+        {
+          "over": "24800",
+          "rate": "0.12"
+        },
+        {
+          "over": "100800",
+          "rate": "0.22"
+        },
+        {
+          "over": "211400",
+          "rate": "0.24"
+        },
+        {
+          "over": "403550",
+          "rate": "0.32"
+        },
+        {
+          "over": "512450",
+          "rate": "0.35"
+        },
+        {
+          "over": "768700",
+          "rate": "0.37"
+        }
+      ],
+      "cases": [
+        {
+          "taxable_dollars": 0,
+          "exact_cents": 0,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 1,
+          "exact_cents": 10,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 500,
+          "exact_cents": 5000,
+          "rounded_dollars": 50
+        },
+        {
+          "taxable_dollars": 24800,
+          "exact_cents": 248000,
+          "rounded_dollars": 2480
+        },
+        {
+          "taxable_dollars": 24801,
+          "exact_cents": 248012,
+          "rounded_dollars": 2480
+        },
+        {
+          "taxable_dollars": 25300,
+          "exact_cents": 254000,
+          "rounded_dollars": 2540
+        },
+        {
+          "taxable_dollars": 50000,
+          "exact_cents": 550400,
+          "rounded_dollars": 5504
+        },
+        {
+          "taxable_dollars": 100800,
+          "exact_cents": 1160000,
+          "rounded_dollars": 11600
+        },
+        {
+          "taxable_dollars": 100801,
+          "exact_cents": 1160022,
+          "rounded_dollars": 11600
+        },
+        {
+          "taxable_dollars": 101300,
+          "exact_cents": 1171000,
+          "rounded_dollars": 11710
+        },
+        {
+          "taxable_dollars": 211400,
+          "exact_cents": 3593200,
+          "rounded_dollars": 35932
+        },
+        {
+          "taxable_dollars": 211401,
+          "exact_cents": 3593224,
+          "rounded_dollars": 35932
+        },
+        {
+          "taxable_dollars": 211900,
+          "exact_cents": 3605200,
+          "rounded_dollars": 36052
+        },
+        {
+          "taxable_dollars": 250000,
+          "exact_cents": 4519600,
+          "rounded_dollars": 45196
+        },
+        {
+          "taxable_dollars": 403550,
+          "exact_cents": 8204800,
+          "rounded_dollars": 82048
+        },
+        {
+          "taxable_dollars": 403551,
+          "exact_cents": 8204832,
+          "rounded_dollars": 82048
+        },
+        {
+          "taxable_dollars": 404050,
+          "exact_cents": 8220800,
+          "rounded_dollars": 82208
+        },
+        {
+          "taxable_dollars": 512450,
+          "exact_cents": 11689600,
+          "rounded_dollars": 116896
+        },
+        {
+          "taxable_dollars": 512451,
+          "exact_cents": 11689635,
+          "rounded_dollars": 116896
+        },
+        {
+          "taxable_dollars": 512950,
+          "exact_cents": 11707100,
+          "rounded_dollars": 117071
+        },
+        {
+          "taxable_dollars": 768700,
+          "exact_cents": 20658350,
+          "rounded_dollars": 206584
+        },
+        {
+          "taxable_dollars": 768701,
+          "exact_cents": 20658387,
+          "rounded_dollars": 206584
+        },
+        {
+          "taxable_dollars": 769200,
+          "exact_cents": 20676850,
+          "rounded_dollars": 206769
+        },
+        {
+          "taxable_dollars": 1000000,
+          "exact_cents": 29216450,
+          "rounded_dollars": 292165
+        }
+      ]
+    },
+    {
+      "file": "crates/t4a-fed-2026/params.toml",
+      "section": "tax_brackets",
+      "kind": "progressive",
+      "rate_unit": "decimal",
+      "status": "mfs",
+      "brackets": [
+        {
+          "over": "0",
+          "rate": "0.10"
+        },
+        {
+          "over": "12400",
+          "rate": "0.12"
+        },
+        {
+          "over": "50400",
+          "rate": "0.22"
+        },
+        {
+          "over": "105700",
+          "rate": "0.24"
+        },
+        {
+          "over": "201775",
+          "rate": "0.32"
+        },
+        {
+          "over": "256225",
+          "rate": "0.35"
+        },
+        {
+          "over": "384350",
+          "rate": "0.37"
+        }
+      ],
+      "cases": [
+        {
+          "taxable_dollars": 0,
+          "exact_cents": 0,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 1,
+          "exact_cents": 10,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 500,
+          "exact_cents": 5000,
+          "rounded_dollars": 50
+        },
+        {
+          "taxable_dollars": 12400,
+          "exact_cents": 124000,
+          "rounded_dollars": 1240
+        },
+        {
+          "taxable_dollars": 12401,
+          "exact_cents": 124012,
+          "rounded_dollars": 1240
+        },
+        {
+          "taxable_dollars": 12900,
+          "exact_cents": 130000,
+          "rounded_dollars": 1300
+        },
+        {
+          "taxable_dollars": 50000,
+          "exact_cents": 575200,
+          "rounded_dollars": 5752
+        },
+        {
+          "taxable_dollars": 50400,
+          "exact_cents": 580000,
+          "rounded_dollars": 5800
+        },
+        {
+          "taxable_dollars": 50401,
+          "exact_cents": 580022,
+          "rounded_dollars": 5800
+        },
+        {
+          "taxable_dollars": 50900,
+          "exact_cents": 591000,
+          "rounded_dollars": 5910
+        },
+        {
+          "taxable_dollars": 105700,
+          "exact_cents": 1796600,
+          "rounded_dollars": 17966
+        },
+        {
+          "taxable_dollars": 105701,
+          "exact_cents": 1796624,
+          "rounded_dollars": 17966
+        },
+        {
+          "taxable_dollars": 106200,
+          "exact_cents": 1808600,
+          "rounded_dollars": 18086
+        },
+        {
+          "taxable_dollars": 201775,
+          "exact_cents": 4102400,
+          "rounded_dollars": 41024
+        },
+        {
+          "taxable_dollars": 201776,
+          "exact_cents": 4102432,
+          "rounded_dollars": 41024
+        },
+        {
+          "taxable_dollars": 202275,
+          "exact_cents": 4118400,
+          "rounded_dollars": 41184
+        },
+        {
+          "taxable_dollars": 250000,
+          "exact_cents": 5645600,
+          "rounded_dollars": 56456
+        },
+        {
+          "taxable_dollars": 256225,
+          "exact_cents": 5844800,
+          "rounded_dollars": 58448
+        },
+        {
+          "taxable_dollars": 256226,
+          "exact_cents": 5844835,
+          "rounded_dollars": 58448
+        },
+        {
+          "taxable_dollars": 256725,
+          "exact_cents": 5862300,
+          "rounded_dollars": 58623
+        },
+        {
+          "taxable_dollars": 384350,
+          "exact_cents": 10329175,
+          "rounded_dollars": 103292
+        },
+        {
+          "taxable_dollars": 384351,
+          "exact_cents": 10329212,
+          "rounded_dollars": 103292
+        },
+        {
+          "taxable_dollars": 384850,
+          "exact_cents": 10347675,
+          "rounded_dollars": 103477
+        },
+        {
+          "taxable_dollars": 1000000,
+          "exact_cents": 33108225,
+          "rounded_dollars": 331082
+        }
+      ]
+    },
+    {
+      "file": "crates/t4a-fed-2026/params.toml",
+      "section": "tax_brackets",
+      "kind": "progressive",
+      "rate_unit": "decimal",
+      "status": "hoh",
+      "brackets": [
+        {
+          "over": "0",
+          "rate": "0.10"
+        },
+        {
+          "over": "17700",
+          "rate": "0.12"
+        },
+        {
+          "over": "67450",
+          "rate": "0.22"
+        },
+        {
+          "over": "105700",
+          "rate": "0.24"
+        },
+        {
+          "over": "201750",
+          "rate": "0.32"
+        },
+        {
+          "over": "256200",
+          "rate": "0.35"
+        },
+        {
+          "over": "640600",
+          "rate": "0.37"
+        }
+      ],
+      "cases": [
+        {
+          "taxable_dollars": 0,
+          "exact_cents": 0,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 1,
+          "exact_cents": 10,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 500,
+          "exact_cents": 5000,
+          "rounded_dollars": 50
+        },
+        {
+          "taxable_dollars": 17700,
+          "exact_cents": 177000,
+          "rounded_dollars": 1770
+        },
+        {
+          "taxable_dollars": 17701,
+          "exact_cents": 177012,
+          "rounded_dollars": 1770
+        },
+        {
+          "taxable_dollars": 18200,
+          "exact_cents": 183000,
+          "rounded_dollars": 1830
+        },
+        {
+          "taxable_dollars": 50000,
+          "exact_cents": 564600,
+          "rounded_dollars": 5646
+        },
+        {
+          "taxable_dollars": 67450,
+          "exact_cents": 774000,
+          "rounded_dollars": 7740
+        },
+        {
+          "taxable_dollars": 67451,
+          "exact_cents": 774022,
+          "rounded_dollars": 7740
+        },
+        {
+          "taxable_dollars": 67950,
+          "exact_cents": 785000,
+          "rounded_dollars": 7850
+        },
+        {
+          "taxable_dollars": 105700,
+          "exact_cents": 1615500,
+          "rounded_dollars": 16155
+        },
+        {
+          "taxable_dollars": 105701,
+          "exact_cents": 1615524,
+          "rounded_dollars": 16155
+        },
+        {
+          "taxable_dollars": 106200,
+          "exact_cents": 1627500,
+          "rounded_dollars": 16275
+        },
+        {
+          "taxable_dollars": 201750,
+          "exact_cents": 3920700,
+          "rounded_dollars": 39207
+        },
+        {
+          "taxable_dollars": 201751,
+          "exact_cents": 3920732,
+          "rounded_dollars": 39207
+        },
+        {
+          "taxable_dollars": 202250,
+          "exact_cents": 3936700,
+          "rounded_dollars": 39367
+        },
+        {
+          "taxable_dollars": 250000,
+          "exact_cents": 5464700,
+          "rounded_dollars": 54647
+        },
+        {
+          "taxable_dollars": 256200,
+          "exact_cents": 5663100,
+          "rounded_dollars": 56631
+        },
+        {
+          "taxable_dollars": 256201,
+          "exact_cents": 5663135,
+          "rounded_dollars": 56631
+        },
+        {
+          "taxable_dollars": 256700,
+          "exact_cents": 5680600,
+          "rounded_dollars": 56806
+        },
+        {
+          "taxable_dollars": 640600,
+          "exact_cents": 19117100,
+          "rounded_dollars": 191171
+        },
+        {
+          "taxable_dollars": 640601,
+          "exact_cents": 19117137,
+          "rounded_dollars": 191171
+        },
+        {
+          "taxable_dollars": 641100,
+          "exact_cents": 19135600,
+          "rounded_dollars": 191356
+        },
+        {
+          "taxable_dollars": 1000000,
+          "exact_cents": 32414900,
+          "rounded_dollars": 324149
+        }
+      ]
+    },
+    {
+      "file": "crates/t4a-fed-2026/params.toml",
+      "section": "tax_brackets",
+      "kind": "progressive",
+      "rate_unit": "decimal",
+      "status": "qss",
+      "brackets": [
+        {
+          "over": "0",
+          "rate": "0.10"
+        },
+        {
+          "over": "24800",
+          "rate": "0.12"
+        },
+        {
+          "over": "100800",
+          "rate": "0.22"
+        },
+        {
+          "over": "211400",
+          "rate": "0.24"
+        },
+        {
+          "over": "403550",
+          "rate": "0.32"
+        },
+        {
+          "over": "512450",
+          "rate": "0.35"
+        },
+        {
+          "over": "768700",
+          "rate": "0.37"
+        }
+      ],
+      "cases": [
+        {
+          "taxable_dollars": 0,
+          "exact_cents": 0,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 1,
+          "exact_cents": 10,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 500,
+          "exact_cents": 5000,
+          "rounded_dollars": 50
+        },
+        {
+          "taxable_dollars": 24800,
+          "exact_cents": 248000,
+          "rounded_dollars": 2480
+        },
+        {
+          "taxable_dollars": 24801,
+          "exact_cents": 248012,
+          "rounded_dollars": 2480
+        },
+        {
+          "taxable_dollars": 25300,
+          "exact_cents": 254000,
+          "rounded_dollars": 2540
+        },
+        {
+          "taxable_dollars": 50000,
+          "exact_cents": 550400,
+          "rounded_dollars": 5504
+        },
+        {
+          "taxable_dollars": 100800,
+          "exact_cents": 1160000,
+          "rounded_dollars": 11600
+        },
+        {
+          "taxable_dollars": 100801,
+          "exact_cents": 1160022,
+          "rounded_dollars": 11600
+        },
+        {
+          "taxable_dollars": 101300,
+          "exact_cents": 1171000,
+          "rounded_dollars": 11710
+        },
+        {
+          "taxable_dollars": 211400,
+          "exact_cents": 3593200,
+          "rounded_dollars": 35932
+        },
+        {
+          "taxable_dollars": 211401,
+          "exact_cents": 3593224,
+          "rounded_dollars": 35932
+        },
+        {
+          "taxable_dollars": 211900,
+          "exact_cents": 3605200,
+          "rounded_dollars": 36052
+        },
+        {
+          "taxable_dollars": 250000,
+          "exact_cents": 4519600,
+          "rounded_dollars": 45196
+        },
+        {
+          "taxable_dollars": 403550,
+          "exact_cents": 8204800,
+          "rounded_dollars": 82048
+        },
+        {
+          "taxable_dollars": 403551,
+          "exact_cents": 8204832,
+          "rounded_dollars": 82048
+        },
+        {
+          "taxable_dollars": 404050,
+          "exact_cents": 8220800,
+          "rounded_dollars": 82208
+        },
+        {
+          "taxable_dollars": 512450,
+          "exact_cents": 11689600,
+          "rounded_dollars": 116896
+        },
+        {
+          "taxable_dollars": 512451,
+          "exact_cents": 11689635,
+          "rounded_dollars": 116896
+        },
+        {
+          "taxable_dollars": 512950,
+          "exact_cents": 11707100,
+          "rounded_dollars": 117071
+        },
+        {
+          "taxable_dollars": 768700,
+          "exact_cents": 20658350,
+          "rounded_dollars": 206584
+        },
+        {
+          "taxable_dollars": 768701,
+          "exact_cents": 20658387,
+          "rounded_dollars": 206584
+        },
+        {
+          "taxable_dollars": 769200,
+          "exact_cents": 20676850,
+          "rounded_dollars": 206769
+        },
+        {
+          "taxable_dollars": 1000000,
+          "exact_cents": 29216450,
+          "rounded_dollars": 292165
+        }
+      ]
+    },
+    {
+      "file": "crates/t4a-ca-2025/params.toml",
+      "section": "tax_brackets",
+      "kind": "progressive",
+      "rate_unit": "percent",
+      "status": "single",
+      "brackets": [
+        {
+          "over": "0",
+          "base": "0",
+          "rate": "1"
+        },
+        {
+          "over": "11079",
+          "base": "110.79",
+          "rate": "2"
+        },
+        {
+          "over": "26264",
+          "base": "414.49",
+          "rate": "4"
+        },
+        {
+          "over": "41452",
+          "base": "1022.01",
+          "rate": "6"
+        },
+        {
+          "over": "57542",
+          "base": "1987.41",
+          "rate": "8"
+        },
+        {
+          "over": "72724",
+          "base": "3201.97",
+          "rate": "9.3"
+        },
+        {
+          "over": "371479",
+          "base": "30986.19",
+          "rate": "10.3"
+        },
+        {
+          "over": "445771",
+          "base": "38638.27",
+          "rate": "11.3"
+        },
+        {
+          "over": "742953",
+          "base": "72219.84",
+          "rate": "12.3"
+        }
+      ],
+      "cases": [
+        {
+          "taxable_dollars": 0,
+          "exact_cents": 0,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 1,
+          "exact_cents": 1,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 500,
+          "exact_cents": 500,
+          "rounded_dollars": 5
+        },
+        {
+          "taxable_dollars": 11079,
+          "exact_cents": 11079,
+          "rounded_dollars": 111
+        },
+        {
+          "taxable_dollars": 11080,
+          "exact_cents": 11081,
+          "rounded_dollars": 111
+        },
+        {
+          "taxable_dollars": 11579,
+          "exact_cents": 12079,
+          "rounded_dollars": 121
+        },
+        {
+          "taxable_dollars": 26264,
+          "exact_cents": 41449,
+          "rounded_dollars": 414
+        },
+        {
+          "taxable_dollars": 26265,
+          "exact_cents": 41453,
+          "rounded_dollars": 415
+        },
+        {
+          "taxable_dollars": 26764,
+          "exact_cents": 43449,
+          "rounded_dollars": 434
+        },
+        {
+          "taxable_dollars": 41452,
+          "exact_cents": 102201,
+          "rounded_dollars": 1022
+        },
+        {
+          "taxable_dollars": 41453,
+          "exact_cents": 102207,
+          "rounded_dollars": 1022
+        },
+        {
+          "taxable_dollars": 41952,
+          "exact_cents": 105201,
+          "rounded_dollars": 1052
+        },
+        {
+          "taxable_dollars": 50000,
+          "exact_cents": 153489,
+          "rounded_dollars": 1535
+        },
+        {
+          "taxable_dollars": 57542,
+          "exact_cents": 198741,
+          "rounded_dollars": 1987
+        },
+        {
+          "taxable_dollars": 57543,
+          "exact_cents": 198749,
+          "rounded_dollars": 1987
+        },
+        {
+          "taxable_dollars": 58042,
+          "exact_cents": 202741,
+          "rounded_dollars": 2027
+        },
+        {
+          "taxable_dollars": 72724,
+          "exact_cents": 320197,
+          "rounded_dollars": 3202
+        },
+        {
+          "taxable_dollars": 72725,
+          "exact_cents": 320206,
+          "rounded_dollars": 3202
+        },
+        {
+          "taxable_dollars": 73224,
+          "exact_cents": 324847,
+          "rounded_dollars": 3248
+        },
+        {
+          "taxable_dollars": 250000,
+          "exact_cents": 1968864,
+          "rounded_dollars": 19689
+        },
+        {
+          "taxable_dollars": 371479,
+          "exact_cents": 3098619,
+          "rounded_dollars": 30986
+        },
+        {
+          "taxable_dollars": 371480,
+          "exact_cents": 3098629,
+          "rounded_dollars": 30986
+        },
+        {
+          "taxable_dollars": 371979,
+          "exact_cents": 3103769,
+          "rounded_dollars": 31038
+        },
+        {
+          "taxable_dollars": 445771,
+          "exact_cents": 3863827,
+          "rounded_dollars": 38638
+        },
+        {
+          "taxable_dollars": 445772,
+          "exact_cents": 3863838,
+          "rounded_dollars": 38638
+        },
+        {
+          "taxable_dollars": 446271,
+          "exact_cents": 3869477,
+          "rounded_dollars": 38695
+        },
+        {
+          "taxable_dollars": 742953,
+          "exact_cents": 7221984,
+          "rounded_dollars": 72220
+        },
+        {
+          "taxable_dollars": 742954,
+          "exact_cents": 7221996,
+          "rounded_dollars": 72220
+        },
+        {
+          "taxable_dollars": 743453,
+          "exact_cents": 7228134,
+          "rounded_dollars": 72281
+        },
+        {
+          "taxable_dollars": 1000000,
+          "exact_cents": 10383662,
+          "rounded_dollars": 103837
+        }
+      ]
+    },
+    {
+      "file": "crates/t4a-ca-2025/params.toml",
+      "section": "tax_brackets",
+      "kind": "progressive",
+      "rate_unit": "percent",
+      "status": "mfj",
+      "brackets": [
+        {
+          "over": "0",
+          "base": "0",
+          "rate": "1"
+        },
+        {
+          "over": "22158",
+          "base": "221.58",
+          "rate": "2"
+        },
+        {
+          "over": "52528",
+          "base": "828.98",
+          "rate": "4"
+        },
+        {
+          "over": "82904",
+          "base": "2044.02",
+          "rate": "6"
+        },
+        {
+          "over": "115084",
+          "base": "3974.82",
+          "rate": "8"
+        },
+        {
+          "over": "145448",
+          "base": "6403.94",
+          "rate": "9.3"
+        },
+        {
+          "over": "742958",
+          "base": "61972.37",
+          "rate": "10.3"
+        },
+        {
+          "over": "891542",
+          "base": "77276.52",
+          "rate": "11.3"
+        },
+        {
+          "over": "1485906",
+          "base": "144439.65",
+          "rate": "12.3"
+        }
+      ],
+      "cases": [
+        {
+          "taxable_dollars": 0,
+          "exact_cents": 0,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 1,
+          "exact_cents": 1,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 500,
+          "exact_cents": 500,
+          "rounded_dollars": 5
+        },
+        {
+          "taxable_dollars": 22158,
+          "exact_cents": 22158,
+          "rounded_dollars": 222
+        },
+        {
+          "taxable_dollars": 22159,
+          "exact_cents": 22160,
+          "rounded_dollars": 222
+        },
+        {
+          "taxable_dollars": 22658,
+          "exact_cents": 23158,
+          "rounded_dollars": 232
+        },
+        {
+          "taxable_dollars": 50000,
+          "exact_cents": 77842,
+          "rounded_dollars": 778
+        },
+        {
+          "taxable_dollars": 52528,
+          "exact_cents": 82898,
+          "rounded_dollars": 829
+        },
+        {
+          "taxable_dollars": 52529,
+          "exact_cents": 82902,
+          "rounded_dollars": 829
+        },
+        {
+          "taxable_dollars": 53028,
+          "exact_cents": 84898,
+          "rounded_dollars": 849
+        },
+        {
+          "taxable_dollars": 82904,
+          "exact_cents": 204402,
+          "rounded_dollars": 2044
+        },
+        {
+          "taxable_dollars": 82905,
+          "exact_cents": 204408,
+          "rounded_dollars": 2044
+        },
+        {
+          "taxable_dollars": 83404,
+          "exact_cents": 207402,
+          "rounded_dollars": 2074
+        },
+        {
+          "taxable_dollars": 115084,
+          "exact_cents": 397482,
+          "rounded_dollars": 3975
+        },
+        {
+          "taxable_dollars": 115085,
+          "exact_cents": 397490,
+          "rounded_dollars": 3975
+        },
+        {
+          "taxable_dollars": 115584,
+          "exact_cents": 401482,
+          "rounded_dollars": 4015
+        },
+        {
+          "taxable_dollars": 145448,
+          "exact_cents": 640394,
+          "rounded_dollars": 6404
+        },
+        {
+          "taxable_dollars": 145449,
+          "exact_cents": 640403,
+          "rounded_dollars": 6404
+        },
+        {
+          "taxable_dollars": 145948,
+          "exact_cents": 645044,
+          "rounded_dollars": 6450
+        },
+        {
+          "taxable_dollars": 250000,
+          "exact_cents": 1612728,
+          "rounded_dollars": 16127
+        },
+        {
+          "taxable_dollars": 742958,
+          "exact_cents": 6197237,
+          "rounded_dollars": 61972
+        },
+        {
+          "taxable_dollars": 742959,
+          "exact_cents": 6197247,
+          "rounded_dollars": 61972
+        },
+        {
+          "taxable_dollars": 743458,
+          "exact_cents": 6202387,
+          "rounded_dollars": 62024
+        },
+        {
+          "taxable_dollars": 891542,
+          "exact_cents": 7727652,
+          "rounded_dollars": 77277
+        },
+        {
+          "taxable_dollars": 891543,
+          "exact_cents": 7727663,
+          "rounded_dollars": 77277
+        },
+        {
+          "taxable_dollars": 892042,
+          "exact_cents": 7733302,
+          "rounded_dollars": 77333
+        },
+        {
+          "taxable_dollars": 1000000,
+          "exact_cents": 8953227,
+          "rounded_dollars": 89532
+        },
+        {
+          "taxable_dollars": 1485906,
+          "exact_cents": 14443965,
+          "rounded_dollars": 144440
+        },
+        {
+          "taxable_dollars": 1485907,
+          "exact_cents": 14443977,
+          "rounded_dollars": 144440
+        },
+        {
+          "taxable_dollars": 1486406,
+          "exact_cents": 14450115,
+          "rounded_dollars": 144501
+        }
+      ]
+    },
+    {
+      "file": "crates/t4a-ca-2025/params.toml",
+      "section": "tax_brackets",
+      "kind": "progressive",
+      "rate_unit": "percent",
+      "status": "hoh",
+      "brackets": [
+        {
+          "over": "0",
+          "base": "0",
+          "rate": "1"
+        },
+        {
+          "over": "22173",
+          "base": "221.73",
+          "rate": "2"
+        },
+        {
+          "over": "52530",
+          "base": "828.87",
+          "rate": "4"
+        },
+        {
+          "over": "67716",
+          "base": "1436.31",
+          "rate": "6"
+        },
+        {
+          "over": "83805",
+          "base": "2401.65",
+          "rate": "8"
+        },
+        {
+          "over": "98990",
+          "base": "3616.45",
+          "rate": "9.3"
+        },
+        {
+          "over": "505208",
+          "base": "41394.72",
+          "rate": "10.3"
+        },
+        {
+          "over": "606251",
+          "base": "51802.15",
+          "rate": "11.3"
+        },
+        {
+          "over": "1010417",
+          "base": "97472.91",
+          "rate": "12.3"
+        }
+      ],
+      "cases": [
+        {
+          "taxable_dollars": 0,
+          "exact_cents": 0,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 1,
+          "exact_cents": 1,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 500,
+          "exact_cents": 500,
+          "rounded_dollars": 5
+        },
+        {
+          "taxable_dollars": 22173,
+          "exact_cents": 22173,
+          "rounded_dollars": 222
+        },
+        {
+          "taxable_dollars": 22174,
+          "exact_cents": 22175,
+          "rounded_dollars": 222
+        },
+        {
+          "taxable_dollars": 22673,
+          "exact_cents": 23173,
+          "rounded_dollars": 232
+        },
+        {
+          "taxable_dollars": 50000,
+          "exact_cents": 77827,
+          "rounded_dollars": 778
+        },
+        {
+          "taxable_dollars": 52530,
+          "exact_cents": 82887,
+          "rounded_dollars": 829
+        },
+        {
+          "taxable_dollars": 52531,
+          "exact_cents": 82891,
+          "rounded_dollars": 829
+        },
+        {
+          "taxable_dollars": 53030,
+          "exact_cents": 84887,
+          "rounded_dollars": 849
+        },
+        {
+          "taxable_dollars": 67716,
+          "exact_cents": 143631,
+          "rounded_dollars": 1436
+        },
+        {
+          "taxable_dollars": 67717,
+          "exact_cents": 143637,
+          "rounded_dollars": 1436
+        },
+        {
+          "taxable_dollars": 68216,
+          "exact_cents": 146631,
+          "rounded_dollars": 1466
+        },
+        {
+          "taxable_dollars": 83805,
+          "exact_cents": 240165,
+          "rounded_dollars": 2402
+        },
+        {
+          "taxable_dollars": 83806,
+          "exact_cents": 240173,
+          "rounded_dollars": 2402
+        },
+        {
+          "taxable_dollars": 84305,
+          "exact_cents": 244165,
+          "rounded_dollars": 2442
+        },
+        {
+          "taxable_dollars": 98990,
+          "exact_cents": 361645,
+          "rounded_dollars": 3616
+        },
+        {
+          "taxable_dollars": 98991,
+          "exact_cents": 361654,
+          "rounded_dollars": 3617
+        },
+        {
+          "taxable_dollars": 99490,
+          "exact_cents": 366295,
+          "rounded_dollars": 3663
+        },
+        {
+          "taxable_dollars": 250000,
+          "exact_cents": 1766038,
+          "rounded_dollars": 17660
+        },
+        {
+          "taxable_dollars": 505208,
+          "exact_cents": 4139472,
+          "rounded_dollars": 41395
+        },
+        {
+          "taxable_dollars": 505209,
+          "exact_cents": 4139482,
+          "rounded_dollars": 41395
+        },
+        {
+          "taxable_dollars": 505708,
+          "exact_cents": 4144622,
+          "rounded_dollars": 41446
+        },
+        {
+          "taxable_dollars": 606251,
+          "exact_cents": 5180215,
+          "rounded_dollars": 51802
+        },
+        {
+          "taxable_dollars": 606252,
+          "exact_cents": 5180226,
+          "rounded_dollars": 51802
+        },
+        {
+          "taxable_dollars": 606751,
+          "exact_cents": 5185865,
+          "rounded_dollars": 51859
+        },
+        {
+          "taxable_dollars": 1000000,
+          "exact_cents": 9629579,
+          "rounded_dollars": 96296
+        },
+        {
+          "taxable_dollars": 1010417,
+          "exact_cents": 9747291,
+          "rounded_dollars": 97473
+        },
+        {
+          "taxable_dollars": 1010418,
+          "exact_cents": 9747303,
+          "rounded_dollars": 97473
+        },
+        {
+          "taxable_dollars": 1010917,
+          "exact_cents": 9753441,
+          "rounded_dollars": 97534
+        }
+      ]
+    },
+    {
+      "file": "crates/t4a-ca-2026/params.toml",
+      "section": "tax_brackets",
+      "kind": "progressive",
+      "rate_unit": "percent",
+      "status": "single",
+      "brackets": [
+        {
+          "over": "0",
+          "base": "0",
+          "rate": "1"
+        },
+        {
+          "over": "11456",
+          "base": "114.56",
+          "rate": "2"
+        },
+        {
+          "over": "27157",
+          "base": "428.58",
+          "rate": "4"
+        },
+        {
+          "over": "42861",
+          "base": "1056.74",
+          "rate": "6"
+        },
+        {
+          "over": "59498",
+          "base": "2054.96",
+          "rate": "8"
+        },
+        {
+          "over": "75197",
+          "base": "3310.88",
+          "rate": "9.3"
+        },
+        {
+          "over": "384109",
+          "base": "32039.70",
+          "rate": "10.3"
+        },
+        {
+          "over": "460927",
+          "base": "39951.95",
+          "rate": "11.3"
+        },
+        {
+          "over": "768213",
+          "base": "74675.27",
+          "rate": "12.3"
+        }
+      ],
+      "cases": [
+        {
+          "taxable_dollars": 0,
+          "exact_cents": 0,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 1,
+          "exact_cents": 1,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 500,
+          "exact_cents": 500,
+          "rounded_dollars": 5
+        },
+        {
+          "taxable_dollars": 11456,
+          "exact_cents": 11456,
+          "rounded_dollars": 115
+        },
+        {
+          "taxable_dollars": 11457,
+          "exact_cents": 11458,
+          "rounded_dollars": 115
+        },
+        {
+          "taxable_dollars": 11956,
+          "exact_cents": 12456,
+          "rounded_dollars": 125
+        },
+        {
+          "taxable_dollars": 27157,
+          "exact_cents": 42858,
+          "rounded_dollars": 429
+        },
+        {
+          "taxable_dollars": 27158,
+          "exact_cents": 42862,
+          "rounded_dollars": 429
+        },
+        {
+          "taxable_dollars": 27657,
+          "exact_cents": 44858,
+          "rounded_dollars": 449
+        },
+        {
+          "taxable_dollars": 42861,
+          "exact_cents": 105674,
+          "rounded_dollars": 1057
+        },
+        {
+          "taxable_dollars": 42862,
+          "exact_cents": 105680,
+          "rounded_dollars": 1057
+        },
+        {
+          "taxable_dollars": 43361,
+          "exact_cents": 108674,
+          "rounded_dollars": 1087
+        },
+        {
+          "taxable_dollars": 50000,
+          "exact_cents": 148508,
+          "rounded_dollars": 1485
+        },
+        {
+          "taxable_dollars": 59498,
+          "exact_cents": 205496,
+          "rounded_dollars": 2055
+        },
+        {
+          "taxable_dollars": 59499,
+          "exact_cents": 205504,
+          "rounded_dollars": 2055
+        },
+        {
+          "taxable_dollars": 59998,
+          "exact_cents": 209496,
+          "rounded_dollars": 2095
+        },
+        {
+          "taxable_dollars": 75197,
+          "exact_cents": 331088,
+          "rounded_dollars": 3311
+        },
+        {
+          "taxable_dollars": 75198,
+          "exact_cents": 331097,
+          "rounded_dollars": 3311
+        },
+        {
+          "taxable_dollars": 75697,
+          "exact_cents": 335738,
+          "rounded_dollars": 3357
+        },
+        {
+          "taxable_dollars": 250000,
+          "exact_cents": 1956756,
+          "rounded_dollars": 19568
+        },
+        {
+          "taxable_dollars": 384109,
+          "exact_cents": 3203970,
+          "rounded_dollars": 32040
+        },
+        {
+          "taxable_dollars": 384110,
+          "exact_cents": 3203980,
+          "rounded_dollars": 32040
+        },
+        {
+          "taxable_dollars": 384609,
+          "exact_cents": 3209120,
+          "rounded_dollars": 32091
+        },
+        {
+          "taxable_dollars": 460927,
+          "exact_cents": 3995195,
+          "rounded_dollars": 39952
+        },
+        {
+          "taxable_dollars": 460928,
+          "exact_cents": 3995206,
+          "rounded_dollars": 39952
+        },
+        {
+          "taxable_dollars": 461427,
+          "exact_cents": 4000845,
+          "rounded_dollars": 40008
+        },
+        {
+          "taxable_dollars": 768213,
+          "exact_cents": 7467527,
+          "rounded_dollars": 74675
+        },
+        {
+          "taxable_dollars": 768214,
+          "exact_cents": 7467539,
+          "rounded_dollars": 74675
+        },
+        {
+          "taxable_dollars": 768713,
+          "exact_cents": 7473677,
+          "rounded_dollars": 74737
+        },
+        {
+          "taxable_dollars": 1000000,
+          "exact_cents": 10318507,
+          "rounded_dollars": 103185
+        }
+      ]
+    },
+    {
+      "file": "crates/t4a-ca-2026/params.toml",
+      "section": "tax_brackets",
+      "kind": "progressive",
+      "rate_unit": "percent",
+      "status": "mfj",
+      "brackets": [
+        {
+          "over": "0",
+          "base": "0",
+          "rate": "1"
+        },
+        {
+          "over": "22912",
+          "base": "229.12",
+          "rate": "2"
+        },
+        {
+          "over": "54314",
+          "base": "857.16",
+          "rate": "4"
+        },
+        {
+          "over": "85722",
+          "base": "2113.48",
+          "rate": "6"
+        },
+        {
+          "over": "118996",
+          "base": "4109.92",
+          "rate": "8"
+        },
+        {
+          "over": "150394",
+          "base": "6621.76",
+          "rate": "9.3"
+        },
+        {
+          "over": "768218",
+          "base": "64079.39",
+          "rate": "10.3"
+        },
+        {
+          "over": "921854",
+          "base": "79903.90",
+          "rate": "11.3"
+        },
+        {
+          "over": "1536426",
+          "base": "149350.54",
+          "rate": "12.3"
+        }
+      ],
+      "cases": [
+        {
+          "taxable_dollars": 0,
+          "exact_cents": 0,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 1,
+          "exact_cents": 1,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 500,
+          "exact_cents": 500,
+          "rounded_dollars": 5
+        },
+        {
+          "taxable_dollars": 22912,
+          "exact_cents": 22912,
+          "rounded_dollars": 229
+        },
+        {
+          "taxable_dollars": 22913,
+          "exact_cents": 22914,
+          "rounded_dollars": 229
+        },
+        {
+          "taxable_dollars": 23412,
+          "exact_cents": 23912,
+          "rounded_dollars": 239
+        },
+        {
+          "taxable_dollars": 50000,
+          "exact_cents": 77088,
+          "rounded_dollars": 771
+        },
+        {
+          "taxable_dollars": 54314,
+          "exact_cents": 85716,
+          "rounded_dollars": 857
+        },
+        {
+          "taxable_dollars": 54315,
+          "exact_cents": 85720,
+          "rounded_dollars": 857
+        },
+        {
+          "taxable_dollars": 54814,
+          "exact_cents": 87716,
+          "rounded_dollars": 877
+        },
+        {
+          "taxable_dollars": 85722,
+          "exact_cents": 211348,
+          "rounded_dollars": 2113
+        },
+        {
+          "taxable_dollars": 85723,
+          "exact_cents": 211354,
+          "rounded_dollars": 2114
+        },
+        {
+          "taxable_dollars": 86222,
+          "exact_cents": 214348,
+          "rounded_dollars": 2143
+        },
+        {
+          "taxable_dollars": 118996,
+          "exact_cents": 410992,
+          "rounded_dollars": 4110
+        },
+        {
+          "taxable_dollars": 118997,
+          "exact_cents": 411000,
+          "rounded_dollars": 4110
+        },
+        {
+          "taxable_dollars": 119496,
+          "exact_cents": 414992,
+          "rounded_dollars": 4150
+        },
+        {
+          "taxable_dollars": 150394,
+          "exact_cents": 662176,
+          "rounded_dollars": 6622
+        },
+        {
+          "taxable_dollars": 150395,
+          "exact_cents": 662185,
+          "rounded_dollars": 6622
+        },
+        {
+          "taxable_dollars": 150894,
+          "exact_cents": 666826,
+          "rounded_dollars": 6668
+        },
+        {
+          "taxable_dollars": 250000,
+          "exact_cents": 1588512,
+          "rounded_dollars": 15885
+        },
+        {
+          "taxable_dollars": 768218,
+          "exact_cents": 6407939,
+          "rounded_dollars": 64079
+        },
+        {
+          "taxable_dollars": 768219,
+          "exact_cents": 6407949,
+          "rounded_dollars": 64079
+        },
+        {
+          "taxable_dollars": 768718,
+          "exact_cents": 6413089,
+          "rounded_dollars": 64131
+        },
+        {
+          "taxable_dollars": 921854,
+          "exact_cents": 7990390,
+          "rounded_dollars": 79904
+        },
+        {
+          "taxable_dollars": 921855,
+          "exact_cents": 7990401,
+          "rounded_dollars": 79904
+        },
+        {
+          "taxable_dollars": 922354,
+          "exact_cents": 7996040,
+          "rounded_dollars": 79960
+        },
+        {
+          "taxable_dollars": 1000000,
+          "exact_cents": 8873440,
+          "rounded_dollars": 88734
+        },
+        {
+          "taxable_dollars": 1536426,
+          "exact_cents": 14935054,
+          "rounded_dollars": 149351
+        },
+        {
+          "taxable_dollars": 1536427,
+          "exact_cents": 14935066,
+          "rounded_dollars": 149351
+        },
+        {
+          "taxable_dollars": 1536926,
+          "exact_cents": 14941204,
+          "rounded_dollars": 149412
+        }
+      ]
+    },
+    {
+      "file": "crates/t4a-ca-2026/params.toml",
+      "section": "tax_brackets",
+      "kind": "progressive",
+      "rate_unit": "percent",
+      "status": "hoh",
+      "brackets": [
+        {
+          "over": "0",
+          "base": "0",
+          "rate": "1"
+        },
+        {
+          "over": "22927",
+          "base": "229.27",
+          "rate": "2"
+        },
+        {
+          "over": "54316",
+          "base": "857.05",
+          "rate": "4"
+        },
+        {
+          "over": "70018",
+          "base": "1485.13",
+          "rate": "6"
+        },
+        {
+          "over": "86654",
+          "base": "2483.29",
+          "rate": "8"
+        },
+        {
+          "over": "102356",
+          "base": "3739.45",
+          "rate": "9.3"
+        },
+        {
+          "over": "522385",
+          "base": "42802.15",
+          "rate": "10.3"
+        },
+        {
+          "over": "626864",
+          "base": "53563.49",
+          "rate": "11.3"
+        },
+        {
+          "over": "1044771",
+          "base": "100786.98",
+          "rate": "12.3"
+        }
+      ],
+      "cases": [
+        {
+          "taxable_dollars": 0,
+          "exact_cents": 0,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 1,
+          "exact_cents": 1,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 500,
+          "exact_cents": 500,
+          "rounded_dollars": 5
+        },
+        {
+          "taxable_dollars": 22927,
+          "exact_cents": 22927,
+          "rounded_dollars": 229
+        },
+        {
+          "taxable_dollars": 22928,
+          "exact_cents": 22929,
+          "rounded_dollars": 229
+        },
+        {
+          "taxable_dollars": 23427,
+          "exact_cents": 23927,
+          "rounded_dollars": 239
+        },
+        {
+          "taxable_dollars": 50000,
+          "exact_cents": 77073,
+          "rounded_dollars": 771
+        },
+        {
+          "taxable_dollars": 54316,
+          "exact_cents": 85705,
+          "rounded_dollars": 857
+        },
+        {
+          "taxable_dollars": 54317,
+          "exact_cents": 85709,
+          "rounded_dollars": 857
+        },
+        {
+          "taxable_dollars": 54816,
+          "exact_cents": 87705,
+          "rounded_dollars": 877
+        },
+        {
+          "taxable_dollars": 70018,
+          "exact_cents": 148513,
+          "rounded_dollars": 1485
+        },
+        {
+          "taxable_dollars": 70019,
+          "exact_cents": 148519,
+          "rounded_dollars": 1485
+        },
+        {
+          "taxable_dollars": 70518,
+          "exact_cents": 151513,
+          "rounded_dollars": 1515
+        },
+        {
+          "taxable_dollars": 86654,
+          "exact_cents": 248329,
+          "rounded_dollars": 2483
+        },
+        {
+          "taxable_dollars": 86655,
+          "exact_cents": 248337,
+          "rounded_dollars": 2483
+        },
+        {
+          "taxable_dollars": 87154,
+          "exact_cents": 252329,
+          "rounded_dollars": 2523
+        },
+        {
+          "taxable_dollars": 102356,
+          "exact_cents": 373945,
+          "rounded_dollars": 3739
+        },
+        {
+          "taxable_dollars": 102357,
+          "exact_cents": 373954,
+          "rounded_dollars": 3740
+        },
+        {
+          "taxable_dollars": 102856,
+          "exact_cents": 378595,
+          "rounded_dollars": 3786
+        },
+        {
+          "taxable_dollars": 250000,
+          "exact_cents": 1747034,
+          "rounded_dollars": 17470
+        },
+        {
+          "taxable_dollars": 522385,
+          "exact_cents": 4280215,
+          "rounded_dollars": 42802
+        },
+        {
+          "taxable_dollars": 522386,
+          "exact_cents": 4280225,
+          "rounded_dollars": 42802
+        },
+        {
+          "taxable_dollars": 522885,
+          "exact_cents": 4285365,
+          "rounded_dollars": 42854
+        },
+        {
+          "taxable_dollars": 626864,
+          "exact_cents": 5356349,
+          "rounded_dollars": 53563
+        },
+        {
+          "taxable_dollars": 626865,
+          "exact_cents": 5356360,
+          "rounded_dollars": 53564
+        },
+        {
+          "taxable_dollars": 627364,
+          "exact_cents": 5361999,
+          "rounded_dollars": 53620
+        },
+        {
+          "taxable_dollars": 1000000,
+          "exact_cents": 9572786,
+          "rounded_dollars": 95728
+        },
+        {
+          "taxable_dollars": 1044771,
+          "exact_cents": 10078698,
+          "rounded_dollars": 100787
+        },
+        {
+          "taxable_dollars": 1044772,
+          "exact_cents": 10078710,
+          "rounded_dollars": 100787
+        },
+        {
+          "taxable_dollars": 1045271,
+          "exact_cents": 10084848,
+          "rounded_dollars": 100848
+        }
+      ]
+    },
+    {
+      "file": "crates/t4a-ny-2025/params.toml",
+      "section": "tax_brackets",
+      "kind": "progressive",
+      "rate_unit": "percent",
+      "status": "single",
+      "brackets": [
+        {
+          "over": "0",
+          "base": "0",
+          "rate": "4.00"
+        },
+        {
+          "over": "8500",
+          "base": "340",
+          "rate": "4.50"
+        },
+        {
+          "over": "11700",
+          "base": "484",
+          "rate": "5.25"
+        },
+        {
+          "over": "13900",
+          "base": "600",
+          "rate": "5.50"
+        },
+        {
+          "over": "80650",
+          "base": "4271",
+          "rate": "6.00"
+        },
+        {
+          "over": "215400",
+          "base": "12356",
+          "rate": "6.85"
+        },
+        {
+          "over": "1077550",
+          "base": "71413",
+          "rate": "9.65"
+        },
+        {
+          "over": "5000000",
+          "base": "449929",
+          "rate": "10.30"
+        },
+        {
+          "over": "25000000",
+          "base": "2509929",
+          "rate": "10.90"
+        }
+      ],
+      "cases": [
+        {
+          "taxable_dollars": 0,
+          "exact_cents": 0,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 1,
+          "exact_cents": 4,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 500,
+          "exact_cents": 2000,
+          "rounded_dollars": 20
+        },
+        {
+          "taxable_dollars": 8500,
+          "exact_cents": 34000,
+          "rounded_dollars": 340
+        },
+        {
+          "taxable_dollars": 8501,
+          "exact_cents": 34005,
+          "rounded_dollars": 340
+        },
+        {
+          "taxable_dollars": 9000,
+          "exact_cents": 36250,
+          "rounded_dollars": 363
+        },
+        {
+          "taxable_dollars": 11700,
+          "exact_cents": 48400,
+          "rounded_dollars": 484
+        },
+        {
+          "taxable_dollars": 11701,
+          "exact_cents": 48405,
+          "rounded_dollars": 484
+        },
+        {
+          "taxable_dollars": 12200,
+          "exact_cents": 51025,
+          "rounded_dollars": 510
+        },
+        {
+          "taxable_dollars": 13900,
+          "exact_cents": 59950,
+          "rounded_dollars": 600
+        },
+        {
+          "taxable_dollars": 13901,
+          "exact_cents": 60006,
+          "rounded_dollars": 600
+        },
+        {
+          "taxable_dollars": 14400,
+          "exact_cents": 62750,
+          "rounded_dollars": 628
+        },
+        {
+          "taxable_dollars": 50000,
+          "exact_cents": 258550,
+          "rounded_dollars": 2586
+        },
+        {
+          "taxable_dollars": 80650,
+          "exact_cents": 427125,
+          "rounded_dollars": 4271
+        },
+        {
+          "taxable_dollars": 80651,
+          "exact_cents": 427106,
+          "rounded_dollars": 4271
+        },
+        {
+          "taxable_dollars": 81150,
+          "exact_cents": 430100,
+          "rounded_dollars": 4301
+        },
+        {
+          "taxable_dollars": 215400,
+          "exact_cents": 1235600,
+          "rounded_dollars": 12356
+        },
+        {
+          "taxable_dollars": 215401,
+          "exact_cents": 1235607,
+          "rounded_dollars": 12356
+        },
+        {
+          "taxable_dollars": 215900,
+          "exact_cents": 1239025,
+          "rounded_dollars": 12390
+        },
+        {
+          "taxable_dollars": 250000,
+          "exact_cents": 1472610,
+          "rounded_dollars": 14726
+        },
+        {
+          "taxable_dollars": 1000000,
+          "exact_cents": 6610110,
+          "rounded_dollars": 66101
+        },
+        {
+          "taxable_dollars": 1077550,
+          "exact_cents": 7141328,
+          "rounded_dollars": 71413
+        },
+        {
+          "taxable_dollars": 1077551,
+          "exact_cents": 7141310,
+          "rounded_dollars": 71413
+        },
+        {
+          "taxable_dollars": 1078050,
+          "exact_cents": 7146125,
+          "rounded_dollars": 71461
+        },
+        {
+          "taxable_dollars": 5000000,
+          "exact_cents": 44992943,
+          "rounded_dollars": 449929
+        },
+        {
+          "taxable_dollars": 5000001,
+          "exact_cents": 44992910,
+          "rounded_dollars": 449929
+        },
+        {
+          "taxable_dollars": 5000500,
+          "exact_cents": 44998050,
+          "rounded_dollars": 449981
+        },
+        {
+          "taxable_dollars": 25000000,
+          "exact_cents": 250992900,
+          "rounded_dollars": 2509929
+        },
+        {
+          "taxable_dollars": 25000001,
+          "exact_cents": 250992911,
+          "rounded_dollars": 2509929
+        },
+        {
+          "taxable_dollars": 25000500,
+          "exact_cents": 250998350,
+          "rounded_dollars": 2509984
+        }
+      ]
+    },
+    {
+      "file": "crates/t4a-ny-2025/params.toml",
+      "section": "tax_brackets",
+      "kind": "progressive",
+      "rate_unit": "percent",
+      "status": "mfj",
+      "brackets": [
+        {
+          "over": "0",
+          "base": "0",
+          "rate": "4.00"
+        },
+        {
+          "over": "17150",
+          "base": "686",
+          "rate": "4.50"
+        },
+        {
+          "over": "23600",
+          "base": "976",
+          "rate": "5.25"
+        },
+        {
+          "over": "27900",
+          "base": "1202",
+          "rate": "5.50"
+        },
+        {
+          "over": "161550",
+          "base": "8553",
+          "rate": "6.00"
+        },
+        {
+          "over": "323200",
+          "base": "18252",
+          "rate": "6.85"
+        },
+        {
+          "over": "2155350",
+          "base": "143754",
+          "rate": "9.65"
+        },
+        {
+          "over": "5000000",
+          "base": "418263",
+          "rate": "10.30"
+        },
+        {
+          "over": "25000000",
+          "base": "2478263",
+          "rate": "10.90"
+        }
+      ],
+      "cases": [
+        {
+          "taxable_dollars": 0,
+          "exact_cents": 0,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 1,
+          "exact_cents": 4,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 500,
+          "exact_cents": 2000,
+          "rounded_dollars": 20
+        },
+        {
+          "taxable_dollars": 17150,
+          "exact_cents": 68600,
+          "rounded_dollars": 686
+        },
+        {
+          "taxable_dollars": 17151,
+          "exact_cents": 68605,
+          "rounded_dollars": 686
+        },
+        {
+          "taxable_dollars": 17650,
+          "exact_cents": 70850,
+          "rounded_dollars": 709
+        },
+        {
+          "taxable_dollars": 23600,
+          "exact_cents": 97625,
+          "rounded_dollars": 976
+        },
+        {
+          "taxable_dollars": 23601,
+          "exact_cents": 97605,
+          "rounded_dollars": 976
+        },
+        {
+          "taxable_dollars": 24100,
+          "exact_cents": 100225,
+          "rounded_dollars": 1002
+        },
+        {
+          "taxable_dollars": 27900,
+          "exact_cents": 120175,
+          "rounded_dollars": 1202
+        },
+        {
+          "taxable_dollars": 27901,
+          "exact_cents": 120206,
+          "rounded_dollars": 1202
+        },
+        {
+          "taxable_dollars": 28400,
+          "exact_cents": 122950,
+          "rounded_dollars": 1230
+        },
+        {
+          "taxable_dollars": 50000,
+          "exact_cents": 241750,
+          "rounded_dollars": 2418
+        },
+        {
+          "taxable_dollars": 161550,
+          "exact_cents": 855275,
+          "rounded_dollars": 8553
+        },
+        {
+          "taxable_dollars": 161551,
+          "exact_cents": 855306,
+          "rounded_dollars": 8553
+        },
+        {
+          "taxable_dollars": 162050,
+          "exact_cents": 858300,
+          "rounded_dollars": 8583
+        },
+        {
+          "taxable_dollars": 250000,
+          "exact_cents": 1386000,
+          "rounded_dollars": 13860
+        },
+        {
+          "taxable_dollars": 323200,
+          "exact_cents": 1825200,
+          "rounded_dollars": 18252
+        },
+        {
+          "taxable_dollars": 323201,
+          "exact_cents": 1825207,
+          "rounded_dollars": 18252
+        },
+        {
+          "taxable_dollars": 323700,
+          "exact_cents": 1828625,
+          "rounded_dollars": 18286
+        },
+        {
+          "taxable_dollars": 1000000,
+          "exact_cents": 6461280,
+          "rounded_dollars": 64613
+        },
+        {
+          "taxable_dollars": 2155350,
+          "exact_cents": 14375428,
+          "rounded_dollars": 143754
+        },
+        {
+          "taxable_dollars": 2155351,
+          "exact_cents": 14375410,
+          "rounded_dollars": 143754
+        },
+        {
+          "taxable_dollars": 2155850,
+          "exact_cents": 14380225,
+          "rounded_dollars": 143802
+        },
+        {
+          "taxable_dollars": 5000000,
+          "exact_cents": 41826273,
+          "rounded_dollars": 418263
+        },
+        {
+          "taxable_dollars": 5000001,
+          "exact_cents": 41826310,
+          "rounded_dollars": 418263
+        },
+        {
+          "taxable_dollars": 5000500,
+          "exact_cents": 41831450,
+          "rounded_dollars": 418315
+        },
+        {
+          "taxable_dollars": 25000000,
+          "exact_cents": 247826300,
+          "rounded_dollars": 2478263
+        },
+        {
+          "taxable_dollars": 25000001,
+          "exact_cents": 247826311,
+          "rounded_dollars": 2478263
+        },
+        {
+          "taxable_dollars": 25000500,
+          "exact_cents": 247831750,
+          "rounded_dollars": 2478318
+        }
+      ]
+    },
+    {
+      "file": "crates/t4a-ny-2025/params.toml",
+      "section": "tax_brackets",
+      "kind": "progressive",
+      "rate_unit": "percent",
+      "status": "mfs",
+      "brackets": [
+        {
+          "over": "0",
+          "base": "0",
+          "rate": "4.00"
+        },
+        {
+          "over": "8500",
+          "base": "340",
+          "rate": "4.50"
+        },
+        {
+          "over": "11700",
+          "base": "484",
+          "rate": "5.25"
+        },
+        {
+          "over": "13900",
+          "base": "600",
+          "rate": "5.50"
+        },
+        {
+          "over": "80650",
+          "base": "4271",
+          "rate": "6.00"
+        },
+        {
+          "over": "215400",
+          "base": "12356",
+          "rate": "6.85"
+        },
+        {
+          "over": "1077550",
+          "base": "71413",
+          "rate": "9.65"
+        },
+        {
+          "over": "5000000",
+          "base": "449929",
+          "rate": "10.30"
+        },
+        {
+          "over": "25000000",
+          "base": "2509929",
+          "rate": "10.90"
+        }
+      ],
+      "cases": [
+        {
+          "taxable_dollars": 0,
+          "exact_cents": 0,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 1,
+          "exact_cents": 4,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 500,
+          "exact_cents": 2000,
+          "rounded_dollars": 20
+        },
+        {
+          "taxable_dollars": 8500,
+          "exact_cents": 34000,
+          "rounded_dollars": 340
+        },
+        {
+          "taxable_dollars": 8501,
+          "exact_cents": 34005,
+          "rounded_dollars": 340
+        },
+        {
+          "taxable_dollars": 9000,
+          "exact_cents": 36250,
+          "rounded_dollars": 363
+        },
+        {
+          "taxable_dollars": 11700,
+          "exact_cents": 48400,
+          "rounded_dollars": 484
+        },
+        {
+          "taxable_dollars": 11701,
+          "exact_cents": 48405,
+          "rounded_dollars": 484
+        },
+        {
+          "taxable_dollars": 12200,
+          "exact_cents": 51025,
+          "rounded_dollars": 510
+        },
+        {
+          "taxable_dollars": 13900,
+          "exact_cents": 59950,
+          "rounded_dollars": 600
+        },
+        {
+          "taxable_dollars": 13901,
+          "exact_cents": 60006,
+          "rounded_dollars": 600
+        },
+        {
+          "taxable_dollars": 14400,
+          "exact_cents": 62750,
+          "rounded_dollars": 628
+        },
+        {
+          "taxable_dollars": 50000,
+          "exact_cents": 258550,
+          "rounded_dollars": 2586
+        },
+        {
+          "taxable_dollars": 80650,
+          "exact_cents": 427125,
+          "rounded_dollars": 4271
+        },
+        {
+          "taxable_dollars": 80651,
+          "exact_cents": 427106,
+          "rounded_dollars": 4271
+        },
+        {
+          "taxable_dollars": 81150,
+          "exact_cents": 430100,
+          "rounded_dollars": 4301
+        },
+        {
+          "taxable_dollars": 215400,
+          "exact_cents": 1235600,
+          "rounded_dollars": 12356
+        },
+        {
+          "taxable_dollars": 215401,
+          "exact_cents": 1235607,
+          "rounded_dollars": 12356
+        },
+        {
+          "taxable_dollars": 215900,
+          "exact_cents": 1239025,
+          "rounded_dollars": 12390
+        },
+        {
+          "taxable_dollars": 250000,
+          "exact_cents": 1472610,
+          "rounded_dollars": 14726
+        },
+        {
+          "taxable_dollars": 1000000,
+          "exact_cents": 6610110,
+          "rounded_dollars": 66101
+        },
+        {
+          "taxable_dollars": 1077550,
+          "exact_cents": 7141328,
+          "rounded_dollars": 71413
+        },
+        {
+          "taxable_dollars": 1077551,
+          "exact_cents": 7141310,
+          "rounded_dollars": 71413
+        },
+        {
+          "taxable_dollars": 1078050,
+          "exact_cents": 7146125,
+          "rounded_dollars": 71461
+        },
+        {
+          "taxable_dollars": 5000000,
+          "exact_cents": 44992943,
+          "rounded_dollars": 449929
+        },
+        {
+          "taxable_dollars": 5000001,
+          "exact_cents": 44992910,
+          "rounded_dollars": 449929
+        },
+        {
+          "taxable_dollars": 5000500,
+          "exact_cents": 44998050,
+          "rounded_dollars": 449981
+        },
+        {
+          "taxable_dollars": 25000000,
+          "exact_cents": 250992900,
+          "rounded_dollars": 2509929
+        },
+        {
+          "taxable_dollars": 25000001,
+          "exact_cents": 250992911,
+          "rounded_dollars": 2509929
+        },
+        {
+          "taxable_dollars": 25000500,
+          "exact_cents": 250998350,
+          "rounded_dollars": 2509984
+        }
+      ]
+    },
+    {
+      "file": "crates/t4a-ny-2025/params.toml",
+      "section": "tax_brackets",
+      "kind": "progressive",
+      "rate_unit": "percent",
+      "status": "hoh",
+      "brackets": [
+        {
+          "over": "0",
+          "base": "0",
+          "rate": "4.00"
+        },
+        {
+          "over": "12800",
+          "base": "512",
+          "rate": "4.50"
+        },
+        {
+          "over": "17650",
+          "base": "730",
+          "rate": "5.25"
+        },
+        {
+          "over": "20900",
+          "base": "901",
+          "rate": "5.50"
+        },
+        {
+          "over": "107650",
+          "base": "5672",
+          "rate": "6.00"
+        },
+        {
+          "over": "269300",
+          "base": "15371",
+          "rate": "6.85"
+        },
+        {
+          "over": "1616450",
+          "base": "107651",
+          "rate": "9.65"
+        },
+        {
+          "over": "5000000",
+          "base": "434163",
+          "rate": "10.30"
+        },
+        {
+          "over": "25000000",
+          "base": "2494163",
+          "rate": "10.90"
+        }
+      ],
+      "cases": [
+        {
+          "taxable_dollars": 0,
+          "exact_cents": 0,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 1,
+          "exact_cents": 4,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 500,
+          "exact_cents": 2000,
+          "rounded_dollars": 20
+        },
+        {
+          "taxable_dollars": 12800,
+          "exact_cents": 51200,
+          "rounded_dollars": 512
+        },
+        {
+          "taxable_dollars": 12801,
+          "exact_cents": 51205,
+          "rounded_dollars": 512
+        },
+        {
+          "taxable_dollars": 13300,
+          "exact_cents": 53450,
+          "rounded_dollars": 535
+        },
+        {
+          "taxable_dollars": 17650,
+          "exact_cents": 73025,
+          "rounded_dollars": 730
+        },
+        {
+          "taxable_dollars": 17651,
+          "exact_cents": 73005,
+          "rounded_dollars": 730
+        },
+        {
+          "taxable_dollars": 18150,
+          "exact_cents": 75625,
+          "rounded_dollars": 756
+        },
+        {
+          "taxable_dollars": 20900,
+          "exact_cents": 90063,
+          "rounded_dollars": 901
+        },
+        {
+          "taxable_dollars": 20901,
+          "exact_cents": 90106,
+          "rounded_dollars": 901
+        },
+        {
+          "taxable_dollars": 21400,
+          "exact_cents": 92850,
+          "rounded_dollars": 929
+        },
+        {
+          "taxable_dollars": 50000,
+          "exact_cents": 250150,
+          "rounded_dollars": 2502
+        },
+        {
+          "taxable_dollars": 107650,
+          "exact_cents": 567225,
+          "rounded_dollars": 5672
+        },
+        {
+          "taxable_dollars": 107651,
+          "exact_cents": 567206,
+          "rounded_dollars": 5672
+        },
+        {
+          "taxable_dollars": 108150,
+          "exact_cents": 570200,
+          "rounded_dollars": 5702
+        },
+        {
+          "taxable_dollars": 250000,
+          "exact_cents": 1421300,
+          "rounded_dollars": 14213
+        },
+        {
+          "taxable_dollars": 269300,
+          "exact_cents": 1537100,
+          "rounded_dollars": 15371
+        },
+        {
+          "taxable_dollars": 269301,
+          "exact_cents": 1537107,
+          "rounded_dollars": 15371
+        },
+        {
+          "taxable_dollars": 269800,
+          "exact_cents": 1540525,
+          "rounded_dollars": 15405
+        },
+        {
+          "taxable_dollars": 1000000,
+          "exact_cents": 6542395,
+          "rounded_dollars": 65424
+        },
+        {
+          "taxable_dollars": 1616450,
+          "exact_cents": 10765078,
+          "rounded_dollars": 107651
+        },
+        {
+          "taxable_dollars": 1616451,
+          "exact_cents": 10765110,
+          "rounded_dollars": 107651
+        },
+        {
+          "taxable_dollars": 1616950,
+          "exact_cents": 10769925,
+          "rounded_dollars": 107699
+        },
+        {
+          "taxable_dollars": 5000000,
+          "exact_cents": 43416358,
+          "rounded_dollars": 434164
+        },
+        {
+          "taxable_dollars": 5000001,
+          "exact_cents": 43416310,
+          "rounded_dollars": 434163
+        },
+        {
+          "taxable_dollars": 5000500,
+          "exact_cents": 43421450,
+          "rounded_dollars": 434215
+        },
+        {
+          "taxable_dollars": 25000000,
+          "exact_cents": 249416300,
+          "rounded_dollars": 2494163
+        },
+        {
+          "taxable_dollars": 25000001,
+          "exact_cents": 249416311,
+          "rounded_dollars": 2494163
+        },
+        {
+          "taxable_dollars": 25000500,
+          "exact_cents": 249421750,
+          "rounded_dollars": 2494218
+        }
+      ]
+    },
+    {
+      "file": "crates/t4a-ny-2026/params.toml",
+      "section": "tax_brackets",
+      "kind": "progressive",
+      "rate_unit": "percent",
+      "status": "single",
+      "brackets": [
+        {
+          "over": "0",
+          "base": "0",
+          "rate": "3.90"
+        },
+        {
+          "over": "8500",
+          "base": "332",
+          "rate": "4.40"
+        },
+        {
+          "over": "11700",
+          "base": "473",
+          "rate": "5.15"
+        },
+        {
+          "over": "13900",
+          "base": "586",
+          "rate": "5.40"
+        },
+        {
+          "over": "80650",
+          "base": "4191",
+          "rate": "5.90"
+        },
+        {
+          "over": "215400",
+          "base": "12141",
+          "rate": "6.85"
+        },
+        {
+          "over": "1077550",
+          "base": "71198",
+          "rate": "9.65"
+        },
+        {
+          "over": "5000000",
+          "base": "449714",
+          "rate": "10.30"
+        },
+        {
+          "over": "25000000",
+          "base": "2509714",
+          "rate": "10.90"
+        }
+      ],
+      "cases": [
+        {
+          "taxable_dollars": 0,
+          "exact_cents": 0,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 1,
+          "exact_cents": 4,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 500,
+          "exact_cents": 1950,
+          "rounded_dollars": 20
+        },
+        {
+          "taxable_dollars": 8500,
+          "exact_cents": 33150,
+          "rounded_dollars": 332
+        },
+        {
+          "taxable_dollars": 8501,
+          "exact_cents": 33204,
+          "rounded_dollars": 332
+        },
+        {
+          "taxable_dollars": 9000,
+          "exact_cents": 35400,
+          "rounded_dollars": 354
+        },
+        {
+          "taxable_dollars": 11700,
+          "exact_cents": 47280,
+          "rounded_dollars": 473
+        },
+        {
+          "taxable_dollars": 11701,
+          "exact_cents": 47305,
+          "rounded_dollars": 473
+        },
+        {
+          "taxable_dollars": 12200,
+          "exact_cents": 49875,
+          "rounded_dollars": 499
+        },
+        {
+          "taxable_dollars": 13900,
+          "exact_cents": 58630,
+          "rounded_dollars": 586
+        },
+        {
+          "taxable_dollars": 13901,
+          "exact_cents": 58605,
+          "rounded_dollars": 586
+        },
+        {
+          "taxable_dollars": 14400,
+          "exact_cents": 61300,
+          "rounded_dollars": 613
+        },
+        {
+          "taxable_dollars": 50000,
+          "exact_cents": 253540,
+          "rounded_dollars": 2535
+        },
+        {
+          "taxable_dollars": 80650,
+          "exact_cents": 419050,
+          "rounded_dollars": 4191
+        },
+        {
+          "taxable_dollars": 80651,
+          "exact_cents": 419106,
+          "rounded_dollars": 4191
+        },
+        {
+          "taxable_dollars": 81150,
+          "exact_cents": 422050,
+          "rounded_dollars": 4221
+        },
+        {
+          "taxable_dollars": 215400,
+          "exact_cents": 1214125,
+          "rounded_dollars": 12141
+        },
+        {
+          "taxable_dollars": 215401,
+          "exact_cents": 1214107,
+          "rounded_dollars": 12141
+        },
+        {
+          "taxable_dollars": 215900,
+          "exact_cents": 1217525,
+          "rounded_dollars": 12175
+        },
+        {
+          "taxable_dollars": 250000,
+          "exact_cents": 1451110,
+          "rounded_dollars": 14511
+        },
+        {
+          "taxable_dollars": 1000000,
+          "exact_cents": 6588610,
+          "rounded_dollars": 65886
+        },
+        {
+          "taxable_dollars": 1077550,
+          "exact_cents": 7119828,
+          "rounded_dollars": 71198
+        },
+        {
+          "taxable_dollars": 1077551,
+          "exact_cents": 7119810,
+          "rounded_dollars": 71198
+        },
+        {
+          "taxable_dollars": 1078050,
+          "exact_cents": 7124625,
+          "rounded_dollars": 71246
+        },
+        {
+          "taxable_dollars": 5000000,
+          "exact_cents": 44971443,
+          "rounded_dollars": 449714
+        },
+        {
+          "taxable_dollars": 5000001,
+          "exact_cents": 44971410,
+          "rounded_dollars": 449714
+        },
+        {
+          "taxable_dollars": 5000500,
+          "exact_cents": 44976550,
+          "rounded_dollars": 449766
+        },
+        {
+          "taxable_dollars": 25000000,
+          "exact_cents": 250971400,
+          "rounded_dollars": 2509714
+        },
+        {
+          "taxable_dollars": 25000001,
+          "exact_cents": 250971411,
+          "rounded_dollars": 2509714
+        },
+        {
+          "taxable_dollars": 25000500,
+          "exact_cents": 250976850,
+          "rounded_dollars": 2509769
+        }
+      ]
+    },
+    {
+      "file": "crates/t4a-ny-2026/params.toml",
+      "section": "tax_brackets",
+      "kind": "progressive",
+      "rate_unit": "percent",
+      "status": "mfj",
+      "brackets": [
+        {
+          "over": "0",
+          "base": "0",
+          "rate": "3.90"
+        },
+        {
+          "over": "17150",
+          "base": "669",
+          "rate": "4.40"
+        },
+        {
+          "over": "23600",
+          "base": "953",
+          "rate": "5.15"
+        },
+        {
+          "over": "27900",
+          "base": "1174",
+          "rate": "5.40"
+        },
+        {
+          "over": "161550",
+          "base": "8391",
+          "rate": "5.90"
+        },
+        {
+          "over": "323200",
+          "base": "17928",
+          "rate": "6.85"
+        },
+        {
+          "over": "2155350",
+          "base": "143430",
+          "rate": "9.65"
+        },
+        {
+          "over": "5000000",
+          "base": "417939",
+          "rate": "10.30"
+        },
+        {
+          "over": "25000000",
+          "base": "2477939",
+          "rate": "10.90"
+        }
+      ],
+      "cases": [
+        {
+          "taxable_dollars": 0,
+          "exact_cents": 0,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 1,
+          "exact_cents": 4,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 500,
+          "exact_cents": 1950,
+          "rounded_dollars": 20
+        },
+        {
+          "taxable_dollars": 17150,
+          "exact_cents": 66885,
+          "rounded_dollars": 669
+        },
+        {
+          "taxable_dollars": 17151,
+          "exact_cents": 66904,
+          "rounded_dollars": 669
+        },
+        {
+          "taxable_dollars": 17650,
+          "exact_cents": 69100,
+          "rounded_dollars": 691
+        },
+        {
+          "taxable_dollars": 23600,
+          "exact_cents": 95280,
+          "rounded_dollars": 953
+        },
+        {
+          "taxable_dollars": 23601,
+          "exact_cents": 95305,
+          "rounded_dollars": 953
+        },
+        {
+          "taxable_dollars": 24100,
+          "exact_cents": 97875,
+          "rounded_dollars": 979
+        },
+        {
+          "taxable_dollars": 27900,
+          "exact_cents": 117445,
+          "rounded_dollars": 1174
+        },
+        {
+          "taxable_dollars": 27901,
+          "exact_cents": 117405,
+          "rounded_dollars": 1174
+        },
+        {
+          "taxable_dollars": 28400,
+          "exact_cents": 120100,
+          "rounded_dollars": 1201
+        },
+        {
+          "taxable_dollars": 50000,
+          "exact_cents": 236740,
+          "rounded_dollars": 2367
+        },
+        {
+          "taxable_dollars": 161550,
+          "exact_cents": 839110,
+          "rounded_dollars": 8391
+        },
+        {
+          "taxable_dollars": 161551,
+          "exact_cents": 839106,
+          "rounded_dollars": 8391
+        },
+        {
+          "taxable_dollars": 162050,
+          "exact_cents": 842050,
+          "rounded_dollars": 8421
+        },
+        {
+          "taxable_dollars": 250000,
+          "exact_cents": 1360955,
+          "rounded_dollars": 13610
+        },
+        {
+          "taxable_dollars": 323200,
+          "exact_cents": 1792835,
+          "rounded_dollars": 17928
+        },
+        {
+          "taxable_dollars": 323201,
+          "exact_cents": 1792807,
+          "rounded_dollars": 17928
+        },
+        {
+          "taxable_dollars": 323700,
+          "exact_cents": 1796225,
+          "rounded_dollars": 17962
+        },
+        {
+          "taxable_dollars": 1000000,
+          "exact_cents": 6428880,
+          "rounded_dollars": 64289
+        },
+        {
+          "taxable_dollars": 2155350,
+          "exact_cents": 14343028,
+          "rounded_dollars": 143430
+        },
+        {
+          "taxable_dollars": 2155351,
+          "exact_cents": 14343010,
+          "rounded_dollars": 143430
+        },
+        {
+          "taxable_dollars": 2155850,
+          "exact_cents": 14347825,
+          "rounded_dollars": 143478
+        },
+        {
+          "taxable_dollars": 5000000,
+          "exact_cents": 41793873,
+          "rounded_dollars": 417939
+        },
+        {
+          "taxable_dollars": 5000001,
+          "exact_cents": 41793910,
+          "rounded_dollars": 417939
+        },
+        {
+          "taxable_dollars": 5000500,
+          "exact_cents": 41799050,
+          "rounded_dollars": 417991
+        },
+        {
+          "taxable_dollars": 25000000,
+          "exact_cents": 247793900,
+          "rounded_dollars": 2477939
+        },
+        {
+          "taxable_dollars": 25000001,
+          "exact_cents": 247793911,
+          "rounded_dollars": 2477939
+        },
+        {
+          "taxable_dollars": 25000500,
+          "exact_cents": 247799350,
+          "rounded_dollars": 2477994
+        }
+      ]
+    },
+    {
+      "file": "crates/t4a-ny-2026/params.toml",
+      "section": "tax_brackets",
+      "kind": "progressive",
+      "rate_unit": "percent",
+      "status": "mfs",
+      "brackets": [
+        {
+          "over": "0",
+          "base": "0",
+          "rate": "3.90"
+        },
+        {
+          "over": "8500",
+          "base": "332",
+          "rate": "4.40"
+        },
+        {
+          "over": "11700",
+          "base": "473",
+          "rate": "5.15"
+        },
+        {
+          "over": "13900",
+          "base": "586",
+          "rate": "5.40"
+        },
+        {
+          "over": "80650",
+          "base": "4191",
+          "rate": "5.90"
+        },
+        {
+          "over": "215400",
+          "base": "12141",
+          "rate": "6.85"
+        },
+        {
+          "over": "1077550",
+          "base": "71198",
+          "rate": "9.65"
+        },
+        {
+          "over": "5000000",
+          "base": "449714",
+          "rate": "10.30"
+        },
+        {
+          "over": "25000000",
+          "base": "2509714",
+          "rate": "10.90"
+        }
+      ],
+      "cases": [
+        {
+          "taxable_dollars": 0,
+          "exact_cents": 0,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 1,
+          "exact_cents": 4,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 500,
+          "exact_cents": 1950,
+          "rounded_dollars": 20
+        },
+        {
+          "taxable_dollars": 8500,
+          "exact_cents": 33150,
+          "rounded_dollars": 332
+        },
+        {
+          "taxable_dollars": 8501,
+          "exact_cents": 33204,
+          "rounded_dollars": 332
+        },
+        {
+          "taxable_dollars": 9000,
+          "exact_cents": 35400,
+          "rounded_dollars": 354
+        },
+        {
+          "taxable_dollars": 11700,
+          "exact_cents": 47280,
+          "rounded_dollars": 473
+        },
+        {
+          "taxable_dollars": 11701,
+          "exact_cents": 47305,
+          "rounded_dollars": 473
+        },
+        {
+          "taxable_dollars": 12200,
+          "exact_cents": 49875,
+          "rounded_dollars": 499
+        },
+        {
+          "taxable_dollars": 13900,
+          "exact_cents": 58630,
+          "rounded_dollars": 586
+        },
+        {
+          "taxable_dollars": 13901,
+          "exact_cents": 58605,
+          "rounded_dollars": 586
+        },
+        {
+          "taxable_dollars": 14400,
+          "exact_cents": 61300,
+          "rounded_dollars": 613
+        },
+        {
+          "taxable_dollars": 50000,
+          "exact_cents": 253540,
+          "rounded_dollars": 2535
+        },
+        {
+          "taxable_dollars": 80650,
+          "exact_cents": 419050,
+          "rounded_dollars": 4191
+        },
+        {
+          "taxable_dollars": 80651,
+          "exact_cents": 419106,
+          "rounded_dollars": 4191
+        },
+        {
+          "taxable_dollars": 81150,
+          "exact_cents": 422050,
+          "rounded_dollars": 4221
+        },
+        {
+          "taxable_dollars": 215400,
+          "exact_cents": 1214125,
+          "rounded_dollars": 12141
+        },
+        {
+          "taxable_dollars": 215401,
+          "exact_cents": 1214107,
+          "rounded_dollars": 12141
+        },
+        {
+          "taxable_dollars": 215900,
+          "exact_cents": 1217525,
+          "rounded_dollars": 12175
+        },
+        {
+          "taxable_dollars": 250000,
+          "exact_cents": 1451110,
+          "rounded_dollars": 14511
+        },
+        {
+          "taxable_dollars": 1000000,
+          "exact_cents": 6588610,
+          "rounded_dollars": 65886
+        },
+        {
+          "taxable_dollars": 1077550,
+          "exact_cents": 7119828,
+          "rounded_dollars": 71198
+        },
+        {
+          "taxable_dollars": 1077551,
+          "exact_cents": 7119810,
+          "rounded_dollars": 71198
+        },
+        {
+          "taxable_dollars": 1078050,
+          "exact_cents": 7124625,
+          "rounded_dollars": 71246
+        },
+        {
+          "taxable_dollars": 5000000,
+          "exact_cents": 44971443,
+          "rounded_dollars": 449714
+        },
+        {
+          "taxable_dollars": 5000001,
+          "exact_cents": 44971410,
+          "rounded_dollars": 449714
+        },
+        {
+          "taxable_dollars": 5000500,
+          "exact_cents": 44976550,
+          "rounded_dollars": 449766
+        },
+        {
+          "taxable_dollars": 25000000,
+          "exact_cents": 250971400,
+          "rounded_dollars": 2509714
+        },
+        {
+          "taxable_dollars": 25000001,
+          "exact_cents": 250971411,
+          "rounded_dollars": 2509714
+        },
+        {
+          "taxable_dollars": 25000500,
+          "exact_cents": 250976850,
+          "rounded_dollars": 2509769
+        }
+      ]
+    },
+    {
+      "file": "crates/t4a-ny-2026/params.toml",
+      "section": "tax_brackets",
+      "kind": "progressive",
+      "rate_unit": "percent",
+      "status": "hoh",
+      "brackets": [
+        {
+          "over": "0",
+          "base": "0",
+          "rate": "3.90"
+        },
+        {
+          "over": "12800",
+          "base": "499",
+          "rate": "4.40"
+        },
+        {
+          "over": "17650",
+          "base": "712",
+          "rate": "5.15"
+        },
+        {
+          "over": "20900",
+          "base": "879",
+          "rate": "5.40"
+        },
+        {
+          "over": "107650",
+          "base": "5564",
+          "rate": "5.90"
+        },
+        {
+          "over": "269300",
+          "base": "15101",
+          "rate": "6.85"
+        },
+        {
+          "over": "1616450",
+          "base": "107381",
+          "rate": "9.65"
+        },
+        {
+          "over": "5000000",
+          "base": "433894",
+          "rate": "10.30"
+        },
+        {
+          "over": "25000000",
+          "base": "2493894",
+          "rate": "10.90"
+        }
+      ],
+      "cases": [
+        {
+          "taxable_dollars": 0,
+          "exact_cents": 0,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 1,
+          "exact_cents": 4,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 500,
+          "exact_cents": 1950,
+          "rounded_dollars": 20
+        },
+        {
+          "taxable_dollars": 12800,
+          "exact_cents": 49920,
+          "rounded_dollars": 499
+        },
+        {
+          "taxable_dollars": 12801,
+          "exact_cents": 49904,
+          "rounded_dollars": 499
+        },
+        {
+          "taxable_dollars": 13300,
+          "exact_cents": 52100,
+          "rounded_dollars": 521
+        },
+        {
+          "taxable_dollars": 17650,
+          "exact_cents": 71240,
+          "rounded_dollars": 712
+        },
+        {
+          "taxable_dollars": 17651,
+          "exact_cents": 71205,
+          "rounded_dollars": 712
+        },
+        {
+          "taxable_dollars": 18150,
+          "exact_cents": 73775,
+          "rounded_dollars": 738
+        },
+        {
+          "taxable_dollars": 20900,
+          "exact_cents": 87938,
+          "rounded_dollars": 879
+        },
+        {
+          "taxable_dollars": 20901,
+          "exact_cents": 87905,
+          "rounded_dollars": 879
+        },
+        {
+          "taxable_dollars": 21400,
+          "exact_cents": 90600,
+          "rounded_dollars": 906
+        },
+        {
+          "taxable_dollars": 50000,
+          "exact_cents": 245040,
+          "rounded_dollars": 2450
+        },
+        {
+          "taxable_dollars": 107650,
+          "exact_cents": 556350,
+          "rounded_dollars": 5564
+        },
+        {
+          "taxable_dollars": 107651,
+          "exact_cents": 556406,
+          "rounded_dollars": 5564
+        },
+        {
+          "taxable_dollars": 108150,
+          "exact_cents": 559350,
+          "rounded_dollars": 5594
+        },
+        {
+          "taxable_dollars": 250000,
+          "exact_cents": 1396265,
+          "rounded_dollars": 13963
+        },
+        {
+          "taxable_dollars": 269300,
+          "exact_cents": 1510135,
+          "rounded_dollars": 15101
+        },
+        {
+          "taxable_dollars": 269301,
+          "exact_cents": 1510107,
+          "rounded_dollars": 15101
+        },
+        {
+          "taxable_dollars": 269800,
+          "exact_cents": 1513525,
+          "rounded_dollars": 15135
+        },
+        {
+          "taxable_dollars": 1000000,
+          "exact_cents": 6515395,
+          "rounded_dollars": 65154
+        },
+        {
+          "taxable_dollars": 1616450,
+          "exact_cents": 10738078,
+          "rounded_dollars": 107381
+        },
+        {
+          "taxable_dollars": 1616451,
+          "exact_cents": 10738110,
+          "rounded_dollars": 107381
+        },
+        {
+          "taxable_dollars": 1616950,
+          "exact_cents": 10742925,
+          "rounded_dollars": 107429
+        },
+        {
+          "taxable_dollars": 5000000,
+          "exact_cents": 43389358,
+          "rounded_dollars": 433894
+        },
+        {
+          "taxable_dollars": 5000001,
+          "exact_cents": 43389410,
+          "rounded_dollars": 433894
+        },
+        {
+          "taxable_dollars": 5000500,
+          "exact_cents": 43394550,
+          "rounded_dollars": 433946
+        },
+        {
+          "taxable_dollars": 25000000,
+          "exact_cents": 249389400,
+          "rounded_dollars": 2493894
+        },
+        {
+          "taxable_dollars": 25000001,
+          "exact_cents": 249389411,
+          "rounded_dollars": 2493894
+        },
+        {
+          "taxable_dollars": 25000500,
+          "exact_cents": 249394850,
+          "rounded_dollars": 2493949
+        }
+      ]
+    },
+    {
+      "file": "crates/t4a-ny-2026/it360_1_params.toml",
+      "section": "tax_brackets",
+      "kind": "progressive",
+      "rate_unit": "percent",
+      "status": "single",
+      "brackets": [
+        {
+          "over": "0",
+          "base": "0",
+          "rate": "3.078"
+        },
+        {
+          "over": "12000",
+          "base": "369",
+          "rate": "3.762"
+        },
+        {
+          "over": "25000",
+          "base": "858",
+          "rate": "3.819"
+        },
+        {
+          "over": "50000",
+          "base": "1813",
+          "rate": "3.876"
+        }
+      ],
+      "cases": [
+        {
+          "taxable_dollars": 0,
+          "exact_cents": 0,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 1,
+          "exact_cents": 3,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 500,
+          "exact_cents": 1539,
+          "rounded_dollars": 15
+        },
+        {
+          "taxable_dollars": 12000,
+          "exact_cents": 36936,
+          "rounded_dollars": 369
+        },
+        {
+          "taxable_dollars": 12001,
+          "exact_cents": 36904,
+          "rounded_dollars": 369
+        },
+        {
+          "taxable_dollars": 12500,
+          "exact_cents": 38781,
+          "rounded_dollars": 388
+        },
+        {
+          "taxable_dollars": 25000,
+          "exact_cents": 85806,
+          "rounded_dollars": 858
+        },
+        {
+          "taxable_dollars": 25001,
+          "exact_cents": 85804,
+          "rounded_dollars": 858
+        },
+        {
+          "taxable_dollars": 25500,
+          "exact_cents": 87710,
+          "rounded_dollars": 877
+        },
+        {
+          "taxable_dollars": 50000,
+          "exact_cents": 181275,
+          "rounded_dollars": 1813
+        },
+        {
+          "taxable_dollars": 50001,
+          "exact_cents": 181304,
+          "rounded_dollars": 1813
+        },
+        {
+          "taxable_dollars": 50500,
+          "exact_cents": 183238,
+          "rounded_dollars": 1832
+        },
+        {
+          "taxable_dollars": 250000,
+          "exact_cents": 956500,
+          "rounded_dollars": 9565
+        },
+        {
+          "taxable_dollars": 1000000,
+          "exact_cents": 3863500,
+          "rounded_dollars": 38635
+        }
+      ]
+    },
+    {
+      "file": "crates/t4a-ny-2026/it360_1_params.toml",
+      "section": "tax_brackets",
+      "kind": "progressive",
+      "rate_unit": "percent",
+      "status": "mfj",
+      "brackets": [
+        {
+          "over": "0",
+          "base": "0",
+          "rate": "3.078"
+        },
+        {
+          "over": "21600",
+          "base": "665",
+          "rate": "3.762"
+        },
+        {
+          "over": "45000",
+          "base": "1545",
+          "rate": "3.819"
+        },
+        {
+          "over": "90000",
+          "base": "3264",
+          "rate": "3.876"
+        }
+      ],
+      "cases": [
+        {
+          "taxable_dollars": 0,
+          "exact_cents": 0,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 1,
+          "exact_cents": 3,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 500,
+          "exact_cents": 1539,
+          "rounded_dollars": 15
+        },
+        {
+          "taxable_dollars": 21600,
+          "exact_cents": 66485,
+          "rounded_dollars": 665
+        },
+        {
+          "taxable_dollars": 21601,
+          "exact_cents": 66504,
+          "rounded_dollars": 665
+        },
+        {
+          "taxable_dollars": 22100,
+          "exact_cents": 68381,
+          "rounded_dollars": 684
+        },
+        {
+          "taxable_dollars": 45000,
+          "exact_cents": 154531,
+          "rounded_dollars": 1545
+        },
+        {
+          "taxable_dollars": 45001,
+          "exact_cents": 154504,
+          "rounded_dollars": 1545
+        },
+        {
+          "taxable_dollars": 45500,
+          "exact_cents": 156410,
+          "rounded_dollars": 1564
+        },
+        {
+          "taxable_dollars": 50000,
+          "exact_cents": 173595,
+          "rounded_dollars": 1736
+        },
+        {
+          "taxable_dollars": 90000,
+          "exact_cents": 326355,
+          "rounded_dollars": 3264
+        },
+        {
+          "taxable_dollars": 90001,
+          "exact_cents": 326404,
+          "rounded_dollars": 3264
+        },
+        {
+          "taxable_dollars": 90500,
+          "exact_cents": 328338,
+          "rounded_dollars": 3283
+        },
+        {
+          "taxable_dollars": 250000,
+          "exact_cents": 946560,
+          "rounded_dollars": 9466
+        },
+        {
+          "taxable_dollars": 1000000,
+          "exact_cents": 3853560,
+          "rounded_dollars": 38536
+        }
+      ]
+    },
+    {
+      "file": "crates/t4a-ny-2026/it360_1_params.toml",
+      "section": "tax_brackets",
+      "kind": "progressive",
+      "rate_unit": "percent",
+      "status": "hoh",
+      "brackets": [
+        {
+          "over": "0",
+          "base": "0",
+          "rate": "3.078"
+        },
+        {
+          "over": "14400",
+          "base": "443",
+          "rate": "3.762"
+        },
+        {
+          "over": "30000",
+          "base": "1030",
+          "rate": "3.819"
+        },
+        {
+          "over": "60000",
+          "base": "2176",
+          "rate": "3.876"
+        }
+      ],
+      "cases": [
+        {
+          "taxable_dollars": 0,
+          "exact_cents": 0,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 1,
+          "exact_cents": 3,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 500,
+          "exact_cents": 1539,
+          "rounded_dollars": 15
+        },
+        {
+          "taxable_dollars": 14400,
+          "exact_cents": 44323,
+          "rounded_dollars": 443
+        },
+        {
+          "taxable_dollars": 14401,
+          "exact_cents": 44304,
+          "rounded_dollars": 443
+        },
+        {
+          "taxable_dollars": 14900,
+          "exact_cents": 46181,
+          "rounded_dollars": 462
+        },
+        {
+          "taxable_dollars": 30000,
+          "exact_cents": 102987,
+          "rounded_dollars": 1030
+        },
+        {
+          "taxable_dollars": 30001,
+          "exact_cents": 103004,
+          "rounded_dollars": 1030
+        },
+        {
+          "taxable_dollars": 30500,
+          "exact_cents": 104910,
+          "rounded_dollars": 1049
+        },
+        {
+          "taxable_dollars": 50000,
+          "exact_cents": 179380,
+          "rounded_dollars": 1794
+        },
+        {
+          "taxable_dollars": 60000,
+          "exact_cents": 217570,
+          "rounded_dollars": 2176
+        },
+        {
+          "taxable_dollars": 60001,
+          "exact_cents": 217604,
+          "rounded_dollars": 2176
+        },
+        {
+          "taxable_dollars": 60500,
+          "exact_cents": 219538,
+          "rounded_dollars": 2195
+        },
+        {
+          "taxable_dollars": 250000,
+          "exact_cents": 954040,
+          "rounded_dollars": 9540
+        },
+        {
+          "taxable_dollars": 1000000,
+          "exact_cents": 3861040,
+          "rounded_dollars": 38610
+        }
+      ]
+    },
+    {
+      "file": "crates/t4a-states-2026/src/mn.rs",
+      "section": "tax_brackets",
+      "kind": "progressive",
+      "rate_unit": "percent",
+      "status": "single",
+      "brackets": [
+        {
+          "over": "0",
+          "rate": "5.35"
+        },
+        {
+          "over": "33310",
+          "rate": "6.80"
+        },
+        {
+          "over": "109430",
+          "rate": "7.85"
+        },
+        {
+          "over": "203150",
+          "rate": "9.85"
+        }
+      ],
+      "cases": [
+        {
+          "taxable_dollars": 0,
+          "exact_cents": 0,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 1,
+          "exact_cents": 5,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 500,
+          "exact_cents": 2675,
+          "rounded_dollars": 27
+        },
+        {
+          "taxable_dollars": 33310,
+          "exact_cents": 178209,
+          "rounded_dollars": 1782
+        },
+        {
+          "taxable_dollars": 33311,
+          "exact_cents": 178215,
+          "rounded_dollars": 1782
+        },
+        {
+          "taxable_dollars": 33810,
+          "exact_cents": 181609,
+          "rounded_dollars": 1816
+        },
+        {
+          "taxable_dollars": 50000,
+          "exact_cents": 291701,
+          "rounded_dollars": 2917
+        },
+        {
+          "taxable_dollars": 109430,
+          "exact_cents": 695825,
+          "rounded_dollars": 6958
+        },
+        {
+          "taxable_dollars": 109431,
+          "exact_cents": 695832,
+          "rounded_dollars": 6958
+        },
+        {
+          "taxable_dollars": 109930,
+          "exact_cents": 699750,
+          "rounded_dollars": 6997
+        },
+        {
+          "taxable_dollars": 203150,
+          "exact_cents": 1431527,
+          "rounded_dollars": 14315
+        },
+        {
+          "taxable_dollars": 203151,
+          "exact_cents": 1431536,
+          "rounded_dollars": 14315
+        },
+        {
+          "taxable_dollars": 203650,
+          "exact_cents": 1436452,
+          "rounded_dollars": 14365
+        },
+        {
+          "taxable_dollars": 250000,
+          "exact_cents": 1892999,
+          "rounded_dollars": 18930
+        },
+        {
+          "taxable_dollars": 1000000,
+          "exact_cents": 9280499,
+          "rounded_dollars": 92805
+        }
+      ]
+    },
+    {
+      "file": "crates/t4a-states-2026/src/mn.rs",
+      "section": "tax_brackets",
+      "kind": "progressive",
+      "rate_unit": "percent",
+      "status": "mfj",
+      "brackets": [
+        {
+          "over": "0",
+          "rate": "5.35"
+        },
+        {
+          "over": "48700",
+          "rate": "6.80"
+        },
+        {
+          "over": "193480",
+          "rate": "7.85"
+        },
+        {
+          "over": "337930",
+          "rate": "9.85"
+        }
+      ],
+      "cases": [
+        {
+          "taxable_dollars": 0,
+          "exact_cents": 0,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 1,
+          "exact_cents": 5,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 500,
+          "exact_cents": 2675,
+          "rounded_dollars": 27
+        },
+        {
+          "taxable_dollars": 48700,
+          "exact_cents": 260545,
+          "rounded_dollars": 2605
+        },
+        {
+          "taxable_dollars": 48701,
+          "exact_cents": 260552,
+          "rounded_dollars": 2606
+        },
+        {
+          "taxable_dollars": 49200,
+          "exact_cents": 263945,
+          "rounded_dollars": 2639
+        },
+        {
+          "taxable_dollars": 50000,
+          "exact_cents": 269385,
+          "rounded_dollars": 2694
+        },
+        {
+          "taxable_dollars": 193480,
+          "exact_cents": 1245049,
+          "rounded_dollars": 12450
+        },
+        {
+          "taxable_dollars": 193481,
+          "exact_cents": 1245057,
+          "rounded_dollars": 12451
+        },
+        {
+          "taxable_dollars": 193980,
+          "exact_cents": 1248974,
+          "rounded_dollars": 12490
+        },
+        {
+          "taxable_dollars": 250000,
+          "exact_cents": 1688731,
+          "rounded_dollars": 16887
+        },
+        {
+          "taxable_dollars": 337930,
+          "exact_cents": 2378982,
+          "rounded_dollars": 23790
+        },
+        {
+          "taxable_dollars": 337931,
+          "exact_cents": 2378991,
+          "rounded_dollars": 23790
+        },
+        {
+          "taxable_dollars": 338430,
+          "exact_cents": 2383907,
+          "rounded_dollars": 23839
+        },
+        {
+          "taxable_dollars": 1000000,
+          "exact_cents": 8900371,
+          "rounded_dollars": 89004
+        }
+      ]
+    },
+    {
+      "file": "crates/t4a-states-2026/src/pr.rs",
+      "section": "tax_brackets",
+      "kind": "progressive",
+      "rate_unit": "percent",
+      "status": "single",
+      "brackets": [
+        {
+          "over": "0",
+          "rate": "0"
+        },
+        {
+          "over": "9000",
+          "rate": "7"
+        },
+        {
+          "over": "25000",
+          "rate": "14"
+        },
+        {
+          "over": "41500",
+          "rate": "25"
+        },
+        {
+          "over": "61500",
+          "rate": "33"
+        }
+      ],
+      "cases": [
+        {
+          "taxable_dollars": 0,
+          "exact_cents": 0,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 1,
+          "exact_cents": 0,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 500,
+          "exact_cents": 0,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 9000,
+          "exact_cents": 0,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 9001,
+          "exact_cents": 7,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 9500,
+          "exact_cents": 3500,
+          "rounded_dollars": 35
+        },
+        {
+          "taxable_dollars": 25000,
+          "exact_cents": 112000,
+          "rounded_dollars": 1120
+        },
+        {
+          "taxable_dollars": 25001,
+          "exact_cents": 112014,
+          "rounded_dollars": 1120
+        },
+        {
+          "taxable_dollars": 25500,
+          "exact_cents": 119000,
+          "rounded_dollars": 1190
+        },
+        {
+          "taxable_dollars": 41500,
+          "exact_cents": 343000,
+          "rounded_dollars": 3430
+        },
+        {
+          "taxable_dollars": 41501,
+          "exact_cents": 343025,
+          "rounded_dollars": 3430
+        },
+        {
+          "taxable_dollars": 42000,
+          "exact_cents": 355500,
+          "rounded_dollars": 3555
+        },
+        {
+          "taxable_dollars": 50000,
+          "exact_cents": 555500,
+          "rounded_dollars": 5555
+        },
+        {
+          "taxable_dollars": 61500,
+          "exact_cents": 843000,
+          "rounded_dollars": 8430
+        },
+        {
+          "taxable_dollars": 61501,
+          "exact_cents": 843033,
+          "rounded_dollars": 8430
+        },
+        {
+          "taxable_dollars": 62000,
+          "exact_cents": 859500,
+          "rounded_dollars": 8595
+        },
+        {
+          "taxable_dollars": 250000,
+          "exact_cents": 7063500,
+          "rounded_dollars": 70635
+        },
+        {
+          "taxable_dollars": 1000000,
+          "exact_cents": 31813500,
+          "rounded_dollars": 318135
+        }
+      ]
+    },
+    {
+      "file": "crates/t4a-states-2026/src/pr.rs",
+      "section": "tax_brackets",
+      "kind": "progressive",
+      "rate_unit": "percent",
+      "status": "mfj",
+      "brackets": [
+        {
+          "over": "0",
+          "rate": "0"
+        },
+        {
+          "over": "9000",
+          "rate": "7"
+        },
+        {
+          "over": "25000",
+          "rate": "14"
+        },
+        {
+          "over": "41500",
+          "rate": "25"
+        },
+        {
+          "over": "61500",
+          "rate": "33"
+        }
+      ],
+      "cases": [
+        {
+          "taxable_dollars": 0,
+          "exact_cents": 0,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 1,
+          "exact_cents": 0,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 500,
+          "exact_cents": 0,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 9000,
+          "exact_cents": 0,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 9001,
+          "exact_cents": 7,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 9500,
+          "exact_cents": 3500,
+          "rounded_dollars": 35
+        },
+        {
+          "taxable_dollars": 25000,
+          "exact_cents": 112000,
+          "rounded_dollars": 1120
+        },
+        {
+          "taxable_dollars": 25001,
+          "exact_cents": 112014,
+          "rounded_dollars": 1120
+        },
+        {
+          "taxable_dollars": 25500,
+          "exact_cents": 119000,
+          "rounded_dollars": 1190
+        },
+        {
+          "taxable_dollars": 41500,
+          "exact_cents": 343000,
+          "rounded_dollars": 3430
+        },
+        {
+          "taxable_dollars": 41501,
+          "exact_cents": 343025,
+          "rounded_dollars": 3430
+        },
+        {
+          "taxable_dollars": 42000,
+          "exact_cents": 355500,
+          "rounded_dollars": 3555
+        },
+        {
+          "taxable_dollars": 50000,
+          "exact_cents": 555500,
+          "rounded_dollars": 5555
+        },
+        {
+          "taxable_dollars": 61500,
+          "exact_cents": 843000,
+          "rounded_dollars": 8430
+        },
+        {
+          "taxable_dollars": 61501,
+          "exact_cents": 843033,
+          "rounded_dollars": 8430
+        },
+        {
+          "taxable_dollars": 62000,
+          "exact_cents": 859500,
+          "rounded_dollars": 8595
+        },
+        {
+          "taxable_dollars": 250000,
+          "exact_cents": 7063500,
+          "rounded_dollars": 70635
+        },
+        {
+          "taxable_dollars": 1000000,
+          "exact_cents": 31813500,
+          "rounded_dollars": 318135
+        }
+      ]
+    },
+    {
+      "file": "crates/t4a-states-2026/src/ri.rs",
+      "section": "tax_brackets",
+      "kind": "progressive",
+      "rate_unit": "percent",
+      "status": "single",
+      "brackets": [
+        {
+          "over": "0",
+          "rate": "3.75"
+        },
+        {
+          "over": "82050",
+          "rate": "4.75"
+        },
+        {
+          "over": "186450",
+          "rate": "5.99"
+        }
+      ],
+      "cases": [
+        {
+          "taxable_dollars": 0,
+          "exact_cents": 0,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 1,
+          "exact_cents": 4,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 500,
+          "exact_cents": 1875,
+          "rounded_dollars": 19
+        },
+        {
+          "taxable_dollars": 50000,
+          "exact_cents": 187500,
+          "rounded_dollars": 1875
+        },
+        {
+          "taxable_dollars": 82050,
+          "exact_cents": 307688,
+          "rounded_dollars": 3077
+        },
+        {
+          "taxable_dollars": 82051,
+          "exact_cents": 307692,
+          "rounded_dollars": 3077
+        },
+        {
+          "taxable_dollars": 82550,
+          "exact_cents": 310063,
+          "rounded_dollars": 3101
+        },
+        {
+          "taxable_dollars": 186450,
+          "exact_cents": 803588,
+          "rounded_dollars": 8036
+        },
+        {
+          "taxable_dollars": 186451,
+          "exact_cents": 803593,
+          "rounded_dollars": 8036
+        },
+        {
+          "taxable_dollars": 186950,
+          "exact_cents": 806583,
+          "rounded_dollars": 8066
+        },
+        {
+          "taxable_dollars": 250000,
+          "exact_cents": 1184252,
+          "rounded_dollars": 11843
+        },
+        {
+          "taxable_dollars": 1000000,
+          "exact_cents": 5676752,
+          "rounded_dollars": 56768
+        }
+      ]
+    },
+    {
+      "file": "crates/t4a-states-2026/src/ri.rs",
+      "section": "tax_brackets",
+      "kind": "progressive",
+      "rate_unit": "percent",
+      "status": "mfj",
+      "brackets": [
+        {
+          "over": "0",
+          "rate": "3.75"
+        },
+        {
+          "over": "82050",
+          "rate": "4.75"
+        },
+        {
+          "over": "186450",
+          "rate": "5.99"
+        }
+      ],
+      "cases": [
+        {
+          "taxable_dollars": 0,
+          "exact_cents": 0,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 1,
+          "exact_cents": 4,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 500,
+          "exact_cents": 1875,
+          "rounded_dollars": 19
+        },
+        {
+          "taxable_dollars": 50000,
+          "exact_cents": 187500,
+          "rounded_dollars": 1875
+        },
+        {
+          "taxable_dollars": 82050,
+          "exact_cents": 307688,
+          "rounded_dollars": 3077
+        },
+        {
+          "taxable_dollars": 82051,
+          "exact_cents": 307692,
+          "rounded_dollars": 3077
+        },
+        {
+          "taxable_dollars": 82550,
+          "exact_cents": 310063,
+          "rounded_dollars": 3101
+        },
+        {
+          "taxable_dollars": 186450,
+          "exact_cents": 803588,
+          "rounded_dollars": 8036
+        },
+        {
+          "taxable_dollars": 186451,
+          "exact_cents": 803593,
+          "rounded_dollars": 8036
+        },
+        {
+          "taxable_dollars": 186950,
+          "exact_cents": 806583,
+          "rounded_dollars": 8066
+        },
+        {
+          "taxable_dollars": 250000,
+          "exact_cents": 1184252,
+          "rounded_dollars": 11843
+        },
+        {
+          "taxable_dollars": 1000000,
+          "exact_cents": 5676752,
+          "rounded_dollars": 56768
+        }
+      ]
+    },
+    {
+      "file": "crates/t4a-states-2026/src/vt.rs",
+      "section": "tax_brackets",
+      "kind": "progressive",
+      "rate_unit": "percent",
+      "status": "single",
+      "brackets": [
+        {
+          "over": "0",
+          "rate": "3.35"
+        },
+        {
+          "over": "50750",
+          "rate": "6.60"
+        },
+        {
+          "over": "122850",
+          "rate": "7.60"
+        },
+        {
+          "over": "256300",
+          "rate": "8.75"
+        }
+      ],
+      "cases": [
+        {
+          "taxable_dollars": 0,
+          "exact_cents": 0,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 1,
+          "exact_cents": 3,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 500,
+          "exact_cents": 1675,
+          "rounded_dollars": 17
+        },
+        {
+          "taxable_dollars": 50000,
+          "exact_cents": 167500,
+          "rounded_dollars": 1675
+        },
+        {
+          "taxable_dollars": 50750,
+          "exact_cents": 170013,
+          "rounded_dollars": 1700
+        },
+        {
+          "taxable_dollars": 50751,
+          "exact_cents": 170019,
+          "rounded_dollars": 1700
+        },
+        {
+          "taxable_dollars": 51250,
+          "exact_cents": 173313,
+          "rounded_dollars": 1733
+        },
+        {
+          "taxable_dollars": 122850,
+          "exact_cents": 645873,
+          "rounded_dollars": 6459
+        },
+        {
+          "taxable_dollars": 122851,
+          "exact_cents": 645880,
+          "rounded_dollars": 6459
+        },
+        {
+          "taxable_dollars": 123350,
+          "exact_cents": 649673,
+          "rounded_dollars": 6497
+        },
+        {
+          "taxable_dollars": 250000,
+          "exact_cents": 1612213,
+          "rounded_dollars": 16122
+        },
+        {
+          "taxable_dollars": 256300,
+          "exact_cents": 1660093,
+          "rounded_dollars": 16601
+        },
+        {
+          "taxable_dollars": 256301,
+          "exact_cents": 1660101,
+          "rounded_dollars": 16601
+        },
+        {
+          "taxable_dollars": 256800,
+          "exact_cents": 1664468,
+          "rounded_dollars": 16645
+        },
+        {
+          "taxable_dollars": 1000000,
+          "exact_cents": 8167468,
+          "rounded_dollars": 81675
+        }
+      ]
+    },
+    {
+      "file": "crates/t4a-states-2026/src/vt.rs",
+      "section": "tax_brackets",
+      "kind": "progressive",
+      "rate_unit": "percent",
+      "status": "mfj",
+      "brackets": [
+        {
+          "over": "0",
+          "rate": "3.35"
+        },
+        {
+          "over": "84700",
+          "rate": "6.60"
+        },
+        {
+          "over": "204750",
+          "rate": "7.60"
+        },
+        {
+          "over": "312050",
+          "rate": "8.75"
+        }
+      ],
+      "cases": [
+        {
+          "taxable_dollars": 0,
+          "exact_cents": 0,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 1,
+          "exact_cents": 3,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 500,
+          "exact_cents": 1675,
+          "rounded_dollars": 17
+        },
+        {
+          "taxable_dollars": 50000,
+          "exact_cents": 167500,
+          "rounded_dollars": 1675
+        },
+        {
+          "taxable_dollars": 84700,
+          "exact_cents": 283745,
+          "rounded_dollars": 2837
+        },
+        {
+          "taxable_dollars": 84701,
+          "exact_cents": 283752,
+          "rounded_dollars": 2838
+        },
+        {
+          "taxable_dollars": 85200,
+          "exact_cents": 287045,
+          "rounded_dollars": 2870
+        },
+        {
+          "taxable_dollars": 204750,
+          "exact_cents": 1076075,
+          "rounded_dollars": 10761
+        },
+        {
+          "taxable_dollars": 204751,
+          "exact_cents": 1076083,
+          "rounded_dollars": 10761
+        },
+        {
+          "taxable_dollars": 205250,
+          "exact_cents": 1079875,
+          "rounded_dollars": 10799
+        },
+        {
+          "taxable_dollars": 250000,
+          "exact_cents": 1419975,
+          "rounded_dollars": 14200
+        },
+        {
+          "taxable_dollars": 312050,
+          "exact_cents": 1891555,
+          "rounded_dollars": 18916
+        },
+        {
+          "taxable_dollars": 312051,
+          "exact_cents": 1891564,
+          "rounded_dollars": 18916
+        },
+        {
+          "taxable_dollars": 312550,
+          "exact_cents": 1895930,
+          "rounded_dollars": 18959
+        },
+        {
+          "taxable_dollars": 1000000,
+          "exact_cents": 7911118,
+          "rounded_dollars": 79111
+        }
+      ]
+    },
+    {
+      "file": "crates/t4a-states-2026/params/oh.toml",
+      "section": "nonbusiness_tax_brackets",
+      "kind": "oh_schedule",
+      "rate_unit": "percent",
+      "status": "schedule",
+      "brackets": [
+        {
+          "over": "0",
+          "up_to": "26050",
+          "base": "0",
+          "rate": "0.000"
+        },
+        {
+          "over": "26050",
+          "base": "332.00",
+          "rate": "2.750"
+        }
+      ],
+      "cases": [
+        {
+          "taxable_dollars": 0,
+          "exact_cents": 0,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 1,
+          "exact_cents": 0,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 500,
+          "exact_cents": 0,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 26050,
+          "exact_cents": 0,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 26051,
+          "exact_cents": 33203,
+          "rounded_dollars": 332
+        },
+        {
+          "taxable_dollars": 26550,
+          "exact_cents": 34575,
+          "rounded_dollars": 346
+        },
+        {
+          "taxable_dollars": 50000,
+          "exact_cents": 99063,
+          "rounded_dollars": 991
+        },
+        {
+          "taxable_dollars": 250000,
+          "exact_cents": 649063,
+          "rounded_dollars": 6491
+        },
+        {
+          "taxable_dollars": 1000000,
+          "exact_cents": 2711563,
+          "rounded_dollars": 27116
+        }
+      ]
+    },
+    {
+      "file": "crates/t4a-states-2025/params/co.toml",
+      "section": "flat_tax",
+      "kind": "flat",
+      "rate_unit": "percent",
+      "status": "single",
+      "brackets": [
+        {
+          "over": "0",
+          "rate": "4.4"
+        }
+      ],
+      "cases": [
+        {
+          "taxable_dollars": 0,
+          "exact_cents": 0,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 1,
+          "exact_cents": 4,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 25000,
+          "exact_cents": 110000,
+          "rounded_dollars": 1100
+        },
+        {
+          "taxable_dollars": 100000,
+          "exact_cents": 440000,
+          "rounded_dollars": 4400
+        },
+        {
+          "taxable_dollars": 500000,
+          "exact_cents": 2200000,
+          "rounded_dollars": 22000
+        }
+      ]
+    },
+    {
+      "file": "crates/t4a-states-2026/params/co.toml",
+      "section": "flat_tax",
+      "kind": "flat",
+      "rate_unit": "percent",
+      "status": "single",
+      "brackets": [
+        {
+          "over": "0",
+          "rate": "4.4"
+        }
+      ],
+      "cases": [
+        {
+          "taxable_dollars": 0,
+          "exact_cents": 0,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 1,
+          "exact_cents": 4,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 25000,
+          "exact_cents": 110000,
+          "rounded_dollars": 1100
+        },
+        {
+          "taxable_dollars": 100000,
+          "exact_cents": 440000,
+          "rounded_dollars": 4400
+        },
+        {
+          "taxable_dollars": 500000,
+          "exact_cents": 2200000,
+          "rounded_dollars": 22000
+        }
+      ]
+    },
+    {
+      "file": "crates/t4a-states-2026/params/il.toml",
+      "section": "flat_tax",
+      "kind": "flat",
+      "rate_unit": "percent",
+      "status": "single",
+      "brackets": [
+        {
+          "over": "0",
+          "rate": "4.95"
+        }
+      ],
+      "cases": [
+        {
+          "taxable_dollars": 0,
+          "exact_cents": 0,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 1,
+          "exact_cents": 5,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 25000,
+          "exact_cents": 123750,
+          "rounded_dollars": 1238
+        },
+        {
+          "taxable_dollars": 100000,
+          "exact_cents": 495000,
+          "rounded_dollars": 4950
+        },
+        {
+          "taxable_dollars": 500000,
+          "exact_cents": 2475000,
+          "rounded_dollars": 24750
+        }
+      ]
+    },
+    {
+      "file": "crates/t4a-states-2026/params/pa.toml",
+      "section": "flat_tax",
+      "kind": "flat",
+      "rate_unit": "percent",
+      "status": "single",
+      "brackets": [
+        {
+          "over": "0",
+          "rate": "3.07"
+        }
+      ],
+      "cases": [
+        {
+          "taxable_dollars": 0,
+          "exact_cents": 0,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 1,
+          "exact_cents": 3,
+          "rounded_dollars": 0
+        },
+        {
+          "taxable_dollars": 25000,
+          "exact_cents": 76750,
+          "rounded_dollars": 768
+        },
+        {
+          "taxable_dollars": 100000,
+          "exact_cents": 307000,
+          "rounded_dollars": 3070
+        },
+        {
+          "taxable_dollars": 500000,
+          "exact_cents": 1535000,
+          "rounded_dollars": 15350
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+[meta]
+id = "ky-family-size-unsupported"
+tax_year = 2026
+jurisdictions = ["us", "ky"]
+provenance = "synthetic"
+source = "ky-leg.krs141-066.2026; research/specs/2026/ky/resident.md"
+notes = "Boundary check: MFJ full-year KY residents with $35,000 W-2 wages and 2 qualifying children (l20 = 4, MGI $35,000 <= $45,000, l19 > $0) emit Unsupported('ky.family_size_credit') pending 2026 Schedule ITC table."
+expected_unsupported = ["ky.family_size_credit"]
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1988-05-10"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.dob" = "1989-07-12"
+"us.spouse.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.person.0.relationship" = "son"
+"us.person.0.dob" = "2019-03-01"
+"us.person.0.citizenship" = "us_citizen"
+"us.person.0.ssn_valid_for_employment" = true
+"us.person.0.has_valid_tin" = true
+"us.person.0.months_lived_with_taxpayer" = 12
+"us.person.0.gross_income" = "0.00"
+"us.person.0.taxpayer_provided_over_half_support" = true
+"us.person.1.relationship" = "daughter"
+"us.person.1.dob" = "2021-11-20"
+"us.person.1.citizenship" = "us_citizen"
+"us.person.1.ssn_valid_for_employment" = true
+"us.person.1.has_valid_tin" = true
+"us.person.1.months_lived_with_taxpayer" = 12
+"us.person.1.gross_income" = "0.00"
+"us.person.1.taxpayer_provided_over_half_support" = true
+"ky.residency" = "full_year_resident"
+"ky.local_tax_applicable" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "35000.00", "15" = "KY", "16" = "35000.00", "17" = "1000.00" }
+
+[expected]
+"ky.f740.l11" = "31640"
+"ky.f740.l12" = "1107"
+"ky.f740.l20" = "4"

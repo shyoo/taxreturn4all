@@ -1,0 +1,51 @@
+[meta]
+id = "mn-resident-ostc-ny"
+tax_year = 2026
+jurisdictions = ["us", "mn"]
+provenance = "synthetic"
+source = "mn-dor.m1cr.2026 Lines 1-7; mn-dor.m1c.2026 Lines 3, 19; mn-dor.m1.2026 Line 16; research/specs/2026/mn/phase2.md"
+notes = "Phase 2 Worked Example 4: Single full-year MN resident with $60,000 MN W-2 ($3,200 MN withheld) and $40,000 NY W-2 ($2,500 NY tax paid). Taxable = $84,700 -> tax = $5,280; Schedule M1CR ratio = 40,000 / 100,000 = 0.40000 -> cap = $2,112 -> credit = $2,112 -> net MN tax = $3,168; refund = +$32."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1986-03-11"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"mn.residency" = "full_year_resident"
+"mn.other_state_credit_claimed" = true
+"mn.ostc.other_state" = "NY"
+"mn.ostc.qualifying_income" = "40000.00"
+"mn.ostc.tax_paid" = "2500.00"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "60000.00", "15" = "MN", "16" = "60000.00", "17" = "3200.00" }
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "40000.00", "15" = "NY", "16" = "40000.00", "17" = "2500.00" }
+
+[expected]
+"us.f1040.l11a" = "100000"
+"mn.m1.l1" = "100000"
+"mn.m1.l4" = "15300"
+"mn.m1.l9" = "84700"
+"mn.m1.l12" = "5280"
+"mn.m1.l13" = "5280"
+"mn.m1cr.l1" = "40000"
+"mn.m1cr.l2" = "100000"
+"mn.m1cr.l5" = "2112"
+"mn.m1cr.l6" = "2500"
+"mn.m1cr.l7" = "2112"
+"mn.m1c.l3" = "2112"
+"mn.m1c.l19" = "2112"
+"mn.m1.l16" = "2112"
+"mn.m1.l17" = "3168"
+"mn.m1.l20" = "3200"
+"mn.m1.l24" = "32"
+"mn.summary.agi" = "100000"
+"mn.summary.total_tax" = "3168"
+"mn.summary.refund_or_owed" = "32"

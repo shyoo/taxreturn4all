@@ -1,0 +1,72 @@
+# Federal Phase-3 Parameters — Tax Year 2026
+# Every constant cites primary IRS / statutory sources registered in research/sources/*.toml.
+
+[f8283]
+source = "irs.f8283.2025, pp. 1-2; irs.i8283.2025, pp. 1-12; irs.p526.2025, pp. 11-16, 19-34"
+acknowledgment = "250"
+form8283 = "500"
+appraisal = "5000"
+art_appraisal_attach = "20000"
+general_appraisal_attach = "500000"
+historic_easement_fee_threshold = "10000"
+earliest_appraisal_days_before = 60
+max_section_a_rows = 5
+max_section_b_rows = 4
+long_term_holding_months = 12
+vin_length = 17
+tax_year_start = "2026-01-01"
+tax_year_end = "2026-12-31"
+return_due_date = "2027-04-15"
+
+[f5329]
+source = "irs.f5329.2026, pp. 1-3; irs.dft.i5329.2026, pp. 3-11; irs.n-25-67.2025, pp. 4-5; irs.rp-25-19.2025; irs.rp-25-32.2025; congress.pl119-21.2025"
+early_rate = "0.10"
+simple_early_rate = "0.25"
+excess_rate = "0.06"
+rmd_corrected_rate = "0.10"
+rmd_uncorrected_rate = "0.25"
+trump_earnings_rate = "1.00"
+coverdell_limit = "2000"
+able_limit = "20000"
+trump_limit = "5000"
+trump_start_date = "2026-07-04"
+ira_round_step = "10"
+ira_minimum = "200"
+ratio_places = 6
+
+[f2210]
+source = "irs.dft.f2210.2026, pp. 1-4; irs.i2210.2025, pp. 1-8; irs.f1040es.2026, pp. 4-5; irs.p505.2026, p. 25; irs.irb-26-08.2026; irs.irb-26-22.2026; irs.rr-26-15.2026; irs.rr-26-25.2026"
+min_balance_due = "1000"
+current_year_pct = "0.90"
+prior_year_pct = "1.00"
+prior_year_pct_high_agi = "1.10"
+high_agi_other = "150000"
+high_agi_mfs = "75000"
+installment_fraction_num = 1
+installment_fraction_den = 4
+due_dates = ["2026-04-15", "2026-06-15", "2026-09-15", "2027-01-15"]
+return_due_date = "2027-04-15"
+early_return_cutoff = "2027-02-01"
+earliest_payment_date = "2026-01-01"
+denominator_days = 365
+sch_ai_ss_limits = ["46125", "76875", "123000", "184500"]
+rate_periods = [
+    { period = 1, source = "irs.irb-26-08.2026", start = "2026-04-15", end = "2026-06-30", rate_pct = "6", full_days = [76, 15, 0, 0] },
+    { period = 2, source = "irs.irb-26-22.2026", start = "2026-06-30", end = "2026-09-30", rate_pct = "7", full_days = [92, 92, 15, 0] },
+    { period = 3, source = "irs.rr-26-15.2026", start = "2026-09-30", end = "2026-12-31", rate_pct = "7", full_days = [92, 92, 92, 0] },
+    { period = 4, source = "irs.rr-26-25.2026", start = "2026-12-31", end = "2027-04-15", rate_pct = "8", full_days = [105, 105, 105, 90] },
+]
+
+[f1116]
+source = "irs.dft.f1116.2026, pp. 1-3; irs.dft.i1116.2026, pp. 2-5, 11-12, 19-29; congress.usc26.2026 §§ 904(b)(2)(B), 904(b)(6), 904(j)"
+direct_credit_limit_single = "300"
+direct_credit_limit_mfj = "600"
+gross_foreign_income_interest_exempt_threshold = "5000"
+ratio_places = 4
+qdcg_exception_foreign_gain_limit = "20000"
+qdcg_exception_ordinary_mfj = "403550"
+qdcg_exception_ordinary_single = "201775"
+qdcg_exception_ordinary_mfs = "201775"
+qdcg_exception_ordinary_hoh = "201750"
+qdcg_exception_ordinary_qss = "403550"
+alt_comp_sourcing_threshold = "250000"

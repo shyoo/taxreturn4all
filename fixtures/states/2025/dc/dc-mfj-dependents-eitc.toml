@@ -1,0 +1,62 @@
+[meta]
+id = "dc-mfj-dependents-eitc"
+tax_year = 2025
+jurisdictions = ["us", "dc"]
+provenance = "synthetic"
+source = "DC Form D-40 (2025) pp.1-3; DC 2025 D-40 Booklet pp.4, 13, 21-22; D.C. Code § 47-1806.04(f)"
+notes = "MFJ full-year DC residents, W-2 wages $28,000 (DC wh $600), 2 qualifying children (ages 5 and 3). Federal AGI $28,000, federal EIC $7,152. DC D-40: DC AGI $28,000 less decoupled DC MFJ standard deduction $30,000 = $0 taxable income -> $0 tax. Personal exemptions = $0 (repealed). TY2025 DC EITC = 100% * $7,152 = $7,152 refundable (Line 27d) + $600 DC withholding = $7,752 net refund."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1991-06-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.taxpayer.ssn_valid_for_eic" = true
+"us.spouse.dob" = "1992-08-20"
+"us.spouse.ssn_valid_for_employment" = true
+"us.spouse.ssn_valid_for_eic" = true
+"us.eic.opt_out" = false
+"us.person.0.relationship" = "son"
+"us.person.0.dob" = "2020-03-10"
+"us.person.0.citizenship" = "us_citizen"
+"us.person.0.ssn_valid_for_employment" = true
+"us.person.0.ssn_valid_for_eic" = true
+"us.person.0.eic_home_in_us_confirmed" = true
+"us.person.0.has_valid_tin" = true
+"us.person.0.months_lived_with_taxpayer" = 12
+"us.person.0.gross_income" = "0.00"
+"us.person.0.taxpayer_provided_over_half_support" = true
+"us.person.1.relationship" = "daughter"
+"us.person.1.dob" = "2022-07-15"
+"us.person.1.citizenship" = "us_citizen"
+"us.person.1.ssn_valid_for_employment" = true
+"us.person.1.ssn_valid_for_eic" = true
+"us.person.1.eic_home_in_us_confirmed" = true
+"us.person.1.has_valid_tin" = true
+"us.person.1.months_lived_with_taxpayer" = 12
+"us.person.1.gross_income" = "0.00"
+"us.person.1.taxpayer_provided_over_half_support" = true
+"dc.residency" = "full_year_resident"
+"dc.other_state_credit_claimed" = false
+"dc.has_full_year_health_coverage" = true
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "28000.00", "2" = "500.00", "3" = "28000.00", "4" = "1736.00", "5" = "28000.00", "6" = "406.00", "15" = "DC", "16" = "28000.00", "17" = "600.00" }
+
+[expected]
+"us.f1040.l11a" = "28000"
+"us.f1040.l15" = "0"
+"us.f1040.l27a" = "7152"
+"dc.d40.l4" = "28000"
+"dc.d40.l16" = "28000"
+"dc.d40.l18" = "30000"
+"dc.d40.l19" = "0"
+"dc.d40.l20" = "0"
+"dc.d40.l27d" = "7152"
+"dc.d40.l30" = "7152"
+"dc.d40.l31" = "600"
+"dc.d40.l36" = "7752"
+"dc.d40.l38" = "7752"
+"dc.d40.l43" = "7752"

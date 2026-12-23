@@ -1,0 +1,51 @@
+[meta]
+id = "mt-senior-65plus-ss"
+tax_year = 2025
+jurisdictions = ["us", "mt"]
+provenance = "synthetic"
+source = "mtdor.f2.2025; mtdor.i2.2025 pp.7, 12 (Line 2 l12e+l13b, Line 6 $5,660 age-65+ subtraction); IRS Pub 915 (2025)"
+notes = "Single senior (age 67, DOB 1958-05-15) with $35,000 private pension ($900 MT withholding), $3,000 bank interest, and $20,000 Social Security ($16,400 federally taxable -> FAGI $54,400). Montana does NOT exempt Social Security; Form 2 Line 2 adds Form 1040 l12e ($17,750) + l13b ($6,000 Schedule 1-A enhanced senior deduction) = $23,750 -> Line 3 = $30,650. Line 6 subtracts $5,660 (TY2025 65+ subtraction) -> Montana taxable income = $24,990. Tax = 21,100*4.7% + (24,990 - 21,100)*5.9% = 991.70 + 229.51 = $1,221.21 -> $1,221. Less $900 withholding -> $321 due."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1958-05-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"mt.residency" = "full_year_resident"
+"mt.estimated_payments" = "0.00"
+"mt.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "35000.00", "2a" = "35000.00", "7" = "7", "7.ira_sep_simple" = "false", "15" = "MT", "14" = "900.00" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "3000.00" }
+
+[[documents]]
+kind = "ssa-1099"
+owner = "taxpayer"
+boxes = { "5" = "20000.00", "6" = "0.00" }
+
+[expected]
+"us.f1040.l6b" = "16400"
+"us.f1040.l11b" = "54400"
+"us.f1040.l12e" = "17750"
+"us.f1040.l13b" = "6000"
+"mt.f2.l1" = "54400"
+"mt.f2.l2" = "23750"
+"mt.f2.l3" = "30650"
+"mt.f2.l6" = "5660"
+"mt.f2.l7" = "24990"
+"mt.f2.l8" = "1221"
+"mt.f2.l10" = "1221"
+"mt.f2.l11b" = "900"
+"mt.f2.l21" = "900"
+"mt.f2.l22" = "321"
+"mt.summary.agi" = "54400"
+"mt.summary.total_tax" = "1221"
+"mt.summary.refund_or_owed" = "-321"

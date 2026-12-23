@@ -1,0 +1,97 @@
+# Rhode Island Form RI-1040: Resident Individual Income Tax Return — TY2026
+
+**Status**: verified (independent review, 2026-11-26)
+
+| | |
+|---|---|
+| Form | `ri1040` (`Form RI-1040`, Schedules `M`, `E`, `W`, `I`, `II`, `CR`, `EIC`, `U`, `HR1`, and `IND-HEALTH`) |
+| Sources | **2026 Primary:** `ri-dot.adv-2026-24.2026`, `ri-dot.ri1040es.2026`, `ri-dot.withholding-booklet.2026`, `ri-dot.legislative-summary.2026`, `ri-dot.adv-2026-02.2026`, `ri-dot.pub-2026-01.2026`<br>**Baseline Structural Reference (pending TY2026 Form RI-1040 / Tax Tables PDF release):** `ri-dot.ri1040.2025`, `ri-dot.i1040.2025`, `ri-dot.tax-tables.2025`, `ri-dot.sch-m.2025`, `ri-dot.ss-ws.2025`, `ri-dot.ind-health.2025`, `ri-dot.ind-health-instr.2025`, `ri-dot.i1040nr.2025` |
+| Author | Worker Wave4B-Sources-Specs (2026-11-26) |
+| Verifier | Independent Wave 4B Spec Verifier (2026-11-26) |
+| Scope | Full-year Rhode Island resident core on `Form RI-1040` (Tier 1, `StateTaxRegime::Progressive`). Starts from Federal AGI (`us.f1040.l11b`, fallback `l11a`, `Line 1`), applies Schedule M decreasing modifications (U.S. obligation interest `Line 1a`, TY2026 Social Security modification `Line 1s` at `$110,500` / `$138,100` AGI limit and SSA Full Retirement Age `dob <= 1960-01-01` prorated by qualifying spouse's share when MFJ and only one spouse reached FRA, TY2026 `$50,000`-per-spouse Pension/401(k)/403(b)/Annuity modification `Line 1t` on Form 1040 Line 5b excluding IRAs, Military Service Pension `Line 1v`) and increasing modifications (non-RI municipal bond interest `Line 2a`), computes Modified Federal AGI (`Line 3`), deducts TY2026 Rhode Island Standard Deduction (`$11,200` Single/MFS, `$16,800` HoH, `$22,400` MFJ/QSS, `Line 4`) and Exemptions (`$5,250` per exemption, `Line 6`) both phased out by `20%` per `$7,450` (or fraction) over `$261,000` Modified AGI (`$0` above `$290,800`), computes tax under the uniform 3-bracket rate schedule (`3.75% <= $82,050`, `$3,076.88 + 4.75% <= $186,450`, `$8,035.88 + 5.99% > $186,450`, noting `< $100,000` `$50`-bucket Tax Table rounding, `Line 8`), applies RI Child & Dependent Care Credit (`25%` of federal Form 2441 / Schedule 3 line 2 credit capped at tax, `Schedule I` / `Line 9a`), refundable RI Earned Income Credit (`16%` of federal EITC, `Schedule EIC` / `Line 14d`), RI withholding (`Line 14a`) and estimated payments (`Line 14b`), and Amount Due / Overpayment / Refund (`Lines 15a/15c, 16–17`). **Explicitly unsupported (must emit `Unsupported` diagnostic):** part-year/nonresident (`Form RI-1040NR`), Property Tax Relief Credit (`Line 14c` / `Form RI-1040H`), Other State Tax Credit (`Line 9b` / `Schedule II`), Rhode Island Individual Health Insurance Mandate penalty when `ri.health_coverage.full_year == false` (`Line 12b` / `Form IND-HEALTH` 2026 flat/Bronze figures not yet released), OBBBA `IRC § 174A` business R&E decoupling effective `2026-01-01` (`Schedule M` `Line 2k` / `Line 1x`, `ri-dot.legislative-summary.2026` pp.2–3), Other Rhode Island Credits (`Line 9c` / `Schedule CR`, e.g., historic / Rebuild RI / Wavemaker / Qualified Jobs), Residential Lead Paint Credit (`Line 14e` / `Form RI-6238`), and `Form RI-2210` underpayment interest (`Line 15b`). |
+
+## Inputs
+
+| Fact id | Type | Meaning | Source |
+|---|---|---|---|
+| `ri.residency` | Choice | `full_year_resident`, `part_year_resident`, or `nonresident` | `ri-dot.i1040nr.2025` baseline |
+| `us.filing_status` | Enum | `single`, `mfj`, `mfs`, `hoh`, `qss` (`qss` shares `mfj` standard deduction `$22,400` and `$138,100` SS/pension AGI threshold) | `ri-dot.adv-2026-24.2026` pp.1, 4 |
+| `us.taxpayer.dob` / `us.spouse.dob` | Date | Birthdate for SSA Full Retirement Age (`dob <= 1960-01-01` reaches FRA by Dec. 31, 2026 per `1959 = 66y 10m` and Jan. 1 previous-year rule) | `ri-dot.pub-2026-01.2026` p.11 (PDF p.12) |
+| `us.taxpayer.can_be_claimed_as_dependent` | Boolean | Claimed as dependent on another return (excludes personal/dependency exemptions if claimed elsewhere) | `ri-dot.i1040.2025` p.I-5, I-7 baseline |
+| `us.dependents.count` | Integer | Number of federal dependents for `$5,250` RI exemption calculation (`Schedule E`) | `ri-dot.adv-2026-24.2026` p.1; `ri-dot.ri1040es.2026` p.2 |
+| `us.f1040.l11b` / `us.f1040.l11a` | Money | Federal AGI (`Line 1`, prefer `l11b`) | `ri-dot.ri1040.2025` Line 1 baseline |
+| `us.1099-int.*.box3`, `ri.schm.l2a_non_ri_muni` | Money | U.S. obligation interest subtraction (`schm.l1a`) & non-RI muni bond addition (`schm.l2a`, default `$0`) | `ri-dot.sch-m.2025` baseline |
+| `us.f1040.l6a`, `us.f1040.l6b`, `us.1099-r.*` | Money / Struct | Gross & federally taxable Social Security (`Lines 6a–6b`, `schm.l1s`), non-IRA pension/401(k)/403(b)/annuity distributions on Form 1040 Line 5b (`schm.l1t`), and qualifying U.S. military service pension (`schm.l1v`) | `ri-dot.adv-2026-24.2026` p.4; `ri-dot.pub-2026-01.2026` pp.3–15 (PDF pp.4–16); `ri-dot.ss-ws.2025` |
+| `us.f2441.l11`, `us.f1040.l27a` | Money | Federal Child & Dependent Care Credit (`Form 1040 Sch. 3 l2`, `RI Schedule I`, `25%`) and Federal EITC (`RI Schedule EIC`, `16%`) | `ri-dot.ri1040.2025` p.3 baseline; `ri-dot.ri1040es.2026` p.1 |
+| `ri.health_coverage.full_year` | Boolean | Minimum essential health coverage all year (`default = true` -> `$0`; `false` -> `Unsupported` on `ri.health_mandate_penalty`) | `ri-dot.ind-health.2025` baseline |
+| `ri.use_tax`, `us.w2.*`, `us.1099-*`, `ri.estimated_payments` | Money / Struct | Consumer use tax (`Line 12a`, default `$0`), RI withholding (`"RI"`, `Line 14a`), and TY2026 estimated payments (`Line 14b`) | `ri-dot.ri1040.2025` Lines 12a, 14a–14b baseline |
+| `ri.unsupported.*`, `ri.schm.l2_hr1_174a` | Any / Money | Scope guards for `Form RI-1040NR`, `RI-1040H`, `Schedule II`, `Schedule CR`, `IND-HEALTH`, and OBBBA `§ 174A` R&E decoupling (`Schedule M Line 2k` / `HR1 Line 1b`) | `ri-dot.legislative-summary.2026` pp.2–3; Engine Tier 1 boundary |
+
+## Lines
+
+| Line id | Label (abbreviated) | Formula / rule | Rounding | Citation |
+|---|---|---|---|---|
+| `ri.ri1040.l1` | Federal AGI | `round_dollars(us.f1040.l11b)` (fallback `l11a`) | dollars | `ri-dot.ri1040.2025` Line 1; `ri-dot.ri1040es.2026` p.2 |
+| `ri.schm.l1a` | U.S. obligation interest subtraction | `round_dollars(sum(1099-int.*.box3))` | dollars | `ri-dot.sch-m.2025` Line 1a |
+| `ri.schm.l1s` | Social Security modification | If (`taxpayer_dob <= 1960-01-01` or (`mfj` and `spouse_dob <= 1960-01-01`)) **and** `ri.ri1040.l1 < $138,100` (`mfj`/`qss`) or `< $110,500` (`single`/`hoh`/`mfs`): `round_dollars(us.f1040.l6b * eligible_ss_share)` (`1.0` if all recipients `<= 1960-01-01`, else qualifying spouse's share of `us.f1040.l6a`); else `$0` | dollars | `ri-dot.adv-2026-24.2026` pp.3–4; `ri-dot.pub-2026-01.2026` pp.11, 15, 24–25; `ri-dot.ss-ws.2025`; R.I.G.L. § 44-30-12(c)(8) |
+| `ri.schm.l1t` | Pension / 401(k) / Annuity modification | If `ri.ri1040.l1 < $138,100` (`mfj`/`qss`) or `< $110,500` (`single`/`hoh`/`mfs`): per qualifying spouse who reached FRA (`dob <= 1960-01-01`), `min(qualifying_5b_pension, max(0, $50,000 - spouse_military_mod))`; IRAs (`Line 4b`), military pensions (`Line 1v`), and Railroad Retirement (`Line 1d`) excluded | dollars | `ri-dot.adv-2026-24.2026` p.4; `ri-dot.pub-2026-01.2026` pp.3–13, 26–27; `ri-dot.sch-m.2025` Line 1t; R.I.G.L. § 44-30-12(c)(9) |
+| `ri.schm.l1v` | Military service pension modification | Eligible U.S. military service pension (`Form 1040 Line 5b`, `20 C.F.R. § 212.2`; no age or AGI limit) | dollars | `ri-dot.sch-m.2025` Line 1v; `ri-dot.pub-2026-01.2026` pp.14, 27; R.I.G.L. § 44-30-12(c)(11) |
+| `ri.schm.l2a` | Non-RI municipal bond interest addition | `round_dollars(ri.schm.l2a_non_ri_muni)` | dollars | `ri-dot.sch-m.2025` Line 2a |
+| `ri.schm.l2k` / `ri.schm.l2_hr1_174a` | OBBBA IRC § 174A R&E decoupling addback | `$0` in Tier 1 (`Unsupported` if non-zero; `Schedule HR1` `Line 1b` -> `Schedule M` `Line 2k`) | dollars | `ri-dot.legislative-summary.2026` pp.2–3; `ri-dot.sch-m.2025` Line 2k baseline |
+| `ri.ri1040.l2` | Net Schedule M modifications | `additions - subtractions` (`l2a + l2k - (l1a + l1s + l1t + l1v + ...)`) | dollars | `ri-dot.ri1040.2025` Line 2; `ri-dot.sch-m.2025` p.2 Line 3 |
+| `ri.ri1040.l3` | Modified Federal AGI | `l1 + l2` | dollars | `ri-dot.ri1040es.2026` p.2 Line 1 |
+| `ri.ri1040.l4` | Standard Deduction | Base: `$11,200` (`single`/`mfs`), `$16,800` (`hoh`), `$22,400` (`mfj`/`qss`). If `l3 > $261,000`: if `l3 - $261,000 > $29,800` then `$0`, else `round_dollars(base * (1 - 0.20 * ceil((l3 - $261,000) / $7,450)))` | dollars | `ri-dot.adv-2026-24.2026` p.1; `ri-dot.ri1040es.2026` p.2 Deduction Worksheet |
+| `ri.ri1040.l5` | Modified AGI minus Standard Deduction | `max(0, l3 - l4)` | dollars | `ri-dot.ri1040.2025` Line 5 |
+| `ri.ri1040.l6` | Exemptions | Base `$5,250 * ex_count` (`0` if `dep` else `(1 + (1 if mfj else 0) + us.dependents.count)`); phased out identically to `Line 4` over `$261,000–$290,800` (`$7,450` step, `0.80/0.60/0.40/0.20`) | dollars | `ri-dot.adv-2026-24.2026` p.1; `ri-dot.ri1040es.2026` p.2 Exemption Worksheet; `ri-dot.i1040.2025` p.I-5 |
+| `ri.ri1040.l7` | Rhode Island Taxable Income | `max(0, l5 - l6)` | dollars | `ri-dot.ri1040es.2026` p.2 Line 4; `ri-dot.ri1040.2025` Line 7 |
+| `ri.ri1040.l8` | RI Income Tax | Uniform Rate Schedule (`all` statuses): `3.75%` on `$0–$82,050`; `$3,076.88 + 4.75%` on `$82,050–$186,450`; `$8,035.88 + 5.99%` over `$186,450` (for `l7 < $100,000`, Tax Table uses `$50`-bucket midpoints under the same schedule) | dollars | `ri-dot.adv-2026-24.2026` p.2; `ri-dot.ri1040es.2026` p.1; `ri-dot.tax-tables.2025` baseline |
+| `ri.schi.l22` / `ri.ri1040.l9a` | Child & Dependent Care Credit (`Sch. I`) | `min(l8, round_dollars(us.f2441.l11 * 25%))` (nonrefundable) | dollars | `ri-dot.ri1040.2025` Sch. I Lines 19–22; `ri-dot.ri1040es.2026` p.1; R.I.G.L. § 44-30-2.6(c)(2)(M) |
+| `ri.ri1040.l9d`, `l10a` | Total Nonrefundable Credits & Tax After Credits | `l9d = l9a + l9b + l9c` (`l9b = l9c = $0` in Tier 1); `l10a = max(0, l8 - l9d)` | dollars | `ri-dot.ri1040.2025` Lines 9a–10a |
+| `ri.ri1040.l12a` | Use/Sales Tax Due | `round_dollars(ri.use_tax)` (`$0` default) | dollars | `ri-dot.ri1040.2025` Line 12a |
+| `ri.ri1040.l12b` | Individual Mandate Penalty (`IND-HEALTH`) | `$0` when `ri.health_coverage.full_year != false`; `Unsupported` (`ri.health_mandate_penalty`) when `false` | dollars | `ri-dot.ri1040.2025` Line 12b; `ri-dot.ind-health.2025` baseline |
+| `ri.ri1040.l13a` / `l13b` | Total RI Tax and Contributions | `l13a = l13b = l10a + l10b + l11 + l12a + l12b` (`l10b = l11 = $0` in Tier 1) | dollars | `ri-dot.ri1040.2025` Lines 13a–13b |
+| `ri.scheic.l41` / `ri.ri1040.l14d` | RI Earned Income Credit (`Schedule EIC`) | `round_dollars(us.f1040.l27a * 16%)` (100% refundable in TY2026) | dollars | `ri-dot.ri1040.2025` Sch. EIC & Line 14d; `ri-dot.ri1040es.2026` p.1; R.I.G.L. § 44-30-2.6(c)(2)(N) |
+| `ri.ri1040.l14a`, `l14b`, `l14g` / `l14i` | Withholding, Estimated, Net Payments | `l14a = sum("RI" wh)`, `l14b = round_dollars(ri.estimated_payments)`, `l14g = l14i = l14a + l14b + l14d` (`l14c = l14e = l14f = l14h = $0` in Tier 1) | dollars | `ri-dot.ri1040.2025` Lines 14a–14i |
+| `ri.ri1040.l15a` / `l15c`, `l16` / `l17` | Amount Due / Overpayment & Refund | `l15a = l15c = max(0, l13b - l14i)`; `l16 = l17 = max(0, l14i - l13b)` (`l15b = l18 = $0` in Tier 1) | dollars | `ri-dot.ri1040.2025` Lines 15a–18 |
+
+## Conditions and edge cases
+
+1. **TY2026 Legislative Boundary (`ri-dot.legislative-summary.2026`):** Under H.B. 7127 Sub. A (2026):
+   - **Applies in TY2026:** Permanent decoupling from `IRC § 174A` immediate domestic R&E expensing (`eff. 2026-01-01`), guarded via `ri.schm.l2_hr1_174a` (`Unsupported` if non-zero).
+   - **Does NOT apply in TY2026 (`eff. 2027-01-01`):** High-Income 1% Surtax above `$1,000,000` (and above `$36,427` for trusts/estates), repeal of the Full Retirement Age condition on the Social Security modification, refundable `$330` Rhode Island Child Tax Credit (`<= 18` as of Dec. 31, phased out above `$88,500` / `$110,640`), and `IRC §§ 163(j), 1202` permanent decoupling all take effect for tax years beginning on or after **January 1, 2027** (`ri-dot.adv-2026-24.2026` pp.2–3; `ri-dot.legislative-summary.2026` pp.2–6).
+2. **Full Retirement Age (`dob <= 1960-01-01`) & Strict AGI Cliff (`$110,500` / `$138,100`):** Under `ri-dot.pub-2026-01.2026` p.11 (PDF p.12), birth year `1959` has FRA `66 and ten months` (reached in 2026) and birth year `1960+` has FRA `67` (reached in 2027+), while anyone born on January 1 refers to the prior birth year (`1960-01-01` -> `1959` -> reached in 2026). Thus all filers with `dob <= 1960-01-01` reach FRA in TY2026. Both the Social Security and `$50,000`-per-spouse Pension/401(k)/403(b)/Annuity modifications drop discontinuously to `$0` once Federal AGI hits `$110,500` (Single/HoH/MFS) or `$138,100` (MFJ/QSS). On a joint return where only one spouse reached FRA, only that spouse's share of Social Security (`us.f1040.l6a`) and only that spouse's qualifying `Line 5b` pension/annuity income (`<= $50,000`) are eligible (`ri-dot.pub-2026-01.2026` pp.11, 24–25; `ri-dot.ss-ws.2025`).
+3. **Standard Deduction & Exemption Phaseout (`$261,000–$290,800`):** Above `$261,000` Modified AGI (`ri.ri1040.l3`), each `$7,450` or fraction thereof reduces the allowed percentage by `20` percentage points (`80% / 60% / 40% / 20% / 0%`). Above `$290,800` (`excess > $29,800`), both the standard deduction and personal/dependency exemptions equal `$0` (`ri-dot.adv-2026-24.2026` p.1; `ri-dot.ri1040es.2026` p.2).
+4. **`$0`-Income Readiness & `ri.scope`:** At `$0` income with default flags, `ri.ri1040.l8 = $0` and zero diagnostics are emitted. `ri.scope` emits `Unsupported` on `ri.residency != "full_year_resident"`, `ri.health_coverage.full_year == false`, non-zero `ri.schm.l2_hr1_174a`, or any active `ri.unsupported.*` trigger (`RI-1040H`, `Schedule II`, `Schedule CR`, `RI-6238`, `RI-2210`).
+
+## Worked examples (become tests)
+
+| Scenario | Key Inputs | Expected (Python `Decimal` verified) |
+|---|---|---|
+| Single W-2 (`TI >= $100k`) | Single age 35, W-2 `$120,000` (`RI`, wh `$4,000`) | `l1 = $120,000`, `l3 = $120,000`, `l4 = $11,200`, `l6 = $5,250`, `l7 = $103,550`, `l8 = $4,098` (`$3,076.88 + 21500 * 0.0475 = 4098.13`), `l15a / l15c = $98` |
+| MFJ + 2 Dependents + Child Care | MFJ, W-2 `$165,000` (`RI`, wh `$6,000`), 2 dependents, Federal Form 2441 credit `$1,000` | `l3 = $165,000`, `l4 = $22,400`, `l6 = $21,000` (`4 * $5,250`), `l7 = $121,600`, `l8 = $4,956` (`$3,076.88 + 39550 * 0.0475 = 4955.505`), `l9a = $250`, `l10a = $4,706`, `l16 / l17 = $1,294` |
+| High-Income Phaseout (`$275,000`) | MFJ no dependents, Modified AGI `$275,000`, RI wh `$12,000` | Excess `$14,000` -> `ceil(14000 / 7450) = 2` -> factor `0.60`; `l4 = $13,440` (`22400 * 0.60`), `l6 = $6,300` (`10500 * 0.60`), `l7 = $255,260`, `l8 = $12,158` (`$8,035.88 + 68810 * 0.0599 = 12157.599`), `l15a / l15c = $158` |
+| Senior Single (`$105,000` AGI < `$110,500`) | Single DOB `1959-06-15`, Wages `$40,000`, 401(k) Line 5b `$45,000`, Taxable SS Line 6b `$20,000` | `l1 = $105,000`, `schm.l1s = $20,000`, `schm.l1t = $45,000`, `l3 = $40,000`, `l4 = $11,200`, `l6 = $5,250`, `l7 = $23,550`, `l8 = $883` (Rate Schedule `23550 * 0.0375 = 883.125`; Tax Table `< $100k` midpoint `$23,575` -> `$884`) |
+
+## Changes from prior year
+
+- **Indexed Bracket Thresholds (`ri-dot.adv-2026-24.2026` p.2, `ri-dot.ri1040es.2026` p.1):** Thresholds rose from `$79,900` / `$181,650` (TY2025) to **`$82,050`** / **`$186,450`** (base taxes `$3,076.88` and `$8,035.88`); marginal rates remain `3.75% / 4.75% / 5.99%`.
+- **Indexed Standard Deduction & Exemptions (`ri-dot.adv-2026-24.2026` p.1):** Standard deduction rose to **`$11,200`** (Single/MFS), **`$16,800`** (HoH), **`$22,400`** (MFJ/QSS); exemption rose to **`$5,250`**; phaseout rose to **`$261,000–$290,800`** (`$7,450` step).
+- **Indexed SS & Pension AGI Limits (`ri-dot.adv-2026-24.2026` p.4):** Rose from `$107,000` / `$133,750` (TY2025) to **`$110,500`** (Single/HoH/MFS) and **`$138,100`** (MFJ/QSS); cap remains `$50,000` per qualifying individual (`dob <= 1960-01-01`).
+- **Permanent `IRC § 174A` R&E Decoupling (`ri-dot.legislative-summary.2026` pp.2–3):** Decoupling from OBBBA immediate domestic R&E expensing takes effect permanently for tax years beginning `2026-01-01`.
+
+## Open questions
+
+- Verify final TY2026 `Form RI-1040`, `Schedule M`, `Tax Tables` (`< $100,000`), and `Form IND-HEALTH` upon early-2027 release, including: (a) whether `Schedule M` Lines `1s`/`1t` use strict `<` vs `<=` at `$110,500` / `$138,100` (`R.I.G.L. § 44-30-12(c)(8)-(9)` and `ADV 2026-24` p.4 state `"less than"` / `"below a certain amount"`, matching `<`, while `2025 RI-1040 Instructions` p.I-10 printed `"less than or equal to"` on `Line 1t`), and (b) TY2026 `IND-HEALTH` flat penalty and monthly Bronze cap if coverage is incomplete.
+
+## Verification log
+
+- **2026-11-26 (Independent Wave 4B Spec Verifier):**
+  - **Source IDs (`research/sources/ri-2026.toml`, `ri-2025.toml`):** Programmatically verified all 14 cited `ri-dot.*` source IDs exist in `ri-2026.toml` (`6/6`) and `ri-2025.toml` (`8/8`).
+  - **Cached TY2026 & Baseline PDFs (`research/cache/`):**
+    - `ri-dot.adv-2026-24.2026.pdf` (pp.1–5): Verified uniform 3-bracket schedule (`$0–$82,050` @ `3.75%`; `$82,050–$186,450` @ `4.75%`, base `$3,076.88`; `>$186,450` @ `5.99%`, base `$8,035.88`), standard deductions (`$11,200` / `$22,400` / `$16,800` / `$11,200`), personal/dependency exemption (`$5,250`), phaseout range (`$261,000–$290,800`, `$7,450` step), and TY2026 Social Security & Pension/401(k)/Annuity AGI limits (`$110,500` Single/HoH/MFS, `$138,100` MFJ/QSS, `$50,000` cap).
+    - `ri-dot.ri1040es.2026.pdf` (pp.1–2): Verified 2026 Tax Rate Schedule (`$3,076.88` / `$8,035.88`), Deduction Worksheet, and Exemption Worksheet (`$261,000` base, `$29,800` max excess, `$7,450` step, `0.8000 / 0.6000 / 0.4000 / 0.2000` factors).
+    - `ri-dot.withholding-booklet.2026.pdf` (pp.8–10, 22): Verified annual Table 7 bracket constants (`$82,050` / `$186,450`, `$3,076.88` / `$8,035.88`), `5.99%` supplemental rate, and `$290,800` RI W-4 exemption phaseout cap.
+    - `ri-dot.legislative-summary.2026.pdf` (pp.2–6): Verified `IRC § 174A` permanent decoupling effective `2026-01-01`, versus High-Income 1% Surtax (`>$1,000,000`), Social Security FRA age-threshold repeal, `$330` Child Tax Credit, and `IRC §§ 163(j), 1202` permanent decoupling all effective `2027-01-01` (not TY2026).
+    - `ri-dot.adv-2026-02.2026.pdf` (pp.1–3) & `ri-dot.pub-2026-01.2026.pdf` (pp.1–30): Verified SSA FRA table (`1959 = 66y 10m`, Jan. 1 prior-year rule -> `dob <= 1960-01-01` reaches FRA in 2026), `$50,000` per-spouse `Line 5b` pension/annuity exclusion (excluding IRAs), MFJ single-FRA-spouse Social Security proration, and `R.I.G.L. § 44-30-12(c)(8)/(9)/(11)` statutory citations.
+    - `ri-dot.ri1040.2025.pdf`, `ri-dot.sch-m.2025.pdf`, `ri-dot.ss-ws.2025.pdf`, `ri-dot.i1040.2025.pdf`, `ri-dot.tax-tables.2025.pdf`: Reconciled Form RI-1040 and Schedule M line IDs (`schm.l1v`, `schm.l2k`, `l5`, `l9d`, `l12a`, `l12b`, `l13a/l13b`, `l14b`, `l14d`, `l14g/l14i`, `l15a/l15c`, `l16/l17`), Schedule I tax cap, and `can_be_claimed_as_dependent` exemption exclusion.
+  - **Worked Examples:** Re-derived all 4 scenarios in Python `Decimal` (`ROUND_HALF_UP`) and confirmed exact values.

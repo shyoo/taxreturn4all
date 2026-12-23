@@ -1,0 +1,38 @@
+[meta]
+id = "ga-single-w2"
+tax_year = 2025
+jurisdictions = ["us", "ga"]
+provenance = "synthetic"
+source = "GA Form 500 (2025) pp.1-5; GA IT-511 Booklet (2025) pp.8-9, 15-19"
+notes = "Single full-year GA resident, age 35, W-2 wages $75,000, GA withholding $3,000. GA AGI $75,000 less GA standard deduction $12,000 = GA taxable income $63,000. Tax at 5.19% (HB 111): $63,000 * 5.19% = $3,269.70 -> $3,270. Balance due after $3,000 withholding = $270."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1990-05-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ga.residency" = "full_year_resident"
+"ga.other_state_credit_claimed" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "75000.00", "2" = "8500.00", "3" = "75000.00", "4" = "4650.00", "5" = "75000.00", "6" = "1087.50", "15" = "GA", "16" = "75000.00", "17" = "3000.00" }
+
+[expected]
+"us.f1040.l11a" = "75000"
+"us.f1040.l15" = "59250"
+"ga.f500.l8" = "75000"
+"ga.f500.l9" = "0"
+"ga.f500.l10" = "75000"
+"ga.f500.l11" = "12000"
+"ga.f500.l13" = "63000"
+"ga.f500.l14" = "0"
+"ga.f500.l15a" = "63000"
+"ga.f500.l15c" = "63000"
+"ga.f500.l16" = "3270"
+"ga.f500.l23" = "3270"
+"ga.f500.l24" = "3000"
+"ga.f500.l29" = "270"
+"ga.f500.l45" = "270"

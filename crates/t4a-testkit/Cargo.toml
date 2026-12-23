@@ -1,0 +1,32 @@
+[package]
+name = "t4a-testkit"
+version = "0.1.0"
+description = "Reusable conformance test harness and formal golden vector checks for Tax Return 4 All"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+t4a-graph = { path = "../t4a-graph" }
+t4a-model = { path = "../t4a-model" }
+t4a-money = { path = "../t4a-money" }
+t4a-session = { path = "../t4a-session" }
+t4a-state = { path = "../t4a-state" }
+t4a-states-common = { path = "../t4a-states-common" }
+
+[dev-dependencies]
+t4a-ca-2025 = { path = "../t4a-ca-2025" }
+t4a-ca-2026 = { path = "../t4a-ca-2026" }
+t4a-fed-2025 = { path = "../t4a-fed-2025" }
+t4a-fed-2026 = { path = "../t4a-fed-2026" }
+t4a-ny-2025 = { path = "../t4a-ny-2025" }
+t4a-ny-2026 = { path = "../t4a-ny-2026" }
+
+[lints]
+workspace = true
+
+[lib]
+doctest = false

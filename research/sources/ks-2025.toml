@@ -1,0 +1,106 @@
+# Kansas Department of Revenue and Kansas Legislature sources, tax year 2025.
+
+[[source]]
+id = "ksdor.k40.2025"
+title = "2025 Kansas Individual Income Tax Return (Form K-40)"
+publisher = "KS-DOR"
+url = "https://www.ksrevenue.gov/pdf/k-4025.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "dfff7caae33d2527ae9655f562a3469835556cc6ec6ab40297641caf10379fdb"
+notes = "Official TY2025 Kansas Form K-40 resident/nonresident individual income tax return."
+
+[[source]]
+id = "ksdor.ip25.2025"
+title = "2025 Kansas Individual Income Tax Booklet (Form K-40, Schedule S, Schedule A, Tax Tables & Instructions)"
+publisher = "KS-DOR"
+url = "https://www.ksrevenue.gov/pdf/ip25.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "8cbc2ea8d4f877a0d57e1e008c203ec06aa087fb3d4ab7319d91c157ee628871"
+notes = "Complete TY2025 Kansas Individual Income Tax instruction booklet including standard deduction, SB 1 personal exemptions, tax calculation, credits, and EITC."
+
+[[source]]
+id = "ksdor.schs.2025"
+title = "2025 Kansas Schedule S, Supplemental Schedule for Form K-40"
+publisher = "KS-DOR"
+url = "https://www.ksrevenue.gov/pdf/schs25.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "743a39941df894175e9f9f7d68f0d889262b0124d43ef97cea136925f50e01cb"
+notes = "Official TY2025 Kansas Schedule S for Part A modifications to federal AGI and Part B non-resident/part-year allocation."
+
+[[source]]
+id = "ksdor.scha.2025"
+title = "2025 Kansas Schedule A, Itemized Deduction Schedule"
+publisher = "KS-DOR"
+url = "https://www.ksrevenue.gov/pdf/scha25.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "a840c789b187d26b045a88c592c0e1a9f54fd1dd7800b1fe4bbcc8ee66c938aa"
+notes = "Official TY2025 Kansas Schedule A itemized deductions."
+
+[[source]]
+id = "ksdor.k40v.2025"
+title = "2025 Kansas Individual Income Tax Payment Voucher (Form K-40V)"
+publisher = "KS-DOR"
+url = "https://www.ksrevenue.gov/pdf/k-40v25.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "11b041caa10b989e45d491203f920950219f4b979d024389ea580a054946bb9c"
+notes = "Official TY2025 Kansas Form K-40V payment voucher."
+
+[[source]]
+id = "ksleg.ksa79_32_110.2025"
+title = "Kansas Statutes Annotated § 79-32,110: Tax imposed; classes of taxpayers; schedules of tax rates"
+publisher = "KS-Legislature"
+url = "https://ksrevisor.gov/statutes/chapters/ch79/079_032_0110.html"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "d375b99f53120914314b4c46fd9a4b7c5140a6c0bebbea0851a9fd8f47ed88d6"
+format = "html"
+notes = "Statutory two-bracket Kansas individual income tax rates (5.20% and 5.58% under 2024 SB 1)."
+
+[[source]]
+id = "ksleg.ksa79_32_117.2025"
+title = "Kansas Statutes Annotated § 79-32,117: Kansas adjusted gross income of an individual"
+publisher = "KS-Legislature"
+url = "https://ksrevisor.gov/statutes/chapters/ch79/079_032_0117.html"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "f1e5390f1bad0a53a04775f0651a9dcebe3384ad505bf7a66f0d03d92d92809e"
+format = "html"
+notes = "Statutory Kansas AGI additions and subtractions, including 100% Social Security exemption (SB 1 repeal of $75,000 cliff), KPERS/federal/military pensions, and U.S. obligations."
+
+[[source]]
+id = "ksleg.ksa79_32_119.2025"
+title = "Kansas Statutes Annotated § 79-32,119: Kansas standard deduction of an individual"
+publisher = "KS-Legislature"
+url = "https://ksrevisor.gov/statutes/chapters/ch79/079_032_0119.html"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "1634e78a8a9edbe5803c2dea540c20e1ea8222a02275fa3e7c73c875a2e49a47"
+format = "html"
+notes = "Statutory Kansas standard deduction amounts ($3,605 Single / $8,240 MFJ / $6,180 HoH under 2024 SB 1) and additional age 65+/blind amounts."
+
+[[source]]
+id = "ksleg.ksa79_32_121.2025"
+title = "Kansas Statutes Annotated § 79-32,121: Kansas personal exemptions"
+publisher = "KS-Legislature"
+url = "https://ksrevisor.gov/statutes/chapters/ch79/079_032_0121.html"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "30bc6c6ba49cb63455d7c7e170764314a78b2815b9c260d0073f1a80b854b919"
+format = "html"
+notes = "Statutory Kansas personal exemption allowance ($9,160 single/HoH/MFS, $18,320 MFJ, plus $2,320 per dependent under 2024 SB 1)."
+
+[[source]]
+id = "ksleg.ksa79_32_205.2025"
+title = "Kansas Statutes Annotated § 79-32,205: Earned income tax credit"
+publisher = "KS-Legislature"
+url = "https://ksrevisor.gov/statutes/chapters/ch79/079_032_0205.html"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "803ef061593ddb7c3d834842b98934b1b93592a6b62e84cd551a2a04f4a1c901"
+format = "html"
+notes = "Statutory Kansas Earned Income Tax Credit (17% of federal EITC)."

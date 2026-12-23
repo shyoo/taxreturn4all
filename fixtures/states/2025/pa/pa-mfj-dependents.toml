@@ -1,0 +1,52 @@
+[meta]
+id = "pa-mfj-dependents"
+tax_year = 2025
+jurisdictions = ["us", "pa"]
+provenance = "synthetic"
+source = "PA-40 (2025) pp.1-2 (pa-dor.pa40.2025); PA-40 IN (2025) pp.9, 21, 39 (pa-dor.pa40in.2025); PA-40 Schedule SP (2025) p.6 (pa-dor.pa40-schsp.2025)"
+notes = "MFJ full-year Pennsylvania residents with $90,000 W-2 wages ($2,800 PA withheld) and 2 dependent children. PA allows no standard deduction and no dependent exemptions, and $90,000 exceeds the Schedule SP Table 2 threshold ($34,250 for 2 dependent children), so Tax Forgiveness = $0. Tax = $90,000 * 3.07% = $2,763; refund = $37."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1983-05-14"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.dob" = "1985-12-01"
+"us.spouse.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.person.0.relationship" = "son"
+"us.person.0.dob" = "2016-03-10"
+"us.person.0.citizenship" = "us_citizen"
+"us.person.0.ssn_valid_for_employment" = true
+"us.person.0.has_valid_tin" = true
+"us.person.0.months_lived_with_taxpayer" = 12
+"us.person.0.gross_income" = "0.00"
+"us.person.0.taxpayer_provided_over_half_support" = true
+"us.person.1.relationship" = "daughter"
+"us.person.1.dob" = "2019-09-22"
+"us.person.1.citizenship" = "us_citizen"
+"us.person.1.ssn_valid_for_employment" = true
+"us.person.1.has_valid_tin" = true
+"us.person.1.months_lived_with_taxpayer" = 12
+"us.person.1.gross_income" = "0.00"
+"us.person.1.taxpayer_provided_over_half_support" = true
+"pa.residency" = "full_year_resident"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "90000.00", "15" = "PA", "16" = "90000.00", "17" = "2800.00" }
+
+[expected]
+"us.f1040.l11a" = "90000"
+"us.f1040.l12e" = "31500"
+"pa.pa40.l1c" = "90000"
+"pa.pa40.l9" = "90000"
+"pa.pa40.l11" = "90000"
+"pa.pa40.l12" = "2763"
+"pa.pa40.l13" = "2800"
+"pa.pa40.l21" = "0"
+"pa.pa40.l29" = "37"
+"pa.summary.agi" = "90000"
+"pa.summary.total_tax" = "2763"
+"pa.summary.refund_or_owed" = "37"

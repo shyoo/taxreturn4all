@@ -1,0 +1,623 @@
+form = "ri1040"
+jurisdiction = "ri"
+year = 2025
+source = "ri-dot.ri1040.2025"
+pdf = "research/cache/ri-dot.ri1040.2025.pdf"
+sequence = "0"
+complete = false
+
+[[fields]]
+id = "id.taxpayer.ssn"
+field = "topmostSubform[0].Page1[0].PrimTaxpayerSSN[0]"
+kind = "ssn"
+page = 1
+rect = [36.0, 671.868, 144.0, 683.87]
+pii = true
+
+[[fields]]
+id = "id.spouse.ssn"
+field = "topmostSubform[0].Page1[0].SecTaxpayerSSN[0]"
+kind = "ssn"
+page = 1
+rect = [201.6, 671.868, 309.6, 683.87]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.first"
+field = "topmostSubform[0].Page1[0].PrimFirstName[0]"
+kind = "text"
+page = 1
+rect = [36.0, 647.546, 144.0, 659.548]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.middle"
+field = "topmostSubform[0].Page1[0].PrimMidInitial[0]"
+kind = "text"
+page = 1
+rect = [165.6, 647.546, 172.8, 659.548]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.last"
+field = "topmostSubform[0].Page1[0].PrimLastName[0]"
+kind = "text"
+page = 1
+rect = [187.2, 647.546, 295.2, 659.548]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.first"
+field = "topmostSubform[0].Page1[0].SecFirstName[0]"
+kind = "text"
+page = 1
+rect = [36.0, 624.413, 144.0, 636.415]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.middle"
+field = "topmostSubform[0].Page1[0].SecMidInitial[0]"
+kind = "text"
+page = 1
+rect = [165.6, 624.413, 172.8, 636.415]
+pii = true
+
+[[fields]]
+id = "id.spouse.name.last"
+field = "topmostSubform[0].Page1[0].SecLastName[0]"
+kind = "text"
+page = 1
+rect = [187.2, 624.413, 295.2, 636.415]
+pii = true
+
+[[fields]]
+id = "id.address.street"
+field = "topmostSubform[0].Page1[0].AddressLine1[0]"
+kind = "text"
+page = 1
+rect = [36.0, 600.213, 324.0, 612.215]
+pii = true
+
+[[fields]]
+id = "id.address.city"
+field = "topmostSubform[0].Page1[0].City[0]"
+kind = "text"
+page = 1
+rect = [35.816, 575.705, 187.016, 587.707]
+pii = true
+
+[[fields]]
+id = "id.address.state"
+field = "topmostSubform[0].Page1[0].State[0]"
+kind = "text"
+page = 1
+rect = [208.8, 575.705, 237.6, 587.707]
+pii = true
+
+[[fields]]
+id = "id.address.zip"
+field = "topmostSubform[0].Page1[0].ZipCode[0]"
+kind = "text"
+page = 1
+rect = [244.8, 575.705, 295.2, 587.707]
+pii = true
+
+[[fields]]
+id = "ri.ri1040.l0.filing.single"
+field = "topmostSubform[0].Page1[0].StateFilingStatus_S[0]"
+kind = "checkbox"
+page = 1
+rect = [135.656, 504.924, 145.656, 514.924]
+pii = false
+on_value = "X"
+
+[[fields]]
+id = "ri.ri1040.l0.filing.mfj"
+field = "topmostSubform[0].Page1[0].StateFilingStatus_J[0]"
+kind = "checkbox"
+page = 1
+rect = [251.57, 504.924, 261.57, 514.924]
+pii = false
+on_value = "X"
+
+[[fields]]
+id = "ri.ri1040.l0.filing.mfs"
+field = "topmostSubform[0].Page1[0].StateFilingStatus_M[0]"
+kind = "checkbox"
+page = 1
+rect = [351.862, 504.923, 361.862, 514.923]
+pii = false
+on_value = "X"
+
+[[fields]]
+id = "ri.ri1040.l0.filing.hoh"
+field = "topmostSubform[0].Page1[0].StateFilingStatus_H[0]"
+kind = "checkbox"
+page = 1
+rect = [445.578, 504.923, 455.578, 514.923]
+pii = false
+on_value = "X"
+
+[[fields]]
+id = "ri.ri1040.l0.filing.qss"
+field = "topmostSubform[0].Page1[0].StateFilingStatus_W[0]"
+kind = "checkbox"
+page = 1
+rect = [539.575, 504.923, 549.575, 514.923]
+pii = false
+on_value = "X"
+
+[[fields]]
+id = "ri.ri1040.l1"
+field = "topmostSubform[0].Page1[0].AGI[0]"
+kind = "money-dollars"
+page = 1
+rect = [453.6, 479.866, 532.8, 491.868]
+pii = false
+
+[[fields]]
+id = "ri.ri1040.l2"
+field = "topmostSubform[0].Page1[0].NetMods[0]"
+kind = "money-dollars"
+page = 1
+rect = [453.6, 456.33, 532.8, 468.332]
+pii = false
+
+[[fields]]
+id = "ri.ri1040.l3"
+field = "topmostSubform[0].Page1[0].ModifiedFedAGI[0]"
+kind = "money-dollars"
+page = 1
+rect = [453.6, 432.195, 532.8, 444.197]
+pii = false
+
+[[fields]]
+id = "ri.ri1040.l4"
+field = "topmostSubform[0].Page1[0].RIStandardDeduction[0]"
+kind = "money-dollars"
+page = 1
+rect = [453.6, 408.487, 532.8, 420.489]
+pii = false
+
+[[fields]]
+id = "ri.ri1040.l5"
+field = "topmostSubform[0].Page1[0].FedAGIAfterDed[0]"
+kind = "money-dollars"
+page = 1
+rect = [453.6, 384.517, 532.8, 396.519]
+pii = false
+
+[[fields]]
+id = "ri.ri1040.l6.count"
+field = "topmostSubform[0].Page1[0].NumFedExemptions[0]"
+kind = "text"
+page = 1
+rect = [357.919, 358.95, 376.039, 374.19]
+pii = false
+
+[[fields]]
+id = "ri.ri1040.l6"
+field = "topmostSubform[0].Page1[0].RIExemptionAmount[0]"
+kind = "money-dollars"
+page = 1
+rect = [453.6, 359.668, 532.8, 371.67]
+pii = false
+
+[[fields]]
+id = "ri.ri1040.l7"
+field = "topmostSubform[0].Page1[0].RITaxableIncome[0]"
+kind = "money-dollars"
+page = 1
+rect = [453.6, 335.908, 532.8, 347.91]
+pii = false
+
+[[fields]]
+id = "ri.ri1040.l8"
+field = "topmostSubform[0].Page1[0].RIIncomeTax[0]"
+kind = "money-dollars"
+page = 1
+rect = [453.6, 311.833, 532.8, 323.957]
+pii = false
+
+[[fields]]
+id = "ri.ri1040.l9a"
+field = "topmostSubform[0].Page1[0].RIFederalCredit[0]"
+kind = "money-dollars"
+page = 1
+rect = [331.2, 287.648, 410.4, 299.65]
+pii = false
+
+[[fields]]
+id = "ri.ri1040.l9b"
+field = "topmostSubform[0].Page1[0].RICreditPaidToOtherStates[0]"
+kind = "money-dollars"
+page = 1
+rect = [331.2, 264.393, 410.4, 276.395]
+pii = false
+
+[[fields]]
+id = "ri.ri1040.l9c"
+field = "topmostSubform[0].Page1[0].OtherRICredits[0]"
+kind = "money-dollars"
+page = 1
+rect = [331.2, 240.732, 410.4, 252.734]
+pii = false
+
+[[fields]]
+id = "ri.ri1040.l9d"
+field = "topmostSubform[0].Page1[0].TotalRICredits[0]"
+kind = "money-dollars"
+page = 1
+rect = [453.6, 216.071, 532.8, 228.073]
+pii = false
+
+[[fields]]
+id = "ri.ri1040.l10a"
+field = "topmostSubform[0].Page1[0].RIIncomeTaxAfterCredit[0]"
+kind = "money-dollars"
+page = 1
+rect = [453.6, 191.988, 532.8, 203.99]
+pii = false
+
+[[fields]]
+id = "ri.ri1040.l10b"
+field = "topmostSubform[0].Page1[0].RecaptureofPriorYear[0]"
+kind = "money-dollars"
+page = 1
+rect = [453.6, 168.834, 532.8, 180.836]
+pii = false
+
+[[fields]]
+id = "ri.ri1040.l11"
+field = "topmostSubform[0].Page1[0].RIContributions[0]"
+kind = "money-dollars"
+page = 1
+rect = [453.6, 144.224, 532.8, 156.226]
+pii = false
+
+[[fields]]
+id = "ri.ri1040.l12a"
+field = "topmostSubform[0].Page1[0].UseSalesTaxDue[0]"
+kind = "money-dollars"
+page = 1
+rect = [453.6, 120.58, 532.8, 132.582]
+pii = false
+
+[[fields]]
+id = "ri.ri1040.l12b"
+field = "topmostSubform[0].Page1[0].MandatePenalty[0]"
+kind = "money-dollars"
+page = 1
+rect = [453.6, 95.998, 532.8, 108.0]
+pii = false
+
+[[fields]]
+id = "ri.ri1040.l12b.full_year_coverage"
+field = "topmostSubform[0].Page1[0].IndMandate[0]"
+kind = "checkbox"
+page = 1
+rect = [403.424, 96.1, 413.424, 106.1]
+pii = false
+on_value = "X"
+
+[[fields]]
+id = "ri.ri1040.l13a"
+field = "topmostSubform[0].Page1[0].TotalRITax[0]"
+kind = "money-dollars"
+page = 1
+rect = [453.6, 70.775, 532.8, 82.777]
+pii = false
+
+[[fields]]
+id = "id.taxpayer.name.first.page2"
+field = "topmostSubform[0].Page2[0].PrimFirstName[0]"
+kind = "text"
+page = 2
+rect = [43.2, 671.896, 208.8, 683.898]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.last.page2"
+field = "topmostSubform[0].Page2[0].PrimLastName[0]"
+kind = "text"
+page = 2
+rect = [208.8, 671.896, 374.4, 683.898]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page2"
+field = "topmostSubform[0].Page2[0].PrimTaxpayerSSN[0]"
+kind = "ssn"
+page = 2
+rect = [439.2, 671.896, 547.2, 683.898]
+pii = true
+
+[[fields]]
+id = "ri.ri1040.l13b"
+field = "topmostSubform[0].Page2[0].TotalRITax[0]"
+kind = "money-dollars"
+page = 2
+rect = [453.6, 623.554, 532.8, 635.556]
+pii = false
+
+[[fields]]
+id = "ri.ri1040.l14a"
+field = "topmostSubform[0].Page2[0].RIWithholding[0]"
+kind = "money-dollars"
+page = 2
+rect = [331.2, 600.242, 410.4, 612.244]
+pii = false
+
+[[fields]]
+id = "ri.ri1040.l14b"
+field = "topmostSubform[0].Page2[0].EstimatedTaxPayments[0]"
+kind = "money-dollars"
+page = 2
+rect = [331.2, 576.014, 410.4, 588.016]
+pii = false
+
+[[fields]]
+id = "ri.ri1040.l14c"
+field = "topmostSubform[0].Page2[0].PropertyTaxReliefCredit[0]"
+kind = "money-dollars"
+page = 2
+rect = [331.2, 551.903, 410.4, 563.905]
+pii = false
+
+[[fields]]
+id = "ri.ri1040.l14d"
+field = "topmostSubform[0].Page2[0].RIEarnedIncomeCredit[0]"
+kind = "money-dollars"
+page = 2
+rect = [331.2, 528.154, 410.4, 540.156]
+pii = false
+
+[[fields]]
+id = "ri.ri1040.l14e"
+field = "topmostSubform[0].Page2[0].RIResidentialLeadPaintCredit[0]"
+kind = "money-dollars"
+page = 2
+rect = [331.2, 504.102, 410.4, 516.104]
+pii = false
+
+[[fields]]
+id = "ri.ri1040.l14f"
+field = "topmostSubform[0].Page2[0].OtherPayments[0]"
+kind = "money-dollars"
+page = 2
+rect = [331.2, 479.577, 410.4, 491.579]
+pii = false
+
+[[fields]]
+id = "ri.ri1040.l14g"
+field = "topmostSubform[0].Page2[0].TotalPaymentsAndCredits[0]"
+kind = "money-dollars"
+page = 2
+rect = [453.6, 456.59, 532.8, 468.592]
+pii = false
+
+[[fields]]
+id = "ri.ri1040.l14h"
+field = "topmostSubform[0].Page2[0].PreviouslyIssuedRefunds[0]"
+kind = "money-dollars"
+page = 2
+rect = [453.6, 432.195, 532.8, 444.197]
+pii = false
+
+[[fields]]
+id = "ri.ri1040.l14i"
+field = "topmostSubform[0].Page2[0].NetPayments[0]"
+kind = "money-dollars"
+page = 2
+rect = [453.6, 407.656, 532.8, 419.658]
+pii = false
+
+[[fields]]
+id = "ri.ri1040.l15a"
+field = "topmostSubform[0].Page2[0].AmountDue[0]"
+kind = "money-dollars"
+page = 2
+rect = [453.6, 383.72, 532.8, 395.722]
+pii = false
+
+[[fields]]
+id = "ri.ri1040.l15b"
+field = "topmostSubform[0].Page2[0].UnderestimatingInterestDue[0]"
+kind = "money-dollars"
+page = 2
+rect = [453.6, 359.957, 532.8, 371.959]
+pii = false
+
+[[fields]]
+id = "ri.ri1040.l15c"
+field = "topmostSubform[0].Page2[0].TotalAmountDue[0]"
+kind = "money-dollars"
+page = 2
+rect = [453.6, 336.356, 532.8, 348.358]
+pii = false
+
+[[fields]]
+id = "ri.ri1040.l16"
+field = "topmostSubform[0].Page2[0].AmountOverpaid[0]"
+kind = "money-dollars"
+page = 2
+rect = [453.6, 313.115, 532.8, 325.117]
+pii = false
+
+[[fields]]
+id = "ri.ri1040.l17"
+field = "topmostSubform[0].Page2[0].AmountToBeRefunded[0]"
+kind = "money-dollars"
+page = 2
+rect = [453.6, 288.856, 532.8, 300.858]
+pii = false
+
+[[fields]]
+id = "ri.ri1040.l18"
+field = "topmostSubform[0].Page2[0].AmountToBeApplied[0]"
+kind = "money-dollars"
+page = 2
+rect = [331.2, 264.109, 410.4, 276.111]
+pii = false
+
+[[fields]]
+id = "id.taxpayer.name.first.page3"
+field = "topmostSubform[0].Page3[0].PrimFirstName[0]"
+kind = "text"
+page = 3
+rect = [43.2, 684.425, 208.8, 696.427]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.last.page3"
+field = "topmostSubform[0].Page3[0].PrimLastName[0]"
+kind = "text"
+page = 3
+rect = [208.8, 684.425, 374.4, 696.427]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page3"
+field = "topmostSubform[0].Page3[0].PrimTaxpayerSSN[0]"
+kind = "ssn"
+page = 3
+rect = [439.2, 684.425, 547.2, 696.427]
+pii = true
+
+[[fields]]
+id = "ri.ri1040.schi.l19"
+field = "topmostSubform[0].Page3[0].RIIncomeTax[0]"
+kind = "money-dollars"
+page = 3
+rect = [453.6, 648.011, 532.8, 660.013]
+pii = false
+
+[[fields]]
+id = "ri.ri1040.schi.l20"
+field = "topmostSubform[0].Page3[0].CreditChildDep[0]"
+kind = "money-dollars"
+page = 3
+rect = [453.6, 623.826, 532.8, 635.828]
+pii = false
+
+[[fields]]
+id = "ri.ri1040.schi.l21"
+field = "topmostSubform[0].Page3[0].TentativeAllowFedCredits[0]"
+kind = "money-dollars"
+page = 3
+rect = [453.6, 599.261, 532.8, 611.263]
+pii = false
+
+[[fields]]
+id = "ri.ri1040.schi.l22"
+field = "topmostSubform[0].Page3[0].MaxCredit[0]"
+kind = "money-dollars"
+page = 3
+rect = [453.6, 576.076, 532.8, 588.078]
+pii = false
+
+[[fields]]
+id = "ri.ri1040.scheic.l39"
+field = "topmostSubform[0].Page3[0].FedEarnedIncCrdts[0]"
+kind = "money-dollars"
+page = 3
+rect = [453.6, 95.757, 532.8, 107.759]
+pii = false
+
+[[fields]]
+id = "ri.ri1040.scheic.l41"
+field = "topmostSubform[0].Page3[0].RIEIC[0]"
+kind = "money-dollars"
+page = 3
+rect = [331.2, 48.903, 410.4, 60.905]
+pii = false
+
+[[fields]]
+id = "id.taxpayer.name.first.page4"
+field = "topmostSubform[0].Page4[0].PrimFirstName[0]"
+kind = "text"
+page = 4
+rect = [43.2, 672.69, 208.8, 684.692]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.last.page4"
+field = "topmostSubform[0].Page4[0].PrimLastName[0]"
+kind = "text"
+page = 4
+rect = [208.8, 672.69, 403.2, 684.692]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page4"
+field = "topmostSubform[0].Page4[0].PrimTaxpayerSSN[0]"
+kind = "ssn"
+page = 4
+rect = [439.2, 672.69, 547.2, 684.692]
+pii = true
+
+[[fields]]
+id = "ri.ri1040.schw.l16"
+field = "topmostSubform[0].Page4[0].TotalRIIncWthld-1[0]"
+kind = "money-dollars"
+page = 4
+rect = [453.6, 204.423, 532.8, 216.425]
+pii = false
+
+[[fields]]
+id = "id.taxpayer.name.first.page5"
+field = "topmostSubform[0].Page5[0].PrimFirstName[0]"
+kind = "text"
+page = 5
+rect = [43.2, 671.797, 208.8, 683.799]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.name.last.page5"
+field = "topmostSubform[0].Page5[0].PrimLastName[0]"
+kind = "text"
+page = 5
+rect = [216.0, 671.797, 410.4, 683.799]
+pii = true
+
+[[fields]]
+id = "id.taxpayer.ssn.page5"
+field = "topmostSubform[0].Page5[0].PrimTaxpayerSSN[0]"
+kind = "ssn"
+page = 5
+rect = [453.6, 671.797, 561.6, 683.799]
+pii = true
+
+[[fields]]
+id = "ri.ri1040.sche.l1a"
+field = "topmostSubform[0].Page5[0].CheckBox_Yourself[0]"
+kind = "checkbox"
+page = 5
+rect = [150.585, 588.906, 160.585, 598.906]
+pii = false
+on_value = "1"
+
+[[fields]]
+id = "ri.ri1040.sche.l1b"
+field = "topmostSubform[0].Page5[0].CheckBox_Spouse[0]"
+kind = "checkbox"
+page = 5
+rect = [150.585, 565.512, 160.585, 575.512]
+pii = false
+on_value = "1"
+
+[[fields]]
+id = "ri.ri1040.sche.l3"
+field = "topmostSubform[0].Page5[0].SummaryLine3[0]"
+kind = "text"
+page = 5
+rect = [482.4, 180.476, 554.4, 192.478]
+pii = false
+
+[[fields]]
+id = "ri.ri1040.sche.l5"
+field = "topmostSubform[0].Page5[0].SummaryLine5[0]"
+kind = "text"
+page = 5
+rect = [482.4, 83.548, 554.4, 95.55]
+pii = false

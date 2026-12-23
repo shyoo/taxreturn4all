@@ -1,0 +1,171 @@
+# Arizona Department of Revenue forms, instructions, and statutes, tax year 2025
+
+[[source]]
+id = "azdor.b140.2025"
+title = "2025 Arizona Form 140 Resident Personal Income Tax Booklet"
+publisher = "AZ-DOR"
+url = "https://azdor.gov/sites/default/files/document/FORMS_INDIVIDUAL_2025_140Booklet.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "9a2ec97faf4358f199f7d6c5898732fd98bd217345aac52976919343c43b5ab1"
+notes = "Complete TY2025 Form 140 booklet including Form 140, Schedule A, instructions, and worksheets."
+
+[[source]]
+id = "azdor.f140.2025"
+title = "2025 Arizona Form 140 Resident Personal Income Tax Return (Fillable)"
+publisher = "AZ-DOR"
+url = "https://azdor.gov/sites/default/files/document/FORMS_INDIVIDUAL_2025_140_f.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "2acdda2a07ab46d7f6bd701618e63d1af8d45ac7921c38572a740940437edf84"
+notes = "Fillable PDF of TY2025 Arizona Form 140."
+
+[[source]]
+id = "azdor.i140.2025"
+title = "2025 Arizona Form 140 Resident Personal Income Tax Return Instructions"
+publisher = "AZ-DOR"
+url = "https://azdor.gov/sites/default/files/document/FORMS_INDIVIDUAL_2025_140i.pdf"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "fc5de97b82a807ea89296e4512985ff0a5b01bc9253682a3022c59d810fdfa04"
+notes = "Standalone TY2025 Form 140 instructions."
+
+[[source]]
+id = "azleg.ars43_1011.2025"
+title = "Arizona Revised Statutes § 43-1011: Taxes and tax rates"
+publisher = "AZ-Legislature"
+url = "https://www.azleg.gov/ars/43/01011.htm"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "1080b6d0380840f94edc0206c1c385713f8dd18aef73e00dcbf013bb8b7bdce9"
+notes = "Statutory 2.5% flat individual income tax rate."
+
+[[source]]
+id = "azleg.ars43_1041.2025"
+title = "Arizona Revised Statutes § 43-1041: Optional standard deduction"
+publisher = "AZ-Legislature"
+url = "https://www.azleg.gov/ars/43/01041.htm"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "665e11e46d981dc511b1925cd321778e81fa9df7c427c15b996619e3a2e4beab"
+notes = "Statutory Arizona optional standard deduction tie to IRC § 63(c)(2) and charitable adjustment."
+
+[[source]]
+id = "azleg.ars43_1022.2025"
+title = "Arizona Revised Statutes § 43-1022: Subtractions from Arizona gross income"
+publisher = "AZ-Legislature"
+url = "https://www.azleg.gov/ars/43/01022.htm"
+revision = "2025"
+retrieved = "2026-11-21"
+sha256 = "6fbe0b74964778e3820d43f04d114c021d85e9238070ed48512c79055ae41e0f"
+notes = "Statutory subtractions including U.S. government obligation interest and Social Security benefits."
+
+[[source]]
+id = "azdor.f140py.2025"
+title = "2025 Arizona Form 140PY Part-Year Resident Personal Income Tax Return (Fillable)"
+publisher = "AZ-DOR"
+url = "https://azdor.gov/sites/default/files/document/FORMS_INDIVIDUAL_2025_140PY_f.pdf"
+revision = "2025"
+retrieved = "2026-11-28"
+sha256 = "d007f9db0f23005380506e6a9ef6ed504cc5c770bb690ddefef476e3c687b09b"
+notes = "Official fillable TY2025 Arizona Form 140PY."
+
+[[source]]
+id = "azdor.i140py.2025"
+title = "2025 Arizona Form 140PY Part-Year Resident Personal Income Tax Instructions"
+publisher = "AZ-DOR"
+url = "https://azdor.gov/sites/default/files/document/FORMS_INDIVIDUAL_2025_140PYi.pdf"
+revision = "2025"
+retrieved = "2026-11-28"
+sha256 = "bee888b87444f8592ef0ed0b64c5b95c15f528a63cf04c13af055d95b7265890"
+notes = "Official TY2025 Arizona Form 140PY instructions including AZ income percentage and proration rules."
+
+[[source]]
+id = "azdor.f140nr.2025"
+title = "2025 Arizona Form 140NR Nonresident Personal Income Tax Return (Fillable)"
+publisher = "AZ-DOR"
+url = "https://azdor.gov/sites/default/files/document/FORMS_INDIVIDUAL_2025_140NR_f.pdf"
+revision = "2025"
+retrieved = "2026-11-28"
+sha256 = "968e6d01bdca5db7a6a5253df3bd9e8e699b415a8e28a85d44c13f5a259d0ea7"
+notes = "Official fillable TY2025 Arizona Form 140NR."
+
+[[source]]
+id = "azdor.i140nr.2025"
+title = "2025 Arizona Form 140NR Nonresident Personal Income Tax Instructions"
+publisher = "AZ-DOR"
+url = "https://azdor.gov/sites/default/files/document/FORMS_INDIVIDUAL_2025_140NRi.pdf"
+revision = "2025"
+retrieved = "2026-11-28"
+sha256 = "2efd8f9c591364e416dc757cde43a8002148c4f0603f88395d6a277770b5d1c3"
+notes = "Official TY2025 Arizona Form 140NR instructions including AZ percentage and nonresident credit rules."
+
+[[source]]
+id = "azdor.f309.2025"
+title = "2025 Arizona Form 309 Credit for Taxes Paid to Another State or Country (Fillable)"
+publisher = "AZ-DOR"
+url = "https://azdor.gov/sites/default/files/document/FORMS_CREDIT_2025_309_f.pdf"
+revision = "2025"
+retrieved = "2026-11-28"
+sha256 = "874ba67938184c4d5f22779b675f433dd9a8af4dfd25da72df4beb81fabea4c0"
+notes = "Official fillable TY2025 Arizona Form 309."
+
+[[source]]
+id = "azdor.i309.2025"
+title = "2025 Arizona Form 309 Credit for Taxes Paid to Another State or Country Instructions"
+publisher = "AZ-DOR"
+url = "https://azdor.gov/sites/default/files/document/FORMS_CREDIT_2025_309_i.pdf"
+revision = "2025"
+retrieved = "2026-11-28"
+sha256 = "3b428496fb45eafb0c6fa99b410c8157bbf6c143ef41072121ac70da9bcf318c"
+notes = "Official TY2025 Arizona Form 309 instructions (resident credit & CA/IN/OR/VA reverse-credit rules)."
+
+[[source]]
+id = "azleg.ars43_1071.2025"
+title = "Arizona Revised Statutes § 43-1071: Credit for income taxes paid to other states; definitions"
+publisher = "AZ-Legislature"
+url = "https://www.azleg.gov/ars/43/01071.htm"
+revision = "2025"
+retrieved = "2026-11-28"
+sha256 = "7066068899ea14d363fad98d1731c1f430abc433cc7e2dcbbb49e87a78df48f8"
+notes = "Statutory Arizona resident credit for income taxes paid to other states/countries."
+
+[[source]]
+id = "azleg.ars43_1091.2025"
+title = "Arizona Revised Statutes § 43-1091: Gross income of a nonresident"
+publisher = "AZ-Legislature"
+url = "https://www.azleg.gov/ars/43/01091.htm"
+revision = "2025"
+retrieved = "2026-11-28"
+sha256 = "a89280c9e25bac744ecce74cdcec8411cbcfa58aa7cb4011fec5833de20f2e32"
+notes = "Statutory Arizona gross income sourcing for nonresidents."
+
+[[source]]
+id = "azleg.ars43_1094.2025"
+title = "Arizona Revised Statutes § 43-1094: Adjusted gross income of a nonresident"
+publisher = "AZ-Legislature"
+url = "https://www.azleg.gov/ars/43/01094.htm"
+revision = "2025"
+retrieved = "2026-11-28"
+sha256 = "b4de96590c5ca676715931b84af9cc6c59697133076f6dc454dd9eeea72134e2"
+notes = "Statutory Arizona adjusted gross income for nonresidents."
+
+[[source]]
+id = "azleg.ars43_1095.2025"
+title = "Arizona Revised Statutes § 43-1095: Apportionment of deductions"
+publisher = "AZ-Legislature"
+url = "https://www.azleg.gov/ars/43/01095.htm"
+revision = "2025"
+retrieved = "2026-11-28"
+sha256 = "d4bf1d2ed3d4a2e719fa0b8157159335ce31fd9f80ce7d73bf42ad8cf8db99af"
+notes = "Statutory Arizona apportionment of deductions and exemptions for part-year/nonresidents."
+
+[[source]]
+id = "azleg.ars43_1096.2025"
+title = "Arizona Revised Statutes § 43-1096: Credit for income taxes paid by nonresident; definitions"
+publisher = "AZ-Legislature"
+url = "https://www.azleg.gov/ars/43/01096.htm"
+revision = "2025"
+retrieved = "2026-11-28"
+sha256 = "ecad2ba4efc06565dc5b0c3c5bc38c57f1680fc1158314a6eec1b640bc874b37"
+notes = "Statutory Arizona nonresident reverse credit."

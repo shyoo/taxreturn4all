@@ -1,0 +1,37 @@
+[meta]
+id = "federal-qss"
+tax_year = 2025
+jurisdictions = ["us"]
+provenance = "synthetic"
+source = "IRS i1040gi (2025), Tax Table pp.68-79 and cited form worksheets"
+notes = "Spouse died 2023; entitled to MFJ then; child lived in home all year; paid over half costs. 90,000-31,500=58,500. Joint table midpoint 58,525: 2,385+(58,525-23,850)*12%=6,546. Less CTC 2,200 = 4,346."
+
+[facts]
+"us.filing_status" = "qss"
+"us.taxpayer.marital_status_dec31" = "widowed"
+"us.taxpayer.dob" = "1980-06-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.taxpayer.paid_over_half_home_costs" = true
+"us.taxpayer.spouse_date_of_death" = "2023-05-01"
+"us.taxpayer.qualified_mfj_in_death_year" = true
+"us.person.0.relationship" = "son"
+"us.person.0.dob" = "2015-08-01"
+"us.person.0.citizenship" = "us_citizen"
+"us.person.0.ssn_valid_for_employment" = true
+"us.person.0.has_valid_tin" = true
+"us.person.0.months_lived_with_taxpayer" = 12
+"us.person.0.gross_income" = "0.00"
+"us.person.0.taxpayer_provided_over_half_support" = true
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "90000.00" }
+
+[expected]
+"us.f1040.l12e" = "31500"
+"us.f1040.l15" = "58500"
+"us.f1040.l16" = "6546"
+"us.f1040.l19" = "2200"
+"us.f1040.l24" = "4346"

@@ -1,0 +1,74 @@
+[meta]
+id = "mn-hoh-ss-ctc-wfc"
+tax_year = 2026
+jurisdictions = ["us", "mn"]
+provenance = "synthetic"
+source = "mn-dor.m1-inst.2026 pp.13-14; mn-dor.m1m.2026 pp.4-5; mn-dor.m1cwfc.2026 pp.1-3; research/specs/2026/mn/resident.md Example 4"
+notes = "Spec Example 4: HoH full-year MN resident with $38,000 W-2 ($800 MN w/h), $3,000 taxable interest, $20,000 SSA-1099 ($17,000 federally taxable), 1 child < 18, and 1 full-time student age 19. FAGI = $58,000 (<= $86,410 HoH threshold) -> M1M l14 subtracts all $17,000. Std ded = $23,000; dep exemptions = $10,600; taxable = $7,400 -> $399. M1CWFC: $388 + $1,020 + $1,800 = $3,208 - round(12% * ($58,000 - $32,680)) = $170; refund = $571."
+
+[facts]
+"us.filing_status" = "hoh"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1980-04-12"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.person.0.relationship" = "daughter"
+"us.person.0.dob" = "2014-08-10"
+"us.person.0.citizenship" = "us_citizen"
+"us.person.0.ssn_valid_for_employment" = true
+"us.person.0.has_valid_tin" = true
+"us.person.0.months_lived_with_taxpayer" = 12
+"us.person.0.gross_income" = "0.00"
+"us.person.0.taxpayer_provided_over_half_support" = true
+"us.person.1.relationship" = "son"
+"us.person.1.dob" = "2007-04-01"
+"us.person.1.citizenship" = "us_citizen"
+"us.person.1.is_full_time_student" = true
+"us.person.1.ssn_valid_for_employment" = true
+"us.person.1.has_valid_tin" = true
+"us.person.1.months_lived_with_taxpayer" = 12
+"us.person.1.gross_income" = "0.00"
+"us.person.1.taxpayer_provided_over_half_support" = true
+"mn.residency" = "full_year_resident"
+"mn.estimated_payments" = "0.00"
+"mn.other_state_credit_claimed" = false
+"mn.itemizes" = false
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "38000.00", "15" = "MN", "16" = "38000.00", "17" = "800.00" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "3000.00" }
+
+[[documents]]
+kind = "ssa-1099"
+owner = "taxpayer"
+boxes = { "5" = "20000.00" }
+
+[expected]
+"us.f1040.l6a" = "20000"
+"us.f1040.l6b" = "17000"
+"us.f1040.l11a" = "58000"
+"mn.m1.l1" = "58000"
+"mn.m1m.l14" = "17000"
+"mn.m1m.l43" = "17000"
+"mn.m1.l4" = "23000"
+"mn.m1.l5" = "10600"
+"mn.m1.l7" = "17000"
+"mn.m1.l9" = "7400"
+"mn.m1.l10" = "399"
+"mn.m1cwfc.l4" = "388"
+"mn.m1cwfc.l5" = "1020"
+"mn.m1cwfc.l8" = "1800"
+"mn.m1cwfc.l15" = "170"
+"mn.m1.l20" = "800"
+"mn.m1.l22" = "170"
+"mn.m1.l23" = "970"
+"mn.m1.l24" = "571"
+"mn.summary.agi" = "58000"
+"mn.summary.total_tax" = "399"
+"mn.summary.refund_or_owed" = "571"

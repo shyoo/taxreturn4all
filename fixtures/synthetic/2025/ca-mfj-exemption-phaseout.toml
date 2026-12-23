@@ -1,0 +1,37 @@
+[meta]
+id = "ca-mfj-exemption-phaseout"
+tax_year = 2025
+jurisdictions = ["us", "ca"]
+provenance = "synthetic"
+source = "FTB 540 Booklet (2025) pp.11-16,25-26,69-75; Schedule CA instructions; federal i1040gi (2025)"
+notes = "CA AGI 510,000 less standard 11,412 = taxable 498,588. One dependent exemption 475 plus two personal exemptions 306 = 781. Excess federal AGI 5,589 / 2,500 rounds up to 3; reduction 18 each for 3 exemptions = 54; credit 727. State withholding 50,000 covers tax. Schedule Y: 6,403.94 + (498,588 - 145,448) x 9.3 percent = 39,245.96 rounds 39,246; less exemption 727 = tax 38,519. Refund 50,000 - 38,519 = 11,481."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1980-06-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"ca.residency" = "full_year_resident"
+"ca.health_coverage.full_year" = true
+"ca.use_tax.method" = "none"
+"ca.ftb3514.opt_out" = true
+"us.spouse.dob" = "1982-05-20"
+"us.spouse.ssn_valid_for_employment" = true
+"ca.dependents.count" = 1
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "510000.00", "15" = "CA", "16" = "510000.00", "17" = "50000.00" }
+
+[expected]
+"us.f1040.l11a" = "510000"
+"ca.f540.l17" = "510000"
+"ca.f540.l18" = "11412"
+"ca.f540.l19" = "498588"
+"ca.f540.l32" = "727"
+"ca.f540.l71" = "50000"
+"ca.f540.l31" = "39246"
+"ca.f540.l64" = "38519"
+"ca.f540.l115" = "11481"

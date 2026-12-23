@@ -1,0 +1,38 @@
+[meta]
+id = "nh-mfj-retiree-investments"
+tax_year = 2026
+jurisdictions = ["us", "nh"]
+provenance = "synthetic"
+source = "nh-leg.rsa77.2026; nh-dra.interest-dividends.2026"
+notes = "MFJ full-year New Hampshire retirees (age 66) with $48,000 pension, $15,000 interest, and $25,000 dividends. TY2026 NH tax is $0 following repeal of RSA 77 Interest & Dividends Tax."
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1960-02-18"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.dob" = "1960-11-25"
+"us.spouse.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"nh.residency" = "full_year_resident"
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "48000.00", "2a" = "48000.00", "7" = "7" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "15000.00" }
+
+[[documents]]
+kind = "1099-div"
+owner = "taxpayer"
+boxes = { "1a" = "25000.00", "1b" = "20000.00" }
+
+[expected]
+"us.f1040.l11a" = "88000"
+"nh.summary.agi" = "88000"
+"nh.summary.total_tax" = "0"
+"nh.summary.refund_or_owed" = "0"

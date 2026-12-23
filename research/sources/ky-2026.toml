@@ -1,0 +1,56 @@
+# Kentucky individual income tax sources, tax year 2026.
+
+[[source]]
+id = "ky-dor.std-deduction.2026"
+title = "Kentucky DOR Announces 2026 Standard Deduction"
+publisher = "KY-DOR"
+url = "https://revenue.ky.gov/News/Pages/Kentucky-DOR-Announces-2026-Standard-Deduction.aspx"
+format = "html"
+revision = "2025-09-04"
+retrieved = "2026-11-26"
+sha256 = "bfd7b83aeed90b10c28b4cf976e806069bde460609c1f824be2396e96e697c00"
+notes = "Official KY DOR announcement setting the TY2026 individual income tax standard deduction at $3,360 (up $90 from $3,270 in TY2025) pursuant to KRS 141.081."
+
+[[source]]
+id = "ky-leg.krs141-020.2026"
+title = "Kentucky Revised Statutes § 141.020 — Levy of income tax on individuals; rate of tax; credits"
+publisher = "KY-Legislature"
+url = "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=56339"
+format = "pdf"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "ba8f7b25f40ff55012f8e1713d4b4b58fcee9ac5a14b116e7b77c9c6a27b6777"
+notes = "Enacted KRS 141.020(2)(f) reducing the individual income tax flat rate to 3.5% for taxable years beginning on or after January 1, 2026; KRS 141.020(3) $40 65+/$40 blind/$20 KY National Guard credits."
+
+[[source]]
+id = "ky-leg.hb757.2026"
+title = "2026 Kentucky Acts Chapter 161 (HB 757) — IRC Conformity Update and Adjustments to Adjusted Gross Income"
+publisher = "KY-Legislature"
+url = "https://apps.legislature.ky.gov/law/acts/26RS/documents/0161.pdf"
+format = "pdf"
+revision = "2026RS ch. 161"
+retrieved = "2026-11-26"
+sha256 = "3f7b1a961788b76c794719a06f642534a0f348b53756c114205bb9cff69bc8ea"
+notes = "2026 Regular Session HB 757 amending KRS 141.010(21) (IRC reference date Dec. 31, 2025 for tax years beginning on or after Jan. 1, 2026) and KRS 141.019 (retains $31,110 pension exclusion, SS/US bond exclusions, non-KY muni addition; decouples from OBBBA tips/overtime/car-loan deductions and itemized principal-residence mortgage interest limit changes)."
+
+[[source]]
+id = "ky-leg.krs141-066.2026"
+title = "Kentucky Revised Statutes § 141.066 — Low-income family size tax credit"
+publisher = "KY-Legislature"
+url = "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=49188"
+format = "pdf"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "464e352f471bc9af1ee9f52a5165ac102768b429e1601f56c4a0063be1da09d9"
+notes = "Enacted KRS 141.066 statutory Family Size Tax Credit formula and percentage brackets (100% through 133% of federal poverty level)."
+
+[[source]]
+id = "ky-leg.krs141-081.2026"
+title = "Kentucky Revised Statutes § 141.081 — Standard deduction for individuals"
+publisher = "KY-Legislature"
+url = "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=29067"
+format = "pdf"
+revision = "2026"
+retrieved = "2026-11-26"
+sha256 = "15191d4bb195e64d4d318dc09da270f4cb09cbcaeea997a1a72afd8d2db67084"
+notes = "Enacted KRS 141.081 governing annual CPI-U indexing of the Kentucky standard deduction."
