@@ -1,8 +1,7 @@
 name: CI
 
 # Continuous integration across Rust, Tauri, SvelteKit, and Playwright E2E.
-# macOS desktop checks run on workflow_dispatch and tag refs to control runner cost
-# while push and pull-request runs cover Linux and Windows.
+# `desktop` checks and builds both Windows and macOS installers on every push and PR.
 
 on:
   push:
@@ -118,12 +117,11 @@ jobs:
 
   desktop:
     name: desktop · ${{ matrix.os }}
-    needs: check
-    timeout-minutes: 35
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
-        os: ${{ (github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/')) && fromJSON('["windows-latest", "macos-latest"]') || fromJSON('["windows-latest"]') }}
+        os: [windows-latest, macos-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -150,3 +148,57 @@ jobs:
       - run: npm --prefix app run build
       - run: cargo clippy --manifest-path app/src-tauri/Cargo.toml --all-targets -- -D warnings
       - run: cargo test --manifest-path app/src-tauri/Cargo.toml
+
+      - name: Build Windows desktop installers
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $tauriVersion = (& node scripts/version.mjs --base).Trim()
+          if ([string]::IsNullOrWhiteSpace($tauriVersion)) {
+            throw 'scripts/version.mjs --base returned an empty version.'
+          }
+          Write-Host "Building Windows desktop installers for version $tauriVersion"
+
+          $tmpCfg = Join-Path $env:RUNNER_TEMP 't4a-tauri-ci-win.json'
+          Set-Content -LiteralPath $tmpCfg -Value (@{
+            version = $tauriVersion
+            build = @{ beforeBuildCommand = '' }
+          } | ConvertTo-Json -Compress) -NoNewline
+
+          Push-Location app
+          try {
+            npm exec -- tauri build --config $tmpCfg
+            if ($LASTEXITCODE -ne 0) {
+              throw "tauri build failed with exit code $LASTEXITCODE"
+            }
+          } finally {
+            Pop-Location
+            Remove-Item -LiteralPath $tmpCfg -Force -ErrorAction SilentlyContinue
+          }
+
+          $bundleDir = 'app\src-tauri\target\release\bundle'
+          New-Item -ItemType Directory -Force -Path 'dist-out' | Out-Null
+          foreach ($ext in @('*.msi', '*.exe')) {
+            Get-ChildItem -Path $bundleDir -Recurse -File -Filter $ext | ForEach-Object {
+              $safeName = $_.Name -replace ' ', '-'
+              Copy-Item -LiteralPath $_.FullName -Destination (Join-Path 'dist-out' $safeName) -Force
+            }
+          }
+          Get-ChildItem -Path 'dist-out' -File | Format-Table Name, Length -AutoSize
+
+      - name: Build macOS desktop DMG
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x scripts/build-macos.sh
+          ./scripts/build-macos.sh --skip-frontend-build --out-dir dist-out
+          ls -la dist-out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop-${{ matrix.os }}
+          path: dist-out/*
+          if-no-files-found: error
+          retention-days: 7

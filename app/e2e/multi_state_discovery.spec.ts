@@ -84,7 +84,7 @@ test('jurisdiction search, multi-state CA + NY selection, live refund meter, dyn
 		})
 		.toBe(true);
 
-	const fedBadge = page.getByRole('button', { name: /^US (Refund|Owed): \$[1-9].*\(Federal 1040\)$/ });
+	const fedBadge = page.getByRole('button', { name: /^Federal (Refund|Owed): \$[1-9].*\(Form 1040\)$/ });
 	const caBadge = page.getByRole('button', { name: /^CA .*\(California 540\)$/ });
 	const nyBadge = page.getByRole('button', { name: /^NY (Refund|Owed): \$[1-9].*\(New York IT-201\)$/ });
 	await expect(fedBadge).toBeVisible();
@@ -125,7 +125,7 @@ test('federal-only return omits state interview tabs, meter badges, and state fo
 	await expect(sidebar.getByRole('button', { name: 'California', exact: true })).toHaveCount(0);
 	await expect(sidebar.getByRole('button', { name: 'New York', exact: true })).toHaveCount(0);
 
-	await expect(page.getByRole('button', { name: /^US .*\(Federal 1040\)$/ })).toBeVisible();
+	await expect(page.getByRole('button', { name: /^Federal .*\(Form 1040\)$/ })).toBeVisible();
 	await expect(page.getByRole('button', { name: /^CA .*\(California 540\)$/ })).toHaveCount(0);
 	await expect(page.getByRole('button', { name: /^NY .*\(New York IT-201\)$/ })).toHaveCount(0);
 

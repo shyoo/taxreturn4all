@@ -124,7 +124,7 @@ test('encrypted prior-year .t4a import applies capital loss carryover to RefundM
 	await wages.focus();
 	await wages.fill('50000');
 	await wages.blur();
-	await expect(page.getByRole('button', { name: /US Owed: .*\(Federal 1040\)/ })).toBeVisible();
+	await expect(page.getByRole('button', { name: /Federal Owed: .*\(Form 1040\)/ })).toBeVisible();
 	const beforeTotalTax = Number(
 		(await driver.call<Summary>('get_summary')).jurisdictions.find((j) => j.id === 'us')
 			?.total_tax ?? '0'
@@ -165,7 +165,7 @@ test('encrypted prior-year .t4a import applies capital loss carryover to RefundM
 	expect(afterTotalTax).toBeLessThan(beforeTotalTax);
 	await expect(
 		page.getByRole('button', {
-			name: new RegExp(`US Owed: \\$${afterTotalTax.toLocaleString('en-US', { minimumFractionDigits: 2 })} \\(Federal 1040\\)`)
+			name: new RegExp(`Federal Owed: \\$${afterTotalTax.toLocaleString('en-US', { minimumFractionDigits: 2 })} \\(Form 1040\\)`)
 		})
 	).toBeVisible();
 

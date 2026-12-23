@@ -32,8 +32,7 @@ Switch `--private` to `--public` when you are ready to make the repository publi
 > - On a **private** repository, GitHub disables build provenance attestations; `release.yml`
 >   detects repository visibility automatically, skips attestation cleanly, and notes in the
 >   release description that `SHA256SUMS.txt` is the verification provided.
-> - macOS CI checks in `ci.yml` run only on `workflow_dispatch` and tag refs to control runner
->   cost on private repositories.
+> - `ci.yml` runs desktop checks and builds both Windows and macOS bundles on every push and PR.
 
 ---
 
@@ -135,7 +134,7 @@ cutting a tag:
 gh workflow run release.yml -f platforms=windows -f draft=true
 ```
 
-Available `platforms` values: `windows` (default), `macos`, `windows+macos`, `all`. Manual runs
+Available `platforms` values: `windows+macos` (default), `windows`, `macos`, `all`. Manual runs
 default to `draft=true` and `prerelease=true` so they never overwrite `/releases/latest`.
 
 ---

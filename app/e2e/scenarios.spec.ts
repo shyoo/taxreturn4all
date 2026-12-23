@@ -25,7 +25,7 @@ test('W-2 entry reaches reviewed 1040 amounts, meter, explanations and actual PD
 	await wages.fill('80000');
 	await wages.blur();
 	await expect.poll(async () => (await driver.call<Summary>('get_summary')).jurisdictions.find(j => j.id === 'us')?.total_tax).toBe('9055.00');
-	await expect(page.getByRole('button', { name: /US Owed: \$9,055\.00 \(Federal 1040\)/ })).toBeVisible();
+	await expect(page.getByRole('button', { name: /Federal Owed: \$9,055\.00 \(Form 1040\)/ })).toBeVisible();
 	await page.getByRole('navigation', { name: 'Main Navigation' }).getByRole('button', { name: 'Forms View', exact: true }).click();
 	for (const [id, amount] of Object.entries({
 		'us.f1040.l11a': '$80,000.00', 'us.f1040.l12e': '$15,750.00',
@@ -424,7 +424,7 @@ test('Direct File EIC pilot: AGI above earned income via UI, refusals, forms and
 	await choose(page, 'us.eic.prior_disallowance', 'No current restriction');
 	expect(blocking(await driver.call<Diagnostic[]>('get_diagnostics'))).toEqual([]);
 
-	await expect(page.getByRole('button', { name: 'US Refund: $1,465.00 (Federal 1040)' })).toBeVisible();
+	await expect(page.getByRole('button', { name: 'Federal Refund: $1,465.00 (Form 1040)' })).toBeVisible();
 	await page.getByRole('navigation', { name: 'Main Navigation' }).getByRole('button', { name: 'Forms View', exact: true }).click();
 	const showInternalBtn = page.getByRole('button', { name: /Show internal worksheets/i });
 	if (await showInternalBtn.isVisible().catch(() => false)) {

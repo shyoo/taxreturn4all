@@ -102,7 +102,7 @@ test('P07 household: UI entry, encrypted fresh-process reopen and mapped officia
 	await interest.focus();
 	await interest.fill('85');
 	await interest.blur();
-	await expect(page.getByRole('button', { name: 'US Refund: $8,894.00 (Federal 1040)', exact: true })).toBeVisible();
+	await expect(page.getByRole('button', { name: 'Federal Refund: $8,894.00 (Form 1040)', exact: true })).toBeVisible();
 	await expect(page.getByRole('button', { name: 'CA Refund: $469.00 (California 540)', exact: true })).toBeVisible();
 	expect((await driver.call<Diagnostic[]>('get_diagnostics')).filter(d => ['error', 'unsupported'].includes(d.severity))).toEqual([]);
 	await page.getByRole('button', { name: 'Save return', exact: true }).click();

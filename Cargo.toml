@@ -26,6 +26,8 @@ unsafe_code = "forbid"
 
 [workspace.lints.clippy]
 float_arithmetic = "deny"
+# Immutable TY2025 crates (e.g. t4a-ny-2025) are not edited for newer stylistic clippy lints (Rust 1.100+).
+needless_bool = "allow"
 
 # Keep full file:line panic backtraces while cutting Windows MSVC .pdb symbol bloat
 # (~75-80% smaller) across pooled Warmstart worktrees.

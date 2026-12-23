@@ -127,10 +127,7 @@ pub fn is_qualifying_relative(c: &EvalContext, idx: usize) -> bool {
         return false;
     }
     let support_id = format!("{prefix}.taxpayer_provided_over_half_support");
-    if !c.get_bool(&support_id) {
-        return false;
-    }
-    true
+    c.get_bool(&support_id)
 }
 
 fn is_valid_tin(c: &EvalContext, prefix: &str) -> bool {

@@ -14,7 +14,7 @@ on:
       platforms:
         description: 'Platforms to build (cost control while iterating)'
         type: choice
-        default: 'windows'
+        default: 'windows+macos'
         options:
           - windows
           - macos

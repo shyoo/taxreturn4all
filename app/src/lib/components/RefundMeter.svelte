@@ -54,11 +54,12 @@
 		id: string,
 		display: { label: string; formatted: string; status: string }
 	): string {
+		const code = id === 'us' ? 'Federal' : id.toUpperCase();
 		const prefix =
 			display.status === 'empty'
-				? `${id.toUpperCase()} ${display.formatted}`
-				: `${id.toUpperCase()} ${display.label}: ${display.formatted}`;
-		if (id === 'us') return `${prefix} (Federal 1040)`;
+				? `${code} ${display.formatted}`
+				: `${code} ${display.label}: ${display.formatted}`;
+		if (id === 'us') return `${prefix} (Form 1040)`;
 		if (id === 'ca') return `${prefix} (California 540)`;
 		if (id === 'ny') return `${prefix} (New York IT-201)`;
 		return item?.label ? `${prefix} (${item.label})` : prefix;
@@ -92,7 +93,7 @@
 		aria-label={getBadgeAriaLabel(usItem, 'us', usDisplay)}
 		onclick={() => (showDetails = !showDetails)}
 	>
-		<span class="badge-flag">US</span>
+		<span class="badge-flag">Federal</span>
 		{#if usDisplay.label}
 			<span class="badge-label">{usDisplay.label}:</span>
 		{/if}
@@ -227,10 +228,9 @@
 
 	.badge-flag {
 		font-weight: 700;
-		text-transform: uppercase;
 		font-size: var(--text-2xs);
-		letter-spacing: 0.05em;
-		padding: 1px 4px;
+		letter-spacing: 0.02em;
+		padding: 1px 6px;
 		background: rgba(0, 0, 0, 0.06);
 		border-radius: var(--radius-sm);
 	}

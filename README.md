@@ -1,7 +1,7 @@
 <div align="center">
   <img src="app/src-tauri/icons/128x128@2x.png" alt="Tax Return 4 All" width="96" height="96" />
   <h1>Tax Return 4 All</h1>
-  <p><strong>Free, local-first US tax preparation — transparent to the penny, never leaving your machine.</strong></p>
+  <p><strong>Free, open-source federal + state tax return software — verify every penny, keep everything on your machine.</strong></p>
 
 [![Latest release](https://img.shields.io/github/v/release/shyoo/taxreturn4all?style=flat&logo=github)](https://github.com/shyoo/taxreturn4all/releases/latest)
 [![CI](https://github.com/shyoo/taxreturn4all/actions/workflows/ci.yml/badge.svg)](https://github.com/shyoo/taxreturn4all/actions/workflows/ci.yml)
@@ -10,9 +10,10 @@
   <p><a href="#what-it-does">Features</a> · <a href="#download">Download</a> · <a href="#build-from-source">Build from source</a> · <a href="#documentation">Documentation</a></p>
 </div>
 
-Prepare your Federal Form 1040 (and 1040-X amended returns) alongside all 50 states, DC, and Puerto Rico on your own computer. Every calculation comes directly from official IRS and state instructions, every line shows its exact math, and your finished return exports as official fillable PDFs ready to print and mail. No cloud accounts, no upsells, and zero telemetry.
+**Do your own taxes without paying a cent or sending your financial life to the cloud.** Tax Return 4 All calculates Federal Form 1040 (plus 1040-X amendments) and all 50 states, DC, and Puerto Rico right on your computer — showing the exact math and official IRS or state citation on every line, then exporting print-ready official PDFs. No accounts, no paywalls, no upsells, and zero telemetry.
 
-> **Beta software — use at your own risk, no warranty.** Tax Return 4 All is currently in beta. Its calculations have been verified against the author's scenarios and automated test suites, but it is not guaranteed to handle every tax corner case yet. Use it primarily for independent verification and please report issues so accuracy keeps improving over time. This software is provided **"AS IS" WITH NO WARRANTY OF ANY KIND** — **USE AT YOUR OWN RISK**. It is not tax or legal advice; review every line of your return before filing.
+> [!WARNING]
+> **Beta software — use at your own risk, no warranty.** Tax Return 4 All is in beta. We test its calculations against automated suites and real-world scenarios, but it does not cover every tax corner case yet. Use it for independent verification and report issues so accuracy keeps improving. This software is provided **"AS IS" WITH NO WARRANTY OF ANY KIND** — **USE AT YOUR OWN RISK**. It is not tax or legal advice; review every line of your return before filing.
 
 ![Guided interview and live return ledger](docs/images/interview.png)
 
@@ -20,7 +21,7 @@ Prepare your Federal Form 1040 (and 1040-X amended returns) alongside all 50 sta
 
 ## Why Tax Return 4 All
 
-Most consumer tax tools lock your return in the cloud, hide how your numbers were computed, and nudge you toward paid tiers for basic forms like stock sales or rental income. Tax Return 4 All keeps everything offline on your computer, gives you every supported form for free, and refuses situations it does not support instead of guessing.
+Most consumer tax tools lock your return in the cloud, hide how they compute your numbers, and nudge you toward paid tiers for basic forms like stock sales or rental income. Tax Return 4 All keeps everything offline on your computer, gives you every supported form for free, and refuses situations it does not support instead of guessing.
 
 ## What it does
 
@@ -49,14 +50,14 @@ Export filled, flattened official IRS and state PDFs arranged in mailing order w
 ## Tax year coverage
 
 - **2025 (beta complete):** Federal Form 1040 family, Form 1040-X amended returns, and all 52 sub-federal jurisdictions (50 states, DC, and Puerto Rico) with official PDF export.
-- **2026 (early preview):** Live Federal and multi-state calculations for planning while final 2026 agency forms and instructions are pending. PDF export unlocks once final official forms are published.
+- **2026 (early preview):** Live Federal and multi-state calculations for planning while final 2026 agency forms and instructions are pending. PDF export unlocks once agencies publish final official forms.
 
 ## Download
 
-Installers are published on the [Releases page](https://github.com/shyoo/taxreturn4all/releases) alongside `SHA256SUMS.txt`.
+Download installers from the [Releases page](https://github.com/shyoo/taxreturn4all/releases) alongside `SHA256SUMS.txt`.
 
 - **Windows:** `.msi` or `-setup.exe` installer (x64). Builds are currently unsigned, so SmartScreen may show a warning on first run — choose *More info* -> *Run anyway*, and verify against `SHA256SUMS.txt`.
-- **macOS:** `.dmg` installers for Apple Silicon and Intel Macs (macOS 11+). Early unsigned builds can be verified against `SHA256SUMS.txt`.
+- **macOS:** `.dmg` installers for Apple Silicon and Intel Macs (macOS 11+). Verify early unsigned builds against `SHA256SUMS.txt`.
 
 Default save and data folders use `Tax Return 4 All` in your OS Documents and application data directories.
 
