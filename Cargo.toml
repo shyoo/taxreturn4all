@@ -26,8 +26,10 @@ unsafe_code = "forbid"
 
 [workspace.lints.clippy]
 float_arithmetic = "deny"
-# Immutable TY2025 crates (e.g. t4a-ny-2025) are not edited for newer stylistic clippy lints (Rust 1.100+).
+# Immutable TY2025 crates (e.g. t4a-ny-2025, t4a-ca-2025) are not edited for newer stylistic
+# clippy lints (Rust 1.100+ / 1.101+), and EvalContext fallbacks intentionally stay lazy.
 needless_bool = "allow"
+unnecessary_lazy_evaluations = "allow"
 
 # Keep full file:line panic backtraces while cutting Windows MSVC .pdb symbol bloat
 # (~75-80% smaller) for local and CI builds.
