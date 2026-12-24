@@ -40,121 +40,145 @@
         {
           "taxable_dollars": 0,
           "exact_cents": 0,
+          "slice_rounded_cents": 0,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 1,
           "exact_cents": 10,
+          "slice_rounded_cents": 10,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 500,
           "exact_cents": 5000,
+          "slice_rounded_cents": 5000,
           "rounded_dollars": 50
         },
         {
           "taxable_dollars": 11925,
           "exact_cents": 119250,
+          "slice_rounded_cents": 119250,
           "rounded_dollars": 1193
         },
         {
           "taxable_dollars": 11926,
           "exact_cents": 119262,
+          "slice_rounded_cents": 119262,
           "rounded_dollars": 1193
         },
         {
           "taxable_dollars": 12425,
           "exact_cents": 125250,
+          "slice_rounded_cents": 125250,
           "rounded_dollars": 1253
         },
         {
           "taxable_dollars": 48475,
           "exact_cents": 557850,
+          "slice_rounded_cents": 557850,
           "rounded_dollars": 5579
         },
         {
           "taxable_dollars": 48476,
           "exact_cents": 557872,
+          "slice_rounded_cents": 557872,
           "rounded_dollars": 5579
         },
         {
           "taxable_dollars": 48975,
           "exact_cents": 568850,
+          "slice_rounded_cents": 568850,
           "rounded_dollars": 5689
         },
         {
           "taxable_dollars": 50000,
           "exact_cents": 591400,
+          "slice_rounded_cents": 591400,
           "rounded_dollars": 5914
         },
         {
           "taxable_dollars": 103350,
           "exact_cents": 1765100,
+          "slice_rounded_cents": 1765100,
           "rounded_dollars": 17651
         },
         {
           "taxable_dollars": 103351,
           "exact_cents": 1765124,
+          "slice_rounded_cents": 1765124,
           "rounded_dollars": 17651
         },
         {
           "taxable_dollars": 103850,
           "exact_cents": 1777100,
+          "slice_rounded_cents": 1777100,
           "rounded_dollars": 17771
         },
         {
           "taxable_dollars": 197300,
           "exact_cents": 4019900,
+          "slice_rounded_cents": 4019900,
           "rounded_dollars": 40199
         },
         {
           "taxable_dollars": 197301,
           "exact_cents": 4019932,
+          "slice_rounded_cents": 4019932,
           "rounded_dollars": 40199
         },
         {
           "taxable_dollars": 197800,
           "exact_cents": 4035900,
+          "slice_rounded_cents": 4035900,
           "rounded_dollars": 40359
         },
         {
           "taxable_dollars": 250000,
           "exact_cents": 5706300,
+          "slice_rounded_cents": 5706300,
           "rounded_dollars": 57063
         },
         {
           "taxable_dollars": 250525,
           "exact_cents": 5723100,
+          "slice_rounded_cents": 5723100,
           "rounded_dollars": 57231
         },
         {
           "taxable_dollars": 250526,
           "exact_cents": 5723135,
+          "slice_rounded_cents": 5723135,
           "rounded_dollars": 57231
         },
         {
           "taxable_dollars": 251025,
           "exact_cents": 5740600,
+          "slice_rounded_cents": 5740600,
           "rounded_dollars": 57406
         },
         {
           "taxable_dollars": 626350,
           "exact_cents": 18876975,
+          "slice_rounded_cents": 18876975,
           "rounded_dollars": 188770
         },
         {
           "taxable_dollars": 626351,
           "exact_cents": 18877012,
+          "slice_rounded_cents": 18877012,
           "rounded_dollars": 188770
         },
         {
           "taxable_dollars": 626850,
           "exact_cents": 18895475,
+          "slice_rounded_cents": 18895475,
           "rounded_dollars": 188955
         },
         {
           "taxable_dollars": 1000000,
           "exact_cents": 32702025,
+          "slice_rounded_cents": 32702025,
           "rounded_dollars": 327020
         }
       ]
@@ -199,121 +223,145 @@
         {
           "taxable_dollars": 0,
           "exact_cents": 0,
+          "slice_rounded_cents": 0,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 1,
           "exact_cents": 10,
+          "slice_rounded_cents": 10,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 500,
           "exact_cents": 5000,
+          "slice_rounded_cents": 5000,
           "rounded_dollars": 50
         },
         {
           "taxable_dollars": 23850,
           "exact_cents": 238500,
+          "slice_rounded_cents": 238500,
           "rounded_dollars": 2385
         },
         {
           "taxable_dollars": 23851,
           "exact_cents": 238512,
+          "slice_rounded_cents": 238512,
           "rounded_dollars": 2385
         },
         {
           "taxable_dollars": 24350,
           "exact_cents": 244500,
+          "slice_rounded_cents": 244500,
           "rounded_dollars": 2445
         },
         {
           "taxable_dollars": 50000,
           "exact_cents": 552300,
+          "slice_rounded_cents": 552300,
           "rounded_dollars": 5523
         },
         {
           "taxable_dollars": 96950,
           "exact_cents": 1115700,
+          "slice_rounded_cents": 1115700,
           "rounded_dollars": 11157
         },
         {
           "taxable_dollars": 96951,
           "exact_cents": 1115722,
+          "slice_rounded_cents": 1115722,
           "rounded_dollars": 11157
         },
         {
           "taxable_dollars": 97450,
           "exact_cents": 1126700,
+          "slice_rounded_cents": 1126700,
           "rounded_dollars": 11267
         },
         {
           "taxable_dollars": 206700,
           "exact_cents": 3530200,
+          "slice_rounded_cents": 3530200,
           "rounded_dollars": 35302
         },
         {
           "taxable_dollars": 206701,
           "exact_cents": 3530224,
+          "slice_rounded_cents": 3530224,
           "rounded_dollars": 35302
         },
         {
           "taxable_dollars": 207200,
           "exact_cents": 3542200,
+          "slice_rounded_cents": 3542200,
           "rounded_dollars": 35422
         },
         {
           "taxable_dollars": 250000,
           "exact_cents": 4569400,
+          "slice_rounded_cents": 4569400,
           "rounded_dollars": 45694
         },
         {
           "taxable_dollars": 394600,
           "exact_cents": 8039800,
+          "slice_rounded_cents": 8039800,
           "rounded_dollars": 80398
         },
         {
           "taxable_dollars": 394601,
           "exact_cents": 8039832,
+          "slice_rounded_cents": 8039832,
           "rounded_dollars": 80398
         },
         {
           "taxable_dollars": 395100,
           "exact_cents": 8055800,
+          "slice_rounded_cents": 8055800,
           "rounded_dollars": 80558
         },
         {
           "taxable_dollars": 501050,
           "exact_cents": 11446200,
+          "slice_rounded_cents": 11446200,
           "rounded_dollars": 114462
         },
         {
           "taxable_dollars": 501051,
           "exact_cents": 11446235,
+          "slice_rounded_cents": 11446235,
           "rounded_dollars": 114462
         },
         {
           "taxable_dollars": 501550,
           "exact_cents": 11463700,
+          "slice_rounded_cents": 11463700,
           "rounded_dollars": 114637
         },
         {
           "taxable_dollars": 751600,
           "exact_cents": 20215450,
+          "slice_rounded_cents": 20215450,
           "rounded_dollars": 202155
         },
         {
           "taxable_dollars": 751601,
           "exact_cents": 20215487,
+          "slice_rounded_cents": 20215487,
           "rounded_dollars": 202155
         },
         {
           "taxable_dollars": 752100,
           "exact_cents": 20233950,
+          "slice_rounded_cents": 20233950,
           "rounded_dollars": 202340
         },
         {
           "taxable_dollars": 1000000,
           "exact_cents": 29406250,
+          "slice_rounded_cents": 29406250,
           "rounded_dollars": 294063
         }
       ]
@@ -358,121 +406,145 @@
         {
           "taxable_dollars": 0,
           "exact_cents": 0,
+          "slice_rounded_cents": 0,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 1,
           "exact_cents": 10,
+          "slice_rounded_cents": 10,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 500,
           "exact_cents": 5000,
+          "slice_rounded_cents": 5000,
           "rounded_dollars": 50
         },
         {
           "taxable_dollars": 11925,
           "exact_cents": 119250,
+          "slice_rounded_cents": 119250,
           "rounded_dollars": 1193
         },
         {
           "taxable_dollars": 11926,
           "exact_cents": 119262,
+          "slice_rounded_cents": 119262,
           "rounded_dollars": 1193
         },
         {
           "taxable_dollars": 12425,
           "exact_cents": 125250,
+          "slice_rounded_cents": 125250,
           "rounded_dollars": 1253
         },
         {
           "taxable_dollars": 48475,
           "exact_cents": 557850,
+          "slice_rounded_cents": 557850,
           "rounded_dollars": 5579
         },
         {
           "taxable_dollars": 48476,
           "exact_cents": 557872,
+          "slice_rounded_cents": 557872,
           "rounded_dollars": 5579
         },
         {
           "taxable_dollars": 48975,
           "exact_cents": 568850,
+          "slice_rounded_cents": 568850,
           "rounded_dollars": 5689
         },
         {
           "taxable_dollars": 50000,
           "exact_cents": 591400,
+          "slice_rounded_cents": 591400,
           "rounded_dollars": 5914
         },
         {
           "taxable_dollars": 103350,
           "exact_cents": 1765100,
+          "slice_rounded_cents": 1765100,
           "rounded_dollars": 17651
         },
         {
           "taxable_dollars": 103351,
           "exact_cents": 1765124,
+          "slice_rounded_cents": 1765124,
           "rounded_dollars": 17651
         },
         {
           "taxable_dollars": 103850,
           "exact_cents": 1777100,
+          "slice_rounded_cents": 1777100,
           "rounded_dollars": 17771
         },
         {
           "taxable_dollars": 197300,
           "exact_cents": 4019900,
+          "slice_rounded_cents": 4019900,
           "rounded_dollars": 40199
         },
         {
           "taxable_dollars": 197301,
           "exact_cents": 4019932,
+          "slice_rounded_cents": 4019932,
           "rounded_dollars": 40199
         },
         {
           "taxable_dollars": 197800,
           "exact_cents": 4035900,
+          "slice_rounded_cents": 4035900,
           "rounded_dollars": 40359
         },
         {
           "taxable_dollars": 250000,
           "exact_cents": 5706300,
+          "slice_rounded_cents": 5706300,
           "rounded_dollars": 57063
         },
         {
           "taxable_dollars": 250525,
           "exact_cents": 5723100,
+          "slice_rounded_cents": 5723100,
           "rounded_dollars": 57231
         },
         {
           "taxable_dollars": 250526,
           "exact_cents": 5723135,
+          "slice_rounded_cents": 5723135,
           "rounded_dollars": 57231
         },
         {
           "taxable_dollars": 251025,
           "exact_cents": 5740600,
+          "slice_rounded_cents": 5740600,
           "rounded_dollars": 57406
         },
         {
           "taxable_dollars": 375800,
           "exact_cents": 10107725,
+          "slice_rounded_cents": 10107725,
           "rounded_dollars": 101077
         },
         {
           "taxable_dollars": 375801,
           "exact_cents": 10107762,
+          "slice_rounded_cents": 10107762,
           "rounded_dollars": 101078
         },
         {
           "taxable_dollars": 376300,
           "exact_cents": 10126225,
+          "slice_rounded_cents": 10126225,
           "rounded_dollars": 101262
         },
         {
           "taxable_dollars": 1000000,
           "exact_cents": 33203125,
+          "slice_rounded_cents": 33203125,
           "rounded_dollars": 332031
         }
       ]
@@ -517,121 +589,145 @@
         {
           "taxable_dollars": 0,
           "exact_cents": 0,
+          "slice_rounded_cents": 0,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 1,
           "exact_cents": 10,
+          "slice_rounded_cents": 10,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 500,
           "exact_cents": 5000,
+          "slice_rounded_cents": 5000,
           "rounded_dollars": 50
         },
         {
           "taxable_dollars": 17000,
           "exact_cents": 170000,
+          "slice_rounded_cents": 170000,
           "rounded_dollars": 1700
         },
         {
           "taxable_dollars": 17001,
           "exact_cents": 170012,
+          "slice_rounded_cents": 170012,
           "rounded_dollars": 1700
         },
         {
           "taxable_dollars": 17500,
           "exact_cents": 176000,
+          "slice_rounded_cents": 176000,
           "rounded_dollars": 1760
         },
         {
           "taxable_dollars": 50000,
           "exact_cents": 566000,
+          "slice_rounded_cents": 566000,
           "rounded_dollars": 5660
         },
         {
           "taxable_dollars": 64850,
           "exact_cents": 744200,
+          "slice_rounded_cents": 744200,
           "rounded_dollars": 7442
         },
         {
           "taxable_dollars": 64851,
           "exact_cents": 744222,
+          "slice_rounded_cents": 744222,
           "rounded_dollars": 7442
         },
         {
           "taxable_dollars": 65350,
           "exact_cents": 755200,
+          "slice_rounded_cents": 755200,
           "rounded_dollars": 7552
         },
         {
           "taxable_dollars": 103350,
           "exact_cents": 1591200,
+          "slice_rounded_cents": 1591200,
           "rounded_dollars": 15912
         },
         {
           "taxable_dollars": 103351,
           "exact_cents": 1591224,
+          "slice_rounded_cents": 1591224,
           "rounded_dollars": 15912
         },
         {
           "taxable_dollars": 103850,
           "exact_cents": 1603200,
+          "slice_rounded_cents": 1603200,
           "rounded_dollars": 16032
         },
         {
           "taxable_dollars": 197300,
           "exact_cents": 3846000,
+          "slice_rounded_cents": 3846000,
           "rounded_dollars": 38460
         },
         {
           "taxable_dollars": 197301,
           "exact_cents": 3846032,
+          "slice_rounded_cents": 3846032,
           "rounded_dollars": 38460
         },
         {
           "taxable_dollars": 197800,
           "exact_cents": 3862000,
+          "slice_rounded_cents": 3862000,
           "rounded_dollars": 38620
         },
         {
           "taxable_dollars": 250000,
           "exact_cents": 5532400,
+          "slice_rounded_cents": 5532400,
           "rounded_dollars": 55324
         },
         {
           "taxable_dollars": 250500,
           "exact_cents": 5548400,
+          "slice_rounded_cents": 5548400,
           "rounded_dollars": 55484
         },
         {
           "taxable_dollars": 250501,
           "exact_cents": 5548435,
+          "slice_rounded_cents": 5548435,
           "rounded_dollars": 55484
         },
         {
           "taxable_dollars": 251000,
           "exact_cents": 5565900,
+          "slice_rounded_cents": 5565900,
           "rounded_dollars": 55659
         },
         {
           "taxable_dollars": 626350,
           "exact_cents": 18703150,
+          "slice_rounded_cents": 18703150,
           "rounded_dollars": 187032
         },
         {
           "taxable_dollars": 626351,
           "exact_cents": 18703187,
+          "slice_rounded_cents": 18703187,
           "rounded_dollars": 187032
         },
         {
           "taxable_dollars": 626850,
           "exact_cents": 18721650,
+          "slice_rounded_cents": 18721650,
           "rounded_dollars": 187217
         },
         {
           "taxable_dollars": 1000000,
           "exact_cents": 32528200,
+          "slice_rounded_cents": 32528200,
           "rounded_dollars": 325282
         }
       ]
@@ -676,121 +772,145 @@
         {
           "taxable_dollars": 0,
           "exact_cents": 0,
+          "slice_rounded_cents": 0,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 1,
           "exact_cents": 10,
+          "slice_rounded_cents": 10,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 500,
           "exact_cents": 5000,
+          "slice_rounded_cents": 5000,
           "rounded_dollars": 50
         },
         {
           "taxable_dollars": 23850,
           "exact_cents": 238500,
+          "slice_rounded_cents": 238500,
           "rounded_dollars": 2385
         },
         {
           "taxable_dollars": 23851,
           "exact_cents": 238512,
+          "slice_rounded_cents": 238512,
           "rounded_dollars": 2385
         },
         {
           "taxable_dollars": 24350,
           "exact_cents": 244500,
+          "slice_rounded_cents": 244500,
           "rounded_dollars": 2445
         },
         {
           "taxable_dollars": 50000,
           "exact_cents": 552300,
+          "slice_rounded_cents": 552300,
           "rounded_dollars": 5523
         },
         {
           "taxable_dollars": 96950,
           "exact_cents": 1115700,
+          "slice_rounded_cents": 1115700,
           "rounded_dollars": 11157
         },
         {
           "taxable_dollars": 96951,
           "exact_cents": 1115722,
+          "slice_rounded_cents": 1115722,
           "rounded_dollars": 11157
         },
         {
           "taxable_dollars": 97450,
           "exact_cents": 1126700,
+          "slice_rounded_cents": 1126700,
           "rounded_dollars": 11267
         },
         {
           "taxable_dollars": 206700,
           "exact_cents": 3530200,
+          "slice_rounded_cents": 3530200,
           "rounded_dollars": 35302
         },
         {
           "taxable_dollars": 206701,
           "exact_cents": 3530224,
+          "slice_rounded_cents": 3530224,
           "rounded_dollars": 35302
         },
         {
           "taxable_dollars": 207200,
           "exact_cents": 3542200,
+          "slice_rounded_cents": 3542200,
           "rounded_dollars": 35422
         },
         {
           "taxable_dollars": 250000,
           "exact_cents": 4569400,
+          "slice_rounded_cents": 4569400,
           "rounded_dollars": 45694
         },
         {
           "taxable_dollars": 394600,
           "exact_cents": 8039800,
+          "slice_rounded_cents": 8039800,
           "rounded_dollars": 80398
         },
         {
           "taxable_dollars": 394601,
           "exact_cents": 8039832,
+          "slice_rounded_cents": 8039832,
           "rounded_dollars": 80398
         },
         {
           "taxable_dollars": 395100,
           "exact_cents": 8055800,
+          "slice_rounded_cents": 8055800,
           "rounded_dollars": 80558
         },
         {
           "taxable_dollars": 501050,
           "exact_cents": 11446200,
+          "slice_rounded_cents": 11446200,
           "rounded_dollars": 114462
         },
         {
           "taxable_dollars": 501051,
           "exact_cents": 11446235,
+          "slice_rounded_cents": 11446235,
           "rounded_dollars": 114462
         },
         {
           "taxable_dollars": 501550,
           "exact_cents": 11463700,
+          "slice_rounded_cents": 11463700,
           "rounded_dollars": 114637
         },
         {
           "taxable_dollars": 751600,
           "exact_cents": 20215450,
+          "slice_rounded_cents": 20215450,
           "rounded_dollars": 202155
         },
         {
           "taxable_dollars": 751601,
           "exact_cents": 20215487,
+          "slice_rounded_cents": 20215487,
           "rounded_dollars": 202155
         },
         {
           "taxable_dollars": 752100,
           "exact_cents": 20233950,
+          "slice_rounded_cents": 20233950,
           "rounded_dollars": 202340
         },
         {
           "taxable_dollars": 1000000,
           "exact_cents": 29406250,
+          "slice_rounded_cents": 29406250,
           "rounded_dollars": 294063
         }
       ]
@@ -835,121 +955,145 @@
         {
           "taxable_dollars": 0,
           "exact_cents": 0,
+          "slice_rounded_cents": 0,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 1,
           "exact_cents": 10,
+          "slice_rounded_cents": 10,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 500,
           "exact_cents": 5000,
+          "slice_rounded_cents": 5000,
           "rounded_dollars": 50
         },
         {
           "taxable_dollars": 12400,
           "exact_cents": 124000,
+          "slice_rounded_cents": 124000,
           "rounded_dollars": 1240
         },
         {
           "taxable_dollars": 12401,
           "exact_cents": 124012,
+          "slice_rounded_cents": 124012,
           "rounded_dollars": 1240
         },
         {
           "taxable_dollars": 12900,
           "exact_cents": 130000,
+          "slice_rounded_cents": 130000,
           "rounded_dollars": 1300
         },
         {
           "taxable_dollars": 50000,
           "exact_cents": 575200,
+          "slice_rounded_cents": 575200,
           "rounded_dollars": 5752
         },
         {
           "taxable_dollars": 50400,
           "exact_cents": 580000,
+          "slice_rounded_cents": 580000,
           "rounded_dollars": 5800
         },
         {
           "taxable_dollars": 50401,
           "exact_cents": 580022,
+          "slice_rounded_cents": 580022,
           "rounded_dollars": 5800
         },
         {
           "taxable_dollars": 50900,
           "exact_cents": 591000,
+          "slice_rounded_cents": 591000,
           "rounded_dollars": 5910
         },
         {
           "taxable_dollars": 105700,
           "exact_cents": 1796600,
+          "slice_rounded_cents": 1796600,
           "rounded_dollars": 17966
         },
         {
           "taxable_dollars": 105701,
           "exact_cents": 1796624,
+          "slice_rounded_cents": 1796624,
           "rounded_dollars": 17966
         },
         {
           "taxable_dollars": 106200,
           "exact_cents": 1808600,
+          "slice_rounded_cents": 1808600,
           "rounded_dollars": 18086
         },
         {
           "taxable_dollars": 201775,
           "exact_cents": 4102400,
+          "slice_rounded_cents": 4102400,
           "rounded_dollars": 41024
         },
         {
           "taxable_dollars": 201776,
           "exact_cents": 4102432,
+          "slice_rounded_cents": 4102432,
           "rounded_dollars": 41024
         },
         {
           "taxable_dollars": 202275,
           "exact_cents": 4118400,
+          "slice_rounded_cents": 4118400,
           "rounded_dollars": 41184
         },
         {
           "taxable_dollars": 250000,
           "exact_cents": 5645600,
+          "slice_rounded_cents": 5645600,
           "rounded_dollars": 56456
         },
         {
           "taxable_dollars": 256225,
           "exact_cents": 5844800,
+          "slice_rounded_cents": 5844800,
           "rounded_dollars": 58448
         },
         {
           "taxable_dollars": 256226,
           "exact_cents": 5844835,
+          "slice_rounded_cents": 5844835,
           "rounded_dollars": 58448
         },
         {
           "taxable_dollars": 256725,
           "exact_cents": 5862300,
+          "slice_rounded_cents": 5862300,
           "rounded_dollars": 58623
         },
         {
           "taxable_dollars": 640600,
           "exact_cents": 19297925,
+          "slice_rounded_cents": 19297925,
           "rounded_dollars": 192979
         },
         {
           "taxable_dollars": 640601,
           "exact_cents": 19297962,
+          "slice_rounded_cents": 19297962,
           "rounded_dollars": 192980
         },
         {
           "taxable_dollars": 641100,
           "exact_cents": 19316425,
+          "slice_rounded_cents": 19316425,
           "rounded_dollars": 193164
         },
         {
           "taxable_dollars": 1000000,
           "exact_cents": 32595725,
+          "slice_rounded_cents": 32595725,
           "rounded_dollars": 325957
         }
       ]
@@ -994,121 +1138,145 @@
         {
           "taxable_dollars": 0,
           "exact_cents": 0,
+          "slice_rounded_cents": 0,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 1,
           "exact_cents": 10,
+          "slice_rounded_cents": 10,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 500,
           "exact_cents": 5000,
+          "slice_rounded_cents": 5000,
           "rounded_dollars": 50
         },
         {
           "taxable_dollars": 24800,
           "exact_cents": 248000,
+          "slice_rounded_cents": 248000,
           "rounded_dollars": 2480
         },
         {
           "taxable_dollars": 24801,
           "exact_cents": 248012,
+          "slice_rounded_cents": 248012,
           "rounded_dollars": 2480
         },
         {
           "taxable_dollars": 25300,
           "exact_cents": 254000,
+          "slice_rounded_cents": 254000,
           "rounded_dollars": 2540
         },
         {
           "taxable_dollars": 50000,
           "exact_cents": 550400,
+          "slice_rounded_cents": 550400,
           "rounded_dollars": 5504
         },
         {
           "taxable_dollars": 100800,
           "exact_cents": 1160000,
+          "slice_rounded_cents": 1160000,
           "rounded_dollars": 11600
         },
         {
           "taxable_dollars": 100801,
           "exact_cents": 1160022,
+          "slice_rounded_cents": 1160022,
           "rounded_dollars": 11600
         },
         {
           "taxable_dollars": 101300,
           "exact_cents": 1171000,
+          "slice_rounded_cents": 1171000,
           "rounded_dollars": 11710
         },
         {
           "taxable_dollars": 211400,
           "exact_cents": 3593200,
+          "slice_rounded_cents": 3593200,
           "rounded_dollars": 35932
         },
         {
           "taxable_dollars": 211401,
           "exact_cents": 3593224,
+          "slice_rounded_cents": 3593224,
           "rounded_dollars": 35932
         },
         {
           "taxable_dollars": 211900,
           "exact_cents": 3605200,
+          "slice_rounded_cents": 3605200,
           "rounded_dollars": 36052
         },
         {
           "taxable_dollars": 250000,
           "exact_cents": 4519600,
+          "slice_rounded_cents": 4519600,
           "rounded_dollars": 45196
         },
         {
           "taxable_dollars": 403550,
           "exact_cents": 8204800,
+          "slice_rounded_cents": 8204800,
           "rounded_dollars": 82048
         },
         {
           "taxable_dollars": 403551,
           "exact_cents": 8204832,
+          "slice_rounded_cents": 8204832,
           "rounded_dollars": 82048
         },
         {
           "taxable_dollars": 404050,
           "exact_cents": 8220800,
+          "slice_rounded_cents": 8220800,
           "rounded_dollars": 82208
         },
         {
           "taxable_dollars": 512450,
           "exact_cents": 11689600,
+          "slice_rounded_cents": 11689600,
           "rounded_dollars": 116896
         },
         {
           "taxable_dollars": 512451,
           "exact_cents": 11689635,
+          "slice_rounded_cents": 11689635,
           "rounded_dollars": 116896
         },
         {
           "taxable_dollars": 512950,
           "exact_cents": 11707100,
+          "slice_rounded_cents": 11707100,
           "rounded_dollars": 117071
         },
         {
           "taxable_dollars": 768700,
           "exact_cents": 20658350,
+          "slice_rounded_cents": 20658350,
           "rounded_dollars": 206584
         },
         {
           "taxable_dollars": 768701,
           "exact_cents": 20658387,
+          "slice_rounded_cents": 20658387,
           "rounded_dollars": 206584
         },
         {
           "taxable_dollars": 769200,
           "exact_cents": 20676850,
+          "slice_rounded_cents": 20676850,
           "rounded_dollars": 206769
         },
         {
           "taxable_dollars": 1000000,
           "exact_cents": 29216450,
+          "slice_rounded_cents": 29216450,
           "rounded_dollars": 292165
         }
       ]
@@ -1153,121 +1321,145 @@
         {
           "taxable_dollars": 0,
           "exact_cents": 0,
+          "slice_rounded_cents": 0,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 1,
           "exact_cents": 10,
+          "slice_rounded_cents": 10,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 500,
           "exact_cents": 5000,
+          "slice_rounded_cents": 5000,
           "rounded_dollars": 50
         },
         {
           "taxable_dollars": 12400,
           "exact_cents": 124000,
+          "slice_rounded_cents": 124000,
           "rounded_dollars": 1240
         },
         {
           "taxable_dollars": 12401,
           "exact_cents": 124012,
+          "slice_rounded_cents": 124012,
           "rounded_dollars": 1240
         },
         {
           "taxable_dollars": 12900,
           "exact_cents": 130000,
+          "slice_rounded_cents": 130000,
           "rounded_dollars": 1300
         },
         {
           "taxable_dollars": 50000,
           "exact_cents": 575200,
+          "slice_rounded_cents": 575200,
           "rounded_dollars": 5752
         },
         {
           "taxable_dollars": 50400,
           "exact_cents": 580000,
+          "slice_rounded_cents": 580000,
           "rounded_dollars": 5800
         },
         {
           "taxable_dollars": 50401,
           "exact_cents": 580022,
+          "slice_rounded_cents": 580022,
           "rounded_dollars": 5800
         },
         {
           "taxable_dollars": 50900,
           "exact_cents": 591000,
+          "slice_rounded_cents": 591000,
           "rounded_dollars": 5910
         },
         {
           "taxable_dollars": 105700,
           "exact_cents": 1796600,
+          "slice_rounded_cents": 1796600,
           "rounded_dollars": 17966
         },
         {
           "taxable_dollars": 105701,
           "exact_cents": 1796624,
+          "slice_rounded_cents": 1796624,
           "rounded_dollars": 17966
         },
         {
           "taxable_dollars": 106200,
           "exact_cents": 1808600,
+          "slice_rounded_cents": 1808600,
           "rounded_dollars": 18086
         },
         {
           "taxable_dollars": 201775,
           "exact_cents": 4102400,
+          "slice_rounded_cents": 4102400,
           "rounded_dollars": 41024
         },
         {
           "taxable_dollars": 201776,
           "exact_cents": 4102432,
+          "slice_rounded_cents": 4102432,
           "rounded_dollars": 41024
         },
         {
           "taxable_dollars": 202275,
           "exact_cents": 4118400,
+          "slice_rounded_cents": 4118400,
           "rounded_dollars": 41184
         },
         {
           "taxable_dollars": 250000,
           "exact_cents": 5645600,
+          "slice_rounded_cents": 5645600,
           "rounded_dollars": 56456
         },
         {
           "taxable_dollars": 256225,
           "exact_cents": 5844800,
+          "slice_rounded_cents": 5844800,
           "rounded_dollars": 58448
         },
         {
           "taxable_dollars": 256226,
           "exact_cents": 5844835,
+          "slice_rounded_cents": 5844835,
           "rounded_dollars": 58448
         },
         {
           "taxable_dollars": 256725,
           "exact_cents": 5862300,
+          "slice_rounded_cents": 5862300,
           "rounded_dollars": 58623
         },
         {
           "taxable_dollars": 384350,
           "exact_cents": 10329175,
+          "slice_rounded_cents": 10329175,
           "rounded_dollars": 103292
         },
         {
           "taxable_dollars": 384351,
           "exact_cents": 10329212,
+          "slice_rounded_cents": 10329212,
           "rounded_dollars": 103292
         },
         {
           "taxable_dollars": 384850,
           "exact_cents": 10347675,
+          "slice_rounded_cents": 10347675,
           "rounded_dollars": 103477
         },
         {
           "taxable_dollars": 1000000,
           "exact_cents": 33108225,
+          "slice_rounded_cents": 33108225,
           "rounded_dollars": 331082
         }
       ]
@@ -1312,121 +1504,145 @@
         {
           "taxable_dollars": 0,
           "exact_cents": 0,
+          "slice_rounded_cents": 0,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 1,
           "exact_cents": 10,
+          "slice_rounded_cents": 10,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 500,
           "exact_cents": 5000,
+          "slice_rounded_cents": 5000,
           "rounded_dollars": 50
         },
         {
           "taxable_dollars": 17700,
           "exact_cents": 177000,
+          "slice_rounded_cents": 177000,
           "rounded_dollars": 1770
         },
         {
           "taxable_dollars": 17701,
           "exact_cents": 177012,
+          "slice_rounded_cents": 177012,
           "rounded_dollars": 1770
         },
         {
           "taxable_dollars": 18200,
           "exact_cents": 183000,
+          "slice_rounded_cents": 183000,
           "rounded_dollars": 1830
         },
         {
           "taxable_dollars": 50000,
           "exact_cents": 564600,
+          "slice_rounded_cents": 564600,
           "rounded_dollars": 5646
         },
         {
           "taxable_dollars": 67450,
           "exact_cents": 774000,
+          "slice_rounded_cents": 774000,
           "rounded_dollars": 7740
         },
         {
           "taxable_dollars": 67451,
           "exact_cents": 774022,
+          "slice_rounded_cents": 774022,
           "rounded_dollars": 7740
         },
         {
           "taxable_dollars": 67950,
           "exact_cents": 785000,
+          "slice_rounded_cents": 785000,
           "rounded_dollars": 7850
         },
         {
           "taxable_dollars": 105700,
           "exact_cents": 1615500,
+          "slice_rounded_cents": 1615500,
           "rounded_dollars": 16155
         },
         {
           "taxable_dollars": 105701,
           "exact_cents": 1615524,
+          "slice_rounded_cents": 1615524,
           "rounded_dollars": 16155
         },
         {
           "taxable_dollars": 106200,
           "exact_cents": 1627500,
+          "slice_rounded_cents": 1627500,
           "rounded_dollars": 16275
         },
         {
           "taxable_dollars": 201750,
           "exact_cents": 3920700,
+          "slice_rounded_cents": 3920700,
           "rounded_dollars": 39207
         },
         {
           "taxable_dollars": 201751,
           "exact_cents": 3920732,
+          "slice_rounded_cents": 3920732,
           "rounded_dollars": 39207
         },
         {
           "taxable_dollars": 202250,
           "exact_cents": 3936700,
+          "slice_rounded_cents": 3936700,
           "rounded_dollars": 39367
         },
         {
           "taxable_dollars": 250000,
           "exact_cents": 5464700,
+          "slice_rounded_cents": 5464700,
           "rounded_dollars": 54647
         },
         {
           "taxable_dollars": 256200,
           "exact_cents": 5663100,
+          "slice_rounded_cents": 5663100,
           "rounded_dollars": 56631
         },
         {
           "taxable_dollars": 256201,
           "exact_cents": 5663135,
+          "slice_rounded_cents": 5663135,
           "rounded_dollars": 56631
         },
         {
           "taxable_dollars": 256700,
           "exact_cents": 5680600,
+          "slice_rounded_cents": 5680600,
           "rounded_dollars": 56806
         },
         {
           "taxable_dollars": 640600,
           "exact_cents": 19117100,
+          "slice_rounded_cents": 19117100,
           "rounded_dollars": 191171
         },
         {
           "taxable_dollars": 640601,
           "exact_cents": 19117137,
+          "slice_rounded_cents": 19117137,
           "rounded_dollars": 191171
         },
         {
           "taxable_dollars": 641100,
           "exact_cents": 19135600,
+          "slice_rounded_cents": 19135600,
           "rounded_dollars": 191356
         },
         {
           "taxable_dollars": 1000000,
           "exact_cents": 32414900,
+          "slice_rounded_cents": 32414900,
           "rounded_dollars": 324149
         }
       ]
@@ -1471,121 +1687,145 @@
         {
           "taxable_dollars": 0,
           "exact_cents": 0,
+          "slice_rounded_cents": 0,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 1,
           "exact_cents": 10,
+          "slice_rounded_cents": 10,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 500,
           "exact_cents": 5000,
+          "slice_rounded_cents": 5000,
           "rounded_dollars": 50
         },
         {
           "taxable_dollars": 24800,
           "exact_cents": 248000,
+          "slice_rounded_cents": 248000,
           "rounded_dollars": 2480
         },
         {
           "taxable_dollars": 24801,
           "exact_cents": 248012,
+          "slice_rounded_cents": 248012,
           "rounded_dollars": 2480
         },
         {
           "taxable_dollars": 25300,
           "exact_cents": 254000,
+          "slice_rounded_cents": 254000,
           "rounded_dollars": 2540
         },
         {
           "taxable_dollars": 50000,
           "exact_cents": 550400,
+          "slice_rounded_cents": 550400,
           "rounded_dollars": 5504
         },
         {
           "taxable_dollars": 100800,
           "exact_cents": 1160000,
+          "slice_rounded_cents": 1160000,
           "rounded_dollars": 11600
         },
         {
           "taxable_dollars": 100801,
           "exact_cents": 1160022,
+          "slice_rounded_cents": 1160022,
           "rounded_dollars": 11600
         },
         {
           "taxable_dollars": 101300,
           "exact_cents": 1171000,
+          "slice_rounded_cents": 1171000,
           "rounded_dollars": 11710
         },
         {
           "taxable_dollars": 211400,
           "exact_cents": 3593200,
+          "slice_rounded_cents": 3593200,
           "rounded_dollars": 35932
         },
         {
           "taxable_dollars": 211401,
           "exact_cents": 3593224,
+          "slice_rounded_cents": 3593224,
           "rounded_dollars": 35932
         },
         {
           "taxable_dollars": 211900,
           "exact_cents": 3605200,
+          "slice_rounded_cents": 3605200,
           "rounded_dollars": 36052
         },
         {
           "taxable_dollars": 250000,
           "exact_cents": 4519600,
+          "slice_rounded_cents": 4519600,
           "rounded_dollars": 45196
         },
         {
           "taxable_dollars": 403550,
           "exact_cents": 8204800,
+          "slice_rounded_cents": 8204800,
           "rounded_dollars": 82048
         },
         {
           "taxable_dollars": 403551,
           "exact_cents": 8204832,
+          "slice_rounded_cents": 8204832,
           "rounded_dollars": 82048
         },
         {
           "taxable_dollars": 404050,
           "exact_cents": 8220800,
+          "slice_rounded_cents": 8220800,
           "rounded_dollars": 82208
         },
         {
           "taxable_dollars": 512450,
           "exact_cents": 11689600,
+          "slice_rounded_cents": 11689600,
           "rounded_dollars": 116896
         },
         {
           "taxable_dollars": 512451,
           "exact_cents": 11689635,
+          "slice_rounded_cents": 11689635,
           "rounded_dollars": 116896
         },
         {
           "taxable_dollars": 512950,
           "exact_cents": 11707100,
+          "slice_rounded_cents": 11707100,
           "rounded_dollars": 117071
         },
         {
           "taxable_dollars": 768700,
           "exact_cents": 20658350,
+          "slice_rounded_cents": 20658350,
           "rounded_dollars": 206584
         },
         {
           "taxable_dollars": 768701,
           "exact_cents": 20658387,
+          "slice_rounded_cents": 20658387,
           "rounded_dollars": 206584
         },
         {
           "taxable_dollars": 769200,
           "exact_cents": 20676850,
+          "slice_rounded_cents": 20676850,
           "rounded_dollars": 206769
         },
         {
           "taxable_dollars": 1000000,
           "exact_cents": 29216450,
+          "slice_rounded_cents": 29216450,
           "rounded_dollars": 292165
         }
       ]
@@ -1647,151 +1887,181 @@
         {
           "taxable_dollars": 0,
           "exact_cents": 0,
+          "slice_rounded_cents": 0,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 1,
           "exact_cents": 1,
+          "slice_rounded_cents": 1,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 500,
           "exact_cents": 500,
+          "slice_rounded_cents": 500,
           "rounded_dollars": 5
         },
         {
           "taxable_dollars": 11079,
           "exact_cents": 11079,
+          "slice_rounded_cents": 11079,
           "rounded_dollars": 111
         },
         {
           "taxable_dollars": 11080,
           "exact_cents": 11081,
+          "slice_rounded_cents": 11081,
           "rounded_dollars": 111
         },
         {
           "taxable_dollars": 11579,
           "exact_cents": 12079,
+          "slice_rounded_cents": 12079,
           "rounded_dollars": 121
         },
         {
           "taxable_dollars": 26264,
           "exact_cents": 41449,
+          "slice_rounded_cents": 41449,
           "rounded_dollars": 414
         },
         {
           "taxable_dollars": 26265,
           "exact_cents": 41453,
+          "slice_rounded_cents": 41453,
           "rounded_dollars": 415
         },
         {
           "taxable_dollars": 26764,
           "exact_cents": 43449,
+          "slice_rounded_cents": 43449,
           "rounded_dollars": 434
         },
         {
           "taxable_dollars": 41452,
           "exact_cents": 102201,
+          "slice_rounded_cents": 102201,
           "rounded_dollars": 1022
         },
         {
           "taxable_dollars": 41453,
           "exact_cents": 102207,
+          "slice_rounded_cents": 102207,
           "rounded_dollars": 1022
         },
         {
           "taxable_dollars": 41952,
           "exact_cents": 105201,
+          "slice_rounded_cents": 105201,
           "rounded_dollars": 1052
         },
         {
           "taxable_dollars": 50000,
           "exact_cents": 153489,
+          "slice_rounded_cents": 153489,
           "rounded_dollars": 1535
         },
         {
           "taxable_dollars": 57542,
           "exact_cents": 198741,
+          "slice_rounded_cents": 198741,
           "rounded_dollars": 1987
         },
         {
           "taxable_dollars": 57543,
           "exact_cents": 198749,
+          "slice_rounded_cents": 198749,
           "rounded_dollars": 1987
         },
         {
           "taxable_dollars": 58042,
           "exact_cents": 202741,
+          "slice_rounded_cents": 202741,
           "rounded_dollars": 2027
         },
         {
           "taxable_dollars": 72724,
           "exact_cents": 320197,
+          "slice_rounded_cents": 320197,
           "rounded_dollars": 3202
         },
         {
           "taxable_dollars": 72725,
           "exact_cents": 320206,
+          "slice_rounded_cents": 320206,
           "rounded_dollars": 3202
         },
         {
           "taxable_dollars": 73224,
           "exact_cents": 324847,
+          "slice_rounded_cents": 324847,
           "rounded_dollars": 3248
         },
         {
           "taxable_dollars": 250000,
           "exact_cents": 1968864,
+          "slice_rounded_cents": 1968864,
           "rounded_dollars": 19689
         },
         {
           "taxable_dollars": 371479,
           "exact_cents": 3098619,
+          "slice_rounded_cents": 3098619,
           "rounded_dollars": 30986
         },
         {
           "taxable_dollars": 371480,
           "exact_cents": 3098629,
+          "slice_rounded_cents": 3098629,
           "rounded_dollars": 30986
         },
         {
           "taxable_dollars": 371979,
           "exact_cents": 3103769,
+          "slice_rounded_cents": 3103769,
           "rounded_dollars": 31038
         },
         {
           "taxable_dollars": 445771,
           "exact_cents": 3863827,
+          "slice_rounded_cents": 3863827,
           "rounded_dollars": 38638
         },
         {
           "taxable_dollars": 445772,
           "exact_cents": 3863838,
+          "slice_rounded_cents": 3863838,
           "rounded_dollars": 38638
         },
         {
           "taxable_dollars": 446271,
           "exact_cents": 3869477,
+          "slice_rounded_cents": 3869477,
           "rounded_dollars": 38695
         },
         {
           "taxable_dollars": 742953,
           "exact_cents": 7221984,
+          "slice_rounded_cents": 7221984,
           "rounded_dollars": 72220
         },
         {
           "taxable_dollars": 742954,
           "exact_cents": 7221996,
+          "slice_rounded_cents": 7221996,
           "rounded_dollars": 72220
         },
         {
           "taxable_dollars": 743453,
           "exact_cents": 7228134,
+          "slice_rounded_cents": 7228134,
           "rounded_dollars": 72281
         },
         {
           "taxable_dollars": 1000000,
           "exact_cents": 10383662,
+          "slice_rounded_cents": 10383662,
           "rounded_dollars": 103837
         }
       ]
@@ -1853,151 +2123,181 @@
         {
           "taxable_dollars": 0,
           "exact_cents": 0,
+          "slice_rounded_cents": 0,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 1,
           "exact_cents": 1,
+          "slice_rounded_cents": 1,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 500,
           "exact_cents": 500,
+          "slice_rounded_cents": 500,
           "rounded_dollars": 5
         },
         {
           "taxable_dollars": 22158,
           "exact_cents": 22158,
+          "slice_rounded_cents": 22158,
           "rounded_dollars": 222
         },
         {
           "taxable_dollars": 22159,
           "exact_cents": 22160,
+          "slice_rounded_cents": 22160,
           "rounded_dollars": 222
         },
         {
           "taxable_dollars": 22658,
           "exact_cents": 23158,
+          "slice_rounded_cents": 23158,
           "rounded_dollars": 232
         },
         {
           "taxable_dollars": 50000,
           "exact_cents": 77842,
+          "slice_rounded_cents": 77842,
           "rounded_dollars": 778
         },
         {
           "taxable_dollars": 52528,
           "exact_cents": 82898,
+          "slice_rounded_cents": 82898,
           "rounded_dollars": 829
         },
         {
           "taxable_dollars": 52529,
           "exact_cents": 82902,
+          "slice_rounded_cents": 82902,
           "rounded_dollars": 829
         },
         {
           "taxable_dollars": 53028,
           "exact_cents": 84898,
+          "slice_rounded_cents": 84898,
           "rounded_dollars": 849
         },
         {
           "taxable_dollars": 82904,
           "exact_cents": 204402,
+          "slice_rounded_cents": 204402,
           "rounded_dollars": 2044
         },
         {
           "taxable_dollars": 82905,
           "exact_cents": 204408,
+          "slice_rounded_cents": 204408,
           "rounded_dollars": 2044
         },
         {
           "taxable_dollars": 83404,
           "exact_cents": 207402,
+          "slice_rounded_cents": 207402,
           "rounded_dollars": 2074
         },
         {
           "taxable_dollars": 115084,
           "exact_cents": 397482,
+          "slice_rounded_cents": 397482,
           "rounded_dollars": 3975
         },
         {
           "taxable_dollars": 115085,
           "exact_cents": 397490,
+          "slice_rounded_cents": 397490,
           "rounded_dollars": 3975
         },
         {
           "taxable_dollars": 115584,
           "exact_cents": 401482,
+          "slice_rounded_cents": 401482,
           "rounded_dollars": 4015
         },
         {
           "taxable_dollars": 145448,
           "exact_cents": 640394,
+          "slice_rounded_cents": 640394,
           "rounded_dollars": 6404
         },
         {
           "taxable_dollars": 145449,
           "exact_cents": 640403,
+          "slice_rounded_cents": 640403,
           "rounded_dollars": 6404
         },
         {
           "taxable_dollars": 145948,
           "exact_cents": 645044,
+          "slice_rounded_cents": 645044,
           "rounded_dollars": 6450
         },
         {
           "taxable_dollars": 250000,
           "exact_cents": 1612728,
+          "slice_rounded_cents": 1612728,
           "rounded_dollars": 16127
         },
         {
           "taxable_dollars": 742958,
           "exact_cents": 6197237,
+          "slice_rounded_cents": 6197237,
           "rounded_dollars": 61972
         },
         {
           "taxable_dollars": 742959,
           "exact_cents": 6197247,
+          "slice_rounded_cents": 6197247,
           "rounded_dollars": 61972
         },
         {
           "taxable_dollars": 743458,
           "exact_cents": 6202387,
+          "slice_rounded_cents": 6202387,
           "rounded_dollars": 62024
         },
         {
           "taxable_dollars": 891542,
           "exact_cents": 7727652,
+          "slice_rounded_cents": 7727652,
           "rounded_dollars": 77277
         },
         {
           "taxable_dollars": 891543,
           "exact_cents": 7727663,
+          "slice_rounded_cents": 7727663,
           "rounded_dollars": 77277
         },
         {
           "taxable_dollars": 892042,
           "exact_cents": 7733302,
+          "slice_rounded_cents": 7733302,
           "rounded_dollars": 77333
         },
         {
           "taxable_dollars": 1000000,
           "exact_cents": 8953227,
+          "slice_rounded_cents": 8953227,
           "rounded_dollars": 89532
         },
         {
           "taxable_dollars": 1485906,
           "exact_cents": 14443965,
+          "slice_rounded_cents": 14443965,
           "rounded_dollars": 144440
         },
         {
           "taxable_dollars": 1485907,
           "exact_cents": 14443977,
+          "slice_rounded_cents": 14443977,
           "rounded_dollars": 144440
         },
         {
           "taxable_dollars": 1486406,
           "exact_cents": 14450115,
+          "slice_rounded_cents": 14450115,
           "rounded_dollars": 144501
         }
       ]
@@ -2059,151 +2359,181 @@
         {
           "taxable_dollars": 0,
           "exact_cents": 0,
+          "slice_rounded_cents": 0,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 1,
           "exact_cents": 1,
+          "slice_rounded_cents": 1,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 500,
           "exact_cents": 500,
+          "slice_rounded_cents": 500,
           "rounded_dollars": 5
         },
         {
           "taxable_dollars": 22173,
           "exact_cents": 22173,
+          "slice_rounded_cents": 22173,
           "rounded_dollars": 222
         },
         {
           "taxable_dollars": 22174,
           "exact_cents": 22175,
+          "slice_rounded_cents": 22175,
           "rounded_dollars": 222
         },
         {
           "taxable_dollars": 22673,
           "exact_cents": 23173,
+          "slice_rounded_cents": 23173,
           "rounded_dollars": 232
         },
         {
           "taxable_dollars": 50000,
           "exact_cents": 77827,
+          "slice_rounded_cents": 77827,
           "rounded_dollars": 778
         },
         {
           "taxable_dollars": 52530,
           "exact_cents": 82887,
+          "slice_rounded_cents": 82887,
           "rounded_dollars": 829
         },
         {
           "taxable_dollars": 52531,
           "exact_cents": 82891,
+          "slice_rounded_cents": 82891,
           "rounded_dollars": 829
         },
         {
           "taxable_dollars": 53030,
           "exact_cents": 84887,
+          "slice_rounded_cents": 84887,
           "rounded_dollars": 849
         },
         {
           "taxable_dollars": 67716,
           "exact_cents": 143631,
+          "slice_rounded_cents": 143631,
           "rounded_dollars": 1436
         },
         {
           "taxable_dollars": 67717,
           "exact_cents": 143637,
+          "slice_rounded_cents": 143637,
           "rounded_dollars": 1436
         },
         {
           "taxable_dollars": 68216,
           "exact_cents": 146631,
+          "slice_rounded_cents": 146631,
           "rounded_dollars": 1466
         },
         {
           "taxable_dollars": 83805,
           "exact_cents": 240165,
+          "slice_rounded_cents": 240165,
           "rounded_dollars": 2402
         },
         {
           "taxable_dollars": 83806,
           "exact_cents": 240173,
+          "slice_rounded_cents": 240173,
           "rounded_dollars": 2402
         },
         {
           "taxable_dollars": 84305,
           "exact_cents": 244165,
+          "slice_rounded_cents": 244165,
           "rounded_dollars": 2442
         },
         {
           "taxable_dollars": 98990,
           "exact_cents": 361645,
+          "slice_rounded_cents": 361645,
           "rounded_dollars": 3616
         },
         {
           "taxable_dollars": 98991,
           "exact_cents": 361654,
+          "slice_rounded_cents": 361654,
           "rounded_dollars": 3617
         },
         {
           "taxable_dollars": 99490,
           "exact_cents": 366295,
+          "slice_rounded_cents": 366295,
           "rounded_dollars": 3663
         },
         {
           "taxable_dollars": 250000,
           "exact_cents": 1766038,
+          "slice_rounded_cents": 1766038,
           "rounded_dollars": 17660
         },
         {
           "taxable_dollars": 505208,
           "exact_cents": 4139472,
+          "slice_rounded_cents": 4139472,
           "rounded_dollars": 41395
         },
         {
           "taxable_dollars": 505209,
           "exact_cents": 4139482,
+          "slice_rounded_cents": 4139482,
           "rounded_dollars": 41395
         },
         {
           "taxable_dollars": 505708,
           "exact_cents": 4144622,
+          "slice_rounded_cents": 4144622,
           "rounded_dollars": 41446
         },
         {
           "taxable_dollars": 606251,
           "exact_cents": 5180215,
+          "slice_rounded_cents": 5180215,
           "rounded_dollars": 51802
         },
         {
           "taxable_dollars": 606252,
           "exact_cents": 5180226,
+          "slice_rounded_cents": 5180226,
           "rounded_dollars": 51802
         },
         {
           "taxable_dollars": 606751,
           "exact_cents": 5185865,
+          "slice_rounded_cents": 5185865,
           "rounded_dollars": 51859
         },
         {
           "taxable_dollars": 1000000,
           "exact_cents": 9629579,
+          "slice_rounded_cents": 9629579,
           "rounded_dollars": 96296
         },
         {
           "taxable_dollars": 1010417,
           "exact_cents": 9747291,
+          "slice_rounded_cents": 9747291,
           "rounded_dollars": 97473
         },
         {
           "taxable_dollars": 1010418,
           "exact_cents": 9747303,
+          "slice_rounded_cents": 9747303,
           "rounded_dollars": 97473
         },
         {
           "taxable_dollars": 1010917,
           "exact_cents": 9753441,
+          "slice_rounded_cents": 9753441,
           "rounded_dollars": 97534
         }
       ]
@@ -2265,151 +2595,181 @@
         {
           "taxable_dollars": 0,
           "exact_cents": 0,
+          "slice_rounded_cents": 0,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 1,
           "exact_cents": 1,
+          "slice_rounded_cents": 1,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 500,
           "exact_cents": 500,
+          "slice_rounded_cents": 500,
           "rounded_dollars": 5
         },
         {
           "taxable_dollars": 11456,
           "exact_cents": 11456,
+          "slice_rounded_cents": 11456,
           "rounded_dollars": 115
         },
         {
           "taxable_dollars": 11457,
           "exact_cents": 11458,
+          "slice_rounded_cents": 11458,
           "rounded_dollars": 115
         },
         {
           "taxable_dollars": 11956,
           "exact_cents": 12456,
+          "slice_rounded_cents": 12456,
           "rounded_dollars": 125
         },
         {
           "taxable_dollars": 27157,
           "exact_cents": 42858,
+          "slice_rounded_cents": 42858,
           "rounded_dollars": 429
         },
         {
           "taxable_dollars": 27158,
           "exact_cents": 42862,
+          "slice_rounded_cents": 42862,
           "rounded_dollars": 429
         },
         {
           "taxable_dollars": 27657,
           "exact_cents": 44858,
+          "slice_rounded_cents": 44858,
           "rounded_dollars": 449
         },
         {
           "taxable_dollars": 42861,
           "exact_cents": 105674,
+          "slice_rounded_cents": 105674,
           "rounded_dollars": 1057
         },
         {
           "taxable_dollars": 42862,
           "exact_cents": 105680,
+          "slice_rounded_cents": 105680,
           "rounded_dollars": 1057
         },
         {
           "taxable_dollars": 43361,
           "exact_cents": 108674,
+          "slice_rounded_cents": 108674,
           "rounded_dollars": 1087
         },
         {
           "taxable_dollars": 50000,
           "exact_cents": 148508,
+          "slice_rounded_cents": 148508,
           "rounded_dollars": 1485
         },
         {
           "taxable_dollars": 59498,
           "exact_cents": 205496,
+          "slice_rounded_cents": 205496,
           "rounded_dollars": 2055
         },
         {
           "taxable_dollars": 59499,
           "exact_cents": 205504,
+          "slice_rounded_cents": 205504,
           "rounded_dollars": 2055
         },
         {
           "taxable_dollars": 59998,
           "exact_cents": 209496,
+          "slice_rounded_cents": 209496,
           "rounded_dollars": 2095
         },
         {
           "taxable_dollars": 75197,
           "exact_cents": 331088,
+          "slice_rounded_cents": 331088,
           "rounded_dollars": 3311
         },
         {
           "taxable_dollars": 75198,
           "exact_cents": 331097,
+          "slice_rounded_cents": 331097,
           "rounded_dollars": 3311
         },
         {
           "taxable_dollars": 75697,
           "exact_cents": 335738,
+          "slice_rounded_cents": 335738,
           "rounded_dollars": 3357
         },
         {
           "taxable_dollars": 250000,
           "exact_cents": 1956756,
+          "slice_rounded_cents": 1956756,
           "rounded_dollars": 19568
         },
         {
           "taxable_dollars": 384109,
           "exact_cents": 3203970,
+          "slice_rounded_cents": 3203970,
           "rounded_dollars": 32040
         },
         {
           "taxable_dollars": 384110,
           "exact_cents": 3203980,
+          "slice_rounded_cents": 3203980,
           "rounded_dollars": 32040
         },
         {
           "taxable_dollars": 384609,
           "exact_cents": 3209120,
+          "slice_rounded_cents": 3209120,
           "rounded_dollars": 32091
         },
         {
           "taxable_dollars": 460927,
           "exact_cents": 3995195,
+          "slice_rounded_cents": 3995195,
           "rounded_dollars": 39952
         },
         {
           "taxable_dollars": 460928,
           "exact_cents": 3995206,
+          "slice_rounded_cents": 3995206,
           "rounded_dollars": 39952
         },
         {
           "taxable_dollars": 461427,
           "exact_cents": 4000845,
+          "slice_rounded_cents": 4000845,
           "rounded_dollars": 40008
         },
         {
           "taxable_dollars": 768213,
           "exact_cents": 7467527,
+          "slice_rounded_cents": 7467527,
           "rounded_dollars": 74675
         },
         {
           "taxable_dollars": 768214,
           "exact_cents": 7467539,
+          "slice_rounded_cents": 7467539,
           "rounded_dollars": 74675
         },
         {
           "taxable_dollars": 768713,
           "exact_cents": 7473677,
+          "slice_rounded_cents": 7473677,
           "rounded_dollars": 74737
         },
         {
           "taxable_dollars": 1000000,
           "exact_cents": 10318507,
+          "slice_rounded_cents": 10318507,
           "rounded_dollars": 103185
         }
       ]
@@ -2471,151 +2831,181 @@
         {
           "taxable_dollars": 0,
           "exact_cents": 0,
+          "slice_rounded_cents": 0,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 1,
           "exact_cents": 1,
+          "slice_rounded_cents": 1,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 500,
           "exact_cents": 500,
+          "slice_rounded_cents": 500,
           "rounded_dollars": 5
         },
         {
           "taxable_dollars": 22912,
           "exact_cents": 22912,
+          "slice_rounded_cents": 22912,
           "rounded_dollars": 229
         },
         {
           "taxable_dollars": 22913,
           "exact_cents": 22914,
+          "slice_rounded_cents": 22914,
           "rounded_dollars": 229
         },
         {
           "taxable_dollars": 23412,
           "exact_cents": 23912,
+          "slice_rounded_cents": 23912,
           "rounded_dollars": 239
         },
         {
           "taxable_dollars": 50000,
           "exact_cents": 77088,
+          "slice_rounded_cents": 77088,
           "rounded_dollars": 771
         },
         {
           "taxable_dollars": 54314,
           "exact_cents": 85716,
+          "slice_rounded_cents": 85716,
           "rounded_dollars": 857
         },
         {
           "taxable_dollars": 54315,
           "exact_cents": 85720,
+          "slice_rounded_cents": 85720,
           "rounded_dollars": 857
         },
         {
           "taxable_dollars": 54814,
           "exact_cents": 87716,
+          "slice_rounded_cents": 87716,
           "rounded_dollars": 877
         },
         {
           "taxable_dollars": 85722,
           "exact_cents": 211348,
+          "slice_rounded_cents": 211348,
           "rounded_dollars": 2113
         },
         {
           "taxable_dollars": 85723,
           "exact_cents": 211354,
+          "slice_rounded_cents": 211354,
           "rounded_dollars": 2114
         },
         {
           "taxable_dollars": 86222,
           "exact_cents": 214348,
+          "slice_rounded_cents": 214348,
           "rounded_dollars": 2143
         },
         {
           "taxable_dollars": 118996,
           "exact_cents": 410992,
+          "slice_rounded_cents": 410992,
           "rounded_dollars": 4110
         },
         {
           "taxable_dollars": 118997,
           "exact_cents": 411000,
+          "slice_rounded_cents": 411000,
           "rounded_dollars": 4110
         },
         {
           "taxable_dollars": 119496,
           "exact_cents": 414992,
+          "slice_rounded_cents": 414992,
           "rounded_dollars": 4150
         },
         {
           "taxable_dollars": 150394,
           "exact_cents": 662176,
+          "slice_rounded_cents": 662176,
           "rounded_dollars": 6622
         },
         {
           "taxable_dollars": 150395,
           "exact_cents": 662185,
+          "slice_rounded_cents": 662185,
           "rounded_dollars": 6622
         },
         {
           "taxable_dollars": 150894,
           "exact_cents": 666826,
+          "slice_rounded_cents": 666826,
           "rounded_dollars": 6668
         },
         {
           "taxable_dollars": 250000,
           "exact_cents": 1588512,
+          "slice_rounded_cents": 1588512,
           "rounded_dollars": 15885
         },
         {
           "taxable_dollars": 768218,
           "exact_cents": 6407939,
+          "slice_rounded_cents": 6407939,
           "rounded_dollars": 64079
         },
         {
           "taxable_dollars": 768219,
           "exact_cents": 6407949,
+          "slice_rounded_cents": 6407949,
           "rounded_dollars": 64079
         },
         {
           "taxable_dollars": 768718,
           "exact_cents": 6413089,
+          "slice_rounded_cents": 6413089,
           "rounded_dollars": 64131
         },
         {
           "taxable_dollars": 921854,
           "exact_cents": 7990390,
+          "slice_rounded_cents": 7990390,
           "rounded_dollars": 79904
         },
         {
           "taxable_dollars": 921855,
           "exact_cents": 7990401,
+          "slice_rounded_cents": 7990401,
           "rounded_dollars": 79904
         },
         {
           "taxable_dollars": 922354,
           "exact_cents": 7996040,
+          "slice_rounded_cents": 7996040,
           "rounded_dollars": 79960
         },
         {
           "taxable_dollars": 1000000,
           "exact_cents": 8873440,
+          "slice_rounded_cents": 8873440,
           "rounded_dollars": 88734
         },
         {
           "taxable_dollars": 1536426,
           "exact_cents": 14935054,
+          "slice_rounded_cents": 14935054,
           "rounded_dollars": 149351
         },
         {
           "taxable_dollars": 1536427,
           "exact_cents": 14935066,
+          "slice_rounded_cents": 14935066,
           "rounded_dollars": 149351
         },
         {
           "taxable_dollars": 1536926,
           "exact_cents": 14941204,
+          "slice_rounded_cents": 14941204,
           "rounded_dollars": 149412
         }
       ]
@@ -2677,151 +3067,181 @@
         {
           "taxable_dollars": 0,
           "exact_cents": 0,
+          "slice_rounded_cents": 0,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 1,
           "exact_cents": 1,
+          "slice_rounded_cents": 1,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 500,
           "exact_cents": 500,
+          "slice_rounded_cents": 500,
           "rounded_dollars": 5
         },
         {
           "taxable_dollars": 22927,
           "exact_cents": 22927,
+          "slice_rounded_cents": 22927,
           "rounded_dollars": 229
         },
         {
           "taxable_dollars": 22928,
           "exact_cents": 22929,
+          "slice_rounded_cents": 22929,
           "rounded_dollars": 229
         },
         {
           "taxable_dollars": 23427,
           "exact_cents": 23927,
+          "slice_rounded_cents": 23927,
           "rounded_dollars": 239
         },
         {
           "taxable_dollars": 50000,
           "exact_cents": 77073,
+          "slice_rounded_cents": 77073,
           "rounded_dollars": 771
         },
         {
           "taxable_dollars": 54316,
           "exact_cents": 85705,
+          "slice_rounded_cents": 85705,
           "rounded_dollars": 857
         },
         {
           "taxable_dollars": 54317,
           "exact_cents": 85709,
+          "slice_rounded_cents": 85709,
           "rounded_dollars": 857
         },
         {
           "taxable_dollars": 54816,
           "exact_cents": 87705,
+          "slice_rounded_cents": 87705,
           "rounded_dollars": 877
         },
         {
           "taxable_dollars": 70018,
           "exact_cents": 148513,
+          "slice_rounded_cents": 148513,
           "rounded_dollars": 1485
         },
         {
           "taxable_dollars": 70019,
           "exact_cents": 148519,
+          "slice_rounded_cents": 148519,
           "rounded_dollars": 1485
         },
         {
           "taxable_dollars": 70518,
           "exact_cents": 151513,
+          "slice_rounded_cents": 151513,
           "rounded_dollars": 1515
         },
         {
           "taxable_dollars": 86654,
           "exact_cents": 248329,
+          "slice_rounded_cents": 248329,
           "rounded_dollars": 2483
         },
         {
           "taxable_dollars": 86655,
           "exact_cents": 248337,
+          "slice_rounded_cents": 248337,
           "rounded_dollars": 2483
         },
         {
           "taxable_dollars": 87154,
           "exact_cents": 252329,
+          "slice_rounded_cents": 252329,
           "rounded_dollars": 2523
         },
         {
           "taxable_dollars": 102356,
           "exact_cents": 373945,
+          "slice_rounded_cents": 373945,
           "rounded_dollars": 3739
         },
         {
           "taxable_dollars": 102357,
           "exact_cents": 373954,
+          "slice_rounded_cents": 373954,
           "rounded_dollars": 3740
         },
         {
           "taxable_dollars": 102856,
           "exact_cents": 378595,
+          "slice_rounded_cents": 378595,
           "rounded_dollars": 3786
         },
         {
           "taxable_dollars": 250000,
           "exact_cents": 1747034,
+          "slice_rounded_cents": 1747034,
           "rounded_dollars": 17470
         },
         {
           "taxable_dollars": 522385,
           "exact_cents": 4280215,
+          "slice_rounded_cents": 4280215,
           "rounded_dollars": 42802
         },
         {
           "taxable_dollars": 522386,
           "exact_cents": 4280225,
+          "slice_rounded_cents": 4280225,
           "rounded_dollars": 42802
         },
         {
           "taxable_dollars": 522885,
           "exact_cents": 4285365,
+          "slice_rounded_cents": 4285365,
           "rounded_dollars": 42854
         },
         {
           "taxable_dollars": 626864,
           "exact_cents": 5356349,
+          "slice_rounded_cents": 5356349,
           "rounded_dollars": 53563
         },
         {
           "taxable_dollars": 626865,
           "exact_cents": 5356360,
+          "slice_rounded_cents": 5356360,
           "rounded_dollars": 53564
         },
         {
           "taxable_dollars": 627364,
           "exact_cents": 5361999,
+          "slice_rounded_cents": 5361999,
           "rounded_dollars": 53620
         },
         {
           "taxable_dollars": 1000000,
           "exact_cents": 9572786,
+          "slice_rounded_cents": 9572786,
           "rounded_dollars": 95728
         },
         {
           "taxable_dollars": 1044771,
           "exact_cents": 10078698,
+          "slice_rounded_cents": 10078698,
           "rounded_dollars": 100787
         },
         {
           "taxable_dollars": 1044772,
           "exact_cents": 10078710,
+          "slice_rounded_cents": 10078710,
           "rounded_dollars": 100787
         },
         {
           "taxable_dollars": 1045271,
           "exact_cents": 10084848,
+          "slice_rounded_cents": 10084848,
           "rounded_dollars": 100848
         }
       ]
@@ -2883,151 +3303,181 @@
         {
           "taxable_dollars": 0,
           "exact_cents": 0,
+          "slice_rounded_cents": 0,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 1,
           "exact_cents": 4,
+          "slice_rounded_cents": 4,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 500,
           "exact_cents": 2000,
+          "slice_rounded_cents": 2000,
           "rounded_dollars": 20
         },
         {
           "taxable_dollars": 8500,
           "exact_cents": 34000,
+          "slice_rounded_cents": 34000,
           "rounded_dollars": 340
         },
         {
           "taxable_dollars": 8501,
           "exact_cents": 34005,
+          "slice_rounded_cents": 34005,
           "rounded_dollars": 340
         },
         {
           "taxable_dollars": 9000,
           "exact_cents": 36250,
+          "slice_rounded_cents": 36250,
           "rounded_dollars": 363
         },
         {
           "taxable_dollars": 11700,
           "exact_cents": 48400,
+          "slice_rounded_cents": 48400,
           "rounded_dollars": 484
         },
         {
           "taxable_dollars": 11701,
           "exact_cents": 48405,
+          "slice_rounded_cents": 48405,
           "rounded_dollars": 484
         },
         {
           "taxable_dollars": 12200,
           "exact_cents": 51025,
+          "slice_rounded_cents": 51025,
           "rounded_dollars": 510
         },
         {
           "taxable_dollars": 13900,
           "exact_cents": 59950,
+          "slice_rounded_cents": 59950,
           "rounded_dollars": 600
         },
         {
           "taxable_dollars": 13901,
           "exact_cents": 60006,
+          "slice_rounded_cents": 60006,
           "rounded_dollars": 600
         },
         {
           "taxable_dollars": 14400,
           "exact_cents": 62750,
+          "slice_rounded_cents": 62750,
           "rounded_dollars": 628
         },
         {
           "taxable_dollars": 50000,
           "exact_cents": 258550,
+          "slice_rounded_cents": 258550,
           "rounded_dollars": 2586
         },
         {
           "taxable_dollars": 80650,
           "exact_cents": 427125,
+          "slice_rounded_cents": 427125,
           "rounded_dollars": 4271
         },
         {
           "taxable_dollars": 80651,
           "exact_cents": 427106,
+          "slice_rounded_cents": 427106,
           "rounded_dollars": 4271
         },
         {
           "taxable_dollars": 81150,
           "exact_cents": 430100,
+          "slice_rounded_cents": 430100,
           "rounded_dollars": 4301
         },
         {
           "taxable_dollars": 215400,
           "exact_cents": 1235600,
+          "slice_rounded_cents": 1235600,
           "rounded_dollars": 12356
         },
         {
           "taxable_dollars": 215401,
           "exact_cents": 1235607,
+          "slice_rounded_cents": 1235607,
           "rounded_dollars": 12356
         },
         {
           "taxable_dollars": 215900,
           "exact_cents": 1239025,
+          "slice_rounded_cents": 1239025,
           "rounded_dollars": 12390
         },
         {
           "taxable_dollars": 250000,
           "exact_cents": 1472610,
+          "slice_rounded_cents": 1472610,
           "rounded_dollars": 14726
         },
         {
           "taxable_dollars": 1000000,
           "exact_cents": 6610110,
+          "slice_rounded_cents": 6610110,
           "rounded_dollars": 66101
         },
         {
           "taxable_dollars": 1077550,
           "exact_cents": 7141328,
+          "slice_rounded_cents": 7141328,
           "rounded_dollars": 71413
         },
         {
           "taxable_dollars": 1077551,
           "exact_cents": 7141310,
+          "slice_rounded_cents": 7141310,
           "rounded_dollars": 71413
         },
         {
           "taxable_dollars": 1078050,
           "exact_cents": 7146125,
+          "slice_rounded_cents": 7146125,
           "rounded_dollars": 71461
         },
         {
           "taxable_dollars": 5000000,
           "exact_cents": 44992943,
+          "slice_rounded_cents": 44992943,
           "rounded_dollars": 449929
         },
         {
           "taxable_dollars": 5000001,
           "exact_cents": 44992910,
+          "slice_rounded_cents": 44992910,
           "rounded_dollars": 449929
         },
         {
           "taxable_dollars": 5000500,
           "exact_cents": 44998050,
+          "slice_rounded_cents": 44998050,
           "rounded_dollars": 449981
         },
         {
           "taxable_dollars": 25000000,
           "exact_cents": 250992900,
+          "slice_rounded_cents": 250992900,
           "rounded_dollars": 2509929
         },
         {
           "taxable_dollars": 25000001,
           "exact_cents": 250992911,
+          "slice_rounded_cents": 250992911,
           "rounded_dollars": 2509929
         },
         {
           "taxable_dollars": 25000500,
           "exact_cents": 250998350,
+          "slice_rounded_cents": 250998350,
           "rounded_dollars": 2509984
         }
       ]
@@ -3089,151 +3539,181 @@
         {
           "taxable_dollars": 0,
           "exact_cents": 0,
+          "slice_rounded_cents": 0,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 1,
           "exact_cents": 4,
+          "slice_rounded_cents": 4,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 500,
           "exact_cents": 2000,
+          "slice_rounded_cents": 2000,
           "rounded_dollars": 20
         },
         {
           "taxable_dollars": 17150,
           "exact_cents": 68600,
+          "slice_rounded_cents": 68600,
           "rounded_dollars": 686
         },
         {
           "taxable_dollars": 17151,
           "exact_cents": 68605,
+          "slice_rounded_cents": 68605,
           "rounded_dollars": 686
         },
         {
           "taxable_dollars": 17650,
           "exact_cents": 70850,
+          "slice_rounded_cents": 70850,
           "rounded_dollars": 709
         },
         {
           "taxable_dollars": 23600,
           "exact_cents": 97625,
+          "slice_rounded_cents": 97625,
           "rounded_dollars": 976
         },
         {
           "taxable_dollars": 23601,
           "exact_cents": 97605,
+          "slice_rounded_cents": 97605,
           "rounded_dollars": 976
         },
         {
           "taxable_dollars": 24100,
           "exact_cents": 100225,
+          "slice_rounded_cents": 100225,
           "rounded_dollars": 1002
         },
         {
           "taxable_dollars": 27900,
           "exact_cents": 120175,
+          "slice_rounded_cents": 120175,
           "rounded_dollars": 1202
         },
         {
           "taxable_dollars": 27901,
           "exact_cents": 120206,
+          "slice_rounded_cents": 120206,
           "rounded_dollars": 1202
         },
         {
           "taxable_dollars": 28400,
           "exact_cents": 122950,
+          "slice_rounded_cents": 122950,
           "rounded_dollars": 1230
         },
         {
           "taxable_dollars": 50000,
           "exact_cents": 241750,
+          "slice_rounded_cents": 241750,
           "rounded_dollars": 2418
         },
         {
           "taxable_dollars": 161550,
           "exact_cents": 855275,
+          "slice_rounded_cents": 855275,
           "rounded_dollars": 8553
         },
         {
           "taxable_dollars": 161551,
           "exact_cents": 855306,
+          "slice_rounded_cents": 855306,
           "rounded_dollars": 8553
         },
         {
           "taxable_dollars": 162050,
           "exact_cents": 858300,
+          "slice_rounded_cents": 858300,
           "rounded_dollars": 8583
         },
         {
           "taxable_dollars": 250000,
           "exact_cents": 1386000,
+          "slice_rounded_cents": 1386000,
           "rounded_dollars": 13860
         },
         {
           "taxable_dollars": 323200,
           "exact_cents": 1825200,
+          "slice_rounded_cents": 1825200,
           "rounded_dollars": 18252
         },
         {
           "taxable_dollars": 323201,
           "exact_cents": 1825207,
+          "slice_rounded_cents": 1825207,
           "rounded_dollars": 18252
         },
         {
           "taxable_dollars": 323700,
           "exact_cents": 1828625,
+          "slice_rounded_cents": 1828625,
           "rounded_dollars": 18286
         },
         {
           "taxable_dollars": 1000000,
           "exact_cents": 6461280,
+          "slice_rounded_cents": 6461280,
           "rounded_dollars": 64613
         },
         {
           "taxable_dollars": 2155350,
           "exact_cents": 14375428,
+          "slice_rounded_cents": 14375428,
           "rounded_dollars": 143754
         },
         {
           "taxable_dollars": 2155351,
           "exact_cents": 14375410,
+          "slice_rounded_cents": 14375410,
           "rounded_dollars": 143754
         },
         {
           "taxable_dollars": 2155850,
           "exact_cents": 14380225,
+          "slice_rounded_cents": 14380225,
           "rounded_dollars": 143802
         },
         {
           "taxable_dollars": 5000000,
           "exact_cents": 41826273,
+          "slice_rounded_cents": 41826273,
           "rounded_dollars": 418263
         },
         {
           "taxable_dollars": 5000001,
           "exact_cents": 41826310,
+          "slice_rounded_cents": 41826310,
           "rounded_dollars": 418263
         },
         {
           "taxable_dollars": 5000500,
           "exact_cents": 41831450,
+          "slice_rounded_cents": 41831450,
           "rounded_dollars": 418315
         },
         {
           "taxable_dollars": 25000000,
           "exact_cents": 247826300,
+          "slice_rounded_cents": 247826300,
           "rounded_dollars": 2478263
         },
         {
           "taxable_dollars": 25000001,
           "exact_cents": 247826311,
+          "slice_rounded_cents": 247826311,
           "rounded_dollars": 2478263
         },
         {
           "taxable_dollars": 25000500,
           "exact_cents": 247831750,
+          "slice_rounded_cents": 247831750,
           "rounded_dollars": 2478318
         }
       ]
@@ -3295,151 +3775,181 @@
         {
           "taxable_dollars": 0,
           "exact_cents": 0,
+          "slice_rounded_cents": 0,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 1,
           "exact_cents": 4,
+          "slice_rounded_cents": 4,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 500,
           "exact_cents": 2000,
+          "slice_rounded_cents": 2000,
           "rounded_dollars": 20
         },
         {
           "taxable_dollars": 8500,
           "exact_cents": 34000,
+          "slice_rounded_cents": 34000,
           "rounded_dollars": 340
         },
         {
           "taxable_dollars": 8501,
           "exact_cents": 34005,
+          "slice_rounded_cents": 34005,
           "rounded_dollars": 340
         },
         {
           "taxable_dollars": 9000,
           "exact_cents": 36250,
+          "slice_rounded_cents": 36250,
           "rounded_dollars": 363
         },
         {
           "taxable_dollars": 11700,
           "exact_cents": 48400,
+          "slice_rounded_cents": 48400,
           "rounded_dollars": 484
         },
         {
           "taxable_dollars": 11701,
           "exact_cents": 48405,
+          "slice_rounded_cents": 48405,
           "rounded_dollars": 484
         },
         {
           "taxable_dollars": 12200,
           "exact_cents": 51025,
+          "slice_rounded_cents": 51025,
           "rounded_dollars": 510
         },
         {
           "taxable_dollars": 13900,
           "exact_cents": 59950,
+          "slice_rounded_cents": 59950,
           "rounded_dollars": 600
         },
         {
           "taxable_dollars": 13901,
           "exact_cents": 60006,
+          "slice_rounded_cents": 60006,
           "rounded_dollars": 600
         },
         {
           "taxable_dollars": 14400,
           "exact_cents": 62750,
+          "slice_rounded_cents": 62750,
           "rounded_dollars": 628
         },
         {
           "taxable_dollars": 50000,
           "exact_cents": 258550,
+          "slice_rounded_cents": 258550,
           "rounded_dollars": 2586
         },
         {
           "taxable_dollars": 80650,
           "exact_cents": 427125,
+          "slice_rounded_cents": 427125,
           "rounded_dollars": 4271
         },
         {
           "taxable_dollars": 80651,
           "exact_cents": 427106,
+          "slice_rounded_cents": 427106,
           "rounded_dollars": 4271
         },
         {
           "taxable_dollars": 81150,
           "exact_cents": 430100,
+          "slice_rounded_cents": 430100,
           "rounded_dollars": 4301
         },
         {
           "taxable_dollars": 215400,
           "exact_cents": 1235600,
+          "slice_rounded_cents": 1235600,
           "rounded_dollars": 12356
         },
         {
           "taxable_dollars": 215401,
           "exact_cents": 1235607,
+          "slice_rounded_cents": 1235607,
           "rounded_dollars": 12356
         },
         {
           "taxable_dollars": 215900,
           "exact_cents": 1239025,
+          "slice_rounded_cents": 1239025,
           "rounded_dollars": 12390
         },
         {
           "taxable_dollars": 250000,
           "exact_cents": 1472610,
+          "slice_rounded_cents": 1472610,
           "rounded_dollars": 14726
         },
         {
           "taxable_dollars": 1000000,
           "exact_cents": 6610110,
+          "slice_rounded_cents": 6610110,
           "rounded_dollars": 66101
         },
         {
           "taxable_dollars": 1077550,
           "exact_cents": 7141328,
+          "slice_rounded_cents": 7141328,
           "rounded_dollars": 71413
         },
         {
           "taxable_dollars": 1077551,
           "exact_cents": 7141310,
+          "slice_rounded_cents": 7141310,
           "rounded_dollars": 71413
         },
         {
           "taxable_dollars": 1078050,
           "exact_cents": 7146125,
+          "slice_rounded_cents": 7146125,
           "rounded_dollars": 71461
         },
         {
           "taxable_dollars": 5000000,
           "exact_cents": 44992943,
+          "slice_rounded_cents": 44992943,
           "rounded_dollars": 449929
         },
         {
           "taxable_dollars": 5000001,
           "exact_cents": 44992910,
+          "slice_rounded_cents": 44992910,
           "rounded_dollars": 449929
         },
         {
           "taxable_dollars": 5000500,
           "exact_cents": 44998050,
+          "slice_rounded_cents": 44998050,
           "rounded_dollars": 449981
         },
         {
           "taxable_dollars": 25000000,
           "exact_cents": 250992900,
+          "slice_rounded_cents": 250992900,
           "rounded_dollars": 2509929
         },
         {
           "taxable_dollars": 25000001,
           "exact_cents": 250992911,
+          "slice_rounded_cents": 250992911,
           "rounded_dollars": 2509929
         },
         {
           "taxable_dollars": 25000500,
           "exact_cents": 250998350,
+          "slice_rounded_cents": 250998350,
           "rounded_dollars": 2509984
         }
       ]
@@ -3501,151 +4011,181 @@
         {
           "taxable_dollars": 0,
           "exact_cents": 0,
+          "slice_rounded_cents": 0,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 1,
           "exact_cents": 4,
+          "slice_rounded_cents": 4,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 500,
           "exact_cents": 2000,
+          "slice_rounded_cents": 2000,
           "rounded_dollars": 20
         },
         {
           "taxable_dollars": 12800,
           "exact_cents": 51200,
+          "slice_rounded_cents": 51200,
           "rounded_dollars": 512
         },
         {
           "taxable_dollars": 12801,
           "exact_cents": 51205,
+          "slice_rounded_cents": 51205,
           "rounded_dollars": 512
         },
         {
           "taxable_dollars": 13300,
           "exact_cents": 53450,
+          "slice_rounded_cents": 53450,
           "rounded_dollars": 535
         },
         {
           "taxable_dollars": 17650,
           "exact_cents": 73025,
+          "slice_rounded_cents": 73025,
           "rounded_dollars": 730
         },
         {
           "taxable_dollars": 17651,
           "exact_cents": 73005,
+          "slice_rounded_cents": 73005,
           "rounded_dollars": 730
         },
         {
           "taxable_dollars": 18150,
           "exact_cents": 75625,
+          "slice_rounded_cents": 75625,
           "rounded_dollars": 756
         },
         {
           "taxable_dollars": 20900,
           "exact_cents": 90063,
+          "slice_rounded_cents": 90063,
           "rounded_dollars": 901
         },
         {
           "taxable_dollars": 20901,
           "exact_cents": 90106,
+          "slice_rounded_cents": 90106,
           "rounded_dollars": 901
         },
         {
           "taxable_dollars": 21400,
           "exact_cents": 92850,
+          "slice_rounded_cents": 92850,
           "rounded_dollars": 929
         },
         {
           "taxable_dollars": 50000,
           "exact_cents": 250150,
+          "slice_rounded_cents": 250150,
           "rounded_dollars": 2502
         },
         {
           "taxable_dollars": 107650,
           "exact_cents": 567225,
+          "slice_rounded_cents": 567225,
           "rounded_dollars": 5672
         },
         {
           "taxable_dollars": 107651,
           "exact_cents": 567206,
+          "slice_rounded_cents": 567206,
           "rounded_dollars": 5672
         },
         {
           "taxable_dollars": 108150,
           "exact_cents": 570200,
+          "slice_rounded_cents": 570200,
           "rounded_dollars": 5702
         },
         {
           "taxable_dollars": 250000,
           "exact_cents": 1421300,
+          "slice_rounded_cents": 1421300,
           "rounded_dollars": 14213
         },
         {
           "taxable_dollars": 269300,
           "exact_cents": 1537100,
+          "slice_rounded_cents": 1537100,
           "rounded_dollars": 15371
         },
         {
           "taxable_dollars": 269301,
           "exact_cents": 1537107,
+          "slice_rounded_cents": 1537107,
           "rounded_dollars": 15371
         },
         {
           "taxable_dollars": 269800,
           "exact_cents": 1540525,
+          "slice_rounded_cents": 1540525,
           "rounded_dollars": 15405
         },
         {
           "taxable_dollars": 1000000,
           "exact_cents": 6542395,
+          "slice_rounded_cents": 6542395,
           "rounded_dollars": 65424
         },
         {
           "taxable_dollars": 1616450,
           "exact_cents": 10765078,
+          "slice_rounded_cents": 10765078,
           "rounded_dollars": 107651
         },
         {
           "taxable_dollars": 1616451,
           "exact_cents": 10765110,
+          "slice_rounded_cents": 10765110,
           "rounded_dollars": 107651
         },
         {
           "taxable_dollars": 1616950,
           "exact_cents": 10769925,
+          "slice_rounded_cents": 10769925,
           "rounded_dollars": 107699
         },
         {
           "taxable_dollars": 5000000,
           "exact_cents": 43416358,
+          "slice_rounded_cents": 43416358,
           "rounded_dollars": 434164
         },
         {
           "taxable_dollars": 5000001,
           "exact_cents": 43416310,
+          "slice_rounded_cents": 43416310,
           "rounded_dollars": 434163
         },
         {
           "taxable_dollars": 5000500,
           "exact_cents": 43421450,
+          "slice_rounded_cents": 43421450,
           "rounded_dollars": 434215
         },
         {
           "taxable_dollars": 25000000,
           "exact_cents": 249416300,
+          "slice_rounded_cents": 249416300,
           "rounded_dollars": 2494163
         },
         {
           "taxable_dollars": 25000001,
           "exact_cents": 249416311,
+          "slice_rounded_cents": 249416311,
           "rounded_dollars": 2494163
         },
         {
           "taxable_dollars": 25000500,
           "exact_cents": 249421750,
+          "slice_rounded_cents": 249421750,
           "rounded_dollars": 2494218
         }
       ]
@@ -3707,151 +4247,181 @@
         {
           "taxable_dollars": 0,
           "exact_cents": 0,
+          "slice_rounded_cents": 0,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 1,
           "exact_cents": 4,
+          "slice_rounded_cents": 4,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 500,
           "exact_cents": 1950,
+          "slice_rounded_cents": 1950,
           "rounded_dollars": 20
         },
         {
           "taxable_dollars": 8500,
           "exact_cents": 33150,
+          "slice_rounded_cents": 33150,
           "rounded_dollars": 332
         },
         {
           "taxable_dollars": 8501,
           "exact_cents": 33204,
+          "slice_rounded_cents": 33204,
           "rounded_dollars": 332
         },
         {
           "taxable_dollars": 9000,
           "exact_cents": 35400,
+          "slice_rounded_cents": 35400,
           "rounded_dollars": 354
         },
         {
           "taxable_dollars": 11700,
           "exact_cents": 47280,
+          "slice_rounded_cents": 47280,
           "rounded_dollars": 473
         },
         {
           "taxable_dollars": 11701,
           "exact_cents": 47305,
+          "slice_rounded_cents": 47305,
           "rounded_dollars": 473
         },
         {
           "taxable_dollars": 12200,
           "exact_cents": 49875,
+          "slice_rounded_cents": 49875,
           "rounded_dollars": 499
         },
         {
           "taxable_dollars": 13900,
           "exact_cents": 58630,
+          "slice_rounded_cents": 58630,
           "rounded_dollars": 586
         },
         {
           "taxable_dollars": 13901,
           "exact_cents": 58605,
+          "slice_rounded_cents": 58605,
           "rounded_dollars": 586
         },
         {
           "taxable_dollars": 14400,
           "exact_cents": 61300,
+          "slice_rounded_cents": 61300,
           "rounded_dollars": 613
         },
         {
           "taxable_dollars": 50000,
           "exact_cents": 253540,
+          "slice_rounded_cents": 253540,
           "rounded_dollars": 2535
         },
         {
           "taxable_dollars": 80650,
           "exact_cents": 419050,
+          "slice_rounded_cents": 419050,
           "rounded_dollars": 4191
         },
         {
           "taxable_dollars": 80651,
           "exact_cents": 419106,
+          "slice_rounded_cents": 419106,
           "rounded_dollars": 4191
         },
         {
           "taxable_dollars": 81150,
           "exact_cents": 422050,
+          "slice_rounded_cents": 422050,
           "rounded_dollars": 4221
         },
         {
           "taxable_dollars": 215400,
           "exact_cents": 1214125,
+          "slice_rounded_cents": 1214125,
           "rounded_dollars": 12141
         },
         {
           "taxable_dollars": 215401,
           "exact_cents": 1214107,
+          "slice_rounded_cents": 1214107,
           "rounded_dollars": 12141
         },
         {
           "taxable_dollars": 215900,
           "exact_cents": 1217525,
+          "slice_rounded_cents": 1217525,
           "rounded_dollars": 12175
         },
         {
           "taxable_dollars": 250000,
           "exact_cents": 1451110,
+          "slice_rounded_cents": 1451110,
           "rounded_dollars": 14511
         },
         {
           "taxable_dollars": 1000000,
           "exact_cents": 6588610,
+          "slice_rounded_cents": 6588610,
           "rounded_dollars": 65886
         },
         {
           "taxable_dollars": 1077550,
           "exact_cents": 7119828,
+          "slice_rounded_cents": 7119828,
           "rounded_dollars": 71198
         },
         {
           "taxable_dollars": 1077551,
           "exact_cents": 7119810,
+          "slice_rounded_cents": 7119810,
           "rounded_dollars": 71198
         },
         {
           "taxable_dollars": 1078050,
           "exact_cents": 7124625,
+          "slice_rounded_cents": 7124625,
           "rounded_dollars": 71246
         },
         {
           "taxable_dollars": 5000000,
           "exact_cents": 44971443,
+          "slice_rounded_cents": 44971443,
           "rounded_dollars": 449714
         },
         {
           "taxable_dollars": 5000001,
           "exact_cents": 44971410,
+          "slice_rounded_cents": 44971410,
           "rounded_dollars": 449714
         },
         {
           "taxable_dollars": 5000500,
           "exact_cents": 44976550,
+          "slice_rounded_cents": 44976550,
           "rounded_dollars": 449766
         },
         {
           "taxable_dollars": 25000000,
           "exact_cents": 250971400,
+          "slice_rounded_cents": 250971400,
           "rounded_dollars": 2509714
         },
         {
           "taxable_dollars": 25000001,
           "exact_cents": 250971411,
+          "slice_rounded_cents": 250971411,
           "rounded_dollars": 2509714
         },
         {
           "taxable_dollars": 25000500,
           "exact_cents": 250976850,
+          "slice_rounded_cents": 250976850,
           "rounded_dollars": 2509769
         }
       ]
@@ -3913,151 +4483,181 @@
         {
           "taxable_dollars": 0,
           "exact_cents": 0,
+          "slice_rounded_cents": 0,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 1,
           "exact_cents": 4,
+          "slice_rounded_cents": 4,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 500,
           "exact_cents": 1950,
+          "slice_rounded_cents": 1950,
           "rounded_dollars": 20
         },
         {
           "taxable_dollars": 17150,
           "exact_cents": 66885,
+          "slice_rounded_cents": 66885,
           "rounded_dollars": 669
         },
         {
           "taxable_dollars": 17151,
           "exact_cents": 66904,
+          "slice_rounded_cents": 66904,
           "rounded_dollars": 669
         },
         {
           "taxable_dollars": 17650,
           "exact_cents": 69100,
+          "slice_rounded_cents": 69100,
           "rounded_dollars": 691
         },
         {
           "taxable_dollars": 23600,
           "exact_cents": 95280,
+          "slice_rounded_cents": 95280,
           "rounded_dollars": 953
         },
         {
           "taxable_dollars": 23601,
           "exact_cents": 95305,
+          "slice_rounded_cents": 95305,
           "rounded_dollars": 953
         },
         {
           "taxable_dollars": 24100,
           "exact_cents": 97875,
+          "slice_rounded_cents": 97875,
           "rounded_dollars": 979
         },
         {
           "taxable_dollars": 27900,
           "exact_cents": 117445,
+          "slice_rounded_cents": 117445,
           "rounded_dollars": 1174
         },
         {
           "taxable_dollars": 27901,
           "exact_cents": 117405,
+          "slice_rounded_cents": 117405,
           "rounded_dollars": 1174
         },
         {
           "taxable_dollars": 28400,
           "exact_cents": 120100,
+          "slice_rounded_cents": 120100,
           "rounded_dollars": 1201
         },
         {
           "taxable_dollars": 50000,
           "exact_cents": 236740,
+          "slice_rounded_cents": 236740,
           "rounded_dollars": 2367
         },
         {
           "taxable_dollars": 161550,
           "exact_cents": 839110,
+          "slice_rounded_cents": 839110,
           "rounded_dollars": 8391
         },
         {
           "taxable_dollars": 161551,
           "exact_cents": 839106,
+          "slice_rounded_cents": 839106,
           "rounded_dollars": 8391
         },
         {
           "taxable_dollars": 162050,
           "exact_cents": 842050,
+          "slice_rounded_cents": 842050,
           "rounded_dollars": 8421
         },
         {
           "taxable_dollars": 250000,
           "exact_cents": 1360955,
+          "slice_rounded_cents": 1360955,
           "rounded_dollars": 13610
         },
         {
           "taxable_dollars": 323200,
           "exact_cents": 1792835,
+          "slice_rounded_cents": 1792835,
           "rounded_dollars": 17928
         },
         {
           "taxable_dollars": 323201,
           "exact_cents": 1792807,
+          "slice_rounded_cents": 1792807,
           "rounded_dollars": 17928
         },
         {
           "taxable_dollars": 323700,
           "exact_cents": 1796225,
+          "slice_rounded_cents": 1796225,
           "rounded_dollars": 17962
         },
         {
           "taxable_dollars": 1000000,
           "exact_cents": 6428880,
+          "slice_rounded_cents": 6428880,
           "rounded_dollars": 64289
         },
         {
           "taxable_dollars": 2155350,
           "exact_cents": 14343028,
+          "slice_rounded_cents": 14343028,
           "rounded_dollars": 143430
         },
         {
           "taxable_dollars": 2155351,
           "exact_cents": 14343010,
+          "slice_rounded_cents": 14343010,
           "rounded_dollars": 143430
         },
         {
           "taxable_dollars": 2155850,
           "exact_cents": 14347825,
+          "slice_rounded_cents": 14347825,
           "rounded_dollars": 143478
         },
         {
           "taxable_dollars": 5000000,
           "exact_cents": 41793873,
+          "slice_rounded_cents": 41793873,
           "rounded_dollars": 417939
         },
         {
           "taxable_dollars": 5000001,
           "exact_cents": 41793910,
+          "slice_rounded_cents": 41793910,
           "rounded_dollars": 417939
         },
         {
           "taxable_dollars": 5000500,
           "exact_cents": 41799050,
+          "slice_rounded_cents": 41799050,
           "rounded_dollars": 417991
         },
         {
           "taxable_dollars": 25000000,
           "exact_cents": 247793900,
+          "slice_rounded_cents": 247793900,
           "rounded_dollars": 2477939
         },
         {
           "taxable_dollars": 25000001,
           "exact_cents": 247793911,
+          "slice_rounded_cents": 247793911,
           "rounded_dollars": 2477939
         },
         {
           "taxable_dollars": 25000500,
           "exact_cents": 247799350,
+          "slice_rounded_cents": 247799350,
           "rounded_dollars": 2477994
         }
       ]
@@ -4119,151 +4719,181 @@
         {
           "taxable_dollars": 0,
           "exact_cents": 0,
+          "slice_rounded_cents": 0,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 1,
           "exact_cents": 4,
+          "slice_rounded_cents": 4,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 500,
           "exact_cents": 1950,
+          "slice_rounded_cents": 1950,
           "rounded_dollars": 20
         },
         {
           "taxable_dollars": 8500,
           "exact_cents": 33150,
+          "slice_rounded_cents": 33150,
           "rounded_dollars": 332
         },
         {
           "taxable_dollars": 8501,
           "exact_cents": 33204,
+          "slice_rounded_cents": 33204,
           "rounded_dollars": 332
         },
         {
           "taxable_dollars": 9000,
           "exact_cents": 35400,
+          "slice_rounded_cents": 35400,
           "rounded_dollars": 354
         },
         {
           "taxable_dollars": 11700,
           "exact_cents": 47280,
+          "slice_rounded_cents": 47280,
           "rounded_dollars": 473
         },
         {
           "taxable_dollars": 11701,
           "exact_cents": 47305,
+          "slice_rounded_cents": 47305,
           "rounded_dollars": 473
         },
         {
           "taxable_dollars": 12200,
           "exact_cents": 49875,
+          "slice_rounded_cents": 49875,
           "rounded_dollars": 499
         },
         {
           "taxable_dollars": 13900,
           "exact_cents": 58630,
+          "slice_rounded_cents": 58630,
           "rounded_dollars": 586
         },
         {
           "taxable_dollars": 13901,
           "exact_cents": 58605,
+          "slice_rounded_cents": 58605,
           "rounded_dollars": 586
         },
         {
           "taxable_dollars": 14400,
           "exact_cents": 61300,
+          "slice_rounded_cents": 61300,
           "rounded_dollars": 613
         },
         {
           "taxable_dollars": 50000,
           "exact_cents": 253540,
+          "slice_rounded_cents": 253540,
           "rounded_dollars": 2535
         },
         {
           "taxable_dollars": 80650,
           "exact_cents": 419050,
+          "slice_rounded_cents": 419050,
           "rounded_dollars": 4191
         },
         {
           "taxable_dollars": 80651,
           "exact_cents": 419106,
+          "slice_rounded_cents": 419106,
           "rounded_dollars": 4191
         },
         {
           "taxable_dollars": 81150,
           "exact_cents": 422050,
+          "slice_rounded_cents": 422050,
           "rounded_dollars": 4221
         },
         {
           "taxable_dollars": 215400,
           "exact_cents": 1214125,
+          "slice_rounded_cents": 1214125,
           "rounded_dollars": 12141
         },
         {
           "taxable_dollars": 215401,
           "exact_cents": 1214107,
+          "slice_rounded_cents": 1214107,
           "rounded_dollars": 12141
         },
         {
           "taxable_dollars": 215900,
           "exact_cents": 1217525,
+          "slice_rounded_cents": 1217525,
           "rounded_dollars": 12175
         },
         {
           "taxable_dollars": 250000,
           "exact_cents": 1451110,
+          "slice_rounded_cents": 1451110,
           "rounded_dollars": 14511
         },
         {
           "taxable_dollars": 1000000,
           "exact_cents": 6588610,
+          "slice_rounded_cents": 6588610,
           "rounded_dollars": 65886
         },
         {
           "taxable_dollars": 1077550,
           "exact_cents": 7119828,
+          "slice_rounded_cents": 7119828,
           "rounded_dollars": 71198
         },
         {
           "taxable_dollars": 1077551,
           "exact_cents": 7119810,
+          "slice_rounded_cents": 7119810,
           "rounded_dollars": 71198
         },
         {
           "taxable_dollars": 1078050,
           "exact_cents": 7124625,
+          "slice_rounded_cents": 7124625,
           "rounded_dollars": 71246
         },
         {
           "taxable_dollars": 5000000,
           "exact_cents": 44971443,
+          "slice_rounded_cents": 44971443,
           "rounded_dollars": 449714
         },
         {
           "taxable_dollars": 5000001,
           "exact_cents": 44971410,
+          "slice_rounded_cents": 44971410,
           "rounded_dollars": 449714
         },
         {
           "taxable_dollars": 5000500,
           "exact_cents": 44976550,
+          "slice_rounded_cents": 44976550,
           "rounded_dollars": 449766
         },
         {
           "taxable_dollars": 25000000,
           "exact_cents": 250971400,
+          "slice_rounded_cents": 250971400,
           "rounded_dollars": 2509714
         },
         {
           "taxable_dollars": 25000001,
           "exact_cents": 250971411,
+          "slice_rounded_cents": 250971411,
           "rounded_dollars": 2509714
         },
         {
           "taxable_dollars": 25000500,
           "exact_cents": 250976850,
+          "slice_rounded_cents": 250976850,
           "rounded_dollars": 2509769
         }
       ]
@@ -4325,151 +4955,181 @@
         {
           "taxable_dollars": 0,
           "exact_cents": 0,
+          "slice_rounded_cents": 0,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 1,
           "exact_cents": 4,
+          "slice_rounded_cents": 4,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 500,
           "exact_cents": 1950,
+          "slice_rounded_cents": 1950,
           "rounded_dollars": 20
         },
         {
           "taxable_dollars": 12800,
           "exact_cents": 49920,
+          "slice_rounded_cents": 49920,
           "rounded_dollars": 499
         },
         {
           "taxable_dollars": 12801,
           "exact_cents": 49904,
+          "slice_rounded_cents": 49904,
           "rounded_dollars": 499
         },
         {
           "taxable_dollars": 13300,
           "exact_cents": 52100,
+          "slice_rounded_cents": 52100,
           "rounded_dollars": 521
         },
         {
           "taxable_dollars": 17650,
           "exact_cents": 71240,
+          "slice_rounded_cents": 71240,
           "rounded_dollars": 712
         },
         {
           "taxable_dollars": 17651,
           "exact_cents": 71205,
+          "slice_rounded_cents": 71205,
           "rounded_dollars": 712
         },
         {
           "taxable_dollars": 18150,
           "exact_cents": 73775,
+          "slice_rounded_cents": 73775,
           "rounded_dollars": 738
         },
         {
           "taxable_dollars": 20900,
           "exact_cents": 87938,
+          "slice_rounded_cents": 87938,
           "rounded_dollars": 879
         },
         {
           "taxable_dollars": 20901,
           "exact_cents": 87905,
+          "slice_rounded_cents": 87905,
           "rounded_dollars": 879
         },
         {
           "taxable_dollars": 21400,
           "exact_cents": 90600,
+          "slice_rounded_cents": 90600,
           "rounded_dollars": 906
         },
         {
           "taxable_dollars": 50000,
           "exact_cents": 245040,
+          "slice_rounded_cents": 245040,
           "rounded_dollars": 2450
         },
         {
           "taxable_dollars": 107650,
           "exact_cents": 556350,
+          "slice_rounded_cents": 556350,
           "rounded_dollars": 5564
         },
         {
           "taxable_dollars": 107651,
           "exact_cents": 556406,
+          "slice_rounded_cents": 556406,
           "rounded_dollars": 5564
         },
         {
           "taxable_dollars": 108150,
           "exact_cents": 559350,
+          "slice_rounded_cents": 559350,
           "rounded_dollars": 5594
         },
         {
           "taxable_dollars": 250000,
           "exact_cents": 1396265,
+          "slice_rounded_cents": 1396265,
           "rounded_dollars": 13963
         },
         {
           "taxable_dollars": 269300,
           "exact_cents": 1510135,
+          "slice_rounded_cents": 1510135,
           "rounded_dollars": 15101
         },
         {
           "taxable_dollars": 269301,
           "exact_cents": 1510107,
+          "slice_rounded_cents": 1510107,
           "rounded_dollars": 15101
         },
         {
           "taxable_dollars": 269800,
           "exact_cents": 1513525,
+          "slice_rounded_cents": 1513525,
           "rounded_dollars": 15135
         },
         {
           "taxable_dollars": 1000000,
           "exact_cents": 6515395,
+          "slice_rounded_cents": 6515395,
           "rounded_dollars": 65154
         },
         {
           "taxable_dollars": 1616450,
           "exact_cents": 10738078,
+          "slice_rounded_cents": 10738078,
           "rounded_dollars": 107381
         },
         {
           "taxable_dollars": 1616451,
           "exact_cents": 10738110,
+          "slice_rounded_cents": 10738110,
           "rounded_dollars": 107381
         },
         {
           "taxable_dollars": 1616950,
           "exact_cents": 10742925,
+          "slice_rounded_cents": 10742925,
           "rounded_dollars": 107429
         },
         {
           "taxable_dollars": 5000000,
           "exact_cents": 43389358,
+          "slice_rounded_cents": 43389358,
           "rounded_dollars": 433894
         },
         {
           "taxable_dollars": 5000001,
           "exact_cents": 43389410,
+          "slice_rounded_cents": 43389410,
           "rounded_dollars": 433894
         },
         {
           "taxable_dollars": 5000500,
           "exact_cents": 43394550,
+          "slice_rounded_cents": 43394550,
           "rounded_dollars": 433946
         },
         {
           "taxable_dollars": 25000000,
           "exact_cents": 249389400,
+          "slice_rounded_cents": 249389400,
           "rounded_dollars": 2493894
         },
         {
           "taxable_dollars": 25000001,
           "exact_cents": 249389411,
+          "slice_rounded_cents": 249389411,
           "rounded_dollars": 2493894
         },
         {
           "taxable_dollars": 25000500,
           "exact_cents": 249394850,
+          "slice_rounded_cents": 249394850,
           "rounded_dollars": 2493949
         }
       ]
@@ -4506,71 +5166,85 @@
         {
           "taxable_dollars": 0,
           "exact_cents": 0,
+          "slice_rounded_cents": 0,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 1,
           "exact_cents": 3,
+          "slice_rounded_cents": 3,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 500,
           "exact_cents": 1539,
+          "slice_rounded_cents": 1539,
           "rounded_dollars": 15
         },
         {
           "taxable_dollars": 12000,
           "exact_cents": 36936,
+          "slice_rounded_cents": 36936,
           "rounded_dollars": 369
         },
         {
           "taxable_dollars": 12001,
           "exact_cents": 36904,
+          "slice_rounded_cents": 36904,
           "rounded_dollars": 369
         },
         {
           "taxable_dollars": 12500,
           "exact_cents": 38781,
+          "slice_rounded_cents": 38781,
           "rounded_dollars": 388
         },
         {
           "taxable_dollars": 25000,
           "exact_cents": 85806,
+          "slice_rounded_cents": 85806,
           "rounded_dollars": 858
         },
         {
           "taxable_dollars": 25001,
           "exact_cents": 85804,
+          "slice_rounded_cents": 85804,
           "rounded_dollars": 858
         },
         {
           "taxable_dollars": 25500,
           "exact_cents": 87710,
+          "slice_rounded_cents": 87710,
           "rounded_dollars": 877
         },
         {
           "taxable_dollars": 50000,
           "exact_cents": 181275,
+          "slice_rounded_cents": 181275,
           "rounded_dollars": 1813
         },
         {
           "taxable_dollars": 50001,
           "exact_cents": 181304,
+          "slice_rounded_cents": 181304,
           "rounded_dollars": 1813
         },
         {
           "taxable_dollars": 50500,
           "exact_cents": 183238,
+          "slice_rounded_cents": 183238,
           "rounded_dollars": 1832
         },
         {
           "taxable_dollars": 250000,
           "exact_cents": 956500,
+          "slice_rounded_cents": 956500,
           "rounded_dollars": 9565
         },
         {
           "taxable_dollars": 1000000,
           "exact_cents": 3863500,
+          "slice_rounded_cents": 3863500,
           "rounded_dollars": 38635
         }
       ]
@@ -4607,76 +5281,91 @@
         {
           "taxable_dollars": 0,
           "exact_cents": 0,
+          "slice_rounded_cents": 0,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 1,
           "exact_cents": 3,
+          "slice_rounded_cents": 3,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 500,
           "exact_cents": 1539,
+          "slice_rounded_cents": 1539,
           "rounded_dollars": 15
         },
         {
           "taxable_dollars": 21600,
           "exact_cents": 66485,
+          "slice_rounded_cents": 66485,
           "rounded_dollars": 665
         },
         {
           "taxable_dollars": 21601,
           "exact_cents": 66504,
+          "slice_rounded_cents": 66504,
           "rounded_dollars": 665
         },
         {
           "taxable_dollars": 22100,
           "exact_cents": 68381,
+          "slice_rounded_cents": 68381,
           "rounded_dollars": 684
         },
         {
           "taxable_dollars": 45000,
           "exact_cents": 154531,
+          "slice_rounded_cents": 154531,
           "rounded_dollars": 1545
         },
         {
           "taxable_dollars": 45001,
           "exact_cents": 154504,
+          "slice_rounded_cents": 154504,
           "rounded_dollars": 1545
         },
         {
           "taxable_dollars": 45500,
           "exact_cents": 156410,
+          "slice_rounded_cents": 156410,
           "rounded_dollars": 1564
         },
         {
           "taxable_dollars": 50000,
           "exact_cents": 173595,
+          "slice_rounded_cents": 173595,
           "rounded_dollars": 1736
         },
         {
           "taxable_dollars": 90000,
           "exact_cents": 326355,
+          "slice_rounded_cents": 326355,
           "rounded_dollars": 3264
         },
         {
           "taxable_dollars": 90001,
           "exact_cents": 326404,
+          "slice_rounded_cents": 326404,
           "rounded_dollars": 3264
         },
         {
           "taxable_dollars": 90500,
           "exact_cents": 328338,
+          "slice_rounded_cents": 328338,
           "rounded_dollars": 3283
         },
         {
           "taxable_dollars": 250000,
           "exact_cents": 946560,
+          "slice_rounded_cents": 946560,
           "rounded_dollars": 9466
         },
         {
           "taxable_dollars": 1000000,
           "exact_cents": 3853560,
+          "slice_rounded_cents": 3853560,
           "rounded_dollars": 38536
         }
       ]
@@ -4713,76 +5402,91 @@
         {
           "taxable_dollars": 0,
           "exact_cents": 0,
+          "slice_rounded_cents": 0,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 1,
           "exact_cents": 3,
+          "slice_rounded_cents": 3,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 500,
           "exact_cents": 1539,
+          "slice_rounded_cents": 1539,
           "rounded_dollars": 15
         },
         {
           "taxable_dollars": 14400,
           "exact_cents": 44323,
+          "slice_rounded_cents": 44323,
           "rounded_dollars": 443
         },
         {
           "taxable_dollars": 14401,
           "exact_cents": 44304,
+          "slice_rounded_cents": 44304,
           "rounded_dollars": 443
         },
         {
           "taxable_dollars": 14900,
           "exact_cents": 46181,
+          "slice_rounded_cents": 46181,
           "rounded_dollars": 462
         },
         {
           "taxable_dollars": 30000,
           "exact_cents": 102987,
+          "slice_rounded_cents": 102987,
           "rounded_dollars": 1030
         },
         {
           "taxable_dollars": 30001,
           "exact_cents": 103004,
+          "slice_rounded_cents": 103004,
           "rounded_dollars": 1030
         },
         {
           "taxable_dollars": 30500,
           "exact_cents": 104910,
+          "slice_rounded_cents": 104910,
           "rounded_dollars": 1049
         },
         {
           "taxable_dollars": 50000,
           "exact_cents": 179380,
+          "slice_rounded_cents": 179380,
           "rounded_dollars": 1794
         },
         {
           "taxable_dollars": 60000,
           "exact_cents": 217570,
+          "slice_rounded_cents": 217570,
           "rounded_dollars": 2176
         },
         {
           "taxable_dollars": 60001,
           "exact_cents": 217604,
+          "slice_rounded_cents": 217604,
           "rounded_dollars": 2176
         },
         {
           "taxable_dollars": 60500,
           "exact_cents": 219538,
+          "slice_rounded_cents": 219538,
           "rounded_dollars": 2195
         },
         {
           "taxable_dollars": 250000,
           "exact_cents": 954040,
+          "slice_rounded_cents": 954040,
           "rounded_dollars": 9540
         },
         {
           "taxable_dollars": 1000000,
           "exact_cents": 3861040,
+          "slice_rounded_cents": 3861040,
           "rounded_dollars": 38610
         }
       ]
@@ -4815,76 +5519,91 @@
         {
           "taxable_dollars": 0,
           "exact_cents": 0,
+          "slice_rounded_cents": 0,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 1,
           "exact_cents": 5,
+          "slice_rounded_cents": 5,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 500,
           "exact_cents": 2675,
+          "slice_rounded_cents": 2675,
           "rounded_dollars": 27
         },
         {
           "taxable_dollars": 33310,
           "exact_cents": 178209,
+          "slice_rounded_cents": 178209,
           "rounded_dollars": 1782
         },
         {
           "taxable_dollars": 33311,
           "exact_cents": 178215,
+          "slice_rounded_cents": 178216,
           "rounded_dollars": 1782
         },
         {
           "taxable_dollars": 33810,
           "exact_cents": 181609,
+          "slice_rounded_cents": 181609,
           "rounded_dollars": 1816
         },
         {
           "taxable_dollars": 50000,
           "exact_cents": 291701,
+          "slice_rounded_cents": 291701,
           "rounded_dollars": 2917
         },
         {
           "taxable_dollars": 109430,
           "exact_cents": 695825,
+          "slice_rounded_cents": 695825,
           "rounded_dollars": 6958
         },
         {
           "taxable_dollars": 109431,
           "exact_cents": 695832,
+          "slice_rounded_cents": 695833,
           "rounded_dollars": 6958
         },
         {
           "taxable_dollars": 109930,
           "exact_cents": 699750,
+          "slice_rounded_cents": 699750,
           "rounded_dollars": 6997
         },
         {
           "taxable_dollars": 203150,
           "exact_cents": 1431527,
+          "slice_rounded_cents": 1431527,
           "rounded_dollars": 14315
         },
         {
           "taxable_dollars": 203151,
           "exact_cents": 1431536,
+          "slice_rounded_cents": 1431537,
           "rounded_dollars": 14315
         },
         {
           "taxable_dollars": 203650,
           "exact_cents": 1436452,
+          "slice_rounded_cents": 1436452,
           "rounded_dollars": 14365
         },
         {
           "taxable_dollars": 250000,
           "exact_cents": 1892999,
+          "slice_rounded_cents": 1893000,
           "rounded_dollars": 18930
         },
         {
           "taxable_dollars": 1000000,
           "exact_cents": 9280499,
+          "slice_rounded_cents": 9280500,
           "rounded_dollars": 92805
         }
       ]
@@ -4917,76 +5636,91 @@
         {
           "taxable_dollars": 0,
           "exact_cents": 0,
+          "slice_rounded_cents": 0,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 1,
           "exact_cents": 5,
+          "slice_rounded_cents": 5,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 500,
           "exact_cents": 2675,
+          "slice_rounded_cents": 2675,
           "rounded_dollars": 27
         },
         {
           "taxable_dollars": 48700,
           "exact_cents": 260545,
+          "slice_rounded_cents": 260545,
           "rounded_dollars": 2605
         },
         {
           "taxable_dollars": 48701,
           "exact_cents": 260552,
+          "slice_rounded_cents": 260552,
           "rounded_dollars": 2606
         },
         {
           "taxable_dollars": 49200,
           "exact_cents": 263945,
+          "slice_rounded_cents": 263945,
           "rounded_dollars": 2639
         },
         {
           "taxable_dollars": 50000,
           "exact_cents": 269385,
+          "slice_rounded_cents": 269385,
           "rounded_dollars": 2694
         },
         {
           "taxable_dollars": 193480,
           "exact_cents": 1245049,
+          "slice_rounded_cents": 1245049,
           "rounded_dollars": 12450
         },
         {
           "taxable_dollars": 193481,
           "exact_cents": 1245057,
+          "slice_rounded_cents": 1245057,
           "rounded_dollars": 12451
         },
         {
           "taxable_dollars": 193980,
           "exact_cents": 1248974,
+          "slice_rounded_cents": 1248974,
           "rounded_dollars": 12490
         },
         {
           "taxable_dollars": 250000,
           "exact_cents": 1688731,
+          "slice_rounded_cents": 1688731,
           "rounded_dollars": 16887
         },
         {
           "taxable_dollars": 337930,
           "exact_cents": 2378982,
+          "slice_rounded_cents": 2378982,
           "rounded_dollars": 23790
         },
         {
           "taxable_dollars": 337931,
           "exact_cents": 2378991,
+          "slice_rounded_cents": 2378992,
           "rounded_dollars": 23790
         },
         {
           "taxable_dollars": 338430,
           "exact_cents": 2383907,
+          "slice_rounded_cents": 2383907,
           "rounded_dollars": 23839
         },
         {
           "taxable_dollars": 1000000,
           "exact_cents": 8900371,
+          "slice_rounded_cents": 8900372,
           "rounded_dollars": 89004
         }
       ]
@@ -5023,91 +5757,109 @@
         {
           "taxable_dollars": 0,
           "exact_cents": 0,
+          "slice_rounded_cents": 0,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 1,
           "exact_cents": 0,
+          "slice_rounded_cents": 0,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 500,
           "exact_cents": 0,
+          "slice_rounded_cents": 0,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 9000,
           "exact_cents": 0,
+          "slice_rounded_cents": 0,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 9001,
           "exact_cents": 7,
+          "slice_rounded_cents": 7,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 9500,
           "exact_cents": 3500,
+          "slice_rounded_cents": 3500,
           "rounded_dollars": 35
         },
         {
           "taxable_dollars": 25000,
           "exact_cents": 112000,
+          "slice_rounded_cents": 112000,
           "rounded_dollars": 1120
         },
         {
           "taxable_dollars": 25001,
           "exact_cents": 112014,
+          "slice_rounded_cents": 112014,
           "rounded_dollars": 1120
         },
         {
           "taxable_dollars": 25500,
           "exact_cents": 119000,
+          "slice_rounded_cents": 119000,
           "rounded_dollars": 1190
         },
         {
           "taxable_dollars": 41500,
           "exact_cents": 343000,
+          "slice_rounded_cents": 343000,
           "rounded_dollars": 3430
         },
         {
           "taxable_dollars": 41501,
           "exact_cents": 343025,
+          "slice_rounded_cents": 343025,
           "rounded_dollars": 3430
         },
         {
           "taxable_dollars": 42000,
           "exact_cents": 355500,
+          "slice_rounded_cents": 355500,
           "rounded_dollars": 3555
         },
         {
           "taxable_dollars": 50000,
           "exact_cents": 555500,
+          "slice_rounded_cents": 555500,
           "rounded_dollars": 5555
         },
         {
           "taxable_dollars": 61500,
           "exact_cents": 843000,
+          "slice_rounded_cents": 843000,
           "rounded_dollars": 8430
         },
         {
           "taxable_dollars": 61501,
           "exact_cents": 843033,
+          "slice_rounded_cents": 843033,
           "rounded_dollars": 8430
         },
         {
           "taxable_dollars": 62000,
           "exact_cents": 859500,
+          "slice_rounded_cents": 859500,
           "rounded_dollars": 8595
         },
         {
           "taxable_dollars": 250000,
           "exact_cents": 7063500,
+          "slice_rounded_cents": 7063500,
           "rounded_dollars": 70635
         },
         {
           "taxable_dollars": 1000000,
           "exact_cents": 31813500,
+          "slice_rounded_cents": 31813500,
           "rounded_dollars": 318135
         }
       ]
@@ -5144,91 +5896,109 @@
         {
           "taxable_dollars": 0,
           "exact_cents": 0,
+          "slice_rounded_cents": 0,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 1,
           "exact_cents": 0,
+          "slice_rounded_cents": 0,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 500,
           "exact_cents": 0,
+          "slice_rounded_cents": 0,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 9000,
           "exact_cents": 0,
+          "slice_rounded_cents": 0,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 9001,
           "exact_cents": 7,
+          "slice_rounded_cents": 7,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 9500,
           "exact_cents": 3500,
+          "slice_rounded_cents": 3500,
           "rounded_dollars": 35
         },
         {
           "taxable_dollars": 25000,
           "exact_cents": 112000,
+          "slice_rounded_cents": 112000,
           "rounded_dollars": 1120
         },
         {
           "taxable_dollars": 25001,
           "exact_cents": 112014,
+          "slice_rounded_cents": 112014,
           "rounded_dollars": 1120
         },
         {
           "taxable_dollars": 25500,
           "exact_cents": 119000,
+          "slice_rounded_cents": 119000,
           "rounded_dollars": 1190
         },
         {
           "taxable_dollars": 41500,
           "exact_cents": 343000,
+          "slice_rounded_cents": 343000,
           "rounded_dollars": 3430
         },
         {
           "taxable_dollars": 41501,
           "exact_cents": 343025,
+          "slice_rounded_cents": 343025,
           "rounded_dollars": 3430
         },
         {
           "taxable_dollars": 42000,
           "exact_cents": 355500,
+          "slice_rounded_cents": 355500,
           "rounded_dollars": 3555
         },
         {
           "taxable_dollars": 50000,
           "exact_cents": 555500,
+          "slice_rounded_cents": 555500,
           "rounded_dollars": 5555
         },
         {
           "taxable_dollars": 61500,
           "exact_cents": 843000,
+          "slice_rounded_cents": 843000,
           "rounded_dollars": 8430
         },
         {
           "taxable_dollars": 61501,
           "exact_cents": 843033,
+          "slice_rounded_cents": 843033,
           "rounded_dollars": 8430
         },
         {
           "taxable_dollars": 62000,
           "exact_cents": 859500,
+          "slice_rounded_cents": 859500,
           "rounded_dollars": 8595
         },
         {
           "taxable_dollars": 250000,
           "exact_cents": 7063500,
+          "slice_rounded_cents": 7063500,
           "rounded_dollars": 70635
         },
         {
           "taxable_dollars": 1000000,
           "exact_cents": 31813500,
+          "slice_rounded_cents": 31813500,
           "rounded_dollars": 318135
         }
       ]
@@ -5257,61 +6027,73 @@
         {
           "taxable_dollars": 0,
           "exact_cents": 0,
+          "slice_rounded_cents": 0,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 1,
           "exact_cents": 4,
+          "slice_rounded_cents": 4,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 500,
           "exact_cents": 1875,
+          "slice_rounded_cents": 1875,
           "rounded_dollars": 19
         },
         {
           "taxable_dollars": 50000,
           "exact_cents": 187500,
+          "slice_rounded_cents": 187500,
           "rounded_dollars": 1875
         },
         {
           "taxable_dollars": 82050,
           "exact_cents": 307688,
+          "slice_rounded_cents": 307688,
           "rounded_dollars": 3077
         },
         {
           "taxable_dollars": 82051,
           "exact_cents": 307692,
+          "slice_rounded_cents": 307693,
           "rounded_dollars": 3077
         },
         {
           "taxable_dollars": 82550,
           "exact_cents": 310063,
+          "slice_rounded_cents": 310063,
           "rounded_dollars": 3101
         },
         {
           "taxable_dollars": 186450,
           "exact_cents": 803588,
+          "slice_rounded_cents": 803588,
           "rounded_dollars": 8036
         },
         {
           "taxable_dollars": 186451,
           "exact_cents": 803593,
+          "slice_rounded_cents": 803594,
           "rounded_dollars": 8036
         },
         {
           "taxable_dollars": 186950,
           "exact_cents": 806583,
+          "slice_rounded_cents": 806583,
           "rounded_dollars": 8066
         },
         {
           "taxable_dollars": 250000,
           "exact_cents": 1184252,
+          "slice_rounded_cents": 1184253,
           "rounded_dollars": 11843
         },
         {
           "taxable_dollars": 1000000,
           "exact_cents": 5676752,
+          "slice_rounded_cents": 5676753,
           "rounded_dollars": 56768
         }
       ]
@@ -5340,61 +6122,73 @@
         {
           "taxable_dollars": 0,
           "exact_cents": 0,
+          "slice_rounded_cents": 0,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 1,
           "exact_cents": 4,
+          "slice_rounded_cents": 4,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 500,
           "exact_cents": 1875,
+          "slice_rounded_cents": 1875,
           "rounded_dollars": 19
         },
         {
           "taxable_dollars": 50000,
           "exact_cents": 187500,
+          "slice_rounded_cents": 187500,
           "rounded_dollars": 1875
         },
         {
           "taxable_dollars": 82050,
           "exact_cents": 307688,
+          "slice_rounded_cents": 307688,
           "rounded_dollars": 3077
         },
         {
           "taxable_dollars": 82051,
           "exact_cents": 307692,
+          "slice_rounded_cents": 307693,
           "rounded_dollars": 3077
         },
         {
           "taxable_dollars": 82550,
           "exact_cents": 310063,
+          "slice_rounded_cents": 310063,
           "rounded_dollars": 3101
         },
         {
           "taxable_dollars": 186450,
           "exact_cents": 803588,
+          "slice_rounded_cents": 803588,
           "rounded_dollars": 8036
         },
         {
           "taxable_dollars": 186451,
           "exact_cents": 803593,
+          "slice_rounded_cents": 803594,
           "rounded_dollars": 8036
         },
         {
           "taxable_dollars": 186950,
           "exact_cents": 806583,
+          "slice_rounded_cents": 806583,
           "rounded_dollars": 8066
         },
         {
           "taxable_dollars": 250000,
           "exact_cents": 1184252,
+          "slice_rounded_cents": 1184253,
           "rounded_dollars": 11843
         },
         {
           "taxable_dollars": 1000000,
           "exact_cents": 5676752,
+          "slice_rounded_cents": 5676753,
           "rounded_dollars": 56768
         }
       ]
@@ -5427,76 +6221,91 @@
         {
           "taxable_dollars": 0,
           "exact_cents": 0,
+          "slice_rounded_cents": 0,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 1,
           "exact_cents": 3,
+          "slice_rounded_cents": 3,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 500,
           "exact_cents": 1675,
+          "slice_rounded_cents": 1675,
           "rounded_dollars": 17
         },
         {
           "taxable_dollars": 50000,
           "exact_cents": 167500,
+          "slice_rounded_cents": 167500,
           "rounded_dollars": 1675
         },
         {
           "taxable_dollars": 50750,
           "exact_cents": 170013,
+          "slice_rounded_cents": 170013,
           "rounded_dollars": 1700
         },
         {
           "taxable_dollars": 50751,
           "exact_cents": 170019,
+          "slice_rounded_cents": 170020,
           "rounded_dollars": 1700
         },
         {
           "taxable_dollars": 51250,
           "exact_cents": 173313,
+          "slice_rounded_cents": 173313,
           "rounded_dollars": 1733
         },
         {
           "taxable_dollars": 122850,
           "exact_cents": 645873,
+          "slice_rounded_cents": 645873,
           "rounded_dollars": 6459
         },
         {
           "taxable_dollars": 122851,
           "exact_cents": 645880,
+          "slice_rounded_cents": 645881,
           "rounded_dollars": 6459
         },
         {
           "taxable_dollars": 123350,
           "exact_cents": 649673,
+          "slice_rounded_cents": 649673,
           "rounded_dollars": 6497
         },
         {
           "taxable_dollars": 250000,
           "exact_cents": 1612213,
+          "slice_rounded_cents": 1612213,
           "rounded_dollars": 16122
         },
         {
           "taxable_dollars": 256300,
           "exact_cents": 1660093,
+          "slice_rounded_cents": 1660093,
           "rounded_dollars": 16601
         },
         {
           "taxable_dollars": 256301,
           "exact_cents": 1660101,
+          "slice_rounded_cents": 1660102,
           "rounded_dollars": 16601
         },
         {
           "taxable_dollars": 256800,
           "exact_cents": 1664468,
+          "slice_rounded_cents": 1664468,
           "rounded_dollars": 16645
         },
         {
           "taxable_dollars": 1000000,
           "exact_cents": 8167468,
+          "slice_rounded_cents": 8167468,
           "rounded_dollars": 81675
         }
       ]
@@ -5529,76 +6338,91 @@
         {
           "taxable_dollars": 0,
           "exact_cents": 0,
+          "slice_rounded_cents": 0,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 1,
           "exact_cents": 3,
+          "slice_rounded_cents": 3,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 500,
           "exact_cents": 1675,
+          "slice_rounded_cents": 1675,
           "rounded_dollars": 17
         },
         {
           "taxable_dollars": 50000,
           "exact_cents": 167500,
+          "slice_rounded_cents": 167500,
           "rounded_dollars": 1675
         },
         {
           "taxable_dollars": 84700,
           "exact_cents": 283745,
+          "slice_rounded_cents": 283745,
           "rounded_dollars": 2837
         },
         {
           "taxable_dollars": 84701,
           "exact_cents": 283752,
+          "slice_rounded_cents": 283752,
           "rounded_dollars": 2838
         },
         {
           "taxable_dollars": 85200,
           "exact_cents": 287045,
+          "slice_rounded_cents": 287045,
           "rounded_dollars": 2870
         },
         {
           "taxable_dollars": 204750,
           "exact_cents": 1076075,
+          "slice_rounded_cents": 1076075,
           "rounded_dollars": 10761
         },
         {
           "taxable_dollars": 204751,
           "exact_cents": 1076083,
+          "slice_rounded_cents": 1076083,
           "rounded_dollars": 10761
         },
         {
           "taxable_dollars": 205250,
           "exact_cents": 1079875,
+          "slice_rounded_cents": 1079875,
           "rounded_dollars": 10799
         },
         {
           "taxable_dollars": 250000,
           "exact_cents": 1419975,
+          "slice_rounded_cents": 1419975,
           "rounded_dollars": 14200
         },
         {
           "taxable_dollars": 312050,
           "exact_cents": 1891555,
+          "slice_rounded_cents": 1891555,
           "rounded_dollars": 18916
         },
         {
           "taxable_dollars": 312051,
           "exact_cents": 1891564,
+          "slice_rounded_cents": 1891564,
           "rounded_dollars": 18916
         },
         {
           "taxable_dollars": 312550,
           "exact_cents": 1895930,
+          "slice_rounded_cents": 1895930,
           "rounded_dollars": 18959
         },
         {
           "taxable_dollars": 1000000,
           "exact_cents": 7911118,
+          "slice_rounded_cents": 7911118,
           "rounded_dollars": 79111
         }
       ]
@@ -5626,46 +6450,55 @@
         {
           "taxable_dollars": 0,
           "exact_cents": 0,
+          "slice_rounded_cents": 0,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 1,
           "exact_cents": 0,
+          "slice_rounded_cents": 0,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 500,
           "exact_cents": 0,
+          "slice_rounded_cents": 0,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 26050,
           "exact_cents": 0,
+          "slice_rounded_cents": 0,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 26051,
           "exact_cents": 33203,
+          "slice_rounded_cents": 33203,
           "rounded_dollars": 332
         },
         {
           "taxable_dollars": 26550,
           "exact_cents": 34575,
+          "slice_rounded_cents": 34575,
           "rounded_dollars": 346
         },
         {
           "taxable_dollars": 50000,
           "exact_cents": 99063,
+          "slice_rounded_cents": 99063,
           "rounded_dollars": 991
         },
         {
           "taxable_dollars": 250000,
           "exact_cents": 649063,
+          "slice_rounded_cents": 649063,
           "rounded_dollars": 6491
         },
         {
           "taxable_dollars": 1000000,
           "exact_cents": 2711563,
+          "slice_rounded_cents": 2711563,
           "rounded_dollars": 27116
         }
       ]
@@ -5686,26 +6519,31 @@
         {
           "taxable_dollars": 0,
           "exact_cents": 0,
+          "slice_rounded_cents": 0,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 1,
           "exact_cents": 4,
+          "slice_rounded_cents": 4,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 25000,
           "exact_cents": 110000,
+          "slice_rounded_cents": 110000,
           "rounded_dollars": 1100
         },
         {
           "taxable_dollars": 100000,
           "exact_cents": 440000,
+          "slice_rounded_cents": 440000,
           "rounded_dollars": 4400
         },
         {
           "taxable_dollars": 500000,
           "exact_cents": 2200000,
+          "slice_rounded_cents": 2200000,
           "rounded_dollars": 22000
         }
       ]
@@ -5726,26 +6564,31 @@
         {
           "taxable_dollars": 0,
           "exact_cents": 0,
+          "slice_rounded_cents": 0,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 1,
           "exact_cents": 4,
+          "slice_rounded_cents": 4,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 25000,
           "exact_cents": 110000,
+          "slice_rounded_cents": 110000,
           "rounded_dollars": 1100
         },
         {
           "taxable_dollars": 100000,
           "exact_cents": 440000,
+          "slice_rounded_cents": 440000,
           "rounded_dollars": 4400
         },
         {
           "taxable_dollars": 500000,
           "exact_cents": 2200000,
+          "slice_rounded_cents": 2200000,
           "rounded_dollars": 22000
         }
       ]
@@ -5766,26 +6609,31 @@
         {
           "taxable_dollars": 0,
           "exact_cents": 0,
+          "slice_rounded_cents": 0,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 1,
           "exact_cents": 5,
+          "slice_rounded_cents": 5,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 25000,
           "exact_cents": 123750,
+          "slice_rounded_cents": 123750,
           "rounded_dollars": 1238
         },
         {
           "taxable_dollars": 100000,
           "exact_cents": 495000,
+          "slice_rounded_cents": 495000,
           "rounded_dollars": 4950
         },
         {
           "taxable_dollars": 500000,
           "exact_cents": 2475000,
+          "slice_rounded_cents": 2475000,
           "rounded_dollars": 24750
         }
       ]
@@ -5806,26 +6654,31 @@
         {
           "taxable_dollars": 0,
           "exact_cents": 0,
+          "slice_rounded_cents": 0,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 1,
           "exact_cents": 3,
+          "slice_rounded_cents": 3,
           "rounded_dollars": 0
         },
         {
           "taxable_dollars": 25000,
           "exact_cents": 76750,
+          "slice_rounded_cents": 76750,
           "rounded_dollars": 768
         },
         {
           "taxable_dollars": 100000,
           "exact_cents": 307000,
+          "slice_rounded_cents": 307000,
           "rounded_dollars": 3070
         },
         {
           "taxable_dollars": 500000,
           "exact_cents": 1535000,
+          "slice_rounded_cents": 1535000,
           "rounded_dollars": 15350
         }
       ]

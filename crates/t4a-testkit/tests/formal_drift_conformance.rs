@@ -4,7 +4,7 @@
 use std::collections::BTreeMap;
 
 use serde::Deserialize;
-use t4a_graph::{Severity, Value};
+use t4a_graph::{DerivedNodeDef, Graph, Severity, Value};
 use t4a_model::FilingStatus;
 use t4a_money::{Money, Rate};
 use t4a_session::{
@@ -43,6 +43,7 @@ struct VectorBracket {
 struct VectorCase {
     taxable_dollars: i64,
     exact_cents: i64,
+    slice_rounded_cents: i64,
     rounded_dollars: i64,
 }
 
@@ -119,12 +120,23 @@ fn z3_bracket_vectors_match_rust_evaluators_without_drift() {
                     },
                 })
                 .collect();
+            let max_drift = ((entry.brackets.len() as i64) + 1) / 2;
             for c in &entry.cases {
                 let actual = eval_brackets(d(c.taxable_dollars), &common_brackets);
+                assert_eq!(
+                    actual.cents(),
+                    c.slice_rounded_cents,
+                    "0c slice-rounded drift in {} [{}] {}.{} y={}",
+                    entry.file,
+                    entry.section,
+                    entry.kind,
+                    entry.status,
+                    c.taxable_dollars
+                );
                 assert_within_cents(
                     actual,
                     c.exact_cents,
-                    2,
+                    max_drift.max(1),
                     &format!(
                         "{} [{}] {}.{} y={}",
                         entry.file, entry.section, entry.kind, entry.status, c.taxable_dollars
@@ -216,8 +228,22 @@ fn z3_bracket_vectors_match_rust_evaluators_without_drift() {
                         .unwrap();
                 }
                 let mut doc_id: Option<String> = None;
+                let max_drift = ((entry.brackets.len() as i64) + 1) / 2;
                 for c in &entry.cases {
                     let ti = d(c.taxable_dollars);
+                    let direct = t4a_fed_2026::tax_computation::bracket_tax(brackets, ti);
+                    assert_eq!(
+                        direct.cents(),
+                        c.slice_rounded_cents,
+                        "0c fed26 bracket_tax drift on {st:?} y={}",
+                        c.taxable_dollars
+                    );
+                    assert_within_cents(
+                        direct,
+                        c.exact_cents,
+                        max_drift.max(1),
+                        &format!("fed26 bracket_tax {st:?} y={}", c.taxable_dollars),
+                    );
                     // Exercise live TY2026 Federal Session rate schedule for interior points >= $100,000
                     // (where 2026 Tax Table [$0..$100k] midpoint rounding does not apply).
                     if c.taxable_dollars == 0 || c.taxable_dollars >= 100_000 {
@@ -772,17 +798,324 @@ impl TraceRng {
     }
 }
 
+#[derive(Clone, Debug)]
+enum GraphOp {
+    SetExact(&'static str, Value),
+    ClearExact(&'static str),
+    SetWildcard(usize, Value),
+    RemoveDeferred(Vec<String>),
+    SetSelfReadingOverride(Option<Money>),
+    RecomputeAll,
+}
+
+fn build_conformance_graph() -> Graph {
+    let mut g = Graph::new();
+    g.register_input("in.a", "Input A");
+    g.register_input("in.b", "Input B");
+    g.register_input("in.flag", "Input flag");
+
+    g.register_batch(|gr| {
+        gr.register_derived(DerivedNodeDef::new(
+            "d.left",
+            "Left branch",
+            "in.a + in.b",
+            vec![],
+            vec!["in.a".into(), "in.b".into()],
+            |c| {
+                let a = c.get_money("in.a");
+                let b = c.get_money("in.b");
+                if a < Money::ZERO {
+                    c.emit_error("Negative A", vec!["in.a".into()], None);
+                }
+                Value::Money(a + b)
+            },
+        ))?;
+
+        gr.register_derived(DerivedNodeDef::new(
+            "d.wild",
+            "Wildcard sum",
+            "sum(in.w2.*.box17)",
+            vec![],
+            vec!["in.w2.*.box17".into()],
+            |c| {
+                let total = c.sum_money("in.w2.*.box17");
+                if total > d(500) {
+                    c.emit_warning("High withholding", vec!["in.w2.*.box17".into()], None);
+                }
+                Value::Money(total)
+            },
+        ))?;
+
+        gr.register_derived(DerivedNodeDef::new(
+            "d.right",
+            "Right branch",
+            "if in.flag then d.wild else 0",
+            vec![],
+            vec!["in.flag".into(), "d.wild".into()],
+            |c| {
+                let flag = c.get_bool("in.flag");
+                let wild = c.get_money("d.wild");
+                if flag && wild.is_zero() {
+                    c.emit_unsupported(
+                        "Flag set without withholding",
+                        vec!["in.flag".into()],
+                        None,
+                    );
+                }
+                Value::Money(if flag { wild } else { Money::ZERO })
+            },
+        ))?;
+
+        gr.register_derived(DerivedNodeDef::new(
+            "d.diamond",
+            "Diamond merge",
+            "d.left + d.right",
+            vec![],
+            vec!["d.left".into(), "d.right".into()],
+            |c| Value::Money(c.get_money("d.left") + c.get_money("d.right")),
+        ))?;
+
+        gr.register_derived(DerivedNodeDef::new(
+            "d.self_acc",
+            "Self-reading node",
+            "if overridden then self else d.diamond",
+            vec![],
+            vec!["d.self_acc".into(), "d.diamond".into()],
+            |c| {
+                let own = c.get("d.self_acc");
+                if !own.is_absent() {
+                    own.clone()
+                } else {
+                    Value::Money(c.get_money("d.diamond"))
+                }
+            },
+        ))?;
+
+        gr.register_derived(DerivedNodeDef::new(
+            "d.top",
+            "Top output",
+            "d.self_acc + d.wild",
+            vec![],
+            vec!["d.self_acc".into(), "d.wild".into()],
+            |c| Value::Money(c.get_money("d.self_acc") + c.get_money("d.wild")),
+        ))?;
+
+        gr.register_derived(DerivedNodeDef::new(
+            "d.mirror",
+            "Mirror of left",
+            "d.left * 2",
+            vec![],
+            vec!["d.left".into()],
+            |c| Value::Money(c.get_money("d.left") + c.get_money("d.left")),
+        ))?;
+
+        Ok(())
+    })
+    .expect("valid conformance DAG");
+    g.recompute_all();
+    g
+}
+
+fn replay_graph_ops(ops: &[GraphOp]) -> Option<(usize, String)> {
+    let mut g = build_conformance_graph();
+    let mut model_inputs: BTreeMap<String, Value> = BTreeMap::new();
+    let mut model_override: Option<Money> = None;
+
+    for (idx, op) in ops.iter().enumerate() {
+        match op {
+            GraphOp::SetExact(id, val) => {
+                model_inputs.insert((*id).to_string(), val.clone());
+                g.set_value(*id, val.clone());
+            }
+            GraphOp::ClearExact(id) => {
+                model_inputs.remove(*id);
+                g.set_value(*id, Value::Absent);
+            }
+            GraphOp::SetWildcard(slot, val) => {
+                let id = format!("in.w2.{slot}.box17");
+                if val.is_absent() {
+                    model_inputs.remove(&id);
+                } else {
+                    model_inputs.insert(id.clone(), val.clone());
+                }
+                g.set_value(id, val.clone());
+            }
+            GraphOp::RemoveDeferred(ids) => {
+                let mut changed = Vec::new();
+                for id in ids {
+                    model_inputs.remove(id);
+                    if g.remove_input_deferred(id) {
+                        changed.push(id.clone());
+                    }
+                }
+                g.propagate_inputs(&changed);
+            }
+            GraphOp::SetSelfReadingOverride(ov) => {
+                model_override = *ov;
+                match ov {
+                    Some(m) => {
+                        g.set_value("d.self_acc", Value::Money(*m));
+                    }
+                    None => {
+                        g.set_value("d.self_acc", Value::Absent);
+                    }
+                }
+            }
+            GraphOp::RecomputeAll => {
+                g.recompute_all();
+            }
+        }
+
+        let mut cold = build_conformance_graph();
+        for (k, v) in &model_inputs {
+            cold.set_input_deferred(k.clone(), v.clone());
+        }
+        if let Some(m) = model_override {
+            cold.set_input_deferred("d.self_acc", Value::Money(m));
+        }
+        cold.recompute_all();
+
+        let derived_ids = [
+            "d.left",
+            "d.wild",
+            "d.right",
+            "d.diamond",
+            "d.self_acc",
+            "d.top",
+            "d.mirror",
+        ];
+        for id in derived_ids {
+            if g.get_value(id) != cold.get_value(id) {
+                return Some((
+                    idx,
+                    format!(
+                        "value mismatch at {id}: incremental={:?}, cold={:?}",
+                        g.get_value(id),
+                        cold.get_value(id)
+                    ),
+                ));
+            }
+        }
+        if g.get_diagnostics() != cold.get_diagnostics() {
+            return Some((
+                idx,
+                format!(
+                    "diagnostic mismatch: incremental={:?}, cold={:?}",
+                    g.get_diagnostics(),
+                    cold.get_diagnostics()
+                ),
+            ));
+        }
+    }
+    None
+}
+
+fn shrink_ops(ops: &[GraphOp], fails: impl Fn(&[GraphOp]) -> bool) -> Vec<GraphOp> {
+    let mut current = ops.to_vec();
+    let mut chunk = current.len() / 2;
+    while chunk > 0 {
+        let mut i = 0;
+        while i + chunk <= current.len() && current.len() > chunk {
+            let mut candidate = current.clone();
+            candidate.drain(i..i + chunk);
+            if fails(&candidate) {
+                current = candidate;
+            } else {
+                i += chunk;
+            }
+        }
+        chunk /= 2;
+    }
+    current
+}
+
+#[test]
+fn graph_state_machine_incremental_matches_cold_across_200_seeds() {
+    let money_choices = [
+        Money::from_dollars(-50),
+        Money::ZERO,
+        Money::from_dollars(100),
+        Money::from_dollars(600),
+    ];
+    for seed in 0..200u64 {
+        let mut rng = TraceRng(0x4752_4150_u64.wrapping_add(seed.wrapping_mul(0x9e37_79b9)));
+        let mut ops = Vec::with_capacity(40);
+        for _ in 0..40 {
+            let op = match rng.next() % 7 {
+                0 => {
+                    let id = if rng.next() % 2 == 0 { "in.a" } else { "in.b" };
+                    let m = money_choices[(rng.next() as usize) % money_choices.len()];
+                    GraphOp::SetExact(id, Value::Money(m))
+                }
+                1 => GraphOp::SetExact("in.flag", Value::Bool(rng.next() % 2 == 0)),
+                2 => {
+                    let id = match rng.next() % 3 {
+                        0 => "in.a",
+                        1 => "in.b",
+                        _ => "in.flag",
+                    };
+                    GraphOp::ClearExact(id)
+                }
+                3 => {
+                    let slot = (rng.next() as usize) % 3;
+                    let val = if rng.next() % 4 == 0 {
+                        Value::Absent
+                    } else {
+                        Value::Money(money_choices[(rng.next() as usize) % money_choices.len()])
+                    };
+                    GraphOp::SetWildcard(slot, val)
+                }
+                4 => {
+                    let mut ids = Vec::new();
+                    if rng.next() % 2 == 0 {
+                        ids.push("in.a".to_string());
+                    }
+                    if rng.next() % 2 == 0 {
+                        ids.push(format!("in.w2.{}.box17", rng.next() % 3));
+                    }
+                    GraphOp::RemoveDeferred(ids)
+                }
+                5 => {
+                    if rng.next() % 2 == 0 {
+                        GraphOp::SetSelfReadingOverride(Some(
+                            money_choices[(rng.next() as usize) % money_choices.len()],
+                        ))
+                    } else {
+                        GraphOp::SetSelfReadingOverride(None)
+                    }
+                }
+                _ => GraphOp::RecomputeAll,
+            };
+            ops.push(op);
+        }
+        if let Some((step, msg)) = replay_graph_ops(&ops) {
+            let shrunk = shrink_ops(&ops, |cand| replay_graph_ops(cand).is_some());
+            panic!(
+                "FactGraph mismatch on seed={seed} step={step}: {msg}\nshrunk ({} ops): {shrunk:?}",
+                shrunk.len()
+            );
+        }
+    }
+}
+
 #[test]
 fn tla_session_safety_and_factgraph_invariants_hold_across_traces() {
-    let run_trace = |tax_year: u32, states: Vec<String>| {
+    let run_trace = |tax_year: u32, states: Vec<String>, seed: u64| {
+        let hist_dir = std::env::temp_dir().join(format!(
+            "t4a_formal_trace_{tax_year}_{seed}_{}",
+            std::process::id()
+        ));
+        let _ = std::fs::remove_dir_all(&hist_dir);
+
         let mut session = Session::new();
+        session.set_history_dir(&hist_dir);
         session
             .new_return(NewReturnRequest { tax_year, states })
             .unwrap();
-        let mut rng = TraceRng(0x5441_5834 ^ u64::from(tax_year));
+        let mut rng = TraceRng(0x5441_5834 ^ u64::from(tax_year) ^ seed.wrapping_mul(0x27d4_eb2f));
 
-        for step in 0..65usize {
-            let op = rng.next() % 6;
+        for step in 0..40usize {
+            let op = rng.next() % 8;
             match op {
                 0 => {
                     // Valid global facts
@@ -899,6 +1232,41 @@ fn tla_session_safety_and_factgraph_invariants_hold_across_traces() {
                         session.get_diagnostics().unwrap()
                     );
                 }
+                5 => {
+                    // Exercise update_document_with_owner preserving document identity
+                    if let Some(doc) = session.get_documents().first().cloned() {
+                        let amt = 12_000 + (rng.next() % 40_000);
+                        let wh = 1_000 + (rng.next() % 4_000);
+                        let next_owner = if doc.owner == "taxpayer" {
+                            "taxpayer"
+                        } else {
+                            "spouse"
+                        };
+                        session
+                            .update_document_with_owner(
+                                &doc.id,
+                                BTreeMap::from([
+                                    ("1".into(), format!("{amt}.00")),
+                                    ("2".into(), format!("{wh}.00")),
+                                ]),
+                                Some(next_owner.to_string()),
+                            )
+                            .unwrap();
+                    }
+                }
+                6 => {
+                    // Exercise encrypted autosave / history snapshot round-trip
+                    let summary_before = session.get_summary().unwrap();
+                    let diags_before = session.get_diagnostics().unwrap();
+                    session.autosave_return(None, None, true).unwrap();
+                    let snaps = session.list_history_snapshots().unwrap();
+                    assert!(!snaps.is_empty());
+                    session
+                        .restore_history_snapshot(&snaps[0].id, None)
+                        .unwrap();
+                    assert_eq!(session.get_summary().unwrap(), summary_before);
+                    assert_eq!(session.get_diagnostics().unwrap(), diags_before);
+                }
                 _ => {
                     // TLA+ ExportGateInvariant: any Error/Unsupported (or TY2026) blocks export_pdf_bytes
                     let diags = session.get_diagnostics().unwrap();
@@ -923,17 +1291,17 @@ fn tla_session_safety_and_factgraph_invariants_hold_across_traces() {
             assert_eq!(
                 session.get_summary().unwrap(),
                 cold.get_summary().unwrap(),
-                "incremental vs cold summary drift at step {step} TY{tax_year}"
+                "incremental vs cold summary drift at step {step} TY{tax_year} seed={seed}"
             );
             assert_eq!(
                 session.graph().get_value("us.f1040.l15"),
                 cold.graph().get_value("us.f1040.l15"),
-                "incremental vs cold l15 drift at step {step} TY{tax_year}"
+                "incremental vs cold l15 drift at step {step} TY{tax_year} seed={seed}"
             );
             assert_eq!(
                 session.get_diagnostics().unwrap(),
                 cold.get_diagnostics().unwrap(),
-                "incremental vs cold diagnostics drift at step {step} TY{tax_year}"
+                "incremental vs cold diagnostics drift at step {step} TY{tax_year} seed={seed}"
             );
         }
 
@@ -955,12 +1323,173 @@ fn tla_session_safety_and_factgraph_invariants_hold_across_traces() {
             session.graph().get_value("us.schc.0.gross_receipts"),
             &Value::Absent
         );
+
+        let _ = std::fs::remove_dir_all(&hist_dir);
     };
 
     std::thread::scope(|scope| {
-        let h1 = scope.spawn(|| run_trace(2025, vec!["ca".to_string()]));
-        let h2 = scope.spawn(|| run_trace(2026, vec!["ny".to_string()]));
-        h1.join().unwrap();
-        h2.join().unwrap();
+        let mut handles = Vec::new();
+        for seed in 0..3u64 {
+            handles.push(scope.spawn(move || run_trace(2025, vec!["ca".to_string()], seed)));
+            handles.push(scope.spawn(move || run_trace(2026, vec!["ny".to_string()], seed)));
+        }
+        for h in handles {
+            h.join().unwrap();
+        }
     });
+}
+
+#[test]
+fn metamorphic_tax_invariants_hold_across_random_returns() {
+    let statuses = [
+        ("single", "never_married", FilingStatus::Single),
+        ("hoh", "never_married", FilingStatus::Hoh),
+        ("mfj", "married", FilingStatus::Mfj),
+    ];
+
+    for i in 0..24u64 {
+        let tax_year = if i % 2 == 0 { 2025 } else { 2026 };
+        let state = if tax_year == 2025 { "ca" } else { "ny" };
+        let mut rng = TraceRng(0x4d45_5441_u64.wrapping_add(i.wrapping_mul(0x517c_c1b7)));
+        let (fs_code, marital, fs_enum) = statuses[(i as usize) % statuses.len()];
+
+        let wages = 25_000 + (rng.next() % 220_000) as i64;
+        let wh = 1_000 + (rng.next() % 20_000) as i64;
+        let dw = 500 + (rng.next() % 9_500) as i64;
+        let state_wh = 500 + (rng.next() % 8_000) as i64;
+
+        let mut s = Session::new();
+        s.new_return(NewReturnRequest {
+            tax_year,
+            states: vec![state.to_string()],
+        })
+        .unwrap();
+        for (id, val) in [
+            ("us.filing_status", serde_json::json!(fs_code)),
+            (
+                "us.taxpayer.marital_status_dec31",
+                serde_json::json!(marital),
+            ),
+            (
+                "us.taxpayer.dob",
+                serde_json::json!({ "date": "1986-04-12" }),
+            ),
+            (
+                "us.taxpayer.ssn_valid_for_employment",
+                serde_json::json!(true),
+            ),
+            ("us.eic.opt_out", serde_json::json!(true)),
+        ] {
+            s.set_fact(SetFactRequest {
+                id: id.into(),
+                value: Some(val),
+            })
+            .unwrap();
+        }
+        if fs_code == "mfj" {
+            s.set_fact(SetFactRequest {
+                id: "us.spouse.dob".into(),
+                value: Some(serde_json::json!({ "date": "1987-09-01" })),
+            })
+            .unwrap();
+        }
+        s.add_document(AddDocumentRequest {
+            kind: "w2".into(),
+            owner: "taxpayer".into(),
+            boxes: BTreeMap::from([
+                ("1".into(), format!("{wages}.00")),
+                ("2".into(), format!("{wh}.00")),
+                ("15".into(), state.to_ascii_uppercase()),
+                ("16".into(), format!("{wages}.00")),
+                ("17".into(), format!("{state_wh}.00")),
+            ]),
+        })
+        .unwrap();
+
+        let l18 = s
+            .graph()
+            .get_value("us.f1040.l18")
+            .as_money()
+            .unwrap_or(Money::ZERO);
+        let l21 = s
+            .graph()
+            .get_value("us.f1040.l21")
+            .as_money()
+            .unwrap_or(Money::ZERO);
+        let l22 = s
+            .graph()
+            .get_value("us.f1040.l22")
+            .as_money()
+            .unwrap_or(Money::ZERO);
+        assert!(
+            l21 <= l18 && l22 >= Money::ZERO,
+            "nonrefundable credit cap violated (i={i}, TY{tax_year}): l18={l18} l21={l21} l22={l22}"
+        );
+
+        let agi_before = s.graph().get_value("us.f1040.l11a").as_money();
+        let tax_before = s.graph().get_value("us.f1040.l24").as_money();
+        let ref_before = s
+            .graph()
+            .get_value("us.f1040.l34")
+            .as_money()
+            .unwrap_or(Money::ZERO)
+            - s.graph()
+                .get_value("us.f1040.l37")
+                .as_money()
+                .unwrap_or(Money::ZERO);
+
+        let ca_wh_before = if tax_year == 2025 {
+            s.graph().get_value("ca.f540.l71").as_money()
+        } else {
+            None
+        };
+
+        // Add W-2 with $0 wages, +$dw federal withholding, and non-matching state ("TX")
+        s.add_document(AddDocumentRequest {
+            kind: "w2".into(),
+            owner: "taxpayer".into(),
+            boxes: BTreeMap::from([
+                ("1".into(), "0.00".into()),
+                ("2".into(), format!("{dw}.00")),
+                ("15".into(), "TX".into()),
+                ("16".into(), "0.00".into()),
+                ("17".into(), "1234.00".into()),
+            ]),
+        })
+        .unwrap();
+
+        let ref_after = s
+            .graph()
+            .get_value("us.f1040.l34")
+            .as_money()
+            .unwrap_or(Money::ZERO)
+            - s.graph()
+                .get_value("us.f1040.l37")
+                .as_money()
+                .unwrap_or(Money::ZERO);
+
+        assert_eq!(s.graph().get_value("us.f1040.l11a").as_money(), agi_before);
+        assert_eq!(s.graph().get_value("us.f1040.l24").as_money(), tax_before);
+        assert_eq!(
+            ref_after - ref_before,
+            d(dw),
+            "withholding linearity violated (i={i}, TY{tax_year}, fs={fs_code})"
+        );
+        if tax_year == 2025 {
+            assert_eq!(
+                s.graph().get_value("ca.f540.l71").as_money(),
+                ca_wh_before,
+                "W-2 Box 15 state isolation violated (i={i})"
+            );
+        }
+
+        // Regular tax monotonicity on TY2026
+        let ti = d(wages);
+        let t_lo = t4a_fed_2026::tax_computation::regular_tax(fs_enum, ti);
+        let t_hi = t4a_fed_2026::tax_computation::regular_tax(fs_enum, ti + d(dw));
+        assert!(
+            t_hi >= t_lo,
+            "regular_tax monotonicity violated (fs={fs_code}, ti={ti}, dw={dw}): {t_lo} -> {t_hi}"
+        );
+    }
 }

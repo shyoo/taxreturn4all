@@ -561,6 +561,14 @@ def verify_flat_tax(file_rel: str, section: str, table: dict) -> None:
         )
 
 
+def round_frac_half_away(val: Fraction) -> int:
+    """Exact half-away-from-zero rounding of a Fraction to the nearest integer."""
+    if val >= 0:
+        return int((2 * val.numerator + val.denominator) // (2 * val.denominator))
+    pos = -val
+    return -int((2 * pos.numerator + pos.denominator) // (2 * pos.denominator))
+
+
 def eval_rows_exact(rows: list[dict], y_dollars: int, rate_is_decimal: bool = False) -> tuple[Fraction, int]:
     """Evaluate bracket rows in exact rationals and whole-dollar IRS half-away rounding."""
     if y_dollars <= 0:
@@ -585,10 +593,35 @@ def eval_rows_exact(rows: list[dict], y_dollars: int, rate_is_decimal: bool = Fa
             top = y if y < hi else hi
             if top > ov:
                 exact += (top - ov) * rates[i]
-    # Half-away-from-zero whole-dollar rounding for non-negative values
-    num, den = exact.numerator, exact.denominator
-    rounded = (2 * num + den) // (2 * den)
-    return exact, int(rounded)
+    rounded = round_frac_half_away(exact)
+    return exact, rounded
+
+
+def eval_rows_slice_rounded_cents(rows: list[dict], y_dollars: int, rate_is_decimal: bool = False) -> int:
+    """Mirror Rust `eval_brackets` / `bracket_tax` cent rounding per slice."""
+    if y_dollars <= 0:
+        return 0
+    has_base = any("base" in r for r in rows)
+    overs = [parse_frac(r["over"]) for r in rows]
+    rates = [parse_schedule_rate(r["rate"], rate_is_decimal) for r in rows]
+    y = Fraction(y_dollars)
+    if has_base:
+        idx = 0
+        for i, ov in enumerate(overs):
+            if y > ov:
+                idx = i
+        base_cents = round_frac_half_away(parse_frac(rows[idx].get("base", "0")) * 100)
+        slice_cents = round_frac_half_away((y - overs[idx]) * 100 * rates[idx])
+        return base_cents + slice_cents
+    total_cents = 0
+    for i, ov in enumerate(overs):
+        if y <= ov:
+            break
+        hi = overs[i + 1] if i + 1 < len(overs) else y
+        top = y if y < hi else hi
+        if top > ov:
+            total_cents += round_frac_half_away((top - ov) * 100 * rates[i])
+    return total_cents
 
 
 def build_reference_vectors(loaded_sources: list[tuple[str, dict]]) -> dict:
@@ -627,13 +660,15 @@ def build_reference_vectors(loaded_sources: list[tuple[str, dict]]) -> dict:
                 cases = []
                 for y in sample_points:
                     exact = Fraction(max(0, y - ex_dollars)) * rate_f
-                    rounded = (2 * exact.numerator + exact.denominator) // (2 * exact.denominator)
-                    cents_q = exact * 100
-                    exact_cents = int((2 * cents_q.numerator + cents_q.denominator) // (2 * cents_q.denominator))
+                    rounded = round_frac_half_away(exact)
+                    exact_cents = round_frac_half_away(exact * 100)
+                    slice_rounded_cents = exact_cents
+                    assert abs(slice_rounded_cents - exact_cents) <= 1
                     cases.append({
                         "taxable_dollars": y,
                         "exact_cents": exact_cents,
-                        "rounded_dollars": int(rounded),
+                        "slice_rounded_cents": slice_rounded_cents,
+                        "rounded_dollars": rounded,
                     })
             else:
                 rows = sec[key] if kind == "progressive" else sec["schedule"]
@@ -642,15 +677,21 @@ def build_reference_vectors(loaded_sources: list[tuple[str, dict]]) -> dict:
                 for ov in overs:
                     pts.update([ov, ov + 1, ov + 500])
                 pts.update([50_000, 250_000, 1_000_000])
+                max_drift = max(1, (len(rows) + 1) // 2)
                 cases = []
                 for y in sorted(pts):
                     exact, rounded = eval_rows_exact(rows, y, rate_is_decimal=rate_is_decimal)
-                    cents_q = exact * 100
-                    exact_cents = int((2 * cents_q.numerator + cents_q.denominator) // (2 * cents_q.denominator))
+                    exact_cents = round_frac_half_away(exact * 100)
+                    slice_rounded_cents = eval_rows_slice_rounded_cents(rows, y, rate_is_decimal=rate_is_decimal)
+                    assert abs(slice_rounded_cents - exact_cents) <= max_drift, (
+                        f"{rel} [{section}].{key} y={y}: slice_rounded_cents={slice_rounded_cents} "
+                        f"vs exact_cents={exact_cents} exceeds max drift {max_drift}"
+                    )
                     cases.append({
                         "taxable_dollars": y,
                         "exact_cents": exact_cents,
-                        "rounded_dollars": int(rounded),
+                        "slice_rounded_cents": slice_rounded_cents,
+                        "rounded_dollars": rounded,
                     })
             out_entries.append({
                 "file": rel,

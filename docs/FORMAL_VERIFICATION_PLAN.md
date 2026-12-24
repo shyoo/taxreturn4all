@@ -1,0 +1,85 @@
+# Formal Verification Expansion Plan
+
+Roadmap for turning Tax Return 4 All's formal verification suite from a small set of hand-transcribed shadow models into a code-linked, CI-enforced, multi-layer assurance pipeline.
+
+## 1. Baseline Audit (Pre-Phase 0)
+
+| Layer | Existing Artifacts | Measured Coverage & Gaps |
+| --- | --- | --- |
+| **Lean 4** | `formal/lean/T4A/{Money,Brackets,Carryover,Vectors}.lean` (`lean v4.36.0`) | ~467 LOC modeling 3 primitives (`divRoundHalfAway`/`roundDollars`, generic `evalBrackets`, generic `applyFifo`) on unbounded `Int`. **Zero code-to-proof link**: linked to Rust only via 69 finite test vectors in `crates/t4a-testkit/tests/lean_vectors.rs`. `Brackets.lean` does not model sorting or `i64`/`i128` overflow bounds. |
+| **Z3 SMT** | `formal/z3/{verify_money,verify_brackets,verify_invariants}.py`, `known_cliffs.toml`, `bracket_vectors.json` | Strongest existing layer for progressive/flat bracket TOMLs (94 files + 4 inline Rust schedules), but **no** phase-out, FPL, credit-limit, AMT, QBI, or dependent-care table checks. `verify_money.py` and `verify_invariants.py` mirror Rust in Python. `formal_drift_conformance.rs` allowed `±2c` tolerance on bracket evaluators. |
+| **TLA+ / TLC** | `formal/tla/{FactGraph,SessionSafety}.tla` (TLC 2.19) | Toy 4-node graph (`MaxDocs = 2`, 400 distinct states) and 6-fact session (`MaxSchC = 2, MaxVehicles = 1`, 800,316 states). Omits `explicit_derived_overrides` / `mask_self`, batch `propagate_inputs`, `remove_input_deferred`, `HistoryStore` autosave/restore, `update_document_with_owner`, Form 1040-X `amend`, and carryover roll-forward. Only checked against Rust via a single 65-step deterministic RNG trace. |
+| **CI Enforcement** | `.github/workflows/ci.yml` | Runs `check`, `e2e`, and `desktop`. **`cargo xtask verify-formal` did not run in CI**, and nothing blocked `sorry`, `admit`, or `axiom` in Lean files. |
+| **Tax Engine Scope** | `crates/t4a-fed-2026/src/rules/` (50+ modules) | `< 2%` of actual tax computation covered. Zero formal coverage of QDCGT / 47-line Schedule D Tax Worksheet, Social Security benefits, apportionment/OSTC, QBI (8995/8995-A), EIC/CTC/ACTC, Form 8962 PTC, AMT (6251 / CA Sch P), Form 1116 FTC, Form 8606, Form 8889/5329, or `export.rs` / `crypto.rs`. |
+
+## 2. Strengths, Constraints & Platform Reality
+
+### Architectural Strengths
+- `[workspace.lints.rust] unsafe_code = "forbid"` — pure safe Rust throughout.
+- `[workspace.lints.clippy] float_arithmetic = "deny"` — exact integer/rational `Money` (`i64` cents) and `Rate` (`i128` ratio) arithmetic everywhere.
+- Several high-value helpers (`t4a-money`, `t4a-states-common::{apportionment,ostc,tax,carryover}`, `t4a-fed-2026/src/tax_computation.rs`) are already pure or nearly pure functions.
+
+### Hard Constraints
+1. **Immutable TY2025 year crates:** Never refactor shipped `t4a-fed-2025`, `t4a-ca-2025`, `t4a-ny-2025`, or `t4a-states-2025` tax math for extraction. Extractable pure kernels live in shared crates (`t4a-money-core`, `t4a-tax-kernel`) consumed by **TY2026+** and shared helpers.
+2. **Graph-closure coupling:** Most federal/state rules currently mix `EvalContext` reads and `Params::load()` (`OnceLock`) inside closures (`|c| { ... }`). Separating pure worksheet kernels (`fn compute_*(in: &Input, p: &Params) -> Output`) from thin graph glue (`|c| compute_*(read(c), &p)`) makes the math directly extractable with zero runtime overhead.
+3. **Windows dev host vs Linux CI:** Charon/Aeneas (OCaml/OPAM + custom `rustc` driver) and Kani (CBMC) are Linux-first.
+   - Run Charon/Aeneas extraction and Kani on **`ubuntu-latest` CI** (or optional local WSL2/Docker).
+   - Commit Aeneas-generated `.lean` files under a **separate `formal/aeneas/` Lake project** pinned to Aeneas's required `lean-toolchain` (decoupled from `formal/lean/lean-toolchain` `v4.36.0`).
+   - Native Windows developers run `lake build` directly on `formal/aeneas/` and `formal/lean/`, while CI enforces extraction freshness (`git diff --exit-code`).
+
+## 3. Five-Layer Verification Architecture
+
+| Layer | Tool | Targets | What It Proves |
+| --- | --- | --- | --- |
+| **L1. Code-level functional proofs** | **Rust → Charon → Aeneas → Lean 4** | Pure kernels: `t4a-money-core`, `t4a-tax-kernel` (brackets, FIFO, apportionment, OSTC, QDCGT, Sch D WS, SS benefits, Cap Loss Carryover, QBI 8995/8995-A, EIC/CTC/ACTC, Form 8962, 8606, 8889, 1040-X diff) | Unbounded mathematical correctness + panic/overflow-freedom directly on real Rust code (eliminates spec-implementation drift). |
+| **L2. Safety & stateful Rust checks** | **Kani** (CBMC bounded model checker); *Verus optional later* | `t4a-money` (incl. `parse_scaled`), `t4a-graph` (CSR `TopoNode`, `mask_self`, incremental == cold), `t4a-model` (repeat-group renumbering, `parse_doc_box_value`), `t4a-session` (`validate_filing_export` refusal gate, `T4A_ENC_02` framing) | Zero panics/overflows/UB; export cannot succeed with `Error`/`Unsupported` diagnostic; bounded graph & repeat-group soundness on unmodified Rust. |
+| **L3. Parameter-table SMT proofs** | **Z3 (Python)** (native Windows + Linux CI) | All `params*.toml`, `phase2-params.toml`, `params-f8962.toml`, and all 52 state TOMLs (TY2025 + TY2026) | Continuity, monotonicity, bounds, and undocumented-cliff detection across brackets, phase-outs (EITC, CTC, QBI, AMT, OBBBA SALT & Sch 1-A, IRA/Roth, Dependent Care, Education, 8839, PAL, CA credits), and FPL tables. |
+| **L4. Protocol & state-machine conformance** | **TLA+ (TLC)** + stateful shrinking & metamorphic Rust tests | `FactGraph.tla` / `SessionSafety.tla` + live `t4a-graph` and `t4a-session` | Models `mask_self`, `explicit_derived_overrides`, batch updates, `HistoryStore`, `update_document_with_owner`, `1040-X`, and carryover roll-forward; checks thousands of transitions and metamorphic tax invariants against real Rust. |
+| **L5. Governance & CI** | **GitHub Actions + `xtask`** | `.github/workflows/ci.yml`, `xtask/src/formal.rs` | Runs formal suite in CI, blocks `sorry`/`admit`/`axiom`, verifies Aeneas freshness (Phase 1+), and prints `cargo xtask formal-coverage` + Trusted Computing Base (TCB) ledger. |
+
+## 4. Phased Roadmap
+
+### Phase 0 — CI Gate, Zero-`sorry` Scanner, Expanded Z3 & Stateful Conformance *(Implemented)*
+- [x] Document this roadmap in `docs/FORMAL_VERIFICATION_PLAN.md`.
+- [x] Add `formal/z3/verify_phaseouts.py` covering live TY2025/TY2026 TOML parameters: Form 8962 FPL & Table 2 (249 TY2025 / 167 TY2026 entries) + repayment caps, SALT cap & MFS symmetry, EITC trapezoid, CTC & OBBBA Schedule 1-A deductions, QBI (`[qbi]` / `[f8995a]` consistency), AMT exemption & breakpoint continuity, Dependent Care rate tables, IRA/Roth, Student Loan Interest, Education Credits, Form 8839, Rental PAL, and CA exemption/itemized/YCTC/FYTC/Dependent Care/Renter's/AMT parameters.
+- [x] Tighten `formal/z3/verify_brackets.py` to emit `slice_rounded_cents` and tighten `crates/t4a-testkit/tests/formal_drift_conformance.rs` to exact `0c` parity on incremental/flat bracket schedules.
+- [x] Add zero-`sorry` / zero-`admit` / zero-`axiom` Lean scanner in `xtask/src/formal.rs` (comment- and string-aware, unit-tested) and run `verify_phaseouts.py` from `cargo xtask verify-formal --z3`.
+- [x] Add `cargo xtask formal-coverage [--json]` reporting Lean/Aeneas/Kani/Z3/TLA+ counts, tax-engine scope, and TCB assumptions.
+- [x] Add parallel `formal` job (`ubuntu-latest`) in `.github/workflows/ci.yml` running `cargo xtask verify-formal --all` and `cargo xtask formal-coverage`.
+- [x] Upgrade `crates/t4a-testkit/tests/formal_drift_conformance.rs` with:
+  - `graph_state_machine_incremental_matches_cold_across_200_seeds` (200 seeded × 40-op sequences with delta-shrinking over `set_value`, wildcard deps, `remove_input_deferred`, `propagate_inputs`, `reads_self`/`mask_self`, `explicit_derived_overrides`, and `recompute_all`),
+  - expanded `Session` traces exercising `update_document_with_owner` and `autosave_return`/`list_history_snapshots`/`restore_history_snapshot` across multiple seeds,
+  - `metamorphic_tax_invariants_hold_across_random_returns` (24 seeded synthetic TY2025 CA & TY2026 NY returns verifying withholding linearity, nonrefundable credit caps, W-2 Box 15 state isolation, and `regular_tax` monotonicity).
+
+### Phase 1 — Rust → Charon → Aeneas → Lean 4 Pilot (`t4a-money-core`) *(Planned)*
+1. Extract pure arithmetic subcrate `crates/t4a-money-core` (`#![no_std]`, `#![forbid(unsafe_code)]`, no `serde`/`String`/`FromStr`/`Display`) containing `Money`, `Rate`, `div_round_half_away`, `div_round_half_away_i128`, `mul_div_round`, `div_rate_ceil_dollars`, `round_places`, `clamp_unit`, `gcd`, and ordering/arithmetic ops; re-export from `crates/t4a-money/src/lib.rs` with zero API breakage.
+2. Create `formal/aeneas/` (separate Lake project pinned to Aeneas's `backends/lean/lean-toolchain` + Aeneas Lean stdlib) and `scripts/extract-aeneas.sh` running `charon cargo --preset=aeneas` + `aeneas -backend lean`.
+3. Add a Linux CI check enforcing extraction freshness (`git diff --exit-code`) and `lake build` with zero `sorry`.
+4. Prove all `Money.lean` properties plus panic/overflow-freedom directly on the Aeneas-extracted Rust definitions, then retire the hand-transcribed `Money.lean` shadow model.
+
+### Phase 2 — Pure Tax Kernel Crate (`t4a-tax-kernel`) + Aeneas/Lean 4 Expansion *(Planned)*
+Create `crates/t4a-tax-kernel` (pure structs/slices/fixed arrays, no `HashMap`/`OnceLock`/`serde`, consumed by `t4a-states-common` and TY2026+ crates while leaving TY2025 untouched):
+- **Wave 2A (Shared primitives):** `eval_brackets_sorted`, `eval_flat_tax`, `apply_fifo_carryover`, `apportionment`, `ostc`, `itemized` (Pease, medical 7.5% floor) — retiring `Brackets.lean` & `Carryover.lean` shadow models.
+- **Wave 2B (Core Federal TY2026 worksheets):** `qdcgt_worksheet`, `schedule_d_tax_worksheet` (preferential dominance `l25 <= regular_tax(l1)` / `l47 <= l46`, zero-gain collapse, bucket conservation), `ss_benefits_worksheet` (`0 <= taxable <= 85% * benefits`, monotonicity, MFS-together tier-2), Capital Loss Carryover Worksheet (`$3,000`/`$1,500` cap, ST/LT conservation), and EIC/CTC/ACTC credit ordering & caps.
+- **Wave 2C (High-complexity TY2026 forms):** `f8995`/`f8995a` QBI, `f8962` PTC, `f8606` pro-rata basis conservation, `f8889` HSA family split & excess conservation, `f6251` AMT, `f1116` FTC limitation, `f1040x` (`amend.rs`) Column C = B − A & balance conservation.
+
+### Phase 3 — Kani Bounded Model Checking *(Planned, Linux CI)*
+Add `#[cfg(kani)]` harnesses (zero runtime cost):
+- `t4a-money`: exhaustive `i64`/`i128` panic/overflow-freedom on `Money`/`Rate` ops and `parse_scaled` on bounded slices.
+- `t4a-graph`: bounded 3–4 node DAGs proving incremental `set_value`/`propagate_inputs`/`remove_input_deferred` == cold `recompute_all`, `mask_self`/overrides soundness, and cycle rejection.
+- `t4a-model`: repeat-group `add`/`remove`/renumbering leaves zero orphans; `parse_doc_box_value` never panics.
+- `t4a-session`: `validate_filing_export` cannot return `Ok` with any `Error`/`Unsupported` diagnostic; `T4A_ENC_02`/`T4A_ENC_01` header parsers never panic on arbitrary bytes.
+
+### Phase 4 — Updated TLA+ Specs & Selective Deepening *(Planned)*
+- Upgrade `FactGraph.tla` (`mask_self`, `explicit_derived_overrides`, batch updates, deferred removal) and `SessionSafety.tla` (`HistoryStore`, `update_document_with_owner`, Form 1040-X `amend`, carryover roll-forward).
+- Extend `t4a-tax-kernel` to CA Schedule P AMT, NY IT-201 recapture worksheets, `f8582` PAL, `f461` EBL, `f8829`, and `f8839`.
+- Re-evaluate **Verus** only if unbounded deductive verification of `t4a-graph`'s CSR topo-sort/propagation is desired beyond Kani + TLA+.
+
+## 5. Key Risks & Mitigations
+
+| Risk | Mitigation |
+| --- | --- |
+| **Aeneas Lean version lag** vs `formal/lean/` (`v4.36.0`) | Isolate Aeneas proofs in `formal/aeneas/` with its own `lean-toolchain` and Lake project. |
+| **Charon nightly / `i128` / loop friction** | Phase 1 pilot on `t4a-money-core` validates `i64`/`i128` and `gcd` extraction before refactoring tax rules in Phase 2. |
+| **No WSL2 on Windows dev host** | Extraction & Kani run in `ubuntu-latest` CI; committed `.lean` outputs allow native Windows `lake build`. |
+| **Annual inflation parameter churn** | Keep Aeneas proofs parametric over input parameter structs; validate live TOMLs via Z3 (`verify_brackets.py`, `verify_phaseouts.py`). |

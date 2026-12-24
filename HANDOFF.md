@@ -6,13 +6,8 @@ activity in [`docs/activity_history.md`](docs/activity_history.md) and replace s
 
 ## Where things stand
 
-- **Coverage & verification (`2026-12-04`):** `53/53` jurisdictions (`us` + `52` sub-federal TY2025),
-  `954/954` SHA-256-verified sources (`research/sources/*.toml`), `220/220` verified specs (100% of
-  active specs, plus `11` explicit `DEFERRED.md` TY2026 state notes), full formal suite passing
-  (`cargo xtask verify-formal --all`: Z3 + TLA+ TLC + Lean 4, plus `formal_drift_conformance.rs`
-  in `t4a-testkit`), `680` scenarios, and `116` official PDF field maps across `44` jurisdictions
-  (`us` + all `43` income-tax sub-federal jurisdictions; `0` missing TY2025 state maps; `76` entries
-  in `OFFICIAL_BLANKS`).
+- **Coverage & verification (`2026-12-23`):** `53/53` jurisdictions (`us` + `52` sub-federal TY2025),
+  `954/954` SHA-256-verified sources (`research/sources/*.toml`), `220/220` verified specs (100% active + `11` `DEFERRED.md` TY2026 notes), full formal suite passing (`cargo xtask verify-formal --all`: Z3 incl. `verify_phaseouts.py`, TLA+ TLC, zero-`sorry` Lean 4, `formal-coverage`, CI `formal` job, plus `formal_drift_conformance.rs`), `680` scenarios, and `116` official PDF maps (`44` jurisdictions; `76` `OFFICIAL_BLANKS`).
 - **TY2025 Federal, CA, NY & 50 Other States (immutable except approved exceptions) + Form 1040-X (`amend.rs`):** Full TY2025
   `t4a-fed-2025`, `t4a-ca-2025`, `t4a-ny-2025`, and `t4a-states-2025` (`52` sub-federal modules, `116`
   official PDF maps — `111` AcroForm incl. `f1040x` 88-field, `f8995a` 111-field, & `caschd` 125-field maps + `5` overlay maps in `t4a-pdf` —
@@ -181,8 +176,8 @@ activity in [`docs/activity_history.md`](docs/activity_history.md) and replace s
     by `ui_guidelines.spec.ts` (static) and `expectOpensSeparateSurface()` (`app/e2e/driver.ts`).
   - Licensed under **Apache-2.0** only (`LICENSE`; switched from dual `MIT OR Apache-2.0` on `2026-12-23`). `Cargo.toml` and `app/src-tauri/Cargo.toml` use `debug = "line-tables-only"`, and
     `.warmstart/project.json` runs `node scripts/prune-target.mjs` (`25 GiB` / `12 GiB` caps).
-  - Set-aside branches not to merge without revision: `t1251` (`b12c290`), `t1280` (`6b709ae`),
-    `t1292`. FBAR open question 4 (joint Schedule B line 7a/7b) awaits owner decision. (`UX-109`/`09 #1` & `29 #5` approved & implemented `2026-12-06`.)
+  - Set-aside branches not to merge without revision: `t1251` (`b12c290`), `t1280` (`6b709ae`), `t1292`. FBAR open question 4 (joint Schedule B line 7a/7b) awaits owner decision.
+- **Formal Verification Plan & Phase 0 (`2026-12-23`, [`docs/FORMAL_VERIFICATION_PLAN.md`](docs/FORMAL_VERIFICATION_PLAN.md)):** Added 5-layer roadmap (Rust → Charon → Aeneas → Lean 4, Kani, Z3, TLA+/conformance, CI/TCB); implemented Phase 0: `formal/z3/verify_phaseouts.py` (TY2025/TY2026 FPL, SALT, EITC, CTC/Sch 1-A, QBI, AMT, Dep Care, IRA/SLI/Ed/8839/PAL, CA credits/AMT), `0c` `slice_rounded_cents` bracket parity, zero-`sorry`/`admit`/`axiom` Lean scanner + `cargo xtask formal-coverage [--json]`, CI `formal` job (`ci.yml`), and `formal_drift_conformance.rs` stateful shrinking (`t4a-graph` 200×40 ops), `HistoryStore`/owner `Session` traces, and 24-return metamorphic invariants. Next: Phase 1 (`t4a-money-core` + `formal/aeneas/`).
 
 ## Human-only & future gates
 

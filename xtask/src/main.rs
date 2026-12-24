@@ -8,7 +8,8 @@
 //! - `pdf-fields <pdf>` — dump every AcroForm field (name, type, page, rectangle) to help mapping.
 //! - `pdf-migrate-batch [--year 2026]` — audit prior-year `.fields.toml` maps against cached draft PDFs.
 //! - `coverage-report [--json]` — print a coverage scorecard across `us` and all 52 sub-federal jurisdictions.
-//! - `verify-formal [--z3] [--tla] [--lean] [--all]` — run Z3 proofs, TLA+ TLC model checks, and Lean 4 vector checks.
+//! - `verify-formal [--z3] [--tla] [--lean] [--all]` — run Z3 proofs, TLA+ TLC model checks, and Lean 4 checks.
+//! - `formal-coverage [--json]` — print formal verification coverage and TCB summary.
 //! - `test-fast [--jobs N]` — run all workspace test binaries in parallel while preserving intra-binary `OnceLock` caches.
 //! - `verify-landing [--jobs N]` — run `fmt`, `pii-scan`, `clippy`, `test-fast`, and Playwright E2E end-to-end.
 
@@ -40,11 +41,12 @@ fn main() -> ExitCode {
         Some("pdf-migrate-batch") => pdf::run_migrate_batch(&args[1..]),
         Some("coverage-report") => coverage::run(&args[1..]),
         Some("verify-formal") => formal::run(&args[1..]),
+        Some("formal-coverage") => formal::run_formal_coverage(&args[1..]),
         Some("test-fast") => landing::run_test_fast(&args[1..]),
         Some("verify-landing") => landing::run_verify_landing(&args[1..]),
         _ => {
             eprintln!(
-                "usage: cargo xtask pii-scan [--staged] | fetch-sources [--update] [--filter <substr>] | pdf-fields <pdf> | pdf-migrate <old-map.fields.toml> <new-blank.pdf> [--year 2026] [--source <id>] [--pdf <filename>] [--write <out.fields.toml>] [--json] | pdf-migrate-batch [--year 2026] [--from-year 2025] [--cache-dir <dir>] [--json] | coverage-report [--json] | verify-formal [--z3] [--tla] [--lean] [--all] | test-fast [--jobs N] | verify-landing [--jobs N]"
+                "usage: cargo xtask pii-scan [--staged] | fetch-sources [--update] [--filter <substr>] | pdf-fields <pdf> | pdf-migrate <old-map.fields.toml> <new-blank.pdf> [--year 2026] [--source <id>] [--pdf <filename>] [--write <out.fields.toml>] [--json] | pdf-migrate-batch [--year 2026] [--from-year 2025] [--cache-dir <dir>] [--json] | coverage-report [--json] | verify-formal [--z3] [--tla] [--lean] [--all] | formal-coverage [--json] | test-fast [--jobs N] | verify-landing [--jobs N]"
             );
             ExitCode::FAILURE
         }

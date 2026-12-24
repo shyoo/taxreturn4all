@@ -3,11 +3,14 @@
 //! Orchestrates Z3 SMT proofs, TLA+ TLC model checking, and Lean 4 executable
 //! golden-vector parity checks.
 
+use std::collections::BTreeSet;
 use std::ffi::OsString;
 use std::fs;
 use std::io::Read;
 use std::path::{Path, PathBuf};
 use std::process::{Command, ExitCode};
+
+use serde::Serialize;
 
 use crate::repo_root;
 
@@ -84,6 +87,7 @@ fn run_z3(root: &Path) -> Result<(), String> {
     let scripts = [
         "formal/z3/verify_money.py",
         "formal/z3/verify_brackets.py",
+        "formal/z3/verify_phaseouts.py",
         "formal/z3/verify_invariants.py",
     ];
     for script in scripts {
@@ -181,6 +185,9 @@ fn run_lean(root: &Path) -> Result<(), String> {
     let lean_dir = root.join("formal/lean");
     let path_env = build_elan_path();
 
+    println!("==> Checking formal/lean (and formal/aeneas if present) for sorry/admit/axiom...");
+    verify_lean_no_sorry_or_axiom(root)?;
+
     println!("==> Running `lake build` in formal/lean/...");
     let mut build_cmd = Command::new("lake");
     build_cmd.arg("build").current_dir(&lean_dir);
@@ -251,4 +258,507 @@ fn build_elan_path() -> Option<OsString> {
         joined.push(current);
     }
     Some(joined)
+}
+
+const FORBIDDEN_LEAN_TOKENS: &[&str] = &["sorry", "admit", "axiom"];
+
+/// Strips Lean `--` line comments, nested `/- ... -/` block comments, and double-quoted strings,
+/// returning `(line_number, token)` pairs for any forbidden proof-escape tokens found.
+fn find_forbidden_lean_tokens(src: &str) -> Vec<(usize, String)> {
+    let bytes = src.as_bytes();
+    let len = bytes.len();
+    let mut i = 0;
+    let mut line = 1usize;
+    let mut block_depth = 0usize;
+    let mut found = Vec::new();
+
+    while i < len {
+        let b = bytes[i];
+        if block_depth > 0 {
+            if b == b'/' && i + 1 < len && bytes[i + 1] == b'-' {
+                block_depth += 1;
+                i += 2;
+            } else if b == b'-' && i + 1 < len && bytes[i + 1] == b'/' {
+                block_depth -= 1;
+                i += 2;
+            } else {
+                if b == b'\n' {
+                    line += 1;
+                }
+                i += 1;
+            }
+            continue;
+        }
+
+        if b == b'-' && i + 1 < len && bytes[i + 1] == b'-' {
+            i += 2;
+            while i < len && bytes[i] != b'\n' {
+                i += 1;
+            }
+            continue;
+        }
+        if b == b'/' && i + 1 < len && bytes[i + 1] == b'-' {
+            block_depth = 1;
+            i += 2;
+            continue;
+        }
+        if b == b'"' {
+            i += 1;
+            while i < len {
+                match bytes[i] {
+                    b'\\' => {
+                        if i + 1 < len && bytes[i + 1] == b'\n' {
+                            line += 1;
+                        }
+                        i += 2;
+                    }
+                    b'"' => {
+                        i += 1;
+                        break;
+                    }
+                    b'\n' => {
+                        line += 1;
+                        i += 1;
+                    }
+                    _ => i += 1,
+                }
+            }
+            continue;
+        }
+
+        if is_lean_ident_start(b) {
+            let start = i;
+            let start_line = line;
+            i += 1;
+            while i < len && is_lean_ident_continue(bytes[i]) {
+                i += 1;
+            }
+            let tok = &src[start..i];
+            if FORBIDDEN_LEAN_TOKENS.contains(&tok) {
+                found.push((start_line, tok.to_string()));
+            }
+            continue;
+        }
+
+        if b == b'\n' {
+            line += 1;
+        }
+        i += 1;
+    }
+
+    found
+}
+
+fn is_lean_ident_start(b: u8) -> bool {
+    b.is_ascii_alphabetic() || b == b'_'
+}
+
+fn is_lean_ident_continue(b: u8) -> bool {
+    b.is_ascii_alphanumeric() || b == b'_' || b == b'\''
+}
+
+fn collect_files_with_ext(dir: &Path, ext: &str, skip_dir: &str, out: &mut Vec<PathBuf>) {
+    let Ok(entries) = fs::read_dir(dir) else {
+        return;
+    };
+    for entry in entries.flatten() {
+        let path = entry.path();
+        let name = entry.file_name();
+        if path.is_dir() {
+            if name == skip_dir {
+                continue;
+            }
+            collect_files_with_ext(&path, ext, skip_dir, out);
+        } else if path.extension().and_then(|e| e.to_str()) == Some(ext) {
+            out.push(path);
+        }
+    }
+}
+
+fn verify_lean_no_sorry_or_axiom(root: &Path) -> Result<(), String> {
+    let mut files = Vec::new();
+    for subdir in ["formal/lean", "formal/aeneas"] {
+        let dir = root.join(subdir);
+        if dir.is_dir() {
+            collect_files_with_ext(&dir, "lean", ".lake", &mut files);
+        }
+    }
+    files.sort();
+
+    let mut violations = Vec::new();
+    for file in &files {
+        let src = fs::read_to_string(file)
+            .map_err(|e| format!("failed to read {}: {e}", file.display()))?;
+        let rel = file
+            .strip_prefix(root)
+            .unwrap_or(file)
+            .to_string_lossy()
+            .replace('\\', "/");
+        for (line_no, tok) in find_forbidden_lean_tokens(&src) {
+            violations.push(format!("{rel}:{line_no}:{tok}"));
+        }
+    }
+
+    if !violations.is_empty() {
+        return Err(format!(
+            "forbidden Lean proof tokens detected:\n  {}",
+            violations.join("\n  ")
+        ));
+    }
+    println!(
+        "  [PASS] Zero sorry/admit/axiom across {} Lean file(s).",
+        files.len()
+    );
+    Ok(())
+}
+
+#[derive(Debug, Serialize)]
+struct FormalCoverageReport {
+    lean: LeanCoverage,
+    aeneas: AeneasCoverage,
+    kani: KaniCoverage,
+    z3: Z3Coverage,
+    tla: TlaCoverage,
+    tax_engine_scope: TaxEngineScope,
+    tcb: Vec<String>,
+}
+
+#[derive(Debug, Serialize)]
+struct LeanCoverage {
+    files: usize,
+    theorems_and_lemmas: usize,
+    forbidden_tokens: usize,
+    golden_vectors: usize,
+}
+
+#[derive(Debug, Serialize)]
+struct AeneasCoverage {
+    extracted_crates: usize,
+    lean_files: usize,
+}
+
+#[derive(Debug, Serialize)]
+struct KaniCoverage {
+    proof_harnesses: usize,
+}
+
+#[derive(Debug, Serialize)]
+struct Z3Coverage {
+    scripts: usize,
+    bracket_tables: usize,
+    documented_cliffs: usize,
+}
+
+#[derive(Debug, Serialize)]
+struct TlaCoverage {
+    specs: usize,
+    invariants: Vec<String>,
+}
+
+#[derive(Debug, Serialize)]
+struct TaxEngineScope {
+    fed_2026_rule_modules: usize,
+    pure_verified_kernels: usize,
+}
+
+fn count_lean_theorems(src: &str) -> usize {
+    src.lines()
+        .map(str::trim_start)
+        .filter(|l| {
+            !l.starts_with("--")
+                && (l.starts_with("theorem ")
+                    || l.starts_with("lemma ")
+                    || l.starts_with("private theorem ")
+                    || l.starts_with("private lemma "))
+        })
+        .count()
+}
+
+fn count_kani_harnesses(crates_dir: &Path) -> usize {
+    let mut rs_files = Vec::new();
+    collect_files_with_ext(crates_dir, "rs", "target", &mut rs_files);
+    rs_files
+        .iter()
+        .filter_map(|p| fs::read_to_string(p).ok())
+        .map(|s| s.matches("#[kani::proof]").count())
+        .sum()
+}
+
+fn collect_tla_invariants(tla_dir: &Path) -> Vec<String> {
+    let mut cfg_files = Vec::new();
+    collect_files_with_ext(tla_dir, "cfg", "states", &mut cfg_files);
+    cfg_files.sort();
+    let mut invs = BTreeSet::new();
+    for cfg in cfg_files {
+        let Ok(src) = fs::read_to_string(&cfg) else {
+            continue;
+        };
+        let mut in_inv = false;
+        for raw in src.lines() {
+            let line = raw.split("\\*").next().unwrap_or("").trim();
+            if line.is_empty() {
+                continue;
+            }
+            if let Some(rest) = line
+                .strip_prefix("INVARIANTS")
+                .or_else(|| line.strip_prefix("INVARIANT"))
+            {
+                in_inv = true;
+                for name in rest.split_whitespace() {
+                    invs.insert(name.to_string());
+                }
+            } else if line.starts_with("SPECIFICATION")
+                || line.starts_with("CONSTANT")
+                || line.starts_with("PROPERTY")
+                || line.starts_with("CONSTRAINT")
+                || line.starts_with("INIT")
+                || line.starts_with("NEXT")
+                || line.starts_with("SYMMETRY")
+            {
+                in_inv = false;
+            } else if in_inv {
+                for name in line.split_whitespace() {
+                    invs.insert(name.to_string());
+                }
+            }
+        }
+    }
+    invs.into_iter().collect()
+}
+
+pub fn run_formal_coverage(args: &[String]) -> ExitCode {
+    let mut json = false;
+    for arg in args {
+        match arg.as_str() {
+            "--json" => json = true,
+            other => {
+                eprintln!("formal-coverage: unknown argument {other:?}");
+                eprintln!("usage: cargo xtask formal-coverage [--json]");
+                return ExitCode::FAILURE;
+            }
+        }
+    }
+
+    let root = repo_root();
+
+    let mut lean_files = Vec::new();
+    collect_files_with_ext(&root.join("formal/lean"), "lean", ".lake", &mut lean_files);
+    let mut lean_theorems = 0usize;
+    let mut lean_forbidden = 0usize;
+    for f in &lean_files {
+        if let Ok(src) = fs::read_to_string(f) {
+            lean_theorems += count_lean_theorems(&src);
+            lean_forbidden += find_forbidden_lean_tokens(&src).len();
+        }
+    }
+
+    let golden_vectors =
+        fs::read_to_string(root.join("crates/t4a-testkit/tests/lean_vectors.json"))
+            .ok()
+            .and_then(|s| serde_json::from_str::<serde_json::Value>(&s).ok())
+            .and_then(|v| {
+                v.as_object().map(|obj| {
+                    obj.values()
+                        .filter_map(|arr| arr.as_array().map(Vec::len))
+                        .sum::<usize>()
+                })
+            })
+            .unwrap_or(0);
+
+    let aeneas_dir = root.join("formal/aeneas");
+    let mut aeneas_files = Vec::new();
+    let mut aeneas_crates = 0usize;
+    if aeneas_dir.is_dir() {
+        collect_files_with_ext(&aeneas_dir, "lean", ".lake", &mut aeneas_files);
+        if let Ok(entries) = fs::read_dir(&aeneas_dir) {
+            aeneas_crates = entries
+                .flatten()
+                .filter(|e| e.path().is_dir() && e.file_name() != ".lake")
+                .count();
+        }
+    }
+
+    let kani_harnesses = count_kani_harnesses(&root.join("crates"));
+
+    let mut z3_scripts = Vec::new();
+    collect_files_with_ext(
+        &root.join("formal/z3"),
+        "py",
+        "__pycache__",
+        &mut z3_scripts,
+    );
+    z3_scripts.retain(|p| {
+        p.file_name()
+            .and_then(|n| n.to_str())
+            .is_some_and(|n| n.starts_with("verify_"))
+    });
+    let bracket_tables = fs::read_to_string(root.join("formal/z3/bracket_vectors.json"))
+        .ok()
+        .and_then(|s| serde_json::from_str::<serde_json::Value>(&s).ok())
+        .and_then(|v| v.get("entries").and_then(|e| e.as_array()).map(Vec::len))
+        .unwrap_or(0);
+    let documented_cliffs = fs::read_to_string(root.join("formal/z3/known_cliffs.toml"))
+        .ok()
+        .and_then(|s| toml::from_str::<toml::Value>(&s).ok())
+        .and_then(|v| {
+            v.as_table().map(|t| {
+                t.values()
+                    .filter_map(|arr| arr.as_array().map(Vec::len))
+                    .sum::<usize>()
+            })
+        })
+        .unwrap_or(0);
+
+    let tla_dir = root.join("formal/tla");
+    let mut tla_specs = Vec::new();
+    collect_files_with_ext(&tla_dir, "tla", "states", &mut tla_specs);
+    let tla_invariants = collect_tla_invariants(&tla_dir);
+
+    let mut rule_files = Vec::new();
+    collect_files_with_ext(
+        &root.join("crates/t4a-fed-2026/src/rules"),
+        "rs",
+        "target",
+        &mut rule_files,
+    );
+    rule_files.retain(|p| {
+        let name = p.file_name().and_then(|n| n.to_str()).unwrap_or("");
+        name != "mod.rs" && name != "interview_catalog.rs"
+    });
+
+    let mut tcb = vec![
+        "rustc (stable) & LLVM codegen".to_string(),
+        "Lean 4 type-checking kernel".to_string(),
+        "Z3 SMT solver".to_string(),
+        "TLC2 model checker (bounded parameters)".to_string(),
+    ];
+    if aeneas_crates == 0 {
+        tcb.push(
+            "Hand-transcribed shadow specs (Lean/Z3/TLA+) linked via vectors & conformance until Phase 1 Aeneas extraction lands"
+                .to_string(),
+        );
+    }
+
+    let report = FormalCoverageReport {
+        lean: LeanCoverage {
+            files: lean_files.len(),
+            theorems_and_lemmas: lean_theorems,
+            forbidden_tokens: lean_forbidden,
+            golden_vectors,
+        },
+        aeneas: AeneasCoverage {
+            extracted_crates: aeneas_crates,
+            lean_files: aeneas_files.len(),
+        },
+        kani: KaniCoverage {
+            proof_harnesses: kani_harnesses,
+        },
+        z3: Z3Coverage {
+            scripts: z3_scripts.len(),
+            bracket_tables,
+            documented_cliffs,
+        },
+        tla: TlaCoverage {
+            specs: tla_specs.len(),
+            invariants: tla_invariants,
+        },
+        tax_engine_scope: TaxEngineScope {
+            fed_2026_rule_modules: rule_files.len(),
+            pure_verified_kernels: aeneas_crates,
+        },
+        tcb,
+    };
+
+    if json {
+        println!(
+            "{}",
+            serde_json::to_string_pretty(&report).expect("serialize formal coverage")
+        );
+    } else {
+        println!("Formal Verification Coverage");
+        println!("----------------------------");
+        println!(
+            "Lean 4:      {} files, {} theorems/lemmas, {} sorry/admit/axiom, {} golden vectors",
+            report.lean.files,
+            report.lean.theorems_and_lemmas,
+            report.lean.forbidden_tokens,
+            report.lean.golden_vectors
+        );
+        println!(
+            "Aeneas:      {} extracted crates, {} generated Lean files",
+            report.aeneas.extracted_crates, report.aeneas.lean_files
+        );
+        println!(
+            "Kani:        {} #[kani::proof] harnesses",
+            report.kani.proof_harnesses
+        );
+        println!(
+            "Z3 SMT:      {} scripts, {} bracket vector tables, {} cited cliffs/roundings",
+            report.z3.scripts, report.z3.bracket_tables, report.z3.documented_cliffs
+        );
+        println!(
+            "TLA+ / TLC:  {} specs, {} invariants ({})",
+            report.tla.specs,
+            report.tla.invariants.len(),
+            report.tla.invariants.join(", ")
+        );
+        println!(
+            "Engine:      {} pure verified kernels / {} TY2026 federal rule modules",
+            report.tax_engine_scope.pure_verified_kernels,
+            report.tax_engine_scope.fed_2026_rule_modules
+        );
+        println!("TCB:");
+        for item in &report.tcb {
+            println!("  - {item}");
+        }
+    }
+
+    if report.lean.forbidden_tokens > 0 {
+        eprintln!(
+            "formal-coverage: found {} forbidden Lean tokens (sorry/admit/axiom)",
+            report.lean.forbidden_tokens
+        );
+        return ExitCode::FAILURE;
+    }
+    ExitCode::SUCCESS
+}
+
+#[cfg(test)]
+mod tests {
+    use super::find_forbidden_lean_tokens;
+
+    #[test]
+    fn lean_scanner_ignores_comments_strings_and_substrings() {
+        let clean = r#"
+-- sorry in a line comment
+/- sorry and /- nested admit -/ axiom -/
+def msg : String := "sorry \"admit\" axiom \\"
+def sorry_count : Nat := 0
+def axiomFree : Bool := true
+theorem ok : True := by trivial
+"#;
+        assert!(find_forbidden_lean_tokens(clean).is_empty());
+    }
+
+    #[test]
+    fn lean_scanner_catches_bare_sorry_admit_and_axiom() {
+        let bad = r#"
+theorem bad1 : True := by
+  sorry
+
+theorem bad2 : True := by
+  admit
+
+axiom bad3 : False
+"#;
+        let found = find_forbidden_lean_tokens(bad);
+        assert_eq!(
+            found,
+            vec![
+                (3, "sorry".to_string()),
+                (6, "admit".to_string()),
+                (8, "axiom".to_string()),
+            ]
+        );
+    }
 }

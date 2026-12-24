@@ -67,6 +67,54 @@ jobs:
       - run: cargo clippy --manifest-path app/src-tauri/Cargo.toml --all-targets -- -D warnings
       - run: cargo test --manifest-path app/src-tauri/Cargo.toml
 
+  formal:
+    name: formal · z3 · tla+ · lean 4
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            . -> target
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Z3 Python bindings
+        run: pip install --no-cache-dir z3-solver
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Cache elan, Lean build, and tla2tools.jar
+        id: formal-cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.elan
+            formal/lean/.lake
+            formal/.cache/tla2tools.jar
+          key: formal-${{ runner.os }}-${{ hashFiles('formal/lean/lean-toolchain', 'formal/lean/lakefile.toml') }}
+          restore-keys: |
+            formal-${{ runner.os }}-
+
+      - name: Install elan if not cached
+        run: |
+          if [ ! -x "$HOME/.elan/bin/lake" ]; then
+            curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          fi
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - run: cargo xtask verify-formal --all
+      - run: cargo xtask formal-coverage
+
   e2e:
     name: e2e · ${{ matrix.os }}
     needs: check
