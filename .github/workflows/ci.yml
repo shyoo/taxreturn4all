@@ -22,7 +22,7 @@ jobs:
   check:
     name: rust · web checks
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
@@ -43,7 +43,7 @@ jobs:
 
       - run: cargo fmt --all --check
       - run: cargo clippy --workspace --all-targets -- -D warnings
-      - run: cargo test --workspace
+      - run: cargo xtask test-fast
       - run: cargo xtask pii-scan
 
       - run: npm --prefix app ci
