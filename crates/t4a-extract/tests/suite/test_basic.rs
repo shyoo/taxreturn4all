@@ -181,149 +181,146 @@ fn test_round_trip_y203_it112r_it201att() {
     {
         let map_path = root().join("forms/2025/y203.fields.toml");
         let map = FieldMap::parse(&std::fs::read_to_string(map_path).unwrap()).unwrap();
-        let Some(pdf_path) = resolve_optional_pdf(&map.pdf) else {
-            return;
-        };
-        let doc = Document::load(&pdf_path).unwrap();
+        if let Some(pdf_path) = resolve_optional_pdf(&map.pdf) {
+            let doc = Document::load(&pdf_path).unwrap();
 
-        let mut values = BTreeMap::new();
-        values.insert(
-            "ny.y203.l1".into(),
-            Value::Money(Money::from_dollars(24000)),
-        );
-        values.insert("ny.y203.l4".into(), Value::Money(Money::from_dollars(1000)));
-        values.insert("ny.y203.l6".into(), Value::Money(Money::from_dollars(115)));
+            let mut values = BTreeMap::new();
+            values.insert(
+                "ny.y203.l1".into(),
+                Value::Money(Money::from_dollars(24000)),
+            );
+            values.insert("ny.y203.l4".into(), Value::Money(Money::from_dollars(1000)));
+            values.insert("ny.y203.l6".into(), Value::Money(Money::from_dollars(115)));
 
-        let printed = fill(doc, &map, &values).unwrap().flatten().unwrap();
-        let extracted = extract_document(printed.document()).unwrap();
-        assert_eq!(
-            extracted.values.get("ny.y203.l1").map(|s| s.as_str()),
-            Some("24000")
-        );
-        assert_eq!(
-            extracted.values.get("ny.y203.l4").map(|s| s.as_str()),
-            Some("1000")
-        );
-        assert_eq!(
-            extracted.values.get("ny.y203.l6").map(|s| s.as_str()),
-            Some("115")
-        );
+            let printed = fill(doc, &map, &values).unwrap().flatten().unwrap();
+            let extracted = extract_document(printed.document()).unwrap();
+            assert_eq!(
+                extracted.values.get("ny.y203.l1").map(|s| s.as_str()),
+                Some("24000")
+            );
+            assert_eq!(
+                extracted.values.get("ny.y203.l4").map(|s| s.as_str()),
+                Some("1000")
+            );
+            assert_eq!(
+                extracted.values.get("ny.y203.l6").map(|s| s.as_str()),
+                Some("115")
+            );
+        }
     }
 
     // 2. Form IT-112-R round-trip
     {
         let map_path = root().join("forms/2025/it112r.fields.toml");
         let map = FieldMap::parse(&std::fs::read_to_string(map_path).unwrap()).unwrap();
-        let Some(pdf_path) = resolve_optional_pdf(&map.pdf) else {
-            return;
-        };
-        let doc = Document::load(&pdf_path).unwrap();
+        if let Some(pdf_path) = resolve_optional_pdf(&map.pdf) {
+            let doc = Document::load(&pdf_path).unwrap();
 
-        let mut values = BTreeMap::new();
-        values.insert(
-            "ny.it112r.col_a.l22".into(),
-            Value::Money(Money::from_dollars(81000)),
-        );
-        values.insert(
-            "ny.it112r.col_b.l22".into(),
-            Value::Money(Money::from_dollars(80000)),
-        );
-        values.insert(
-            "ny.it112r.l24".into(),
-            Value::Money(Money::from_dollars(3200)),
-        );
-        values.insert(
-            "ny.it112r.l27".into(),
-            Value::Money(Money::from_dollars(3804)),
-        );
-        values.insert(
-            "ny.it112r.l34".into(),
-            Value::Money(Money::from_dollars(3200)),
-        );
+            let mut values = BTreeMap::new();
+            values.insert(
+                "ny.it112r.col_a.l22".into(),
+                Value::Money(Money::from_dollars(81000)),
+            );
+            values.insert(
+                "ny.it112r.col_b.l22".into(),
+                Value::Money(Money::from_dollars(80000)),
+            );
+            values.insert(
+                "ny.it112r.l24".into(),
+                Value::Money(Money::from_dollars(3200)),
+            );
+            values.insert(
+                "ny.it112r.l27".into(),
+                Value::Money(Money::from_dollars(3804)),
+            );
+            values.insert(
+                "ny.it112r.l34".into(),
+                Value::Money(Money::from_dollars(3200)),
+            );
 
-        let printed = fill(doc, &map, &values).unwrap().flatten().unwrap();
-        let extracted = extract_document(printed.document()).unwrap();
-        assert_eq!(
-            extracted
-                .values
-                .get("ny.it112r.col_a.l22")
-                .map(|s| s.as_str()),
-            Some("81000")
-        );
-        assert_eq!(
-            extracted
-                .values
-                .get("ny.it112r.col_b.l22")
-                .map(|s| s.as_str()),
-            Some("80000")
-        );
-        assert_eq!(
-            extracted.values.get("ny.it112r.l24").map(|s| s.as_str()),
-            Some("3200")
-        );
-        assert_eq!(
-            extracted.values.get("ny.it112r.l27").map(|s| s.as_str()),
-            Some("3804")
-        );
-        assert_eq!(
-            extracted.values.get("ny.it112r.l34").map(|s| s.as_str()),
-            Some("3200")
-        );
+            let printed = fill(doc, &map, &values).unwrap().flatten().unwrap();
+            let extracted = extract_document(printed.document()).unwrap();
+            assert_eq!(
+                extracted
+                    .values
+                    .get("ny.it112r.col_a.l22")
+                    .map(|s| s.as_str()),
+                Some("81000")
+            );
+            assert_eq!(
+                extracted
+                    .values
+                    .get("ny.it112r.col_b.l22")
+                    .map(|s| s.as_str()),
+                Some("80000")
+            );
+            assert_eq!(
+                extracted.values.get("ny.it112r.l24").map(|s| s.as_str()),
+                Some("3200")
+            );
+            assert_eq!(
+                extracted.values.get("ny.it112r.l27").map(|s| s.as_str()),
+                Some("3804")
+            );
+            assert_eq!(
+                extracted.values.get("ny.it112r.l34").map(|s| s.as_str()),
+                Some("3200")
+            );
+        }
     }
 
     // 3. Form IT-201-ATT round-trip
     {
         let map_path = root().join("forms/2025/it201att.fields.toml");
         let map = FieldMap::parse(&std::fs::read_to_string(map_path).unwrap()).unwrap();
-        let Some(pdf_path) = resolve_optional_pdf(&map.pdf) else {
-            return;
-        };
-        let doc = Document::load(&pdf_path).unwrap();
+        if let Some(pdf_path) = resolve_optional_pdf(&map.pdf) {
+            let doc = Document::load(&pdf_path).unwrap();
 
-        let mut values = BTreeMap::new();
-        values.insert(
-            "ny.it201att.l7".into(),
-            Value::Money(Money::from_dollars(250)),
-        );
-        values.insert(
-            "ny.it201att.l10".into(),
-            Value::Money(Money::from_dollars(150)),
-        );
-        values.insert(
-            "ny.it201att.l18".into(),
-            Value::Money(Money::from_dollars(400)),
-        );
-        values.insert(
-            "ny.it201att.l30".into(),
-            Value::Money(Money::from_dollars(300)),
-        );
-        values.insert(
-            "ny.it201att.l34".into(),
-            Value::Money(Money::from_dollars(175)),
-        );
+            let mut values = BTreeMap::new();
+            values.insert(
+                "ny.it201att.l7".into(),
+                Value::Money(Money::from_dollars(250)),
+            );
+            values.insert(
+                "ny.it201att.l10".into(),
+                Value::Money(Money::from_dollars(150)),
+            );
+            values.insert(
+                "ny.it201att.l18".into(),
+                Value::Money(Money::from_dollars(400)),
+            );
+            values.insert(
+                "ny.it201att.l30".into(),
+                Value::Money(Money::from_dollars(300)),
+            );
+            values.insert(
+                "ny.it201att.l34".into(),
+                Value::Money(Money::from_dollars(175)),
+            );
 
-        let printed = fill(doc, &map, &values).unwrap().flatten().unwrap();
-        let extracted = extract_document(printed.document()).unwrap();
-        assert_eq!(
-            extracted.values.get("ny.it201att.l7").map(|s| s.as_str()),
-            Some("250")
-        );
-        assert_eq!(
-            extracted.values.get("ny.it201att.l10").map(|s| s.as_str()),
-            Some("150")
-        );
-        assert_eq!(
-            extracted.values.get("ny.it201att.l18").map(|s| s.as_str()),
-            Some("400")
-        );
-        assert_eq!(
-            extracted.values.get("ny.it201att.l30").map(|s| s.as_str()),
-            Some("300")
-        );
-        assert_eq!(
-            extracted.values.get("ny.it201att.l34").map(|s| s.as_str()),
-            Some("175")
-        );
+            let printed = fill(doc, &map, &values).unwrap().flatten().unwrap();
+            let extracted = extract_document(printed.document()).unwrap();
+            assert_eq!(
+                extracted.values.get("ny.it201att.l7").map(|s| s.as_str()),
+                Some("250")
+            );
+            assert_eq!(
+                extracted.values.get("ny.it201att.l10").map(|s| s.as_str()),
+                Some("150")
+            );
+            assert_eq!(
+                extracted.values.get("ny.it201att.l18").map(|s| s.as_str()),
+                Some("400")
+            );
+            assert_eq!(
+                extracted.values.get("ny.it201att.l30").map(|s| s.as_str()),
+                Some("300")
+            );
+            assert_eq!(
+                extracted.values.get("ny.it201att.l34").map(|s| s.as_str()),
+                Some("175")
+            );
+        }
     }
 }
 
@@ -338,284 +335,298 @@ fn test_round_trip_wave4_forms() {
     {
         let map_path = root().join("forms/2025/f540nr.fields.toml");
         let map = FieldMap::parse(&std::fs::read_to_string(map_path).unwrap()).unwrap();
-        let doc = Document::load(root().join(&map.pdf)).unwrap();
+        if let Some(pdf_path) = resolve_optional_pdf(&map.pdf) {
+            let doc = Document::load(&pdf_path).unwrap();
 
-        let mut values = BTreeMap::new();
-        values.insert("ca.f540nr.l1.single".into(), Value::Checkbox(true));
-        values.insert(
-            "ca.f540nr.l13".into(),
-            Value::Money(Money::from_dollars(120000)),
-        );
-        values.insert(
-            "ca.f540nr.l19".into(),
-            Value::Money(Money::from_dollars(108920)),
-        );
-        values.insert(
-            "ca.f540nr.l32".into(),
-            Value::Money(Money::from_dollars(60000)),
-        );
-        values.insert(
-            "ca.f540nr.l42".into(),
-            Value::Money(Money::from_dollars(3200)),
-        );
-        values.insert(
-            "ca.f540nr.l74".into(),
-            Value::Money(Money::from_dollars(3120)),
-        );
-        values.insert(
-            "ca.f540nr.l81".into(),
-            Value::Money(Money::from_dollars(3500)),
-        );
-        values.insert(
-            "ca.f540nr.l101".into(),
-            Value::Money(Money::from_dollars(380)),
-        );
-        values.insert(
-            "ca.f540nr.l125".into(),
-            Value::Money(Money::from_dollars(380)),
-        );
+            let mut values = BTreeMap::new();
+            values.insert("ca.f540nr.l1.single".into(), Value::Checkbox(true));
+            values.insert(
+                "ca.f540nr.l13".into(),
+                Value::Money(Money::from_dollars(120000)),
+            );
+            values.insert(
+                "ca.f540nr.l19".into(),
+                Value::Money(Money::from_dollars(108920)),
+            );
+            values.insert(
+                "ca.f540nr.l32".into(),
+                Value::Money(Money::from_dollars(60000)),
+            );
+            values.insert(
+                "ca.f540nr.l42".into(),
+                Value::Money(Money::from_dollars(3200)),
+            );
+            values.insert(
+                "ca.f540nr.l74".into(),
+                Value::Money(Money::from_dollars(3120)),
+            );
+            values.insert(
+                "ca.f540nr.l81".into(),
+                Value::Money(Money::from_dollars(3500)),
+            );
+            values.insert(
+                "ca.f540nr.l101".into(),
+                Value::Money(Money::from_dollars(380)),
+            );
+            values.insert(
+                "ca.f540nr.l125".into(),
+                Value::Money(Money::from_dollars(380)),
+            );
 
-        let printed = fill(doc, &map, &values).unwrap().flatten().unwrap();
-        let extracted = extract_document(printed.document()).unwrap();
-        assert_eq!(extracted.per_form_page_counts.get("f540nr"), Some(&6));
-        assert_eq!(
-            extracted
-                .values
-                .get("ca.f540nr.l1.single")
-                .map(|s| s.as_str()),
-            Some("true")
-        );
-        assert_eq!(
-            extracted.values.get("ca.f540nr.l13").map(|s| s.as_str()),
-            Some("120000")
-        );
-        assert_eq!(
-            extracted.values.get("ca.f540nr.l32").map(|s| s.as_str()),
-            Some("60000")
-        );
-        assert_eq!(
-            extracted.values.get("ca.f540nr.l74").map(|s| s.as_str()),
-            Some("3120")
-        );
-        assert_eq!(
-            extracted.values.get("ca.f540nr.l125").map(|s| s.as_str()),
-            Some("380")
-        );
+            let printed = fill(doc, &map, &values).unwrap().flatten().unwrap();
+            let extracted = extract_document(printed.document()).unwrap();
+            assert_eq!(extracted.per_form_page_counts.get("f540nr"), Some(&6));
+            assert_eq!(
+                extracted
+                    .values
+                    .get("ca.f540nr.l1.single")
+                    .map(|s| s.as_str()),
+                Some("true")
+            );
+            assert_eq!(
+                extracted.values.get("ca.f540nr.l13").map(|s| s.as_str()),
+                Some("120000")
+            );
+            assert_eq!(
+                extracted.values.get("ca.f540nr.l32").map(|s| s.as_str()),
+                Some("60000")
+            );
+            assert_eq!(
+                extracted.values.get("ca.f540nr.l74").map(|s| s.as_str()),
+                Some("3120")
+            );
+            assert_eq!(
+                extracted.values.get("ca.f540nr.l125").map(|s| s.as_str()),
+                Some("380")
+            );
+        }
     }
 
     // 2. CA Schedule CA (540NR) round-trip (5 mapped sides)
     {
         let map_path = root().join("forms/2025/schcanr.fields.toml");
         let map = FieldMap::parse(&std::fs::read_to_string(map_path).unwrap()).unwrap();
-        let doc = Document::load(root().join(&map.pdf)).unwrap();
+        if let Some(pdf_path) = resolve_optional_pdf(&map.pdf) {
+            let doc = Document::load(&pdf_path).unwrap();
 
-        let mut values = BTreeMap::new();
-        values.insert(
-            "ca.schcanr.l1a.a".into(),
-            Value::Money(Money::from_dollars(120000)),
-        );
-        values.insert(
-            "ca.schcanr.l1a.d".into(),
-            Value::Money(Money::from_dollars(120000)),
-        );
-        values.insert(
-            "ca.schcanr.l1a.e".into(),
-            Value::Money(Money::from_dollars(60000)),
-        );
-        values.insert(
-            "ca.schcanr.s1.l27.d".into(),
-            Value::Money(Money::from_dollars(120000)),
-        );
-        values.insert(
-            "ca.schcanr.s1.l27.e".into(),
-            Value::Money(Money::from_dollars(60000)),
-        );
-        values.insert(
-            "ca.schcanr.l5".into(),
-            Value::Money(Money::from_dollars(54460)),
-        );
+            let mut values = BTreeMap::new();
+            values.insert(
+                "ca.schcanr.l1a.a".into(),
+                Value::Money(Money::from_dollars(120000)),
+            );
+            values.insert(
+                "ca.schcanr.l1a.d".into(),
+                Value::Money(Money::from_dollars(120000)),
+            );
+            values.insert(
+                "ca.schcanr.l1a.e".into(),
+                Value::Money(Money::from_dollars(60000)),
+            );
+            values.insert(
+                "ca.schcanr.s1.l27.d".into(),
+                Value::Money(Money::from_dollars(120000)),
+            );
+            values.insert(
+                "ca.schcanr.s1.l27.e".into(),
+                Value::Money(Money::from_dollars(60000)),
+            );
+            values.insert(
+                "ca.schcanr.l5".into(),
+                Value::Money(Money::from_dollars(54460)),
+            );
 
-        let printed = fill(doc, &map, &values).unwrap().flatten().unwrap();
-        let extracted = extract_document(printed.document()).unwrap();
-        assert_eq!(extracted.per_form_page_counts.get("schcanr"), Some(&5));
-        assert_eq!(
-            extracted.values.get("ca.schcanr.l1a.e").map(|s| s.as_str()),
-            Some("60000")
-        );
-        assert_eq!(
-            extracted
-                .values
-                .get("ca.schcanr.s1.l27.e")
-                .map(|s| s.as_str()),
-            Some("60000")
-        );
-        assert_eq!(
-            extracted.values.get("ca.schcanr.l5").map(|s| s.as_str()),
-            Some("54460")
-        );
+            let printed = fill(doc, &map, &values).unwrap().flatten().unwrap();
+            let extracted = extract_document(printed.document()).unwrap();
+            assert_eq!(extracted.per_form_page_counts.get("schcanr"), Some(&5));
+            assert_eq!(
+                extracted.values.get("ca.schcanr.l1a.e").map(|s| s.as_str()),
+                Some("60000")
+            );
+            assert_eq!(
+                extracted
+                    .values
+                    .get("ca.schcanr.s1.l27.e")
+                    .map(|s| s.as_str()),
+                Some("60000")
+            );
+            assert_eq!(
+                extracted.values.get("ca.schcanr.l5").map(|s| s.as_str()),
+                Some("54460")
+            );
+        }
     }
 
     // 3. Federal Form 4562 round-trip (3 pages)
     {
         let map_path = root().join("forms/2025/f4562.fields.toml");
         let map = FieldMap::parse(&std::fs::read_to_string(map_path).unwrap()).unwrap();
-        let doc = Document::load(root().join(&map.pdf)).unwrap();
+        if let Some(pdf_path) = resolve_optional_pdf(&map.pdf) {
+            let doc = Document::load(&pdf_path).unwrap();
 
-        let mut values = BTreeMap::new();
-        values.insert(
-            "us.f4562.l12".into(),
-            Value::Money(Money::from_dollars(10000)),
-        );
-        values.insert(
-            "us.f4562.l14".into(),
-            Value::Money(Money::from_dollars(5000)),
-        );
-        values.insert(
-            "us.f4562.l22".into(),
-            Value::Money(Money::from_dollars(15000)),
-        );
-        values.insert(
-            "us.f4562.l44".into(),
-            Value::Money(Money::from_dollars(600)),
-        );
+            let mut values = BTreeMap::new();
+            values.insert(
+                "us.f4562.l12".into(),
+                Value::Money(Money::from_dollars(10000)),
+            );
+            values.insert(
+                "us.f4562.l14".into(),
+                Value::Money(Money::from_dollars(5000)),
+            );
+            values.insert(
+                "us.f4562.l22".into(),
+                Value::Money(Money::from_dollars(15000)),
+            );
+            values.insert(
+                "us.f4562.l44".into(),
+                Value::Money(Money::from_dollars(600)),
+            );
 
-        let printed = fill(doc, &map, &values).unwrap().flatten().unwrap();
-        let extracted = extract_document(printed.document()).unwrap();
-        assert_eq!(extracted.per_form_page_counts.get("f4562"), Some(&3));
-        assert_eq!(
-            extracted.values.get("us.f4562.l12").map(|s| s.as_str()),
-            Some("10000")
-        );
-        assert_eq!(
-            extracted.values.get("us.f4562.l22").map(|s| s.as_str()),
-            Some("15000")
-        );
-        assert_eq!(
-            extracted.values.get("us.f4562.l44").map(|s| s.as_str()),
-            Some("600")
-        );
+            let printed = fill(doc, &map, &values).unwrap().flatten().unwrap();
+            let extracted = extract_document(printed.document()).unwrap();
+            assert_eq!(extracted.per_form_page_counts.get("f4562"), Some(&3));
+            assert_eq!(
+                extracted.values.get("us.f4562.l12").map(|s| s.as_str()),
+                Some("10000")
+            );
+            assert_eq!(
+                extracted.values.get("us.f4562.l22").map(|s| s.as_str()),
+                Some("15000")
+            );
+            assert_eq!(
+                extracted.values.get("us.f4562.l44").map(|s| s.as_str()),
+                Some("600")
+            );
+        }
     }
 
     // 4. Federal Form 8283 round-trip (2 pages, page 1 mapped)
     {
         let map_path = root().join("forms/2025/f8283.fields.toml");
         let map = FieldMap::parse(&std::fs::read_to_string(map_path).unwrap()).unwrap();
-        let doc = Document::load(root().join(&map.pdf)).unwrap();
+        if let Some(pdf_path) = resolve_optional_pdf(&map.pdf) {
+            let doc = Document::load(&pdf_path).unwrap();
 
-        let mut values = BTreeMap::new();
-        values.insert(
-            "us.f8283.a.l1.0.basis".into(),
-            Value::Money(Money::from_dollars(2000)),
-        );
-        values.insert(
-            "us.f8283.a.l1.0.fmv".into(),
-            Value::Money(Money::from_dollars(1200)),
-        );
+            let mut values = BTreeMap::new();
+            values.insert(
+                "us.f8283.a.l1.0.basis".into(),
+                Value::Money(Money::from_dollars(2000)),
+            );
+            values.insert(
+                "us.f8283.a.l1.0.fmv".into(),
+                Value::Money(Money::from_dollars(1200)),
+            );
 
-        let printed = fill(doc, &map, &values).unwrap().flatten().unwrap();
-        let extracted = extract_document(printed.document()).unwrap();
-        assert_eq!(extracted.per_form_page_counts.get("f8283"), Some(&2));
-        assert_eq!(
-            extracted
-                .values
-                .get("us.f8283.a.l1.0.basis")
-                .map(|s| s.as_str()),
-            Some("2000")
-        );
-        assert_eq!(
-            extracted
-                .values
-                .get("us.f8283.a.l1.0.fmv")
-                .map(|s| s.as_str()),
-            Some("1200")
-        );
+            let printed = fill(doc, &map, &values).unwrap().flatten().unwrap();
+            let extracted = extract_document(printed.document()).unwrap();
+            assert_eq!(extracted.per_form_page_counts.get("f8283"), Some(&2));
+            assert_eq!(
+                extracted
+                    .values
+                    .get("us.f8283.a.l1.0.basis")
+                    .map(|s| s.as_str()),
+                Some("2000")
+            );
+            assert_eq!(
+                extracted
+                    .values
+                    .get("us.f8283.a.l1.0.fmv")
+                    .map(|s| s.as_str()),
+                Some("1200")
+            );
+        }
     }
 
     // 5. NY Form IT-2105.9, IT-209, IT-227 round-trips
     {
         let map_path = root().join("forms/2025/it2105_9.fields.toml");
         let map = FieldMap::parse(&std::fs::read_to_string(map_path).unwrap()).unwrap();
-        let doc = Document::load(root().join(&map.pdf)).unwrap();
+        if let Some(pdf_path) = resolve_optional_pdf(&map.pdf) {
+            let doc = Document::load(&pdf_path).unwrap();
 
-        let mut values = BTreeMap::new();
-        values.insert(
-            "ny.it2105_9.l1".into(),
-            Value::Money(Money::from_dollars(4000)),
-        );
-        values.insert(
-            "ny.it2105_9.l21".into(),
-            Value::Money(Money::from_dollars(1500)),
-        );
-        values.insert(
-            "ny.it2105_9.l24".into(),
-            Value::Money(Money::from_dollars(95)),
-        );
+            let mut values = BTreeMap::new();
+            values.insert(
+                "ny.it2105_9.l1".into(),
+                Value::Money(Money::from_dollars(4000)),
+            );
+            values.insert(
+                "ny.it2105_9.l21".into(),
+                Value::Money(Money::from_dollars(1500)),
+            );
+            values.insert(
+                "ny.it2105_9.l24".into(),
+                Value::Money(Money::from_dollars(95)),
+            );
 
-        let printed = fill(doc, &map, &values).unwrap().flatten().unwrap();
-        let extracted = extract_document(printed.document()).unwrap();
-        assert_eq!(extracted.per_form_page_counts.get("it2105_9"), Some(&2));
-        assert_eq!(
-            extracted.values.get("ny.it2105_9.l24").map(|s| s.as_str()),
-            Some("95")
-        );
+            let printed = fill(doc, &map, &values).unwrap().flatten().unwrap();
+            let extracted = extract_document(printed.document()).unwrap();
+            assert_eq!(extracted.per_form_page_counts.get("it2105_9"), Some(&2));
+            assert_eq!(
+                extracted.values.get("ny.it2105_9.l24").map(|s| s.as_str()),
+                Some("95")
+            );
+        }
     }
     {
         let map_path = root().join("forms/2025/it209.fields.toml");
         let map = FieldMap::parse(&std::fs::read_to_string(map_path).unwrap()).unwrap();
-        let doc = Document::load(root().join(&map.pdf)).unwrap();
+        if let Some(pdf_path) = resolve_optional_pdf(&map.pdf) {
+            let doc = Document::load(&pdf_path).unwrap();
 
-        let mut values = BTreeMap::new();
-        values.insert(
-            "ny.it209.l16".into(),
-            Value::Money(Money::from_dollars(18000)),
-        );
-        values.insert(
-            "ny.it209.l32".into(),
-            Value::Money(Money::from_dollars(892)),
-        );
-        values.insert(
-            "ny.it209.l43".into(),
-            Value::Money(Money::from_dollars(892)),
-        );
+            let mut values = BTreeMap::new();
+            values.insert(
+                "ny.it209.l16".into(),
+                Value::Money(Money::from_dollars(18000)),
+            );
+            values.insert(
+                "ny.it209.l32".into(),
+                Value::Money(Money::from_dollars(892)),
+            );
+            values.insert(
+                "ny.it209.l43".into(),
+                Value::Money(Money::from_dollars(892)),
+            );
 
-        let printed = fill(doc, &map, &values).unwrap().flatten().unwrap();
-        let extracted = extract_document(printed.document()).unwrap();
-        assert_eq!(extracted.per_form_page_counts.get("it209"), Some(&4));
-        assert_eq!(
-            extracted.values.get("ny.it209.l16").map(|s| s.as_str()),
-            Some("18000")
-        );
-        assert_eq!(
-            extracted.values.get("ny.it209.l32").map(|s| s.as_str()),
-            Some("892")
-        );
-        assert_eq!(
-            extracted.values.get("ny.it209.l43").map(|s| s.as_str()),
-            Some("892")
-        );
+            let printed = fill(doc, &map, &values).unwrap().flatten().unwrap();
+            let extracted = extract_document(printed.document()).unwrap();
+            assert_eq!(extracted.per_form_page_counts.get("it209"), Some(&4));
+            assert_eq!(
+                extracted.values.get("ny.it209.l16").map(|s| s.as_str()),
+                Some("18000")
+            );
+            assert_eq!(
+                extracted.values.get("ny.it209.l32").map(|s| s.as_str()),
+                Some("892")
+            );
+            assert_eq!(
+                extracted.values.get("ny.it209.l43").map(|s| s.as_str()),
+                Some("892")
+            );
+        }
     }
     {
         let map_path = root().join("forms/2025/it227.fields.toml");
         let map = FieldMap::parse(&std::fs::read_to_string(map_path).unwrap()).unwrap();
-        let doc = Document::load(root().join(&map.pdf)).unwrap();
+        if let Some(pdf_path) = resolve_optional_pdf(&map.pdf) {
+            let doc = Document::load(&pdf_path).unwrap();
 
-        let mut values = BTreeMap::new();
-        values.insert("ny.it227.l1".into(), Value::Money(Money::from_dollars(25)));
-        values.insert(
-            "ny.it227.p2.l1".into(),
-            Value::Money(Money::from_dollars(25)),
-        );
+            let mut values = BTreeMap::new();
+            values.insert("ny.it227.l1".into(), Value::Money(Money::from_dollars(25)));
+            values.insert(
+                "ny.it227.p2.l1".into(),
+                Value::Money(Money::from_dollars(25)),
+            );
 
-        let printed = fill(doc, &map, &values).unwrap().flatten().unwrap();
-        let extracted = extract_document(printed.document()).unwrap();
-        assert_eq!(extracted.per_form_page_counts.get("it227"), Some(&2));
-        assert_eq!(
-            extracted.values.get("ny.it227.l1").map(|s| s.as_str()),
-            Some("25")
-        );
-        assert_eq!(
-            extracted.values.get("ny.it227.p2.l1").map(|s| s.as_str()),
-            Some("25")
-        );
+            let printed = fill(doc, &map, &values).unwrap().flatten().unwrap();
+            let extracted = extract_document(printed.document()).unwrap();
+            assert_eq!(extracted.per_form_page_counts.get("it227"), Some(&2));
+            assert_eq!(
+                extracted.values.get("ny.it227.l1").map(|s| s.as_str()),
+                Some("25")
+            );
+            assert_eq!(
+                extracted.values.get("ny.it227.p2.l1").map(|s| s.as_str()),
+                Some("25")
+            );
+        }
     }
 }
