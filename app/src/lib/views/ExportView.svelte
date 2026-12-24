@@ -144,7 +144,7 @@
 				caResidencyStatus = status;
 				const isNr =
 					status === 'nonresident' || status === 'part_year' || status === 'part_year_resident';
-				const nonZero = (v: string | undefined) => {
+				const nonZero = (v: string | null | undefined) => {
 					if (!v) return false;
 					const n = Number(String(v).replace(/[^0-9.-]/g, ''));
 					return Number.isFinite(n) && n !== 0;
