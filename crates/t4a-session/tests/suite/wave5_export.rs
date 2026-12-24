@@ -188,11 +188,16 @@ fn test_wave5_export_f8283_section_b() {
     let _ = std::fs::create_dir_all(&temp_dir);
     let export_path = temp_dir.join("f8283_section_b_export.pdf");
 
-    let resp = session
-        .export_pdf(ExportPdfRequest {
-            path: export_path.to_str().unwrap().into(),
-        })
-        .unwrap();
+    let resp = match session.export_pdf(ExportPdfRequest {
+        path: export_path.to_str().unwrap().into(),
+    }) {
+        Ok(r) => r,
+        Err(e) if crate::skip_if_missing_cached_blank(&e, "wave5_export.rs") => {
+            let _ = std::fs::remove_dir_all(&temp_dir);
+            return;
+        }
+        Err(e) => panic!("{e}"),
+    };
     assert!(resp.forms.contains(&"f8283".into()), "{:?}", resp.forms);
 
     let doc = Document::load(&export_path).unwrap();
@@ -309,11 +314,16 @@ fn test_wave5_export_ca_schca_charity_50pct_cap() {
     let _ = std::fs::create_dir_all(&temp_dir);
     let export_path = temp_dir.join("ca_schca_charity_export.pdf");
 
-    let resp = session
-        .export_pdf(ExportPdfRequest {
-            path: export_path.to_str().unwrap().into(),
-        })
-        .unwrap();
+    let resp = match session.export_pdf(ExportPdfRequest {
+        path: export_path.to_str().unwrap().into(),
+    }) {
+        Ok(r) => r,
+        Err(e) if crate::skip_if_missing_cached_blank(&e, "wave5_export.rs") => {
+            let _ = std::fs::remove_dir_all(&temp_dir);
+            return;
+        }
+        Err(e) => panic!("{e}"),
+    };
     assert!(resp.forms.contains(&"f540".into()), "{:?}", resp.forms);
     assert!(resp.forms.contains(&"schca".into()), "{:?}", resp.forms);
 
@@ -467,11 +477,16 @@ fn test_wave5_export_ny_it2105_9_regular_method() {
     let _ = std::fs::create_dir_all(&temp_dir);
     let export_path = temp_dir.join("ny_it2105_9_regular_export.pdf");
 
-    let resp = session
-        .export_pdf(ExportPdfRequest {
-            path: export_path.to_str().unwrap().into(),
-        })
-        .unwrap();
+    let resp = match session.export_pdf(ExportPdfRequest {
+        path: export_path.to_str().unwrap().into(),
+    }) {
+        Ok(r) => r,
+        Err(e) if crate::skip_if_missing_cached_blank(&e, "wave5_export.rs") => {
+            let _ = std::fs::remove_dir_all(&temp_dir);
+            return;
+        }
+        Err(e) => panic!("{e}"),
+    };
     assert!(resp.forms.contains(&"it201".into()), "{:?}", resp.forms);
     assert!(resp.forms.contains(&"it2105_9".into()), "{:?}", resp.forms);
 
@@ -559,11 +574,16 @@ fn test_wave5_export_fed_f2210_regular_method() {
     let _ = std::fs::create_dir_all(&temp_dir);
     let export_path = temp_dir.join("fed_f2210_regular_export.pdf");
 
-    let resp = session
-        .export_pdf(ExportPdfRequest {
-            path: export_path.to_str().unwrap().into(),
-        })
-        .unwrap();
+    let resp = match session.export_pdf(ExportPdfRequest {
+        path: export_path.to_str().unwrap().into(),
+    }) {
+        Ok(r) => r,
+        Err(e) if crate::skip_if_missing_cached_blank(&e, "wave5_export.rs") => {
+            let _ = std::fs::remove_dir_all(&temp_dir);
+            return;
+        }
+        Err(e) => panic!("{e}"),
+    };
     assert!(resp.forms.contains(&"f1040".into()), "{:?}", resp.forms);
     assert!(resp.forms.contains(&"f2210".into()), "{:?}", resp.forms);
 

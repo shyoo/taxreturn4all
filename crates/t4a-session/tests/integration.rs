@@ -50,3 +50,12 @@ mod ty2026_session;
 mod wave4_export;
 #[path = "suite/wave5_export.rs"]
 mod wave5_export;
+
+pub(crate) fn skip_if_missing_cached_blank(err: &t4a_session::SessionError, context: &str) -> bool {
+    let require = std::env::var("T4A_REQUIRE_RESEARCH_CACHE").is_ok_and(|v| v == "1");
+    if !require && err.to_string().contains("is not downloaded yet") {
+        eprintln!("skipping {context}: {err}");
+        return true;
+    }
+    false
+}

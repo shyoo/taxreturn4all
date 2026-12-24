@@ -17,6 +17,33 @@ const EXTRACTOR_SUPPORTED_FORMS: &[&str] = &[
     "it112r", "it201att",
 ];
 
+fn resolve_optional_pdf(rel: &str) -> Option<PathBuf> {
+    let mut pdf_path = root().join(rel);
+    if !pdf_path.exists() {
+        let alt = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+            .join("../..")
+            .join(rel);
+        if alt.exists() {
+            pdf_path = alt;
+        } else if let Some(cache_rel) = rel.strip_prefix("research/cache/")
+            && let Ok(cache_dir) = std::env::var("T4A_CACHE_DIR")
+        {
+            let from_cache = PathBuf::from(cache_dir).join(cache_rel);
+            if from_cache.exists() {
+                pdf_path = from_cache;
+            }
+        }
+    }
+    if rel.starts_with("research/cache/")
+        && !pdf_path.exists()
+        && std::env::var("T4A_REQUIRE_RESEARCH_CACHE").as_deref() != Ok("1")
+    {
+        eprintln!("skipping {rel}: missing optional research/cache file");
+        return None;
+    }
+    Some(pdf_path)
+}
+
 #[test]
 fn test_classify_all_forty_one_official_forms() {
     let fields_dir = root().join("forms/2025");
@@ -42,15 +69,9 @@ fn test_classify_all_forty_one_official_forms() {
     for map_path in map_paths {
         let content = std::fs::read_to_string(&map_path).unwrap();
         let map = FieldMap::parse(&content).unwrap();
-        let mut pdf_path = root().join(&map.pdf);
-        if !pdf_path.exists() {
-            let alt = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-                .join("../..")
-                .join(&map.pdf);
-            if alt.exists() {
-                pdf_path = alt;
-            }
-        }
+        let Some(pdf_path) = resolve_optional_pdf(&map.pdf) else {
+            continue;
+        };
         let doc = Document::load(&pdf_path).unwrap();
         let pages = doc.get_pages();
 
@@ -160,7 +181,9 @@ fn test_round_trip_y203_it112r_it201att() {
     {
         let map_path = root().join("forms/2025/y203.fields.toml");
         let map = FieldMap::parse(&std::fs::read_to_string(map_path).unwrap()).unwrap();
-        let pdf_path = root().join(&map.pdf);
+        let Some(pdf_path) = resolve_optional_pdf(&map.pdf) else {
+            return;
+        };
         let doc = Document::load(&pdf_path).unwrap();
 
         let mut values = BTreeMap::new();
@@ -191,7 +214,9 @@ fn test_round_trip_y203_it112r_it201att() {
     {
         let map_path = root().join("forms/2025/it112r.fields.toml");
         let map = FieldMap::parse(&std::fs::read_to_string(map_path).unwrap()).unwrap();
-        let pdf_path = root().join(&map.pdf);
+        let Some(pdf_path) = resolve_optional_pdf(&map.pdf) else {
+            return;
+        };
         let doc = Document::load(&pdf_path).unwrap();
 
         let mut values = BTreeMap::new();
@@ -250,7 +275,9 @@ fn test_round_trip_y203_it112r_it201att() {
     {
         let map_path = root().join("forms/2025/it201att.fields.toml");
         let map = FieldMap::parse(&std::fs::read_to_string(map_path).unwrap()).unwrap();
-        let pdf_path = root().join(&map.pdf);
+        let Some(pdf_path) = resolve_optional_pdf(&map.pdf) else {
+            return;
+        };
         let doc = Document::load(&pdf_path).unwrap();
 
         let mut values = BTreeMap::new();

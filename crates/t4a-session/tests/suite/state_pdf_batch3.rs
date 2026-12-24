@@ -136,14 +136,19 @@ fn collect_page_text_with_tj_fallback(doc: &Document, page: u32) -> String {
     }
 }
 
-fn export_and_collect_text(session: &Session, tag: &str) -> (Vec<u8>, Document, Vec<String>) {
+fn export_and_collect_text(
+    session: &Session,
+    tag: &str,
+) -> Option<(Vec<u8>, Document, Vec<String>)> {
     let path = temp_pdf_path(tag);
     let _cleanup = TempPdfCleanup(path.clone());
-    let resp = session
-        .export_pdf(ExportPdfRequest {
-            path: path.to_string_lossy().into_owned(),
-        })
-        .unwrap();
+    let resp = match session.export_pdf(ExportPdfRequest {
+        path: path.to_string_lossy().into_owned(),
+    }) {
+        Ok(r) => r,
+        Err(e) if crate::skip_if_missing_cached_blank(&e, tag) => return None,
+        Err(e) => panic!("export_pdf({tag}) failed: {e}"),
+    };
     assert!(resp.pages > 2, "{tag}: expected multi-page PDF");
     let raw = std::fs::read(&path).unwrap();
     assert!(raw.starts_with(b"%PDF-"), "{tag}: expected %PDF- header");
@@ -153,7 +158,7 @@ fn export_and_collect_text(session: &Session, tag: &str) -> (Vec<u8>, Document, 
     let page_texts = (1..=page_count as u32)
         .map(|p| collect_page_text_with_tj_fallback(&doc, p))
         .collect();
-    (raw, doc, page_texts)
+    Some((raw, doc, page_texts))
 }
 
 #[test]
@@ -167,7 +172,9 @@ fn export_ohio_it1040_refund_and_balance_due() {
     set_bool(&mut s_ref, "oh.other_state_credit_claimed", false);
     set_bool(&mut s_ref, "oh.local_tax_applicable", false);
 
-    let (_, _, pages_ref) = export_and_collect_text(&s_ref, "oh_refund");
+    let Some((_, _, pages_ref)) = export_and_collect_text(&s_ref, "oh_refund") else {
+        return;
+    };
     let all_ref = pages_ref.join("\n");
     assert!(all_ref.contains("P.O. Box 2679"), "OH refund PO Box");
     assert!(all_ref.contains("43270-2679"), "OH refund ZIP");
@@ -186,7 +193,9 @@ fn export_ohio_it1040_refund_and_balance_due() {
     set_bool(&mut s_due, "oh.other_state_credit_claimed", false);
     set_bool(&mut s_due, "oh.local_tax_applicable", false);
 
-    let (_, _, pages_due) = export_and_collect_text(&s_due, "oh_due");
+    let Some((_, _, pages_due)) = export_and_collect_text(&s_due, "oh_due") else {
+        return;
+    };
     let all_due = pages_due.join("\n");
     assert!(all_due.contains("P.O. Box 2057"), "OH payment PO Box");
     assert!(all_due.contains("43270-2057"), "OH payment ZIP");
@@ -202,7 +211,9 @@ fn export_arizona_f140_refund_and_balance_due() {
     set_str(&mut s_ref, "az.residency", "full_year_resident");
     set_bool(&mut s_ref, "az.other_state_credit_claimed", false);
 
-    let (_, _, pages_ref) = export_and_collect_text(&s_ref, "az_refund");
+    let Some((_, _, pages_ref)) = export_and_collect_text(&s_ref, "az_refund") else {
+        return;
+    };
     let all_ref = pages_ref.join("\n");
     assert!(all_ref.contains("PO Box 52138"), "AZ refund PO Box");
     assert!(all_ref.contains("85072-2138"), "AZ refund ZIP");
@@ -217,7 +228,9 @@ fn export_arizona_f140_refund_and_balance_due() {
     set_str(&mut s_due, "az.residency", "full_year_resident");
     set_bool(&mut s_due, "az.other_state_credit_claimed", false);
 
-    let (_, _, pages_due) = export_and_collect_text(&s_due, "az_due");
+    let Some((_, _, pages_due)) = export_and_collect_text(&s_due, "az_due") else {
+        return;
+    };
     let all_due = pages_due.join("\n");
     assert!(all_due.contains("PO Box 52016"), "AZ payment PO Box");
     assert!(all_due.contains("85072-2016"), "AZ payment ZIP");
@@ -241,7 +254,9 @@ fn export_missouri_mo1040_refund_and_balance_due() {
     set_bool(&mut s_ref, "mo.local_tax_applicable", false);
     set_str(&mut s_ref, "mo.estimated_payments", "0.00");
 
-    let (_, _, pages_ref) = export_and_collect_text(&s_ref, "mo_refund");
+    let Some((_, _, pages_ref)) = export_and_collect_text(&s_ref, "mo_refund") else {
+        return;
+    };
     let all_ref = pages_ref.join("\n");
     assert!(all_ref.contains("P.O. Box 500"), "MO refund PO Box");
     assert!(all_ref.contains("65105-0500"), "MO refund ZIP");
@@ -264,7 +279,9 @@ fn export_missouri_mo1040_refund_and_balance_due() {
     set_bool(&mut s_due, "mo.local_tax_applicable", false);
     set_str(&mut s_due, "mo.estimated_payments", "0.00");
 
-    let (_, _, pages_due) = export_and_collect_text(&s_due, "mo_due");
+    let Some((_, _, pages_due)) = export_and_collect_text(&s_due, "mo_due") else {
+        return;
+    };
     let all_due = pages_due.join("\n");
     assert!(all_due.contains("P.O. Box 329"), "MO payment PO Box");
     assert!(all_due.contains("65105-0329"), "MO payment ZIP");
@@ -281,7 +298,9 @@ fn export_kentucky_f740_refund_and_balance_due() {
     set_bool(&mut s_ref, "ky.local_tax_applicable", false);
     set_bool(&mut s_ref, "ky.other_state_credit_claimed", false);
 
-    let (_, _, pages_ref) = export_and_collect_text(&s_ref, "ky_refund");
+    let Some((_, _, pages_ref)) = export_and_collect_text(&s_ref, "ky_refund") else {
+        return;
+    };
     let all_ref = pages_ref.join("\n");
     assert!(all_ref.contains("40618-0006"), "KY refund ZIP");
     assert!(all_ref.contains("Jordan"), "taxpayer first name");
@@ -296,7 +315,9 @@ fn export_kentucky_f740_refund_and_balance_due() {
     set_bool(&mut s_due, "ky.local_tax_applicable", false);
     set_bool(&mut s_due, "ky.other_state_credit_claimed", false);
 
-    let (_, _, pages_due) = export_and_collect_text(&s_due, "ky_due");
+    let Some((_, _, pages_due)) = export_and_collect_text(&s_due, "ky_due") else {
+        return;
+    };
     let all_due = pages_due.join("\n");
     assert!(all_due.contains("40619-0008"), "KY payment ZIP");
     assert!(all_due.contains("369"), "KY line 36 balance due");
@@ -316,7 +337,9 @@ fn export_louisiana_it540_refund_and_balance_due() {
     );
     set_str(&mut s_ref, "la.residency", "full_year_resident");
 
-    let (_, _, pages_ref) = export_and_collect_text(&s_ref, "la_refund");
+    let Some((_, _, pages_ref)) = export_and_collect_text(&s_ref, "la_refund") else {
+        return;
+    };
     let all_ref = pages_ref.join("\n");
     assert!(all_ref.contains("P.O. Box 3440"), "LA refund PO Box");
     assert!(all_ref.contains("70821-3440"), "LA refund ZIP");
@@ -336,7 +359,9 @@ fn export_louisiana_it540_refund_and_balance_due() {
     );
     set_str(&mut s_due, "la.residency", "full_year_resident");
 
-    let (_, _, pages_due) = export_and_collect_text(&s_due, "la_due");
+    let Some((_, _, pages_due)) = export_and_collect_text(&s_due, "la_due") else {
+        return;
+    };
     let all_due = pages_due.join("\n");
     assert!(all_due.contains("P.O. Box 3550"), "LA payment PO Box");
     assert!(all_due.contains("70821-3550"), "LA payment ZIP");
@@ -354,7 +379,9 @@ fn export_kansas_k40_refund_and_balance_due() {
     set_bool(&mut s_due, "ks.other_state_credit_claimed", false);
     set_bool(&mut s_due, "ks.local_tax_applicable", false);
 
-    let (_, _, pages_due) = export_and_collect_text(&s_due, "ks_due");
+    let Some((_, _, pages_due)) = export_and_collect_text(&s_due, "ks_due") else {
+        return;
+    };
     let all_due = pages_due.join("\n");
     assert!(all_due.contains("PO Box 750260"), "KS cover PO Box");
     assert!(all_due.contains("66699-0260"), "KS cover ZIP");
@@ -370,7 +397,9 @@ fn export_kansas_k40_refund_and_balance_due() {
     set_bool(&mut s_ref, "ks.other_state_credit_claimed", false);
     set_bool(&mut s_ref, "ks.local_tax_applicable", false);
 
-    let (_, _, pages_ref) = export_and_collect_text(&s_ref, "ks_refund");
+    let Some((_, _, pages_ref)) = export_and_collect_text(&s_ref, "ks_refund") else {
+        return;
+    };
     let all_ref = pages_ref.join("\n");
     assert!(all_ref.contains("PO Box 750260"), "KS cover PO Box");
     assert!(all_ref.contains("449"), "KS refund");
@@ -393,7 +422,9 @@ fn export_arkansas_ar1000f_refund_and_balance_due() {
     set_bool(&mut s_due, "ar.border_city_exemption", false);
     set_bool(&mut s_due, "ar.aroi_adjustments_nonzero", false);
 
-    let (_, _, pages_due) = export_and_collect_text(&s_due, "ar_due");
+    let Some((_, _, pages_due)) = export_and_collect_text(&s_due, "ar_due") else {
+        return;
+    };
     let all_due = pages_due.join("\n");
     assert!(all_due.contains("P.O. Box 2144"), "AR tax-due PO Box");
     assert!(all_due.contains("72203-2144"), "AR tax-due ZIP");
@@ -415,7 +446,9 @@ fn export_arkansas_ar1000f_refund_and_balance_due() {
     set_bool(&mut s_ref, "ar.border_city_exemption", false);
     set_bool(&mut s_ref, "ar.aroi_adjustments_nonzero", false);
 
-    let (_, _, pages_ref) = export_and_collect_text(&s_ref, "ar_refund");
+    let Some((_, _, pages_ref)) = export_and_collect_text(&s_ref, "ar_refund") else {
+        return;
+    };
     let all_ref = pages_ref.join("\n");
     assert!(all_ref.contains("P.O. Box 1000"), "AR refund PO Box");
     assert!(all_ref.contains("72203-1000"), "AR refund ZIP");
@@ -430,7 +463,9 @@ fn export_mississippi_80105_refund_and_balance_due() {
         setup_single_resident_session("ms", "65000.00", "2100.00", "7000.00", "Jackson", "39201");
     set_str(&mut s_ref, "ms.residency", "full_year_resident");
 
-    let (_, _, pages_ref) = export_and_collect_text(&s_ref, "ms_refund");
+    let Some((_, _, pages_ref)) = export_and_collect_text(&s_ref, "ms_refund") else {
+        return;
+    };
     let all_ref = pages_ref.join("\n");
     assert!(all_ref.contains("P.O. Box 23058"), "MS refund PO Box");
     assert!(all_ref.contains("39225-3058"), "MS refund ZIP");
@@ -443,7 +478,9 @@ fn export_mississippi_80105_refund_and_balance_due() {
         setup_single_resident_session("ms", "65000.00", "1800.00", "7000.00", "Jackson", "39201");
     set_str(&mut s_due, "ms.residency", "full_year_resident");
 
-    let (_, _, pages_due) = export_and_collect_text(&s_due, "ms_due");
+    let Some((_, _, pages_due)) = export_and_collect_text(&s_due, "ms_due") else {
+        return;
+    };
     let all_due = pages_due.join("\n");
     assert!(all_due.contains("P.O. Box 23050"), "MS payment PO Box");
     assert!(all_due.contains("39225-3050"), "MS payment ZIP");
@@ -460,7 +497,9 @@ fn export_nebraska_1040n_refund_and_balance_due() {
     set_str(&mut s_due, "ne.estimated_payments", "0.00");
     set_bool(&mut s_due, "ne.other_state_credit_claimed", false);
 
-    let (_, _, pages_due) = export_and_collect_text(&s_due, "ne_due");
+    let Some((_, _, pages_due)) = export_and_collect_text(&s_due, "ne_due") else {
+        return;
+    };
     let all_due = pages_due.join("\n");
     assert!(all_due.contains("PO Box 98934"), "NE balance-due PO Box");
     assert!(all_due.contains("68509-8934"), "NE balance-due ZIP");
@@ -475,7 +514,9 @@ fn export_nebraska_1040n_refund_and_balance_due() {
     set_str(&mut s_ref, "ne.estimated_payments", "0.00");
     set_bool(&mut s_ref, "ne.other_state_credit_claimed", false);
 
-    let (_, _, pages_ref) = export_and_collect_text(&s_ref, "ne_refund");
+    let Some((_, _, pages_ref)) = export_and_collect_text(&s_ref, "ne_refund") else {
+        return;
+    };
     let all_ref = pages_ref.join("\n");
     assert!(all_ref.contains("PO Box 98912"), "NE refund PO Box");
     assert!(all_ref.contains("68509-8912"), "NE refund ZIP");
@@ -492,7 +533,9 @@ fn export_idaho_f40_refund_and_balance_due() {
     set_str(&mut s_ref, "id.estimated_payments", "0.00");
     set_bool(&mut s_ref, "id.other_state_credit_claimed", false);
 
-    let (_, _, pages_ref) = export_and_collect_text(&s_ref, "id_refund");
+    let Some((_, _, pages_ref)) = export_and_collect_text(&s_ref, "id_refund") else {
+        return;
+    };
     let all_ref = pages_ref.join("\n");
     assert!(all_ref.contains("PO Box 56"), "ID refund PO Box");
     assert!(all_ref.contains("83756-0056"), "ID refund ZIP");
@@ -508,7 +551,9 @@ fn export_idaho_f40_refund_and_balance_due() {
     set_str(&mut s_due, "id.estimated_payments", "0.00");
     set_bool(&mut s_due, "id.other_state_credit_claimed", false);
 
-    let (_, _, pages_due) = export_and_collect_text(&s_due, "id_due");
+    let Some((_, _, pages_due)) = export_and_collect_text(&s_due, "id_due") else {
+        return;
+    };
     let all_due = pages_due.join("\n");
     assert!(all_due.contains("PO Box 83784"), "ID payment PO Box");
     assert!(all_due.contains("83707-3784"), "ID payment ZIP");

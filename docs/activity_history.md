@@ -6,6 +6,9 @@ and keep `HANDOFF.md` under 200 lines for current state and next steps only.
 
 ## History
 
+- **Optional `research/cache/` Skipping in PDF & Tax-Table Tests (`2026-12-23`):**
+  - Updated tests that depend on gitignored `research/cache/` files (`crates/t4a-pdf/tests/official.rs`, `crates/t4a-extract/tests/suite/{test_basic,state_batches_roundtrip}.rs`, `crates/t4a-ny-2025/tests/ny2_nyc_scenarios.rs`, `crates/t4a-session/src/export.rs` tests, `crates/t4a-session/tests/integration.rs`, and `suite/{ny_export,state_pdf_batch1..6,wave4_export,wave5_export}.rs`) to skip only assertions whose optional cached file is absent on disk (matching `ca_charity_scenarios.rs` and `wave4_flows.spec.ts`), while keeping all 40 bundled `forms/official/2025/*.pdf` checks, all present cached files, and `T4A_REQUIRE_RESEARCH_CACHE=1` strict mode mandatory. No TY2025 `src/` tax math was modified.
+
 - **`RefundMeter` `"Federal"` Label, `README.md` Active-Voice Rewrite & Windows+macOS CI Builds (`2026-12-23`):**
   - Replaced the top-bar `"US"` badge with `"Federal"` in `RefundMeter.svelte` (removing `text-transform: uppercase` on `.badge-flag`, updating accessible name to `Federal ... (Form 1040)` per WCAG 2.5.3 while keeping uppercase state codes), added `RefundMeter.svelte.spec.ts`, and updated 7 Playwright E2E assertions across `00_p07_household`, `import_flows`, `multi_state_discovery`, and `scenarios`.
   - Updated `README.md` tagline to active-voice `"Free, open-source federal + state tax return software — verify every penny, keep everything on your machine."`, rewrote the opening paragraph with a punchier active-voice hook, converted the Beta disclaimer from a dimmed plain blockquote to a high-visibility GitHub `> [!WARNING]` alert, and tightened remaining passive lines.

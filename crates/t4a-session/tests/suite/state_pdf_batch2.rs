@@ -94,14 +94,19 @@ fn setup_single_resident_session(
     session
 }
 
-fn export_and_collect_text(session: &Session, tag: &str) -> (Vec<u8>, Document, Vec<String>) {
+fn export_and_collect_text(
+    session: &Session,
+    tag: &str,
+) -> Option<(Vec<u8>, Document, Vec<String>)> {
     let path = temp_pdf_path(tag);
     let _cleanup = TempPdfCleanup(path.clone());
-    let resp = session
-        .export_pdf(ExportPdfRequest {
-            path: path.to_string_lossy().into_owned(),
-        })
-        .unwrap();
+    let resp = match session.export_pdf(ExportPdfRequest {
+        path: path.to_string_lossy().into_owned(),
+    }) {
+        Ok(r) => r,
+        Err(e) if crate::skip_if_missing_cached_blank(&e, tag) => return None,
+        Err(e) => panic!("export_pdf({tag}) failed: {e}"),
+    };
     assert!(resp.pages > 2, "{tag}: expected multi-page PDF");
     let raw = std::fs::read(&path).unwrap();
     assert!(raw.starts_with(b"%PDF-"), "{tag}: expected %PDF- header");
@@ -111,7 +116,7 @@ fn export_and_collect_text(session: &Session, tag: &str) -> (Vec<u8>, Document, 
     let page_texts = (1..=page_count as u32)
         .map(|p| doc.extract_text(&[p]).unwrap())
         .collect();
-    (raw, doc, page_texts)
+    Some((raw, doc, page_texts))
 }
 
 #[test]
@@ -129,7 +134,9 @@ fn export_indiana_it40_refund_and_balance_due() {
     set_bool(&mut s_ref, "in.local_tax_applicable", false);
     set_bool(&mut s_ref, "in.other_state_credit_claimed", false);
 
-    let (_, _, pages_ref) = export_and_collect_text(&s_ref, "in_refund");
+    let Some((_, _, pages_ref)) = export_and_collect_text(&s_ref, "in_refund") else {
+        return;
+    };
     let all_ref = pages_ref.join("\n");
     assert!(all_ref.contains("P.O. Box 40"), "IN refund cover address");
     assert!(all_ref.contains("46206-0040"), "IN refund ZIP");
@@ -153,7 +160,9 @@ fn export_indiana_it40_refund_and_balance_due() {
     set_bool(&mut s_due, "in.local_tax_applicable", false);
     set_bool(&mut s_due, "in.other_state_credit_claimed", false);
 
-    let (_, _, pages_due) = export_and_collect_text(&s_due, "in_due");
+    let Some((_, _, pages_due)) = export_and_collect_text(&s_due, "in_due") else {
+        return;
+    };
     let all_due = pages_due.join("\n");
     assert!(
         all_due.contains("P.O. Box 7224"),
@@ -173,7 +182,9 @@ fn export_minnesota_m1_end_to_end() {
     set_bool(&mut session, "mn.other_state_credit_claimed", false);
     set_bool(&mut session, "mn.itemizes", false);
 
-    let (_, _, pages) = export_and_collect_text(&session, "mn_refund");
+    let Some((_, _, pages)) = export_and_collect_text(&session, "mn_refund") else {
+        return;
+    };
     let all = pages.join("\n");
     assert!(all.contains("Mail Station 0010"), "MN cover mail station");
     assert!(all.contains("55146-0010"), "MN cover ZIP");
@@ -202,7 +213,9 @@ fn export_maryland_502_balance_due_and_refund() {
     set_bool(&mut s_due, "md.local_tax_applicable", true);
     set_str(&mut s_due, "md.county", "montgomery");
 
-    let (_, _, pages_due) = export_and_collect_text(&s_due, "md_due");
+    let Some((_, _, pages_due)) = export_and_collect_text(&s_due, "md_due") else {
+        return;
+    };
     let all_due = pages_due.join("\n");
     assert!(all_due.contains("PO Box 8888"), "MD payment cover PO Box");
     assert!(all_due.contains("21401-8888"), "MD payment cover ZIP");
@@ -226,7 +239,9 @@ fn export_maryland_502_balance_due_and_refund() {
     set_bool(&mut s_ref, "md.local_tax_applicable", true);
     set_str(&mut s_ref, "md.county", "montgomery");
 
-    let (_, _, pages_ref) = export_and_collect_text(&s_ref, "md_refund");
+    let Some((_, _, pages_ref)) = export_and_collect_text(&s_ref, "md_refund") else {
+        return;
+    };
     let all_ref = pages_ref.join("\n");
     assert!(
         all_ref.contains("110 Carroll Street"),
@@ -247,7 +262,9 @@ fn export_oregon_or40_refund_and_balance_due() {
     set_bool(&mut s_ref, "or.other_state_credit_claimed", false);
     set_bool(&mut s_ref, "or.local_tax_applicable", false);
 
-    let (_, _, pages_ref) = export_and_collect_text(&s_ref, "or_refund");
+    let Some((_, _, pages_ref)) = export_and_collect_text(&s_ref, "or_refund") else {
+        return;
+    };
     let all_ref = pages_ref.join("\n");
     assert!(all_ref.contains("PO Box 14700"), "OR refund cover PO Box");
     assert!(all_ref.contains("97309-0930"), "OR refund cover ZIP");
@@ -265,7 +282,9 @@ fn export_oregon_or40_refund_and_balance_due() {
     set_bool(&mut s_due, "or.other_state_credit_claimed", false);
     set_bool(&mut s_due, "or.local_tax_applicable", false);
 
-    let (_, _, pages_due) = export_and_collect_text(&s_due, "or_due");
+    let Some((_, _, pages_due)) = export_and_collect_text(&s_due, "or_due") else {
+        return;
+    };
     let all_due = pages_due.join("\n");
     assert!(all_due.contains("PO Box 14555"), "OR payment cover PO Box");
     assert!(all_due.contains("97309-0940"), "OR payment cover ZIP");
@@ -286,7 +305,9 @@ fn export_utah_tc40_refund_and_balance_due() {
     );
     set_str(&mut s_ref, "ut.residency", "full_year_resident");
 
-    let (_, _, pages_ref) = export_and_collect_text(&s_ref, "ut_refund");
+    let Some((_, _, pages_ref)) = export_and_collect_text(&s_ref, "ut_refund") else {
+        return;
+    };
     let all_ref = pages_ref.join("\n");
     assert!(all_ref.contains("84134-0260"), "UT refund cover ZIP");
     assert!(all_ref.contains("Mercer"), "taxpayer last name");
@@ -307,7 +328,9 @@ fn export_utah_tc40_refund_and_balance_due() {
     );
     set_str(&mut s_due, "ut.residency", "full_year_resident");
 
-    let (_, _, pages_due) = export_and_collect_text(&s_due, "ut_due");
+    let Some((_, _, pages_due)) = export_and_collect_text(&s_due, "ut_due") else {
+        return;
+    };
     let all_due = pages_due.join("\n");
     assert!(all_due.contains("84134-0266"), "UT payment cover ZIP");
     assert!(all_due.contains("498"), "UT line 39/41 tax due");

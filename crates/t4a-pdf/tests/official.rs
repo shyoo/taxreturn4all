@@ -73,6 +73,20 @@ fn resolve_pdf(map: &FieldMap) -> PathBuf {
     }
     direct
 }
+fn require_research_cache() -> bool {
+    std::env::var("T4A_REQUIRE_RESEARCH_CACHE").is_ok_and(|v| v == "1")
+}
+fn try_load(map: &FieldMap) -> Option<Document> {
+    let path = resolve_pdf(map);
+    if map.pdf.starts_with("research/cache/") && !path.exists() && !require_research_cache() {
+        eprintln!(
+            "skipping {} ({}): missing optional research/cache file",
+            map.form, map.pdf
+        );
+        return None;
+    }
+    Some(t4a_pdf::load(path).unwrap())
+}
 fn load(map: &FieldMap) -> Document {
     t4a_pdf::load(resolve_pdf(map)).unwrap()
 }
@@ -177,6 +191,14 @@ fn all_official_blanks_match_registered_sources_and_edition() {
                 .find(|s| s["id"].as_str() == Some(&map.source))
                 .unwrap_or_else(|| panic!("missing {} source {}", map.jurisdiction, map.source));
             let path = resolve_pdf(map);
+            if map.pdf.starts_with("research/cache/") && !path.exists() && !require_research_cache()
+            {
+                eprintln!(
+                    "skipping {} ({}): missing optional research/cache file",
+                    map.form, map.pdf
+                );
+                return;
+            }
             let bytes = std::fs::read(&path).unwrap();
             assert_eq!(
                 format!("{:x}", Sha256::digest(&bytes)),
@@ -215,6 +237,14 @@ fn all_official_blanks_match_registered_sources_and_edition() {
             .find(|s| s["id"].as_str() == Some(&map.source))
         {
             let path = resolve_pdf(map);
+            if map.pdf.starts_with("research/cache/") && !path.exists() && !require_research_cache()
+            {
+                eprintln!(
+                    "skipping {} ({}): missing optional research/cache file",
+                    map.form, map.pdf
+                );
+                return;
+            }
             let bytes = std::fs::read(&path).unwrap();
             assert_eq!(
                 format!("{:x}", Sha256::digest(&bytes)),
@@ -319,7 +349,10 @@ fn every_mapping_exists_with_exact_geometry_and_valid_ids() {
         );
     }
     run_parallel(maps, |map| {
-        map.validate(&load(map))
+        let Some(doc) = try_load(map) else {
+            return;
+        };
+        map.validate(&doc)
             .unwrap_or_else(|e| panic!("{}: {e}", map.form));
     });
 }
@@ -341,7 +374,10 @@ fn all_mapped_values_survive_save_reload_and_flatten_into_text() {
                 },
             );
         }
-        let filled = fill(load(map), map, &values).unwrap_or_else(|e| panic!("{}: {e}", map.form));
+        let Some(doc) = try_load(map) else {
+            return;
+        };
+        let filled = fill(doc, map, &values).unwrap_or_else(|e| panic!("{}: {e}", map.form));
         let mut bytes = Vec::new();
         filled.document().clone().save_to(&mut bytes).unwrap();
         let reread = Document::load_mem(&bytes).unwrap();

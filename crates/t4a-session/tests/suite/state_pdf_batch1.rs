@@ -138,13 +138,15 @@ fn export_and_collect_text(
     session: &Session,
     dir: &TempPdfGuard,
     filename: &str,
-) -> (Document, Vec<String>, String) {
+) -> Option<(Document, Vec<String>, String)> {
     let out_path = dir.dir.join(filename);
-    let resp = session
-        .export_pdf(ExportPdfRequest {
-            path: out_path.to_string_lossy().into_owned(),
-        })
-        .unwrap_or_else(|e| panic!("export_pdf({filename}) failed: {e}"));
+    let resp = match session.export_pdf(ExportPdfRequest {
+        path: out_path.to_string_lossy().into_owned(),
+    }) {
+        Ok(r) => r,
+        Err(e) if crate::skip_if_missing_cached_blank(&e, filename) => return None,
+        Err(e) => panic!("export_pdf({filename}) failed: {e}"),
+    };
     let raw = std::fs::read(&out_path).unwrap();
     assert!(
         raw.starts_with(b"%PDF-"),
@@ -162,7 +164,7 @@ fn export_and_collect_text(
     all_pages.sort();
     let extracted = doc.extract_text(&all_pages).unwrap_or_default();
 
-    (doc, resp.forms, extracted)
+    Some((doc, resp.forms, extracted))
 }
 
 fn page_contains_all(doc: &Document, needles: &[&str]) -> bool {
@@ -183,7 +185,9 @@ fn state_pdf_export_illinois_refund_and_balance_due() {
 
     // Refund case: $60,000 wages, $5,000 IL withholding
     let s_ref = build_resident_session("il", "IL", "60000.00", "5000.00");
-    let (doc, forms, text) = export_and_collect_text(&s_ref, &tmp, "il_refund.pdf");
+    let Some((doc, forms, text)) = export_and_collect_text(&s_ref, &tmp, "il_refund.pdf") else {
+        return;
+    };
     assert!(forms.contains(&"il1040".to_string()), "forms={forms:?}");
     assert!(
         page_contains_all(&doc, &["PO Box 19041", "62794-9041"]),
@@ -198,7 +202,9 @@ fn state_pdf_export_illinois_refund_and_balance_due() {
 
     // Balance-due case: $60,000 wages, $100 IL withholding
     let s_due = build_resident_session("il", "IL", "60000.00", "100.00");
-    let (doc_due, _, text_due) = export_and_collect_text(&s_due, &tmp, "il_due.pdf");
+    let Some((doc_due, _, text_due)) = export_and_collect_text(&s_due, &tmp, "il_due.pdf") else {
+        return;
+    };
     assert!(
         page_contains_all(&doc_due, &["PO Box 19027", "62794-9027"]),
         "IL payment cover address missing"
@@ -212,7 +218,9 @@ fn state_pdf_export_pennsylvania_refund_and_balance_due() {
 
     // Refund case: $60,000 wages, $5,000 PA withholding -> PA tax 3.07% * 60000 = 1842, refund 3158
     let s_ref = build_resident_session("pa", "PA", "60000.00", "5000.00");
-    let (doc, forms, text) = export_and_collect_text(&s_ref, &tmp, "pa_refund.pdf");
+    let Some((doc, forms, text)) = export_and_collect_text(&s_ref, &tmp, "pa_refund.pdf") else {
+        return;
+    };
     assert!(forms.contains(&"pa40".to_string()), "forms={forms:?}");
     assert!(
         page_contains_all(&doc, &["3 Revenue Place", "17129-0003"]),
@@ -227,7 +235,9 @@ fn state_pdf_export_pennsylvania_refund_and_balance_due() {
 
     // Balance-due case: $60,000 wages, $100 PA withholding -> owed 1742
     let s_due = build_resident_session("pa", "PA", "60000.00", "100.00");
-    let (doc_due, _, text_due) = export_and_collect_text(&s_due, &tmp, "pa_due.pdf");
+    let Some((doc_due, _, text_due)) = export_and_collect_text(&s_due, &tmp, "pa_due.pdf") else {
+        return;
+    };
     assert!(
         page_contains_all(&doc_due, &["1 Revenue Place", "17129-0001"]),
         "PA payment cover address missing"
@@ -241,7 +251,9 @@ fn state_pdf_export_massachusetts_refund_and_balance_due() {
 
     // Refund case: $60,000 wages, FICA cap $2,000, personal exemption $4,400 -> 5% * 53600 = 2680
     let s_ref = build_resident_session("ma", "MA", "60000.00", "5000.00");
-    let (doc, forms, text) = export_and_collect_text(&s_ref, &tmp, "ma_refund.pdf");
+    let Some((doc, forms, text)) = export_and_collect_text(&s_ref, &tmp, "ma_refund.pdf") else {
+        return;
+    };
     assert!(forms.contains(&"f1".to_string()), "forms={forms:?}");
     assert!(
         page_contains_all(&doc, &["PO Box 7000", "02204-7000"]),
@@ -256,7 +268,9 @@ fn state_pdf_export_massachusetts_refund_and_balance_due() {
 
     // Balance-due case: $60,000 wages, $100 MA withholding -> tax due 2580
     let s_due = build_resident_session("ma", "MA", "60000.00", "100.00");
-    let (doc_due, _, text_due) = export_and_collect_text(&s_due, &tmp, "ma_due.pdf");
+    let Some((doc_due, _, text_due)) = export_and_collect_text(&s_due, &tmp, "ma_due.pdf") else {
+        return;
+    };
     assert!(
         page_contains_all(&doc_due, &["PO Box 7003", "02204-7003"]),
         "MA payment cover address missing"
@@ -270,7 +284,9 @@ fn state_pdf_export_virginia_refund_and_balance_due() {
 
     // Refund case: $60,000 wages, std ded $8,750, exemp $930 -> TI $50,320 -> tax $2,713
     let s_ref = build_resident_session("va", "VA", "60000.00", "5000.00");
-    let (doc, forms, text) = export_and_collect_text(&s_ref, &tmp, "va_refund.pdf");
+    let Some((doc, forms, text)) = export_and_collect_text(&s_ref, &tmp, "va_refund.pdf") else {
+        return;
+    };
     assert!(forms.contains(&"f760".to_string()), "forms={forms:?}");
     assert!(
         page_contains_all(&doc, &["P.O. Box 1498", "23218-1498"]),
@@ -286,7 +302,9 @@ fn state_pdf_export_virginia_refund_and_balance_due() {
 
     // Balance-due case: $60,000 wages, $100 VA withholding -> tax $2,636 - $100 = $2,536
     let s_due = build_resident_session("va", "VA", "60000.00", "100.00");
-    let (doc_due, _, text_due) = export_and_collect_text(&s_due, &tmp, "va_due.pdf");
+    let Some((doc_due, _, text_due)) = export_and_collect_text(&s_due, &tmp, "va_due.pdf") else {
+        return;
+    };
     assert!(
         page_contains_all(&doc_due, &["P.O. Box 760", "23218-0760"]),
         "VA payment cover address missing"
@@ -300,7 +318,9 @@ fn state_pdf_export_colorado_refund_and_balance_due() {
 
     // Refund case: $60,000 wages, $5,000 CO withholding
     let s_ref = build_resident_session("co", "CO", "60000.00", "5000.00");
-    let (doc, forms, text) = export_and_collect_text(&s_ref, &tmp, "co_refund.pdf");
+    let Some((doc, forms, text)) = export_and_collect_text(&s_ref, &tmp, "co_refund.pdf") else {
+        return;
+    };
     assert!(forms.contains(&"dr0104".to_string()), "forms={forms:?}");
     assert!(
         page_contains_all(&doc, &["Colorado Department of Revenue", "80261-0005"]),
@@ -340,7 +360,9 @@ fn state_pdf_export_colorado_refund_and_balance_due() {
 
     // Balance-due case: $60,000 wages, $100 CO withholding
     let s_due = build_resident_session("co", "CO", "60000.00", "100.00");
-    let (doc_due, _, text_due) = export_and_collect_text(&s_due, &tmp, "co_due.pdf");
+    let Some((doc_due, _, text_due)) = export_and_collect_text(&s_due, &tmp, "co_due.pdf") else {
+        return;
+    };
     assert!(
         page_contains_all(&doc_due, &["Colorado Department of Revenue", "80261-0006"]),
         "CO payment cover address missing"

@@ -159,11 +159,16 @@ fn test_ny_export_n1_refund() {
 
     // Export PDF
     let export_path = temp_dir.join("n1_export.pdf");
-    let resp = reopened
-        .export_pdf(ExportPdfRequest {
-            path: export_path.to_str().unwrap().into(),
-        })
-        .unwrap();
+    let resp = match reopened.export_pdf(ExportPdfRequest {
+        path: export_path.to_str().unwrap().into(),
+    }) {
+        Ok(r) => r,
+        Err(e) if crate::skip_if_missing_cached_blank(&e, "ny_export.rs") => {
+            let _ = std::fs::remove_dir_all(&temp_dir);
+            return;
+        }
+        Err(e) => panic!("{e}"),
+    };
 
     // Exported forms must be ["f1040", "it201", "it2"]
     assert_eq!(resp.forms, vec!["f1040", "it201", "it2"]);
@@ -267,11 +272,16 @@ fn test_ny_export_n3_balance_due() {
     std::fs::create_dir_all(&temp_dir).unwrap();
     let export_path = temp_dir.join("n3_export.pdf");
 
-    let resp = session
-        .export_pdf(ExportPdfRequest {
-            path: export_path.to_str().unwrap().into(),
-        })
-        .unwrap();
+    let resp = match session.export_pdf(ExportPdfRequest {
+        path: export_path.to_str().unwrap().into(),
+    }) {
+        Ok(r) => r,
+        Err(e) if crate::skip_if_missing_cached_blank(&e, "ny_export.rs") => {
+            let _ = std::fs::remove_dir_all(&temp_dir);
+            return;
+        }
+        Err(e) => panic!("{e}"),
+    };
 
     // Exported forms must be ["f1040", "f1040v", "it201", "it2", "it201v"]
     assert_eq!(
@@ -445,11 +455,16 @@ fn test_ny_export_n4_retiree_1099r() {
     std::fs::create_dir_all(&temp_dir).unwrap();
     let export_path = temp_dir.join("n4_export.pdf");
 
-    let resp = session
-        .export_pdf(ExportPdfRequest {
-            path: export_path.to_str().unwrap().into(),
-        })
-        .unwrap();
+    let resp = match session.export_pdf(ExportPdfRequest {
+        path: export_path.to_str().unwrap().into(),
+    }) {
+        Ok(r) => r,
+        Err(e) if crate::skip_if_missing_cached_blank(&e, "ny_export.rs") => {
+            let _ = std::fs::remove_dir_all(&temp_dir);
+            return;
+        }
+        Err(e) => panic!("{e}"),
+    };
 
     assert_eq!(
         resp.forms,
@@ -584,11 +599,16 @@ fn test_ny_export_nyc1_single_resident() {
     std::fs::create_dir_all(&temp_dir).unwrap();
     let export_path = temp_dir.join("nyc1_export.pdf");
 
-    let resp = session
-        .export_pdf(ExportPdfRequest {
-            path: export_path.to_str().unwrap().into(),
-        })
-        .unwrap();
+    let resp = match session.export_pdf(ExportPdfRequest {
+        path: export_path.to_str().unwrap().into(),
+    }) {
+        Ok(r) => r,
+        Err(e) if crate::skip_if_missing_cached_blank(&e, "ny_export.rs") => {
+            let _ = std::fs::remove_dir_all(&temp_dir);
+            return;
+        }
+        Err(e) => panic!("{e}"),
+    };
 
     // Must be ["f1040", "it201", "it2"] -- it1099r MUST NOT be included!
     assert_eq!(resp.forms, vec!["f1040", "it201", "it2"]);
@@ -788,11 +808,16 @@ fn test_ny_export_nc1_eic_and_child_credit() {
     std::fs::create_dir_all(&temp_dir).unwrap();
     let export_path = temp_dir.join("nc1_export.pdf");
 
-    let resp = session
-        .export_pdf(ExportPdfRequest {
-            path: export_path.to_str().unwrap().into(),
-        })
-        .unwrap();
+    let resp = match session.export_pdf(ExportPdfRequest {
+        path: export_path.to_str().unwrap().into(),
+    }) {
+        Ok(r) => r,
+        Err(e) if crate::skip_if_missing_cached_blank(&e, "ny_export.rs") => {
+            let _ = std::fs::remove_dir_all(&temp_dir);
+            return;
+        }
+        Err(e) => panic!("{e}"),
+    };
 
     assert!(resp.forms.contains(&"it201".to_string()));
     assert!(resp.forms.contains(&"it213".to_string()));
@@ -1010,11 +1035,16 @@ fn test_ny_export_nc2_child_care_and_child_credit() {
     std::fs::create_dir_all(&temp_dir).unwrap();
     let export_path = temp_dir.join("nc2_export.pdf");
 
-    let resp = session
-        .export_pdf(ExportPdfRequest {
-            path: export_path.to_str().unwrap().into(),
-        })
-        .unwrap();
+    let resp = match session.export_pdf(ExportPdfRequest {
+        path: export_path.to_str().unwrap().into(),
+    }) {
+        Ok(r) => r,
+        Err(e) if crate::skip_if_missing_cached_blank(&e, "ny_export.rs") => {
+            let _ = std::fs::remove_dir_all(&temp_dir);
+            return;
+        }
+        Err(e) => panic!("{e}"),
+    };
 
     assert!(resp.forms.contains(&"it201".to_string()));
     assert!(resp.forms.contains(&"it213".to_string()));
@@ -1202,11 +1232,16 @@ fn test_ny_export_nc4_real_property_tax_credit() {
     std::fs::create_dir_all(&temp_dir).unwrap();
     let export_path = temp_dir.join("nc4_export.pdf");
 
-    let resp = session
-        .export_pdf(ExportPdfRequest {
-            path: export_path.to_str().unwrap().into(),
-        })
-        .unwrap();
+    let resp = match session.export_pdf(ExportPdfRequest {
+        path: export_path.to_str().unwrap().into(),
+    }) {
+        Ok(r) => r,
+        Err(e) if crate::skip_if_missing_cached_blank(&e, "ny_export.rs") => {
+            let _ = std::fs::remove_dir_all(&temp_dir);
+            return;
+        }
+        Err(e) => panic!("{e}"),
+    };
 
     assert!(resp.forms.contains(&"it201".to_string()));
     assert!(resp.forms.contains(&"it214".to_string()));
@@ -1390,11 +1425,16 @@ fn test_ny_export_nc5_college_tuition_credit() {
     std::fs::create_dir_all(&temp_dir).unwrap();
     let export_path = temp_dir.join("nc5_export.pdf");
 
-    let resp = session
-        .export_pdf(ExportPdfRequest {
-            path: export_path.to_str().unwrap().into(),
-        })
-        .unwrap();
+    let resp = match session.export_pdf(ExportPdfRequest {
+        path: export_path.to_str().unwrap().into(),
+    }) {
+        Ok(r) => r,
+        Err(e) if crate::skip_if_missing_cached_blank(&e, "ny_export.rs") => {
+            let _ = std::fs::remove_dir_all(&temp_dir);
+            return;
+        }
+        Err(e) => panic!("{e}"),
+    };
 
     assert!(resp.forms.contains(&"it201".to_string()));
     assert!(resp.forms.contains(&"it272".to_string()));
@@ -1549,11 +1589,16 @@ fn test_ny_export_nm1_itemized_deductions_it196() {
     std::fs::create_dir_all(&temp_dir).unwrap();
     let export_path = temp_dir.join("nm1_export.pdf");
 
-    let resp = session
-        .export_pdf(ExportPdfRequest {
-            path: export_path.to_str().unwrap().into(),
-        })
-        .unwrap();
+    let resp = match session.export_pdf(ExportPdfRequest {
+        path: export_path.to_str().unwrap().into(),
+    }) {
+        Ok(r) => r,
+        Err(e) if crate::skip_if_missing_cached_blank(&e, "ny_export.rs") => {
+            let _ = std::fs::remove_dir_all(&temp_dir);
+            return;
+        }
+        Err(e) => panic!("{e}"),
+    };
 
     assert!(resp.forms.contains(&"it201".to_string()));
     assert!(resp.forms.contains(&"it196".to_string()));
@@ -1646,11 +1691,16 @@ fn test_ny_export_nm4_modifications_it225() {
     std::fs::create_dir_all(&temp_dir).unwrap();
     let export_path = temp_dir.join("nm4_export.pdf");
 
-    let resp = session
-        .export_pdf(ExportPdfRequest {
-            path: export_path.to_str().unwrap().into(),
-        })
-        .unwrap();
+    let resp = match session.export_pdf(ExportPdfRequest {
+        path: export_path.to_str().unwrap().into(),
+    }) {
+        Ok(r) => r,
+        Err(e) if crate::skip_if_missing_cached_blank(&e, "ny_export.rs") => {
+            let _ = std::fs::remove_dir_all(&temp_dir);
+            return;
+        }
+        Err(e) => panic!("{e}"),
+    };
 
     assert!(resp.forms.contains(&"it201".to_string()));
     assert!(resp.forms.contains(&"it225".to_string()));
@@ -1821,11 +1871,16 @@ fn test_ny_export_ny5_1_yonkers_resident() {
     std::fs::create_dir_all(&temp_dir).unwrap();
     let export_path = temp_dir.join("ny5_1_export.pdf");
 
-    let resp = session
-        .export_pdf(ExportPdfRequest {
-            path: export_path.to_str().unwrap().into(),
-        })
-        .unwrap();
+    let resp = match session.export_pdf(ExportPdfRequest {
+        path: export_path.to_str().unwrap().into(),
+    }) {
+        Ok(r) => r,
+        Err(e) if crate::skip_if_missing_cached_blank(&e, "ny_export.rs") => {
+            let _ = std::fs::remove_dir_all(&temp_dir);
+            return;
+        }
+        Err(e) => panic!("{e}"),
+    };
 
     assert!(resp.forms.contains(&"f1040".to_string()));
     assert!(resp.forms.contains(&"it201".to_string()));
@@ -1923,11 +1978,16 @@ fn test_ny_export_ny5_2_yonkers_nonresident_y203() {
     std::fs::create_dir_all(&temp_dir).unwrap();
     let export_path = temp_dir.join("ny5_2_export.pdf");
 
-    let resp = session
-        .export_pdf(ExportPdfRequest {
-            path: export_path.to_str().unwrap().into(),
-        })
-        .unwrap();
+    let resp = match session.export_pdf(ExportPdfRequest {
+        path: export_path.to_str().unwrap().into(),
+    }) {
+        Ok(r) => r,
+        Err(e) if crate::skip_if_missing_cached_blank(&e, "ny_export.rs") => {
+            let _ = std::fs::remove_dir_all(&temp_dir);
+            return;
+        }
+        Err(e) => panic!("{e}"),
+    };
 
     assert!(resp.forms.contains(&"f1040".to_string()));
     assert!(resp.forms.contains(&"it201".to_string()));
@@ -2019,11 +2079,16 @@ fn test_ny_export_ny5_3_nyc_mctmt() {
     std::fs::create_dir_all(&temp_dir).unwrap();
     let export_path = temp_dir.join("ny5_3_export.pdf");
 
-    let resp = session
-        .export_pdf(ExportPdfRequest {
-            path: export_path.to_str().unwrap().into(),
-        })
-        .unwrap();
+    let resp = match session.export_pdf(ExportPdfRequest {
+        path: export_path.to_str().unwrap().into(),
+    }) {
+        Ok(r) => r,
+        Err(e) if crate::skip_if_missing_cached_blank(&e, "ny_export.rs") => {
+            let _ = std::fs::remove_dir_all(&temp_dir);
+            return;
+        }
+        Err(e) => panic!("{e}"),
+    };
 
     assert!(resp.forms.contains(&"f1040".to_string()));
     assert!(resp.forms.contains(&"it201".to_string()));
@@ -2138,11 +2203,16 @@ fn test_ny_export_ny5_4_it112r_resident_credit() {
     std::fs::create_dir_all(&temp_dir).unwrap();
     let export_path = temp_dir.join("ny5_4_export.pdf");
 
-    let resp = session
-        .export_pdf(ExportPdfRequest {
-            path: export_path.to_str().unwrap().into(),
-        })
-        .unwrap();
+    let resp = match session.export_pdf(ExportPdfRequest {
+        path: export_path.to_str().unwrap().into(),
+    }) {
+        Ok(r) => r,
+        Err(e) if crate::skip_if_missing_cached_blank(&e, "ny_export.rs") => {
+            let _ = std::fs::remove_dir_all(&temp_dir);
+            return;
+        }
+        Err(e) => panic!("{e}"),
+    };
 
     assert!(resp.forms.contains(&"f1040".to_string()));
     assert!(resp.forms.contains(&"it201".to_string()));
@@ -2429,11 +2499,16 @@ fn test_ny_export_ny6_nonresident_and_allocation() {
     std::fs::create_dir_all(&temp_dir).unwrap();
     let export_path = temp_dir.join("ny6_export.pdf");
 
-    let resp = session
-        .export_pdf(ExportPdfRequest {
-            path: export_path.to_str().unwrap().into(),
-        })
-        .unwrap();
+    let resp = match session.export_pdf(ExportPdfRequest {
+        path: export_path.to_str().unwrap().into(),
+    }) {
+        Ok(r) => r,
+        Err(e) if crate::skip_if_missing_cached_blank(&e, "ny_export.rs") => {
+            let _ = std::fs::remove_dir_all(&temp_dir);
+            return;
+        }
+        Err(e) => panic!("{e}"),
+    };
 
     assert!(resp.forms.contains(&"f1040".to_string()));
     assert!(resp.forms.contains(&"it203".to_string()));
@@ -2542,11 +2617,16 @@ fn test_ny_export_ny6b_part_year_and_att() {
     std::fs::create_dir_all(&temp_dir).unwrap();
     let export_path = temp_dir.join("ny6b_export.pdf");
 
-    let resp = session
-        .export_pdf(ExportPdfRequest {
-            path: export_path.to_str().unwrap().into(),
-        })
-        .unwrap();
+    let resp = match session.export_pdf(ExportPdfRequest {
+        path: export_path.to_str().unwrap().into(),
+    }) {
+        Ok(r) => r,
+        Err(e) if crate::skip_if_missing_cached_blank(&e, "ny_export.rs") => {
+            let _ = std::fs::remove_dir_all(&temp_dir);
+            return;
+        }
+        Err(e) => panic!("{e}"),
+    };
 
     assert!(resp.forms.contains(&"f1040".to_string()));
     assert!(resp.forms.contains(&"it201".to_string()));
@@ -2627,11 +2707,16 @@ fn test_ny_export_ny6_part_year_it203att() {
     std::fs::create_dir_all(&temp_dir).unwrap();
     let export_path = temp_dir.join("ny6_att_export.pdf");
 
-    let resp = session
-        .export_pdf(ExportPdfRequest {
-            path: export_path.to_str().unwrap().into(),
-        })
-        .unwrap();
+    let resp = match session.export_pdf(ExportPdfRequest {
+        path: export_path.to_str().unwrap().into(),
+    }) {
+        Ok(r) => r,
+        Err(e) if crate::skip_if_missing_cached_blank(&e, "ny_export.rs") => {
+            let _ = std::fs::remove_dir_all(&temp_dir);
+            return;
+        }
+        Err(e) => panic!("{e}"),
+    };
 
     assert!(resp.forms.contains(&"it203".to_string()));
     assert!(resp.forms.contains(&"it203att".to_string()));

@@ -153,23 +153,24 @@ fn collect_rendered_tj_tokens(doc: &Document) -> Vec<String> {
     tokens
 }
 
-fn export_and_collect_text(
-    session: &Session,
-    tag: &str,
-) -> (
+type ExportedPdf = (
     ExportPdfResponse,
     Vec<u8>,
     Document,
     Vec<String>,
     Vec<String>,
-) {
+);
+
+fn export_and_collect_text(session: &Session, tag: &str) -> Option<ExportedPdf> {
     let path = temp_pdf_path(tag);
     let _cleanup = TempPdfCleanup(path.clone());
-    let resp = session
-        .export_pdf(ExportPdfRequest {
-            path: path.to_string_lossy().into_owned(),
-        })
-        .unwrap();
+    let resp = match session.export_pdf(ExportPdfRequest {
+        path: path.to_string_lossy().into_owned(),
+    }) {
+        Ok(r) => r,
+        Err(e) if crate::skip_if_missing_cached_blank(&e, tag) => return None,
+        Err(e) => panic!("export_pdf({tag}) failed: {e}"),
+    };
     assert!(resp.pages > 2, "{tag}: expected multi-page PDF");
     let raw = std::fs::read(&path).unwrap();
     assert!(raw.starts_with(b"%PDF-"), "{tag}: expected %PDF- header");
@@ -184,7 +185,7 @@ fn export_and_collect_text(
         .map(|p| collect_page_text_with_tj_fallback(&doc, p))
         .collect();
     let tj_tokens = collect_rendered_tj_tokens(&doc);
-    (resp, raw, doc, page_texts, tj_tokens)
+    Some((resp, raw, doc, page_texts, tj_tokens))
 }
 
 #[test]
@@ -214,7 +215,11 @@ fn export_dc_d40_and_schi_refund_and_balance_due() {
     set_bool(&mut s_ref, "dc.other_state_credit_claimed", false);
     set_bool(&mut s_ref, "dc.has_full_year_health_coverage", true);
 
-    let (resp_ref, _, _, pages_ref, tokens_ref) = export_and_collect_text(&s_ref, "dc_refund");
+    let Some((resp_ref, _, _, pages_ref, tokens_ref)) =
+        export_and_collect_text(&s_ref, "dc_refund")
+    else {
+        return;
+    };
     assert!(resp_ref.forms.contains(&"d40".to_string()));
     assert!(resp_ref.forms.contains(&"schi".to_string()));
     let all_ref = pages_ref.join("\n");
@@ -237,7 +242,10 @@ fn export_dc_d40_and_schi_refund_and_balance_due() {
     set_bool(&mut s_due, "dc.other_state_credit_claimed", false);
     set_bool(&mut s_due, "dc.has_full_year_health_coverage", true);
 
-    let (resp_due, _, _, pages_due, tokens_due) = export_and_collect_text(&s_due, "dc_due");
+    let Some((resp_due, _, _, pages_due, tokens_due)) = export_and_collect_text(&s_due, "dc_due")
+    else {
+        return;
+    };
     assert!(resp_due.forms.contains(&"d40".to_string()));
     assert!(resp_due.forms.contains(&"schi".to_string()));
     let all_due = pages_due.join("\n");
@@ -259,7 +267,11 @@ fn export_delaware_pitres_refund_and_balance_due() {
     );
     set_str(&mut s_ref, "de.residency", "full_year_resident");
 
-    let (resp_ref, _, _, pages_ref, tokens_ref) = export_and_collect_text(&s_ref, "de_refund");
+    let Some((resp_ref, _, _, pages_ref, tokens_ref)) =
+        export_and_collect_text(&s_ref, "de_refund")
+    else {
+        return;
+    };
     assert!(resp_ref.forms.contains(&"pitres".to_string()));
     let all_ref = pages_ref.join("\n");
     assert!(all_ref.contains("P.O. Box 8710"), "DE refund PO Box");
@@ -276,7 +288,10 @@ fn export_delaware_pitres_refund_and_balance_due() {
         setup_single_resident_session("de", "65000.00", "500.00", "7500.00", "Wilmington", "19801");
     set_str(&mut s_due, "de.residency", "full_year_resident");
 
-    let (resp_due, _, _, pages_due, tokens_due) = export_and_collect_text(&s_due, "de_due");
+    let Some((resp_due, _, _, pages_due, tokens_due)) = export_and_collect_text(&s_due, "de_due")
+    else {
+        return;
+    };
     assert!(resp_due.forms.contains(&"pitres".to_string()));
     let all_due = pages_due.join("\n");
     assert!(all_due.contains("P.O. Box 508"), "DE payment PO Box");
@@ -296,7 +311,11 @@ fn export_georgia_f500_refund_and_balance_due() {
     set_str(&mut s_ref, "ga.residency", "full_year_resident");
     set_bool(&mut s_ref, "ga.other_state_credit_claimed", false);
 
-    let (resp_ref, _, _, pages_ref, tokens_ref) = export_and_collect_text(&s_ref, "ga_refund");
+    let Some((resp_ref, _, _, pages_ref, tokens_ref)) =
+        export_and_collect_text(&s_ref, "ga_refund")
+    else {
+        return;
+    };
     assert!(resp_ref.forms.contains(&"f500".to_string()));
     let all_ref = pages_ref.join("\n");
     assert!(all_ref.contains("PO Box 740392"), "GA refund PO Box");
@@ -316,7 +335,10 @@ fn export_georgia_f500_refund_and_balance_due() {
     set_str(&mut s_due, "ga.residency", "full_year_resident");
     set_bool(&mut s_due, "ga.other_state_credit_claimed", false);
 
-    let (resp_due, _, _, pages_due, tokens_due) = export_and_collect_text(&s_due, "ga_due");
+    let Some((resp_due, _, _, pages_due, tokens_due)) = export_and_collect_text(&s_due, "ga_due")
+    else {
+        return;
+    };
     assert!(resp_due.forms.contains(&"f500".to_string()));
     let all_due = pages_due.join("\n");
     assert!(all_due.contains("PO Box 740399"), "GA payment PO Box");
@@ -343,7 +365,11 @@ fn export_iowa_ia1040_refund_and_balance_due() {
     set_bool(&mut s_ref, "ia.local_tax_applicable", false);
     set_bool(&mut s_ref, "ia.other_state_credit_claimed", false);
 
-    let (resp_ref, _, _, pages_ref, tokens_ref) = export_and_collect_text(&s_ref, "ia_refund");
+    let Some((resp_ref, _, _, pages_ref, tokens_ref)) =
+        export_and_collect_text(&s_ref, "ia_refund")
+    else {
+        return;
+    };
     assert!(resp_ref.forms.contains(&"ia1040".to_string()));
     let all_ref = pages_ref.join("\n");
     assert!(all_ref.contains("P.O. Box 9187"), "IA cover PO Box");
@@ -368,7 +394,10 @@ fn export_iowa_ia1040_refund_and_balance_due() {
     set_bool(&mut s_due, "ia.local_tax_applicable", false);
     set_bool(&mut s_due, "ia.other_state_credit_claimed", false);
 
-    let (resp_due, _, _, pages_due, tokens_due) = export_and_collect_text(&s_due, "ia_due");
+    let Some((resp_due, _, _, pages_due, tokens_due)) = export_and_collect_text(&s_due, "ia_due")
+    else {
+        return;
+    };
     assert!(resp_due.forms.contains(&"ia1040".to_string()));
     let all_due = pages_due.join("\n");
     assert!(all_due.contains("P.O. Box 9187"), "IA payment PO Box");
@@ -387,7 +416,11 @@ fn export_north_dakota_nd1_refund_and_balance_due() {
     set_str(&mut s_ref, "nd.residency", "full_year_resident");
     set_bool(&mut s_ref, "nd.other_state_credit_claimed", false);
 
-    let (resp_ref, _, _, pages_ref, tokens_ref) = export_and_collect_text(&s_ref, "nd_refund");
+    let Some((resp_ref, _, _, pages_ref, tokens_ref)) =
+        export_and_collect_text(&s_ref, "nd_refund")
+    else {
+        return;
+    };
     assert!(resp_ref.forms.contains(&"nd1".to_string()));
     let all_ref = pages_ref.join("\n");
     assert!(all_ref.contains("PO Box 5621"), "ND cover PO Box");
@@ -402,7 +435,9 @@ fn export_north_dakota_nd1_refund_and_balance_due() {
     set_str(&mut s_due, "nd.residency", "full_year_resident");
     set_bool(&mut s_due, "nd.other_state_credit_claimed", false);
 
-    let (resp_due, _, _, pages_due, _) = export_and_collect_text(&s_due, "nd_due");
+    let Some((resp_due, _, _, pages_due, _)) = export_and_collect_text(&s_due, "nd_due") else {
+        return;
+    };
     assert!(resp_due.forms.contains(&"nd1".to_string()));
     let all_due = pages_due.join("\n");
     assert!(all_due.contains("PO Box 5621"), "ND payment PO Box");

@@ -88,11 +88,25 @@ fn strip_html_tags(s: &str) -> String {
 
 #[test]
 fn all_nyc_tax_table_rows_match_official_html() {
-    let path = concat!(
+    let default_path = std::path::PathBuf::from(concat!(
         env!("CARGO_MANIFEST_DIR"),
         "/../../research/cache/nys.taxtables-it201.2025.htm"
-    );
-    let html = std::fs::read_to_string(path).expect("read official tax table html");
+    ));
+    let path = if default_path.exists() {
+        default_path
+    } else if let Ok(cache_dir) = std::env::var("T4A_CACHE_DIR") {
+        std::path::PathBuf::from(cache_dir).join("nys.taxtables-it201.2025.htm")
+    } else {
+        default_path
+    };
+    if !path.exists() && std::env::var("T4A_REQUIRE_RESEARCH_CACHE").as_deref() != Ok("1") {
+        eprintln!(
+            "skipping all_nyc_tax_table_rows_match_official_html: missing optional {}",
+            path.display()
+        );
+        return;
+    }
+    let html = std::fs::read_to_string(&path).expect("read official tax table html");
 
     let nyc_start = html.find("id=\"nyc\"").expect("found #nyc anchor");
     let stop_idx = html[nyc_start..]
