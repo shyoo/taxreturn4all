@@ -4,6 +4,7 @@ import {
 	isSemver,
 	resolveVersion,
 	stripBuildMetadata,
+	toWixVersion,
 	versionFromDescribe
 } from '../../../../scripts/version.mjs';
 import {
@@ -25,6 +26,16 @@ describe('version resolution', () => {
 
 		expect(stripBuildMetadata('0.1.0')).toBe('0.1.0');
 		expect(stripBuildMetadata('0.2.0-rc.1+3.gabc1234')).toBe('0.2.0-rc.1');
+	});
+
+	it('converts prerelease versions to WiX-safe numeric identifiers', () => {
+		expect(toWixVersion('0.1.1')).toBe('0.1.1');
+		expect(toWixVersion('0.1.1+2.gabc1234')).toBe('0.1.1');
+		expect(toWixVersion('0.1.1-rc.3')).toBe('0.1.1-3');
+		expect(toWixVersion('0.1.1-rc.3+2.gabc1234')).toBe('0.1.1-3');
+		expect(toWixVersion('0.1.1-beta.12')).toBe('0.1.1-12');
+		expect(toWixVersion('0.1.1-alpha')).toBe('0.1.1');
+		expect(toWixVersion('0.1.1-rc.70000')).toBe('0.1.1');
 	});
 
 	it('parses git describe output including prereleases, counts, and dirty state', () => {

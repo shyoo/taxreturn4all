@@ -114,6 +114,7 @@ jobs:
 
       - uses: Swatinem/rust-cache@v2
         with:
+          cache-all-crates: true
           workspaces: |
             . -> target
             app/src-tauri -> target
@@ -131,14 +132,15 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          $tauriVersion = (& node scripts/version.mjs --base).Trim()
-          if ([string]::IsNullOrWhiteSpace($tauriVersion)) {
-            throw 'scripts/version.mjs --base returned an empty version.'
+          $releaseVersion = (& node scripts/version.mjs --base).Trim()
+          $wixVersion = (& node scripts/version.mjs --wix).Trim()
+          if ([string]::IsNullOrWhiteSpace($releaseVersion) -or [string]::IsNullOrWhiteSpace($wixVersion)) {
+            throw 'scripts/version.mjs returned an empty version.'
           }
-          Write-Host "Building Windows artifacts for version $tauriVersion"
+          Write-Host "Building Windows artifacts for release $releaseVersion (WiX version: $wixVersion)"
 
           $tmpCfg = Join-Path $env:RUNNER_TEMP 't4a-tauri-win.json'
-          Set-Content -LiteralPath $tmpCfg -Value (@{ version = $tauriVersion } | ConvertTo-Json -Compress) -NoNewline
+          Set-Content -LiteralPath $tmpCfg -Value (@{ version = $wixVersion } | ConvertTo-Json -Compress) -NoNewline
 
           Push-Location app
           try {
@@ -158,6 +160,9 @@ jobs:
           foreach ($ext in @('*.msi', '*.exe')) {
             Get-ChildItem -Path $bundleDir -Recurse -File -Filter $ext | ForEach-Object {
               $safeName = $_.Name -replace ' ', '-'
+              if ($wixVersion -ne $releaseVersion) {
+                $safeName = $safeName -replace "_$([regex]::Escape($wixVersion))_", "_${releaseVersion}_"
+              }
               Copy-Item -LiteralPath $_.FullName -Destination (Join-Path 'dist-out' $safeName) -Force
             }
           }
@@ -185,7 +190,7 @@ jobs:
           ) -join "`r`n"
           Set-Content -LiteralPath (Join-Path $portableDir 'Run-TaxReturn4All.cmd') -Value ($launcher + "`r`n") -Encoding Ascii
 
-          $zipPath = Join-Path 'dist-out' "Tax-Return-4-All_${tauriVersion}_x64-portable.zip"
+          $zipPath = Join-Path 'dist-out' "Tax-Return-4-All_${releaseVersion}_x64-portable.zip"
           Compress-Archive -Path (Join-Path $portableDir '*') -DestinationPath $zipPath -Force
           Get-ChildItem -Path 'dist-out' -File | Format-Table Name, Length -AutoSize
 

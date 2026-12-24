@@ -10,6 +10,7 @@
 //
 //   node scripts/version.mjs        # prints the full version (e.g. 0.1.1+g1a2b3c4)
 //   node scripts/version.mjs --base # prints the Tauri/installer-safe version without +metadata
+//   node scripts/version.mjs --wix  # prints a WiX .msi-safe version (numeric prerelease <= 65535)
 
 import { execFileSync, spawnSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
@@ -30,6 +31,31 @@ export function stripBuildMetadata(version) {
 	}
 	const plus = version.indexOf('+');
 	return plus === -1 ? version : version.slice(0, plus);
+}
+
+/**
+ * Convert a semver string into a WiX `.msi`-safe version.
+ *
+ * WiX rejects non-numeric prerelease identifiers (such as `0.1.1-rc.3`) and numeric
+ * identifiers above 65535. For numeric-ending prereleases we keep the trailing integer
+ * (`0.1.1-rc.3` -> `0.1.1-3`); otherwise we strip the prerelease tag (`0.1.1-alpha` -> `0.1.1`).
+ */
+export function toWixVersion(version) {
+	const base = stripBuildMetadata(version);
+	const match = /^(\d+\.\d+\.\d+)(?:-(.+))?$/.exec(base);
+	if (!match) {
+		throw new Error(`not a semver version: ${JSON.stringify(version)}`);
+	}
+	const [, core, prerelease] = match;
+	if (!prerelease) return base;
+	const trailingNumber = /(?:^|\.)(\d+)$/.exec(prerelease);
+	if (trailingNumber) {
+		const num = Number(trailingNumber[1]);
+		if (Number.isInteger(num) && num >= 0 && num <= 65535) {
+			return `${core}-${num}`;
+		}
+	}
+	return core;
 }
 
 /**
@@ -97,5 +123,11 @@ export function resolveVersion({ cwd = process.cwd(), env = process.env } = {}) 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
 	const args = process.argv.slice(2);
 	const version = resolveVersion();
-	console.log(args.includes('--base') ? stripBuildMetadata(version) : version);
+	if (args.includes('--wix')) {
+		console.log(toWixVersion(version));
+	} else if (args.includes('--base')) {
+		console.log(stripBuildMetadata(version));
+	} else {
+		console.log(version);
+	}
 }

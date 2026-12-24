@@ -206,15 +206,16 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          $tauriVersion = (& node scripts/version.mjs --base).Trim()
-          if ([string]::IsNullOrWhiteSpace($tauriVersion)) {
-            throw 'scripts/version.mjs --base returned an empty version.'
+          $releaseVersion = (& node scripts/version.mjs --base).Trim()
+          $wixVersion = (& node scripts/version.mjs --wix).Trim()
+          if ([string]::IsNullOrWhiteSpace($releaseVersion) -or [string]::IsNullOrWhiteSpace($wixVersion)) {
+            throw 'scripts/version.mjs returned an empty version.'
           }
-          Write-Host "Building Windows desktop installers for version $tauriVersion"
+          Write-Host "Building Windows desktop installers for release $releaseVersion (WiX version: $wixVersion)"
 
           $tmpCfg = Join-Path $env:RUNNER_TEMP 't4a-tauri-ci-win.json'
           Set-Content -LiteralPath $tmpCfg -Value (@{
-            version = $tauriVersion
+            version = $wixVersion
             build = @{ beforeBuildCommand = '' }
           } | ConvertTo-Json -Compress) -NoNewline
 
