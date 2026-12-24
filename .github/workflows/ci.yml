@@ -174,7 +174,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, macos-latest]
+        # Temporarily skipping macos-latest while GitHub hosted macOS arm64 runners are backed up; revisit in a few hours.
+        os: [windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4

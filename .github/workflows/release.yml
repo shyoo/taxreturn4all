@@ -99,9 +99,10 @@ jobs:
     timeout-minutes: 60
     strategy:
       fail-fast: false
+      # Temporarily skipping macos-latest on tag pushes while GitHub hosted macOS arm64 runners are backed up; revisit in a few hours.
       matrix:
         os: ${{ fromJSON(
-          github.event_name == 'push' && '["windows-latest","macos-latest"]'
+          github.event_name == 'push' && '["windows-latest"]'
           || inputs.platforms == 'windows' && '["windows-latest"]'
           || inputs.platforms == 'macos' && '["macos-latest"]'
           || '["windows-latest","macos-latest"]') }}
