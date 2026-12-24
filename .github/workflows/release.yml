@@ -25,6 +25,7 @@ on:
         default: true
 
 permissions:
+  actions: read          # verify ci.yml passed on tagged commit
   contents: write        # create the release
   id-token: write        # attestations
   attestations: write    # attestations
