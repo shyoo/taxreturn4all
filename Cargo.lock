@@ -1134,8 +1134,13 @@ version = "0.1.0"
 dependencies = [
  "serde",
  "serde_json",
+ "t4a-money-core",
  "thiserror",
 ]
+
+[[package]]
+name = "t4a-money-core"
+version = "0.1.0"
 
 [[package]]
 name = "t4a-ny-2025"

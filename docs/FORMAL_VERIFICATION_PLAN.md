@@ -22,10 +22,10 @@ Roadmap for turning Tax Return 4 All's formal verification suite from a small se
 ### Hard Constraints
 1. **Immutable TY2025 year crates:** Never refactor shipped `t4a-fed-2025`, `t4a-ca-2025`, `t4a-ny-2025`, or `t4a-states-2025` tax math for extraction. Extractable pure kernels live in shared crates (`t4a-money-core`, `t4a-tax-kernel`) consumed by **TY2026+** and shared helpers.
 2. **Graph-closure coupling:** Most federal/state rules currently mix `EvalContext` reads and `Params::load()` (`OnceLock`) inside closures (`|c| { ... }`). Separating pure worksheet kernels (`fn compute_*(in: &Input, p: &Params) -> Output`) from thin graph glue (`|c| compute_*(read(c), &p)`) makes the math directly extractable with zero runtime overhead.
-3. **Windows dev host vs Linux CI:** Charon/Aeneas (OCaml/OPAM + custom `rustc` driver) and Kani (CBMC) are Linux-first.
-   - Run Charon/Aeneas extraction and Kani on **`ubuntu-latest` CI** (or optional local WSL2/Docker).
+3. **Windows/macOS app targets vs headless CI verification:** Tax Return 4 All targets **Windows and macOS only** (no Linux desktop build). Charon/Aeneas (OCaml/OPAM + custom `rustc` driver) and Kani (CBMC) are Linux/Unix-first.
+   - Run Charon/Aeneas extraction and Kani on headless **`ubuntu-latest` CI** runners (macOS developers can also run `./scripts/extract-aeneas.sh` locally with Nix or Charon+Aeneas on `PATH`).
    - Commit Aeneas-generated `.lean` files under a **separate `formal/aeneas/` Lake project** pinned to Aeneas's required `lean-toolchain` (decoupled from `formal/lean/lean-toolchain` `v4.36.0`).
-   - Native Windows developers run `lake build` directly on `formal/aeneas/` and `formal/lean/`, while CI enforces extraction freshness (`git diff --exit-code`).
+   - Native Windows and macOS developers run `lake build` directly on `formal/aeneas/` and `formal/lean/`, while CI enforces extraction freshness (`diff -ru formal/aeneas/generated aeneas-out`).
 
 ## 3. Five-Layer Verification Architecture
 
@@ -51,11 +51,17 @@ Roadmap for turning Tax Return 4 All's formal verification suite from a small se
   - expanded `Session` traces exercising `update_document_with_owner` and `autosave_return`/`list_history_snapshots`/`restore_history_snapshot` across multiple seeds,
   - `metamorphic_tax_invariants_hold_across_random_returns` (24 seeded synthetic TY2025 CA & TY2026 NY returns verifying withholding linearity, nonrefundable credit caps, W-2 Box 15 state isolation, and `regular_tax` monotonicity).
 
-### Phase 1 — Rust → Charon → Aeneas → Lean 4 Pilot (`t4a-money-core`) *(Planned)*
-1. Extract pure arithmetic subcrate `crates/t4a-money-core` (`#![no_std]`, `#![forbid(unsafe_code)]`, no `serde`/`String`/`FromStr`/`Display`) containing `Money`, `Rate`, `div_round_half_away`, `div_round_half_away_i128`, `mul_div_round`, `div_rate_ceil_dollars`, `round_places`, `clamp_unit`, `gcd`, and ordering/arithmetic ops; re-export from `crates/t4a-money/src/lib.rs` with zero API breakage.
-2. Create `formal/aeneas/` (separate Lake project pinned to Aeneas's `backends/lean/lean-toolchain` + Aeneas Lean stdlib) and `scripts/extract-aeneas.sh` running `charon cargo --preset=aeneas` + `aeneas -backend lean`.
-3. Add a Linux CI check enforcing extraction freshness (`git diff --exit-code`) and `lake build` with zero `sorry`.
-4. Prove all `Money.lean` properties plus panic/overflow-freedom directly on the Aeneas-extracted Rust definitions, then retire the hand-transcribed `Money.lean` shadow model.
+### Phase 1A — Pure `t4a-money-core` Kernel & Charon/Aeneas CI Extraction *(Implemented)*
+- [x] Extract pure `#![no_std]`, zero-dependency arithmetic kernel `crates/t4a-money-core` (`ExactRate`, `abs_i64`/`abs_i128`/`abs_to_u128`, `non_negative_cents`, `div_round_half_away`/`_i128`, `round_dollars_cents`, `truncate_dollars_cents`, `mul_div_round`, `mul_rate_cents`/`_dollars_cents`, `div_rate_ceil_dollars_cents`, `gcd_u128`, `normalize_rate`, `pow10_i128`, `round_rate_places`, `clamp_unit_rate`, `mul_rates`, `cmp_rates`) written strictly in primitive integer ops/loops for clean Aeneas Lean 4 translation.
+- [x] Delegate `crates/t4a-money` arithmetic methods to `t4a-money-core` with zero public API change (immutable TY2025 crates untouched).
+- [x] Add `scripts/extract-aeneas.sh` (portable across macOS and headless Linux CI, supporting `--check`/`--out` and `PATH` or `nix run github:AeneasVerif/aeneas`).
+- [x] Add `.github/workflows/aeneas.yml` (`ubuntu-latest` headless extraction runner, uploading `aeneas-lean-generated` artifact and gating freshness once `formal/aeneas/generated/` is committed).
+- [x] Track `ready_kernel_crates` in `cargo xtask formal-coverage [--json]`.
+
+### Phase 1B — Commit Extracted Lean 4 Code & Proofs (`formal/aeneas/`) *(Next)*
+1. Download the `aeneas-lean-generated` artifact from `.github/workflows/aeneas.yml` (or run `./scripts/extract-aeneas.sh` on macOS) and commit under `formal/aeneas/generated/`.
+2. Create `formal/aeneas/` (separate Lake project pinned to Aeneas's `backends/lean/lean-toolchain` + Aeneas Lean stdlib) and verify `lake build` with zero `sorry`.
+3. Prove all `Money.lean` properties plus panic/overflow-freedom directly on the Aeneas-extracted Rust definitions, then retire the hand-transcribed `Money.lean` shadow model.
 
 ### Phase 2 — Pure Tax Kernel Crate (`t4a-tax-kernel`) + Aeneas/Lean 4 Expansion *(Planned)*
 Create `crates/t4a-tax-kernel` (pure structs/slices/fixed arrays, no `HashMap`/`OnceLock`/`serde`, consumed by `t4a-states-common` and TY2026+ crates while leaving TY2025 untouched):

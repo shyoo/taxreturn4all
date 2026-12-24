@@ -72,6 +72,9 @@ opt-level = 3
 [profile.test.package.t4a-graph]
 opt-level = 3
 
+[profile.test.package.t4a-money-core]
+opt-level = 3
+
 [profile.test.package.t4a-money]
 opt-level = 3
 

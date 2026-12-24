@@ -1,0 +1,16 @@
+[package]
+name = "t4a-money-core"
+version = "0.1.0"
+description = "Pure no_std exact integer/rational arithmetic kernel for Tax Return 4 All (Aeneas/Lean 4 extraction target)"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+
+[lints]
+workspace = true
+
+[lib]
+doctest = false

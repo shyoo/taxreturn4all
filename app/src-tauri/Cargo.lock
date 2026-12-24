@@ -3620,8 +3620,13 @@ name = "t4a-money"
 version = "0.1.0"
 dependencies = [
  "serde",
+ "t4a-money-core",
  "thiserror 2.0.21",
 ]
+
+[[package]]
+name = "t4a-money-core"
+version = "0.1.0"
 
 [[package]]
 name = "t4a-ny-2025"

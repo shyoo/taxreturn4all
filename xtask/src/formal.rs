@@ -433,6 +433,7 @@ struct LeanCoverage {
 
 #[derive(Debug, Serialize)]
 struct AeneasCoverage {
+    ready_kernel_crates: Vec<String>,
     extracted_crates: usize,
     lean_files: usize,
 }
@@ -565,6 +566,12 @@ pub fn run_formal_coverage(args: &[String]) -> ExitCode {
             })
             .unwrap_or(0);
 
+    let ready_kernel_crates: Vec<String> = ["crates/t4a-money-core", "crates/t4a-tax-kernel"]
+        .into_iter()
+        .filter(|rel| root.join(rel).join("Cargo.toml").is_file())
+        .map(str::to_string)
+        .collect();
+
     let aeneas_dir = root.join("formal/aeneas");
     let mut aeneas_files = Vec::new();
     let mut aeneas_crates = 0usize;
@@ -647,6 +654,7 @@ pub fn run_formal_coverage(args: &[String]) -> ExitCode {
             golden_vectors,
         },
         aeneas: AeneasCoverage {
+            ready_kernel_crates,
             extracted_crates: aeneas_crates,
             lean_files: aeneas_files.len(),
         },
@@ -685,8 +693,15 @@ pub fn run_formal_coverage(args: &[String]) -> ExitCode {
             report.lean.golden_vectors
         );
         println!(
-            "Aeneas:      {} extracted crates, {} generated Lean files",
-            report.aeneas.extracted_crates, report.aeneas.lean_files
+            "Aeneas:      {} kernel crate(s) ready ({}), {} extracted crates, {} generated Lean files",
+            report.aeneas.ready_kernel_crates.len(),
+            if report.aeneas.ready_kernel_crates.is_empty() {
+                "none".to_string()
+            } else {
+                report.aeneas.ready_kernel_crates.join(", ")
+            },
+            report.aeneas.extracted_crates,
+            report.aeneas.lean_files
         );
         println!(
             "Kani:        {} #[kani::proof] harnesses",

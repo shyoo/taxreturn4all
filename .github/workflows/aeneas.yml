@@ -1,0 +1,57 @@
+name: Aeneas Extraction
+
+# Tax Return 4 All targets Windows and macOS only (no Linux desktop build).
+# `ubuntu-latest` is used strictly as a headless CI runner for Charon + Aeneas
+# extraction from pure #![no_std] Rust kernel crates into Lean 4.
+# macOS developers can also run `./scripts/extract-aeneas.sh` locally.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'crates/t4a-money-core/**'
+      - 'formal/aeneas/**'
+      - 'scripts/extract-aeneas.sh'
+      - '.github/workflows/aeneas.yml'
+  pull_request:
+    paths:
+      - 'crates/t4a-money-core/**'
+      - 'formal/aeneas/**'
+      - 'scripts/extract-aeneas.sh'
+      - '.github/workflows/aeneas.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  extract-aeneas:
+    name: charon · aeneas -> lean 4
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: DeterminateSystems/nix-installer-action@main
+      - uses: DeterminateSystems/magic-nix-cache-action@main
+
+      - name: Extract pure Rust kernels to Lean 4
+        run: bash scripts/extract-aeneas.sh --out aeneas-out
+
+      - name: Verify freshness of committed formal/aeneas/generated (Phase 1B+)
+        run: |
+          if [ -d formal/aeneas/generated ]; then
+            diff -ru formal/aeneas/generated aeneas-out
+          else
+            echo "formal/aeneas/generated not committed yet (Phase 1A); artifact uploaded for Phase 1B."
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aeneas-lean-generated
+          path: aeneas-out/
+          if-no-files-found: error
+          retention-days: 14

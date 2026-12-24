@@ -9,6 +9,7 @@ rust-version.workspace = true
 
 [dependencies]
 serde.workspace = true
+t4a-money-core = { path = "../t4a-money-core" }
 thiserror.workspace = true
 
 [dev-dependencies]

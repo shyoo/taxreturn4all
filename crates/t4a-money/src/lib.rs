@@ -15,6 +15,7 @@ use std::ops::{Add, AddAssign, Mul, Neg, Sub, SubAssign};
 use std::str::FromStr;
 
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
+pub use t4a_money_core::ExactRate;
 
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 pub enum ParseError {
@@ -65,18 +66,18 @@ impl Money {
 
     /// `max(self, 0)` — the "if zero or less, enter -0-" pattern used throughout the forms.
     pub fn non_negative(self) -> Self {
-        self.max(Money::ZERO)
+        Money(t4a_money_core::non_negative_cents(self.0))
     }
 
     /// Whole-dollar rounding per the Form 1040 instructions: under 50 cents rounds down, 50 to 99
     /// cents rounds up. Negative amounts round symmetrically (half away from zero).
     pub const fn round_dollars(self) -> Self {
-        Money(div_round_half_away(self.0, 100) * 100)
+        Money(t4a_money_core::round_dollars_cents(self.0))
     }
 
     /// Whole dollars, truncating any cents toward zero.
     pub const fn truncate_dollars(self) -> Self {
-        Money(self.0 / 100 * 100)
+        Money(t4a_money_core::truncate_dollars_cents(self.0))
     }
 
     /// Whole dollars of a whole-dollar amount; `None` if cents are present.
@@ -90,12 +91,15 @@ impl Money {
 
     /// `self × rate`, rounded half away from zero to the cent.
     pub fn mul_rate(self, rate: Rate) -> Self {
-        Money(mul_div_round(self.0, rate.num, rate.den))
+        Money(t4a_money_core::mul_rate_cents(self.0, rate.to_exact()))
     }
 
     /// `self × rate`, rounded half away from zero to the whole dollar.
     pub fn mul_rate_dollars(self, rate: Rate) -> Self {
-        Money(mul_div_round(self.0, rate.num, rate.den * 100) * 100)
+        Money(t4a_money_core::mul_rate_dollars_cents(
+            self.0,
+            rate.to_exact(),
+        ))
     }
 
     /// `self ÷ other` as an exact [`Rate`] (e.g. a ratio a worksheet then rounds), or `None` when
@@ -112,13 +116,7 @@ impl Money {
     /// dollar, as for converting a foreign-currency amount at a rate quoted in currency units
     /// per dollar. `None` when `rate` is zero or negative, or the result is out of range.
     pub fn div_rate_ceil_dollars(self, rate: Rate) -> Option<Money> {
-        if rate.num <= 0 {
-            return None;
-        }
-        let n = self.0 as i128 * rate.den;
-        let d = rate.num * 100;
-        let q = n.div_euclid(d) + i128::from(n.rem_euclid(d) != 0);
-        i64::try_from(q.checked_mul(100)?).ok().map(Money)
+        t4a_money_core::div_rate_ceil_dollars_cents(self.0, rate.to_exact()).map(Money)
     }
 
     pub fn checked_add(self, rhs: Money) -> Option<Money> {
@@ -255,15 +253,19 @@ impl Rate {
     pub const ZERO: Rate = Rate { num: 0, den: 1 };
     pub const ONE: Rate = Rate { num: 1, den: 1 };
 
+    const fn to_exact(self) -> ExactRate {
+        ExactRate {
+            num: self.num,
+            den: self.den,
+        }
+    }
+
     /// `num / den`. Panics if `den` is zero.
     pub fn new(num: i128, den: i128) -> Self {
-        assert!(den != 0, "Rate denominator must be non-zero");
-        let sign = if den < 0 { -1 } else { 1 };
-        let g = gcd(num.unsigned_abs(), den.unsigned_abs()) as i128;
-        let g = if g == 0 { 1 } else { g };
+        let e = t4a_money_core::normalize_rate(num, den);
         Rate {
-            num: sign * num / g,
-            den: sign * den / g,
+            num: e.num,
+            den: e.den,
         }
     }
 
@@ -290,18 +292,19 @@ impl Rate {
     /// Rounds to `places` decimal places, half away from zero — e.g. Form 8606's "round to at
     /// least 3 places" ratios.
     pub fn round_places(self, places: u32) -> Rate {
-        let scale = 10i128.pow(places);
-        Rate::new(div_round_half_away_i128(self.num * scale, self.den), scale)
+        let e = t4a_money_core::round_rate_places(self.to_exact(), places);
+        Rate {
+            num: e.num,
+            den: e.den,
+        }
     }
 
     /// Clamps into `[0, 1]`, for "but not more than 1.000" worksheet ratios.
     pub fn clamp_unit(self) -> Rate {
-        if self.num <= 0 {
-            Rate::ZERO
-        } else if self.num >= self.den {
-            Rate::ONE
-        } else {
-            self
+        let e = t4a_money_core::clamp_unit_rate(self.to_exact());
+        Rate {
+            num: e.num,
+            den: e.den,
         }
     }
 }
@@ -309,7 +312,11 @@ impl Rate {
 impl Mul for Rate {
     type Output = Rate;
     fn mul(self, other: Rate) -> Rate {
-        Rate::new(self.num * other.num, self.den * other.den)
+        let e = t4a_money_core::mul_rates(self.to_exact(), other.to_exact());
+        Rate {
+            num: e.num,
+            den: e.den,
+        }
     }
 }
 
@@ -321,7 +328,11 @@ impl PartialOrd for Rate {
 
 impl Ord for Rate {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
-        (self.num * other.den).cmp(&(other.num * self.den))
+        match t4a_money_core::cmp_rates(self.to_exact(), other.to_exact()) {
+            -1 => std::cmp::Ordering::Less,
+            0 => std::cmp::Ordering::Equal,
+            _ => std::cmp::Ordering::Greater,
+        }
     }
 }
 
@@ -382,38 +393,6 @@ fn parse_scaled(s: &str, places: u32) -> Result<i64, ParseError> {
         .and_then(|v| v.checked_add(frac_val))
         .ok_or_else(overflow)?;
     Ok(if negative { -scaled } else { scaled })
-}
-
-const fn div_round_half_away(n: i64, d: i64) -> i64 {
-    let q = n / d;
-    let r = n % d;
-    if 2 * r.abs() >= d.abs() {
-        if (n < 0) != (d < 0) { q - 1 } else { q + 1 }
-    } else {
-        q
-    }
-}
-
-fn div_round_half_away_i128(n: i128, d: i128) -> i128 {
-    let q = n / d;
-    let r = n % d;
-    if 2 * r.abs() >= d.abs() {
-        if (n < 0) != (d < 0) { q - 1 } else { q + 1 }
-    } else {
-        q
-    }
-}
-
-fn mul_div_round(value: i64, num: i128, den: i128) -> i64 {
-    let rounded = div_round_half_away_i128(value as i128 * num, den);
-    i64::try_from(rounded).expect("money product out of range")
-}
-
-fn gcd(mut a: u128, mut b: u128) -> u128 {
-    while b != 0 {
-        (a, b) = (b, a % b);
-    }
-    a
 }
 
 fn group_thousands(mut n: u64) -> String {
