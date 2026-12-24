@@ -10,6 +10,7 @@
 	import ExplainDrawer from '../lib/components/ExplainDrawer.svelte';
 	import UnsavedChangesDialog from '../lib/components/UnsavedChangesDialog.svelte';
 	import HistoryModal from '../lib/components/HistoryModal.svelte';
+	import UpdateModal from '../lib/components/UpdateModal.svelte';
 
 	let { children } = $props();
 	let mobileMenuOpen = $state(false);
@@ -73,19 +74,40 @@
 			if (isRealTauriRuntime) {
 				let disposed = false;
 				let unlistenClose: (() => void) | null = null;
+				let unlistenUpdateProgress: (() => void) | null = null;
 				void import('@tauri-apps/api/event').then(async ({ listen }) => {
 					const unlisten = await listen('t4a://close-requested', () => {
 						appState.requestClose();
 					});
+					const unlistenProg = await listen<{
+						stage: string;
+						percent?: number | null;
+						message: string;
+					}>('t4a://update-progress', (ev) => {
+						if (ev.payload) {
+							appState.updateProgress = ev.payload;
+						}
+					});
 					if (disposed) {
 						unlisten();
+						unlistenProg();
 					} else {
 						unlistenClose = unlisten;
+						unlistenUpdateProgress = unlistenProg;
 					}
 				});
+				const updateTimer = setTimeout(() => {
+					void appState.loadUpdateSettings().then(() => {
+						if (!disposed && appState.autoCheckUpdates) {
+							void appState.checkForUpdates({ silent: true });
+						}
+					});
+				}, 2500);
 				cleanups.push(() => {
 					disposed = true;
+					clearTimeout(updateTimer);
 					unlistenClose?.();
+					unlistenUpdateProgress?.();
 				});
 			} else if (!('__TAURI_INTERNALS__' in window)) {
 				const onBeforeUnload = (event: BeforeUnloadEvent) => {
@@ -122,6 +144,7 @@
 	<ExplainDrawer />
 	{#if appState.closePromptOpen}<UnsavedChangesDialog />{/if}
 	{#if appState.historyDialogOpen}<HistoryModal />{/if}
+	{#if appState.updateDialogOpen}<UpdateModal />{/if}
 </div>
 
 <style>

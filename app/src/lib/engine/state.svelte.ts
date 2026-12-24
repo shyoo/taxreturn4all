@@ -37,6 +37,8 @@ import type {
 	ResumeState,
 	ReturnHandle,
 	TaxDocument,
+	UpdateCheckResult,
+	UpdateInstallProgress,
 	YearOverYearComparison
 } from './types';
 import { inferLegacyResumeState } from './guided';
@@ -133,6 +135,13 @@ export class TaxAppState {
 	public lastAutoSaveSavedFile = $state(false);
 	public historyDialogOpen = $state(false);
 	public historySnapshots: HistorySnapshotMeta[] = $state([]);
+	public updateDialogOpen = $state(false);
+	public autoCheckUpdates = $state(true);
+	public updateCheck: UpdateCheckResult | null = $state(null);
+	public updateChecking = $state(false);
+	public updateInstalling = $state(false);
+	public updateProgress: UpdateInstallProgress | null = $state(null);
+	public updateError = $state('');
 	private autoSaveTimer: ReturnType<typeof setTimeout> | null = null;
 	private autoSaveInFlight: Promise<boolean> | null = null;
 	public activeGuidedStage: GuidedStageId = $state('personal');
@@ -1340,6 +1349,104 @@ export class TaxAppState {
 				this.focusFactId = route.focusFactId;
 				this.advancedDrawerOpen = route.advanced;
 				return;
+		}
+	}
+
+	public async loadUpdateSettings(): Promise<void> {
+		if (!this.engine.getUpdateSettings) return;
+		try {
+			const settings = await this.engine.getUpdateSettings();
+			this.autoCheckUpdates = Boolean(settings.auto_check);
+		} catch {
+			// Leave default enabled on read errors.
+		}
+	}
+
+	public async setAutoCheckUpdates(enabled: boolean): Promise<void> {
+		this.autoCheckUpdates = enabled;
+		if (!this.engine.saveUpdateSettings) return;
+		try {
+			const saved = await this.engine.saveUpdateSettings({ auto_check: enabled });
+			this.autoCheckUpdates = Boolean(saved.auto_check);
+		} catch (err) {
+			this.updateError = errorMessage(err);
+		}
+	}
+
+	public openUpdateDialog(): void {
+		this.updateError = '';
+		this.updateDialogOpen = true;
+		if (!this.updateCheck && !this.updateChecking) {
+			void this.checkForUpdates({ silent: false });
+		}
+	}
+
+	public async checkForUpdates(options?: { silent?: boolean }): Promise<UpdateCheckResult | null> {
+		if (!this.engine.checkForUpdates || this.updateChecking) return this.updateCheck;
+		this.updateChecking = true;
+		if (!options?.silent) {
+			this.updateError = '';
+		}
+		try {
+			const result = await this.engine.checkForUpdates();
+			this.updateCheck = result;
+			return result;
+		} catch (err) {
+			if (!options?.silent) {
+				this.updateError = errorMessage(err);
+			}
+			return null;
+		} finally {
+			this.updateChecking = false;
+		}
+	}
+
+	public async installAvailableUpdate(): Promise<void> {
+		const check = this.updateCheck;
+		if (
+			!check ||
+			!check.update_available ||
+			!check.asset_name ||
+			!check.asset_url ||
+			!check.asset_sha256 ||
+			!this.engine.installUpdate ||
+			this.updateInstalling
+		) {
+			return;
+		}
+		this.updateInstalling = true;
+		this.updateError = '';
+		this.updateProgress = {
+			stage: 'downloading',
+			percent: 0,
+			message: `Downloading ${check.asset_name}...`
+		};
+		try {
+			await this.engine.installUpdate({
+				asset_name: check.asset_name,
+				asset_url: check.asset_url,
+				expected_sha256: check.asset_sha256,
+				install_kind: check.install_kind
+			});
+		} catch (err) {
+			this.updateError = errorMessage(err);
+			this.updateProgress = null;
+		} finally {
+			this.updateInstalling = false;
+		}
+	}
+
+	public async openReleaseUrl(url: string): Promise<void> {
+		if (this.engine.openExternalUrl) {
+			try {
+				await this.engine.openExternalUrl(url);
+				return;
+			} catch (err) {
+				this.updateError = errorMessage(err);
+			}
+		}
+		if (typeof window !== 'undefined') {
+			window.open(url, '_blank', 'noopener,noreferrer');
 		}
 	}
 }

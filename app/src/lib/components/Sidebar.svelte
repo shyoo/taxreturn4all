@@ -609,6 +609,38 @@
 			>
 				v{isCollapsed ? displayVersion.short : displayVersion.full}
 			</span>
+			{#if !isCollapsed}
+				{#if appState.updateCheck?.update_available}
+					<button
+						type="button"
+						class="update-available-btn"
+						data-testid="update-available-btn"
+						aria-haspopup="dialog"
+						title={`Update to v${appState.updateCheck.latest_version} available`}
+						onclick={() => {
+							mobileOpen = false;
+							appState.openUpdateDialog();
+						}}
+					>
+						<Icon name="refresh" size={11} />
+						<span>Update v{appState.updateCheck.latest_version}</span>
+					</button>
+				{:else}
+					<button
+						type="button"
+						class="update-check-btn"
+						aria-haspopup="dialog"
+						aria-label="Check for updates"
+						title="Check for updates"
+						onclick={() => {
+							mobileOpen = false;
+							appState.openUpdateDialog();
+						}}
+					>
+						<Icon name="refresh" size={13} />
+					</button>
+				{/if}
+			{/if}
 		</div>
 	</div>
 </aside>
@@ -1222,13 +1254,56 @@
 	.version-row {
 		display: flex;
 		align-items: center;
-		justify-content: flex-start;
+		justify-content: space-between;
+		gap: 6px;
 		min-width: 0;
 		padding-top: 2px;
 	}
 
 	.version-row.collapsed {
 		justify-content: center;
+	}
+
+	.update-check-btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 22px;
+		height: 22px;
+		padding: 0;
+		flex-shrink: 0;
+		border: 1px solid transparent;
+		border-radius: var(--radius-sm, 6px);
+		background: transparent;
+		color: var(--text-muted);
+		cursor: pointer;
+	}
+
+	.update-check-btn:hover {
+		background: var(--bg-hover);
+		color: var(--text-primary);
+	}
+
+	.update-available-btn {
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
+		padding: 2px 7px;
+		flex-shrink: 0;
+		font-size: 11px;
+		font-weight: 600;
+		line-height: 1.25;
+		border: 1px solid var(--primary);
+		border-radius: 999px;
+		background: var(--primary-subtle);
+		color: var(--primary);
+		cursor: pointer;
+		white-space: nowrap;
+	}
+
+	.update-available-btn:hover {
+		background: var(--primary);
+		color: #ffffff;
 	}
 
 	.app-version {

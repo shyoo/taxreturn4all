@@ -560,3 +560,37 @@ export interface RestoredHistoryResult {
 	handle: ReturnHandle;
 	snapshot: HistorySnapshotMeta;
 }
+
+export type InstallKind =
+	| 'per_user_nsis'
+	| 'portable'
+	| 'system_readonly'
+	| 'macos_app'
+	| 'macos_readonly'
+	| 'unsupported';
+
+export interface UpdateSettings {
+	auto_check: boolean;
+}
+
+export interface UpdateCheckResult {
+	current_version: string;
+	latest_version: string;
+	update_available: boolean;
+	release_url: string;
+	release_notes: string;
+	published_at?: string | null;
+	asset_name?: string | null;
+	asset_url?: string | null;
+	asset_size?: number | null;
+	asset_sha256?: string | null;
+	install_kind: InstallKind;
+	can_auto_install_no_uac: boolean;
+	install_note: string;
+}
+
+export interface UpdateInstallProgress {
+	stage: string;
+	percent?: number | null;
+	message: string;
+}

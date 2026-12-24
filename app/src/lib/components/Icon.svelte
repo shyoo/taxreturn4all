@@ -35,7 +35,8 @@
 		trace: 'M4 7h6m4 0h6M4 17h6m4 0h6M10 7a2 2 0 1 0 4 0 2 2 0 0 0-4 0Zm0 10a2 2 0 1 0 4 0 2 2 0 0 0-4 0Zm2-8v6',
 		history: 'M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5m4-1v5l3 2',
 		handPointer: 'M10 11V4a1.5 1.5 0 0 1 3 0v6m0 0V8.5a1.5 1.5 0 0 1 3 0V11m0 0V9.5a1.5 1.5 0 0 1 3 0V14a6 6 0 0 1-6 6h-2a6 6 0 0 1-5.2-3l-2.3-4a1.5 1.5 0 0 1 2.6-1.5L10 14',
-		plus: 'M12 5v14M5 12h14'
+		plus: 'M12 5v14M5 12h14',
+		refresh: 'M21 12a9 9 0 0 1-15.5 6.3L3 16m0 5v-5h5M3 12a9 9 0 0 1 15.5-6.3L21 8m0-5v5h-5'
 	};
 	export type IconName = keyof typeof paths;
 </script>

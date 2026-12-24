@@ -67,6 +67,46 @@ To enable signed and notarized macOS builds in GitHub Actions, configure reposit
 | `APPLE_PASSWORD` (or `APPLE_APP_SPECIFIC_PASSWORD`) | App-specific password for `notarytool` |
 | `APPLE_TEAM_ID` | 10-character Apple Developer Team ID |
 
+### Step-by-step setup (Option A — App Store Connect API Key)
+
+1. **Enroll & note your Team ID:** Join the [Apple Developer Program](https://developer.apple.com/programs/) ($99/year) and copy your 10-character **Team ID** from *Membership details*.
+2. **Create a Developer ID Application certificate:**
+   - **Easiest (on a Mac with Xcode):** *Xcode -> Settings -> Accounts -> Manage Certificates -> `+` -> Developer ID Application*.
+   - **Or via web portal:** Open Keychain Access -> *Certificate Assistant -> Request a Certificate From a Certificate Authority...* (save CSR to disk), upload at *developer.apple.com/account/resources/certificates/add* under **Developer ID Application**, download the `.cer`, and double-click to install it into your login keychain.
+3. **Export the `.p12` and base64-encode it:**
+   - In Keychain Access -> *My Certificates*, expand your `Developer ID Application: <Name> (<TEAMID>)` certificate, select both the certificate and its private key, right-click -> *Export 2 items...*, save as `developer-id.p12` with a strong export password.
+   - Base64-encode on macOS/Linux (or PowerShell on Windows):
+     ```bash
+     # macOS / Linux
+     base64 -i developer-id.p12 | tr -d '\n' > cert.b64
+     # Windows PowerShell
+     # [Convert]::ToBase64String([IO.File]::ReadAllBytes('developer-id.p12')) | Set-Content -NoNewline cert.b64
+     ```
+   - Note the exact identity string printed by `security find-identity -v -p codesigning` (e.g. `Developer ID Application: Jane Doe (ABCD123456)`).
+4. **Create an App Store Connect API key:**
+   - Open *appstoreconnect.apple.com -> Users and Access -> Integrations -> App Store Connect API -> Generate API Key*.
+   - Choose the **Developer** (or **App Manager**) role, download the `.p8` file **once** (Apple does not let you re-download it), and copy both the **Key ID** and **Issuer ID** UUID.
+5. **Upload the 6 repository secrets via `gh secret set`:**
+   ```bash
+   gh secret set APPLE_CERTIFICATE --repo shyoo/taxreturn4all < cert.b64
+   gh secret set APPLE_CERTIFICATE_PASSWORD --repo shyoo/taxreturn4all
+   gh secret set APPLE_SIGNING_IDENTITY --repo shyoo/taxreturn4all   # paste exact identity string
+   gh secret set AC_API_KEY_ID --repo shyoo/taxreturn4all
+   gh secret set AC_API_ISSUER_ID --repo shyoo/taxreturn4all
+   gh secret set AC_API_KEY_P8 --repo shyoo/taxreturn4all < AuthKey_XXXXXXXXXX.p8
+   ```
+   Delete local temporary `developer-id.p12` and `cert.b64` files once stored safely in a password manager / GitHub Secrets.
+6. **Test and verify a signed macOS draft build:**
+   ```bash
+   gh workflow run release.yml --repo shyoo/taxreturn4all -f platforms=macos -f draft=true
+   ```
+   After downloading and mounting the resulting `.dmg` on a Mac, verify signing, Gatekeeper, and stapled notarization ticket:
+   ```bash
+   codesign --verify --deep --strict "/Applications/Tax Return 4 All.app"
+   spctl --assess --type execute --verbose=2 "/Applications/Tax Return 4 All.app"
+   xcrun stapler validate "/Applications/Tax Return 4 All.app"
+   ```
+
 ---
 
 ## 3. Standard release flow (`/push` -> `/release rc` -> `/release promote`)

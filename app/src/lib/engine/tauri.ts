@@ -39,6 +39,8 @@ import type {
 	StateMeta,
 	Summary,
 	TaxDocument,
+	UpdateCheckResult,
+	UpdateSettings,
 	ValidationReport,
 	YearOverYearComparison
 } from './types';
@@ -452,6 +454,38 @@ export class TauriEngine implements EngineClient {
 			original_passphrase: params.original_passphrase,
 			inputs: params.inputs
 		});
+	}
+
+	public async getUpdateSettings(): Promise<UpdateSettings> {
+		return await invoke<UpdateSettings>('get_update_settings');
+	}
+
+	public async saveUpdateSettings(settings: UpdateSettings): Promise<UpdateSettings> {
+		return await invoke<UpdateSettings>('save_update_settings', { settings });
+	}
+
+	public async checkForUpdates(currentVersionOverride?: string): Promise<UpdateCheckResult> {
+		return await invoke<UpdateCheckResult>('check_for_updates', {
+			current_version_override: currentVersionOverride ?? null
+		});
+	}
+
+	public async installUpdate(params: {
+		asset_name: string;
+		asset_url: string;
+		expected_sha256: string;
+		install_kind: UpdateCheckResult['install_kind'];
+	}): Promise<void> {
+		await invoke('install_update', {
+			asset_name: params.asset_name,
+			asset_url: params.asset_url,
+			expected_sha256: params.expected_sha256,
+			install_kind: params.install_kind
+		});
+	}
+
+	public async openExternalUrl(url: string): Promise<void> {
+		await invoke('open_external_url', { url });
 	}
 }
 

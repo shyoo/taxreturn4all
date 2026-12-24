@@ -49,6 +49,8 @@ import type {
 	Summary,
 	SummaryJurisdiction,
 	TaxDocument,
+	UpdateCheckResult,
+	UpdateSettings,
 	ValidationReport,
 	YearOverYearComparison,
 	YearOverYearLine
@@ -2290,5 +2292,43 @@ export class MockEngine implements EngineClient {
 					? 'Enter a Part II Explanation of Changes before exporting Form 1040-X.'
 					: null
 		};
+	}
+
+	private mockUpdateSettings: UpdateSettings = { auto_check: true };
+
+	public async getUpdateSettings(): Promise<UpdateSettings> {
+		return { ...this.mockUpdateSettings };
+	}
+
+	public async saveUpdateSettings(settings: UpdateSettings): Promise<UpdateSettings> {
+		this.mockUpdateSettings = { auto_check: Boolean(settings.auto_check) };
+		return { ...this.mockUpdateSettings };
+	}
+
+	public async checkForUpdates(currentVersionOverride?: string): Promise<UpdateCheckResult> {
+		const ver = currentVersionOverride || '0.1.1';
+		return {
+			current_version: ver,
+			latest_version: ver,
+			update_available: false,
+			release_url: 'https://github.com/shyoo/taxreturn4all/releases',
+			release_notes: '',
+			published_at: null,
+			asset_name: null,
+			asset_url: null,
+			asset_size: null,
+			asset_sha256: null,
+			install_kind: 'per_user_nsis',
+			can_auto_install_no_uac: true,
+			install_note: 'Per-user install · Updates automatically with no UAC admin prompt.'
+		};
+	}
+
+	public async installUpdate(): Promise<void> {
+		// No-op in offline mock engine.
+	}
+
+	public async openExternalUrl(): Promise<void> {
+		// No-op in offline mock engine.
 	}
 }

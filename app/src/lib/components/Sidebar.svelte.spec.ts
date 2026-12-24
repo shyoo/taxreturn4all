@@ -194,4 +194,32 @@ describe('Sidebar foldable tree navigation', () => {
 		const formsBtn = screen.getByRole('button', { name: 'Forms View' });
 		expect(formsBtn.getAttribute('aria-current')).toBe('page');
 	});
+
+	it('opens UpdateModal from the Check for updates button and Update pill', async () => {
+		appState.updateDialogOpen = false;
+		appState.updateCheck = null;
+		render(Sidebar);
+
+		await fireEvent.click(screen.getByRole('button', { name: 'Check for updates' }));
+		expect(appState.updateDialogOpen).toBe(true);
+
+		appState.updateDialogOpen = false;
+		appState.updateCheck = {
+			current_version: '0.1.1',
+			latest_version: '0.1.2',
+			update_available: true,
+			release_url: 'https://github.com/shyoo/taxreturn4all/releases/tag/v0.1.2',
+			release_notes: '',
+			install_kind: 'per_user_nsis',
+			can_auto_install_no_uac: true,
+			install_note: 'Per-user install · Updates automatically with no UAC admin prompt.'
+		};
+		cleanup();
+		render(Sidebar);
+
+		const updateBtn = screen.getByTestId('update-available-btn');
+		expect(updateBtn.textContent).toContain('Update v0.1.2');
+		await fireEvent.click(updateBtn);
+		expect(appState.updateDialogOpen).toBe(true);
+	});
 });

@@ -6,6 +6,11 @@ and keep `HANDOFF.md` under 200 lines for current state and next steps only.
 
 ## History
 
+- **Public Launch, `v0.1.1` Promotion, Signed macOS Guide & Zero-UAC In-App Auto-Updater (`2026-12-24`):**
+  - Made `shyoo/taxreturn4all` public, published `v0.1.1-rc.4` with merged Windows + macOS installers (`SHA256SUMS.txt`, signed GitHub build provenance attestations), promoted `v0.1.1` on `e762c55`, and re-enabled `macos-latest` in `.github/workflows/ci.yml` and `.github/workflows/release.yml`.
+  - Refreshed `docs/images/{interview,documents,forms,export}.png` (`"Federal"` meter, California Form 540 Side 6 & federal-copy mailing checklist), added `toWixVersion` (`scripts/version.mjs --wix`), allowed `clippy::unnecessary_lazy_evaluations` in `Cargo.toml` for Rust 1.101.0, and sped up `ci.yml` from `71m 13s` to `18m 52s` (`cache-all-crates: true`, parallel E2E, split `web · lint`).
+  - Implemented zero-UAC in-app automatic update detection & installation (`app/src-tauri/tauri.conf.json` NSIS `installMode: "currentUser"`, `app/src-tauri/src/updater.rs`, `build.rs`, `lib.rs`, `UpdateModal.svelte`, `Sidebar.svelte`, `+layout.svelte`) with strict GitHub Releases URL allowlisting, streaming `SHA256SUMS.txt` verification, per-user NSIS / portable / Program-Files migration and macOS `.app` DMG swap, Tauri-only silent launch check (`role="switch"` toggle), and unit + visual `uxaudit_probe` verification (`0` auto-flags). Added step-by-step signed/notarized macOS release instructions in `docs/RELEASING.md` and Windows `-setup.exe` guidance in `README.md`.
+
 - **Removed Linux Desktop & Release Builds (`2026-12-23`):**
   - Removed the `all` / `ubuntu-latest` Linux target, `Install Tauri Linux system dependencies`, `Build Linux bundles`, and `## Linux` release-notes block from `.github/workflows/release.yml` (targeting Windows and macOS only), and removed `all` from `docs/RELEASING.md`.
   - Streamlined `.github/workflows/ci.yml` `check` job (`rust · web checks`) by removing Linux Tauri system dependencies and duplicate Linux `app/src-tauri` clippy/test runs (`desktop` already checks and builds both `windows-latest` and `macos-latest` on every push and PR).

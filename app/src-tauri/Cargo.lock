@@ -4099,6 +4099,7 @@ dependencies = [
  "log",
  "serde",
  "serde_json",
+ "sha2",
  "t4a-agent",
  "t4a-graph",
  "t4a-import",
@@ -4111,6 +4112,7 @@ dependencies = [
  "tauri-plugin-dialog",
  "tauri-plugin-log",
  "tempfile",
+ "ureq",
 ]
 
 [[package]]

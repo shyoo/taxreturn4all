@@ -99,10 +99,9 @@ jobs:
     timeout-minutes: 60
     strategy:
       fail-fast: false
-      # Temporarily skipping macos-latest on tag pushes while GitHub hosted macOS arm64 runners are backed up; revisit in a few hours.
       matrix:
         os: ${{ fromJSON(
-          github.event_name == 'push' && '["windows-latest"]'
+          github.event_name == 'push' && '["windows-latest","macos-latest"]'
           || inputs.platforms == 'windows' && '["windows-latest"]'
           || inputs.platforms == 'macos' && '["macos-latest"]'
           || '["windows-latest","macos-latest"]') }}
@@ -371,7 +370,7 @@ jobs:
 
           ## Windows
 
-          Includes the MSI installer (`.msi`), NSIS setup installer (`-setup.exe`), and portable archive (`-portable.zip`). Builds are currently **unsigned**, so SmartScreen may warn: *More info* -> *Run anyway*. Verify the SHA-256 checksum above before running.
+          Includes the recommended per-user NSIS setup installer (`-setup.exe`, no UAC prompt, supports 1-click in-app auto-updates), machine-wide MSI installer (`.msi`), and portable archive (`-portable.zip`, also supports in-app updates without UAC). Builds are currently **unsigned**, so SmartScreen may warn: *More info* -> *Run anyway*. Verify the SHA-256 checksum above before running.
           NOTES
           fi
           if ls staging/*.dmg >/dev/null 2>&1; then

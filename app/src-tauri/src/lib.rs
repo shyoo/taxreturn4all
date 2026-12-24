@@ -5,6 +5,8 @@ use std::sync::{Mutex, MutexGuard};
 use t4a_session::*;
 use tauri::{Emitter, Manager};
 
+mod updater;
+
 type EngineState<'a> = tauri::State<'a, Mutex<Session>>;
 
 #[derive(Default)]
@@ -1016,6 +1018,11 @@ pub fn run() {
             apply_staged_intake,
             list_state_form_blanks,
             download_state_form_blank,
+            updater::get_update_settings,
+            updater::save_update_settings,
+            updater::check_for_updates,
+            updater::install_update,
+            updater::open_external_url,
         ])
         .run(tauri::generate_context!())
         .expect("error while building tauri application");

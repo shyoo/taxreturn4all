@@ -37,6 +37,8 @@ import type {
 	StateMeta,
 	Summary,
 	TaxDocument,
+	UpdateCheckResult,
+	UpdateSettings,
 	ValidationReport,
 	YearOverYearComparison
 } from './types';
@@ -69,6 +71,16 @@ export interface EngineClient {
 	clearHistorySnapshots?(): Promise<{ deleted_count: number }>;
 	setUnsavedChanges?(dirty: boolean): Promise<void>;
 	confirmCloseWindow?(): Promise<void>;
+	getUpdateSettings?(): Promise<UpdateSettings>;
+	saveUpdateSettings?(settings: UpdateSettings): Promise<UpdateSettings>;
+	checkForUpdates?(currentVersionOverride?: string): Promise<UpdateCheckResult>;
+	installUpdate?(params: {
+		asset_name: string;
+		asset_url: string;
+		expected_sha256: string;
+		install_kind: UpdateCheckResult['install_kind'];
+	}): Promise<void>;
+	openExternalUrl?(url: string): Promise<void>;
 	setFact(params: { id: FactId; value: FactValue | null }): Promise<Delta>;
 	addDocument(params: { kind: string; owner?: string; data: Record<string, string> }): Promise<Delta>;
 	updateDocument?(doc: TaxDocument): Promise<Delta>;
