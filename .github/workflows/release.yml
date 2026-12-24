@@ -16,10 +16,9 @@ on:
         type: choice
         default: 'windows+macos'
         options:
+          - windows+macos
           - windows
           - macos
-          - windows+macos
-          - all
       draft:
         description: 'Publish as a draft release'
         type: boolean
@@ -104,7 +103,6 @@ jobs:
           github.event_name == 'push' && '["windows-latest","macos-latest"]'
           || inputs.platforms == 'windows' && '["windows-latest"]'
           || inputs.platforms == 'macos' && '["macos-latest"]'
-          || inputs.platforms == 'all' && '["windows-latest","macos-latest","ubuntu-latest"]'
           || '["windows-latest","macos-latest"]') }}
     steps:
       - uses: actions/checkout@v4
@@ -248,37 +246,6 @@ jobs:
           security delete-keychain "$RUNNER_TEMP/build.keychain-db" 2>/dev/null || true
           rm -f "$RUNNER_TEMP/cert.p12"
 
-      - name: Install Tauri Linux system dependencies
-        if: runner.os == 'Linux'
-        shell: bash
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
-            libwebkit2gtk-4.1-dev \
-            libappindicator3-dev \
-            librsvg2-dev \
-            patchelf \
-            libssl-dev \
-            pkg-config \
-            libgtk-3-dev
-
-      - name: Build Linux bundles
-        if: runner.os == 'Linux'
-        shell: bash
-        run: |
-          set -euo pipefail
-          TAURI_VERSION="$(node scripts/version.mjs --base)"
-          TMP_CFG="$RUNNER_TEMP/t4a-tauri-linux.json"
-          node -e 'const fs=require("fs"); fs.writeFileSync(process.argv[1], JSON.stringify({ version: process.argv[2] }));' "$TMP_CFG" "$TAURI_VERSION"
-          npm --prefix app exec -- tauri build --bundles deb,appimage --config "$TMP_CFG"
-          rm -f "$TMP_CFG"
-          mkdir -p dist-out
-          find app/src-tauri/target/release/bundle -type f \( -name '*.deb' -o -name '*.AppImage' \) | while IFS= read -r file; do
-            base="$(basename "$file")"
-            cp -f "$file" "dist-out/${base// /-}"
-          done
-          ls -la dist-out
-
       - uses: actions/upload-artifact@v4
         with:
           name: installers-${{ matrix.os }}
@@ -408,15 +375,6 @@ jobs:
           Includes Apple Silicon (`aarch64`) and Intel (`x64`) `.dmg` disk images. If a build is unsigned/unnotarized, macOS Gatekeeper will warn until allowed in *System Settings -> Privacy & Security* (or run `xattr -dr com.apple.quarantine "/Applications/Tax Return 4 All.app"`).
           NOTES
           fi
-          if ls staging/*.AppImage >/dev/null 2>&1 || ls staging/*.deb >/dev/null 2>&1; then
-            cat >> notes.md <<'NOTES'
-
-          ## Linux
-
-          Includes `.deb` and `.AppImage` bundles.
-          NOTES
-          fi
-
           cat >> notes.md <<'NOTES'
 
           ---

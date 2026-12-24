@@ -6,6 +6,10 @@ and keep `HANDOFF.md` under 200 lines for current state and next steps only.
 
 ## History
 
+- **Removed Linux Desktop & Release Builds (`2026-12-23`):**
+  - Removed the `all` / `ubuntu-latest` Linux target, `Install Tauri Linux system dependencies`, `Build Linux bundles`, and `## Linux` release-notes block from `.github/workflows/release.yml` (targeting Windows and macOS only), and removed `all` from `docs/RELEASING.md`.
+  - Streamlined `.github/workflows/ci.yml` `check` job (`rust · web checks`) by removing Linux Tauri system dependencies and duplicate Linux `app/src-tauri` clippy/test runs (`desktop` already checks and builds both `windows-latest` and `macos-latest` on every push and PR).
+
 - **Optional `research/cache/` Skipping in PDF & Tax-Table Tests (`2026-12-23`):**
   - Updated tests that depend on gitignored `research/cache/` files (`crates/t4a-pdf/tests/official.rs`, `crates/t4a-extract/tests/suite/{test_basic,state_batches_roundtrip}.rs`, `crates/t4a-ny-2025/tests/ny2_nyc_scenarios.rs`, `crates/t4a-session/src/export.rs` tests, `crates/t4a-session/tests/integration.rs`, and `suite/{ny_export,state_pdf_batch1..6,wave4_export,wave5_export}.rs`) to skip only assertions whose optional cached file is absent on disk (matching `ca_charity_scenarios.rs` and `wave4_flows.spec.ts`), while keeping all 40 bundled `forms/official/2025/*.pdf` checks, all present cached files, and `T4A_REQUIRE_RESEARCH_CACHE=1` strict mode mandatory. No TY2025 `src/` tax math was modified.
 

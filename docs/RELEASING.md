@@ -134,7 +134,7 @@ cutting a tag:
 gh workflow run release.yml -f platforms=windows -f draft=true
 ```
 
-Available `platforms` values: `windows+macos` (default), `windows`, `macos`, `all`. Manual runs
+Available `platforms` values: `windows+macos` (default), `windows`, `macos`. Manual runs
 default to `draft=true` and `prerelease=true` so they never overwrite `/releases/latest`.
 
 ---

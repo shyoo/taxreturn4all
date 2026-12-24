@@ -1,7 +1,9 @@
 name: CI
 
-# Continuous integration across Rust, Tauri, SvelteKit, and Playwright E2E.
-# `desktop` checks and builds both Windows and macOS installers on every push and PR.
+# Tax Return 4 All targets Windows and macOS only (no Linux desktop build).
+# `ubuntu-latest` is used strictly as a headless CI runner for workspace Rust,
+# web, formal verification, and E2E checks. `desktop` checks and builds both
+# Windows and macOS installers on every push and PR.
 
 on:
   push:
@@ -18,23 +20,11 @@ concurrency:
 
 jobs:
   check:
-    name: rust · tauri · web checks
+    name: rust · web checks
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
-
-      - name: Install Tauri Linux system dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
-            libwebkit2gtk-4.1-dev \
-            libappindicator3-dev \
-            librsvg2-dev \
-            patchelf \
-            libssl-dev \
-            pkg-config \
-            libgtk-3-dev
 
       - uses: dtolnay/rust-toolchain@stable
         with:
@@ -44,7 +34,6 @@ jobs:
         with:
           workspaces: |
             . -> target
-            app/src-tauri -> target
 
       - uses: actions/setup-node@v4
         with:
@@ -63,9 +52,6 @@ jobs:
       - run: npm --prefix app run build
       - run: npm --prefix app run test:e2e:types
       - run: npm --prefix app run test:desktop:types
-
-      - run: cargo clippy --manifest-path app/src-tauri/Cargo.toml --all-targets -- -D warnings
-      - run: cargo test --manifest-path app/src-tauri/Cargo.toml
 
   formal:
     name: formal · z3 · tla+ · lean 4
