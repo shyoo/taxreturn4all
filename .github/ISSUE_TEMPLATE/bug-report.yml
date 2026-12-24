@@ -1,0 +1,51 @@
+name: Bug Report
+description: Report a UI, import, PDF export, or crash bug using synthetic data only.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **Warning: DO NOT share real taxpayer data.**
+        > Never attach real W-2/1099/1040 PDFs, screenshots containing personal information, or `.t4a` files from real returns.
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System
+      options:
+        - "Windows 11 / 10 (x64)"
+        - "macOS (Apple Silicon / arm64)"
+        - "macOS (Intel / x64)"
+        - "Source / Dev build"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App Version / Commit
+      placeholder: "e.g., v0.1.1-rc.1"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Create a new TY2025 return
+        2. Go to ...
+        3. Click ...
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected vs Actual Behavior
+    validations:
+      required: true
+  - type: checkboxes
+    id: no_pii
+    attributes:
+      label: Privacy Confirmation
+      options:
+        - label: I confirm this report and any screenshots/files contain NO real personal or taxpayer data.
+          required: true

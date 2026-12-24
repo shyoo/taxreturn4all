@@ -15,9 +15,10 @@ build/
 /private/
 *.t4a
 
-# Synthetic browser scenario diagnostics
+# Synthetic browser scenario diagnostics and local UX audit scratch reports
 playwright-report/
 test-results/
+transient_docs/
 
 # Private developed tools and provenance
 /internal_tools/

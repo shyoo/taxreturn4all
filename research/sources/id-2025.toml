@@ -6,8 +6,8 @@ title = "2025 Idaho Form 40, Individual Income Tax Return"
 publisher = "ID-STC"
 url = "https://tax.idaho.gov/wp-content/uploads/forms/EFO00089/EFO00089_03-02-2026.pdf"
 revision = "2025"
-retrieved = "2026-11-21"
-sha256 = "1390489138a7df67095155aaf34e6e8f39a4fd36041594f95b766f5e33bb8a13"
+retrieved = "2026-12-23"
+sha256 = "3b6c5eebad4bdc1c0eef4df2dcc476cd756e019817bc7d13dc01b096b8895a9e"
 notes = "Official 2025 Form 40 resident individual income tax return (EFO00089, revised 03-02-2026)."
 
 [[source]]

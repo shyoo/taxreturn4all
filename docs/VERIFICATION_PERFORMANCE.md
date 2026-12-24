@@ -80,7 +80,7 @@ Formatting, workspace Clippy with warnings denied, and the PII scan also pass.
 If cross-executable scheduling is still needed, evaluate [cargo-nextest](https://nexte.st/)
 with bounded concurrency and explicit resource limits for PDF/encryption tests. Keep
 `cargo test --workspace --doc` as a separate check because nextest does not replace
-doctests. This would require installing a runner and changing the Warmstart checks;
+doctests. This would require installing a runner and changing the CI checks;
 the current improvements use the existing commands and toolchain.
 
 References: [Cargo test execution](https://doc.rust-lang.org/cargo/commands/cargo-test.html),

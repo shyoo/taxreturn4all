@@ -1,0 +1,21 @@
+name: Feature Request
+description: Request a new tax form, state feature, import format, or usability improvement.
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What would you like to add or improve?
+    validations:
+      required: true
+  - type: input
+    id: scope
+    attributes:
+      label: Tax Year / Jurisdiction / Form (if applicable)
+      placeholder: "e.g., TY2026 Federal Form 8889"
+  - type: textarea
+    id: details
+    attributes:
+      label: Additional Context or Official Form Link
+      description: Links to official IRS/state instructions or sample synthetic cases are very helpful.

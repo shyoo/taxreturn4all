@@ -4,9 +4,9 @@
 id = "ok-otc.f511-pkt.2025"
 title = "2025 Oklahoma Resident Individual Income Tax Forms Packet & Instructions (Form 511, Schedules 511-A..511-I, Form 538-S, 2025 Tax Tables)"
 publisher = "OK-OTC"
-url = "https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/individuals/current/511-Pkt.pdf"
+url = "https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/individuals/past-year/2025/511-Pkt-2025.pdf"
 revision = "2025"
-retrieved = "2026-11-21"
+retrieved = "2026-12-23"
 sha256 = "c90cf30381cca6262ec94050acde8db1ee58885360f0af4ec21e045d1cc5a572"
 notes = "Official TY2025 Form 511 packet including Form 511, Schedules 511-A through 511-I, Form 538-S Sales Tax Relief Credit, 2025 Income Tax Table ($0-$99,999), and $100,000+ Tax Computation Worksheets."
 

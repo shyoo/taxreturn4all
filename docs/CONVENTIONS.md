@@ -188,7 +188,7 @@ before implementation; the verifier signs the header.
   (`~/.taxreturn4all/pii-denylist.txt` or `$T4A_PII_DENYLIST`).
 - Private regression data (line values extracted from the owner's real returns, identity stripped)
   lives outside the repo; tests reach it through `$T4A_PRIVATE_FIXTURES` and skip when it is unset.
-- Delegated agents never read `G:\My Drive\Tax Refund` or any real return.
+- Delegated agents never read any local folder holding real taxpayer returns or any real return.
 
 ## Tests
 

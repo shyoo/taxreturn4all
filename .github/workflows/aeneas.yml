@@ -6,19 +6,8 @@ name: Aeneas Extraction
 # macOS developers can also run `./scripts/extract-aeneas.sh` locally.
 
 on:
+  # Run manually until Phase 1B pins a working Charon Nix flake revision.
   workflow_dispatch:
-  push:
-    paths:
-      - 'crates/t4a-money-core/**'
-      - 'formal/aeneas/**'
-      - 'scripts/extract-aeneas.sh'
-      - '.github/workflows/aeneas.yml'
-  pull_request:
-    paths:
-      - 'crates/t4a-money-core/**'
-      - 'formal/aeneas/**'
-      - 'scripts/extract-aeneas.sh'
-      - '.github/workflows/aeneas.yml'
 
 permissions:
   contents: read
@@ -36,7 +25,6 @@ jobs:
       - uses: actions/checkout@v4
 
       - uses: DeterminateSystems/nix-installer-action@main
-      - uses: DeterminateSystems/magic-nix-cache-action@main
 
       - name: Extract pure Rust kernels to Lean 4
         run: bash scripts/extract-aeneas.sh --out aeneas-out

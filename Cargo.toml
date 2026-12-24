@@ -30,7 +30,7 @@ float_arithmetic = "deny"
 needless_bool = "allow"
 
 # Keep full file:line panic backtraces while cutting Windows MSVC .pdb symbol bloat
-# (~75-80% smaller) across pooled Warmstart worktrees.
+# (~75-80% smaller) for local and CI builds.
 [profile.dev]
 debug = "line-tables-only"
 

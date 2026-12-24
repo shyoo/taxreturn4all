@@ -37,7 +37,7 @@ When touching `app/` or tax parameters/specs, also run the applicable checks:
 - Work on a branch, never directly on `main`.
 - One coherent commit per task where it is safe to squash; explain *why*, not *what*.
 - ⛔ Never commit generated output, dependency directories, credentials, or anything gitignored.
-- ⛔ Never commit real taxpayer data. Never read `G:\My Drive\Tax Refund` or any real return unless
+- ⛔ Never commit real taxpayer data. Never read any local folder holding real taxpayer returns unless
   you are the coordinating agent running the redacting extractor. Fixtures are synthetic or IRS ATS.
 - Update [`HANDOFF.md`](HANDOFF.md) in the same commit with current state and what is next
   (replaced in place, never stacked), and record completed activity in

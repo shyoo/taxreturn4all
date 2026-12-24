@@ -143,8 +143,8 @@ pub const OFFICIAL_BLANKS: &[OfficialBlankSpec] = &[
         jurisdiction: "ga",
         form: "f500",
         filename: "gador.f500_fillable.2025.pdf",
-        sha256: "c7d56d972dab40bc3145d91bed11767132e0b3b95725c9cf7db196906e7b80f6",
-        url: "https://apps.dor.ga.gov/FillableForms/webpdf/examples/2025GA500.pdf",
+        sha256: "2005eee0532dc6f0ed1dd5bb6f768867a8f915034aa036cfa80a6ba6d36c890b",
+        url: "https://apps.dor.ga.gov/FillableFormsV2/webpdf/examples/2025GA500.pdf",
     },
     OfficialBlankSpec {
         source_id: "hidotax.blank.n11.2025",
@@ -167,7 +167,7 @@ pub const OFFICIAL_BLANKS: &[OfficialBlankSpec] = &[
         jurisdiction: "id",
         form: "f40",
         filename: "idstc.f40.2025.pdf",
-        sha256: "1390489138a7df67095155aaf34e6e8f39a4fd36041594f95b766f5e33bb8a13",
+        sha256: "3b6c5eebad4bdc1c0eef4df2dcc476cd756e019817bc7d13dc01b096b8895a9e",
         url: "https://tax.idaho.gov/wp-content/uploads/forms/EFO00089/EFO00089_03-02-2026.pdf",
     },
     OfficialBlankSpec {
@@ -360,7 +360,7 @@ pub const OFFICIAL_BLANKS: &[OfficialBlankSpec] = &[
         form: "nj1040",
         filename: "nj-dot.nj1040.2025.pdf",
         sha256: "3d15ad99f3ced62a38eb53c25bd53830a0b9e3927abcb75030ef06ec4c7eb6a3",
-        url: "https://www.nj.gov/treasury/taxation/pdf/current/1040.pdf",
+        url: "https://www.nj.gov/treasury/taxation/pdf/other_forms/tgi-ee/2025/1040.pdf",
     },
     OfficialBlankSpec {
         source_id: "nys.blank.it1099r.2025",
@@ -415,7 +415,7 @@ pub const OFFICIAL_BLANKS: &[OfficialBlankSpec] = &[
         jurisdiction: "ny",
         form: "it201v",
         filename: "nys.blank.it201v.2025.pdf",
-        sha256: "5755f1ea75c2db195640d28cf187a27c599e52d4936e340e57772982b800848e",
+        sha256: "4f0ee118454d905b7efc5c985a84c4aab77e40e715c8494aeb43b7912df58e61",
         url: "https://www.tax.ny.gov/pdf/current_forms/it/it201v_fill_in.pdf",
     },
     OfficialBlankSpec {
@@ -544,7 +544,7 @@ pub const OFFICIAL_BLANKS: &[OfficialBlankSpec] = &[
         form: "f511",
         filename: "ok-otc.f511-pkt.2025.pdf",
         sha256: "c90cf30381cca6262ec94050acde8db1ee58885360f0af4ec21e045d1cc5a572",
-        url: "https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/individuals/current/511-Pkt.pdf",
+        url: "https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/individuals/past-year/2025/511-Pkt-2025.pdf",
     },
     OfficialBlankSpec {
         source_id: "or-dor.or40.2025",
@@ -731,9 +731,20 @@ pub(crate) fn download_and_verify(
     let agent: ureq::Agent = config.into();
     let response = agent
         .get(url)
-        .header("User-Agent", "taxreturn4all/0.1")
+        .header(
+            "User-Agent",
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+        )
+        .header("Accept", "application/pdf,application/octet-stream,*/*;q=0.8")
+        .header("Accept-Language", "en-US,en;q=0.9")
         .call()
-        .map_err(|e| AgentError::Provider(format!("download failed for {url}: {e}")))?;
+        .map_err(|e| match e {
+            ureq::Error::StatusCode(403) => AgentError::Provider(format!(
+                "HTTP 403 Forbidden for {url}. Open this URL in your web browser, save the official PDF to {}, and retry export (SHA-256 will be verified automatically).",
+                dest.display()
+            )),
+            other => AgentError::Provider(format!("download failed for {url}: {other}")),
+        })?;
 
     let mut body = Vec::new();
     response
@@ -812,6 +823,39 @@ mod tests {
             }
         });
         format!("http://{addr}/blank.pdf")
+    }
+
+    fn serve_status(status_line: &str, body: Vec<u8>) -> String {
+        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+        let addr = listener.local_addr().unwrap();
+        let status = status_line.to_string();
+        thread::spawn(move || {
+            if let Ok((mut stream, _)) = listener.accept() {
+                let mut req_buf = [0_u8; 1024];
+                let _ = stream.read(&mut req_buf);
+                let header = format!(
+                    "HTTP/1.1 {status}\r\nContent-Length: {}\r\nContent-Type: text/plain\r\nConnection: close\r\n\r\n",
+                    body.len()
+                );
+                let _ = stream.write_all(header.as_bytes());
+                let _ = stream.write_all(&body);
+                let _ = stream.flush();
+            }
+        });
+        format!("http://{addr}/blank.pdf")
+    }
+
+    #[test]
+    fn download_and_verify_reports_manual_hint_on_403() {
+        let tmp = tempfile::tempdir().unwrap();
+        let dest = tmp.path().join("ma-dor.form1.2025.pdf");
+        let url_403 = serve_status("403 Forbidden", b"forbidden".to_vec());
+        let err = download_and_verify(&url_403, &"0".repeat(64), &dest).unwrap_err();
+        let msg = err.to_string();
+        assert!(msg.contains("HTTP 403 Forbidden"), "got: {msg}");
+        assert!(msg.contains(&url_403), "got: {msg}");
+        assert!(msg.contains("ma-dor.form1.2025.pdf"), "got: {msg}");
+        assert!(!dest.exists());
     }
 
     #[test]

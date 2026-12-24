@@ -1,0 +1,66 @@
+name: Tax Calculation Bug
+description: Report a federal or state tax calculation discrepancy using synthetic numbers only.
+title: "[Tax Calc] "
+labels: ["bug", "tax-math"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **Warning: DO NOT share real taxpayer data.**
+        > Never paste real names, SSNs/ITINs, EINs, addresses, or real W-2/1099 PDFs. Replace all amounts with rounded synthetic numbers.
+  - type: dropdown
+    id: tax_year
+    attributes:
+      label: Tax Year
+      options:
+        - "2025"
+        - "2026 (preview)"
+    validations:
+      required: true
+  - type: input
+    id: jurisdiction
+    attributes:
+      label: Jurisdiction
+      placeholder: "e.g., Federal (US), CA, NY, NJ"
+    validations:
+      required: true
+  - type: input
+    id: form_line
+    attributes:
+      label: Form and Line Number
+      placeholder: "e.g., Form 1040 Line 16, CA Form 540 Line 31"
+    validations:
+      required: true
+  - type: textarea
+    id: synthetic_inputs
+    attributes:
+      label: Synthetic Inputs
+      description: Minimal fictional inputs that reproduce the discrepancy.
+      placeholder: |
+        Filing status: Single
+        W-2 Box 1: $80,000
+        1099-INT Box 1: $500
+    validations:
+      required: true
+  - type: textarea
+    id: expected_vs_actual
+    attributes:
+      label: Expected vs Actual Output
+      placeholder: |
+        Expected: $...
+        Actual: $...
+        Difference: $...
+    validations:
+      required: true
+  - type: input
+    id: citation
+    attributes:
+      label: Official IRS / State Source Reference (optional)
+      placeholder: "e.g., 2025 Form 1040 Instructions p. 36"
+  - type: checkboxes
+    id: no_pii
+    attributes:
+      label: Privacy Confirmation
+      options:
+        - label: I confirm this report contains NO real SSNs, EINs, names, addresses, or real tax documents.
+          required: true

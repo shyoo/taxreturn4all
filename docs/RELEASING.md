@@ -1,8 +1,7 @@
 # Releasing Tax Return 4 All
 
 Tax Return 4 All uses **git-tag-driven versioning** (`scripts/version.mjs`) and GitHub Actions
-(`.github/workflows/ci.yml` + `.github/workflows/release.yml`) modeled on Warmstart and Award
-Tracker:
+(`.github/workflows/ci.yml` + `.github/workflows/release.yml`):
 
 - Every release candidate is an annotated `vX.Y.Z-rc.N` tag on a commit that is on `origin/main`
   and passed `ci.yml`.

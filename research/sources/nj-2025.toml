@@ -4,9 +4,9 @@
 id = "nj-dot.nj1040.2025"
 title = "Form NJ-1040, New Jersey Resident Income Tax Return (2025)"
 publisher = "NJ-DOT"
-url = "https://www.nj.gov/treasury/taxation/pdf/current/1040.pdf"
+url = "https://www.nj.gov/treasury/taxation/pdf/other_forms/tgi-ee/2025/1040.pdf"
 revision = "2025"
-retrieved = "2026-11-21"
+retrieved = "2026-12-23"
 sha256 = "3d15ad99f3ced62a38eb53c25bd53830a0b9e3927abcb75030ef06ec4c7eb6a3"
 notes = "Official 2025 Form NJ-1040 resident return PDF."
 

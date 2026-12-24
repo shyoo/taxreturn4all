@@ -67,10 +67,7 @@ inputs before filling them so focus formatting completes before replacing their 
 errors fail tests. The GitHub Actions UI workflow runs the required Rust checks and UI checks on pushes/pull requests and
 retains synthetic failure artifacts for seven days.
 
-This Warmstart project currently has no remote. Its landing checks include the four Rust commands
-and `npm --prefix app run test:e2e` (confirmed in Project Settings). Warmstart settings are
-operator-controlled; committing the GitHub workflow does not change those settings. Install
-Chromium once on each local worker first.
+For local verification, run `cargo xtask verify-landing` (which runs formatting, Clippy, Rust workspace and Tauri tests, frontend checks, Playwright E2E, and `pii-scan`). GitHub Actions CI runs the same verification suite on pushes and pull requests. Install Chromium once locally (`npx --prefix app playwright install chromium`) before running browser tests.
 
 Remaining: installed WebView/Tauri IPC/resource paths, OS file dialogs, complete-return interview
 coverage and human screen-reader usability. The shim exercises real client serialization and engine
