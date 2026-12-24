@@ -3,7 +3,7 @@ import { collectDomProbe, analyzeDomProbe } from '../scripts/uxaudit_probe.mjs';
 
 async function assertZeroUxFlags(page: import('@playwright/test').Page, label: string) {
 	const raw = await page.evaluate(collectDomProbe);
-	const report = analyzeDomProbe(raw, { screen: label });
+	const report = analyzeDomProbe(raw);
 	expect(report.horizontalOverflowPx, `${label}: horizontalOverflowPx`).toBe(0);
 	expect(report.mismatchedQuestionGrids, `${label}: mismatchedQuestionGrids`).toEqual([]);
 	expect(report.stretchedInputs, `${label}: stretchedInputs`).toEqual([]);
