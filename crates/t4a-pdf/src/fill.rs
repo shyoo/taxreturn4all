@@ -37,6 +37,7 @@ pub struct FilledForm {
 }
 
 /// Only obtainable by flattening a filled official form.
+#[derive(Clone)]
 pub struct PrintedForm {
     pub(crate) doc: Document,
     pub(crate) form: String,
@@ -62,6 +63,9 @@ impl PrintedForm {
         Ok(self)
     }
 
+    pub fn form_code(&self) -> &str {
+        &self.form
+    }
     pub fn document(&self) -> &Document {
         &self.doc
     }

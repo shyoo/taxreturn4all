@@ -742,6 +742,23 @@ pub fn export_pdf_bytes_impl(
         attachments: fed_attachments,
     };
 
+    // Snapshot non-voucher federal forms in statutory attachment order before
+    // `assemble("us", ...)` consumes `fed_printed`, so states that require a
+    // complete copy of federal Form 1040 (and schedules) receive it automatically.
+    let fed_form_codes: std::collections::BTreeSet<String> = fed_printed
+        .iter()
+        .map(|f| f.form_code().to_string())
+        .collect();
+    let fed_copy_docs: Vec<lopdf::Document> = fed_printed
+        .iter()
+        .filter(|f| f.form_code() != "f1040v")
+        .map(|f| f.document().clone())
+        .collect();
+    let fed_scha_doc: Option<lopdf::Document> = fed_printed
+        .iter()
+        .find(|f| f.form_code() == "scha")
+        .map(|f| f.document().clone());
+
     let fed_doc = if !fed_printed.is_empty() {
         Some(
             assemble("us", fed_printed, &fed_cover)
@@ -762,7 +779,7 @@ pub fn export_pdf_bytes_impl(
         let state_mod = session
             .state_registry()
             .get(state_code, session.handle().tax_year);
-        let cover = if let Some(m) = &state_mod {
+        let mut cover = if let Some(m) = &state_mod {
             if let Some(sc) = m.export_cover(session.graph()) {
                 Cover {
                     mailing_address: sc.mailing_address,
@@ -785,8 +802,53 @@ pub fn export_pdf_bytes_impl(
                 attachments: vec!["Keep a copy of this return for your records.".into()],
             }
         };
-        let doc = assemble(state_code, printed, &cover)
+        let policy = state_federal_copy_policy(state_code, session, &fed_form_codes);
+        let has_fed_note = cover.attachments.iter().any(|l| {
+            let low = l.to_ascii_lowercase();
+            low.contains("1040") || low.contains("federal return") || low.contains("federal copy")
+        });
+        match policy {
+            StateFederalCopyPolicy::AttachCompleteFederalCopy
+                if !fed_copy_docs.is_empty() && !has_fed_note =>
+            {
+                cover.attachments.push(
+                    "A copy of federal Form 1040 and schedules is attached behind this return."
+                        .into(),
+                );
+            }
+            StateFederalCopyPolicy::AttachScheduleAOnly if !has_fed_note => {
+                cover.attachments.push(
+                    "Attach federal Schedule A (CA itemized while federal took standard deduction; FTB 540 Booklet p. 23)."
+                        .into(),
+                );
+            }
+            StateFederalCopyPolicy::DoNotAttach if !has_fed_note => {
+                cover.attachments.push(
+                    "Do not attach federal Form 1040 (no schedules beyond Sch A/B filed; FTB 540 Booklet p. 23)."
+                        .into(),
+                );
+            }
+            _ => {}
+        }
+        let assembled = assemble(state_code, printed, &cover)
             .map_err(|e| SessionError::Graph(e.to_string()))?;
+        let doc = match policy {
+            StateFederalCopyPolicy::AttachCompleteFederalCopy if !fed_copy_docs.is_empty() => {
+                let mut parts = Vec::with_capacity(1 + fed_copy_docs.len());
+                parts.push(assembled);
+                parts.extend(fed_copy_docs.iter().cloned());
+                merge_documents(parts).map_err(|e| SessionError::Graph(e.to_string()))?
+            }
+            StateFederalCopyPolicy::AttachScheduleAOnly => {
+                if let Some(scha) = &fed_scha_doc {
+                    merge_documents(vec![assembled, scha.clone()])
+                        .map_err(|e| SessionError::Graph(e.to_string()))?
+                } else {
+                    assembled
+                }
+            }
+            _ => assembled,
+        };
         state_docs.push(doc);
     }
 
@@ -817,6 +879,115 @@ pub fn export_pdf_bytes_impl(
             forms: form_names,
         },
     ))
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum StateFederalCopyPolicy {
+    AttachCompleteFederalCopy,
+    AttachScheduleAOnly,
+    DoNotAttach,
+    NotRequired,
+}
+
+/// Determines whether a state paper-filing packet must include a copy of federal Form 1040
+/// (and supporting schedules, excluding payment voucher Form 1040-V) per verified state
+/// booklet assembly instructions.
+fn state_federal_copy_policy(
+    state_code: &str,
+    session: &Session,
+    fed_form_codes: &std::collections::BTreeSet<String>,
+) -> StateFederalCopyPolicy {
+    let g = session.graph();
+    let m = |id: &str| graph_money(g, id);
+    let b = |id: &str| graph_bool(g, id);
+
+    match state_code {
+        // ftb.p540.2025 p. 23 & ftb.p540nr.2025:
+        // - Form 540NR always requires a complete copy of federal Form 1040 and schedules.
+        // - Form 540 full-year requires the complete federal return only when federal forms or
+        //   schedules other than Schedule A or B were filed; if CA itemizes while federal takes
+        //   the standard deduction, attach federal Schedule A only.
+        "ca" => {
+            let is_540nr = b("ca.f540nr.required")
+                || g.get_value("ca.residency.status")
+                    .as_str()
+                    .is_some_and(|s| {
+                        matches!(s, "nonresident" | "part_year" | "part_year_resident")
+                    });
+            if is_540nr {
+                return StateFederalCopyPolicy::AttachCompleteFederalCopy;
+            }
+            let has_other_fed_form = fed_form_codes
+                .iter()
+                .any(|c| !matches!(c.as_str(), "f1040" | "f1040v" | "scha" | "schb"));
+            let has_computed_other_fed = (m("us.sch3.l1") > Money::ZERO
+                && !b("us.f1116.ws.election.l3"))
+                || b("us.f8962.active")
+                || !m("us.sche.l32").is_zero()
+                || !m("us.sche.l37").is_zero()
+                || !m("us.sche.l23b").is_zero()
+                || !m("us.f4797.l7").is_zero()
+                || !m("us.f4797.l18b").is_zero()
+                || b("us.f8829.0.active")
+                || b("us.f461.required")
+                || m("us.schh.l26") > Money::ZERO
+                || m("us.f5695.l15") > Money::ZERO
+                || m("us.f5695.l16") > Money::ZERO
+                || m("us.f5695.l32") > Money::ZERO
+                || m("us.f8839.l13") > Money::ZERO
+                || m("us.f8839.l18a") > Money::ZERO
+                || m("us.f8839.l30") > Money::ZERO
+                || b("us.f8814.any_elected")
+                || b("us.f8615.required")
+                || b("us.f2555.filed");
+            if has_other_fed_form || has_computed_other_fed {
+                StateFederalCopyPolicy::AttachCompleteFederalCopy
+            } else if !b("us.f1040.itemizes") && m("ca.f540.l18") > m("ca.standard_deduction") {
+                StateFederalCopyPolicy::AttachScheduleAOnly
+            } else {
+                StateFederalCopyPolicy::DoNotAttach
+            }
+        }
+        // Always-attach states verified in crates/t4a-states-2025/src/*.rs export_cover().
+        "al" | "de" | "ia" | "id" | "mn" | "ms" | "mt" | "nd" | "ne" | "or" | "vt" | "wi" => {
+            StateFederalCopyPolicy::AttachCompleteFederalCopy
+        }
+        // Conditional states verified in crates/t4a-states-2025/src/*.rs export_cover().
+        "ok" => {
+            if m("ok.f511.l7") != m("ok.f511.l1") {
+                StateFederalCopyPolicy::AttachCompleteFederalCopy
+            } else {
+                StateFederalCopyPolicy::NotRequired
+            }
+        }
+        "ky" => {
+            if fed_form_codes.contains("schc") || fed_form_codes.contains("sche") {
+                StateFederalCopyPolicy::AttachCompleteFederalCopy
+            } else {
+                StateFederalCopyPolicy::NotRequired
+            }
+        }
+        "ks" | "nc" => {
+            let addr_state = g
+                .get_value("id.taxpayer.state")
+                .as_str()
+                .unwrap_or("")
+                .trim();
+            if !addr_state.is_empty() && !addr_state.eq_ignore_ascii_case(state_code) {
+                StateFederalCopyPolicy::AttachCompleteFederalCopy
+            } else {
+                StateFederalCopyPolicy::NotRequired
+            }
+        }
+        "mo" => {
+            if m("mo.f1040.l44") > Money::ZERO {
+                StateFederalCopyPolicy::AttachCompleteFederalCopy
+            } else {
+                StateFederalCopyPolicy::NotRequired
+            }
+        }
+        _ => StateFederalCopyPolicy::NotRequired,
+    }
 }
 
 fn has_non_zero_values(session: &Session, map: &FieldMap) -> bool {
@@ -3558,6 +3729,7 @@ mod credit_mapping_tests {
 #[cfg(test)]
 mod export_bytes_tests {
     use super::*;
+    use crate::{AddDocumentRequest, NewReturnRequest, SetFactRequest};
 
     #[test]
     fn export_pdf_bytes_matches_export_pdf_output() {
@@ -4209,6 +4381,280 @@ mod export_bytes_tests {
                 .graph()
                 .get_value("us.1099-b.4.wash_basis_transferred")
                 .is_absent()
+        );
+    }
+
+    #[test]
+    fn state_federal_copy_policy_matches_verified_state_rules() {
+        let mut session = Session::new();
+        session
+            .new_return(NewReturnRequest {
+                tax_year: 2025,
+                states: vec!["ca".into()],
+            })
+            .unwrap();
+        let w2_only: std::collections::BTreeSet<String> = ["f1040", "f1040v", "scha", "schb"]
+            .into_iter()
+            .map(String::from)
+            .collect();
+        let with_schd: std::collections::BTreeSet<String> =
+            ["f1040", "schd"].into_iter().map(String::from).collect();
+        let with_schc: std::collections::BTreeSet<String> =
+            ["f1040", "schc"].into_iter().map(String::from).collect();
+
+        // Always-attach states.
+        for st in [
+            "al", "de", "ia", "id", "mn", "ms", "mt", "nd", "ne", "or", "vt", "wi",
+        ] {
+            assert_eq!(
+                state_federal_copy_policy(st, &session, &w2_only),
+                StateFederalCopyPolicy::AttachCompleteFederalCopy,
+                "expected always-attach for {st}"
+            );
+        }
+        // Non-attach states.
+        for st in ["ny", "la", "il"] {
+            assert_eq!(
+                state_federal_copy_policy(st, &session, &with_schd),
+                StateFederalCopyPolicy::NotRequired,
+                "expected NotRequired for {st}"
+            );
+        }
+        // CA full-year Form 540: DoNotAttach with only 1040/A/B, AttachComplete with Sch D.
+        assert_eq!(
+            state_federal_copy_policy("ca", &session, &w2_only),
+            StateFederalCopyPolicy::DoNotAttach
+        );
+        assert_eq!(
+            state_federal_copy_policy("ca", &session, &with_schd),
+            StateFederalCopyPolicy::AttachCompleteFederalCopy
+        );
+        // KY conditional on Sch C / Sch E.
+        assert_eq!(
+            state_federal_copy_policy("ky", &session, &w2_only),
+            StateFederalCopyPolicy::NotRequired
+        );
+        assert_eq!(
+            state_federal_copy_policy("ky", &session, &with_schc),
+            StateFederalCopyPolicy::AttachCompleteFederalCopy
+        );
+        // KS / NC conditional on out-of-state mailing address.
+        assert_eq!(
+            state_federal_copy_policy("ks", &session, &w2_only),
+            StateFederalCopyPolicy::NotRequired
+        );
+        session
+            .set_fact(SetFactRequest {
+                id: "id.taxpayer.state".into(),
+                value: Some(serde_json::json!("CA")),
+            })
+            .unwrap();
+        assert_eq!(
+            state_federal_copy_policy("ks", &session, &w2_only),
+            StateFederalCopyPolicy::AttachCompleteFederalCopy
+        );
+        assert_eq!(
+            state_federal_copy_policy("nc", &session, &w2_only),
+            StateFederalCopyPolicy::AttachCompleteFederalCopy
+        );
+    }
+
+    #[test]
+    fn ca_540_appends_non_voucher_federal_copy_only_when_other_schedules_exist() {
+        let root = find_repo_root();
+        if !root.join("forms/official/2025/f540.pdf").exists() {
+            return;
+        }
+        // Case 1: W-2 only -> CA 540 must NOT duplicate Form 1040 (cover states FTB p.23).
+        let mut s_plain = Session::new();
+        let sc_plain = t4a_model::Scenario::from_file(
+            root.join("fixtures/synthetic/2025/ca-single-renter.toml"),
+        )
+        .unwrap();
+        s_plain.load_scenario(&sc_plain).unwrap();
+        let (bytes_plain, resp_plain) = export_pdf_bytes_impl(&s_plain).unwrap();
+        assert!(!resp_plain.forms.iter().any(|f| f == "schc" || f == "schd"));
+        let doc_plain = lopdf::Document::load_mem(&bytes_plain).unwrap();
+        assert_eq!(doc_plain.get_pages().len() as u32, resp_plain.pages);
+        assert_eq!(resp_plain.pages, 12);
+
+        // Case 2: CA Form 540 with W-2 + 1099-B (Schedule D) -> complete non-voucher federal
+        // packet (1040 + Sch D, excluding 1040-V) MUST be appended behind CA Form 540.
+        let mut s_fed = Session::new();
+        s_fed
+            .new_return(NewReturnRequest {
+                tax_year: 2025,
+                states: vec![],
+            })
+            .unwrap();
+        let mut s_ca = Session::new();
+        s_ca.new_return(NewReturnRequest {
+            tax_year: 2025,
+            states: vec!["ca".into()],
+        })
+        .unwrap();
+        let base_facts = [
+            ("us.filing_status", serde_json::json!("single")),
+            (
+                "us.taxpayer.marital_status_dec31",
+                serde_json::json!("never_married"),
+            ),
+            ("us.taxpayer.dob", serde_json::json!("1985-04-12")),
+            ("us.eic.opt_out", serde_json::json!(true)),
+        ];
+        for (id, val) in base_facts {
+            s_fed
+                .set_fact(SetFactRequest {
+                    id: id.into(),
+                    value: Some(val.clone()),
+                })
+                .unwrap();
+            s_ca.set_fact(SetFactRequest {
+                id: id.into(),
+                value: Some(val),
+            })
+            .unwrap();
+        }
+        for (id, val) in [
+            ("ca.residency.status", serde_json::json!("full_year")),
+            ("ca.health_coverage.full_year", serde_json::json!(true)),
+            ("ca.use_tax.method", serde_json::json!("none")),
+            ("ca.ftb3514.opt_out", serde_json::json!(true)),
+        ] {
+            s_ca.set_fact(SetFactRequest {
+                id: id.into(),
+                value: Some(val),
+            })
+            .unwrap();
+        }
+        for s in [&mut s_fed, &mut s_ca] {
+            s.add_document(AddDocumentRequest {
+                kind: "w2".into(),
+                owner: "taxpayer".into(),
+                boxes: BTreeMap::from([
+                    ("1".into(), "85000.00".into()),
+                    ("2".into(), "10000.00".into()),
+                    ("15".into(), "CA".into()),
+                    ("16".into(), "85000.00".into()),
+                    ("17".into(), "4500.00".into()),
+                ]),
+            })
+            .unwrap();
+            s.add_document(AddDocumentRequest {
+                kind: "1099-b".into(),
+                owner: "taxpayer".into(),
+                boxes: BTreeMap::from([
+                    ("payer".into(), "Test Broker".into()),
+                    ("1d".into(), "15000.00".into()),
+                    ("1e".into(), "12000.00".into()),
+                    ("2".into(), "long".into()),
+                    ("12".into(), "true".into()),
+                    ("records_complete".into(), "true".into()),
+                    ("wash_sale_reviewed".into(), "true".into()),
+                ]),
+            })
+            .unwrap();
+        }
+        let (_fed_bytes, fed_resp) = export_pdf_bytes_impl(&s_fed).unwrap();
+        let (ca_bytes, ca_resp) = export_pdf_bytes_impl(&s_ca).unwrap();
+        // Verify fed_resp.pages includes cover (1) + 1040 (2) + Sch D (2) [+ 1040-V (2) if due].
+        let has_voucher = fed_resp.forms.iter().any(|f| f == "f1040v");
+        let non_voucher_fed_pages = fed_resp.pages - 1 - if has_voucher { 2 } else { 0 };
+        assert!(
+            ca_resp.pages > fed_resp.pages + non_voucher_fed_pages,
+            "CA packet ({}) must contain federal packet ({}) + CA forms + non-voucher federal copy ({})",
+            ca_resp.pages,
+            fed_resp.pages,
+            non_voucher_fed_pages
+        );
+        // Verify t4a-extract skips the duplicate federal copy appended behind CA Form 540.
+        let ca_doc = lopdf::Document::load_mem(&ca_bytes).unwrap();
+        let extracted = t4a_extract::extract_document(&ca_doc).unwrap();
+        assert!(
+            extracted.duplicate_pages_skipped > 0,
+            "expected duplicate state-attached federal pages to be skipped"
+        );
+        assert_eq!(extracted.per_form_page_counts.get("f1040"), Some(&2));
+    }
+
+    #[test]
+    fn ca_540nr_always_appends_complete_federal_copy() {
+        let root = find_repo_root();
+        if !root.join("forms/official/2025/f540nr.pdf").exists() {
+            return;
+        }
+        let mut s_fed = Session::new();
+        s_fed
+            .new_return(NewReturnRequest {
+                tax_year: 2025,
+                states: vec![],
+            })
+            .unwrap();
+        let mut s_nr = Session::new();
+        s_nr.new_return(NewReturnRequest {
+            tax_year: 2025,
+            states: vec!["ca".into()],
+        })
+        .unwrap();
+        for (id, val) in [
+            ("us.filing_status", serde_json::json!("single")),
+            (
+                "us.taxpayer.marital_status_dec31",
+                serde_json::json!("never_married"),
+            ),
+            ("us.taxpayer.dob", serde_json::json!("1985-04-12")),
+            ("us.eic.opt_out", serde_json::json!(true)),
+        ] {
+            s_fed
+                .set_fact(SetFactRequest {
+                    id: id.into(),
+                    value: Some(val.clone()),
+                })
+                .unwrap();
+            s_nr.set_fact(SetFactRequest {
+                id: id.into(),
+                value: Some(val),
+            })
+            .unwrap();
+        }
+        for (id, val) in [
+            ("ca.residency.status", serde_json::json!("nonresident")),
+            ("ca.health_coverage.full_year", serde_json::json!(true)),
+            ("ca.use_tax.method", serde_json::json!("none")),
+            ("ca.ftb3514.opt_out", serde_json::json!(true)),
+            ("ca.schcanr.l1.c", serde_json::json!("10000.00")),
+        ] {
+            s_nr.set_fact(SetFactRequest {
+                id: id.into(),
+                value: Some(val),
+            })
+            .unwrap();
+        }
+        for s in [&mut s_fed, &mut s_nr] {
+            s.add_document(AddDocumentRequest {
+                kind: "w2".into(),
+                owner: "taxpayer".into(),
+                boxes: BTreeMap::from([
+                    ("1".into(), "75000.00".into()),
+                    ("2".into(), "9000.00".into()),
+                    ("15".into(), "CA".into()),
+                    ("16".into(), "10000.00".into()),
+                    ("17".into(), "500.00".into()),
+                ]),
+            })
+            .unwrap();
+        }
+        let (_fed_bytes, fed_resp) = export_pdf_bytes_impl(&s_fed).unwrap();
+        let (_nr_bytes, nr_resp) = export_pdf_bytes_impl(&s_nr).unwrap();
+        let has_voucher = fed_resp.forms.iter().any(|f| f == "f1040v");
+        let non_voucher_fed_pages = fed_resp.pages - 1 - if has_voucher { 2 } else { 0 };
+        // Form 540NR (5 pages) + Schedule CA 540NR (4 pages) + CA cover (1) + non-voucher fed copy
+        assert!(
+            nr_resp.pages >= fed_resp.pages + non_voucher_fed_pages + 6,
+            "540NR packet ({}) must include CA cover + 540NR + non-voucher federal copy ({}) behind federal packet ({})",
+            nr_resp.pages,
+            non_voucher_fed_pages,
+            fed_resp.pages
         );
     }
 }

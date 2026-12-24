@@ -10,7 +10,7 @@
   <p><a href="#what-it-does">Features</a> · <a href="#download">Download</a> · <a href="#build-from-source">Build from source</a> · <a href="#documentation">Documentation</a></p>
 </div>
 
-**Do your own taxes without paying a cent or sending your financial life to the cloud.** Tax Return 4 All calculates Federal Form 1040 (plus 1040-X amendments) and all 50 states, DC, and Puerto Rico right on your computer — showing the exact math and official IRS or state citation on every line, then exporting print-ready official PDFs. No accounts, no paywalls, no upsells, and zero telemetry.
+**Do your own taxes without paying a cent or sending your financial life to the cloud.** Tax Return 4 All calculates Federal Form 1040 (plus 1040-X amendments) and all 50 states, DC, and Puerto Rico right on your computer — showing the exact math and official IRS or state citation on every line, then exporting print-ready official PDFs. No accounts, no paywalls, no upsells, and zero telemetry. Nothing leaves your machine unless you explicitly choose to enable optional AI document import.
 
 > [!WARNING]
 > **Beta software — use at your own risk, no warranty.** Tax Return 4 All is in beta. We test its calculations against automated suites and real-world scenarios, but it does not cover every tax corner case yet. Use it for independent verification and report issues so accuracy keeps improving. This software is provided **"AS IS" WITH NO WARRANTY OF ANY KIND** — **USE AT YOUR OWN RISK**. It is not tax or legal advice; review every line of your return before filing.
@@ -21,7 +21,7 @@
 
 ## Why Tax Return 4 All
 
-Most consumer tax tools lock your return in the cloud, hide how they compute your numbers, and nudge you toward paid tiers for basic forms like stock sales or rental income. Tax Return 4 All keeps everything offline on your computer, gives you every supported form for free, and refuses situations it does not support instead of guessing.
+Most consumer tax tools lock your return in the cloud, hide how they compute your numbers, and nudge you toward paid tiers for basic forms like stock sales or rental income. Tax Return 4 All keeps calculations, saves, and PDF export offline on your computer (with AI import strictly optional and off by default), gives you every supported form for free, and refuses situations it does not support instead of guessing.
 
 ## What it does
 
@@ -29,9 +29,9 @@ Most consumer tax tools lock your return in the cloud, hide how they compute you
 
 Step through Personal & Family, Income, Deductions & Credits, Other Taxes, and your state return with plain-English prompts and mistake-proofing checks. A live Federal and state ledger updates as you go so you always know where you stand.
 
-### Fast document entry and Bring-Your-Own-AI import
+### Fast document entry and optional Bring-Your-Own-AI import
 
-Enter W-2, 1098, 1099-INT, 1099-DIV, 1099-B (multi-line individual transactions or category summaries), 1099-R, 1099-NEC, 1099-MISC, 1099-G, 1099-K, 1099-SA, 5498-SA, SSA-1099, and W-2G forms manually — or scan local PDFs and CSVs. Optional Bring-Your-Own-AI extraction turns brokerage and tax PDFs into reviewed drafts with local PII masking before anything leaves your machine.
+Enter W-2, 1098, 1099-INT, 1099-DIV, 1099-B (multi-line individual transactions or category summaries), 1099-R, 1099-NEC, 1099-MISC, 1099-G, 1099-K, 1099-SA, 5498-SA, SSA-1099, and W-2G forms manually — or scan local PDFs and CSVs completely offline. **AI import is completely optional and disabled by default:** if you choose to enable it, information from the tax form you submit will be shared with the AI provider or agent you configure (with local SSN, EIN, and name masking enabled by default), and every extracted draft must be reviewed before it enters your return. You can skip AI entirely and use Tax Return 4 All 100% offline.
 
 ![Tax documents view grouped by person](docs/images/documents.png)
 

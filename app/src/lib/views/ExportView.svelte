@@ -73,6 +73,8 @@
 	}
 
 	let scheduleBRequired = $state(false);
+	let caResidencyStatus = $state('');
+	let caRequiresFederalCopy = $state(false);
 	let exportDocuments = $state<TaxDocument[]>([]);
 
 	$effect(() => {
@@ -126,6 +128,35 @@
 			.catch(() => {
 				if (!cancelled) scheduleBRequired = false;
 			});
+		if (caSummary) {
+			Promise.all([
+				appState.engine.explain({ id: 'ca.residency.status' }).catch(() => null),
+				appState.engine.explain({ id: 'us.f1040.l7a' }).catch(() => null),
+				appState.engine.explain({ id: 'us.f1040.l8' }).catch(() => null),
+				appState.engine.explain({ id: 'us.f1040.l10' }).catch(() => null),
+				appState.engine.explain({ id: 'us.f1040.l17' }).catch(() => null),
+				appState.engine.explain({ id: 'us.f1040.l20' }).catch(() => null),
+				appState.engine.explain({ id: 'us.f1040.l23' }).catch(() => null),
+				appState.engine.explain({ id: 'us.f1040.l31' }).catch(() => null)
+			]).then(([residency, l7a, l8, l10, l17, l20, l23, l31]) => {
+				if (cancelled) return;
+				const status = String(residency?.value ?? '').replace(/^"|"$/g, '');
+				caResidencyStatus = status;
+				const isNr =
+					status === 'nonresident' || status === 'part_year' || status === 'part_year_resident';
+				const nonZero = (v: string | undefined) => {
+					if (!v) return false;
+					const n = Number(String(v).replace(/[^0-9.-]/g, ''));
+					return Number.isFinite(n) && n !== 0;
+				};
+				caRequiresFederalCopy =
+					isNr ||
+					[l7a, l8, l10, l17, l20, l23, l31].some((r) => nonZero(r?.value));
+			});
+		} else {
+			caResidencyStatus = '';
+			caRequiresFederalCopy = false;
+		}
 		return () => {
 			cancelled = true;
 		};
@@ -676,7 +707,7 @@
 				<div class="step-item">
 					<span class="step-num">1</span>
 					<div class="step-text">
-						<strong>Sign and date:</strong> Sign Federal Form 1040 at the bottom of Page 2{caSummary ? ' and California Form 540 on Page 5' : ''}.
+						<strong>Sign and date:</strong> Sign Federal Form 1040 at the bottom of Page 2{caSummary ? (caResidencyStatus === 'nonresident' || caResidencyStatus === 'part_year' || caResidencyStatus === 'part_year_resident' ? ' and California Form 540NR on Side 5' : ' and California Form 540 on Side 6') : ''}.
 					</div>
 				</div>
 
@@ -684,6 +715,15 @@
 					<span class="step-num">2</span>
 					<div class="step-text">
 						<strong>Attach W-2 Copy B:</strong> Staple Copy B of each Form W-2 to the front of Form 1040 as indicated.
+						{#if caSummary}
+							<div class="step-sub-note">
+								{#if caRequiresFederalCopy}
+									<strong>California federal copy:</strong> A copy of federal Form 1040 and schedules (excluding Form 1040-V) is automatically appended behind your California return per FTB instructions.
+								{:else}
+									<strong>California federal copy:</strong> Per FTB 540 Booklet p. 23, do not attach federal Form 1040 when no federal schedules beyond Schedule A or B are filed.
+								{/if}
+							</div>
+						{/if}
 						{#if summarized1099BDocs.length > 0}
 							<div class="step-sub-warn">
 								<strong>Attach original broker Form 1099-B transaction detail statement(s)</strong>
@@ -1479,6 +1519,13 @@
 		margin-top: 4px;
 		color: var(--warning);
 		font-size: var(--text-xs);
+	}
+
+	.step-sub-note {
+		margin-top: 4px;
+		color: var(--text-secondary);
+		font-size: var(--text-xs);
+		line-height: 1.45;
 	}
 
 	.btn-warn-link {

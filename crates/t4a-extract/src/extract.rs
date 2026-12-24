@@ -1037,6 +1037,8 @@ pub fn extract_document_with_tolerance(
     // Track instance index per (form, page)
     let mut form_page_counts: HashMap<(String, u32), u32> = HashMap::new();
     let mut prev_classification: Option<crate::page_id::PageClassification> = None;
+    let mut seen_us_form = false;
+    let mut seen_state_after_us = false;
 
     for page_num in 1..=pages_total as u32 {
         let Some(&page_id) = pages.get(&page_num) else {
@@ -1071,6 +1073,23 @@ pub fn extract_document_with_tolerance(
             }
         };
         prev_classification = Some(classification.clone());
+
+        let is_us_form = maps
+            .get(&classification.form)
+            .is_some_and(|m| m.jurisdiction == "us");
+        if is_us_form && seen_state_after_us {
+            // Skip duplicate copies of federal forms appended behind a state return
+            // (e.g., CA/AL/DE/IA/ID/MN/MS/MT/ND/NE/OR/VT/WI federal-copy packets) so
+            // multi-instance forms like Form 8863 or Schedule C are never double-counted.
+            pages_recognised += 1;
+            duplicate_pages_skipped += 1;
+            continue;
+        }
+        if is_us_form {
+            seen_us_form = true;
+        } else if seen_us_form {
+            seen_state_after_us = true;
+        }
 
         pages_recognised += 1;
         *per_form_page_counts

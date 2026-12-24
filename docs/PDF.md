@@ -228,6 +228,10 @@ Assembly rules:
    - Form 1040-V / IT-201-V is included when a balance is due or payment is enclosed.
    - FTB 3532 is included on every California head-of-household return (FTB 540 Booklet (2025) p.5).
    - Schedule CA (540) is included when CA additions/subtractions exist or itemized deductions exceed standard deduction.
+4. **State Return Federal Form 1040 Copy Attachment**: When a state requires a copy of the federal return (`state_federal_copy_policy` in `crates/t4a-session/src/export.rs`), `export_pdf_bytes_impl` clones all non-voucher federal forms (`f1040` and active schedules, excluding `f1040v`) in statutory attachment order behind that state's assembled return:
+   - **CA (`ftb.p540.2025` p. 23 & `ftb.p540nr.2025`):** Always appended behind Form 540NR; appended behind full-year Form 540 when any federal form/schedule beyond Schedule A or B is filed (Schedule A only when CA itemizes while federal takes the standard deduction; omitted with an FTB p. 23 note when only Form 1040/A/B are filed).
+   - **Always-attach states:** `AL`, `DE`, `IA`, `ID`, `MN`, `MS`, `MT`, `ND`, `NE`, `OR`, `VT`, `WI`.
+   - **Conditional states:** `OK` (OK AGI != Federal AGI), `KY` (Schedule C or E filed), `KS`/`NC` (out-of-state mailing address), `MO` (Form MO-WFTC claimed).
 
 ## Remaining work
 
