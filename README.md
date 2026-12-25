@@ -6,8 +6,9 @@
 [![Latest release](https://img.shields.io/github/v/release/shyoo/taxreturn4all?style=flat&logo=github)](https://github.com/shyoo/taxreturn4all/releases/latest)
 [![CI](https://github.com/shyoo/taxreturn4all/actions/workflows/ci.yml/badge.svg)](https://github.com/shyoo/taxreturn4all/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue?style=flat)](LICENSE)
+[![taxreturn4all.com](https://img.shields.io/badge/taxreturn4all.com-0369a1?style=flat&logo=googlechrome&logoColor=white)](https://taxreturn4all.com)
 
-  <p><a href="#what-it-does">Features</a> · <a href="#download">Download</a> · <a href="#build-from-source">Build from source</a> · <a href="#documentation">Documentation</a></p>
+  <p><a href="https://taxreturn4all.com">taxreturn4all.com</a> · <a href="#what-it-does">Features</a> · <a href="#download">Download</a> · <a href="#build-from-source">Build from source</a> · <a href="#documentation">Documentation</a></p>
 </div>
 
 **Do your own taxes without paying a cent or sending your financial life to the cloud.** Tax Return 4 All calculates Federal Form 1040 (plus 1040-X amendments) and all 50 states, DC, and Puerto Rico right on your computer — showing the exact math and official IRS or state citation on every line, then exporting print-ready official PDFs. No accounts, no paywalls, no upsells, and zero telemetry. Nothing leaves your machine unless you explicitly choose to enable optional AI document import.

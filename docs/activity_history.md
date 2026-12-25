@@ -6,6 +6,9 @@ and keep `HANDOFF.md` under 200 lines for current state and next steps only.
 
 ## History
 
+- **Project Website Linked from README (`2026-12-25`):**
+  - Launched the standalone white-theme Astro 7 static site (`shyoo/taxreturn4all-site`, private repo) on Cloudflare Pages at `https://taxreturn4all.com` and added the `taxreturn4all.com` badge and header nav link to `README.md`.
+
 - **100% Offline TY2025 Official Blank PDF Packaging (`2026-12-24`):**
   - Packaged all `76` pinned state blank PDFs (`75` copied from `research/cache/`, `ma-dor.form1.2025.pdf` downloaded and verified) into `forms/official/2025/`, bringing the bundled resource directory from `40` (`4.41 MB`) to **`116` PDFs (`75.68 MB`)** with `0` filename collisions and `76/76` exact SHA-256 matches against `OFFICIAL_BLANKS` (`crates/t4a-agent/src/blank_fetch.rs`).
   - Updated `resolve_form_pdf_path` (`crates/t4a-session/src/export.rs`) to prefer `forms/official/2025/<rel>` ahead of `research/cache/`, `forms_cache_dir`, and `T4A_CACHE_DIR` (including the repo fallback); updated `export_pdf_bytes_resolves_optional_state_blank_from_forms_cache_dir` to skip copying `ildor.il1040.2025.pdf` into its isolated temp bundle.
