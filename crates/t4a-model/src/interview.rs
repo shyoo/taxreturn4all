@@ -408,8 +408,12 @@ impl InterviewRegistry {
     pub fn retain_questions(&mut self, mut predicate: impl FnMut(&QuestionDef) -> bool) {
         self.questions.retain(|q| predicate(q));
         self.question_index.clear();
+        self.wildcard_facts.clear();
         for (idx, q) in self.questions.iter().enumerate() {
             self.question_index.insert(q.fact.clone(), idx);
+            if q.fact.contains('*') {
+                self.wildcard_facts.push(q.fact.clone());
+            }
         }
     }
 
@@ -446,6 +450,20 @@ impl InterviewRegistry {
             && q.choices
                 .as_ref()
                 .is_some_and(|cs| cs.iter().any(|c| c.value == value))
+    }
+
+    /// Whether `fact` is a registered free-text question (`QuestionKind::Text`), directly or via a wildcard template.
+    pub fn is_text_question(&self, fact: &str) -> bool {
+        if let Some(&idx) = self.question_index.get(fact) {
+            return self.questions[idx].kind == QuestionKind::Text;
+        }
+        self.wildcard_facts.iter().any(|pat| {
+            t4a_graph::matches_pattern(pat, fact)
+                && self
+                    .question_index
+                    .get(pat)
+                    .is_some_and(|&idx| self.questions[idx].kind == QuestionKind::Text)
+        })
     }
 
     /// Whether some question collects `id`, directly or through a repeatable pattern.

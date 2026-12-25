@@ -6,6 +6,11 @@ and keep `HANDOFF.md` under 200 lines for current state and next steps only.
 
 ## History
 
+- **Landing Performance Optimization (< 2 min) & Budget Warning Guard (`2026-12-25`):**
+  - Added a `>120s` performance-budget warning guard (`DEFAULT_LANDING_WARN_SECS = 120`, `T4A_VERIFY_LANDING_WARN_SECS` override, `format_landing_budget_warning` + unit test) in `xtask/src/landing.rs` and documented the budget in `AGENTS.md`, emitting a single `WARNING` to stderr with stage timings and top-5 slowest Rust binaries whenever `cargo xtask verify-landing` exceeds 2 minutes.
+  - Fixed Stage 1 `build_e2e` in `xtask/src/landing.rs` to build with `--workspace --examples` (eliminating a `102.18s` cold duplicate compilation down to `1.88s` cold / `0.19s` warm), overlapped Stage 2 (parallel Rust tests) and Stage 3 (Playwright E2E) via `std::thread::scope`, added `T4A_INNER_THREADS` concurrency budgeting and `T4A_E2E_FAST_REPORTER=1` dot reporter, tuned Playwright default local workers (`10 -> 6`), switched `app/e2e/driver.ts` to zero-copy raw JSON (`callRaw`) + streaming `ui_driver.rs`, and switched wholesale-replaced snapshots in `state.svelte.ts` / `InterviewView.svelte` to `$state.raw` with `progressFetchedDelta` deduplication (cutting Vitest `34.67s -> 16.98s`).
+  - Optimized `t4a-graph` (dense topological indices, sorted prefix `partition_point` wildcard matching, fast wildcard/small-dep paths), `t4a-model` (incremental `Scenario`/`SaveFile` graph population), `t4a-session` (cached enriched federal `InterviewRegistry` + parity test), and heavy integration tests (`all_states_conformance`, `fixture_corpus`, `t4a-pdf/official`, `form_descriptions_audit`, `state_pdf_batch4`/`6`), cutting warm `cargo xtask verify-landing` from `189.30s` to **`113.71s`** (`0` warnings; `1844` Rust tests + full Playwright E2E passing).
+
 - **Project Website Linked from README (`2026-12-25`):**
   - Launched the standalone white-theme Astro 7 static site (`shyoo/taxreturn4all-site`, private repo) on Cloudflare Pages at `https://taxreturn4all.com` and added the `taxreturn4all.com` badge and header nav link to `README.md`.
 

@@ -12,8 +12,19 @@ use std::sync::Arc;
 use t4a_model::{InterviewRegistry, QuestionDef, QuestionKind};
 
 /// Enriches non-Schedule-C interview questions in place without inventing new facts.
+#[cfg_attr(not(test), allow(dead_code))]
 pub(crate) fn enrich_other_form_questions(interview: &mut InterviewRegistry) {
-    enrich_rental_properties(interview);
+    enrich_federal_form_questions(interview);
+    enrich_state_form_questions(
+        interview,
+        &["ca".to_string(), "ny".to_string(), "il".to_string()],
+    );
+}
+
+/// Enriches federal (US-only) non-Schedule-C interview questions so the enriched federal
+/// registry can be cached once per tax year and reused across every state combination.
+pub(crate) fn enrich_federal_form_questions(interview: &mut InterviewRegistry) {
+    enrich_federal_rental_properties(interview);
     enrich_education_students(interview);
     enrich_form_8283(interview);
     enrich_dependent_tiebreakers(interview);
@@ -22,10 +33,19 @@ pub(crate) fn enrich_other_form_questions(interview: &mut InterviewRegistry) {
     enrich_schedule_a_taxes_and_ira(interview);
     enrich_schedule_a_charity_and_medical(interview);
     enrich_ira_and_backdoor_questions(interview);
-    enrich_california_questions(interview);
     enrich_hsa_family_allocation(interview);
     enrich_federal_plain_help(interview);
-    enrich_ny_and_il_plain_help(interview);
+}
+
+/// Enriches state-specific interview questions for the active `states`.
+pub(crate) fn enrich_state_form_questions(interview: &mut InterviewRegistry, states: &[String]) {
+    if states.iter().any(|s| s == "ca") {
+        enrich_california_rental_properties(interview);
+        enrich_california_questions(interview);
+    }
+    if states.iter().any(|s| s == "ny" || s == "il") {
+        enrich_ny_and_il_plain_help(interview);
+    }
     enrich_state_required_questions(interview);
 }
 
@@ -262,7 +282,7 @@ fn strip_rental_property_prefix(label: &str, lettr: &str) -> String {
     label.to_string()
 }
 
-fn enrich_rental_properties(interview: &mut InterviewRegistry) {
+fn enrich_federal_rental_properties(interview: &mut InterviewRegistry) {
     if let Some(group) = interview.get_group_mut("us.rental.property") {
         group.help =
             "Add each U.S. or foreign residential rental property you report on Schedule E, Part I (up to 3 properties: A, B, and C). For foreign rentals outside the United States, convert all rent, expenses, and building cost basis to U.S. dollars (USD). Removing a property deletes both its federal and California rental entries and shifts later properties up.\nExample: Add Property A for a rented house in Austin, TX and Property B for a rented apartment in Seoul, South Korea (reporting all won amounts converted to USD)."
@@ -278,9 +298,8 @@ fn enrich_rental_properties(interview: &mut InterviewRegistry) {
 
     for (p, &lettr) in prop_letters.iter().enumerate().take(rental_limit) {
         let us_prefix = format!("us.rental.property.{p}.");
-        let ca_prefix = format!("ca.rental.property.{p}.");
         for q in interview.questions_mut() {
-            if q.fact.starts_with(&us_prefix) || q.fact.starts_with(&ca_prefix) {
+            if q.fact.starts_with(&us_prefix) {
                 q.label = strip_rental_property_prefix(&q.label, lettr);
             }
         }
@@ -288,7 +307,6 @@ fn enrich_rental_properties(interview: &mut InterviewRegistry) {
 
     for p in 0..rental_limit {
         let pr = format!("us.rental.property.{p}");
-        let ca_pr = format!("ca.rental.property.{p}");
 
         patch_help_and_optional_label(
             interview,
@@ -570,44 +588,6 @@ fn enrich_rental_properties(interview: &mut InterviewRegistry) {
                 help,
             );
         }
-
-        // California per-property adjustments (only patched when CA is active)
-        patch_help_and_optional_label(
-            interview,
-            &format!("{ca_pr}.prior_unallowed_loss"),
-            None,
-            "Suspended passive rental losses carried forward from last year's California Form FTB 3801 (if different from your federal Form 8582 carryforward). Leave blank ($0) if you had no California-specific carryforward.\nExample: Enter $7,200 if last year's FTB 3801 suspended $7,200 while federal Form 8582 suspended $6,500.",
-        );
-        patch_help_and_optional_label(
-            interview,
-            &format!("{ca_pr}.ca_depreciation_override"),
-            None,
-            "Optional California depreciation amount (FTB 3885A) if different from federal Schedule E Line 18 — common when California did not conform to federal bonus depreciation or older foreign recovery periods. Leave blank if California matches federal.\nExample: Enter $7,500 if a pre-2018 foreign rental uses 40-year depreciation in California ($300,000 ÷ 40) while federal differs.",
-        );
-        patch_help_and_optional_label(
-            interview,
-            &format!("{ca_pr}.ca_basis_depreciation"),
-            None,
-            "California-specific depreciable building basis (excluding land) if it differs from your federal basis (for example, due to prior state/federal depreciation differences). Leave blank if it matches your federal basis.\nExample: Enter $295,000 only if your California depreciation schedule tracks a different starting basis than federal.",
-        );
-        patch_help_and_optional_label(
-            interview,
-            &format!("{ca_pr}.ca_recovery_period_years"),
-            None,
-            "Optional California depreciation recovery period in years when California law uses a different life than federal (for example, 40 years for pre-2018 foreign residential ADS under R&TC § 17250). Leave blank if California matches federal.\nExample: Enter 40 if a foreign rental placed in service before 2018 must use 40-year straight-line ADS for California.",
-        );
-        patch_help_and_optional_label(
-            interview,
-            &format!("{ca_pr}.bonus_depreciation"),
-            None,
-            "Amount of federal bonus depreciation claimed on this rental property this year. California does NOT conform to federal bonus depreciation (R&TC § 17250), so any non-zero amount is flagged for separate adjustment.\nExample: Leave blank ($0) if you only claim regular straight-line building depreciation.",
-        );
-        patch_help_and_optional_label(
-            interview,
-            &format!("{ca_pr}.section_179"),
-            None,
-            "Amount of federal Section 179 expensing claimed on rental property equipment. California limits Section 179 differently on rentals, so non-zero amounts are flagged as unsupported.\nExample: Leave blank ($0) if you did not claim Section 179 expensing for this rental.",
-        );
     }
 
     // Form-level Schedule E / Form 8582 / CA FTB 3801 questions
@@ -645,24 +625,6 @@ fn enrich_rental_properties(interview: &mut InterviewRegistry) {
         "us.mfs_lived_apart_all_year",
         None,
         "For Married Filing Separately (MFS) filers only: if you and your spouse lived apart at all times during the entire tax year, you may qualify for up to a $12,500 passive rental loss allowance (phasing out $50,000–$75,000 MAGI). If you lived together on even one day, the allowance is $0.\nExample: Choose \"Yes\" if you maintained separate homes from Jan 1 through Dec 31.",
-    );
-    patch_help_and_optional_label(
-        interview,
-        "ca.rental.passthrough_entity",
-        None,
-        "Choose \"Yes\" only if this rental property is owned through a partnership or S-corporation (reported on Schedule K-1 rather than directly by you on Schedule E, Part I). Leave as \"No\" for directly owned or revocable-living-trust rentals.\nExample: Choose \"No\" if you hold title personally, jointly with your spouse, or in a single-member LLC / living trust.",
-    );
-    patch_help_and_optional_label(
-        interview,
-        "ca.mfs_lived_apart_all_year",
-        None,
-        "For California Married Filing Separately (MFS) filers: under R&TC § 17551, spouses who lived apart all year qualify for up to a $12,500 California passive rental loss allowance (phasing out $50,000–$75,000 CA MAGI).\nExample: Choose \"Yes\" if you and your spouse lived in separate households for the entire year.",
-    );
-    patch_help_and_optional_label(
-        interview,
-        "ca.ftb3801.other_passive_activities",
-        None,
-        "Net income or loss from passive activities other than the rental real estate properties entered above (for example, limited partnership interests reported on California Schedule K-1). Leave blank ($0) if you only have regular rental properties.\nExample: Leave blank ($0) for ordinary residential rentals with no outside passive partnerships.",
     );
 
     // Form 4562 / Schedule E summary fields shown below the Rental property card
@@ -713,6 +675,83 @@ fn enrich_rental_properties(interview: &mut InterviewRegistry) {
         "us.f4562.sche.0.amort.0.months",
         None,
         "Total number of months over which the amortizable rental cost above is spread (Form 4562 Part VI, Line 42(e)).\nExample: Enter 360 for a 30-year rental mortgage refinance ($3,600 ÷ 360 months = $10/month), or 180 for a 15-year loan.",
+    );
+}
+
+fn enrich_california_rental_properties(interview: &mut InterviewRegistry) {
+    let rental_limit = interview
+        .groups()
+        .iter()
+        .find(|g| g.kind == "us.rental.property")
+        .map_or(3, |g| g.max);
+    let prop_letters = ["A", "B", "C"];
+
+    for (p, &lettr) in prop_letters.iter().enumerate().take(rental_limit) {
+        let ca_prefix = format!("ca.rental.property.{p}.");
+        for q in interview.questions_mut() {
+            if q.fact.starts_with(&ca_prefix) {
+                q.label = strip_rental_property_prefix(&q.label, lettr);
+            }
+        }
+    }
+
+    for p in 0..rental_limit {
+        let ca_pr = format!("ca.rental.property.{p}");
+        patch_help_and_optional_label(
+            interview,
+            &format!("{ca_pr}.prior_unallowed_loss"),
+            None,
+            "Suspended passive rental losses carried forward from last year's California Form FTB 3801 (if different from your federal Form 8582 carryforward). Leave blank ($0) if you had no California-specific carryforward.\nExample: Enter $7,200 if last year's FTB 3801 suspended $7,200 while federal Form 8582 suspended $6,500.",
+        );
+        patch_help_and_optional_label(
+            interview,
+            &format!("{ca_pr}.ca_depreciation_override"),
+            None,
+            "Optional California depreciation amount (FTB 3885A) if different from federal Schedule E Line 18 — common when California did not conform to federal bonus depreciation or older foreign recovery periods. Leave blank if California matches federal.\nExample: Enter $7,500 if a pre-2018 foreign rental uses 40-year depreciation in California ($300,000 ÷ 40) while federal differs.",
+        );
+        patch_help_and_optional_label(
+            interview,
+            &format!("{ca_pr}.ca_basis_depreciation"),
+            None,
+            "California-specific depreciable building basis (excluding land) if it differs from your federal basis (for example, due to prior state/federal depreciation differences). Leave blank if it matches your federal basis.\nExample: Enter $295,000 only if your California depreciation schedule tracks a different starting basis than federal.",
+        );
+        patch_help_and_optional_label(
+            interview,
+            &format!("{ca_pr}.ca_recovery_period_years"),
+            None,
+            "Optional California depreciation recovery period in years when California law uses a different life than federal (for example, 40 years for pre-2018 foreign residential ADS under R&TC § 17250). Leave blank if California matches federal.\nExample: Enter 40 if a foreign rental placed in service before 2018 must use 40-year straight-line ADS for California.",
+        );
+        patch_help_and_optional_label(
+            interview,
+            &format!("{ca_pr}.bonus_depreciation"),
+            None,
+            "Amount of federal bonus depreciation claimed on this rental property this year. California does NOT conform to federal bonus depreciation (R&TC § 17250), so any non-zero amount is flagged for separate adjustment.\nExample: Leave blank ($0) if you only claim regular straight-line building depreciation.",
+        );
+        patch_help_and_optional_label(
+            interview,
+            &format!("{ca_pr}.section_179"),
+            None,
+            "Amount of federal Section 179 expensing claimed on rental property equipment. California limits Section 179 differently on rentals, so non-zero amounts are flagged as unsupported.\nExample: Leave blank ($0) if you did not claim Section 179 expensing for this rental.",
+        );
+    }
+
+    patch_help_and_optional_label(
+        interview,
+        "ca.rental.passthrough_entity",
+        None,
+        "Choose \"Yes\" only if this rental property is owned through a partnership or S-corporation (reported on Schedule K-1 rather than directly by you on Schedule E, Part I). Leave as \"No\" for directly owned or revocable-living-trust rentals.\nExample: Choose \"No\" if you hold title personally, jointly with your spouse, or in a single-member LLC / living trust.",
+    );
+    patch_help_and_optional_label(
+        interview,
+        "ca.mfs_lived_apart_all_year",
+        None,
+        "For California Married Filing Separately (MFS) filers: under R&TC § 17551, spouses who lived apart all year qualify for up to a $12,500 California passive rental loss allowance (phasing out $50,000–$75,000 CA MAGI).\nExample: Choose \"Yes\" if you and your spouse lived in separate households for the entire year.",
+    );
+    patch_help_and_optional_label(
+        interview,
+        "ca.ftb3801.other_passive_activities",
+        None,
+        "Net income or loss from passive activities other than the rental real estate properties entered above (for example, limited partnership interests reported on California Schedule K-1). Leave blank ($0) if you only have regular rental properties.\nExample: Leave blank ($0) for ordinary residential rentals with no outside passive partnerships.",
     );
 }
 

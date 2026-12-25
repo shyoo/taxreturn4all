@@ -103,8 +103,11 @@ fn round_trip_all_45_batch_1_to_6_state_forms_and_strip_pii() {
     assert_eq!(BATCH_FORMS.len(), 45);
     let tested = AtomicUsize::new(0);
     let next = AtomicUsize::new(0);
-    let workers = std::thread::available_parallelism()
-        .map_or(1, |n| n.get())
+    let workers = std::env::var("T4A_INNER_THREADS")
+        .ok()
+        .and_then(|v| v.parse::<usize>().ok())
+        .filter(|&n| n > 0)
+        .unwrap_or_else(|| std::thread::available_parallelism().map_or(1, |n| n.get()))
         .min(BATCH_FORMS.len());
 
     let failures: Vec<String> = std::thread::scope(|scope| {

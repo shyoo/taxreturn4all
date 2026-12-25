@@ -50,6 +50,22 @@ pub fn matches_pattern(pattern: &str, id: &str) -> bool {
     if !id.starts_with(prefix) {
         return false;
     }
+    let rest_pat = &pattern[prefix.len()..];
+    if rest_pat == ".**" {
+        return id.len() == prefix.len() || id.as_bytes().get(prefix.len()) == Some(&b'.');
+    }
+    if rest_pat == "*" {
+        let tail = &id[prefix.len()..];
+        return !tail.is_empty() && !tail.contains('.');
+    }
+    if let Some(suffix) = rest_pat.strip_prefix('*')
+        && !suffix.contains('*')
+    {
+        let tail = &id[prefix.len()..];
+        return tail.len() > suffix.len()
+            && tail.ends_with(suffix)
+            && !tail[..tail.len() - suffix.len()].contains('.');
+    }
     match_rest(Some(pattern), Some(id))
 }
 
@@ -129,7 +145,12 @@ mod tests {
         assert!(matches_pattern("us.w2.*.box1", "us.w2.12.box1"));
         assert!(!matches_pattern("us.w2.*.box1", "us.w2.0.box2"));
         assert!(!matches_pattern("us.w2.*.box1", "us.w2.box1"));
+        assert!(!matches_pattern("us.w2.*.box1", "us.w2..box1"));
         assert!(!matches_pattern("us.w2.*.box1", "us.1099.0.box1"));
+
+        assert!(matches_pattern("us.w2.*", "us.w2.0"));
+        assert!(!matches_pattern("us.w2.*", "us.w2."));
+        assert!(!matches_pattern("us.w2.*", "us.w2.0.box1"));
 
         assert!(matches_pattern("us.w2.**", "us.w2"));
         assert!(matches_pattern("us.w2.**", "us.w2.0.box1"));

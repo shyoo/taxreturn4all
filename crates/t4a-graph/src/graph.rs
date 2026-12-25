@@ -1,7 +1,7 @@
 //! The core Fact Graph engine.
 
 use std::cmp::Reverse;
-use std::collections::{BTreeMap, BTreeSet, BinaryHeap, HashMap, HashSet};
+use std::collections::{BTreeMap, BinaryHeap, HashMap, HashSet};
 use std::ops::Bound;
 use std::sync::Arc;
 
@@ -23,7 +23,8 @@ struct TopoNode {
     id: String,
     compute: RuleFn,
     exact_deps: Vec<String>,
-    wildcard_deps: Vec<String>,
+    /// `(pattern, literal_prefix)`
+    wildcard_deps: Vec<(String, String)>,
     dependents: Vec<usize>,
     reads_self: bool,
 }
@@ -32,10 +33,8 @@ struct TopoNode {
 struct GraphTopology {
     base_labels: BTreeMap<String, String>,
     derived_defs: BTreeMap<String, DerivedNodeDef>,
-    topo_order: Vec<String>,
-    topo_index: HashMap<String, usize>,
-    reverse: BTreeMap<String, BTreeSet<String>>,
-    wildcard_reverse: BTreeMap<String, Vec<String>>,
+    /// `(pattern, literal_prefix, dependent_topo_indices)`
+    wildcard_reverse: Vec<(String, String, Vec<usize>)>,
     topo_nodes: Vec<TopoNode>,
     reverse_idx: HashMap<String, Vec<usize>>,
 }
@@ -51,6 +50,7 @@ pub struct Graph {
     explicit_derived_overrides: HashSet<String>,
     diagnostics: BTreeMap<String, Vec<Diagnostic>>,
     registering_batch: bool,
+    evaluated: bool,
 }
 
 impl Default for Graph {
@@ -69,7 +69,13 @@ impl Graph {
             explicit_derived_overrides: HashSet::new(),
             diagnostics: BTreeMap::new(),
             registering_batch: false,
+            evaluated: false,
         }
+    }
+
+    /// Returns `true` if `recompute_all` has completed since the last derived-node change.
+    pub fn is_evaluated(&self) -> bool {
+        self.evaluated
     }
 
     /// Registers a known input fact.
@@ -102,6 +108,7 @@ impl Graph {
         topo.base_labels.insert(id.clone(), def.label.clone());
         self.values.entry(id.clone()).or_insert(Value::Absent);
         topo.derived_defs.insert(id, def);
+        self.evaluated = false;
         if !self.registering_batch {
             self.rebuild_topo_order()?;
         }
@@ -128,30 +135,33 @@ impl Graph {
     /// Rebuilds topological order and performs cycle detection.
     pub fn rebuild_topo_order(&mut self) -> Result<(), GraphError> {
         self.extra_reverse.clear();
+        self.evaluated = false;
         let topo = Arc::make_mut(&mut self.topology);
         let node_ids: Vec<&str> = topo.derived_defs.keys().map(String::as_str).collect();
-
-        // Build adjacency list: A -> B means A depends on B (B must be evaluated before A)
-        let mut adj: HashMap<&str, Vec<&str>> = HashMap::new();
-        for &id in &node_ids {
-            adj.insert(id, Vec::new());
+        let node_count = node_ids.len();
+        let mut id_to_raw_idx: HashMap<&str, usize> = HashMap::with_capacity(node_count);
+        for (raw_idx, &id) in node_ids.iter().enumerate() {
+            id_to_raw_idx.insert(id, raw_idx);
         }
 
-        let mut wildcard_derived_cache: HashMap<&str, Vec<&str>> = HashMap::new();
-        for (id, def) in &topo.derived_defs {
+        // Build adjacency list using dense indices: adj[a] contains b if a depends on b
+        let mut adj: Vec<Vec<usize>> = Vec::with_capacity(node_count);
+        let mut wildcard_derived_cache: HashMap<&str, Vec<usize>> = HashMap::new();
+        for (raw_idx, &id) in node_ids.iter().enumerate() {
+            let def = &topo.derived_defs[id];
             let mut deps = Vec::new();
             for dep in &def.dependencies {
                 if dep.contains('*') {
-                    // Check which derived nodes match the pattern (cached per unique wildcard)
                     let matches = wildcard_derived_cache
                         .entry(dep.as_str())
                         .or_insert_with(|| {
                             let prefix = pattern_literal_prefix(dep);
                             if prefix.is_empty() {
-                                topo.derived_defs
-                                    .keys()
-                                    .map(String::as_str)
-                                    .filter(|other_id| matches_pattern(dep, other_id))
+                                node_ids
+                                    .iter()
+                                    .enumerate()
+                                    .filter(|(_, other_id)| matches_pattern(dep, other_id))
+                                    .map(|(i, _)| i)
                                     .collect()
                             } else {
                                 topo.derived_defs
@@ -159,158 +169,145 @@ impl Graph {
                                     .map(|(k, _)| k.as_str())
                                     .take_while(|other_id| other_id.starts_with(prefix))
                                     .filter(|other_id| matches_pattern(dep, other_id))
+                                    .filter_map(|other_id| id_to_raw_idx.get(other_id).copied())
                                     .collect()
                             }
                         });
-                    for &other_id in matches.iter() {
-                        if other_id != id.as_str() {
-                            deps.push(other_id);
+                    for &other_idx in matches.iter() {
+                        if other_idx != raw_idx {
+                            deps.push(other_idx);
                         }
                     }
-                } else if topo.derived_defs.contains_key(dep) && dep != id {
-                    deps.push(dep.as_str());
+                } else if let Some(&other_idx) = id_to_raw_idx.get(dep.as_str())
+                    && other_idx != raw_idx
+                {
+                    deps.push(other_idx);
                 }
             }
-            adj.insert(id.as_str(), deps);
+            adj.push(deps);
         }
 
-        #[derive(Clone, Copy, PartialEq, Eq)]
-        enum Mark {
-            Visiting,
-            Visited,
-        }
+        // 0 = unvisited, 1 = visiting, 2 = visited
+        let mut marks: Vec<u8> = vec![0; node_count];
+        let mut order_raw: Vec<usize> = Vec::with_capacity(node_count);
+        let mut path: Vec<usize> = Vec::new();
 
-        let mut marks: HashMap<&str, Mark> = HashMap::new();
-        let mut order: Vec<String> = Vec::new();
-        let mut path: Vec<&str> = Vec::new();
-
-        fn dfs<'a>(
-            u: &'a str,
-            adj: &HashMap<&'a str, Vec<&'a str>>,
-            marks: &mut HashMap<&'a str, Mark>,
-            path: &mut Vec<&'a str>,
-            order: &mut Vec<String>,
+        fn dfs(
+            u: usize,
+            node_ids: &[&str],
+            adj: &[Vec<usize>],
+            marks: &mut [u8],
+            path: &mut Vec<usize>,
+            order_raw: &mut Vec<usize>,
         ) -> Result<(), GraphError> {
-            match marks.get(u) {
-                Some(Mark::Visiting) => {
+            match marks[u] {
+                1 => {
                     let mut cycle_str = String::new();
                     let start_idx = path.iter().position(|&x| x == u).unwrap_or(0);
-                    for node in &path[start_idx..] {
-                        cycle_str.push_str(node);
+                    for &node in &path[start_idx..] {
+                        cycle_str.push_str(node_ids[node]);
                         cycle_str.push_str(" -> ");
                     }
-                    cycle_str.push_str(u);
+                    cycle_str.push_str(node_ids[u]);
                     return Err(GraphError::CycleDetected(cycle_str));
                 }
-                Some(Mark::Visited) => return Ok(()),
-                None => {}
+                2 => return Ok(()),
+                _ => {}
             }
 
-            marks.insert(u, Mark::Visiting);
+            marks[u] = 1;
             path.push(u);
 
-            if let Some(deps) = adj.get(u) {
-                for &v in deps {
-                    dfs(v, adj, marks, path, order)?;
-                }
+            for &v in &adj[u] {
+                dfs(v, node_ids, adj, marks, path, order_raw)?;
             }
 
             path.pop();
-            marks.insert(u, Mark::Visited);
-            order.push(u.to_string());
+            marks[u] = 2;
+            order_raw.push(u);
             Ok(())
         }
 
-        for &id in &node_ids {
-            if !marks.contains_key(id) {
-                dfs(id, &adj, &mut marks, &mut path, &mut order)?;
+        for raw_idx in 0..node_count {
+            if marks[raw_idx] == 0 {
+                dfs(
+                    raw_idx,
+                    &node_ids,
+                    &adj,
+                    &mut marks,
+                    &mut path,
+                    &mut order_raw,
+                )?;
             }
         }
 
-        topo.topo_order = order;
-        topo.topo_index.clear();
-        topo.topo_index.reserve(topo.topo_order.len());
-        for (idx, id) in topo.topo_order.iter().enumerate() {
-            topo.topo_index.insert(id.clone(), idx);
+        let derived_defs = &topo.derived_defs;
+        let reverse_idx = &mut topo.reverse_idx;
+        let mut wildcard_sets: HashMap<&str, Vec<usize>> = HashMap::new();
+        reverse_idx.clear();
+        reverse_idx.reserve(self.values.len() + node_count);
+        let mut known_keys: Vec<&str> = Vec::with_capacity(self.values.len() + node_count * 2);
+        for id in self.values.keys() {
+            reverse_idx.entry(id.clone()).or_default();
+            known_keys.push(id.as_str());
         }
-        topo.reverse.clear();
-        topo.wildcard_reverse.clear();
-        let mut wildcard_sets: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
-        for (id, def) in &topo.derived_defs {
+        for (topo_idx, &raw_idx) in order_raw.iter().enumerate() {
+            let id = node_ids[raw_idx];
+            let def = &derived_defs[id];
             for dep in &def.dependencies {
                 if dep.contains('*') {
                     wildcard_sets
-                        .entry(dep.clone())
+                        .entry(dep.as_str())
                         .or_default()
-                        .insert(id.clone());
+                        .push(topo_idx);
                 } else {
-                    topo.reverse
-                        .entry(dep.clone())
-                        .or_default()
-                        .insert(id.clone());
+                    reverse_idx.entry(dep.clone()).or_default().push(topo_idx);
+                    known_keys.push(dep.as_str());
                 }
             }
         }
-        topo.wildcard_reverse = wildcard_sets
-            .into_iter()
-            .map(|(pat, deps)| (pat, deps.into_iter().collect()))
-            .collect();
-        let known: BTreeSet<String> = self
-            .values
-            .keys()
-            .chain(topo.reverse.keys())
-            .cloned()
-            .collect();
-        for id in self.values.keys() {
-            topo.reverse.entry(id.clone()).or_default();
-        }
-        for (pattern, dependents) in &topo.wildcard_reverse {
-            let prefix = pattern_literal_prefix(pattern);
-            if prefix.is_empty() {
-                for id in &known {
-                    if matches_pattern(pattern, id) {
-                        topo.reverse
-                            .entry(id.clone())
-                            .or_default()
-                            .extend(dependents.iter().cloned());
-                    }
-                }
-            } else {
-                for id in known
-                    .range::<str, _>((Bound::Included(prefix), Bound::Unbounded))
-                    .take_while(|id| id.starts_with(prefix))
-                {
-                    if matches_pattern(pattern, id) {
-                        topo.reverse
-                            .entry(id.clone())
-                            .or_default()
-                            .extend(dependents.iter().cloned());
-                    }
-                }
-            }
-        }
+        known_keys.sort_unstable();
+        known_keys.dedup();
 
-        topo.reverse_idx.clear();
-        topo.reverse_idx.reserve(topo.reverse.len());
-        for (src, deps) in &topo.reverse {
-            if deps.is_empty() {
-                continue;
+        let mut wildcard_reverse: Vec<(String, String, Vec<usize>)> =
+            Vec::with_capacity(wildcard_sets.len());
+        for (pattern, mut deps) in wildcard_sets {
+            deps.sort_unstable();
+            deps.dedup();
+            let prefix = pattern_literal_prefix(pattern);
+            let slice: &[&str] = if prefix.is_empty() {
+                &known_keys
+            } else {
+                let start = known_keys.partition_point(|k| *k < prefix);
+                &known_keys[start..]
+            };
+            for &id in slice {
+                if !prefix.is_empty() && !id.starts_with(prefix) {
+                    break;
+                }
+                if matches_pattern(pattern, id)
+                    && let Some(entry) = reverse_idx.get_mut(id)
+                {
+                    entry.extend(deps.iter().copied());
+                }
             }
-            let mut idxs: Vec<usize> = deps
-                .iter()
-                .filter_map(|dep| topo.topo_index.get(dep).copied())
-                .collect();
-            if !idxs.is_empty() {
+            wildcard_reverse.push((pattern.to_string(), prefix.to_string(), deps));
+        }
+        wildcard_reverse.sort_by(|a, b| a.0.cmp(&b.0));
+        topo.wildcard_reverse = wildcard_reverse;
+
+        for idxs in reverse_idx.values_mut() {
+            if idxs.len() > 1 {
                 idxs.sort_unstable();
                 idxs.dedup();
-                topo.reverse_idx.insert(src.clone(), idxs);
             }
         }
 
         topo.topo_nodes.clear();
-        topo.topo_nodes.reserve(topo.topo_order.len());
-        for id in &topo.topo_order {
-            let def = &topo.derived_defs[id];
+        topo.topo_nodes.reserve(order_raw.len());
+        for &raw_idx in &order_raw {
+            let id = node_ids[raw_idx];
+            let def = &derived_defs[id];
             let mut exact_deps = Vec::new();
             let mut wildcard_deps = Vec::new();
             for dep in &def.dependencies {
@@ -324,10 +321,17 @@ impl Graph {
             exact_deps.dedup();
             wildcard_deps.sort();
             wildcard_deps.dedup();
-            let dependents = topo.reverse_idx.get(id).cloned().unwrap_or_default();
+            let wildcard_deps: Vec<(String, String)> = wildcard_deps
+                .into_iter()
+                .map(|pat| {
+                    let prefix = pattern_literal_prefix(&pat).to_string();
+                    (pat, prefix)
+                })
+                .collect();
+            let dependents = reverse_idx.get(id).cloned().unwrap_or_default();
             let reads_self = def.dependencies.iter().any(|d| d == id);
             topo.topo_nodes.push(TopoNode {
-                id: id.clone(),
+                id: id.to_string(),
                 compute: Arc::clone(&def.compute),
                 exact_deps,
                 wildcard_deps,
@@ -358,15 +362,15 @@ impl Graph {
     }
 
     fn ensure_reverse_index(&mut self, id_str: &str) {
-        if !self.topology.reverse.contains_key(id_str) && !self.extra_reverse.contains_key(id_str) {
+        if !self.topology.reverse_idx.contains_key(id_str)
+            && !self.extra_reverse.contains_key(id_str)
+        {
             let mut dep_idxs = Vec::new();
-            for (pattern, deps) in &self.topology.wildcard_reverse {
-                if matches_pattern(pattern, id_str) {
-                    for dep in deps {
-                        if let Some(&idx) = self.topology.topo_index.get(dep) {
-                            dep_idxs.push(idx);
-                        }
-                    }
+            for (pattern, prefix, deps) in &self.topology.wildcard_reverse {
+                if (prefix.is_empty() || id_str.starts_with(prefix.as_str()))
+                    && matches_pattern(pattern, id_str)
+                {
+                    dep_idxs.extend_from_slice(deps);
                 }
             }
             dep_idxs.sort_unstable();
@@ -471,6 +475,7 @@ impl Graph {
                 changed.push(node.id.clone());
             }
         }
+        self.evaluated = true;
         changed
     }
 
@@ -573,7 +578,7 @@ impl Graph {
         if !self.registering_batch {
             if self
                 .topology
-                .reverse
+                .reverse_idx
                 .get(id)
                 .is_some_and(|deps| !deps.is_empty())
             {
@@ -582,8 +587,11 @@ impl Graph {
             return self
                 .topology
                 .wildcard_reverse
-                .keys()
-                .any(|pattern| matches_pattern(pattern, id));
+                .iter()
+                .any(|(pattern, prefix, _)| {
+                    (prefix.is_empty() || id.starts_with(prefix.as_str()))
+                        && matches_pattern(pattern, id)
+                });
         }
         self.topology
             .derived_defs

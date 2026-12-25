@@ -81,8 +81,11 @@ fn all_41_ty2026_jurisdictions_and_k1_render_in_forms_view_and_have_tab_labels()
     }
 
     // Verify every active TY2026 sub-federal jurisdiction's forms resolve cleanly and have UI labels.
-    let workers = std::thread::available_parallelism()
-        .map_or(1, |n| n.get())
+    let workers = std::env::var("T4A_INNER_THREADS")
+        .ok()
+        .and_then(|v| v.parse::<usize>().ok())
+        .filter(|&n| n > 0)
+        .unwrap_or_else(|| std::thread::available_parallelism().map_or(1, |n| n.get()))
         .min(jurs.len().max(1));
     let next = AtomicUsize::new(0);
     let results: Vec<(usize, Vec<String>)> = std::thread::scope(|scope| {

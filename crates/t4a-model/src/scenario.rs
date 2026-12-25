@@ -141,12 +141,21 @@ impl Scenario {
     /// Populates an existing `Graph` with all facts from this scenario.
     pub fn populate_graph(&self, graph: &mut Graph) {
         let facts = self.to_graph_facts();
+        let mut changed_inputs = Vec::new();
+        let incremental = graph.is_evaluated();
         for (id, val) in facts {
-            let label = id.clone();
-            graph.register_input(id.clone(), label);
-            graph.set_input_deferred(id, val);
+            if !graph.values().contains_key(&id) {
+                graph.register_input(id.clone(), id.clone());
+            }
+            if graph.set_input_deferred(id.clone(), val) && incremental {
+                changed_inputs.push(id);
+            }
         }
-        graph.recompute_all();
+        if incremental {
+            graph.propagate_inputs(&changed_inputs);
+        } else {
+            graph.recompute_all();
+        }
     }
 }
 

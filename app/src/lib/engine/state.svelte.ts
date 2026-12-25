@@ -95,8 +95,8 @@ export class TaxAppState {
 		}
 	}
 	public engine: EngineClient = $state(new MockEngine());
-	public summary: Summary = $state({ jurisdictions: [] });
-	public lastDelta: Delta | null = $state(null);
+	public summary: Summary = $state.raw({ jurisdictions: [] });
+	public lastDelta: Delta | null = $state.raw(null);
 	public deltaCounter = $state(0);
 	private _activeScreen: ScreenType = $state('welcome');
 	public get activeScreen(): ScreenType {
@@ -116,7 +116,7 @@ export class TaxAppState {
 	public autosaveStatus: 'saved' | 'saving' | 'error' | 'unsaved' = $state('unsaved');
 	public theme: 'light' | 'dark' = $state('light');
 	public commandPaletteOpen = $state(false);
-	public diagnostics: Diagnostic[] = $state([]);
+	public diagnostics: Diagnostic[] = $state.raw([]);
 	public isMock = $state(true);
 	public canUndo = $state(false);
 	public error = $state('');
@@ -169,15 +169,16 @@ export class TaxAppState {
 	public viewportWide = $state(false);
 
 	/** Raw inputs for the sidebar progress indicators; refreshed after each engine mutation. */
-	public progressFederalPage: InterviewPage | null = $state(null);
-	public progressStatePages: Record<string, InterviewPage> = $state({});
-	public progressDocuments: TaxDocument[] = $state([]);
+	public progressFederalPage: InterviewPage | null = $state.raw(null);
+	public progressStatePages: Record<string, InterviewPage> = $state.raw({});
+	public progressDocuments: TaxDocument[] = $state.raw([]);
 	public documentKinds: string[] = $state([]);
 	public carryoverHistory: CarryoverHistory | null = $state(null);
 	public completedSections: Record<string, boolean> = $state({});
 	public skippedTopics: Record<string, boolean> = $state({});
 	private progressTimer: ReturnType<typeof setTimeout> | null = null;
 	private progressSeq = 0;
+	private progressFetchedDelta: Record<string, number> = {};
 
 	public progress: ReturnProgress = $derived(
 		computeReturnProgress({
@@ -403,6 +404,7 @@ export class TaxAppState {
 		await this.init();
 		this.activeInterviewSection = this.isMock ? 'personal' : 'federal';
 		this.activeScreen = 'interview';
+		this.progressFetchedDelta = {};
 
 		if (handle.resume) {
 			this.applyResumeState(handle.resume, handle.states);
@@ -470,8 +472,24 @@ export class TaxAppState {
 		}, delayMs);
 	}
 
+	public recordLoadedInterviewPage(
+		section: string,
+		page: InterviewPage,
+		deltaAtFetch: number
+	): void {
+		if (this.isMock || !this.hasReturn) return;
+		if (section === 'federal') {
+			this.progressFederalPage = page;
+			this.progressFetchedDelta.federal = deltaAtFetch;
+		} else {
+			this.progressStatePages = { ...this.progressStatePages, [section]: page };
+			this.progressFetchedDelta[section] = deltaAtFetch;
+		}
+	}
+
 	public async refreshProgress() {
 		const seq = ++this.progressSeq;
+		const currentDelta = this.deltaCounter;
 		try {
 			const docs = await this.loadProgressDocuments();
 			if (seq !== this.progressSeq) return;
@@ -480,24 +498,39 @@ export class TaxAppState {
 			if (this.isMock || !this.hasReturn) {
 				this.progressFederalPage = null;
 				this.progressStatePages = {};
+				this.progressFetchedDelta = {};
 				return;
 			}
-			const federal = normalizeInterviewPage(
-				await this.engine.getInterview({ section: 'federal' }),
-				this.taxYear
-			);
+			const federal =
+				this.progressFederalPage !== null &&
+				this.progressFetchedDelta.federal === currentDelta
+					? this.progressFederalPage
+					: normalizeInterviewPage(
+							await this.engine.getInterview({ section: 'federal' }),
+							this.taxYear
+						);
+			const nextDelta: Record<string, number> = {
+				...this.progressFetchedDelta,
+				federal: currentDelta
+			};
 			const statePages: Record<string, InterviewPage> = {};
 			for (const j of this.summary.jurisdictions) {
 				if (j.id === 'us') continue;
 				const section = stateInterviewSectionId(j.id);
-				statePages[section] = normalizeInterviewPage(
-					await this.engine.getInterview({ section }),
-					this.taxYear
-				);
+				const cached = this.progressStatePages[section];
+				statePages[section] =
+					cached !== undefined && this.progressFetchedDelta[section] === currentDelta
+						? cached
+						: normalizeInterviewPage(
+								await this.engine.getInterview({ section }),
+								this.taxYear
+							);
+				nextDelta[section] = currentDelta;
 			}
 			if (seq !== this.progressSeq) return;
 			this.progressFederalPage = federal;
 			this.progressStatePages = statePages;
+			this.progressFetchedDelta = nextDelta;
 		} catch {
 			// Progress is advisory; the active view reports engine errors itself.
 		}
@@ -692,6 +725,7 @@ export class TaxAppState {
 		this.focusFactId = null;
 		this.focusDocumentTarget = null;
 		this.focusCapitalSaleTarget = null;
+		this.progressFetchedDelta = {};
 	}
 
 	public captureResumeState(): ResumeState {
@@ -999,6 +1033,7 @@ export class TaxAppState {
 	}
 
 	public async init() {
+		this.progressFetchedDelta = {};
 		try {
 			const sum = await this.engine.getSummary();
 			this.summary = sum;

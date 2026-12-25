@@ -110,37 +110,13 @@ fn push_pdf_text_op(out: &mut String, obj: &Object) {
     }
 }
 
-fn collect_page_text_with_tj_fallback(doc: &Document, page: u32) -> String {
-    match doc.extract_text(&[page]) {
-        Ok(text) => text,
-        // Some DOR blanks carry background Type0 fonts with missing or unparseable
-        // /ToUnicode CMaps; fall back to decoded Tj/TJ strings so rendered cover/form
-        // text is still inspected.
-        Err(err)
-            if matches!(&err, lopdf::Error::DictKey(k) if k == "ToUnicode")
-                || err.to_string().contains("ToUnicode") =>
-        {
-            let page_id = doc.get_pages()[&page];
-            let content = doc.get_and_decode_page_content(page_id).unwrap();
-            let mut out = String::new();
-            for op in content.operations {
-                if (op.operator == "Tj" || op.operator == "TJ")
-                    && let Some(first) = op.operands.first()
-                {
-                    push_pdf_text_op(&mut out, first);
-                    out.push('\n');
-                }
-            }
-            out
-        }
-        Err(err) => panic!("page {page} extract_text failed: {err}"),
-    }
-}
-
-fn collect_rendered_tj_tokens(doc: &Document) -> Vec<String> {
-    let mut tokens = Vec::new();
-    for page_id in doc.get_pages().values() {
-        let content = doc.get_and_decode_page_content(*page_id).unwrap();
+fn collect_page_texts_and_tj_tokens(doc: &Document) -> (Vec<String>, Vec<String>) {
+    let pages = doc.get_pages();
+    let mut page_texts = Vec::with_capacity(pages.len());
+    let mut tj_tokens = Vec::new();
+    for (&page, &page_id) in &pages {
+        let content = doc.get_and_decode_page_content(page_id).unwrap();
+        let mut fallback = String::new();
         for op in content.operations {
             if (op.operator == "Tj" || op.operator == "TJ")
                 && let Some(first) = op.operands.first()
@@ -148,12 +124,25 @@ fn collect_rendered_tj_tokens(doc: &Document) -> Vec<String> {
                 let mut s = String::new();
                 push_pdf_text_op(&mut s, first);
                 if !s.is_empty() {
-                    tokens.push(s);
+                    fallback.push_str(&s);
+                    fallback.push('\n');
+                    tj_tokens.push(s);
                 }
             }
         }
+        let text = match doc.extract_text(&[page]) {
+            Ok(text) => text,
+            Err(err)
+                if matches!(&err, lopdf::Error::DictKey(k) if k == "ToUnicode")
+                    || err.to_string().contains("ToUnicode") =>
+            {
+                fallback
+            }
+            Err(err) => panic!("page {page} extract_text failed: {err}"),
+        };
+        page_texts.push(text);
     }
-    tokens
+    (page_texts, tj_tokens)
 }
 
 type ExportedPdf = (
@@ -184,10 +173,7 @@ fn export_and_collect_text(session: &Session, tag: &str) -> Option<ExportedPdf> 
     );
     let page_count = doc.get_pages().len();
     assert_eq!(page_count as u32, resp.pages);
-    let page_texts = (1..=page_count as u32)
-        .map(|p| collect_page_text_with_tj_fallback(&doc, p))
-        .collect();
-    let tj_tokens = collect_rendered_tj_tokens(&doc);
+    let (page_texts, tj_tokens) = collect_page_texts_and_tj_tokens(&doc);
     Some((resp, raw, doc, page_texts, tj_tokens))
 }
 

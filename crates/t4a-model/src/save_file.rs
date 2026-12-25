@@ -276,9 +276,21 @@ impl SaveFile {
 
     /// Populates a `Graph` with the stored facts and documents, returning changed node IDs.
     pub fn populate_graph(&self, graph: &mut Graph) -> Vec<String> {
+        self.populate_graph_with_mode(graph, false)
+    }
+
+    /// Populates a `Graph` with the stored facts and documents, using incremental propagation
+    /// when the graph has already completed an initial evaluation.
+    pub fn populate_graph_incremental(&self, graph: &mut Graph) -> Vec<String> {
+        self.populate_graph_with_mode(graph, true)
+    }
+
+    fn populate_graph_with_mode(&self, graph: &mut Graph, allow_incremental: bool) -> Vec<String> {
         let mut changed = Vec::new();
         for (id, val) in &self.facts {
-            graph.register_input(id.clone(), id.clone());
+            if !graph.values().contains_key(id) {
+                graph.register_input(id.clone(), id.clone());
+            }
             if graph.set_input_deferred(id.clone(), val.clone()) {
                 changed.push(id.clone());
             }
@@ -295,7 +307,9 @@ impl SaveFile {
             if self.facts.contains_key(&id) {
                 continue;
             }
-            graph.register_input(id.clone(), id.clone());
+            if !graph.values().contains_key(&id) {
+                graph.register_input(id.clone(), id.clone());
+            }
             if graph.set_input_deferred(id.clone(), val) {
                 changed.push(id);
             }
@@ -303,13 +317,20 @@ impl SaveFile {
 
         for (kind, count) in kind_counts {
             let id = format!("us.{kind}.count");
-            graph.register_input(id.clone(), id.clone());
+            if !graph.values().contains_key(&id) {
+                graph.register_input(id.clone(), id.clone());
+            }
             if graph.set_input_deferred(id.clone(), Value::Integer(count as i64)) {
                 changed.push(id);
             }
         }
 
-        changed.extend(graph.recompute_all());
+        if allow_incremental && graph.is_evaluated() {
+            let propagated = graph.propagate_inputs(&changed);
+            changed.extend(propagated);
+        } else {
+            changed.extend(graph.recompute_all());
+        }
         changed.sort();
         changed.dedup();
         changed

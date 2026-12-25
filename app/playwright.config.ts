@@ -12,7 +12,7 @@ const port = getPort();
 const baseURL = `http://127.0.0.1:${port}`;
 const defaultWorkers = process.env.CI
 	? 2
-	: Math.max(2, Math.min(10, Math.floor(os.cpus().length / 2)));
+	: Math.max(2, Math.min(6, Math.floor(os.cpus().length / 3)));
 const workers = process.env.PW_WORKERS ? parseInt(process.env.PW_WORKERS, 10) : defaultWorkers;
 
 export default defineConfig({
@@ -23,7 +23,9 @@ export default defineConfig({
 	workers,
 	timeout: 90_000,
 	expect: { timeout: 15_000 },
-	reporter: [['list'], ['html', { open: 'never' }]],
+	reporter: process.env.T4A_E2E_FAST_REPORTER === '1'
+		? [['dot']]
+		: [['list'], ['html', { open: 'never' }]],
 	use: {
 		baseURL,
 		trace: 'retain-on-failure',

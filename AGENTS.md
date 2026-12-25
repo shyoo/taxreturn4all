@@ -30,6 +30,7 @@ When touching `app/` or tax parameters/specs, also run the applicable checks:
 - `npm --prefix app run check && npm --prefix app test` (includes `ui_guidelines.spec.ts` static layout guardrails)
 - `npm --prefix app run test:e2e`
 - **Visual & geometry verification (required whenever changing `app/src/lib/` templates or CSS):** Read [`docs/UI_GUIDELINES.md`](docs/UI_GUIDELINES.md) *before* editing, then inspect rendered screenshots and `uxaudit_probe.mjs` auto-flags (`stretchedInputs`, `stretchedButtons`, `mismatchedQuestionGrids`, `midPageBackButtons`, `horizontalOverflow`) via `node app/scripts/uxaudit_browser.mjs` on every modified screen — Vitest jsdom has no real CSS layout engine and will NOT catch stretched inputs or broken grids.
+- `cargo xtask verify-landing` — runs `fmt`, `pii-scan`, `clippy`, parallel Rust tests, and Playwright E2E end-to-end. It enforces a **2-minute (`120s`) performance budget** and emits a `WARNING` with stage timings and the slowest Rust test binaries whenever exceeded (override threshold only for diagnostics via `T4A_VERIFY_LANDING_WARN_SECS`). If that warning fires, optimize test or build performance so landing stays under 2 minutes.
 - `cargo xtask verify-formal --z3` (or `--all`) and `cargo xtask coverage-report`
 
 ## When you commit

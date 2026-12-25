@@ -54,8 +54,11 @@ fn every_2025_public_fixture_passes_cli_check() {
     if states_2026_dir.is_dir() {
         collect_toml_recursive(&states_2026_dir, &mut all_paths);
     }
-    let workers = std::thread::available_parallelism()
-        .map_or(1, |n| n.get())
+    let workers = std::env::var("T4A_INNER_THREADS")
+        .ok()
+        .and_then(|v| v.parse::<usize>().ok())
+        .filter(|&n| n > 0)
+        .unwrap_or_else(|| std::thread::available_parallelism().map_or(1, |n| n.get()))
         .min(all_paths.len().max(1));
     let next = AtomicUsize::new(0);
     let failures = std::thread::scope(|scope| {

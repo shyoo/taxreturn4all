@@ -115,7 +115,7 @@ export class UiDriverProcess {
 	private child = spawn(resolve('../target/debug/examples/ui_driver' + (process.platform === 'win32' ? '.exe' : '')), [], {
 		cwd: resolve('..'), stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true
 	});
-	private pending: { resolve: (value: unknown) => void; reject: (error: Error) => void }[] = [];
+	private pending: { resolve: (rawLine: string) => void; reject: (error: Error) => void }[] = [];
 	private tail: Promise<unknown> = Promise.resolve();
 	private failure?: Error;
 	private closed = false;
@@ -125,11 +125,7 @@ export class UiDriverProcess {
 		createInterface({ input: this.child.stdout }).on('line', line => {
 			const pending = this.pending.shift();
 			if (!pending) return;
-			try {
-				const response = JSON.parse(line);
-				if (response.error) pending.reject(new Error(response.error.message));
-				else pending.resolve(response.result);
-			} catch (error) { pending.reject(error as Error); }
+			pending.resolve(line);
 		});
 		const fail = (error: Error) => {
 			this.failure = error;
@@ -143,8 +139,8 @@ export class UiDriverProcess {
 			if (!this.closed) fail(new Error(`UI driver exited (${code}): ${this.stderr}`));
 		});
 	}
-	public call<T = unknown>(command: string, args: Record<string, unknown> = {}): Promise<T> {
-		const result = this.tail.then(() => new Promise<unknown>((resolve, reject) => {
+	public callRaw(command: string, args: Record<string, unknown> = {}): Promise<string> {
+		const result = this.tail.then(() => new Promise<string>((resolve, reject) => {
 			if (this.failure) return reject(this.failure);
 			if (this.closed || this.child.stdin.writableEnded || this.child.stdin.destroyed) {
 				return reject(new Error('UI driver closed'));
@@ -153,7 +149,13 @@ export class UiDriverProcess {
 			this.child.stdin.write(JSON.stringify({ command, args }) + '\n');
 		}));
 		this.tail = result.catch(() => {});
-		return result as Promise<T>;
+		return result;
+	}
+	public async call<T = unknown>(command: string, args: Record<string, unknown> = {}): Promise<T> {
+		const line = await this.callRaw(command, args);
+		const response = JSON.parse(line);
+		if (response.error) throw new Error(response.error.message);
+		return response.result as T;
 	}
 	public async close() {
 		this.closed = true;
@@ -213,18 +215,18 @@ export class Driver {
 				if (this.failSaveDialog) {
 					throw new Error('Native save dialog unavailable on mobile');
 				}
-				return this.savePath;
+				return { ok: true, value: this.savePath };
 			}
-			if (command === 'plugin:dialog|open') return this.savePath;
-			if (command === 'get_default_save_dir') return this.directory;
+			if (command === 'plugin:dialog|open') return { ok: true, value: this.savePath };
+			if (command === 'get_default_save_dir') return { ok: true, value: this.directory };
 			if (command === 'set_unsaved_changes') {
 				this.unsavedChanges = Boolean(args.dirty);
-				return {};
+				return { ok: true, value: {} };
 			}
 			if (command === 'confirm_close_window') {
 				this.closeConfirmedCount += 1;
 				this.unsavedChanges = false;
-				return {};
+				return { ok: true, value: {} };
 			}
 			if (command === 'set_fact' && this.failNextFact) {
 				this.failNextFact = false;
@@ -239,28 +241,31 @@ export class Driver {
 				await new Promise(resolve => setTimeout(resolve, 400));
 			}
 			if (command === 'list_agent_providers') {
-				return E2E_PROVIDERS;
+				return { ok: true, value: E2E_PROVIDERS };
 			}
 			if (command === 'get_agent_settings') {
-				return this.publicAgentSettings();
+				return { ok: true, value: this.publicAgentSettings() };
 			}
 			if (command === 'save_agent_settings') {
-				return this.applyAgentSettingsUpdate((args.update ?? {}) as Record<string, unknown>);
+				return { ok: true, value: this.applyAgentSettingsUpdate((args.update ?? {}) as Record<string, unknown>) };
 			}
 			if (command === 'extract_document_with_agent') {
-				return this.extractWithAgent(args);
+				return { ok: true, value: this.extractWithAgent(args) };
 			}
 			if (command === 'validate_staged_intake') {
-				return this.validateStagedWithRustCli(args.intake as Record<string, unknown>);
+				return { ok: true, value: await this.validateStagedWithRustCli(args.intake as Record<string, unknown>) };
 			}
 			if (command === 'apply_staged_intake') {
-				return this.applyStagedToSession(args.intake as Record<string, unknown>);
+				return { ok: true, value: await this.applyStagedToSession(args.intake as Record<string, unknown>) };
 			}
 			if (command === 'list_state_form_blanks') {
 				const jur = String(args.jurisdiction ?? '').trim().toLowerCase();
-				return this.blankEntries
-					.filter((entry) => entry.jurisdiction === jur)
-					.map((entry) => ({ ...entry }));
+				return {
+					ok: true,
+					value: this.blankEntries
+						.filter((entry) => entry.jurisdiction === jur)
+						.map((entry) => ({ ...entry }))
+				};
 			}
 			if (command === 'download_state_form_blank') {
 				const sourceId = String(args.source_id ?? '');
@@ -274,14 +279,30 @@ export class Driver {
 					verified: true
 				};
 				this.blankEntries[idx] = updated;
-				return { ...updated };
+				return { ok: true, value: { ...updated } };
 			}
-			return this.call(command, args);
+			return { raw: await this.process.callRaw(command, args) };
 		});
 		await page.addInitScript(() => {
 			Object.defineProperty(window, '__TAURI_INTERNALS__', {
-				value: { invoke: (command: string, args: object) =>
-					(window as unknown as { __uiDriver(command: string, args: object): Promise<unknown> }).__uiDriver(command, args) }
+				value: {
+					invoke: async (command: string, args: object) => {
+						const envelope = await (
+							window as unknown as {
+								__uiDriver(
+									command: string,
+									args: object
+								): Promise<{ raw?: string; value?: unknown }>;
+							}
+						).__uiDriver(command, args);
+						if (typeof envelope.raw === 'string') {
+							const parsed = JSON.parse(envelope.raw);
+							if (parsed.error) throw new Error(parsed.error.message);
+							return parsed.result;
+						}
+						return envelope.value;
+					}
+				}
 			});
 		});
 	}

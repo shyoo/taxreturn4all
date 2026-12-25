@@ -2,8 +2,17 @@
 //! federal and state forms carries a helpful, human-readable official description.
 
 use std::collections::BTreeSet;
+use std::sync::atomic::{AtomicUsize, Ordering};
 
 use t4a_session::{GetFormRequest, NewReturnRequest, Session, is_unhelpful_form_label};
+
+fn inner_thread_count() -> usize {
+    std::env::var("T4A_INNER_THREADS")
+        .ok()
+        .and_then(|v| v.parse::<usize>().ok())
+        .filter(|&n| n > 0)
+        .unwrap_or_else(|| std::thread::available_parallelism().map_or(1, |n| n.get()))
+}
 
 /// Pre-existing TY2025 state form metadata stubs that do not yet have mapped
 /// lines in `Session::get_form()`. Do NOT expand this list; fix new forms instead.
@@ -85,56 +94,86 @@ fn audit_year(tax_year: u32, allowed_stubs: &[&str]) {
         );
     }
 
-    for state in &jurisdictions {
-        let mut session = Session::new();
-        session
-            .new_return(NewReturnRequest {
-                tax_year,
-                states: vec![state.clone()],
+    let workers = inner_thread_count().min(jurisdictions.len().max(1));
+    let next = AtomicUsize::new(0);
+    let results: Vec<(usize, BTreeSet<String>, Vec<String>)> = std::thread::scope(|scope| {
+        let handles: Vec<_> = (0..workers)
+            .map(|_| {
+                scope.spawn(|| {
+                    let mut local_checked = 0usize;
+                    let mut local_forms = BTreeSet::new();
+                    let mut local_violations = Vec::new();
+                    loop {
+                        let idx = next.fetch_add(1, Ordering::Relaxed);
+                        if idx >= jurisdictions.len() {
+                            break;
+                        }
+                        let state = &jurisdictions[idx];
+                        let mut session = Session::new();
+                        session
+                            .new_return(NewReturnRequest {
+                                tax_year,
+                                states: vec![state.clone()],
+                            })
+                            .unwrap_or_else(|e| {
+                                panic!("new_return({tax_year}, [{state}]) failed: {e}")
+                            });
+
+                        // Expand repeat groups that commonly expose per-instance lines so we audit them too.
+                        if state == "ca" || state == "ny" {
+                            for group in ["us.rental.property", "us.f4797.sale"] {
+                                let _ = session.add_group_instance(
+                                    t4a_session::AddGroupInstanceRequest {
+                                        group: group.into(),
+                                    },
+                                );
+                            }
+                        }
+
+                        for meta in session.list_forms() {
+                            if !local_forms.insert(meta.id.clone()) {
+                                continue;
+                            }
+                            match session.get_form(GetFormRequest {
+                                form: meta.id.clone(),
+                            }) {
+                                Ok(view) => {
+                                    for line in view.lines {
+                                        if line.id.contains(".ws.") {
+                                            continue;
+                                        }
+                                        local_checked += 1;
+                                        if is_unhelpful_form_label(&line.id, &line.label) {
+                                            local_violations.push(format!(
+                                                "TY{tax_year} [{state}] {} -> {} = {:?}",
+                                                meta.id, line.id, line.label
+                                            ));
+                                        }
+                                    }
+                                }
+                                Err(e) => {
+                                    if !allowed_stubs.contains(&meta.id.as_str()) {
+                                        local_violations.push(format!(
+                                            "TY{tax_year} [{state}] {} get_form error: {e}",
+                                            meta.id
+                                        ));
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    (local_checked, local_forms, local_violations)
+                })
             })
-            .unwrap_or_else(|e| panic!("new_return({tax_year}, [{state}]) failed: {e}"));
-
-        // Expand repeat groups that commonly expose per-instance lines so we audit them too.
-        if state == "ca" || state == "ny" {
-            for group in ["us.rental.property", "us.f4797.sale"] {
-                let _ = session.add_group_instance(t4a_session::AddGroupInstanceRequest {
-                    group: group.into(),
-                });
-            }
-        }
-
-        for meta in session.list_forms() {
-            if !audited_forms.insert(meta.id.clone()) {
-                continue;
-            }
-            match session.get_form(GetFormRequest {
-                form: meta.id.clone(),
-            }) {
-                Ok(view) => {
-                    for line in view.lines {
-                        if line.id.contains(".ws.") {
-                            continue;
-                        }
-                        checked_lines += 1;
-                        if is_unhelpful_form_label(&line.id, &line.label) {
-                            violations.push(format!(
-                                "TY{tax_year} [{state}] {} -> {} = {:?}",
-                                meta.id, line.id, line.label
-                            ));
-                        }
-                    }
-                }
-                Err(e) => {
-                    if !allowed_stubs.contains(&meta.id.as_str()) {
-                        violations.push(format!(
-                            "TY{tax_year} [{state}] {} get_form error: {e}",
-                            meta.id
-                        ));
-                    }
-                }
-            }
-        }
+            .collect();
+        handles.into_iter().map(|h| h.join().unwrap()).collect()
+    });
+    for (local_checked, local_forms, local_violations) in results {
+        checked_lines += local_checked;
+        audited_forms.extend(local_forms);
+        violations.extend(local_violations);
     }
+    violations.sort();
 
     assert!(
         checked_lines > 0,

@@ -15,7 +15,7 @@
 	import TopicHub from '../components/TopicHub.svelte';
 	import AdvancedFieldsDrawer from '../components/AdvancedFieldsDrawer.svelte';
 
-	let page = $state<InterviewPage | null>(null);
+	let page = $state.raw<InterviewPage | null>(null);
 	let loading = $state(false);
 	let loadError = $state('');
 	let retry = $state(0);
@@ -145,7 +145,7 @@
 
 	$effect(() => {
 		const currentSec = appState.activeInterviewSection;
-		void appState.deltaCounter;
+		const fetchDelta = appState.deltaCounter;
 		void retry;
 		let cancelled = false;
 		loading = true;
@@ -156,6 +156,7 @@
 				if (cancelled) return;
 				const normalized = normalizeInterviewPage(p, appState.taxYear);
 				page = normalized;
+				appState.recordLoadedInterviewPage(currentSec, normalized, fetchDelta);
 				if (!appState.isMock) {
 					const active = detectActiveTopics(normalized.questions, normalized.groups);
 					let changed = false;

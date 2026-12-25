@@ -15,7 +15,7 @@ enum ReadScope<'a> {
     Split {
         node: &'a str,
         exact_sorted: &'a [String],
-        wildcards: &'a [String],
+        wildcards: &'a [(String, String)],
     },
 }
 
@@ -57,7 +57,7 @@ impl<'a> EvalContext<'a> {
         values: &'a BTreeMap<String, Value>,
         node: &'a str,
         exact_sorted: &'a [String],
-        wildcards: &'a [String],
+        wildcards: &'a [(String, String)],
         mask_self: bool,
     ) -> Self {
         Self {
@@ -90,16 +90,24 @@ impl<'a> EvalContext<'a> {
                 wildcards,
             }) => {
                 if !id_or_pattern.contains('*') {
-                    if exact_sorted
-                        .binary_search_by(|d| d.as_str().cmp(id_or_pattern))
-                        .is_ok()
-                        || wildcards.iter().any(|p| matches_pattern(p, id_or_pattern))
+                    let found_exact = if exact_sorted.len() <= 8 {
+                        exact_sorted.iter().any(|d| d == id_or_pattern)
+                    } else {
+                        exact_sorted
+                            .binary_search_by(|d| d.as_str().cmp(id_or_pattern))
+                            .is_ok()
+                    };
+                    if found_exact
+                        || wildcards.iter().any(|(p, prefix)| {
+                            (prefix.is_empty() || id_or_pattern.starts_with(prefix.as_str()))
+                                && matches_pattern(p, id_or_pattern)
+                        })
                     {
                         return;
                     }
                 } else if wildcards
                     .iter()
-                    .any(|p| p == id_or_pattern || matches_pattern(p, id_or_pattern))
+                    .any(|(p, _)| p == id_or_pattern || matches_pattern(p, id_or_pattern))
                 {
                     return;
                 }

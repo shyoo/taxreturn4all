@@ -15,11 +15,14 @@ pub(crate) struct TestBinary {
     pub executable: PathBuf,
 }
 
+const DEFAULT_LANDING_WARN_SECS: u64 = 120;
+
 #[derive(Default)]
 struct SuiteTotals {
     passed: usize,
     failed: usize,
     ignored: usize,
+    timings: Vec<(u128, String)>,
     failed_outputs: Vec<(String, String, Option<i32>)>,
 }
 
@@ -65,15 +68,18 @@ pub(crate) fn binary_priority_rank(crate_name: &str, target_name: &str) -> u8 {
         (_, "all_states_conformance") => 0,
         ("t4a-cli", "integration") => 1,
         ("t4a-session", "integration") => 2,
-        (_, "official") => 3,
-        ("t4a-extract", "integration") => 4,
-        (_, "t4a_states_2026") => 5,
-        (_, "t4a_states_2025") => 6,
-        (_, "states_2026_scenarios") => 7,
-        (_, "formal_drift_conformance") => 8,
-        (_, "capital") => 9,
-        ("t4a-fed-2026", "integration") => 10,
-        _ => 11,
+        (_, "t4a_states_2025") => 3,
+        ("t4a-fed-2025", "itemized") => 4,
+        ("t4a-pdf", "official") => 5,
+        ("t4a-fed-2025", "capital") => 6,
+        ("t4a-fed-2025", "federal") => 7,
+        (_, "t4a_states_2026") => 8,
+        ("t4a-fed-2026", "integration") => 9,
+        ("t4a-fed-2025", "fbar") => 10,
+        (_, "states_2026_scenarios") => 11,
+        ("t4a-extract", "integration") => 12,
+        (_, "formal_drift_conformance") => 13,
+        _ => 14,
     }
 }
 
@@ -175,15 +181,30 @@ fn compile_and_collect_test_binaries(root: &Path) -> Result<Vec<TestBinary>, Str
 fn execute_binaries_parallel(
     binaries: &[TestBinary],
     jobs: Option<usize>,
+    parallel_with_e2e: bool,
 ) -> Result<SuiteTotals, String> {
     if binaries.is_empty() {
         return Err("no workspace test binaries found".to_string());
     }
     let cpus = std::thread::available_parallelism().map_or(2, |n| n.get());
-    let concurrency = jobs
-        .unwrap_or_else(|| (cpus / 4).clamp(2, 4))
-        .min(binaries.len());
-    let per_bin_threads = (cpus / 2).clamp(4, 10);
+    let (concurrency, per_bin_threads, default_inner_threads, heavy_inner_threads) =
+        if parallel_with_e2e {
+            (
+                jobs.unwrap_or_else(|| (cpus / 5).clamp(2, 4))
+                    .min(binaries.len()),
+                (cpus / 4).clamp(3, 5),
+                (cpus / 5).clamp(2, 4),
+                (cpus / 3).clamp(4, 6),
+            )
+        } else {
+            (
+                jobs.unwrap_or_else(|| (cpus / 4).clamp(2, 4))
+                    .min(binaries.len()),
+                (cpus / 3).clamp(4, 6),
+                (cpus / 4).clamp(3, 5),
+                (cpus / 2).clamp(4, 8),
+            )
+        };
 
     let next_idx = AtomicUsize::new(0);
     let any_failed = AtomicBool::new(false);
@@ -195,6 +216,7 @@ fn execute_binaries_parallel(
                 let mut local_passed = 0usize;
                 let mut local_failed = 0usize;
                 let mut local_ignored = 0usize;
+                let mut local_timings = Vec::new();
                 let mut local_failures = Vec::new();
                 loop {
                     let idx = next_idx.fetch_add(1, Ordering::Relaxed);
@@ -202,11 +224,24 @@ fn execute_binaries_parallel(
                         break;
                     }
                     let bin = &binaries[idx];
+                    let label = format!("{} ({})", bin.crate_name, bin.target_name);
+                    let inner_threads = if matches!(
+                        bin.target_name.as_str(),
+                        "all_states_conformance" | "official"
+                    ) {
+                        heavy_inner_threads
+                    } else {
+                        default_inner_threads
+                    };
+                    let bin_started = Instant::now();
                     let res = Command::new(&bin.executable)
                         .arg(format!("--test-threads={per_bin_threads}"))
                         .current_dir(&bin.manifest_dir)
                         .env("CARGO_MANIFEST_DIR", &bin.manifest_dir)
+                        .env("T4A_INNER_THREADS", inner_threads.to_string())
                         .output();
+                    let bin_ms = bin_started.elapsed().as_millis();
+                    local_timings.push((bin_ms, label.clone()));
                     match res {
                         Ok(out) => {
                             let mut combined = String::from_utf8_lossy(&out.stdout).into_owned();
@@ -222,18 +257,14 @@ fn execute_binaries_parallel(
                             local_ignored += ig;
                             if !out.status.success() || f > 0 {
                                 any_failed.store(true, Ordering::Relaxed);
-                                local_failures.push((
-                                    format!("{} ({})", bin.crate_name, bin.target_name),
-                                    combined,
-                                    out.status.code(),
-                                ));
+                                local_failures.push((label, combined, out.status.code()));
                             }
                         }
                         Err(err) => {
                             any_failed.store(true, Ordering::Relaxed);
                             local_failed += 1;
                             local_failures.push((
-                                format!("{} ({})", bin.crate_name, bin.target_name),
+                                label,
                                 format!("failed to spawn {}: {err}", bin.executable.display()),
                                 None,
                             ));
@@ -244,12 +275,16 @@ fn execute_binaries_parallel(
                 guard.passed += local_passed;
                 guard.failed += local_failed;
                 guard.ignored += local_ignored;
+                guard.timings.extend(local_timings);
                 guard.failed_outputs.extend(local_failures);
             });
         }
     });
 
-    let summary = totals.into_inner().expect("suite totals lock poisoned");
+    let mut summary = totals.into_inner().expect("suite totals lock poisoned");
+    summary
+        .timings
+        .sort_by(|a, b| b.0.cmp(&a.0).then_with(|| a.1.cmp(&b.1)));
     if any_failed.load(Ordering::Relaxed) || !summary.failed_outputs.is_empty() {
         for (name, output, code) in &summary.failed_outputs {
             eprintln!("FAIL {name} (exit {:?}):\n{output}", code);
@@ -277,7 +312,7 @@ pub(crate) fn run_test_fast(args: &[String]) -> ExitCode {
     };
     let compile_ms = started.elapsed().as_millis();
     let exec_started = Instant::now();
-    let totals = match execute_binaries_parallel(&binaries, jobs) {
+    let totals = match execute_binaries_parallel(&binaries, jobs, false) {
         Ok(t) => t,
         Err(err) => {
             eprintln!("test-fast: {err}");
@@ -333,6 +368,7 @@ fn run_playwright_e2e(root: &Path) -> Result<u128, String> {
     let status = Command::new("node")
         .arg(&pw_cli)
         .arg("test")
+        .env("T4A_E2E_FAST_REPORTER", "1")
         .current_dir(&app_dir)
         .status()
         .map_err(|e| format!("failed to spawn node playwright test: {e}"))?;
@@ -341,6 +377,51 @@ fn run_playwright_e2e(root: &Path) -> Result<u128, String> {
         return Err(format!("Playwright E2E failed (exit {:?})", status.code()));
     }
     Ok(elapsed_ms)
+}
+
+pub(crate) fn resolve_warn_threshold_ms(env_val: Option<&str>) -> u128 {
+    let secs = env_val
+        .and_then(|v| v.trim().parse::<u64>().ok())
+        .filter(|&n| n > 0)
+        .unwrap_or(DEFAULT_LANDING_WARN_SECS);
+    u128::from(secs) * 1000
+}
+
+pub(crate) fn format_landing_budget_warning(
+    total_ms: u128,
+    threshold_ms: u128,
+    stage1_ms: u128,
+    stage2_ms: u128,
+    stage3_ms: u128,
+    slowest_binaries: &[(u128, String)],
+) -> Option<String> {
+    if total_ms <= threshold_ms {
+        return None;
+    }
+    let mut lines = vec![
+        format!(
+            "WARNING: verify-landing exceeded the 2-minute performance budget ({} > {}).",
+            format_secs(total_ms),
+            format_secs(threshold_ms),
+        ),
+        "Action required: optimize test / build performance so landing stays under 2 minutes."
+            .to_string(),
+        format!(
+            "Breakdown: Stage 1 (lint/build)={} | Stage 2 (rust tests)={} | Stage 3 (playwright e2e)={}",
+            format_secs(stage1_ms),
+            format_secs(stage2_ms),
+            format_secs(stage3_ms),
+        ),
+    ];
+    if !slowest_binaries.is_empty() {
+        let top: Vec<String> = slowest_binaries
+            .iter()
+            .take(5)
+            .map(|(ms, name)| format!("{name}={}", format_secs(*ms)))
+            .collect();
+        lines.push(format!("Slowest Rust test binaries: {}", top.join(", ")));
+    }
+    Some(lines.join("\n"))
 }
 
 pub(crate) fn run_verify_landing(args: &[String]) -> ExitCode {
@@ -393,23 +474,32 @@ pub(crate) fn run_verify_landing(args: &[String]) -> ExitCode {
                 let t_bins = Instant::now();
                 let bins = compile_and_collect_test_binaries(&root)?;
                 let compile_tests_ms = t_bins.elapsed().as_millis();
-                let build_e2e_ms = run_cmd_captured(
-                    "cargo",
-                    &[
-                        "build",
-                        "--profile",
-                        "test",
-                        "-p",
-                        "t4a-session",
-                        "--example",
-                        "ui_driver",
-                        "-p",
-                        "t4a-cli",
-                        "--bin",
-                        "t4a",
-                    ],
-                    &root,
-                )?;
+                // `cargo test --workspace --no-run` already builds `t4a` (`CARGO_BIN_EXE_t4a`).
+                // Pass `--workspace` here too so Cargo reuses unified workspace feature rlibs
+                // instead of recompiling all crates for a single package.
+                let t4a_exe =
+                    root.join("target/debug")
+                        .join(if cfg!(windows) { "t4a.exe" } else { "t4a" });
+                let build_e2e_ms = if t4a_exe.is_file() {
+                    run_cmd_captured(
+                        "cargo",
+                        &["build", "--profile", "test", "--workspace", "--examples"],
+                        &root,
+                    )?
+                } else {
+                    run_cmd_captured(
+                        "cargo",
+                        &[
+                            "build",
+                            "--profile",
+                            "test",
+                            "--workspace",
+                            "--examples",
+                            "--bins",
+                        ],
+                        &root,
+                    )?
+                };
                 Ok((bins, clippy_ms, compile_tests_ms, build_e2e_ms))
             });
         (
@@ -453,32 +543,54 @@ pub(crate) fn run_verify_landing(args: &[String]) -> ExitCode {
         return ExitCode::FAILURE;
     }
 
-    // Stage 2: Parallel execution of all workspace test binaries
-    let stage2_started = Instant::now();
-    let totals = match execute_binaries_parallel(&binaries, jobs) {
-        Ok(t) => t,
+    // Stages 2+3: Run parallel workspace test binaries and Playwright E2E concurrently
+    // (`ui_driver`, `t4a`, and `app/build` are already built in Stage 1).
+    let parallel_started = Instant::now();
+    let (rust_res, e2e_res) = std::thread::scope(|scope| {
+        let rust_handle = scope.spawn(|| {
+            let t = Instant::now();
+            let res = execute_binaries_parallel(&binaries, jobs, true);
+            (res, t.elapsed().as_millis())
+        });
+        let e2e_handle = scope.spawn(|| run_playwright_e2e(&root));
+        (
+            rust_handle.join().expect("rust test thread panicked"),
+            e2e_handle.join().expect("playwright e2e thread panicked"),
+        )
+    });
+    let parallel_ms = parallel_started.elapsed().as_millis();
+
+    let mut stage23_failed = false;
+    let (totals_opt, rust_ms) = rust_res;
+    let totals = match totals_opt {
+        Ok(t) => {
+            if t.failed > 0 || !t.failed_outputs.is_empty() {
+                stage23_failed = true;
+            }
+            Some(t)
+        }
         Err(err) => {
             eprintln!("verify-landing: {err}");
-            return ExitCode::FAILURE;
+            stage23_failed = true;
+            None
         }
     };
-    let stage2_ms = stage2_started.elapsed().as_millis();
-    if totals.failed > 0 || !totals.failed_outputs.is_empty() {
-        return ExitCode::FAILURE;
-    }
-
-    // Stage 3: Playwright E2E suite (ui_driver and t4a already built in Stage 1)
-    let e2e_ms = match run_playwright_e2e(&root) {
+    let e2e_ms = match e2e_res {
         Ok(ms) => ms,
         Err(err) => {
             eprintln!("verify-landing: {err}");
-            return ExitCode::FAILURE;
+            stage23_failed = true;
+            0
         }
     };
+    if stage23_failed {
+        return ExitCode::FAILURE;
+    }
+    let totals = totals.expect("totals present when stage23 succeeded");
 
     let total_ms = total_started.elapsed().as_millis();
     println!(
-        "verify-landing: Stage 1={} (fmt={}, pii={}, web={}, clippy={}, compile_tests={}, build_e2e={}) | Stage 2 rust={} ({} passed, {} ignored, {} binaries) | Stage 3 e2e={} | TOTAL={}",
+        "verify-landing: Stage 1={} (fmt={}, pii={}, web={}, clippy={}, compile_tests={}, build_e2e={}) | Stage 2+3 parallel={} (rust={}: {} passed, {} ignored, {} binaries; e2e={}) | TOTAL={}",
         format_secs(stage1_ms),
         format_secs(fmt_ms),
         format_secs(pii_ms),
@@ -486,20 +598,34 @@ pub(crate) fn run_verify_landing(args: &[String]) -> ExitCode {
         format_secs(clippy_ms),
         format_secs(compile_tests_ms),
         format_secs(build_e2e_ms),
-        format_secs(stage2_ms),
+        format_secs(parallel_ms),
+        format_secs(rust_ms),
         totals.passed,
         totals.ignored,
         binaries.len(),
         format_secs(e2e_ms),
         format_secs(total_ms),
     );
+    let warn_env = std::env::var("T4A_VERIFY_LANDING_WARN_SECS").ok();
+    let threshold_ms = resolve_warn_threshold_ms(warn_env.as_deref());
+    if let Some(warning) = format_landing_budget_warning(
+        total_ms,
+        threshold_ms,
+        stage1_ms,
+        rust_ms,
+        e2e_ms,
+        &totals.timings,
+    ) {
+        eprintln!("{warning}");
+    }
     ExitCode::SUCCESS
 }
 
 #[cfg(test)]
 mod tests {
     use super::{
-        TestBinary, binary_priority_rank, format_secs, parse_test_result_counts,
+        DEFAULT_LANDING_WARN_SECS, TestBinary, binary_priority_rank, format_landing_budget_warning,
+        format_secs, parse_test_result_counts, resolve_warn_threshold_ms,
         sort_binaries_heaviest_first,
     };
     use std::path::PathBuf;
@@ -547,9 +673,51 @@ mod tests {
             ]
         );
         assert!(
+            binary_priority_rank("t4a-states-2025", "t4a_states_2025")
+                < binary_priority_rank("t4a-pdf", "official")
+        );
+        assert!(
             binary_priority_rank("t4a-pdf", "official")
                 < binary_priority_rank("t4a-fed-2025", "capital")
         );
+    }
+
+    #[test]
+    fn landing_budget_warning_triggers_only_above_threshold() {
+        assert_eq!(
+            resolve_warn_threshold_ms(None),
+            u128::from(DEFAULT_LANDING_WARN_SECS) * 1000
+        );
+        assert_eq!(resolve_warn_threshold_ms(Some("")), 120_000);
+        assert_eq!(resolve_warn_threshold_ms(Some("0")), 120_000);
+        assert_eq!(resolve_warn_threshold_ms(Some("bad")), 120_000);
+        assert_eq!(resolve_warn_threshold_ms(Some("95")), 95_000);
+
+        let slowest = vec![
+            (18_420, "t4a-testkit (all_states_conformance)".to_string()),
+            (11_150, "t4a-cli (integration)".to_string()),
+            (8_030, "t4a-session (integration)".to_string()),
+        ];
+        assert!(
+            format_landing_budget_warning(119_999, 120_000, 10_000, 50_000, 59_999, &slowest)
+                .is_none()
+        );
+        assert!(
+            format_landing_budget_warning(120_000, 120_000, 10_000, 50_000, 60_000, &slowest)
+                .is_none()
+        );
+        let warning =
+            format_landing_budget_warning(120_001, 120_000, 10_000, 50_000, 60_001, &slowest)
+                .expect("expected warning above threshold");
+        assert!(
+            warning.contains("WARNING: verify-landing exceeded the 2-minute performance budget")
+        );
+        assert!(warning.contains("Action required: optimize test / build performance"));
+        assert!(warning.contains("Stage 1 (lint/build)=10.00s"));
+        assert!(warning.contains("Stage 2 (rust tests)=50.00s"));
+        assert!(warning.contains("Stage 3 (playwright e2e)=60.00s"));
+        assert!(warning.contains("t4a-testkit (all_states_conformance)=18.42s"));
+        assert!(warning.contains("t4a-cli (integration)=11.15s"));
     }
 
     #[test]

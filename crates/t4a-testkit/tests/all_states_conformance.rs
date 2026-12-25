@@ -5,13 +5,26 @@ use std::collections::VecDeque;
 use std::sync::{Arc, Condvar, Mutex, OnceLock};
 
 use t4a_testkit::conformance::{
-    assert_encrypted_save_reopen_parity_for_year, assert_export_refuses_unsupported_for_year,
-    assert_income_monotonicity_for_year, assert_incremental_equals_recompute_all_for_year,
-    assert_rule_and_citation_integrity_for_year, assert_summary_and_metadata_contract_for_year,
-    assert_tier2_pynr_and_ostc_invariants_for_year,
+    assert_encrypted_save_reopen_parity_for_year_with_mode,
+    assert_export_refuses_unsupported_for_year, assert_income_monotonicity_for_year,
+    assert_incremental_equals_recompute_all_for_year, assert_rule_and_citation_integrity_for_year,
+    assert_summary_and_metadata_contract_for_year, assert_tier2_pynr_and_ostc_invariants_for_year,
     assert_withholding_linearity_and_isolation_for_year, assert_zero_income_baseline_for_year,
     available_2025_states, available_2026_states,
 };
+
+fn encrypted_save_reopen_check(tax_year: u32, state_code: &str) {
+    let use_passphrase = matches!(state_code, "ca" | "ny");
+    assert_encrypted_save_reopen_parity_for_year_with_mode(tax_year, state_code, use_passphrase);
+}
+
+fn inner_thread_count() -> usize {
+    std::env::var("T4A_INNER_THREADS")
+        .ok()
+        .and_then(|v| v.parse::<usize>().ok())
+        .filter(|&n| n > 0)
+        .unwrap_or_else(|| std::thread::available_parallelism().map_or(1, |n| n.get()))
+}
 
 type Job = Box<dyn FnOnce() + Send>;
 
@@ -24,7 +37,7 @@ impl WorkerPool {
     fn global() -> &'static Self {
         static POOL: OnceLock<&'static WorkerPool> = OnceLock::new();
         POOL.get_or_init(|| {
-            let workers = std::thread::available_parallelism().map_or(1, |n| n.get());
+            let workers = inner_thread_count();
             let pool: &'static WorkerPool = Box::leak(Box::new(WorkerPool {
                 queue: Mutex::new(VecDeque::new()),
                 available: Condvar::new(),
@@ -186,7 +199,7 @@ fn all_states_encrypted_save_reopen_parity() {
     run_for_states_parallel(
         2025,
         "encrypted_save_reopen_parity",
-        assert_encrypted_save_reopen_parity_for_year,
+        encrypted_save_reopen_check,
     );
 }
 
@@ -258,7 +271,7 @@ fn ty2026_encrypted_save_reopen_parity() {
     run_for_states_parallel(
         2026,
         "encrypted_save_reopen_parity",
-        assert_encrypted_save_reopen_parity_for_year,
+        encrypted_save_reopen_check,
     );
 }
 

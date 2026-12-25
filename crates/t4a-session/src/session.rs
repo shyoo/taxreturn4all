@@ -227,7 +227,7 @@ impl Session {
                 "{id} is a computed line, not an input fact"
             )));
         }
-        self.save_file.populate_graph(&mut self.graph);
+        self.save_file.populate_graph_incremental(&mut self.graph);
         self.last_diagnostics = self.diagnostics();
 
         Ok(self.handle.clone())
@@ -336,11 +336,7 @@ impl Session {
         {
             Value::Enum(s.clone())
         } else if let Some(serde_json::Value::String(ref s)) = req.value
-            && self.interview_registry.questions().iter().any(|q| {
-                q.kind == t4a_model::QuestionKind::Text
-                    && (q.fact == req.id
-                        || (q.fact.contains('*') && t4a_graph::matches_pattern(&q.fact, &req.id)))
-            })
+            && self.interview_registry.is_text_question(&req.id)
         {
             Value::Text(s.clone())
         } else {
@@ -410,7 +406,11 @@ impl Session {
             }
             self.save_file.facts.insert(id, val);
         }
-        changed_ids.extend(self.graph.recompute_all());
+        if self.graph.is_evaluated() {
+            changed_ids = self.graph.propagate_inputs(&changed_ids);
+        } else {
+            changed_ids.extend(self.graph.recompute_all());
+        }
         changed_ids.sort();
         changed_ids.dedup();
         Ok(self.build_delta(changed_ids))
@@ -1047,7 +1047,7 @@ impl Session {
             .collect();
 
         self.init_graph_and_rules()?;
-        self.save_file.populate_graph(&mut self.graph);
+        self.save_file.populate_graph_incremental(&mut self.graph);
         self.last_diagnostics = self.diagnostics();
 
         Ok(())

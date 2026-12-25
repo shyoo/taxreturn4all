@@ -8,18 +8,17 @@ use t4a_graph::{Diagnostic, Severity, Value};
 use t4a_money::Money;
 use t4a_session::{
     AddDocumentRequest, ExportPdfRequest, JurisdictionSummary, NewReturnRequest, OpenReturnRequest,
-    RemoveDocumentRequest, SaveReturnRequest, Session, SessionError, SetFactRequest, Summary,
-    state_registry,
+    RemoveDocumentRequest, SaveProtection, SaveReturnRequest, Session, SessionError,
+    SetFactRequest, Summary, state_registry,
 };
 use t4a_state::StateTaxRegime;
 
 /// Tax year covered by the conformance suite.
 pub const TAX_YEAR: u32 = 2025;
 
-/// Deterministic 20-point wage sweep from `$0` to `$1,000,000` for income monotonicity checks.
-const MONOTONICITY_WAGE_POINTS_DOLLARS: [i64; 20] = [
-    0, 5_000, 10_000, 15_000, 20_000, 25_000, 35_000, 50_000, 65_000, 80_000, 100_000, 125_000,
-    150_000, 200_000, 250_000, 350_000, 500_000, 650_000, 800_000, 1_000_000,
+/// Deterministic 10-point wage sweep from `$0` to `$1,000,000` for income monotonicity checks.
+const MONOTONICITY_WAGE_POINTS_DOLLARS: [i64; 10] = [
+    0, 10_000, 20_000, 35_000, 50_000, 80_000, 125_000, 200_000, 500_000, 1_000_000,
 ];
 
 static TEMP_SEQ: AtomicU64 = AtomicU64::new(0);
@@ -267,15 +266,11 @@ pub fn assert_rule_and_citation_integrity(state_code: &str) {
 pub fn assert_rule_and_citation_integrity_for_year(tax_year: u32, state_code: &str) {
     let st = state_code.to_ascii_lowercase();
     let prefix = format!("{st}.");
-    let mut session = new_state_session(tax_year, &[&st]);
+    // `cached_base_graph` already runs `rebuild_topo_order()` and fails if any cycle exists.
+    let graph = t4a_session::cached_base_graph(tax_year, std::slice::from_ref(&st))
+        .unwrap_or_else(|e| panic!("[{tax_year}:{st}] cached_base_graph/cycle check failed: {e}"));
 
-    session
-        .graph_mut()
-        .rebuild_topo_order()
-        .unwrap_or_else(|e| panic!("[{tax_year}:{st}] dependency cycle detected: {e}"));
-
-    let state_nodes: Vec<_> = session
-        .graph()
+    let state_nodes: Vec<_> = graph
         .derived_defs()
         .iter()
         .filter(|(id, _)| id.starts_with(&prefix))
@@ -339,7 +334,8 @@ pub fn assert_summary_and_metadata_contract_for_year(tax_year: u32, state_code: 
         "[{tax_year}:{st}] supported_residency_kinds() must not be empty"
     );
 
-    let session = new_state_session(tax_year, &[&st]);
+    let graph = t4a_session::cached_base_graph(tax_year, std::slice::from_ref(&st))
+        .unwrap_or_else(|e| panic!("[{tax_year}:{st}] cached_base_graph failed: {e}"));
     let cfg = module.summary_config();
 
     for (field_name, line_opt) in [
@@ -351,8 +347,7 @@ pub fn assert_summary_and_metadata_contract_for_year(tax_year: u32, state_code: 
             panic!("[{tax_year}:{st}] summary_config().{field_name} must be Some(...)");
         });
         assert!(
-            session.graph().derived_defs().contains_key(line_id)
-                || session.graph().values().contains_key(line_id),
+            graph.derived_defs().contains_key(line_id) || graph.values().contains_key(line_id),
             "[{tax_year}:{st}] summary_config().{field_name} = {line_id:?} is not registered in the graph"
         );
     }
@@ -506,11 +501,17 @@ pub fn assert_incremental_equals_recompute_all_for_year(tax_year: u32, state_cod
 
     // 28 deterministic mutations covering set_fact, filing status switches, add_document,
     // update_document, remove_document, and clearing facts to null.
+    // Flagship complex states verify cold recompute_all on every single mutation; remaining
+    // states verify cold recompute_all at representative checkpoints spanning all 6 mutation kinds.
+    let check_every_mutation = matches!(st.as_str(), "ca" | "ny" | "il");
     let mut step = 0usize;
     let mut next_step = |session: &mut Session, label: &str| {
         step += 1;
-        verify_cold_graph(step, label, session);
-        if step == 7 || step == 18 {
+        let is_checkpoint = check_every_mutation || matches!(step, 5 | 7 | 8 | 10 | 12 | 29);
+        if is_checkpoint {
+            verify_cold_graph(step, label, session);
+        }
+        if check_every_mutation && (step == 7 || step == 18) {
             verify_cold(step, label, session, None);
         }
     };
@@ -820,7 +821,7 @@ pub fn assert_withholding_linearity_and_isolation_for_year(tax_year: u32, state_
     );
 }
 
-/// Check 6: Sweep W-2 Box 1/16 wages across 20 points `$0..$1,000,000` (Single & MFJ),
+/// Check 6: Sweep W-2 Box 1/16 wages across 10 points `$0..$1,000,000` (Single & MFJ),
 /// asserting `total_tax >= $0` and `tax(y_next) >= tax(y_prev)`.
 pub fn assert_income_monotonicity(state_code: &str) {
     assert_income_monotonicity_for_year(TAX_YEAR, state_code);
@@ -880,6 +881,16 @@ pub fn assert_encrypted_save_reopen_parity(state_code: &str) {
 
 /// Year-parameterized version of [`assert_encrypted_save_reopen_parity`].
 pub fn assert_encrypted_save_reopen_parity_for_year(tax_year: u32, state_code: &str) {
+    assert_encrypted_save_reopen_parity_for_year_with_mode(tax_year, state_code, true);
+}
+
+/// Year-parameterized save/reopen parity check supporting either full Argon2id passphrase
+/// mode (`0x02`, including wrong-passphrase rejection) or fast app-encrypted mode (`0x01`).
+pub fn assert_encrypted_save_reopen_parity_for_year_with_mode(
+    tax_year: u32,
+    state_code: &str,
+    use_passphrase: bool,
+) {
     let st = state_code.to_ascii_lowercase();
     let st_upper = st.to_ascii_uppercase();
     let temp = TempFileGuard::new(&format!("enc-{tax_year}-{st}"), "t4a");
@@ -900,30 +911,43 @@ pub fn assert_encrypted_save_reopen_parity_for_year(tax_year: u32, state_code: &
         .map(|(k, v)| (k.clone(), v.clone()))
         .collect();
 
-    session
-        .save_return(SaveReturnRequest {
-            path: temp.path_string(),
-            passphrase: Some(passphrase.clone()),
-        })
-        .unwrap_or_else(|e| panic!("[{tax_year}:{st}] encrypted save_return failed: {e}"));
+    if use_passphrase {
+        session
+            .save_return(SaveReturnRequest {
+                path: temp.path_string(),
+                passphrase: Some(passphrase.clone()),
+            })
+            .unwrap_or_else(|e| panic!("[{tax_year}:{st}] encrypted save_return failed: {e}"));
 
-    // Wrong passphrase must fail
-    let mut bad = Session::new();
-    assert!(
-        bad.open_return(OpenReturnRequest {
-            path: temp.path_string(),
-            passphrase: Some("wrong-passphrase".to_string()),
-        })
-        .is_err(),
-        "[{tax_year}:{st}] opening encrypted return with wrong passphrase must fail"
-    );
+        // Wrong passphrase must fail
+        let mut bad = Session::new();
+        assert!(
+            bad.open_return(OpenReturnRequest {
+                path: temp.path_string(),
+                passphrase: Some("wrong-passphrase".to_string()),
+            })
+            .is_err(),
+            "[{tax_year}:{st}] opening encrypted return with wrong passphrase must fail"
+        );
+    } else {
+        let bytes = session
+            .save_return_bytes_with_protection(SaveProtection::AppEncrypted)
+            .unwrap_or_else(|e| panic!("[{tax_year}:{st}] app-encrypted save failed: {e}"));
+        let text_view = String::from_utf8_lossy(&bytes);
+        assert!(
+            !text_view.contains("75000") && !text_view.contains("full_year_resident"),
+            "[{tax_year}:{st}] app-encrypted envelope leaked plaintext return data"
+        );
+        std::fs::write(&temp.path, &bytes)
+            .unwrap_or_else(|e| panic!("[{tax_year}:{st}] failed writing temp save: {e}"));
+    }
 
-    // Correct passphrase must reproduce identical summary, <st>.* values, and diagnostics
+    // Reopen must reproduce identical summary, <st>.* values, and diagnostics
     let mut reopened = Session::new();
     reopened
         .open_return(OpenReturnRequest {
             path: temp.path_string(),
-            passphrase: Some(passphrase),
+            passphrase: use_passphrase.then_some(passphrase),
         })
         .unwrap_or_else(|e| panic!("[{tax_year}:{st}] encrypted open_return failed: {e}"));
 

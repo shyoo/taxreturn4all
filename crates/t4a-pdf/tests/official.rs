@@ -1,8 +1,8 @@
 use std::{
-    collections::BTreeMap,
+    collections::{BTreeMap, BTreeSet, HashMap},
     path::{Path, PathBuf},
     sync::{
-        OnceLock,
+        Arc, OnceLock, RwLock,
         atomic::{AtomicUsize, Ordering},
     },
 };
@@ -12,13 +12,19 @@ use sha2::{Digest, Sha256};
 use t4a_money::Money;
 use t4a_pdf::{Cover, FieldKind, FieldMap, Value, assemble, fill, inspect, read_values};
 
+fn inner_thread_count() -> usize {
+    std::env::var("T4A_INNER_THREADS")
+        .ok()
+        .and_then(|v| v.parse::<usize>().ok())
+        .filter(|&n| n > 0)
+        .unwrap_or_else(|| std::thread::available_parallelism().map_or(1, |n| n.get()))
+}
+
 fn run_parallel<T: Sync>(items: &[T], work: impl Fn(&T) + Sync) {
     if items.is_empty() {
         return;
     }
-    let workers = std::thread::available_parallelism()
-        .map_or(1, |n| n.get())
-        .min(items.len());
+    let workers = inner_thread_count().min(items.len());
     let next = AtomicUsize::new(0);
     std::thread::scope(|scope| {
         let handles: Vec<_> = (0..workers)
@@ -82,7 +88,20 @@ fn resolve_pdf(map: &FieldMap) -> PathBuf {
 fn require_research_cache() -> bool {
     std::env::var("T4A_REQUIRE_RESEARCH_CACHE").is_ok_and(|v| v == "1")
 }
-fn try_load(map: &FieldMap) -> Option<Document> {
+fn load_shared(path: &Path) -> Arc<Document> {
+    static SHARED_CACHE: OnceLock<RwLock<HashMap<PathBuf, Arc<Document>>>> = OnceLock::new();
+    let cache = SHARED_CACHE.get_or_init(|| RwLock::new(HashMap::new()));
+    if let Some(doc) = cache.read().unwrap().get(path) {
+        return Arc::clone(doc);
+    }
+    let doc = Arc::new(t4a_pdf::load(path).unwrap());
+    let mut guard = cache.write().unwrap();
+    let entry = guard
+        .entry(path.to_path_buf())
+        .or_insert_with(|| Arc::clone(&doc));
+    Arc::clone(entry)
+}
+fn try_load_shared(map: &FieldMap) -> Option<Arc<Document>> {
     let path = resolve_pdf(map);
     if map.pdf.starts_with("research/cache/") && !path.exists() && !require_research_cache() {
         eprintln!(
@@ -91,10 +110,13 @@ fn try_load(map: &FieldMap) -> Option<Document> {
         );
         return None;
     }
-    Some(t4a_pdf::load(path).unwrap())
+    Some(load_shared(&path))
+}
+fn try_load(map: &FieldMap) -> Option<Document> {
+    try_load_shared(map).map(|doc| (*doc).clone())
 }
 fn load(map: &FieldMap) -> Document {
-    t4a_pdf::load(resolve_pdf(map)).unwrap()
+    (*load_shared(&resolve_pdf(map))).clone()
 }
 
 #[test]
@@ -120,7 +142,7 @@ fn all_official_blanks_match_registered_sources_and_edition() {
             source["sha256"].as_str().unwrap(),
             "{form}"
         );
-        let doc = t4a_pdf::load(&path).unwrap();
+        let doc = load_shared(&path);
         assert!(
             doc.extract_text(&[1]).unwrap().contains("2025"),
             "{form} edition"
@@ -212,7 +234,7 @@ fn all_official_blanks_match_registered_sources_and_edition() {
                 "{}",
                 map.form
             );
-            let doc = t4a_pdf::load(&path).unwrap();
+            let doc = load_shared(&path);
             assert!(
                 source["title"].as_str().unwrap().contains("2025")
                     || source["revision"]
@@ -258,7 +280,7 @@ fn all_official_blanks_match_registered_sources_and_edition() {
                 "{}",
                 map.form
             );
-            let doc = t4a_pdf::load(&path).unwrap();
+            let doc = load_shared(&path);
             assert!(
                 doc.extract_text(&[1]).unwrap().contains("2025"),
                 "{} edition",
@@ -355,7 +377,7 @@ fn every_mapping_exists_with_exact_geometry_and_valid_ids() {
         );
     }
     run_parallel(maps, |map| {
-        let Some(doc) = try_load(map) else {
+        let Some(doc) = try_load_shared(map) else {
             return;
         };
         map.validate(&doc)
@@ -423,7 +445,8 @@ fn all_mapped_values_survive_save_reload_and_flatten_into_text() {
                 map.form
             );
         }
-        for page in flat.get_pages().keys() {
+        let mapped_pages: BTreeSet<u32> = map.fields.iter().map(|m| m.page).collect();
+        for page in &mapped_pages {
             let extracted_text = match flat.extract_text(&[*page]) {
                 Ok(text) => Some(text),
                 // Official DOR blanks like AR1000F, KS K-40, and AZ Form 140 carry background Type0

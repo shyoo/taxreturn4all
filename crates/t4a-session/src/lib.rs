@@ -200,17 +200,48 @@ pub(crate) fn cached_session_interview(
     {
         return Ok(Arc::clone(hit));
     }
-    let (graph, base_interview) = cached_base_graph_and_interview_arc(tax_year, states)?;
-    let mut expanded = (*base_interview).clone();
-    expand_household_questions(&mut expanded);
-    schc_interview::enrich_schedule_c_questions(&mut expanded, tax_year);
-    interview_enrichment::enrich_other_form_questions(&mut expanded);
-    // Remove derived Schedule E / Form 8582 / FTB 3885A output lines that cannot be edited
-    // via set_fact so they do not appear as broken money inputs inside Rental Property cards.
-    expanded.retain_questions(|q| {
-        !(graph.derived_defs().contains_key(&q.fact) && is_rental_computed_output_fact(&q.fact))
-    });
-    let arc_interview = Arc::new(expanded);
+    let arc_interview = if key.1.is_empty() {
+        let (graph, base_interview) = cached_base_graph_and_interview_arc(tax_year, &[])?;
+        let mut expanded = (*base_interview).clone();
+        expand_household_questions(&mut expanded);
+        schc_interview::enrich_schedule_c_questions(&mut expanded, tax_year);
+        interview_enrichment::enrich_federal_form_questions(&mut expanded);
+        // Remove derived Schedule E / Form 8582 output lines that cannot be edited
+        // via set_fact so they do not appear as broken money inputs inside Rental Property cards.
+        expanded.retain_questions(|q| {
+            !(graph.derived_defs().contains_key(&q.fact) && is_rental_computed_output_fact(&q.fact))
+        });
+        Arc::new(expanded)
+    } else {
+        let fed_interview = cached_session_interview(tax_year, &[])?;
+        let reg = shared_state_registry();
+        let mut state_mods = Vec::with_capacity(key.1.len());
+        for state_code in &key.1 {
+            let state_mod = reg.get(state_code, tax_year).ok_or_else(|| {
+                SessionError::UnsupportedJurisdiction {
+                    jurisdiction: state_code.clone(),
+                    tax_year,
+                }
+            })?;
+            state_mods.push(state_mod);
+        }
+        let mut expanded = (*fed_interview).clone();
+        for state_mod in &state_mods {
+            state_mod.register_interview(&mut expanded);
+        }
+        let has_ca = key.1.iter().any(|s| s == "ca");
+        if has_ca {
+            expand_household_questions(&mut expanded);
+        }
+        interview_enrichment::enrich_state_form_questions(&mut expanded, &key.1);
+        if has_ca {
+            let graph = cached_base_graph(tax_year, &key.1)?;
+            expanded.retain_questions(|q| {
+                !(q.fact.starts_with("ca.ftb3885a.") && graph.derived_defs().contains_key(&q.fact))
+            });
+        }
+        Arc::new(expanded)
+    };
     let mut guard = cache.write().expect("session interview lock poisoned");
     let entry = guard
         .entry(key)
@@ -340,5 +371,54 @@ mod base_graph_tests {
             })
             .expect("get_form pa40");
         assert!(pa40.lines.iter().any(|l| l.id.starts_with("pa.pa40.")));
+    }
+
+    #[test]
+    fn cached_session_interview_matches_full_enrichment_for_representative_states() {
+        for state in ["ca", "ny", "il", "tx"] {
+            let states = vec![state.to_string()];
+            let (graph, base_interview) =
+                cached_base_graph_and_interview_arc(2025, &states).expect("base template");
+            let mut full = (*base_interview).clone();
+            expand_household_questions(&mut full);
+            schc_interview::enrich_schedule_c_questions(&mut full, 2025);
+            interview_enrichment::enrich_other_form_questions(&mut full);
+            full.retain_questions(|q| {
+                !(graph.derived_defs().contains_key(&q.fact)
+                    && is_rental_computed_output_fact(&q.fact))
+            });
+
+            let cached = cached_session_interview(2025, &states).expect("cached interview");
+            let snapshot = |reg: &t4a_model::InterviewRegistry| {
+                let mut rows: Vec<_> = reg
+                    .questions()
+                    .iter()
+                    .map(|q| {
+                        (
+                            q.fact.clone(),
+                            q.label.clone(),
+                            q.help.clone(),
+                            format!("{:?}", q.kind),
+                            q.required,
+                            q.choices
+                                .as_ref()
+                                .map(|cs| {
+                                    cs.iter()
+                                        .map(|c| (c.value.clone(), c.label.clone()))
+                                        .collect::<Vec<_>>()
+                                })
+                                .unwrap_or_default(),
+                        )
+                    })
+                    .collect();
+                rows.sort();
+                rows
+            };
+            assert_eq!(
+                snapshot(&cached),
+                snapshot(&full),
+                "cached_session_interview diverged from full enrichment for state={state}"
+            );
+        }
     }
 }
