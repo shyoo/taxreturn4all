@@ -772,18 +772,28 @@ fn resolve_forms_cache_dir(session: &Session) -> std::path::PathBuf {
         .unwrap_or_else(|| t4a_agent::default_data_dir().join("official_forms"))
 }
 
+fn resolve_bundled_official_dir(session: &Session) -> Option<std::path::PathBuf> {
+    session
+        .forms_root()
+        .map(|root| root.join("forms/official/2025"))
+}
+
 #[tauri::command(rename_all = "snake_case")]
 fn list_state_form_blanks(
     state: EngineState<'_>,
     jurisdiction: String,
 ) -> Result<Vec<t4a_agent::BlankCacheEntry>, CommandError> {
-    let cache_dir = {
+    let (cache_dir, bundled_dir) = {
         let session = lock(&state)?;
-        resolve_forms_cache_dir(&session)
+        (
+            resolve_forms_cache_dir(&session),
+            resolve_bundled_official_dir(&session),
+        )
     };
-    Ok(t4a_agent::list_blank_cache_status(
+    Ok(t4a_agent::list_blank_cache_status_with_bundled(
         &jurisdiction,
         &cache_dir,
+        bundled_dir.as_deref(),
     ))
 }
 
@@ -792,22 +802,39 @@ fn download_state_form_blank(
     state: EngineState<'_>,
     source_id: String,
 ) -> Result<t4a_agent::BlankCacheEntry, CommandError> {
-    let cache_dir = {
+    let (cache_dir, bundled_dir) = {
         let session = lock(&state)?;
-        resolve_forms_cache_dir(&session)
+        (
+            resolve_forms_cache_dir(&session),
+            resolve_bundled_official_dir(&session),
+        )
     };
-    t4a_agent::download_official_blank(&source_id, &cache_dir)?;
     let spec = t4a_agent::find_blank_spec(&source_id).ok_or_else(|| CommandError {
         code: "not_found",
         message: format!("unknown official blank {source_id:?}"),
     })?;
-    t4a_agent::list_blank_cache_status(spec.jurisdiction, &cache_dir)
-        .into_iter()
-        .find(|entry| entry.source_id == source_id)
-        .ok_or_else(|| CommandError {
-            code: "not_found",
-            message: format!("downloaded blank {source_id:?} not found in cache"),
-        })
+    if let Some(entry) = t4a_agent::list_blank_cache_status_with_bundled(
+        spec.jurisdiction,
+        &cache_dir,
+        bundled_dir.as_deref(),
+    )
+    .into_iter()
+    .find(|entry| entry.source_id == source_id && entry.cached && entry.verified)
+    {
+        return Ok(entry);
+    }
+    t4a_agent::download_official_blank(&source_id, &cache_dir)?;
+    t4a_agent::list_blank_cache_status_with_bundled(
+        spec.jurisdiction,
+        &cache_dir,
+        bundled_dir.as_deref(),
+    )
+    .into_iter()
+    .find(|entry| entry.source_id == source_id)
+    .ok_or_else(|| CommandError {
+        code: "not_found",
+        message: format!("downloaded blank {source_id:?} not found in cache"),
+    })
 }
 
 #[tauri::command(rename_all = "snake_case")]
@@ -1586,6 +1613,32 @@ mod import_tests {
 
         let ny = list_state_form_blanks(state, "ny".into()).unwrap();
         assert_eq!(ny.len(), 21);
+    }
+
+    #[test]
+    fn list_state_form_blanks_recognizes_bundled_official_pdfs() {
+        let app = tauri::test::mock_app();
+        app.manage(Mutex::new(Session::new()));
+        let state = app.state::<Mutex<Session>>();
+        let dir = tempfile::tempdir().unwrap();
+        let repo_root = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..");
+        {
+            let mut session = state.lock().unwrap();
+            session.set_forms_root(repo_root);
+            session.set_forms_cache_dir(dir.path().to_path_buf());
+        }
+
+        let il = list_state_form_blanks(state.clone(), "IL".into()).unwrap();
+        assert_eq!(il.len(), 1);
+        assert!(il[0].cached && il[0].verified);
+
+        let ma = list_state_form_blanks(state.clone(), "MA".into()).unwrap();
+        assert_eq!(ma.len(), 1);
+        assert!(ma[0].cached && ma[0].verified);
+
+        // download_state_form_blank short-circuits offline when bundled and verified.
+        let downloaded = download_state_form_blank(state, "ma-dor.form1.2025".into()).unwrap();
+        assert!(downloaded.cached && downloaded.verified);
     }
 
     #[test]

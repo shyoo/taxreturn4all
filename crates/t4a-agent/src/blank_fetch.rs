@@ -1,7 +1,8 @@
-//! On-demand SHA-256-verified downloader and integrity cache for optional official state blank PDFs.
+//! SHA-256 verification status and fallback downloader for official state blank PDFs.
 //!
-//! Keeps bundled desktop/mobile binaries compact by allowing core federal blanks to ship in-bundle
-//! while fetching and verifying selected state blanks against pinned [`research/sources/*.toml`] hashes.
+//! All 76 pinned TY2025 state blank PDFs ship pre-packaged in `forms/official/2025/` for 100%
+//! offline export; this module verifies them against pinned [`research/sources/*.toml`] hashes
+//! and supports fallback download into `cache_dir` when a bundled file is absent.
 
 use std::fs;
 use std::io::Read;
@@ -40,7 +41,7 @@ pub struct BlankCacheEntry {
     pub verified: bool,
 }
 
-/// All 77 unique `research/cache/*.2025.pdf` official blanks referenced by `forms/2025/*.fields.toml`.
+/// All 76 unique `research/cache/*.2025.pdf` official blanks referenced by `forms/2025/*.fields.toml`.
 pub const OFFICIAL_BLANKS: &[OfficialBlankSpec] = &[
     OfficialBlankSpec {
         source_id: "aldor.f40_fillable.2025",
@@ -675,15 +676,35 @@ pub fn sha256_hex(bytes: &[u8]) -> String {
     format!("{:x}", hasher.finalize())
 }
 
-/// Reports cache presence and SHA-256 verification status for every blank in `jurisdiction`.
+/// Reports presence and SHA-256 verification status for every blank in `jurisdiction`,
+/// checking `cache_dir` only.
 pub fn list_blank_cache_status(jurisdiction: &str, cache_dir: &Path) -> Vec<BlankCacheEntry> {
+    list_blank_cache_status_with_bundled(jurisdiction, cache_dir, None)
+}
+
+/// Reports presence and SHA-256 verification status for every blank in `jurisdiction`,
+/// preferring pre-packaged files in `bundled_dir` when present and falling back to `cache_dir`.
+pub fn list_blank_cache_status_with_bundled(
+    jurisdiction: &str,
+    cache_dir: &Path,
+    bundled_dir: Option<&Path>,
+) -> Vec<BlankCacheEntry> {
     catalog_for_jurisdiction(jurisdiction)
         .into_iter()
         .map(|spec| {
-            let path = cache_dir.join(spec.filename);
-            let (cached, verified) = match fs::read(&path) {
-                Ok(bytes) => (true, sha256_hex(&bytes) == spec.sha256),
-                Err(_) => (false, false),
+            let bundled_status = bundled_dir.and_then(|dir| {
+                let bytes = fs::read(dir.join(spec.filename)).ok()?;
+                Some(sha256_hex(&bytes) == spec.sha256)
+            });
+            let (cached, verified) = match bundled_status {
+                Some(true) => (true, true),
+                other => match fs::read(cache_dir.join(spec.filename)) {
+                    Ok(bytes) => (true, sha256_hex(&bytes) == spec.sha256),
+                    Err(_) => match other {
+                        Some(false) => (true, false),
+                        _ => (false, false),
+                    },
+                },
             };
             BlankCacheEntry {
                 source_id: spec.source_id.to_string(),
@@ -926,5 +947,33 @@ mod tests {
             }
         }
         assert!(checked >= 65);
+    }
+
+    #[test]
+    fn all_official_state_blanks_are_bundled_and_sha256_verified() {
+        let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let bundled_dir = root.join("forms/official/2025");
+        assert_eq!(OFFICIAL_BLANKS.len(), 76);
+        let mut missing = Vec::new();
+        let mut mismatched = Vec::new();
+        for spec in OFFICIAL_BLANKS {
+            let path = bundled_dir.join(spec.filename);
+            match fs::read(&path) {
+                Ok(bytes) => {
+                    let actual = sha256_hex(&bytes);
+                    if actual != spec.sha256 {
+                        mismatched.push(format!(
+                            "{}: expected {}, got {actual}",
+                            spec.filename, spec.sha256
+                        ));
+                    }
+                }
+                Err(_) => missing.push(spec.filename),
+            }
+        }
+        assert!(
+            missing.is_empty() && mismatched.is_empty(),
+            "missing={missing:?}, mismatched={mismatched:?}"
+        );
     }
 }

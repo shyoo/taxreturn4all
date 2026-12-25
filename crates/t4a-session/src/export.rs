@@ -168,9 +168,19 @@ pub(crate) fn missing_cached_blank_error(map: &FieldMap, pdf_path: &Path) -> Opt
 }
 
 pub(crate) fn resolve_form_pdf_path(session: &Session, root: &Path, map_pdf: &str) -> PathBuf {
-    let mut pdf_path = root.join(map_pdf);
+    let rel_cached = map_pdf.strip_prefix("research/cache/");
+    let mut pdf_path = if let Some(rel) = rel_cached {
+        let bundled = root.join("forms/official/2025").join(rel);
+        if bundled.exists() {
+            bundled
+        } else {
+            root.join(map_pdf)
+        }
+    } else {
+        root.join(map_pdf)
+    };
     if !pdf_path.exists()
-        && let Some(rel) = map_pdf.strip_prefix("research/cache/")
+        && let Some(rel) = rel_cached
     {
         if let Some(cache_dir) = session.forms_cache_dir() {
             let candidate = cache_dir.join(rel);
@@ -188,9 +198,18 @@ pub(crate) fn resolve_form_pdf_path(session: &Session, root: &Path, map_pdf: &st
         }
     }
     if !pdf_path.exists() {
-        let fallback = find_repo_root().join(map_pdf);
-        if fallback.exists() {
-            pdf_path = fallback;
+        let fallback_root = find_repo_root();
+        if let Some(rel) = rel_cached {
+            let bundled_fallback = fallback_root.join("forms/official/2025").join(rel);
+            if bundled_fallback.exists() {
+                pdf_path = bundled_fallback;
+            }
+        }
+        if !pdf_path.exists() {
+            let fallback = fallback_root.join(map_pdf);
+            if fallback.exists() {
+                pdf_path = fallback;
+            }
         }
     }
     pdf_path
@@ -3786,14 +3805,19 @@ mod export_bytes_tests {
         }
         for entry in std::fs::read_dir(root.join("forms/official/2025")).unwrap() {
             let p = entry.unwrap().path();
-            if p.is_file() {
+            if p.is_file()
+                && p.file_name().and_then(|n| n.to_str()) != Some("ildor.il1040.2025.pdf")
+            {
                 std::fs::copy(&p, official_2025.join(p.file_name().unwrap())).unwrap();
             }
         }
         // Place the optional state blank ONLY inside `cache_dir`.
         let default_il = root.join("research/cache/ildor.il1040.2025.pdf");
+        let bundled_il = root.join("forms/official/2025/ildor.il1040.2025.pdf");
         let il_src = if default_il.exists() {
             default_il
+        } else if bundled_il.exists() {
+            bundled_il
         } else if let Ok(env_cache) = std::env::var("T4A_CACHE_DIR") {
             PathBuf::from(env_cache).join("ildor.il1040.2025.pdf")
         } else {

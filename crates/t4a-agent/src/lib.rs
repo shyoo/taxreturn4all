@@ -21,6 +21,7 @@ use thiserror::Error;
 pub use blank_fetch::{
     BlankCacheEntry, OFFICIAL_BLANKS, OfficialBlankSpec, catalog_for_jurisdiction,
     download_official_blank, find_blank_spec, list_blank_cache_status,
+    list_blank_cache_status_with_bundled,
 };
 
 pub use mcp::{DISABLED_MESSAGE, McpServer, SERVER_NAME};

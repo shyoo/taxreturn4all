@@ -43,7 +43,7 @@ Browse every computed Federal and state form side-by-side and click **Why?** on 
 
 ### Official fillable PDFs and encrypted local saves
 
-Export filled, flattened official IRS and state PDFs arranged in mailing order with addresses and attachment checklists (paper filing only; no e-file). Your work saves locally as encrypted `.t4a` files with automatic snapshot history and optional passphrase locking.
+Export filled, flattened official IRS and state PDFs arranged in mailing order with addresses and attachment checklists (paper filing only; no e-file). All 116 official TY2025 federal and state blank PDFs are bundled in the app and SHA-256 verified so PDF export works 100% offline. Your work saves locally as encrypted `.t4a` files with automatic snapshot history and optional passphrase locking.
 
 ![Export official filing package view](docs/images/export.png)
 

@@ -543,7 +543,7 @@ test.describe('BYOA AI Document Intake & Mobile Responsive Shell', () => {
 		await expect(page.locator('.interview-sidebar')).toBeVisible();
 
 		await page.getByRole('navigation', { name: 'Main Navigation' }).getByRole('button', { name: 'Export PDF', exact: true }).click();
-		const blanksCard = page.getByRole('region', { name: 'Official State Blank PDFs (On-Demand Cache)' });
+		const blanksCard = page.getByRole('region', { name: /^Official State Blank PDFs/ });
 		await expect(blanksCard).toBeVisible();
 
 		const ilItem = blanksCard.locator('.blank-item').filter({ hasText: 'ildor.il1040.2025.pdf' });

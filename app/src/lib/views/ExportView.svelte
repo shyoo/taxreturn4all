@@ -232,6 +232,10 @@
 	const optionalNrBlankEntries = $derived(
 		visibleBlankEntries.filter((entry) => isOptionalNrBlank(entry))
 	);
+	const allVisibleBlanksVerified = $derived(
+		visibleBlankEntries.length > 0 &&
+			visibleBlankEntries.every((entry) => entry.cached && entry.verified)
+	);
 
 	$effect(() => {
 		const key = stateCodesKey;
@@ -816,7 +820,7 @@
 				<div class="card-title-row">
 					<span class="card-icon" aria-hidden="true"><Icon name="export" /></span>
 					<h2 id="state-blanks-title" class="card-title">
-						Official State Blank PDFs (On-Demand Cache)
+						Official State Blank PDFs
 					</h2>
 				</div>
 
@@ -845,8 +849,13 @@
 			</div>
 
 			<p class="blanks-desc">
-				Optional official state blank PDFs are fetched on demand from state revenue agencies and
-				verified against pinned SHA-256 checksums before filling.
+				{#if allVisibleBlanksVerified}
+					All official state blank PDFs for your return are bundled offline and verified against
+					pinned SHA-256 checksums.
+				{:else}
+					Missing official state blank PDFs can be fetched from state revenue agencies and
+					verified against pinned SHA-256 checksums before filling.
+				{/if}
 			</p>
 
 			{#if blankError}

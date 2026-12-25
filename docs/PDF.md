@@ -2,13 +2,13 @@
 
 `t4a-pdf` fills the publisher's official AcroForm fields and puts the same generated
 appearance content into the original pages when flattening. It does not draw substitute
-tax forms. All `37` public-domain blank IRS/FTB PDFs committed in git live in `forms/official/2025/`;
-their URLs, edition, and SHA-256 hashes (plus NYS-DTF and state DOR blank PDFs kept in
-`research/cache/` or `$T4A_CACHE_DIR`) are registered in `research/sources/*.toml`. The printed
-2025 edition was checked against text extracted from each download, and `crates/t4a-pdf/tests/official.rs`
-checks hashes, year text, and presence of fillable fields across all `107` mapped forms in
-`38` jurisdictions (`us` + `37` states). IRS filenames are retained: `f1040s8.pdf` is Schedule 8812,
-`f1040sei.pdf` is Schedule EIC, `f1040sse.pdf` is Schedule SE.
+tax forms. All `116` official blank TY2025 PDFs (`40` federal/CA core blanks + `76` pinned state
+DOR/NYS-DTF blanks) are committed in git under `forms/official/2025/` and bundled directly into
+desktop installers for 100% offline PDF export; their URLs, edition, and SHA-256 hashes are
+registered in `research/sources/*.toml`. The printed 2025 edition was checked against text
+extracted from each download, and `crates/t4a-pdf/tests/official.rs` checks hashes, year text, and
+presence of fillable fields across all `116` mapped forms. IRS filenames are retained: `f1040s8.pdf`
+is Schedule 8812, `f1040sei.pdf` is Schedule EIC, `f1040sse.pdf` is Schedule SE.
 
 ## Coverage
 
@@ -107,10 +107,11 @@ keys (`00`, `01`, `02`, `03`, `04`, `05`, `81`, `85`, plus `540NR`/`Sch CA NR`) 
 California package attachment sequence. FTB barcode and paper acceptance research in PLAN §5
 remains open.
 
-The New York maps cover NY-1 through NY-7. Official NY and state DOR fill-in PDFs stay in
-`research/cache/` (or `$T4A_CACHE_DIR`) rather than git. All `107` TY2025 field maps (`31` US,
-`10` CA, `21` NY, and `45` Batch 1–6 state maps) are integrated into `t4a-session` export and
-embedded into `t4a-extract` classification and extraction.
+The New York maps cover NY-1 through NY-7. All `116` official TY2025 blanks (including NY and state
+DOR fill-in PDFs) are bundled in `forms/official/2025/` and checked offline by SHA-256
+(`research/cache/` or `$T4A_CACHE_DIR` remain optional fallbacks during development). All `116`
+TY2025 field maps (`31` US, `10` CA, `21` NY, and Batch 1–6 state maps) are integrated into
+`t4a-session` export and embedded into `t4a-extract` classification and extraction.
 
 Note on TY2026: `t4a-session` refuses TY2026 PDF export until final 2026 agency forms are published
 and mapped. To diff a `forms/2025/*.fields.toml` map against a newly released 2026 blank PDF and
@@ -220,8 +221,8 @@ Assembly rules:
    by their official sequence numbers (`us.f1040` sequence 00, Schedules 1–3 sequences 01–03,
    Schedule C sequence 09, Schedule D sequence 12, Schedule SE sequence 17, Form 8995 sequence 55,
    Form 1040-V sequence 999; California 540 sequence 00 through FTB 3885A sequence 85; NY and the
-   31 mapped Batch 1–5 states in DOR order). Cached official DOR blanks load from `research/cache/`
-   or `$T4A_CACHE_DIR`.
+   mapped Batch 1–6 states in DOR order). Official blanks load offline from `forms/official/2025/`
+   (falling back to `research/cache/` or `$T4A_CACHE_DIR` only if absent).
 3. **Attachment Triggers**: Forms and schedules are attached only when required (`form_required`):
    - Schedule A is included when the taxpayer itemizes (`f1040.l12 == scha.l17`).
    - Schedules 1, 2, and 3 are included when their parent lines on Form 1040 are non-zero.

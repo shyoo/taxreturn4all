@@ -6,6 +6,11 @@ and keep `HANDOFF.md` under 200 lines for current state and next steps only.
 
 ## History
 
+- **100% Offline TY2025 Official Blank PDF Packaging (`2026-12-24`):**
+  - Packaged all `76` pinned state blank PDFs (`75` copied from `research/cache/`, `ma-dor.form1.2025.pdf` downloaded and verified) into `forms/official/2025/`, bringing the bundled resource directory from `40` (`4.41 MB`) to **`116` PDFs (`75.68 MB`)** with `0` filename collisions and `76/76` exact SHA-256 matches against `OFFICIAL_BLANKS` (`crates/t4a-agent/src/blank_fetch.rs`).
+  - Updated `resolve_form_pdf_path` (`crates/t4a-session/src/export.rs`) to prefer `forms/official/2025/<rel>` ahead of `research/cache/`, `forms_cache_dir`, and `T4A_CACHE_DIR` (including the repo fallback); updated `export_pdf_bytes_resolves_optional_state_blank_from_forms_cache_dir` to skip copying `ildor.il1040.2025.pdf` into its isolated temp bundle.
+  - Added and re-exported `list_blank_cache_status_with_bundled` (`crates/t4a-agent/src/blank_fetch.rs`, `lib.rs`) plus `all_official_state_blanks_are_bundled_and_sha256_verified`; updated `app/src-tauri/src/lib.rs` (`list_state_form_blanks`, offline short-circuit in `download_state_form_blank`, `list_state_form_blanks_recognizes_bundled_official_pdfs`); updated `ExportView.svelte` heading/dynamic `.blanks-desc`, `app/e2e/byoa_and_mobile.spec.ts`, `README.md`, and `docs/PDF.md`.
+
 - **Public Launch, `v0.1.1` Promotion, Signed macOS Guide & Zero-UAC In-App Auto-Updater (`2026-12-24`):**
   - Made `shyoo/taxreturn4all` public, published `v0.1.1-rc.4` with merged Windows + macOS installers (`SHA256SUMS.txt`, signed GitHub build provenance attestations), promoted `v0.1.1` on `e762c55`, and re-enabled `macos-latest` in `.github/workflows/ci.yml` and `.github/workflows/release.yml`.
   - Refreshed `docs/images/{interview,documents,forms,export}.png` (`"Federal"` meter, California Form 540 Side 6 & federal-copy mailing checklist), added `toWixVersion` (`scripts/version.mjs --wix`), allowed `clippy::unnecessary_lazy_evaluations` in `Cargo.toml` for Rust 1.101.0, and sped up `ci.yml` from `71m 13s` to `18m 52s` (`cache-all-crates: true`, parallel E2E, split `web · lint`).
