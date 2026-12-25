@@ -18,6 +18,12 @@ const EXTRACTOR_SUPPORTED_FORMS: &[&str] = &[
 ];
 
 fn resolve_optional_pdf(rel: &str) -> Option<PathBuf> {
+    if let Some(cache_rel) = rel.strip_prefix("research/cache/") {
+        let bundled = root().join("forms/official/2025").join(cache_rel);
+        if bundled.exists() {
+            return Some(bundled);
+        }
+    }
     let mut pdf_path = root().join(rel);
     if !pdf_path.exists() {
         let alt = PathBuf::from(env!("CARGO_MANIFEST_DIR"))

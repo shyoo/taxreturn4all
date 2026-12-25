@@ -16,6 +16,16 @@ fn fixture_root() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..")
 }
 
+fn resolve_map_pdf(root: &std::path::Path, map_pdf: &str) -> PathBuf {
+    if let Some(rel) = map_pdf.strip_prefix("research/cache/") {
+        let bundled = root.join("forms/official/2025").join(rel);
+        if bundled.exists() {
+            return bundled;
+        }
+    }
+    root.join(map_pdf)
+}
+
 fn set_str(session: &mut Session, id: &str, val: &str) {
     session
         .set_fact(SetFactRequest {
@@ -634,7 +644,7 @@ fn test_ny_export_nyc1_single_resident() {
     .unwrap();
     let it201_vals = t4a_session::export::extract_form_values(&session, &it201_map);
     let it201_filled = fill(
-        Document::load(root.join(&it201_map.pdf)).unwrap(),
+        Document::load(resolve_map_pdf(&root, &it201_map.pdf)).unwrap(),
         &it201_map,
         &it201_vals,
     )
@@ -834,7 +844,7 @@ fn test_ny_export_nc1_eic_and_child_credit() {
     .unwrap();
     let it213_vals = t4a_session::export::extract_form_values(&session, &it213_map);
     let it213_filled = fill(
-        Document::load(root.join(&it213_map.pdf)).unwrap(),
+        Document::load(resolve_map_pdf(&root, &it213_map.pdf)).unwrap(),
         &it213_map,
         &it213_vals,
     )
@@ -878,7 +888,7 @@ fn test_ny_export_nc1_eic_and_child_credit() {
     .unwrap();
     let it215_vals = t4a_session::export::extract_form_values(&session, &it215_map);
     let it215_filled = fill(
-        Document::load(root.join(&it215_map.pdf)).unwrap(),
+        Document::load(resolve_map_pdf(&root, &it215_map.pdf)).unwrap(),
         &it215_map,
         &it215_vals,
     )
@@ -1061,7 +1071,7 @@ fn test_ny_export_nc2_child_care_and_child_credit() {
     .unwrap();
     let it213_vals = t4a_session::export::extract_form_values(&session, &it213_map);
     let it213_filled = fill(
-        Document::load(root.join(&it213_map.pdf)).unwrap(),
+        Document::load(resolve_map_pdf(&root, &it213_map.pdf)).unwrap(),
         &it213_map,
         &it213_vals,
     )
@@ -1100,7 +1110,7 @@ fn test_ny_export_nc2_child_care_and_child_credit() {
     .unwrap();
     let it216_vals = t4a_session::export::extract_form_values(&session, &it216_map);
     let it216_filled = fill(
-        Document::load(root.join(&it216_map.pdf)).unwrap(),
+        Document::load(resolve_map_pdf(&root, &it216_map.pdf)).unwrap(),
         &it216_map,
         &it216_vals,
     )
@@ -1255,7 +1265,7 @@ fn test_ny_export_nc4_real_property_tax_credit() {
     .unwrap();
     let it214_vals = t4a_session::export::extract_form_values(&session, &it214_map);
     let it214_filled = fill(
-        Document::load(root.join(&it214_map.pdf)).unwrap(),
+        Document::load(resolve_map_pdf(&root, &it214_map.pdf)).unwrap(),
         &it214_map,
         &it214_vals,
     )
@@ -1448,7 +1458,7 @@ fn test_ny_export_nc5_college_tuition_credit() {
     .unwrap();
     let it272_vals = t4a_session::export::extract_form_values(&session, &it272_map);
     let it272_filled = fill(
-        Document::load(root.join(&it272_map.pdf)).unwrap(),
+        Document::load(resolve_map_pdf(&root, &it272_map.pdf)).unwrap(),
         &it272_map,
         &it272_vals,
     )

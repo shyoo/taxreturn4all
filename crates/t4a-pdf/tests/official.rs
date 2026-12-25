@@ -59,6 +59,12 @@ fn maps() -> &'static [FieldMap] {
     })
 }
 fn resolve_pdf(map: &FieldMap) -> PathBuf {
+    if let Some(rel) = map.pdf.strip_prefix("research/cache/") {
+        let bundled = root().join("forms/official/2025").join(rel);
+        if bundled.exists() {
+            return bundled;
+        }
+    }
     let direct = root().join(&map.pdf);
     if direct.exists() {
         return direct;

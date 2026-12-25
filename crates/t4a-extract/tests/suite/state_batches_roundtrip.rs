@@ -121,7 +121,17 @@ fn round_trip_all_45_batch_1_to_6_state_forms_and_strip_pii() {
                         let map_path = root().join(format!("forms/2025/{stem}.fields.toml"));
                         let map =
                             FieldMap::parse(&std::fs::read_to_string(&map_path).unwrap()).unwrap();
-                        let mut pdf_path = root().join(&map.pdf);
+                        let mut pdf_path =
+                            if let Some(rel) = map.pdf.strip_prefix("research/cache/") {
+                                let bundled = root().join("forms/official/2025").join(rel);
+                                if bundled.exists() {
+                                    bundled
+                                } else {
+                                    root().join(&map.pdf)
+                                }
+                            } else {
+                                root().join(&map.pdf)
+                            };
                         if !pdf_path.exists()
                             && let Some(rel) = map.pdf.strip_prefix("research/cache/")
                             && let Ok(cache_dir) = std::env::var("T4A_CACHE_DIR")
