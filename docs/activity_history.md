@@ -6,6 +6,10 @@ and keep `HANDOFF.md` under 200 lines for current state and next steps only.
 
 ## History
 
+- **Renamed Manifesto to Motivation & Removed Website Quote Byline (`2026-12-26`):**
+  - Renamed `Manifesto` / `#manifesto` to `Motivation` / `#motivation` on `taxreturn4all.com` (`shyoo/taxreturn4all-site`: `src/data/site.ts`, `src/components/SiteHeader.astro`, `src/pages/index.astro`, `HANDOFF.md`) and removed the author byline under the quote.
+  - Updated `README.md` (`#motivation` nav link and `## Motivation` heading), `HANDOFF.md`, and pushed both repos to GitHub.
+
 - **Zero-Rebuild `/release promote` Workflow (`2026-12-25`):**
   - Added `stripPrerelease` and `--core` mode to `scripts/version.mjs`, and added `scripts/release-promote.mjs` (`findMatchingRcTags`, `validatePromotableAssets`, plus `candidates`/`validate-sums` CLI subcommands) to identify matching dual-platform final-versioned RC releases while safely rejecting legacy `-rc.`-named artifacts so they fall back to a full rebuild without triggering an auto-update loop.
   - Updated `.github/workflows/release.yml` so `preflight` outputs `artifact_version` (`X.Y.Z`) and `promote_from_rc`, `build` bakes `artifact_version` into both RC and final binaries and is skipped when `promote_from_rc` is set, and `publish` downloads/verifies RC artifacts via `sha256sum -c SHA256SUMS.txt` before re-attesting and publishing `--latest`.
