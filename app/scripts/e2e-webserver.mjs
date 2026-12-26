@@ -3,6 +3,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSy
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { resolveVersion } from '../../scripts/version.mjs';
+import { ensureNodeModules } from './ensure-node-modules.mjs';
 
 const appDir = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const repoRoot = resolve(appDir, '..');
@@ -37,6 +38,7 @@ function currentSourceState() {
 		join(appDir, 'src'),
 		join(appDir, 'static'),
 		join(appDir, 'package.json'),
+		join(appDir, 'package-lock.json'),
 		join(appDir, 'vite.config.ts'),
 		join(appDir, 'svelte.config.js'),
 		join(repoRoot, 'scripts', 'version.mjs')
@@ -69,9 +71,10 @@ function needsRebuild(state) {
 
 const argv = process.argv.slice(2);
 const buildOnly = argv.includes('--build-only');
+const syncResult = ensureNodeModules(appDir);
 const state = currentSourceState();
 
-if (needsRebuild(state)) {
+if (syncResult.installed || needsRebuild(state)) {
 	const result = spawnSync(process.execPath, [viteBin, 'build'], {
 		cwd: appDir,
 		stdio: 'inherit',

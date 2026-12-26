@@ -3,11 +3,26 @@ name: Aeneas Extraction
 # Tax Return 4 All targets Windows and macOS only (no Linux desktop build).
 # `ubuntu-latest` is used strictly as a headless CI runner for Charon + Aeneas
 # extraction from pure #![no_std] Rust kernel crates into Lean 4.
-# macOS developers can also run `./scripts/extract-aeneas.sh` locally.
+# Uses upstream's pinned, SHA-256-verified prebuilt release bundle together with
+# a host-only nightly Rust toolchain (avoiding the Nix cross-target build that
+# exhausted runner disk space with "No space left on device" in run #51488743030).
+# macOS developers can also run `./scripts/extract-aeneas.sh --fetch-prebuilt`.
 
 on:
-  # Run manually until Phase 1B pins a working Charon Nix flake revision.
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'crates/t4a-money-core/**'
+      - 'formal/aeneas/**'
+      - 'scripts/extract-aeneas.sh'
+      - '.github/workflows/aeneas.yml'
+  pull_request:
+    paths:
+      - 'crates/t4a-money-core/**'
+      - 'formal/aeneas/**'
+      - 'scripts/extract-aeneas.sh'
+      - '.github/workflows/aeneas.yml'
 
 permissions:
   contents: read
@@ -16,23 +31,76 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  AENEAS_RELEASE_TAG: nightly-2026.12.26-b8ec57b
+  AENEAS_ASSET_LINUX_X64: aeneas-linux-x86_64.tar.gz
+  AENEAS_SHA256_LINUX_X64: 7e66d524375d1f2e6fa2a577891bd81bbdb009dae04f8397f44aa30267858655
+
 jobs:
   extract-aeneas:
     name: charon · aeneas -> lean 4
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
 
-      - uses: DeterminateSystems/nix-installer-action@main
+      - name: Download and verify pinned Aeneas + Charon bundle
+        run: |
+          set -euo pipefail
+          URL="https://github.com/AeneasVerif/aeneas/releases/download/${AENEAS_RELEASE_TAG}/${AENEAS_ASSET_LINUX_X64}"
+          ARCHIVE="${RUNNER_TEMP}/aeneas.tar.gz"
+          DIST="${RUNNER_TEMP}/aeneas-dist"
+          curl -fsSL --retry 3 -o "${ARCHIVE}" "${URL}"
+          echo "${AENEAS_SHA256_LINUX_X64}  ${ARCHIVE}" | sha256sum -c -
+          mkdir -p "${DIST}"
+          tar -xzf "${ARCHIVE}" -C "${DIST}"
+          rm -f "${ARCHIVE}"
+          chmod +x "${DIST}/charon" "${DIST}/charon-driver" "${DIST}/aeneas"
+
+      - name: Install host-only pinned nightly Rust toolchain for Charon
+        run: |
+          set -euo pipefail
+          DIST="${RUNNER_TEMP}/aeneas-dist"
+          CHANNEL=""
+          if [[ -f "${DIST}/rust-toolchain" ]]; then
+            CHANNEL="$(sed -n 's/^[[:space:]]*channel[[:space:]]*=[[:space:]]*"\([^"]*\)".*/\1/p' "${DIST}/rust-toolchain" | head -n 1)"
+          fi
+          if [[ -z "${CHANNEL}" ]]; then
+            CHANNEL="nightly-2026-11-25"
+          fi
+          echo "Using host-only Rust toolchain: ${CHANNEL}"
+          # Strip unused cross-targets so rustup only fetches the runner host sysroot.
+          cat > "${DIST}/rust-toolchain" <<EOF
+          [toolchain]
+          channel = "${CHANNEL}"
+          components = [ "rustc-dev", "llvm-tools", "rust-src" ]
+          EOF
+          rustup toolchain install "${CHANNEL}" \
+            --profile minimal \
+            --component rustc-dev,llvm-tools,rust-src \
+            --no-self-update
+          SYSROOT="$(rustc "+${CHANNEL}" --print sysroot)"
+          echo "${DIST}" >> "${GITHUB_PATH}"
+          echo "${SYSROOT}/bin" >> "${GITHUB_PATH}"
+          echo "LD_LIBRARY_PATH=${SYSROOT}/lib" >> "${GITHUB_ENV}"
+          echo "CHARON_TOOLCHAIN_IS_IN_PATH=1" >> "${GITHUB_ENV}"
+          echo "RUSTUP_TOOLCHAIN=${CHANNEL}" >> "${GITHUB_ENV}"
+          LD_LIBRARY_PATH="${SYSROOT}/lib" PATH="${DIST}:${SYSROOT}/bin:${PATH}" CHARON_TOOLCHAIN_IS_IN_PATH=1 charon --version
+          "${DIST}/aeneas" -version
 
       - name: Extract pure Rust kernels to Lean 4
-        run: bash scripts/extract-aeneas.sh --out aeneas-out
+        run: |
+          set -euo pipefail
+          bash scripts/extract-aeneas.sh --out aeneas-out
+          if [[ -f "${RUNNER_TEMP}/aeneas-dist/backends/lean/lean-toolchain" ]]; then
+            cp "${RUNNER_TEMP}/aeneas-dist/backends/lean/lean-toolchain" aeneas-out/lean-toolchain
+          fi
 
       - name: Verify freshness of committed formal/aeneas/generated (Phase 1B+)
         run: |
+          set -euo pipefail
           if [ -d formal/aeneas/generated ]; then
-            diff -ru formal/aeneas/generated aeneas-out
+            diff -ru -x lean-toolchain formal/aeneas/generated aeneas-out/t4a_money_core
           else
             echo "formal/aeneas/generated not committed yet (Phase 1A); artifact uploaded for Phase 1B."
           fi

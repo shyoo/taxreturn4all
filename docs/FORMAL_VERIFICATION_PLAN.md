@@ -54,8 +54,8 @@ Roadmap for turning Tax Return 4 All's formal verification suite from a small se
 ### Phase 1A — Pure `t4a-money-core` Kernel & Charon/Aeneas CI Extraction *(Implemented)*
 - [x] Extract pure `#![no_std]`, zero-dependency arithmetic kernel `crates/t4a-money-core` (`ExactRate`, `abs_i64`/`abs_i128`/`abs_to_u128`, `non_negative_cents`, `div_round_half_away`/`_i128`, `round_dollars_cents`, `truncate_dollars_cents`, `mul_div_round`, `mul_rate_cents`/`_dollars_cents`, `div_rate_ceil_dollars_cents`, `gcd_u128`, `normalize_rate`, `pow10_i128`, `round_rate_places`, `clamp_unit_rate`, `mul_rates`, `cmp_rates`) written strictly in primitive integer ops/loops for clean Aeneas Lean 4 translation.
 - [x] Delegate `crates/t4a-money` arithmetic methods to `t4a-money-core` with zero public API change (immutable TY2025 crates untouched).
-- [x] Add `scripts/extract-aeneas.sh` (portable across macOS and headless Linux CI, supporting `--check`/`--out` and `PATH` or `nix run github:AeneasVerif/aeneas`).
-- [x] Add `.github/workflows/aeneas.yml` (`ubuntu-latest` headless extraction runner, uploading `aeneas-lean-generated` artifact and gating freshness once `formal/aeneas/generated/` is committed).
+- [x] Add `scripts/extract-aeneas.sh` (portable across macOS and headless Linux CI, supporting `--check`/`--out`/`--fetch-prebuilt` with pinned SHA-256 prebuilt release `nightly-2026.12.26-b8ec57b` or `PATH`/`nix run` fallback).
+- [x] Add `.github/workflows/aeneas.yml` (`ubuntu-latest` headless extraction runner using the pinned prebuilt Aeneas+Charon bundle + host-only `nightly-2026-11-25` Rust toolchain — replacing the Nix cross-target build that ran out of disk in run `#51488743030` — uploading `aeneas-lean-generated` incl. `lean-toolchain` and gating freshness once `formal/aeneas/generated/` is committed).
 - [x] Track `ready_kernel_crates` in `cargo xtask formal-coverage [--json]`.
 
 ### Phase 1B — Commit Extracted Lean 4 Code & Proofs (`formal/aeneas/`) *(Next)*

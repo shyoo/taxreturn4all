@@ -210,7 +210,7 @@ export function detectRepeatedDiagnostics(messages) {
  * Function executed inside `page.evaluate(...)` to inspect layout geometry, visible text,
  * clipped/overlapping interactive elements, labels, and diagnostics.
  */
-export function collectDomProbe() {
+export async function collectDomProbe() {
 	/** @param {Element | null} el */
 	const isVisible = (el) => {
 		if (!el || !(el instanceof HTMLElement)) return false;
@@ -723,6 +723,20 @@ export function collectDomProbe() {
 	const unloadedDesignFonts = [];
 	const declaredSansFont = window.getComputedStyle(document.body).fontFamily || '';
 	if (typeof document.fonts !== 'undefined' && document.fonts && document.fonts.size > 0) {
+		try {
+			await document.fonts.ready;
+			if (/\bInter\b/i.test(declaredSansFont)) {
+				const hasLoaded = [...document.fonts].some(
+					(f) => f.status === 'loaded' && /^['"]?Inter(?:\s+Variable)?['"]?$/i.test(f.family || '')
+				);
+				if (!hasLoaded) {
+					await document.fonts.load('400 14px "Inter Variable"').catch(() => {});
+					await document.fonts.ready;
+				}
+			}
+		} catch {
+			// ignore font API errors
+		}
 		const loadedSet = new Set();
 		for (const f of document.fonts) {
 			if (f.status === 'loaded' && f.family) {
@@ -835,7 +849,7 @@ export function collectDomProbe() {
 }
 
 /**
- * @typedef {ReturnType<typeof collectDomProbe>} RawDomProbe
+ * @typedef {Awaited<ReturnType<typeof collectDomProbe>>} RawDomProbe
  */
 
 /**

@@ -238,6 +238,15 @@ if (-not $SkipBuild) {
     Push-Location $AppDir
     $TempConfigPath = $null
     try {
+        if (-not $SkipFrontendBuild) {
+            $EnsureModulesScript = Join-Path $AppDir "scripts\ensure-node-modules.mjs"
+            if (Test-Path -LiteralPath $EnsureModulesScript -PathType Leaf) {
+                & node $EnsureModulesScript
+                if ($LASTEXITCODE -ne 0) {
+                    throw "Failed to sync app/node_modules (exit code $LASTEXITCODE)."
+                }
+            }
+        }
         Write-Host "==> Building Tauri desktop release executable (no installer bundle)..."
         $TauriConfig = @{ version = $TauriVersion }
         if ($SkipFrontendBuild) {
