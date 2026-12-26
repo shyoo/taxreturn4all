@@ -6,6 +6,10 @@ and keep `HANDOFF.md` under 200 lines for current state and next steps only.
 
 ## History
 
+- **Website No-Cost Headline, Manifesto & README Website Links (`2026-12-25`):**
+  - Updated `taxreturn4all.com` (`shyoo/taxreturn4all-site`: `src/data/site.ts`, `src/pages/index.astro`, `src/components/SiteHeader.astro`, `HANDOFF.md`) hero `<h1>` and meta description to lead with `"Prepare your US federal and state tax returns at no cost"`, added a dedicated `#manifesto` section (and header nav link) with alternating white/warm-paper bands preserved, and verified `astro check`, `astro build`, and zero glued inline tags in `dist/index.html`.
+  - Updated `README.md` with the matching `## Manifesto` section, no-cost opening line, and prominent links to `https://taxreturn4all.com` (badge, nav link, and inline intro link).
+
 - **Form 1116 (Foreign Tax Credit) Official TY2025 PDF Generation (GitHub #1, `2026-12-25`):**
   - Downloaded and bundled `forms/official/2025/f1116.pdf` (`120,869` bytes, SHA-256 `2575162f86c37297265c28d3d23ff1d99e06b2b1aeeadf396f5d6e798a8cffc5`), registered `irs.blank.f1116.2025` in `research/sources/forms-2025.toml` (`35 -> 36` sources in `t4a-pdf/tests/official.rs`), and mapped all `118` AcroForm fields in `forms/2025/f1116.fields.toml` (`sequence = "19"`, `complete = true`).
   - Added `f1116_active_categories`, `format_rate_4` (exact integer arithmetic), and `extract_f1116_values_for_category` (aggregate `"RIC"`/`"Various"` and per-country A/B/C paths, mapping Part IV Lines 26–28 to `branch`/`passive`/`general` and completing Part IV only on the single largest-credit summary copy per `irs.i1116.2025` pp. 1, 25) plus Form 1116 gating and manual-attachment cover-note suppression in `crates/t4a-session/src/export.rs`.
