@@ -22,6 +22,7 @@ import type {
 	Delta,
 	Diagnostic,
 	Explanation,
+	ExportFormPreview,
 	ExportPdfBytesResult,
 	ExportPdfResult,
 	ExtractOutcomePayload,
@@ -2035,6 +2036,96 @@ export class MockEngine implements EngineClient {
 				}
 			]
 		};
+	}
+
+	public async listExportForms(): Promise<ExportFormPreview[]> {
+		const year = this.taxYear;
+		const summary = this.calculateDelta().summary;
+		const items: ExportFormPreview[] = [
+			{
+				jurisdiction: 'us',
+				form: 'f1040',
+				code: `Form 1040 (${year})`,
+				name: 'U.S. Individual Income Tax Return',
+				copies: 1
+			}
+		];
+		const has1099b = this.getDocuments().some((doc) => doc.kind.toLowerCase() === '1099-b');
+		if (has1099b && year === 2025) {
+			items.push(
+				{
+					jurisdiction: 'us',
+					form: 'schd',
+					code: 'Schedule D (Form 1040)',
+					name: 'Capital Gains and Losses',
+					copies: 1
+				},
+				{
+					jurisdiction: 'us',
+					form: 'f8949',
+					code: `Form 8949 (${year})`,
+					name: 'Sales and Other Dispositions of Capital Assets',
+					copies: 1
+				}
+			);
+		}
+		if (this.facts.get('us.schb.required') === true || this.getDocuments().some((d) => d.kind === '1099-int' || d.kind === '1099-div')) {
+			items.push({
+				jurisdiction: 'us',
+				form: 'schb',
+				code: 'Schedule B (Form 1040)',
+				name: 'Interest and Ordinary Dividends',
+				copies: 1
+			});
+		}
+		const usJur = summary.jurisdictions.find((j) => j.id === 'us');
+		if (usJur?.refund_or_owed.startsWith('-')) {
+			items.push({
+				jurisdiction: 'us',
+				form: 'f1040v',
+				code: `Form 1040-V (${year})`,
+				name: 'Federal Payment Voucher (balance due)',
+				copies: 1
+			});
+		}
+		for (const jur of summary.jurisdictions) {
+			if (jur.id === 'us') continue;
+			if (jur.id === 'ca') {
+				items.push({
+					jurisdiction: 'ca',
+					form: 'f540',
+					code: `California Form 540 (${year})`,
+					name: 'California Resident Income Tax Return',
+					copies: 1
+				});
+				if (year === 2025) {
+					items.push({
+						jurisdiction: 'ca',
+						form: 'schca',
+						code: `CA Schedule CA (540) (${year})`,
+						name: 'California Adjustments — Residents',
+						copies: 1
+					});
+				}
+			} else if (jur.id === 'ny') {
+				items.push({
+					jurisdiction: 'ny',
+					form: 'it201',
+					code: `New York Form IT-201 (${year})`,
+					name: 'Resident Income Tax Return',
+					copies: 1
+				});
+			} else {
+				items.push({
+					jurisdiction: jur.id,
+					form: 'return',
+					code: `${jur.label} Return (${year})`,
+					name: 'State individual income tax return & schedules',
+					copies: 1
+				});
+			}
+		}
+		return items;
 	}
 
 	public async exportPdf(params: { path: string }): Promise<ExportPdfResult> {

@@ -2,9 +2,11 @@
 	import Icon from './Icon.svelte';
 	import { appState } from '../engine/state.svelte';
 	import type { InstallKind } from '../engine/types';
+	import { isDevVersion } from '../util/version';
 
 	const check = $derived(appState.updateCheck);
-	const hasUpdate = $derived(Boolean(check?.update_available));
+	const isDevBuild = $derived(Boolean(check && isDevVersion(check.current_version)));
+	const hasUpdate = $derived(Boolean(check?.update_available) && !isDevBuild);
 	const canInstall = $derived(
 		Boolean(
 			hasUpdate &&
@@ -185,6 +187,17 @@
 						<h3 class="section-heading">Release notes</h3>
 						<pre class="notes-body">{check.release_notes.trim().slice(0, 2000)}</pre>
 					</div>
+				{/if}
+			{:else if isDevBuild && check}
+				<div class="status-note is-current">
+					<Icon name="info" size={15} />
+					<span>
+						Development build (v{check.current_version}). Auto-updates are disabled on local/dev
+						builds. Latest published release: v{check.latest_version}.
+					</span>
+				</div>
+				{#if check.install_note}
+					<p class="helper-text">{check.install_note}</p>
 				{/if}
 			{:else if check}
 				<div class="status-note is-current">

@@ -168,6 +168,15 @@ pub type DiagnosticsResponse = Vec<Diagnostic>;
 
 /// Source document boxes as decimal strings, for editing and reopening in the UI.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ExportFormPreview {
+    pub jurisdiction: String,
+    pub form: String,
+    pub code: String,
+    pub name: String,
+    pub copies: u32,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct DocumentView {
     pub id: String,
     pub kind: String,

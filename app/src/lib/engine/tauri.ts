@@ -15,6 +15,7 @@ import type {
 	Delta,
 	Diagnostic,
 	Explanation,
+	ExportFormPreview,
 	ExportPdfBytesResult,
 	ExportPdfResult,
 	ExtractOutcomePayload,
@@ -326,6 +327,10 @@ export class TauriEngine implements EngineClient {
 		return await invoke<PdfDocumentPreviewResult>('preview_pdf_documents_bytes', {
 			bytes_base64: params.bytes_base64
 		});
+	}
+
+	public async listExportForms(): Promise<ExportFormPreview[]> {
+		return await invoke<ExportFormPreview[]>('list_export_forms', {});
 	}
 
 	public async exportPdfBytes(): Promise<ExportPdfBytesResult> {

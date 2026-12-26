@@ -161,6 +161,7 @@ fn dispatch(
             let request: ExplainRequest = args(value)?;
             serde_json::to_writer(&mut *out, &session.explain(&request.id)?)?
         }
+        "list_export_forms" => serde_json::to_writer(&mut *out, &session.list_export_forms())?,
         "export_pdf" => serde_json::to_writer(&mut *out, &session.export_pdf(args(value)?)?)?,
         "export_pdf_bytes" => {
             let (bytes, resp) = session.export_pdf_bytes()?;

@@ -1,5 +1,6 @@
 import { MockEngine } from './mock';
 import { TauriEngine } from './tauri';
+import { APP_VERSION } from '../util/version';
 import {
 	GUIDED_TOPICS,
 	PERSONAL_STEPS,
@@ -1423,7 +1424,7 @@ export class TaxAppState {
 			this.updateError = '';
 		}
 		try {
-			const result = await this.engine.checkForUpdates();
+			const result = await this.engine.checkForUpdates(APP_VERSION);
 			this.updateCheck = result;
 			return result;
 		} catch (err) {

@@ -9,7 +9,7 @@ use t4a_money::Money;
 use t4a_pdf::{Cover, FieldMap, PrintedForm, assemble, fill, merge_documents};
 
 use crate::session::{Session, SessionError};
-use crate::types::{ExportPdfRequest, ExportPdfResponse};
+use crate::types::{ExportFormPreview, ExportPdfRequest, ExportPdfResponse};
 fn graph_money(graph: &t4a_graph::Graph, id: &str) -> Money {
     graph.get_value(id).as_money().unwrap_or(Money::ZERO)
 }
@@ -405,35 +405,11 @@ fn load_cached_field_maps(forms_dir: &Path) -> Result<Arc<Vec<FieldMap>>, Sessio
     Ok(arc_maps)
 }
 
-pub fn export_pdf_bytes_impl(
+fn select_active_export_forms<'a>(
     session: &Session,
-) -> Result<(Vec<u8>, ExportPdfResponse), SessionError> {
-    let tax_year = session.handle().tax_year;
-    if tax_year != 2025 {
-        return Err(SessionError::Graph(format!(
-            "Official fillable IRS PDFs for tax year {tax_year} have not been published yet; paper-filing PDF export requires final {tax_year} forms."
-        )));
-    }
-    validate_filing_export(session)?;
-    validate_credit_export(session)?;
-    validate_household_export(session)?;
-
-    let root = session
-        .forms_root()
-        .map(Path::to_path_buf)
-        .unwrap_or_else(find_repo_root);
-    let forms_dir = root.join("forms/2025");
-    if !forms_dir.exists() {
-        return Err(SessionError::Io(
-            forms_dir.display().to_string(),
-            "forms/2025 directory not found".into(),
-        ));
-    }
-
-    let maps = load_cached_field_maps(&forms_dir)?;
-
-    let active_states = active_states(session);
-
+    maps: &'a [FieldMap],
+    active_states: &[String],
+) -> Vec<&'a FieldMap> {
     let g = session.graph();
     let m = |id: &str| graph_money(g, id);
     let b = |id: &str| graph_bool(g, id);
@@ -668,6 +644,663 @@ pub fn export_pdf_bytes_impl(
             m.sequence[digits.len()..].to_string(),
         )
     });
+
+    active_forms
+}
+
+fn export_form_copies(session: &Session, map: &FieldMap) -> Option<u32> {
+    let g = session.graph();
+    let m = |id: &str| graph_money(g, id);
+    if map.jurisdiction == "us" {
+        match map.form.as_str() {
+            "f8863" => {
+                let count = (0..5)
+                    .filter(|i| m(&format!("us.f8863.{i}.aqee")) > Money::ZERO)
+                    .count();
+                Some(count.max(1) as u32)
+            }
+            "schc" => {
+                let count = (0..5).filter(|i| business_reported(session, *i)).count();
+                Some(count.max(1) as u32)
+            }
+            "f8889" => {
+                let count = f8889_active_owners(session).len();
+                (count > 0).then_some(count as u32)
+            }
+            "f8606" => {
+                let count = f8606_active_owners(session).len();
+                (count > 0).then_some(count as u32)
+            }
+            "f8949" if has_f8949_rows(session) => {
+                Some(build_f8949_pages(session, map).len().max(1) as u32)
+            }
+            "f1116" => {
+                let count = f1116_active_categories(session).len();
+                (count > 0).then_some(count as u32)
+            }
+            _ => Some(1),
+        }
+    } else {
+        Some(1)
+    }
+}
+
+fn jurisdiction_display_name(code: &str) -> &'static str {
+    match code {
+        "al" => "Alabama",
+        "ak" => "Alaska",
+        "az" => "Arizona",
+        "ar" => "Arkansas",
+        "ca" => "California",
+        "co" => "Colorado",
+        "ct" => "Connecticut",
+        "de" => "Delaware",
+        "dc" => "District of Columbia",
+        "fl" => "Florida",
+        "ga" => "Georgia",
+        "hi" => "Hawaii",
+        "id" => "Idaho",
+        "il" => "Illinois",
+        "in" => "Indiana",
+        "ia" => "Iowa",
+        "ks" => "Kansas",
+        "ky" => "Kentucky",
+        "la" => "Louisiana",
+        "me" => "Maine",
+        "md" => "Maryland",
+        "ma" => "Massachusetts",
+        "mi" => "Michigan",
+        "mn" => "Minnesota",
+        "ms" => "Mississippi",
+        "mo" => "Missouri",
+        "mt" => "Montana",
+        "ne" => "Nebraska",
+        "nv" => "Nevada",
+        "nh" => "New Hampshire",
+        "nj" => "New Jersey",
+        "nm" => "New Mexico",
+        "ny" => "New York",
+        "nc" => "North Carolina",
+        "nd" => "North Dakota",
+        "oh" => "Ohio",
+        "ok" => "Oklahoma",
+        "or" => "Oregon",
+        "pa" => "Pennsylvania",
+        "pr" => "Puerto Rico",
+        "ri" => "Rhode Island",
+        "sc" => "South Carolina",
+        "sd" => "South Dakota",
+        "tn" => "Tennessee",
+        "tx" => "Texas",
+        "ut" => "Utah",
+        "vt" => "Vermont",
+        "va" => "Virginia",
+        "wa" => "Washington",
+        "wv" => "West Virginia",
+        "wi" => "Wisconsin",
+        "wy" => "Wyoming",
+        _ => "State",
+    }
+}
+
+fn export_form_display(jurisdiction: &str, form: &str, tax_year: u32) -> (String, String) {
+    let explicit: Option<(String, &'static str)> = match (jurisdiction, form) {
+        // Federal (IRS)
+        ("us", "f1040") => Some((
+            format!("Form 1040 ({tax_year})"),
+            "U.S. Individual Income Tax Return",
+        )),
+        ("us", "f1040sr") => Some((
+            format!("Form 1040-SR ({tax_year})"),
+            "U.S. Tax Return for Seniors",
+        )),
+        ("us", "f1040v") => Some((
+            format!("Form 1040-V ({tax_year})"),
+            "Federal Payment Voucher (balance due)",
+        )),
+        ("us", "f1040x") => Some((
+            format!("Form 1040-X ({tax_year})"),
+            "Amended U.S. Individual Income Tax Return",
+        )),
+        ("us", "sch1") => Some((
+            "Schedule 1 (Form 1040)".into(),
+            "Additional Income and Adjustments to Income",
+        )),
+        ("us", "sch1a") => Some(("Schedule 1-A (Form 1040)".into(), "Additional Deductions")),
+        ("us", "sch2") => Some(("Schedule 2 (Form 1040)".into(), "Additional Taxes")),
+        ("us", "sch3") => Some((
+            "Schedule 3 (Form 1040)".into(),
+            "Additional Credits and Payments",
+        )),
+        ("us", "scha") => Some(("Schedule A (Form 1040)".into(), "Itemized Deductions")),
+        ("us", "schb") => Some((
+            "Schedule B (Form 1040)".into(),
+            "Interest and Ordinary Dividends",
+        )),
+        ("us", "schc") => Some((
+            "Schedule C (Form 1040)".into(),
+            "Profit or Loss From Business",
+        )),
+        ("us", "schd") => Some(("Schedule D (Form 1040)".into(), "Capital Gains and Losses")),
+        ("us", "sche") => Some((
+            "Schedule E (Form 1040)".into(),
+            "Supplemental Income and Loss",
+        )),
+        ("us", "scheic") => Some(("Schedule EIC (Form 1040)".into(), "Earned Income Credit")),
+        ("us", "schse") => Some(("Schedule SE (Form 1040)".into(), "Self-Employment Tax")),
+        ("us", "sch8812") => Some((
+            "Schedule 8812 (Form 1040)".into(),
+            "Credits for Qualifying Children and Other Dependents",
+        )),
+        ("us", "f1116") => Some((format!("Form 1116 ({tax_year})"), "Foreign Tax Credit")),
+        ("us", "f2210") => Some((
+            format!("Form 2210 ({tax_year})"),
+            "Underpayment of Estimated Tax",
+        )),
+        ("us", "f2441") => Some((
+            format!("Form 2441 ({tax_year})"),
+            "Child and Dependent Care Expenses",
+        )),
+        ("us", "f4562") => Some((
+            format!("Form 4562 ({tax_year})"),
+            "Depreciation and Amortization",
+        )),
+        ("us", "f5329") => Some((
+            format!("Form 5329 ({tax_year})"),
+            "Additional Taxes on Qualified Plans",
+        )),
+        ("us", "f6251") => Some((
+            format!("Form 6251 ({tax_year})"),
+            "Alternative Minimum Tax — Individuals",
+        )),
+        ("us", "f7206") => Some((
+            format!("Form 7206 ({tax_year})"),
+            "Self-Employed Health Insurance Deduction",
+        )),
+        ("us", "f8283") => Some((
+            format!("Form 8283 ({tax_year})"),
+            "Noncash Charitable Contributions",
+        )),
+        ("us", "f8582") => Some((
+            format!("Form 8582 ({tax_year})"),
+            "Passive Activity Loss Limitations",
+        )),
+        ("us", "f8606") => Some((format!("Form 8606 ({tax_year})"), "Nondeductible IRAs")),
+        ("us", "f8863") => Some((
+            format!("Form 8863 ({tax_year})"),
+            "Education Credits (American Opportunity and Lifetime Learning)",
+        )),
+        ("us", "f8880") => Some((
+            format!("Form 8880 ({tax_year})"),
+            "Credit for Qualified Retirement Savings Contributions",
+        )),
+        ("us", "f8889") => Some((
+            format!("Form 8889 ({tax_year})"),
+            "Health Savings Accounts (HSAs)",
+        )),
+        ("us", "f8949") => Some((
+            format!("Form 8949 ({tax_year})"),
+            "Sales and Other Dispositions of Capital Assets",
+        )),
+        ("us", "f8959") => Some((format!("Form 8959 ({tax_year})"), "Additional Medicare Tax")),
+        ("us", "f8960") => Some((
+            format!("Form 8960 ({tax_year})"),
+            "Net Investment Income Tax",
+        )),
+        ("us", "f8995") => Some((
+            format!("Form 8995 ({tax_year})"),
+            "Qualified Business Income Deduction Simplified Computation",
+        )),
+        ("us", "f8995a") => Some((
+            format!("Form 8995-A ({tax_year})"),
+            "Qualified Business Income Deduction",
+        )),
+
+        // California (FTB)
+        ("ca", "f540") => Some((
+            format!("California Form 540 ({tax_year})"),
+            "California Resident Income Tax Return",
+        )),
+        ("ca", "f540nr") => Some((
+            format!("California Form 540NR ({tax_year})"),
+            "California Nonresident or Part-Year Resident Return",
+        )),
+        ("ca", "schca") => Some((
+            format!("CA Schedule CA (540) ({tax_year})"),
+            "California Adjustments — Residents",
+        )),
+        ("ca", "schcanr") => Some((
+            format!("CA Schedule CA (540NR) ({tax_year})"),
+            "California Adjustments — Nonresidents or Part-Year Residents",
+        )),
+        ("ca", "schd") => Some((
+            format!("CA Schedule D (540) ({tax_year})"),
+            "California Capital Gain or Loss Adjustment",
+        )),
+        ("ca", "f3506") => Some((
+            format!("FTB 3506 ({tax_year})"),
+            "Child and Dependent Care Expenses Credit",
+        )),
+        ("ca", "f3514") => Some((
+            format!("FTB 3514 ({tax_year})"),
+            "California Earned Income Tax Credit",
+        )),
+        ("ca", "f3532") => Some((
+            format!("FTB 3532 ({tax_year})"),
+            "Head of Household Filing Status Schedule",
+        )),
+        ("ca", "f3801") => Some((
+            format!("FTB 3801 ({tax_year})"),
+            "Passive Activity Loss Limitations",
+        )),
+        ("ca", "f3885a") => Some((
+            format!("FTB 3885A ({tax_year})"),
+            "Depreciation and Amortization Adjustments",
+        )),
+        ("ca", "f5805") => Some((
+            format!("FTB 5805 ({tax_year})"),
+            "Underpayment of Estimated Tax by Individuals",
+        )),
+
+        // New York (NYS-DTF)
+        ("ny", "it201") => Some((
+            format!("New York Form IT-201 ({tax_year})"),
+            "Resident Income Tax Return",
+        )),
+        ("ny", "it201att") => Some((
+            format!("NY Form IT-201-ATT ({tax_year})"),
+            "Other Tax Credits and Taxes",
+        )),
+        ("ny", "it201v") => Some((
+            format!("NY Form IT-201-V ({tax_year})"),
+            "Payment Voucher for Income Tax Returns",
+        )),
+        ("ny", "it203") => Some((
+            format!("New York Form IT-203 ({tax_year})"),
+            "Nonresident and Part-Year Resident Return",
+        )),
+        ("ny", "it203att") => Some((
+            format!("NY Form IT-203-ATT ({tax_year})"),
+            "Other Tax Credits and Taxes (Nonresident)",
+        )),
+        ("ny", "it203b") => Some((
+            format!("NY Form IT-203-B ({tax_year})"),
+            "Nonresident and Part-Year Resident Income Allocation",
+        )),
+        ("ny", "it2") => Some((
+            format!("NY Form IT-2 ({tax_year})"),
+            "Summary of W-2 Statements",
+        )),
+        ("ny", "it1099r") => Some((
+            format!("NY Form IT-1099-R ({tax_year})"),
+            "Summary of Federal Form 1099-R Statements",
+        )),
+        ("ny", "it112r") => Some((
+            format!("NY Form IT-112-R ({tax_year})"),
+            "New York State Resident Credit",
+        )),
+        ("ny", "it196") => Some((
+            format!("NY Form IT-196 ({tax_year})"),
+            "New York Resident, Nonresident, and Part-Year Itemized Deductions",
+        )),
+        ("ny", "it209") => Some((
+            format!("NY Form IT-209 ({tax_year})"),
+            "Claim for Noncustodial Parent New York State Earned Income Credit",
+        )),
+        ("ny", "it213") => Some((
+            format!("NY Form IT-213 ({tax_year})"),
+            "Claim for Empire State Child Credit",
+        )),
+        ("ny", "it214") => Some((
+            format!("NY Form IT-214 ({tax_year})"),
+            "Claim for Real Property Tax Credit",
+        )),
+        ("ny", "it215") => Some((
+            format!("NY Form IT-215 ({tax_year})"),
+            "Claim for Earned Income Credit",
+        )),
+        ("ny", "it216") => Some((
+            format!("NY Form IT-216 ({tax_year})"),
+            "Claim for Child and Dependent Care Credit",
+        )),
+        ("ny", "it225") => Some((
+            format!("NY Form IT-225 ({tax_year})"),
+            "New York State Modifications",
+        )),
+        ("ny", "it227") => Some((
+            format!("NY Form IT-227 ({tax_year})"),
+            "New York State Voluntary Contributions",
+        )),
+        ("ny", "it272") => Some((
+            format!("NY Form IT-272 ({tax_year})"),
+            "Claim for College Tuition Credit or Itemized Deduction",
+        )),
+        ("ny", "it360_1") => Some((
+            format!("NY Form IT-360.1 ({tax_year})"),
+            "Change of City Resident Status",
+        )),
+        ("ny", "it2105_9") => Some((
+            format!("NY Form IT-2105.9 ({tax_year})"),
+            "Underpayment of Estimated Tax by Individuals",
+        )),
+        ("ny", "y203") => Some((
+            format!("NY Form Y-203 ({tax_year})"),
+            "Yonkers Nonresident Earnings Tax Return",
+        )),
+
+        // Other states, DC, and Puerto Rico
+        ("al", "f40") => Some((
+            format!("Alabama Form 40 ({tax_year})"),
+            "Individual Income Tax Return",
+        )),
+        ("ar", "f1000f") => Some((
+            format!("Arkansas Form AR1000F ({tax_year})"),
+            "Full Year Resident Individual Income Tax Return",
+        )),
+        ("az", "f140") => Some((
+            format!("Arizona Form 140 ({tax_year})"),
+            "Resident Personal Income Tax Return",
+        )),
+        ("co", "dr0104") => Some((
+            format!("Colorado Form DR 0104 ({tax_year})"),
+            "Colorado Individual Income Tax Return",
+        )),
+        ("ct", "f1040") => Some((
+            format!("Connecticut Form CT-1040 ({tax_year})"),
+            "Resident Income Tax Return",
+        )),
+        ("dc", "d40") => Some((
+            format!("DC Form D-40 ({tax_year})"),
+            "Individual Income Tax Return",
+        )),
+        ("dc", "schi") => Some((
+            format!("DC Schedule I ({tax_year})"),
+            "Additions to and Subtractions from Federal AGI",
+        )),
+        ("dc", "schs") => Some((
+            format!("DC Schedule S ({tax_year})"),
+            "Supplemental Information and Dependents",
+        )),
+        ("de", "pitres") => Some((
+            format!("Delaware Form PIT-RES ({tax_year})"),
+            "Resident Individual Income Tax Return",
+        )),
+        ("de", "pitrss") => Some((
+            format!("Delaware Schedule PIT-RSS ({tax_year})"),
+            "Taxpayer Identification & Resident Schedule",
+        )),
+        ("ga", "f500") => Some((
+            format!("Georgia Form 500 ({tax_year})"),
+            "Individual Income Tax Return",
+        )),
+        ("hi", "n11") => Some((
+            format!("Hawaii Form N-11 ({tax_year})"),
+            "Individual Income Tax Return (Resident)",
+        )),
+        ("ia", "ia1040") => Some((
+            format!("Iowa Form IA 1040 ({tax_year})"),
+            "Individual Income Tax Return",
+        )),
+        ("id", "f40") => Some((
+            format!("Idaho Form 40 ({tax_year})"),
+            "Individual Income Tax Return",
+        )),
+        ("il", "il1040") => Some((
+            format!("Illinois Form IL-1040 ({tax_year})"),
+            "Individual Income Tax Return",
+        )),
+        ("in", "it40") => Some((
+            format!("Indiana Form IT-40 ({tax_year})"),
+            "Full-Year Resident Individual Income Tax Return",
+        )),
+        ("ks", "k40") => Some((
+            format!("Kansas Form K-40 ({tax_year})"),
+            "Individual Income Tax Return",
+        )),
+        ("ky", "f740") => Some((
+            format!("Kentucky Form 740 ({tax_year})"),
+            "Individual Income Tax Return",
+        )),
+        ("la", "it540") => Some((
+            format!("Louisiana Form IT-540 ({tax_year})"),
+            "Resident Individual Income Tax Return",
+        )),
+        ("ma", "f1") => Some((
+            format!("Massachusetts Form 1 ({tax_year})"),
+            "Resident Income Tax Return",
+        )),
+        ("md", "f502") => Some((
+            format!("Maryland Form 502 ({tax_year})"),
+            "Resident Income Tax Return",
+        )),
+        ("me", "f1040me") => Some((
+            format!("Maine Form 1040ME ({tax_year})"),
+            "Individual Income Tax Return",
+        )),
+        ("mi", "mi1040") => Some((
+            format!("Michigan Form MI-1040 ({tax_year})"),
+            "Individual Income Tax Return",
+        )),
+        ("mi", "sch1") => Some((
+            format!("Michigan Schedule 1 ({tax_year})"),
+            "Additions and Subtractions",
+        )),
+        ("mi", "schedulew") => Some((
+            format!("Michigan Schedule W ({tax_year})"),
+            "Withholding Tax Schedule",
+        )),
+        ("mi", "f4884") => Some((
+            format!("Michigan Form 4884 ({tax_year})"),
+            "Pension Schedule",
+        )),
+        ("mn", "m1") => Some((
+            format!("Minnesota Form M1 ({tax_year})"),
+            "Individual Income Tax Return",
+        )),
+        ("mo", "f1040") => Some((
+            format!("Missouri Form MO-1040 ({tax_year})"),
+            "Individual Income Tax Return",
+        )),
+        ("ms", "f80105") => Some((
+            format!("Mississippi Form 80-105 ({tax_year})"),
+            "Resident Individual Income Tax Return",
+        )),
+        ("mt", "f2") => Some((
+            format!("Montana Form 2 ({tax_year})"),
+            "Individual Income Tax Return",
+        )),
+        ("mt", "sch1") => Some((
+            format!("Montana Schedule I ({tax_year})"),
+            "Montana Additions and Subtractions",
+        )),
+        ("nc", "d400") => Some((
+            format!("North Carolina Form D-400 ({tax_year})"),
+            "Individual Income Tax Return",
+        )),
+        ("nc", "d400scha") => Some((
+            format!("NC Form D-400 Schedule A ({tax_year})"),
+            "N.C. Itemized Deductions",
+        )),
+        ("nc", "d400schs") => Some((
+            format!("NC Form D-400 Schedule S ({tax_year})"),
+            "Supplemental Schedule",
+        )),
+        ("nd", "nd1") => Some((
+            format!("North Dakota Form ND-1 ({tax_year})"),
+            "Individual Income Tax Return",
+        )),
+        ("ne", "f1040n") => Some((
+            format!("Nebraska Form 1040N ({tax_year})"),
+            "Individual Income Tax Return",
+        )),
+        ("nj", "nj1040") => Some((
+            format!("New Jersey Form NJ-1040 ({tax_year})"),
+            "Resident Income Tax Return",
+        )),
+        ("nm", "pit1") => Some((
+            format!("New Mexico Form PIT-1 ({tax_year})"),
+            "Personal Income Tax Return",
+        )),
+        ("oh", "it1040") => Some((
+            format!("Ohio Form IT 1040 ({tax_year})"),
+            "Individual Income Tax Return",
+        )),
+        ("ok", "f511") => Some((
+            format!("Oklahoma Form 511 ({tax_year})"),
+            "Resident Individual Income Tax Return",
+        )),
+        ("or", "or40") => Some((
+            format!("Oregon Form OR-40 ({tax_year})"),
+            "Individual Income Tax Return",
+        )),
+        ("pa", "pa40") => Some((
+            format!("Pennsylvania Form PA-40 ({tax_year})"),
+            "Personal Income Tax Return",
+        )),
+        ("pr", "f482") => Some((
+            format!("Puerto Rico Form 482 ({tax_year})"),
+            "Individual Income Tax Return",
+        )),
+        ("ri", "ri1040") => Some((
+            format!("Rhode Island Form RI-1040 ({tax_year})"),
+            "Resident Individual Income Tax Return",
+        )),
+        ("ri", "schm") => Some((
+            format!("Rhode Island Schedule M ({tax_year})"),
+            "Modifications Increasing and Decreasing Federal AGI",
+        )),
+        ("sc", "sc1040") => Some((
+            format!("South Carolina Form SC1040 ({tax_year})"),
+            "Individual Income Tax Return",
+        )),
+        ("ut", "tc40") => Some((
+            format!("Utah Form TC-40 ({tax_year})"),
+            "Individual Income Tax Return",
+        )),
+        ("va", "f760") => Some((
+            format!("Virginia Form 760 ({tax_year})"),
+            "Resident Individual Income Tax Return",
+        )),
+        ("vt", "in111") => Some((
+            format!("Vermont Form IN-111 ({tax_year})"),
+            "Income Tax Return",
+        )),
+        ("wi", "form1") => Some((
+            format!("Wisconsin Form 1 ({tax_year})"),
+            "Income Tax Return",
+        )),
+        ("wv", "f_it140") => Some((
+            format!("West Virginia Form IT-140 ({tax_year})"),
+            "Personal Income Tax Return",
+        )),
+        _ => None,
+    };
+
+    if let Some((code, name)) = explicit {
+        return (code, name.into());
+    }
+
+    let state = jurisdiction_display_name(jurisdiction);
+    let normalized = form.replace('_', " ").to_ascii_uppercase();
+    (
+        format!("{state} {normalized} ({tax_year})"),
+        "Official tax form or schedule".into(),
+    )
+}
+
+/// Lists the exact official forms that `export_pdf_bytes` will assemble for the current session,
+/// in statutory attachment-sequence order.
+pub fn list_export_forms_impl(session: &Session) -> Vec<ExportFormPreview> {
+    let tax_year = session.handle().tax_year;
+    let active_states = active_states(session);
+    if tax_year != 2025 {
+        let (code, name) = export_form_display("us", "f1040", tax_year);
+        let mut out = vec![ExportFormPreview {
+            jurisdiction: "us".into(),
+            form: "f1040".into(),
+            code,
+            name,
+            copies: 1,
+        }];
+        for st in &active_states {
+            let state = jurisdiction_display_name(st);
+            out.push(ExportFormPreview {
+                jurisdiction: st.clone(),
+                form: "return".into(),
+                code: format!("{state} Return ({tax_year})"),
+                name: "Planned state individual income tax return & schedules".into(),
+                copies: 1,
+            });
+        }
+        return out;
+    }
+
+    let root = session
+        .forms_root()
+        .map(Path::to_path_buf)
+        .unwrap_or_else(find_repo_root);
+    let forms_dir = root.join("forms/2025");
+    let Ok(maps) = load_cached_field_maps(&forms_dir) else {
+        let (code, name) = export_form_display("us", "f1040", tax_year);
+        return vec![ExportFormPreview {
+            jurisdiction: "us".into(),
+            form: "f1040".into(),
+            code,
+            name,
+            copies: 1,
+        }];
+    };
+
+    select_active_export_forms(session, &maps, &active_states)
+        .into_iter()
+        .filter_map(|map| {
+            let copies = export_form_copies(session, map)?;
+            let (code, name) = export_form_display(&map.jurisdiction, &map.form, tax_year);
+            Some(ExportFormPreview {
+                jurisdiction: map.jurisdiction.clone(),
+                form: map.form.clone(),
+                code,
+                name,
+                copies,
+            })
+        })
+        .collect()
+}
+
+pub fn export_pdf_bytes_impl(
+    session: &Session,
+) -> Result<(Vec<u8>, ExportPdfResponse), SessionError> {
+    let tax_year = session.handle().tax_year;
+    if tax_year != 2025 {
+        return Err(SessionError::Graph(format!(
+            "Official fillable IRS PDFs for tax year {tax_year} have not been published yet; paper-filing PDF export requires final {tax_year} forms."
+        )));
+    }
+    validate_filing_export(session)?;
+    validate_credit_export(session)?;
+    validate_household_export(session)?;
+
+    let root = session
+        .forms_root()
+        .map(Path::to_path_buf)
+        .unwrap_or_else(find_repo_root);
+    let forms_dir = root.join("forms/2025");
+    if !forms_dir.exists() {
+        return Err(SessionError::Io(
+            forms_dir.display().to_string(),
+            "forms/2025 directory not found".into(),
+        ));
+    }
+
+    let maps = load_cached_field_maps(&forms_dir)?;
+
+    let active_states = active_states(session);
+
+    let g = session.graph();
+    let m = |id: &str| graph_money(g, id);
+    let b = |id: &str| graph_bool(g, id);
+
+    let active_forms = select_active_export_forms(session, &maps, &active_states);
 
     let mut fed_printed: Vec<PrintedForm> = Vec::new();
     let mut state_printed: BTreeMap<String, Vec<PrintedForm>> = BTreeMap::new();
@@ -5389,6 +6022,28 @@ mod export_bytes_tests {
             assert!(
                 nr_cover_text.contains("Side 5 - Line 126"),
                 "540NR dd line:\n{nr_cover_text}"
+            );
+        }
+    }
+
+    #[test]
+    fn all_2025_field_maps_have_explicit_display_names() {
+        let root = find_repo_root();
+        let forms_dir = root.join("forms/2025");
+        let maps = load_cached_field_maps(&forms_dir).unwrap();
+        assert!(maps.len() >= 117, "expected >=117 2025 field maps");
+        for map in maps.iter() {
+            let (code, name) = export_form_display(&map.jurisdiction, &map.form, 2025);
+            assert_ne!(
+                name, "Official tax form or schedule",
+                "missing explicit export_form_display entry for ({:?}, {:?})",
+                map.jurisdiction, map.form
+            );
+            assert!(
+                !code.contains('_'),
+                "raw underscore leaked into display code for ({:?}, {:?}): {code:?}",
+                map.jurisdiction,
+                map.form
             );
         }
     }

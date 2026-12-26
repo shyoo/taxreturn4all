@@ -343,6 +343,14 @@ export interface PdfDocumentPreviewResult {
 	warnings: ImportWarning[];
 }
 
+export interface ExportFormPreview {
+	jurisdiction: string;
+	form: string;
+	code: string;
+	name: string;
+	copies: number;
+}
+
 export interface ExportPdfBytesResult {
 	bytes_base64: string;
 	pages: number;

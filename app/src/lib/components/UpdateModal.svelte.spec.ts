@@ -89,4 +89,30 @@ describe('UpdateModal', () => {
 		await fireEvent.click(updateBtn);
 		expect(installSpy).toHaveBeenCalledTimes(1);
 	});
+
+	it('shows dev-build notice and hides Update & Restart on versions with +build metadata', () => {
+		appState.updateCheck = {
+			current_version: '0.1.4+2.gdda281b',
+			latest_version: '0.1.4',
+			update_available: true,
+			release_url: 'https://github.com/shyoo/taxreturn4all/releases/tag/v0.1.4',
+			release_notes: '',
+			published_at: '2026-12-25T00:00:00Z',
+			asset_name: 'Tax-Return-4-All_0.1.4_x64-setup.exe',
+			asset_url:
+				'https://github.com/shyoo/taxreturn4all/releases/download/v0.1.4/Tax-Return-4-All_0.1.4_x64-setup.exe',
+			asset_size: 18_000_000,
+			asset_sha256: '111ff57088fa40a0d34048731884b7f8f66d0eaf0f3b3acaa0f3d5331f8ad7ed',
+			install_kind: 'per_user_nsis',
+			can_auto_install_no_uac: true,
+			install_note: 'Per-user install · Updates automatically with no UAC admin prompt.'
+		};
+
+		render(UpdateModal);
+
+		expect(screen.getByText(/Development build \(v0\.1\.4\+2\.gdda281b\)/i)).toBeTruthy();
+		expect(screen.getByText(/Auto-updates are disabled on local\/dev builds/i)).toBeTruthy();
+		expect(screen.queryByRole('button', { name: /Update & Restart/i })).toBeNull();
+		expect(screen.getByRole('button', { name: /View on GitHub/i })).toBeTruthy();
+	});
 });

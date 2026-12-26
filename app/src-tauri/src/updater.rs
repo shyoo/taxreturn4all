@@ -97,6 +97,18 @@ pub fn current_app_version() -> &'static str {
     option_env!("T4A_APP_VERSION").unwrap_or(env!("CARGO_PKG_VERSION"))
 }
 
+/// Returns true when `raw` carries non-empty semver `+build` metadata (e.g. `0.1.4+2.gdda281b`,
+/// `1.4.2+2`, `0.1.4+dirty`, `0.1.4-rc.1+2`), marking a local or development build.
+pub fn is_dev_version(raw: &str) -> bool {
+    raw.trim()
+        .split_once('+')
+        .is_some_and(|(_, meta)| !meta.trim().is_empty())
+}
+
+pub fn update_available_for(current: &str, latest: &str) -> bool {
+    !is_dev_version(current) && is_newer_version(current, latest)
+}
+
 fn settings_path() -> PathBuf {
     t4a_agent::default_data_dir().join(SETTINGS_FILENAME)
 }
@@ -671,7 +683,7 @@ pub async fn check_for_updates(
         }
 
         let latest = release.tag_name.trim_start_matches('v').to_string();
-        let update_available = is_newer_version(&current, &latest);
+        let update_available = update_available_for(&current, &latest);
 
         let selected = select_asset_for_platform(
             &release.assets,
@@ -993,6 +1005,25 @@ mod tests {
         assert!(!is_newer_version("0.1.2", "0.1.1"));
         assert!(!is_newer_version("0.1.1", "0.1.1-rc.4"));
         assert_eq!(parse_semver("not-a-version"), None);
+    }
+
+    #[test]
+    fn dev_versions_never_report_update_available() {
+        assert!(is_dev_version("0.1.4+2.gdda281b"));
+        assert!(is_dev_version("1.4.2+2"));
+        assert!(is_dev_version("0.1.4+dirty"));
+        assert!(is_dev_version("0.1.4-rc.1+2"));
+        assert!(!is_dev_version("0.1.4"));
+        assert!(!is_dev_version("v0.1.4"));
+        assert!(!is_dev_version("0.1.4-rc.1"));
+        assert!(!is_dev_version("0.1.4+"));
+        assert!(!is_dev_version("0.1.4+   "));
+
+        assert!(!update_available_for("0.1.4+2.gdda281b", "0.1.4"));
+        assert!(!update_available_for("0.1.4+2.gdda281b", "0.1.5"));
+        assert!(!update_available_for("1.4.2+2", "2.0.0"));
+        assert!(update_available_for("0.1.3", "0.1.4"));
+        assert!(update_available_for("0.1.4-rc.1", "0.1.4"));
     }
 
     #[test]

@@ -13,6 +13,7 @@ import type {
 	Delta,
 	Diagnostic,
 	Explanation,
+	ExportFormPreview,
 	ExportPdfBytesResult,
 	ExportPdfResult,
 	ExtractOutcomePayload,
@@ -90,6 +91,7 @@ export interface EngineClient {
 	explain(params: { id: LineId }): Promise<Explanation>;
 	getSummary(): Promise<Summary>;
 	getDiagnostics(): Promise<Diagnostic[]>;
+	listExportForms?(): Promise<ExportFormPreview[]>;
 	exportPdf(params: { path: string }): Promise<ExportPdfResult>;
 	exportPdfBytes?(): Promise<ExportPdfBytesResult>;
 	comparePriorReturn(params: { path: string; passphrase?: string }): Promise<YearOverYearComparison>;

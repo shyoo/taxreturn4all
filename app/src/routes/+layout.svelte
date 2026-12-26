@@ -13,6 +13,7 @@
 	import UnsavedChangesDialog from '../lib/components/UnsavedChangesDialog.svelte';
 	import HistoryModal from '../lib/components/HistoryModal.svelte';
 	import UpdateModal from '../lib/components/UpdateModal.svelte';
+	import { APP_VERSION, isDevVersion } from '../lib/util/version';
 
 	let { children } = $props();
 	let mobileMenuOpen = $state(false);
@@ -98,16 +99,18 @@
 						unlistenUpdateProgress = unlistenProg;
 					}
 				});
-				const updateTimer = setTimeout(() => {
-					void appState.loadUpdateSettings().then(() => {
-						if (!disposed && appState.autoCheckUpdates) {
-							void appState.checkForUpdates({ silent: true });
-						}
-					});
-				}, 2500);
+				const updateTimer = isDevVersion(APP_VERSION)
+					? null
+					: setTimeout(() => {
+							void appState.loadUpdateSettings().then(() => {
+								if (!disposed && appState.autoCheckUpdates) {
+									void appState.checkForUpdates({ silent: true });
+								}
+							});
+						}, 2500);
 				cleanups.push(() => {
 					disposed = true;
-					clearTimeout(updateTimer);
+					if (updateTimer !== null) clearTimeout(updateTimer);
 					unlistenClose?.();
 					unlistenUpdateProgress?.();
 				});

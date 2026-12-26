@@ -543,6 +543,11 @@ fn preview_pdf_documents_bytes(
 }
 
 #[tauri::command(rename_all = "snake_case")]
+fn list_export_forms(state: EngineState<'_>) -> Result<Vec<ExportFormPreview>, CommandError> {
+    Ok(lock(&state)?.list_export_forms())
+}
+
+#[tauri::command(rename_all = "snake_case")]
 fn export_pdf_bytes(state: EngineState<'_>) -> Result<ExportPdfBytesResponse, CommandError> {
     let (bytes, resp) = lock(&state)?.export_pdf_bytes()?;
     Ok(ExportPdfBytesResponse {
@@ -1016,6 +1021,7 @@ pub fn run() {
             explain,
             get_summary,
             get_diagnostics,
+            list_export_forms,
             export_pdf,
             export_pdf_bytes,
             compute_amendment,

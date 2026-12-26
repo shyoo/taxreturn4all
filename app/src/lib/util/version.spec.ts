@@ -14,7 +14,7 @@ import {
 	parseTag,
 	planRelease
 } from '../../../../scripts/release-tag.mjs';
-import { formatDisplayVersion } from './version';
+import { formatDisplayVersion, isDevVersion } from './version';
 
 describe('version resolution', () => {
 	it('validates semver strings and strips build metadata', () => {
@@ -142,5 +142,13 @@ describe('formatDisplayVersion', () => {
 			full: '0.1.0+5.gabc1234.dirty',
 			hasBuildMeta: true
 		});
+		expect(isDevVersion('0.1.4+2.gdda281b')).toBe(true);
+		expect(isDevVersion('1.4.2+2')).toBe(true);
+		expect(isDevVersion('0.1.4+dirty')).toBe(true);
+		expect(isDevVersion('0.1.4-rc.1+2')).toBe(true);
+		expect(isDevVersion('0.1.4')).toBe(false);
+		expect(isDevVersion('v0.1.4')).toBe(false);
+		expect(isDevVersion('0.1.4-rc.1')).toBe(false);
+		expect(isDevVersion('0.1.4+')).toBe(false);
 	});
 });

@@ -5,10 +5,18 @@
 	import { PERSONAL_STEPS, type GuidedStageId } from '../engine/guided';
 	import { progressLabel, type ProgressStatus } from '../engine/progress';
 	import { fileDisplayName } from '../util/crypto';
-	import { APP_VERSION, formatDisplayVersion } from '../util/version';
+	import { APP_VERSION, formatDisplayVersion, isDevVersion } from '../util/version';
 
-	let { mobileOpen = $bindable(false) }: { mobileOpen?: boolean } = $props();
-	const displayVersion = formatDisplayVersion(APP_VERSION);
+	let {
+		mobileOpen = $bindable(false),
+		appVersion = APP_VERSION
+	}: { mobileOpen?: boolean; appVersion?: string } = $props();
+	const displayVersion = $derived(formatDisplayVersion(appVersion));
+	const showUpdateAvailable = $derived(
+		Boolean(appState.updateCheck?.update_available) &&
+			!isDevVersion(appVersion) &&
+			!isDevVersion(appState.updateCheck?.current_version ?? '')
+	);
 
 	let saveMenuOpen = $state(false);
 	let saveSplitEl: HTMLDivElement | null = $state(null);
@@ -610,7 +618,7 @@
 				v{isCollapsed ? displayVersion.short : displayVersion.full}
 			</span>
 			{#if !isCollapsed}
-				{#if appState.updateCheck?.update_available}
+				{#if showUpdateAvailable && appState.updateCheck}
 					<button
 						type="button"
 						class="update-available-btn"

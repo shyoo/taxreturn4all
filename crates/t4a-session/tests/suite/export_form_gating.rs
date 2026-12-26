@@ -1074,3 +1074,157 @@ fn f1116_direct_election_within_limit_does_not_export_f1116() {
         resp.forms
     );
 }
+
+#[test]
+fn list_export_forms_matches_exported_pdf_forms_one_for_one() {
+    let mut session = new_session(&["ca"]);
+    set_mfj_taxpayers(&mut session, true);
+    session
+        .add_document(AddDocumentRequest {
+            kind: "w2".into(),
+            owner: "taxpayer".into(),
+            boxes: BTreeMap::from([
+                ("1".into(), "140000.00".into()),
+                ("2".into(), "22000.00".into()),
+                ("15".into(), "CA".into()),
+                ("16".into(), "140000.00".into()),
+                ("17".into(), "9000.00".into()),
+            ]),
+        })
+        .unwrap();
+    session
+        .add_document(AddDocumentRequest {
+            kind: "1099-int".into(),
+            owner: "taxpayer".into(),
+            boxes: BTreeMap::from([("1".into(), "2100.00".into())]),
+        })
+        .unwrap();
+    session
+        .add_document(AddDocumentRequest {
+            kind: "1099-div".into(),
+            owner: "taxpayer".into(),
+            boxes: BTreeMap::from([
+                ("1a".into(), "1800.00".into()),
+                ("1b".into(), "1400.00".into()),
+            ]),
+        })
+        .unwrap();
+    session
+        .add_document(AddDocumentRequest {
+            kind: "1099-b".into(),
+            owner: "taxpayer".into(),
+            boxes: BTreeMap::from([
+                ("entry_mode".into(), "individual".into()),
+                ("1a".into(), "100 sh VTI".into()),
+                ("1b".into(), "2022-05-01".into()),
+                ("1c".into(), "2025-09-15".into()),
+                ("1d".into(), "25000.00".into()),
+                ("1e".into(), "18000.00".into()),
+                ("2".into(), "long".into()),
+                ("5".into(), "true".into()),
+                ("12".into(), "false".into()),
+            ]),
+        })
+        .unwrap();
+    set(&mut session, "us.1099-b.0.records_complete", json!(true));
+    set(&mut session, "us.1099-b.0.wash_sale_reviewed", json!(true));
+    set(&mut session, "us.scha.taxes.real_estate", json!("14000.00"));
+    set(
+        &mut session,
+        "us.scha.taxes.personal_property",
+        json!("1200.00"),
+    );
+    set(&mut session, "us.scha.mortgage.is_eligible", json!(true));
+    set(
+        &mut session,
+        "us.scha.mortgage.newer_acquisition_average",
+        json!("500000.00"),
+    );
+    session
+        .add_document(AddDocumentRequest {
+            kind: "1098".into(),
+            owner: "taxpayer".into(),
+            boxes: BTreeMap::from([
+                ("1".into(), "22000.00".into()),
+                ("2".into(), "500000.00".into()),
+                ("3".into(), "2022-04-01".into()),
+            ]),
+        })
+        .unwrap();
+    set(
+        &mut session,
+        "us.scha.charity.cash_first.0.amount",
+        json!("2500.00"),
+    );
+    set(
+        &mut session,
+        "us.scha.charity.cash_first.0.benefits",
+        json!("0.00"),
+    );
+    set(
+        &mut session,
+        "us.scha.charity.cash_first.0.is_eligible",
+        json!(true),
+    );
+    set(
+        &mut session,
+        "us.scha.charity.cash_first.0.has_acknowledgment",
+        json!(true),
+    );
+    all_months_coverage(&mut session, "taxpayer", "family");
+    all_months_coverage(&mut session, "spouse", "family");
+    set(&mut session, "us.hsa.taxpayer.is_active", json!(true));
+    set(
+        &mut session,
+        "us.hsa.taxpayer.is_eligibility_confirmed",
+        json!(true),
+    );
+    set(
+        &mut session,
+        "us.hsa.taxpayer.contributions",
+        json!("2000.00"),
+    );
+    set(
+        &mut session,
+        "us.hsa.taxpayer.family_allocation",
+        json!("8550.00"),
+    );
+    set(
+        &mut session,
+        "us.hsa.taxpayer.is_family_allocation_confirmed",
+        json!(true),
+    );
+    set(
+        &mut session,
+        "us.hsa.spouse.family_allocation",
+        json!("0.00"),
+    );
+    set(
+        &mut session,
+        "us.hsa.spouse.is_family_allocation_confirmed",
+        json!(true),
+    );
+
+    let preview = session.list_export_forms();
+    let (_bytes, resp) = session.export_pdf_bytes().unwrap();
+
+    let preview_ids: Vec<&str> = preview.iter().map(|f| f.form.as_str()).collect();
+    let exported_ids: Vec<&str> = resp.forms.iter().map(String::as_str).collect();
+    assert_eq!(
+        preview_ids, exported_ids,
+        "list_export_forms must match export_pdf_bytes resp.forms exactly"
+    );
+    assert!(preview_ids.contains(&"f1040"));
+    assert!(preview_ids.contains(&"schb"));
+    assert!(preview_ids.contains(&"schd"));
+    assert!(preview_ids.contains(&"f8949"));
+    assert!(preview_ids.contains(&"scha"));
+    assert!(preview_ids.contains(&"f8889"));
+    assert!(preview_ids.contains(&"f540"));
+    assert!(preview_ids.contains(&"schca"));
+    for item in &preview {
+        assert!(!item.code.is_empty());
+        assert!(!item.name.is_empty());
+        assert!(item.copies >= 1);
+    }
+}

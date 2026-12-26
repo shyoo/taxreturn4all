@@ -222,11 +222,11 @@ mkdir -p "$OUT_DIR"
 for t in "${TARGETS[@]}"; do
   echo "==> Building Tauri macOS target: $t"
   if [ "$NO_BUNDLE" -eq 1 ]; then
-    npm --prefix app exec -- tauri build --target "$t" --no-bundle --config "$TMP_CFG"
+    T4A_APP_VERSION="$APP_VERSION" npm --prefix app exec -- tauri build --target "$t" --no-bundle --config "$TMP_CFG"
     continue
   fi
 
-  npm --prefix app exec -- tauri build --target "$t" --bundles dmg --config "$TMP_CFG"
+  T4A_APP_VERSION="$APP_VERSION" npm --prefix app exec -- tauri build --target "$t" --bundles dmg --config "$TMP_CFG"
 
   BUNDLE_ROOT="$REPO_ROOT/app/src-tauri/target/$t/release/bundle"
   APP_PATH="$(find "$BUNDLE_ROOT/macos" -maxdepth 2 -name '*.app' -print -quit 2>/dev/null || true)"

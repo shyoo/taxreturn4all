@@ -215,11 +215,33 @@ describe('Sidebar foldable tree navigation', () => {
 			install_note: 'Per-user install · Updates automatically with no UAC admin prompt.'
 		};
 		cleanup();
-		render(Sidebar);
+		render(Sidebar, { props: { appVersion: '0.1.1' } });
 
 		const updateBtn = screen.getByTestId('update-available-btn');
 		expect(updateBtn.textContent).toContain('Update v0.1.2');
 		await fireEvent.click(updateBtn);
 		expect(appState.updateDialogOpen).toBe(true);
+	});
+
+	it('never shows the Update pill on a dev build with +build metadata', () => {
+		appState.updateCheck = {
+			current_version: '0.1.4+2.gdda281b',
+			latest_version: '0.1.4',
+			update_available: true,
+			release_url: 'https://github.com/shyoo/taxreturn4all/releases/tag/v0.1.4',
+			release_notes: '',
+			install_kind: 'per_user_nsis',
+			can_auto_install_no_uac: true,
+			install_note: 'Per-user install · Updates automatically with no UAC admin prompt.'
+		};
+		render(Sidebar, { props: { appVersion: '0.1.4+2.gdda281b' } });
+
+		expect(screen.queryByTestId('update-available-btn')).toBeNull();
+		expect(screen.getByRole('button', { name: 'Check for updates' })).toBeTruthy();
+
+		cleanup();
+		appState.updateCheck.current_version = '0.1.1';
+		render(Sidebar, { props: { appVersion: '1.4.2+2' } });
+		expect(screen.queryByTestId('update-available-btn')).toBeNull();
 	});
 });

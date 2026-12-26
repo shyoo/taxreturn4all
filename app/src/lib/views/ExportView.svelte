@@ -7,6 +7,7 @@
 		AmendInputs,
 		AmendReturnView,
 		BlankCacheEntry,
+		ExportFormPreview,
 		ExportPdfResult,
 		TaxDocument
 	} from '../engine/types';
@@ -99,6 +100,7 @@
 	let caRequiresFederalCopy = $state(false);
 	let nyIsIt203 = $state(false);
 	let exportDocuments = $state<TaxDocument[]>([]);
+	let engineExportForms = $state<ExportFormPreview[] | null>(null);
 	let checklistChecked = $state<Record<string, boolean>>({});
 	let lastChecklistContext = '';
 
@@ -227,53 +229,104 @@
 		};
 	});
 
-	const includedForms = $derived.by(() => {
+	$effect(() => {
+		void appState.deltaCounter;
+		void appState.hasReturn;
+		void appState.taxYear;
+		const listForms = appState.engine.listExportForms?.bind(appState.engine);
+		if (!listForms || !appState.hasReturn) {
+			engineExportForms = null;
+			return;
+		}
+		let cancelled = false;
+		listForms()
+			.then((forms) => {
+				if (!cancelled) {
+					engineExportForms = Array.isArray(forms) && forms.length > 0 ? forms : null;
+				}
+			})
+			.catch(() => {
+				if (!cancelled) engineExportForms = null;
+			});
+		return () => {
+			cancelled = true;
+		};
+	});
+
+	const includedForms = $derived.by((): ExportFormPreview[] => {
+		if (engineExportForms && engineExportForms.length > 0) {
+			return engineExportForms;
+		}
 		const year = appState.taxYear;
-		const items: { code: string; name: string }[] = [
+		const items: ExportFormPreview[] = [
 			{
+				jurisdiction: 'us',
+				form: 'f1040',
 				code: `Form 1040 (${year})`,
-				name: 'U.S. Individual Income Tax Return'
+				name: 'U.S. Individual Income Tax Return',
+				copies: 1
 			}
 		];
 		if (scheduleBRequired) {
 			items.push({
-				code: `Schedule B (Form 1040)`,
-				name: 'Interest and Ordinary Dividends'
+				jurisdiction: 'us',
+				form: 'schb',
+				code: 'Schedule B (Form 1040)',
+				name: 'Interest and Ordinary Dividends',
+				copies: 1
 			});
 		}
 		if (form1116Required) {
 			items.push({
+				jurisdiction: 'us',
+				form: 'f1116',
 				code: `Form 1116 (${year})`,
-				name: 'Foreign Tax Credit'
+				name: 'Foreign Tax Credit',
+				copies: 1
 			});
 		}
 		if (usOwed) {
 			items.push({
+				jurisdiction: 'us',
+				form: 'f1040v',
 				code: `Form 1040-V (${year})`,
-				name: 'Federal Payment Voucher (balance due)'
+				name: 'Federal Payment Voucher (balance due)',
+				copies: 1
 			});
 		}
 		for (const jur of stateJurisdictions) {
 			if (jur.id === 'ca') {
 				items.push({
+					jurisdiction: 'ca',
+					form: 'f540',
 					code: `California Form 540 (${year})`,
-					name: 'California Resident Income Tax Return'
+					name: 'California Resident Income Tax Return',
+					copies: 1
 				});
 				if (caOwed) {
 					items.push({
+						jurisdiction: 'ca',
+						form: 'f3582',
 						code: `FTB 3582 (${year})`,
-						name: 'California Payment Voucher for Individuals'
+						name: 'California Payment Voucher for Individuals',
+						copies: 1
 					});
 				}
 			} else if (jur.id === 'ny') {
 				items.push({
+					jurisdiction: 'ny',
+					form: 'it201',
 					code: `New York Form IT-201 (${year})`,
-					name: 'New York Resident Income Tax Return'
+					name: 'New York Resident Income Tax Return',
+					copies: 1
 				});
 			} else {
 				items.push({
+					jurisdiction: jur.id,
+					form: 'return',
 					code: `${jur.label} Return (${year})`,
-					name: 'State individual income tax return & schedules'
+					name: 'State individual income tax return & schedules',
+					copies: 1
 				});
 			}
 		}
@@ -656,15 +709,27 @@
 		<div class="card package-card">
 			<div class="card-title-row">
 				<span class="card-icon" aria-hidden="true"><Icon name="document" /></span>
-				<h2 class="card-title">Included Official Forms</h2>
+				<h2 class="card-title">
+					Included Official Forms
+					<span class="forms-count tabular-nums" data-testid="included-forms-count">
+						({includedForms.length})
+					</span>
+				</h2>
 			</div>
 
-			<ul class="forms-checklist">
-				{#each includedForms as item (item.code)}
+			<ul class="forms-checklist" data-testid="included-forms-list">
+				{#each includedForms as item (`${item.jurisdiction}:${item.form}`)}
 					<li class="form-item">
 						<span class="check-icon"><Icon name="check" /></span>
 						<div class="form-details">
-							<span class="f-code">{item.code}</span>
+							<span class="f-code">
+								{item.code}
+								{#if item.copies > 1}
+									<span class="f-copies tabular-nums">
+										· {item.copies} {item.form === 'f8949' ? 'sheets' : 'copies'}
+									</span>
+								{/if}
+							</span>
 							<span class="f-name">{item.name}</span>
 						</div>
 					</li>
@@ -1430,6 +1495,13 @@
 		color: var(--text-primary);
 	}
 
+	.forms-count {
+		font-weight: 500;
+		color: var(--text-muted);
+		font-size: var(--text-sm);
+		margin-left: var(--space-1);
+	}
+
 	.forms-checklist {
 		list-style: none;
 		margin: 0;
@@ -1438,6 +1510,8 @@
 		flex-direction: column;
 		gap: 0;
 		border-top: 1px solid var(--border-subtle);
+		max-height: 24rem;
+		overflow-y: auto;
 	}
 
 	.form-item {
@@ -1466,6 +1540,11 @@
 		font-size: var(--text-xs);
 		font-weight: 700;
 		color: var(--text-primary);
+	}
+
+	.f-copies {
+		font-weight: 500;
+		color: var(--text-muted);
 	}
 
 	.f-name {

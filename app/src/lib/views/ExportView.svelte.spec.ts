@@ -203,4 +203,73 @@ describe('ExportView Paper Mailing Checklist', () => {
 		expect(screen.getByRole('checkbox', { name: /Enclose federal payment/i })).toBeTruthy();
 		expect(screen.getByRole('checkbox', { name: /Verify mailing address/i })).toBeTruthy();
 	});
+
+	it('renders every form returned by engine.listExportForms including sheet/copy counts', async () => {
+		const engine = new MockEngine();
+		await engine.newReturn({ tax_year: 2025, states: ['ca'] });
+		engine.listExportForms = async () => [
+			{
+				jurisdiction: 'us',
+				form: 'f1040',
+				code: 'Form 1040 (2025)',
+				name: 'U.S. Individual Income Tax Return',
+				copies: 1
+			},
+			{
+				jurisdiction: 'us',
+				form: 'schb',
+				code: 'Schedule B (Form 1040)',
+				name: 'Interest and Ordinary Dividends',
+				copies: 1
+			},
+			{
+				jurisdiction: 'us',
+				form: 'f8949',
+				code: 'Form 8949 (2025)',
+				name: 'Sales and Other Dispositions of Capital Assets',
+				copies: 3
+			},
+			{
+				jurisdiction: 'us',
+				form: 'f8889',
+				code: 'Form 8889 (2025)',
+				name: 'Health Savings Accounts (HSAs)',
+				copies: 2
+			},
+			{
+				jurisdiction: 'ca',
+				form: 'f540',
+				code: 'California Form 540 (2025)',
+				name: 'California Resident Income Tax Return',
+				copies: 1
+			},
+			{
+				jurisdiction: 'ca',
+				form: 'schca',
+				code: 'CA Schedule CA (540) (2025)',
+				name: 'California Adjustments — Residents',
+				copies: 1
+			}
+		];
+		appState.engine = engine;
+		appState.taxYear = 2025;
+		appState.hasReturn = true;
+		appState.summary = {
+			jurisdictions: [
+				{ id: 'us', label: 'Federal', refund_or_owed: '500.00', total_tax: '10000.00' },
+				{ id: 'ca', label: 'California', refund_or_owed: '100.00', total_tax: '3000.00' }
+			]
+		};
+		appState.diagnostics = [];
+
+		render(ExportView);
+		const count = await screen.findByTestId('included-forms-count');
+		await waitFor(() => expect(count.textContent?.trim()).toBe('(6)'));
+		const list = screen.getByTestId('included-forms-list');
+		expect(list.textContent).toContain('Form 1040 (2025)');
+		expect(list.textContent).toContain('Schedule B (Form 1040)');
+		expect(list.textContent).toContain('3 sheets');
+		expect(list.textContent).toContain('2 copies');
+		expect(list.textContent).toContain('CA Schedule CA (540) (2025)');
+	});
 });

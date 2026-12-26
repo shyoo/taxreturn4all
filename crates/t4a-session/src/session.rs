@@ -832,6 +832,12 @@ impl Session {
         Ok(self.diagnostics())
     }
 
+    /// Lists all official forms that will be included in the exported PDF package,
+    /// in statutory attachment-sequence order.
+    pub fn list_export_forms(&self) -> Vec<crate::types::ExportFormPreview> {
+        crate::export::list_export_forms_impl(self)
+    }
+
     /// Export complete paper filing PDF package.
     pub fn export_pdf(&self, req: ExportPdfRequest) -> Result<ExportPdfResponse, SessionError> {
         crate::export::export_pdf_impl(self, req)

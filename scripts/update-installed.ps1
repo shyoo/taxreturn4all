@@ -237,6 +237,8 @@ if (-not $SkipBuild) {
 
     Push-Location $AppDir
     $TempConfigPath = $null
+    $PrevAppVersion = $env:T4A_APP_VERSION
+    $env:T4A_APP_VERSION = $AppVersion
     try {
         if (-not $SkipFrontendBuild) {
             $EnsureModulesScript = Join-Path $AppDir "scripts\ensure-node-modules.mjs"
@@ -259,6 +261,11 @@ if (-not $SkipBuild) {
             throw "Tauri build failed with exit code $LASTEXITCODE."
         }
     } finally {
+        if ($null -eq $PrevAppVersion) {
+            Remove-Item Env:T4A_APP_VERSION -ErrorAction SilentlyContinue
+        } else {
+            $env:T4A_APP_VERSION = $PrevAppVersion
+        }
         if ($TempConfigPath -and (Test-Path -LiteralPath $TempConfigPath)) {
             Remove-Item -LiteralPath $TempConfigPath -Force -ErrorAction SilentlyContinue
         }
