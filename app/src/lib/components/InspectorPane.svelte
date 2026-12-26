@@ -464,6 +464,10 @@
 		color: var(--owed);
 	}
 
+	.metric-row.metric-balance span:last-child {
+		font-weight: 700;
+	}
+
 	.inspector-section {
 		display: flex;
 		flex-direction: column;
@@ -658,9 +662,9 @@
 
 	.trace-amount {
 		font-size: var(--text-2xl);
-		font-weight: 800;
+		font-weight: var(--weight-display);
 		color: var(--text-primary);
-		letter-spacing: -0.02em;
+		letter-spacing: var(--tracking-tight);
 	}
 
 	.trace-id {

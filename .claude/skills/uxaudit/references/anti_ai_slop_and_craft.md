@@ -21,6 +21,8 @@ Apply the target project's `docs/DESIGN.md` and `docs/UI_GUIDELINES.md` first wh
 | **Botsplaining / filler microcopy** | Exclamation marks, echoed labels, verbose "Welcome! Here you can conveniently…" filler | Concise, active-voice copy that answers a real user question or gets out of the way |
 | **Wonky alignment & rhythm** | Sibling inputs shifted vertically because one has a caption; uneven padding/gaps; cramped 3-col wrapping | Consistent spacing scale, top-aligned form grid rows (`align-items: start`), comfortable vertical rhythm |
 | **Inconsistent chrome & era drift** | Older views look different from newer views (tabs vs pills, border radii, button weights, icons) | One coherent primitive vocabulary across the whole app |
+| **Typography & font-fallback drift** | Bundled fonts declared in CSS but never loaded (silent fallback to OS default), heavy `800` headings everywhere, or monospace used on dollar amounts/summaries | Load self-hosted variable fonts offline (`Inter Variable` / `JetBrains Mono Variable`), use `600`/`700` headings with `-0.02em` tracking, and reserve monospace strictly for IDs/codes/formulas while using tabular sans for currency |
+| **Noisy secondary & row-destructive actions** | Low-priority skip buttons (`Not needed`) competing equally with primary CTAs, or saturated red `Delete` buttons on every list row | Demote low-priority skip/dismiss buttons to `ghost`, and rest repeated row-level `Delete` buttons in neutral ghost ink that turns red on hover/focus |
 | **Mid-page inline expansion** | Clicking Add/Edit inserts a giant multi-field form in the middle of the page, pushing content down | Dedicated modal dialog (`role="dialog"`) or separate view with top-anchored `← Back` |
 
 ---
@@ -57,6 +59,8 @@ Apply the target project's `docs/DESIGN.md` and `docs/UI_GUIDELINES.md` first wh
   7. `empty` — helpful orientation telling the user what belongs here and how to add the first item
   8. `error` — inline, specific, human-readable, telling the user how to fix it
 - **Typography & Layout Stability:**
-  - `font-variant-numeric: tabular-nums` on every financial figure, line number, date column, and count badge.
+  - Bundled offline fonts loaded (`Inter Variable` / `JetBrains Mono Variable` — zero silent fallback to OS defaults).
+  - `font-variant-numeric: tabular-nums` on every financial figure, line number, date column, and count badge using tabular sans (`--font-sans`), reserving monospace (`--font-mono`) strictly for line IDs, codes, formulas, and file paths.
+  - Hairline list rows inside cards instead of sunken 4-sided bordered sub-boxes.
   - Zero horizontal overflow at `1480×960` and `390×844`; mobile touch targets comfortably sized (`>= 44px`).
   - No sticky header/footer overlapping the focused input or bottom buttons without adequate scroll padding.

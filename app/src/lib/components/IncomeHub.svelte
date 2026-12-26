@@ -368,9 +368,11 @@
 	.doc-card-amount {
 		margin-top: auto;
 		padding-top: var(--space-1);
-		font-family: var(--font-mono);
+		font-family: var(--font-sans);
+		font-variant-numeric: tabular-nums;
+		font-feature-settings: "tnum" 1, "cv02" 1, "cv03" 1, "cv04" 1, "cv11" 1;
 		font-size: var(--text-xs);
-		font-weight: 700;
+		font-weight: var(--weight-num);
 		color: var(--refund);
 		line-height: 1.25;
 	}

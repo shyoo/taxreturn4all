@@ -4753,17 +4753,21 @@
 		align-items: center;
 		gap: 5px;
 		padding: var(--space-1-5) var(--space-2-5);
-		border: 1px solid var(--error-border);
+		border: 1px solid transparent;
 		border-radius: var(--radius-md);
-		background: var(--error-bg);
-		color: var(--error);
+		background: transparent;
+		color: var(--text-muted);
 		font-size: var(--text-xs);
-		font-weight: 600;
+		font-weight: 500;
 		cursor: pointer;
+		transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
 	}
 
-	.btn-delete-sm:hover {
-		filter: brightness(0.96);
+	.btn-delete-sm:hover,
+	.btn-delete-sm:focus-visible {
+		border-color: var(--error-border);
+		background: var(--error-bg);
+		color: var(--error);
 	}
 
 	.editor-page {
@@ -4993,9 +4997,11 @@
 	}
 
 	.doc-chip-sub {
-		font-size: var(--text-2xs);
+		font-size: var(--text-xs);
 		color: var(--text-secondary);
-		font-family: var(--font-mono);
+		font-family: var(--font-sans);
+		font-variant-numeric: tabular-nums;
+		font-feature-settings: "tnum" 1, "cv02" 1, "cv03" 1, "cv04" 1, "cv11" 1;
 	}
 
 	.paper-w2-card {
@@ -5047,7 +5053,7 @@
 
 	.form-code {
 		font-size: var(--text-lg);
-		font-weight: 800;
+		font-weight: var(--weight-display);
 		color: var(--text-primary);
 		font-family: var(--font-mono);
 	}

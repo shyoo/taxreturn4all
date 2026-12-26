@@ -39,21 +39,44 @@ Always reference CSS custom properties — never scatter raw hex codes in compon
 | Elevated | `--bg-surface-elevated: #ffffff` | `#1b2435` | Modals, popovers, drawers |
 | Sunken | `--bg-surface-sunken: #f3f2ed` | `#090d14` | Quiet recessed tracks, table heads |
 | Borders | `--border-subtle: #e7e5df` / `--border-default: #d6d3cb` / `--border-strong: #a8a29e` | `#1e293b` / `#2d3b50` / `#475569` | Hairlines (`subtle`), inputs (`default`), hover/active (`strong`) |
-| Ink | `--text-primary: #18181b` / `--text-secondary: #44403c` / `--text-muted: #78716c` | `#f8fafc` / `#cbd5e1` / `#94a3b8` | Headings/values, body copy, captions |
-| Civic Blue (Action) | `--primary: #0284c7` (`hover: #0369a1`, `subtle: #e0f2fe`) | `#38bdf8` (`hover: #7dd3fc`) | Primary CTAs, focus rings, active nav, info links |
-| Refund / Done | `--refund: #059669` (`bg: #ecfdf5`, `border: #a7f3d0`) | `#10b981` | Refunds, entered/completed records, verified checkboxes |
-| Owed / Warning | `--owed` / `--warning: #b45309` (`bg: #fffbeb`, `border: #fde68a`) | `#fbbf24` | Balance due, missing recommended info, caution notes |
-| Error | `--error: #dc2626` (`bg: #fef2f2`, `border: #fecaca`) | `#f87171` | Invalid inputs, blocking filing issues, destructive actions |
+| Ink | `--text-primary: #18181b` / `--text-secondary: #44403c` / `--text-muted: #57534e` | `#f8fafc` / `#cbd5e1` / `#94a3b8` | Headings/values, body copy, captions |
+| Civic Blue (Action) | `--primary: #0369a1` (`hover: #075985`, `subtle: #e0f2fe`) | `#38bdf8` (`hover: #7dd3fc`) | Primary CTAs, focus rings, active nav, info links |
+| Refund / Done | `--refund: #047857` (`bg: #ecfdf5`, `border: #a7f3d0`) | `#10b981` | Refunds, entered/completed records, verified checkboxes |
+| Owed / Warning | `--owed` / `--warning: #92400e` (`bg: #fffbeb`, `border: #fde68a`) | `#fbbf24` | Balance due, missing recommended info, caution notes |
+| Error | `--error: #b91c1c` (`bg: #fef2f2`, `border: #fecaca`) | `#f87171` | Invalid inputs, blocking filing issues, destructive actions |
 | Unsupported | `--unsupported: #7e22ce` (`bg: #faf5ff`, `border: #e9d5ff`) | `#c084fc` | Explicit engine scope refusals |
 
 - **Typography:**
-  - `--font-sans`: `Inter` with native OS fallbacks (`-apple-system`, `Segoe UI`, `Roboto`).
-  - `--font-mono`: `JetBrains Mono` (monospace fallback) for IRS codes, EIN/SSN masks, formulas.
-  - **Tabular numerals (`.tabular-nums`)** on **every** dollar amount, tax rate, line number, and
-    badge count so columns align effortlessly.
+  - `--font-sans`: bundled offline `@fontsource-variable/inter` (`"Inter Variable"`, OFL-1.1) with native OS fallbacks (`-apple-system`, `Segoe UI`, `Roboto`). Body enables OpenType disambiguated numerals/letters (`cv02`, `cv03`, `cv04`, `cv11`).
+  - `--font-mono`: bundled offline `@fontsource-variable/jetbrains-mono` (`"JetBrains Mono Variable"`, OFL-1.1) strictly for IRS line IDs, EIN/SSN masks, file paths, formulas, and codes — **not** currency values or list summaries.
+  - **Tabular sans numerals (`.tabular-nums`)** on **every** dollar amount, tax rate, line count, and KPI metric (`font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1, "cv02" 1, "cv03" 1, "cv04" 1, "cv11" 1;`) so columns align without heavy monospace noise.
   - **Scale:** `--text-2xs: 0.7rem` (eyebrow/uppercase labels only — never body copy), `--text-xs: 0.75rem`,
     `--text-sm: 0.8125rem`, `--text-base: 0.875rem`, `--text-lg: 1.0625rem`, `--text-xl: 1.2rem`,
     `--text-2xl: 1.4rem`, `--text-3xl: 1.65rem`.
+  - **Tracking & Weights:** `--tracking-tight: -0.02em`, `--tracking-snug: -0.01em`, `--tracking-eyebrow: 0.06em`, `--weight-heading: 600`, `--weight-display: 700`, `--weight-num: 600`.
+
+### Typography Roles
+
+| Role | Family | Size | Weight | Tracking | Usage |
+| --- | --- | --- | --- | --- | --- |
+| Display / Hero | `--font-sans` | `--text-2xl` | `--weight-display` (`700`) | `--tracking-tight` | Welcome hero title, large trace/KPI figures |
+| Page Title | `--font-sans` | `--text-xl` | `--weight-heading` (`600`) | `--tracking-tight` | `Forms`, `Review`, `Export` view headers |
+| Section / Card Title | `--font-sans` | `--text-base`–`--text-sm` | `600`–`700` | normal | Hub headers, card titles, form banners |
+| Body / UI Label | `--font-sans` | `--text-sm`–`--text-base` | `400`–`500` | normal | Prose, descriptions, controls |
+| Tabular Currency / Metric | `--font-sans` | inherits | `--weight-num` (`600`) | `tnum` + `cv11` | Form line amounts, doc summaries, KPIs, ledger balances |
+| Eyebrow / Column Header | `--font-sans` | `--text-2xs` | `700` | `--tracking-eyebrow` | Uppercase section & table headers |
+| Code / Line ID | `--font-mono` | `--text-xs` | `400`–`600` | normal | `us.f1040.l1z`, formulas, file paths, form codes |
+
+### Button Tiers & List-Row Recipes
+
+| Tier | Rest State | Hover / Focus | Usage |
+| --- | --- | --- | --- |
+| Primary | `--primary` fill, `--primary-contrast` ink | `--primary-hover` fill | Single primary CTA per panel (`Generate Filing Package (PDF)`, `Done`, `+ Add a Form`) |
+| Secondary | `--bg-surface`, `1px solid --border-default`, `--text-secondary`/`primary` | `--bg-hover`, `--border-strong` | Alternate actions (`Download / Share`, `Edit`, `Start →`) |
+| Ghost | Transparent fill & border, `--text-muted` | `--bg-hover`, `--border-subtle`, `--text-primary` | Low-priority skip/dismiss actions (`Not needed`) so primary paths stand out |
+| Destructive-hover | Transparent fill & border, `--text-muted` (with `trash` icon) | `--error-bg`, `--error-border`, `--error` | Repeated row-level `Delete` buttons inside multi-row lists (`DocumentsView`) |
+| Destructive (single) | `--error-bg`, `--error-border`, `--error` | subtle darken | Single destructive action inside a dedicated editor header |
+| Hairline List Rows | Transparent row, `border-bottom: 1px solid --border-subtle` | `--bg-hover` (when clickable) | Checklists & items inside bordered cards (e.g., `ExportView` included forms) — never sunken bordered sub-boxes |
 - **Spacing & Radii:**
   - Spacing scale: `--space-1` (`4px`) through `--space-16` (`64px`); standard control height
     `--control-height: 32px` (desktop), `>= 44px` tap targets on mobile (`<= 768px`).

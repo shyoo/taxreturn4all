@@ -396,6 +396,7 @@ async function main() {
 			console.log(txt);
 		} else if (verb === 'probe') {
 			const withAxe = args.includes('--axe');
+			await page.evaluate(() => document.fonts?.ready).catch(() => {});
 			const errRes = await fetch(`${state.controlUrl}/errors`).then((r) => r.json()).catch(() => ({ pageErrors: [], consoleErrors: [] }));
 			const raw = await page.evaluate(collectDomProbe);
 			const axeSummary = withAxe

@@ -1,4 +1,6 @@
 <script lang="ts">
+	import '@fontsource-variable/inter';
+	import '@fontsource-variable/jetbrains-mono';
 	import '../lib/styles/tokens.css';
 	import { onMount } from 'svelte';
 	import { appState } from '../lib/engine/state.svelte';

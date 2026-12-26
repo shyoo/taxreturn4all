@@ -383,4 +383,37 @@ describe('docs/UI_GUIDELINES.md static structural guardrails', () => {
 		}
 		expect(hits, `Unexpected third-party tax-software trademarks:\n${hits.join('\n')}`).toEqual([]);
 	});
+
+	it('bundles offline variable fonts, keeps DESIGN.md tokens synced with tokens.css, and enforces calm button/row tiers', () => {
+		const layoutSrc = readFileSync(resolve(LIB_DIR, '..', 'routes', '+layout.svelte'), 'utf8');
+		expect(layoutSrc).toContain("import '@fontsource-variable/inter';");
+		expect(layoutSrc).toContain("import '@fontsource-variable/jetbrains-mono';");
+
+		const tokensSrc = readFileSync(join(LIB_DIR, 'styles', 'tokens.css'), 'utf8');
+		expect(tokensSrc).toContain('"Inter Variable"');
+		expect(tokensSrc).toContain('"JetBrains Mono Variable"');
+
+		const designMd = readFileSync(resolve(LIB_DIR, '..', '..', '..', 'docs', 'DESIGN.md'), 'utf8');
+		for (const token of ['--primary', '--text-muted', '--refund', '--owed', '--error']) {
+			const tokenMatch = new RegExp(`${token}:\\s*(#[0-9a-f]{6})`, 'i').exec(tokensSrc);
+			expect(tokenMatch, `Expected ${token} in tokens.css`).toBeTruthy();
+			const hex = tokenMatch![1].toLowerCase();
+			expect(
+				designMd.toLowerCase().includes(hex),
+				`docs/DESIGN.md drifted from tokens.css for ${token} (expected ${hex})`
+			).toBe(true);
+		}
+
+		const docsSrc = readFileSync(join(LIB_DIR, 'views', 'DocumentsView.svelte'), 'utf8');
+		expect(docsSrc).toMatch(/\.btn-delete-sm\s*\{[^}]*background:\s*transparent;/s);
+		expect(docsSrc).toMatch(/\.btn-delete-sm:hover[^{]*\{[^}]*background:\s*var\(--error-bg\)/s);
+
+		const topicSrc = readFileSync(join(LIB_DIR, 'components', 'TopicHub.svelte'), 'utf8');
+		expect(topicSrc).toMatch(/\.btn-topic-skip-detail\s*\{[^}]*background:\s*transparent;/s);
+
+		const exportSrc = readFileSync(join(LIB_DIR, 'views', 'ExportView.svelte'), 'utf8');
+		expect(exportSrc).toMatch(
+			/\.form-item\s*\{[^}]*background:\s*transparent;[^}]*border:\s*none;[^}]*border-bottom:\s*1px solid var\(--border-subtle\);/s
+		);
+	});
 });

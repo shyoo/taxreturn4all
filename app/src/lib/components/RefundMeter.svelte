@@ -240,9 +240,10 @@
 	}
 
 	.badge-value {
-		font-family: var(--font-mono);
+		font-family: var(--font-sans);
 		font-variant-numeric: tabular-nums;
-		font-weight: 700;
+		font-feature-settings: "tnum" 1, "cv02" 1, "cv03" 1, "cv04" 1, "cv11" 1;
+		font-weight: var(--weight-num);
 	}
 
 	.meter-badge.pulse {
@@ -349,8 +350,9 @@
 	}
 
 	.stat-val {
-		font-family: var(--font-mono);
+		font-family: var(--font-sans);
 		font-variant-numeric: tabular-nums;
+		font-feature-settings: "tnum" 1, "cv02" 1, "cv03" 1, "cv04" 1, "cv11" 1;
 		font-weight: 500;
 	}
 

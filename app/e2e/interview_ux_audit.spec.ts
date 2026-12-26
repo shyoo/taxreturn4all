@@ -1690,7 +1690,7 @@ test('TopicHub allows marking irrelevant topics Not needed, collapsing in walkth
 	const eduCard = page.locator('.topic-card').filter({ hasText: eduTitle });
 	const careCard = page.locator('.topic-card').filter({ hasText: careTitle });
 
-	// 1. Verify "Not needed" renders as an explicit bordered button (not a borderless transparent label)
+	// 1. Verify "Not needed" renders as a quiet ghost button so primary "Start →" stands out (docs/DESIGN.md)
 	await expect(eduCard).toBeVisible();
 	await expect(eduCard).not.toHaveClass(/skipped-topic/);
 	const eduSkipBtn = eduCard.getByRole('button', { name: `Mark ${eduTitle} as not needed` });
@@ -1698,15 +1698,14 @@ test('TopicHub allows marking irrelevant topics Not needed, collapsing in walkth
 		const cs = getComputedStyle(el);
 		return {
 			borderTopStyle: cs.borderTopStyle,
-			borderTopWidth: parseFloat(cs.borderTopWidth),
 			borderTopColor: cs.borderTopColor,
-			backgroundColor: cs.backgroundColor
+			backgroundColor: cs.backgroundColor,
+			fontWeight: cs.fontWeight
 		};
 	});
-	expect(eduSkipStyles.borderTopStyle).toBe('solid');
-	expect(eduSkipStyles.borderTopWidth).toBeGreaterThanOrEqual(1);
-	expect(eduSkipStyles.borderTopColor).not.toBe('rgba(0, 0, 0, 0)');
-	expect(eduSkipStyles.backgroundColor).not.toBe('rgba(0, 0, 0, 0)');
+	expect(eduSkipStyles.borderTopColor).toBe('rgba(0, 0, 0, 0)');
+	expect(eduSkipStyles.backgroundColor).toBe('rgba(0, 0, 0, 0)');
+	expect(eduSkipStyles.fontWeight).toBe('500');
 
 	// Mark Education as "Not needed" directly from the topic card
 	await eduSkipBtn.click();

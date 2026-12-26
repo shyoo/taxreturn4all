@@ -74,6 +74,7 @@ const wants = (scope, target) => scope === 'all' || scope === target;
 
 async function settle(page, ms = 180) {
 	await page.waitForLoadState('domcontentloaded').catch(() => {});
+	await page.evaluate(() => document.fonts?.ready).catch(() => {});
 	await page.evaluate(
 		() =>
 			new Promise((r) =>
@@ -340,6 +341,18 @@ function buildContactSheetMarkdown(manifest) {
 		}
 		if (p.nestedBorderedCards?.length) {
 			lines.push(`- **Nested Bordered Cards:** ${p.nestedBorderedCards.map((c) => `${c.outer} > ${c.inner}`).slice(0, 5).join(', ')}`);
+		}
+		if (p.unloadedDesignFonts?.length) {
+			lines.push(`- **Unloaded Design Fonts:** ${p.unloadedDesignFonts.join(', ')}`);
+		}
+		if (p.monospaceCurrencyNodes?.length) {
+			lines.push(`- **Currency Typography Issues:** ${p.monospaceCurrencyNodes.map((n) => `${n.cls}[${n.reason}]`).slice(0, 5).join(', ')}`);
+		}
+		if (p.noisyRowDestructiveButtons?.length) {
+			lines.push(`- **Noisy Row Destructive Buttons:** ${p.noisyRowDestructiveButtons.map((b) => `${b.label}(${b.backgroundColor})`).slice(0, 5).join(', ')}`);
+		}
+		if (p.heavyHeadingWeights?.length) {
+			lines.push(`- **Heavy Heading Weights (>=800):** ${p.heavyHeadingWeights.map((h) => `"${h.text}"(${h.fontWeight})`).slice(0, 5).join(', ')}`);
 		}
 		if (p.jargonWithoutHelp?.length) {
 			lines.push(`- **Jargon Without Help:** ${p.jargonWithoutHelp.map((j) => `\`${j.term}\` in "${j.label}"`).slice(0, 5).join('; ')}`);

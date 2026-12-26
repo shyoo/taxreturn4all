@@ -598,6 +598,7 @@ export function collectDomProbe() {
 		'.review-card',
 		'.choice-card',
 		'.status-card',
+		'.form-item',
 		'.repeat-list',
 		'.section-card',
 		'section',
@@ -716,6 +717,80 @@ export function collectDomProbe() {
 
 	const bodyText = (document.body?.innerText || '').replace(/\s+\n/g, '\n').trim();
 
+	/** @type {string[]} */
+	const loadedFontFamilies = [];
+	/** @type {string[]} */
+	const unloadedDesignFonts = [];
+	const declaredSansFont = window.getComputedStyle(document.body).fontFamily || '';
+	if (typeof document.fonts !== 'undefined' && document.fonts && document.fonts.size > 0) {
+		const loadedSet = new Set();
+		for (const f of document.fonts) {
+			if (f.status === 'loaded' && f.family) {
+				loadedSet.add(f.family.replace(/^['"]+|['"]+$/g, ''));
+			}
+		}
+		loadedFontFamilies.push(...loadedSet);
+		if (
+			/\bInter\b/i.test(declaredSansFont) &&
+			!loadedFontFamilies.some((fam) => /^Inter(?:\s+Variable)?$/i.test(fam))
+		) {
+			unloadedDesignFonts.push('Inter Variable');
+		}
+	}
+
+	/** @type {Array<{ cls: string; text: string; reason: 'monospace-currency' | 'missing-tabular-nums' }>} */
+	const monospaceCurrencyNodes = [];
+	const currencyNodeSelector =
+		'.line-amount, .doc-card-amount, .topic-amount, .ded-val, .badge-value, .stat-val, .kpi-val, .doc-chip-sub';
+	const monoStartRe =
+		/^\s*["']?(?:JetBrains Mono|Consolas|Courier|Menlo|Monaco|SFMono|ui-monospace|monospace)/i;
+	for (const el of [...scopeRoot.querySelectorAll(currencyNodeSelector)].filter(isVisible)) {
+		const cs = window.getComputedStyle(el);
+		const cls = (el.className || el.tagName).toString().split(/\s+/).filter(Boolean).slice(0, 2).join('.');
+		const text = cleanText(el).slice(0, 60);
+		if (monoStartRe.test(cs.fontFamily || '')) {
+			monospaceCurrencyNodes.push({ cls, text, reason: 'monospace-currency' });
+		} else if (
+			!(cs.fontVariantNumeric || '').includes('tabular-nums') &&
+			!(cs.fontFeatureSettings || '').includes('tnum')
+		) {
+			monospaceCurrencyNodes.push({ cls, text, reason: 'missing-tabular-nums' });
+		}
+	}
+
+	/** @type {Array<{ label: string; backgroundColor: string }>} */
+	const noisyRowDestructiveButtons = [];
+	const rowDeleteBtns = [...scopeRoot.querySelectorAll('.btn-delete-sm')].filter(isVisible);
+	if (rowDeleteBtns.length >= 2) {
+		for (const btn of rowDeleteBtns) {
+			const bg = window.getComputedStyle(btn).backgroundColor || '';
+			const m = /rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([0-9.]+))?\s*\)/i.exec(bg);
+			if (!m) continue;
+			const r = Number.parseInt(m[1], 10);
+			const g = Number.parseInt(m[2], 10);
+			const b = Number.parseInt(m[3], 10);
+			const a = m[4] === undefined ? 1 : Number.parseFloat(m[4]);
+			if (a > 0.05 && r > g + 25 && r > b + 25) {
+				noisyRowDestructiveButtons.push({
+					label: (cleanText(btn) || 'Delete').slice(0, 40),
+					backgroundColor: bg
+				});
+			}
+		}
+	}
+
+	/** @type {Array<{ text: string; fontWeight: number }>} */
+	const heavyHeadingWeights = [];
+	for (const h of [...scopeRoot.querySelectorAll('h1, h2')].filter(isVisible)) {
+		const weight = Number.parseInt(window.getComputedStyle(h).fontWeight || '400', 10);
+		if (weight >= 800) {
+			heavyHeadingWeights.push({
+				text: cleanText(h).slice(0, 80),
+				fontWeight: weight
+			});
+		}
+	}
+
 	return {
 		viewport: { width: vw, height: vh },
 		scrollWidth: scrollW,
@@ -750,6 +825,11 @@ export function collectDomProbe() {
 		placeholderOnlyInputs: placeholderOnlyInputs.slice(0, 15),
 		helpTriggerAudit: helpTriggerAudit.slice(0, 100),
 		questionHelpCoverage: questionHelpCoverage.slice(0, 80),
+		loadedFontFamilies,
+		unloadedDesignFonts,
+		monospaceCurrencyNodes: monospaceCurrencyNodes.slice(0, 20),
+		noisyRowDestructiveButtons: noisyRowDestructiveButtons.slice(0, 10),
+		heavyHeadingWeights: heavyHeadingWeights.slice(0, 10),
 		visibleTextSample: bodyText.slice(0, 1800)
 	};
 }
@@ -858,6 +938,19 @@ export function analyzeDomProbe(rawProbe, meta = {}) {
 				.join(', ')})`
 		);
 	}
+	if ((rawProbe.unloadedDesignFonts?.length ?? 0) > 0) {
+		autoFlags.push(
+			`🟠 unloadedDesignFonts(${(rawProbe.unloadedDesignFonts ?? []).join(', ')}) — bundled offline fonts did not load`
+		);
+	}
+	if ((rawProbe.monospaceCurrencyNodes?.length ?? 0) > 0) {
+		autoFlags.push(
+			`🟠 currencyTypography(${rawProbe.monospaceCurrencyNodes?.length ?? 0}: ${(rawProbe.monospaceCurrencyNodes ?? [])
+				.map((n) => `${n.cls}[${n.reason}]`)
+				.slice(0, 4)
+				.join(', ')}) — use tabular sans for currency/metrics, not monospace`
+		);
+	}
 	if (meta.includeAxeInAutoFlags && axeSummary && (axeSummary.critical > 0 || axeSummary.serious > 0)) {
 		autoFlags.push(
 			`🟠 axeViolations(critical=${axeSummary.critical}, serious=${axeSummary.serious})`
@@ -874,6 +967,12 @@ export function analyzeDomProbe(rawProbe, meta = {}) {
 	}
 	if ((rawProbe.placeholderOnlyInputs?.length ?? 0) > 0) {
 		uxSignals.push(`placeholderOnlyInputs(${rawProbe.placeholderOnlyInputs?.length ?? 0})`);
+	}
+	if ((rawProbe.noisyRowDestructiveButtons?.length ?? 0) > 0) {
+		uxSignals.push(`noisyRowDestructiveButtons(${rawProbe.noisyRowDestructiveButtons?.length ?? 0})`);
+	}
+	if ((rawProbe.heavyHeadingWeights?.length ?? 0) > 0) {
+		uxSignals.push(`heavyHeadingWeights(${rawProbe.heavyHeadingWeights?.length ?? 0})`);
 	}
 	if (jargonWithoutHelp.length > 0) {
 		uxSignals.push(

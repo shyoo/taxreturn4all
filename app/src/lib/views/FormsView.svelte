@@ -350,8 +350,8 @@
 	.forms-title {
 		margin: 0;
 		font-size: var(--text-xl);
-		font-weight: 800;
-		letter-spacing: -0.02em;
+		font-weight: var(--weight-heading);
+		letter-spacing: var(--tracking-tight);
 		color: var(--text-primary);
 	}
 
@@ -483,7 +483,8 @@
 	}
 
 	.form-list-count {
-		font-family: var(--font-mono);
+		font-family: var(--font-sans);
+		font-variant-numeric: tabular-nums;
 		font-size: 10.5px;
 		color: var(--text-muted);
 	}
@@ -541,8 +542,8 @@
 	}
 
 	.form-list-item.active .form-item-sub {
-		color: var(--primary);
-		opacity: 0.85;
+		color: var(--primary-hover);
+		opacity: 1;
 	}
 
 	.forms-rail-empty {
@@ -624,7 +625,7 @@
 	}
 
 	.lines-count {
-		font-family: var(--font-mono);
+		font-family: var(--font-sans);
 		font-variant-numeric: tabular-nums;
 		font-size: var(--text-xs);
 		color: var(--text-muted);
@@ -714,10 +715,11 @@
 	}
 
 	.line-amount {
-		font-family: var(--font-mono);
+		font-family: var(--font-sans);
 		font-variant-numeric: tabular-nums;
+		font-feature-settings: "tnum" 1, "cv02" 1, "cv03" 1, "cv04" 1, "cv11" 1;
 		font-size: var(--text-sm);
-		font-weight: 600;
+		font-weight: var(--weight-num);
 		color: var(--text-primary);
 	}
 

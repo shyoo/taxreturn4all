@@ -566,8 +566,8 @@
 	.review-title {
 		margin: 0;
 		font-size: var(--text-xl);
-		font-weight: 800;
-		letter-spacing: -0.02em;
+		font-weight: var(--weight-heading);
+		letter-spacing: var(--tracking-tight);
 		color: var(--text-primary);
 	}
 
@@ -609,9 +609,12 @@
 	}
 
 	.kpi-val {
-		font-family: var(--font-mono);
+		font-family: var(--font-sans);
+		font-variant-numeric: tabular-nums;
+		font-feature-settings: "tnum" 1, "cv02" 1, "cv03" 1, "cv04" 1, "cv11" 1;
 		font-size: var(--text-xl);
-		font-weight: 800;
+		font-weight: var(--weight-display);
+		letter-spacing: var(--tracking-tight);
 		color: var(--text-primary);
 	}
 

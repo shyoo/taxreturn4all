@@ -1245,9 +1245,11 @@
 	}
 
 	.ded-val {
-		font-family: var(--font-mono);
+		font-family: var(--font-sans);
+		font-variant-numeric: tabular-nums;
+		font-feature-settings: "tnum" 1, "cv02" 1, "cv03" 1, "cv04" 1, "cv11" 1;
 		font-size: var(--text-sm);
-		font-weight: 700;
+		font-weight: var(--weight-num);
 		color: var(--text-primary);
 	}
 
@@ -1454,9 +1456,11 @@
 	}
 
 	.topic-amount {
-		font-family: var(--font-mono);
+		font-family: var(--font-sans);
+		font-variant-numeric: tabular-nums;
+		font-feature-settings: "tnum" 1, "cv02" 1, "cv03" 1, "cv04" 1, "cv11" 1;
 		font-size: var(--text-xs);
-		font-weight: 700;
+		font-weight: var(--weight-num);
 		color: var(--refund);
 		line-height: 1.25;
 	}
@@ -1717,15 +1721,16 @@
 
 	.btn-topic-skip,
 	.btn-topic-skip-detail {
-		background: var(--bg-surface-sunken);
-		border-color: var(--border-default);
-		color: var(--text-secondary);
+		background: transparent;
+		border-color: transparent;
+		color: var(--text-muted);
+		font-weight: 500;
 	}
 
 	.btn-topic-skip:hover:not(:disabled),
 	.btn-topic-skip-detail:hover:not(:disabled) {
 		background: var(--bg-hover);
-		border-color: var(--border-strong);
+		border-color: var(--border-subtle);
 		color: var(--text-primary);
 	}
 

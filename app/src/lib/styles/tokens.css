@@ -1,8 +1,8 @@
 /* Design Token System — Hybrid Civic Ledger for Tax Return 4 All */
 :root {
 	/* Font Families */
-	--font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-	--font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+	--font-sans: "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	--font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 
 	/* Spacing Scale */
 	--space-0-5: 2px;
@@ -29,6 +29,14 @@
 	--text-xl: 1.2rem;
 	--text-2xl: 1.4rem;
 	--text-3xl: 1.65rem;
+
+	/* Typography Roles & Tracking */
+	--tracking-tight: -0.02em;
+	--tracking-snug: -0.01em;
+	--tracking-eyebrow: 0.06em;
+	--weight-heading: 600;
+	--weight-display: 700;
+	--weight-num: 600;
 
 	/* Border Radius */
 	--radius-sm: 5px;
@@ -177,12 +185,14 @@ body {
 	color: var(--text-primary);
 	background-color: var(--bg-canvas);
 	line-height: 1.4;
+	font-feature-settings: "cv02" 1, "cv03" 1, "cv04" 1, "cv11" 1;
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
 }
 
 .tabular-nums {
 	font-variant-numeric: tabular-nums;
+	font-feature-settings: "tnum" 1, "cv02" 1, "cv03" 1, "cv04" 1, "cv11" 1;
 }
 
 /* Accessible focus outline */

@@ -537,8 +537,8 @@
 
 	.hero-title {
 		font-size: var(--text-2xl);
-		font-weight: 800;
-		letter-spacing: -0.02em;
+		font-weight: var(--weight-display);
+		letter-spacing: var(--tracking-tight);
 		color: var(--text-primary);
 		margin: 0;
 		max-width: 700px;

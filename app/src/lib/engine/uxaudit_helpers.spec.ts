@@ -191,6 +191,36 @@ describe('uxaudit probe detectors', () => {
 			'axe(total=2, crit=1, ser=1, mod=0)'
 		]);
 	});
+
+	it('detects unloaded design fonts, monospace/non-tabular currency, noisy row deletes, and >=800 headings', () => {
+		const analyzed = analyzeDomProbe(
+			{
+				viewport: { width: 1480, height: 960 },
+				horizontalOverflowPx: 0,
+				demoPillVisible: false,
+				visibleHeadings: ['Computed Form Lines'],
+				questionLabels: [],
+				helpTexts: [],
+				diagnostics: [],
+				placeholderTexts: [],
+				clippedElements: [],
+				overlappingInteractive: [],
+				loadedFontFamilies: ['Segoe UI'],
+				unloadedDesignFonts: ['Inter Variable'],
+				monospaceCurrencyNodes: [
+					{ cls: 'line-amount', text: '$1,234.00', reason: 'monospace-currency' },
+					{ cls: 'kpi-val', text: '12', reason: 'missing-tabular-nums' }
+				],
+				noisyRowDestructiveButtons: [{ label: 'Delete', backgroundColor: 'rgb(254, 242, 242)' }],
+				heavyHeadingWeights: [{ text: 'Computed Form Lines', fontWeight: 800 }]
+			},
+			{ pageErrors: [], consoleErrors: [] }
+		);
+		expect(analyzed.autoFlags.some((f) => f.includes('unloadedDesignFonts(Inter Variable)'))).toBe(true);
+		expect(analyzed.autoFlags.some((f) => f.includes('currencyTypography(2:'))).toBe(true);
+		expect(analyzed.uxSignals).toContain('noisyRowDestructiveButtons(1)');
+		expect(analyzed.uxSignals).toContain('heavyHeadingWeights(1)');
+	});
 });
 
 describe('independent uxaudit skill mirror parity', () => {
