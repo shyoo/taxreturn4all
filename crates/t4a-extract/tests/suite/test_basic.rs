@@ -11,8 +11,8 @@ const EXTRACTOR_SUPPORTED_FORMS: &[&str] = &[
     "f1040", "f1040sr", "f1040v", "sch1", "sch1a", "sch2", "sch3", "scha", "schb", "schc", "schd",
     "sche", "scheic", "schse", "sch8812", "f2210", "f2441", "f4562", "f5329", "f6251", "f7206",
     "f8283", "f8582", "f8606", "f8863", "f8880", "f8889", "f8949", "f8959", "f8960", "f8995",
-    "f540", "f540nr", "schca", "schcanr", "f3506", "f3514", "f3532", "f3801", "f3885a", "f5805",
-    "it201", "it201v", "it2", "it1099r", "it196", "it203", "it203b", "it203att", "it209",
+    "f1116", "f540", "f540nr", "schca", "schcanr", "f3506", "f3514", "f3532", "f3801", "f3885a",
+    "f5805", "it201", "it201v", "it2", "it1099r", "it196", "it203", "it203b", "it203att", "it209",
     "it2105_9", "it213", "it214", "it215", "it216", "it225", "it227", "it272", "it360_1", "y203",
     "it112r", "it201att",
 ];
@@ -70,7 +70,7 @@ fn test_classify_all_forty_one_official_forms() {
         .collect::<Vec<_>>();
     map_paths.sort();
 
-    assert_eq!(map_paths.len(), 62);
+    assert_eq!(map_paths.len(), 63);
 
     for map_path in map_paths {
         let content = std::fs::read_to_string(&map_path).unwrap();

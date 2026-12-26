@@ -104,4 +104,21 @@ describe('ForeignTaxTopic Form 1116 section', () => {
 
 		expect(screen.queryByText('3. Form 1116 (Foreign Tax Credit Calculation)')).toBeNull();
 	});
+
+	it('renders Section 3 when general-category foreign income is entered', async () => {
+		const qs = [
+			...makeQuestions(),
+			{
+				fact: 'us.f1116.general.gross_foreign_income',
+				label: 'Foreign-source gross general category income (foreign wages / business)',
+				kind: 'money' as const,
+				value: '20000.00',
+				required: false
+			}
+		];
+
+		render(ForeignTaxTopic, { props: { questions: qs } });
+
+		expect(await screen.findByText('3. Form 1116 (Foreign Tax Credit Calculation)')).toBeTruthy();
+	});
 });

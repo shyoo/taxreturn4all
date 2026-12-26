@@ -327,6 +327,10 @@ fn load_all_field_maps() -> Result<HashMap<String, FieldMap>, t4a_pdf::Error> {
             "f8995a",
             include_str!("../../../forms/2025/f8995a.fields.toml"),
         ),
+        (
+            "f1116",
+            include_str!("../../../forms/2025/f1116.fields.toml"),
+        ),
         ("sch1", include_str!("../../../forms/2025/sch1.fields.toml")),
         (
             "sch1a",

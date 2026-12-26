@@ -501,6 +501,13 @@ pub fn export_pdf_bytes_impl(
                             || m("us.f8995a.schc_l6_carryforward") > Money::ZERO)
                 }
                 "f2210" => m("us.f1040.l38") > Money::ZERO || m("us.f2210.penalty") > Money::ZERO,
+                // irs.i1116.2025 pp. 1-3: emit Form 1116 only when full Form 1116 is active and the
+                // taxpayer did not elect the IRC § 904(j) direct credit without Form 1116.
+                "f1116" => {
+                    b("us.f1116.full_form_active")
+                        && !b("us.f1116.ws.election.l3")
+                        && !f1116_active_categories(session).is_empty()
+                }
                 _ => has_non_zero_values(session, map),
             }
         };
@@ -626,6 +633,35 @@ pub fn export_pdf_bytes_impl(
             form_names.push(map.form.clone());
             continue;
         }
+        if map.form == "f1116" {
+            // irs.i1116.2025 pp. 1, 25: file a separate Form 1116 per active category of income
+            // and complete Part IV (Lines 25-35) on only ONE copy — the one with the largest
+            // Line 24 credit.
+            let mut cats = f1116_active_categories(session);
+            if cats.is_empty() {
+                continue;
+            }
+            let summary_idx = cats
+                .iter()
+                .enumerate()
+                .max_by_key(|(_, cat)| m(&format!("us.f1116.{cat}.l24")))
+                .map(|(i, _)| i)
+                .unwrap_or(0);
+            if summary_idx != 0 {
+                let summary_cat = cats.remove(summary_idx);
+                cats.insert(0, summary_cat);
+            }
+            for (idx, cat) in cats.into_iter().enumerate() {
+                let values = extract_f1116_values_for_category(session, cat, idx == 0);
+                fed_printed.push(
+                    fill(doc.clone(), map, &values)
+                        .and_then(|f| f.flatten())
+                        .map_err(|e| SessionError::Graph(e.to_string()))?,
+                );
+            }
+            form_names.push(map.form.clone());
+            continue;
+        }
         let values = extract_form_values(session, map);
         let filled = fill(doc, map, &values).map_err(|e| SessionError::Graph(e.to_string()))?;
         let printed = filled
@@ -682,7 +718,10 @@ pub fn export_pdf_bytes_impl(
             "Keep a copy of all documents for your records.".into()
         },
     ];
-    if m("us.sch3.l1") > Money::ZERO && !b("us.f1116.ws.election.l3") {
+    if m("us.sch3.l1") > Money::ZERO
+        && !b("us.f1116.ws.election.l3")
+        && !fed_printed.iter().any(|f| f.form_code() == "f1116")
+    {
         fed_attachments.push(
             "Attach Form 1116 (computed values are shown in Forms View -> Form 1116).".into(),
         );
@@ -1574,6 +1613,312 @@ fn f8889_active_owners(session: &Session) -> Vec<&'static str> {
         }
     }
     owners
+}
+
+/// Returns active TY2025 Form 1116 income categories (`passive`, `general`, `branch`)
+/// that have nonzero foreign income, taxes, carryover, or credit.
+fn f1116_active_categories(session: &Session) -> Vec<&'static str> {
+    let g = session.graph();
+    let mut cats = Vec::new();
+    for cat in ["passive", "general", "branch"] {
+        let active = ["l1a", "l8", "l10", "l14", "l24"]
+            .iter()
+            .any(|line| graph_money(g, &format!("us.f1116.{cat}.{line}")) > Money::ZERO);
+        if active {
+            cats.push(cat);
+        }
+    }
+    cats
+}
+
+/// Formats a rational `Rate` to 4 decimal places using exact integer arithmetic (no floats).
+fn format_rate_4(r: t4a_money::Rate) -> String {
+    let scale: i128 = 10_000;
+    let scaled = (r.numerator().abs() * scale + r.denominator() / 2) / r.denominator();
+    format!("{}.{:04}", scaled / scale, scaled % scale)
+}
+
+/// Extracts official PDF field values for one Form 1116 category copy (`passive`, `general`,
+/// or `branch`). Per `irs.i1116.2025` pp. 1, 25, Part IV (Lines 25–35) is populated only on
+/// the single summary copy (`include_part_iv == true`).
+fn extract_f1116_values_for_category(
+    session: &Session,
+    cat: &str,
+    include_part_iv: bool,
+) -> BTreeMap<String, t4a_pdf::Value> {
+    let mut values = BTreeMap::new();
+    let g = session.graph();
+    let m_cat = |field: &str| graph_money(g, &format!("us.f1116.{cat}.{field}"));
+
+    if let Some(name) = resolve_identity_field(session, "id.taxpayer.name") {
+        values.insert("id.taxpayer.name".into(), name);
+    }
+    if let Some(ssn) = resolve_identity_field(session, "id.taxpayer.ssn") {
+        values.insert("id.taxpayer.ssn".into(), ssn);
+    }
+
+    // Category checkbox (irs.f1116.2025 p. 1, boxes b/c/d).
+    let cat_checkbox = match cat {
+        "branch" => Some("us.f1116.l0.cat.b"),
+        "passive" => Some("us.f1116.l0.cat.c"),
+        "general" => Some("us.f1116.l0.cat.d"),
+        _ => None,
+    };
+    if let Some(cb_id) = cat_checkbox {
+        values.insert(cb_id.into(), t4a_pdf::Value::Checkbox(true));
+    }
+    values.insert(
+        "us.f1116.l0.resident_country".into(),
+        t4a_pdf::Value::Text("United States".into()),
+    );
+
+    let countries = [("A", "a"), ("B", "b"), ("C", "c")];
+    let active_countries: Vec<(&str, &str)> = countries
+        .into_iter()
+        .filter(|(upper, _)| {
+            graph_money(g, &format!("us.f1116.{cat}.country.{upper}.gross_income")) > Money::ZERO
+                || graph_money(g, &format!("us.f1116.{cat}.country.{upper}.tax_paid")) > Money::ZERO
+                || graph_money(
+                    g,
+                    &format!("us.f1116.{cat}.country.{upper}.definitely_related_deductions"),
+                ) > Money::ZERO
+        })
+        .collect();
+
+    let l1a = m_cat("l1a");
+    let l2 = m_cat("l2");
+    let l3a = m_cat("l3a");
+    let l3b = m_cat("l3b");
+    let l3c = m_cat("l3c");
+    let l3d = m_cat("l3d");
+    let l3e = m_cat("l3e");
+    let l3f = g
+        .get_value(&format!("us.f1116.{cat}.l3f"))
+        .as_rate()
+        .unwrap_or(t4a_money::Rate::ZERO);
+    let l3g = m_cat("l3g");
+    let l4a = m_cat("l4a");
+    let l4b = m_cat("l4b");
+    let l5 = m_cat("l5");
+    let l6 = m_cat("l6");
+    let l7 = m_cat("l7");
+    let l8 = m_cat("l8");
+
+    values.insert("us.f1116.l8.paid".into(), t4a_pdf::Value::Checkbox(true));
+
+    if active_countries.is_empty() {
+        // Aggregate path (no explicit per-country columns populated).
+        let label = if cat == "passive" && graph_money(g, "us.f1116.ws.election.l1") > Money::ZERO {
+            // irs.i1116.2025 p. 11: mutual fund / RIC pass-through amounts use "RIC".
+            "RIC"
+        } else {
+            "Various"
+        };
+        values.insert("us.f1116.li.a".into(), t4a_pdf::Value::Text(label.into()));
+        values.insert("us.f1116.l1a.a".into(), t4a_pdf::Value::Money(l1a));
+        if l2 > Money::ZERO {
+            values.insert("us.f1116.l2.a".into(), t4a_pdf::Value::Money(l2));
+        }
+        values.insert("us.f1116.l3a.a".into(), t4a_pdf::Value::Money(l3a));
+        if l3b > Money::ZERO {
+            values.insert("us.f1116.l3b.a".into(), t4a_pdf::Value::Money(l3b));
+        }
+        values.insert("us.f1116.l3c.a".into(), t4a_pdf::Value::Money(l3c));
+        values.insert("us.f1116.l3d.a".into(), t4a_pdf::Value::Money(l3d));
+        values.insert("us.f1116.l3e.a".into(), t4a_pdf::Value::Money(l3e));
+        values.insert(
+            "us.f1116.l3f.a".into(),
+            t4a_pdf::Value::Text(format_rate_4(l3f)),
+        );
+        values.insert("us.f1116.l3g.a".into(), t4a_pdf::Value::Money(l3g));
+        if l4a > Money::ZERO {
+            values.insert("us.f1116.l4a.a".into(), t4a_pdf::Value::Money(l4a));
+        }
+        if l4b > Money::ZERO {
+            values.insert("us.f1116.l4b.a".into(), t4a_pdf::Value::Money(l4b));
+        }
+        if l5 > Money::ZERO {
+            values.insert("us.f1116.l5.a".into(), t4a_pdf::Value::Money(l5));
+        }
+        values.insert("us.f1116.l6.a".into(), t4a_pdf::Value::Money(l6));
+
+        if l8 > Money::ZERO {
+            if cat == "passive" {
+                let div_tax = graph_money(g, "us.foreign_tax.1099-div.creditable").min(l8);
+                let int_tax = graph_money(g, "us.foreign_tax.1099-int.creditable")
+                    .min((l8 - div_tax).non_negative());
+                let other_tax = (l8 - div_tax - int_tax).non_negative();
+                if div_tax > Money::ZERO {
+                    values.insert("us.f1116.l8.a.q".into(), t4a_pdf::Value::Money(div_tax));
+                }
+                if int_tax > Money::ZERO {
+                    values.insert("us.f1116.l8.a.s".into(), t4a_pdf::Value::Money(int_tax));
+                }
+                if other_tax > Money::ZERO {
+                    values.insert("us.f1116.l8.a.t".into(), t4a_pdf::Value::Money(other_tax));
+                }
+            } else {
+                values.insert("us.f1116.l8.a.t".into(), t4a_pdf::Value::Money(l8));
+            }
+            values.insert("us.f1116.l8.a.u".into(), t4a_pdf::Value::Money(l8));
+        }
+    } else {
+        // Per-country path (explicit country.A/B/C columns populated).
+        let shared_ded = l3g + l4a + l4b + l5;
+        for (idx, (upper, lower)) in active_countries.iter().enumerate() {
+            let name = g
+                .get_value(&format!("us.f1116.{cat}.country.{upper}.name"))
+                .as_str()
+                .filter(|s| !s.trim().is_empty())
+                .unwrap_or("Various");
+            values.insert(
+                format!("us.f1116.li.{lower}"),
+                t4a_pdf::Value::Text(name.into()),
+            );
+            let g_inc = graph_money(g, &format!("us.f1116.{cat}.country.{upper}.gross_income"));
+            if g_inc > Money::ZERO {
+                values.insert(
+                    format!("us.f1116.l1a.{lower}"),
+                    t4a_pdf::Value::Money(g_inc),
+                );
+            }
+            let ded = graph_money(
+                g,
+                &format!("us.f1116.{cat}.country.{upper}.definitely_related_deductions"),
+            );
+            if ded > Money::ZERO {
+                values.insert(format!("us.f1116.l2.{lower}"), t4a_pdf::Value::Money(ded));
+            }
+            let col_l6 = if idx == 0 { ded + shared_ded } else { ded };
+            if col_l6 > Money::ZERO || idx == 0 {
+                values.insert(
+                    format!("us.f1116.l6.{lower}"),
+                    t4a_pdf::Value::Money(col_l6),
+                );
+            }
+            if idx == 0 {
+                values.insert(format!("us.f1116.l3a.{lower}"), t4a_pdf::Value::Money(l3a));
+                if l3b > Money::ZERO {
+                    values.insert(format!("us.f1116.l3b.{lower}"), t4a_pdf::Value::Money(l3b));
+                }
+                values.insert(format!("us.f1116.l3c.{lower}"), t4a_pdf::Value::Money(l3c));
+                values.insert(format!("us.f1116.l3d.{lower}"), t4a_pdf::Value::Money(l3d));
+                values.insert(format!("us.f1116.l3e.{lower}"), t4a_pdf::Value::Money(l3e));
+                values.insert(
+                    format!("us.f1116.l3f.{lower}"),
+                    t4a_pdf::Value::Text(format_rate_4(l3f)),
+                );
+                values.insert(format!("us.f1116.l3g.{lower}"), t4a_pdf::Value::Money(l3g));
+                if l4a > Money::ZERO {
+                    values.insert(format!("us.f1116.l4a.{lower}"), t4a_pdf::Value::Money(l4a));
+                }
+                if l4b > Money::ZERO {
+                    values.insert(format!("us.f1116.l4b.{lower}"), t4a_pdf::Value::Money(l4b));
+                }
+                if l5 > Money::ZERO {
+                    values.insert(format!("us.f1116.l5.{lower}"), t4a_pdf::Value::Money(l5));
+                }
+            }
+            let t_paid = graph_money(g, &format!("us.f1116.{cat}.country.{upper}.tax_paid"));
+            if t_paid > Money::ZERO {
+                values.insert(
+                    format!("us.f1116.l8.{lower}.t"),
+                    t4a_pdf::Value::Money(t_paid),
+                );
+                values.insert(
+                    format!("us.f1116.l8.{lower}.u"),
+                    t4a_pdf::Value::Money(t_paid),
+                );
+            }
+        }
+    }
+
+    // Page 1 totals.
+    values.insert("us.f1116.l1a".into(), t4a_pdf::Value::Money(l1a));
+    values.insert("us.f1116.l6".into(), t4a_pdf::Value::Money(l6));
+    values.insert("us.f1116.l7".into(), t4a_pdf::Value::Money(l7));
+    if l8 > Money::ZERO {
+        values.insert("us.f1116.l8".into(), t4a_pdf::Value::Money(l8));
+    }
+
+    // Part III (Lines 9–24).
+    let l9 = m_cat("l9");
+    let l10 = m_cat("l10");
+    let l11 = m_cat("l11");
+    let l12 = m_cat("l12");
+    let l13 = m_cat("l13");
+    let l14 = m_cat("l14");
+    let l15 = m_cat("l15");
+    let l16 = m_cat("l16");
+    let l17 = m_cat("l17");
+    let l20 = graph_money(g, "us.f1116.l20");
+    let l21 = m_cat("l21");
+    let l24 = m_cat("l24");
+
+    values.insert("us.f1116.l9".into(), t4a_pdf::Value::Money(l9));
+    if l10 > Money::ZERO {
+        values.insert("us.f1116.l10".into(), t4a_pdf::Value::Money(l10));
+    }
+    values.insert("us.f1116.l11".into(), t4a_pdf::Value::Money(l11));
+    if l12 > Money::ZERO {
+        values.insert("us.f1116.l12".into(), t4a_pdf::Value::Money(l12));
+    }
+    if l13 != Money::ZERO {
+        values.insert("us.f1116.l13".into(), t4a_pdf::Value::Money(l13));
+    }
+    values.insert("us.f1116.l14".into(), t4a_pdf::Value::Money(l14));
+    values.insert("us.f1116.l15".into(), t4a_pdf::Value::Money(l15));
+    if l16 != Money::ZERO {
+        values.insert("us.f1116.l16".into(), t4a_pdf::Value::Money(l16));
+    }
+    values.insert("us.f1116.l17".into(), t4a_pdf::Value::Money(l17));
+    if l17 > Money::ZERO {
+        let l18 = graph_money(g, "us.f1116.l18");
+        let l19 = g
+            .get_value(&format!("us.f1116.{cat}.l19"))
+            .as_rate()
+            .unwrap_or(t4a_money::Rate::ZERO);
+        values.insert("us.f1116.l18".into(), t4a_pdf::Value::Money(l18));
+        values.insert(
+            "us.f1116.l19".into(),
+            t4a_pdf::Value::Text(format_rate_4(l19)),
+        );
+    } else {
+        values.insert("us.f1116.l19".into(), t4a_pdf::Value::Text("0.0000".into()));
+    }
+    values.insert("us.f1116.l20".into(), t4a_pdf::Value::Money(l20));
+    values.insert("us.f1116.l21".into(), t4a_pdf::Value::Money(l21));
+    values.insert("us.f1116.l23".into(), t4a_pdf::Value::Money(l21));
+    values.insert("us.f1116.l24".into(), t4a_pdf::Value::Money(l24));
+
+    // Part IV (Lines 25–35) on the single summary copy only (irs.i1116.2025 pp. 1, 25).
+    // Note: official 2025 Form 1116 maps Line 26 = branch, Line 27 = passive, Line 28 = general.
+    if include_part_iv {
+        let branch_l24 = graph_money(g, "us.f1116.branch.l24");
+        let passive_l24 = graph_money(g, "us.f1116.passive.l24");
+        let general_l24 = graph_money(g, "us.f1116.general.l24");
+        let l32 = graph_money(g, "us.f1116.l32");
+        let l33 = graph_money(g, "us.f1116.l33");
+        let l34 = graph_money(g, "us.f1116.l34");
+        let l35 = graph_money(g, "us.f1116.l35");
+        if branch_l24 > Money::ZERO {
+            values.insert("us.f1116.l26".into(), t4a_pdf::Value::Money(branch_l24));
+        }
+        if passive_l24 > Money::ZERO {
+            values.insert("us.f1116.l27".into(), t4a_pdf::Value::Money(passive_l24));
+        }
+        if general_l24 > Money::ZERO {
+            values.insert("us.f1116.l28".into(), t4a_pdf::Value::Money(general_l24));
+        }
+        values.insert("us.f1116.l32".into(), t4a_pdf::Value::Money(l32));
+        values.insert("us.f1116.l33".into(), t4a_pdf::Value::Money(l33));
+        if l34 > Money::ZERO {
+            values.insert("us.f1116.l34".into(), t4a_pdf::Value::Money(l34));
+        }
+        values.insert("us.f1116.l35".into(), t4a_pdf::Value::Money(l35));
+    }
+
+    values
 }
 
 /// Returns spouses (`"taxpayer"` and/or `"spouse"`) who must file Form 8606

@@ -76,7 +76,7 @@ fn embedded_maps_cover_all_113_2025_field_maps() {
             disk_maps.push((stem, p));
         }
     }
-    assert_eq!(disk_maps.len(), 116);
+    assert_eq!(disk_maps.len(), 117);
 
     let embedded_forms: BTreeSet<String> = readable.values().cloned().collect();
     for (stem, path) in disk_maps {

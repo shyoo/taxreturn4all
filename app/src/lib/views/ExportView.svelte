@@ -73,6 +73,7 @@
 	}
 
 	let scheduleBRequired = $state(false);
+	let form1116Required = $state(false);
 	let caResidencyStatus = $state('');
 	let caRequiresFederalCopy = $state(false);
 	let exportDocuments = $state<TaxDocument[]>([]);
@@ -118,16 +119,17 @@
 		void appState.deltaCounter;
 		void appState.hasReturn;
 		let cancelled = false;
-		appState.engine
-			.explain({ id: 'us.schb.required' })
-			.then((res) => {
-				if (!cancelled) {
-					scheduleBRequired = res?.value === 'true';
-				}
-			})
-			.catch(() => {
-				if (!cancelled) scheduleBRequired = false;
-			});
+		Promise.all([
+			appState.engine.explain({ id: 'us.schb.required' }).catch(() => null),
+			appState.engine.explain({ id: 'us.f1116.full_form_active' }).catch(() => null),
+			appState.engine.explain({ id: 'us.f1116.ws.election.l3' }).catch(() => null)
+		]).then(([schbRes, f1116ActiveRes, f1116DirectRes]) => {
+			if (!cancelled) {
+				scheduleBRequired = schbRes?.value === 'true';
+				form1116Required =
+					f1116ActiveRes?.value === 'true' && f1116DirectRes?.value !== 'true';
+			}
+		});
 		if (caSummary) {
 			Promise.all([
 				appState.engine.explain({ id: 'ca.residency.status' }).catch(() => null),
@@ -174,6 +176,12 @@
 			items.push({
 				code: `Schedule B (Form 1040)`,
 				name: 'Interest and Ordinary Dividends'
+			});
+		}
+		if (form1116Required) {
+			items.push({
+				code: `Form 1116 (${year})`,
+				name: 'Foreign Tax Credit'
 			});
 		}
 		if (usOwed) {

@@ -1312,8 +1312,11 @@ fn classify_candidate(
         }
     }
 
-    // Schedule 1-A (check before Schedule 1)
-    if clean.contains("schedule1-a") || clean.contains("schedule1a") {
+    // Schedule 1-A (check before Schedule 1; exclude Form 1116 which cites Schedule 1-A line 37)
+    if (clean.contains("schedule1-a") || clean.contains("schedule1a"))
+        && !clean.contains("summaryofseparatecreditsfrompartsiii")
+        && !clean.contains("foreigntaxcreditindividualestateortrust")
+    {
         if clean.contains("notaxoncarloaninterest") || clean.contains("partiv") {
             return Some(PageClassification {
                 form: "sch1a".into(),
@@ -1366,6 +1369,28 @@ fn classify_candidate(
             form: "sch3".into(),
             form_page: 1,
         });
+    }
+
+    // Form 1116 (check after Schedule 3 since Schedule 3 Line 1 references Form 1116)
+    if clean.contains("form1116") {
+        if clean.contains("form11162025page2")
+            || clean.contains("figuringthecredit")
+            || clean.contains("summaryofseparatecreditsfrompartsiii")
+        {
+            return Some(PageClassification {
+                form: "f1116".into(),
+                form_page: 2,
+            });
+        }
+        if clean.contains("foreigntaxcredit")
+            || clean.contains("taxableincomeorlossfromsourcesoutsidetheunitedstates")
+            || clean.contains("foreigncountryorusterritory")
+        {
+            return Some(PageClassification {
+                form: "f1116".into(),
+                form_page: 1,
+            });
+        }
     }
 
     // Schedule 8812

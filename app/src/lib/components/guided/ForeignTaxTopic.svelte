@@ -418,7 +418,7 @@
 		{/if}
 	</section>
 
-	{#if f1116PassiveGrossQ && (totalForeignTaxCents > no1116LimitCents || elected === false || f1116PassiveGrossQ.value != null)}
+	{#if f1116PassiveGrossQ && (totalForeignTaxCents > no1116LimitCents || elected === false || f1116PassiveGrossQ.value != null || f1116AdvancedQuestions.some((q) => q.value != null && q.value !== false))}
 		<section class="guided-section" id="section-f1116">
 			<h4 class="section-kicker">3. Form 1116 (Foreign Tax Credit Calculation)</h4>
 			{#if totalForeignTaxCents > no1116LimitCents}

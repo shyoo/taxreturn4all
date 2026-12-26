@@ -125,6 +125,15 @@ retrieved = "2026-12-22"
 sha256 = "3362db81b8ef60cfaa93354858c6c92bac16e63984be0805c6479d272a6ec9aa"
 
 [[source]]
+id = "irs.blank.f1116.2025"
+title = "2025 official blank f1116"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-prior/f1116--2025.pdf"
+revision = "2025"
+retrieved = "2026-12-25"
+sha256 = "2575162f86c37297265c28d3d23ff1d99e06b2b1aeeadf396f5d6e798a8cffc5"
+
+[[source]]
 id = "irs.blank.f1040s8.2025"
 title = "2025 official blank f1040s8"
 publisher = "IRS"

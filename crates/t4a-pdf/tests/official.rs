@@ -126,7 +126,7 @@ fn all_official_blanks_match_registered_sources_and_edition() {
     )
     .unwrap();
     let sources = registry["source"].as_array().unwrap();
-    assert_eq!(sources.len(), 35);
+    assert_eq!(sources.len(), 36);
     run_parallel(sources, |source| {
         assert_eq!(source["revision"].as_str(), Some("2025"));
         let url = source["url"].as_str().unwrap();

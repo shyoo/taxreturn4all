@@ -800,3 +800,277 @@ fn f8959_withholding_credit_with_zero_additional_tax_still_exports_f8959() {
         resp.forms
     );
 }
+
+#[test]
+fn f1116_passive_over_direct_limit_exports_filled_form_1116_and_omits_manual_attachment_note() {
+    let mut session = new_session(&[]);
+    set_single_taxpayer(
+        &mut session,
+        "Morgan",
+        "Sample",
+        "000-00-0121", // pii-ok: synthetic test SSN
+        false,
+    );
+    session
+        .add_document(AddDocumentRequest {
+            kind: "w2".into(),
+            owner: "taxpayer".into(),
+            boxes: BTreeMap::from([
+                ("1".into(), "80000.00".into()),
+                ("2".into(), "10000.00".into()),
+            ]),
+        })
+        .unwrap();
+    session
+        .add_document(AddDocumentRequest {
+            kind: "1099-div".into(),
+            owner: "taxpayer".into(),
+            boxes: BTreeMap::from([
+                ("1a".into(), "8000.00".into()),
+                ("7".into(), "450.00".into()),
+                ("foreign_tax.is_eligible".into(), "true".into()),
+                ("foreign_tax.refundable_excess".into(), "0.00".into()),
+                ("foreign_tax.related_payment_tax".into(), "0.00".into()),
+            ]),
+        })
+        .unwrap();
+    set(
+        &mut session,
+        "us.f1116.passive.gross_foreign_income",
+        json!("8000.00"),
+    );
+
+    let l35 = session
+        .graph()
+        .get_value("us.f1116.l35")
+        .as_money()
+        .unwrap();
+    assert!(l35 > Money::ZERO, "expected positive Form 1116 credit");
+    assert_eq!(
+        session.graph().get_value("us.sch3.l1").as_money(),
+        Some(l35)
+    );
+    let expected_dollars = ((l35.cents() + 50) / 100).to_string();
+
+    let (bytes, resp) = session.export_pdf_bytes().unwrap();
+    assert!(
+        resp.forms.contains(&"f1116".to_string()),
+        "Form 1116 must be exported when taxes exceed direct limit: forms={:?}",
+        resp.forms
+    );
+    let doc = Document::load_mem(&bytes).unwrap();
+    let cover = doc.extract_text(&[1]).unwrap();
+    assert!(
+        !cover.contains("Attach Form 1116"),
+        "cover sheet should not ask user to manually attach generated Form 1116:\n{cover}"
+    );
+
+    let mut f1116_p1 = Vec::new();
+    let mut f1116_p2 = Vec::new();
+    for p in 1..=(doc.get_pages().len() as u32) {
+        let txt = doc.extract_text(&[p]).unwrap();
+        if txt.contains("Form 1116") && txt.contains("Foreign Country or U.S. Territory") {
+            f1116_p1.push(txt);
+        } else if txt.contains("Form 1116 (2025)") && txt.contains("Figuring the Credit") {
+            f1116_p2.push(txt);
+        }
+    }
+    assert_eq!(f1116_p1.len(), 1, "expected 1 Form 1116 page 1");
+    assert_eq!(f1116_p2.len(), 1, "expected 1 Form 1116 page 2");
+    assert!(f1116_p1[0].contains("RIC"), "expected RIC label on line i");
+    assert!(
+        f1116_p1[0].contains("8000"),
+        "expected gross income 8000 on page 1"
+    );
+    assert!(
+        f1116_p1[0].contains("450"),
+        "expected foreign tax 450 on page 1"
+    );
+    assert!(
+        f1116_p2[0].contains(&expected_dollars),
+        "expected credit {expected_dollars} on page 2"
+    );
+}
+
+#[test]
+fn f1116_multi_category_passive_and_general_exports_two_copies_with_part_iv_on_largest_only() {
+    let mut session = new_session(&[]);
+    set_single_taxpayer(
+        &mut session,
+        "Morgan",
+        "Sample",
+        "000-00-0122", // pii-ok: synthetic test SSN
+        false,
+    );
+    set(&mut session, "us.taxpayer.dob", json!("1960-05-01"));
+    session
+        .add_document(AddDocumentRequest {
+            kind: "w2".into(),
+            owner: "taxpayer".into(),
+            boxes: BTreeMap::from([
+                ("1".into(), "50000.00".into()),
+                ("2".into(), "5000.00".into()),
+            ]),
+        })
+        .unwrap();
+    session
+        .add_document(AddDocumentRequest {
+            kind: "w2".into(),
+            owner: "taxpayer".into(),
+            boxes: BTreeMap::from([("1".into(), "20000.00".into())]),
+        })
+        .unwrap();
+    session
+        .add_document(AddDocumentRequest {
+            kind: "1099-int".into(),
+            owner: "taxpayer".into(),
+            boxes: BTreeMap::from([
+                ("1".into(), "10000.00".into()),
+                ("6".into(), "1500.00".into()),
+                ("foreign_tax.is_eligible".into(), "true".into()),
+                ("foreign_tax.refundable_excess".into(), "0.00".into()),
+                ("foreign_tax.related_payment_tax".into(), "0.00".into()),
+            ]),
+        })
+        .unwrap();
+    set(
+        &mut session,
+        "us.f1116.general.gross_foreign_income",
+        json!("20000.00"),
+    );
+    set(&mut session, "us.f1116.general.tax_paid", json!("5000.00"));
+    set(
+        &mut session,
+        "us.f1116.passive.gross_foreign_income",
+        json!("10000.00"),
+    );
+    set(
+        &mut session,
+        "us.f1116.passive.foreign_qdcg_confirmed_zero",
+        json!(true),
+    );
+
+    let general_l24 = session
+        .graph()
+        .get_value("us.f1116.general.l24")
+        .as_money()
+        .unwrap();
+    let passive_l24 = session
+        .graph()
+        .get_value("us.f1116.passive.l24")
+        .as_money()
+        .unwrap();
+    let l35 = session
+        .graph()
+        .get_value("us.f1116.l35")
+        .as_money()
+        .unwrap();
+    assert!(general_l24 > passive_l24);
+    assert_eq!(
+        session.graph().get_value("us.sch3.l1").as_money(),
+        Some(l35)
+    );
+    let total_dollars = ((l35.cents() + 50) / 100).to_string();
+    let passive_dollars = ((passive_l24.cents() + 50) / 100).to_string();
+
+    let (bytes, resp) = session.export_pdf_bytes().unwrap();
+    assert!(resp.forms.contains(&"f1116".to_string()));
+
+    let doc = Document::load_mem(&bytes).unwrap();
+    let mut f1116_p2 = Vec::new();
+    for p in 1..=(doc.get_pages().len() as u32) {
+        let txt = doc.extract_text(&[p]).unwrap();
+        if txt.contains("Form 1116 (2025)") && txt.contains("Figuring the Credit") {
+            f1116_p2.push(txt);
+        }
+    }
+    assert_eq!(
+        f1116_p2.len(),
+        2,
+        "expected 2 Form 1116 copies (4 pages total)"
+    );
+    // First copy (summary = general, larger l24) contains Part IV totals (total_dollars & passive_dollars).
+    assert!(
+        f1116_p2[0].contains(&total_dollars),
+        "first Form 1116 copy (summary) missing Part IV total {total_dollars}"
+    );
+    assert!(
+        f1116_p2[0].contains(&passive_dollars),
+        "first Form 1116 copy (summary) missing passive line 27 {passive_dollars}"
+    );
+    // Second copy (passive attachment) must NOT contain the combined Part IV total (irs.i1116.2025 p. 25).
+    assert!(
+        !f1116_p2[1].contains(&total_dollars),
+        "second Form 1116 copy must leave Part IV blank (found {total_dollars})"
+    );
+}
+
+#[test]
+fn f1116_direct_election_within_limit_does_not_export_f1116() {
+    let mut session = new_session(&[]);
+    set_single_taxpayer(
+        &mut session,
+        "Morgan",
+        "Sample",
+        "000-00-0123", // pii-ok: synthetic test SSN
+        false,
+    );
+    session
+        .add_document(AddDocumentRequest {
+            kind: "w2".into(),
+            owner: "taxpayer".into(),
+            boxes: BTreeMap::from([
+                ("1".into(), "70000.00".into()),
+                ("2".into(), "8000.00".into()),
+            ]),
+        })
+        .unwrap();
+    session
+        .add_document(AddDocumentRequest {
+            kind: "1099-div".into(),
+            owner: "taxpayer".into(),
+            boxes: BTreeMap::from([
+                ("1a".into(), "3000.00".into()),
+                ("7".into(), "150.00".into()),
+                ("foreign_tax.is_eligible".into(), "true".into()),
+                ("foreign_tax.refundable_excess".into(), "0.00".into()),
+                ("foreign_tax.related_payment_tax".into(), "0.00".into()),
+            ]),
+        })
+        .unwrap();
+    set(
+        &mut session,
+        "us.foreign_tax.elect_without_1116",
+        json!(true),
+    );
+    for id in [
+        "us.foreign_tax.is_eligible_individual",
+        "us.foreign_tax.has_only_passive_foreign_income",
+        "us.foreign_tax.has_all_income_on_qualified_statements",
+        "us.foreign_tax.has_no_line12_reductions",
+        "us.foreign_tax.has_no_special_cases",
+    ] {
+        set(&mut session, id, json!(true));
+    }
+    set(
+        &mut session,
+        "us.foreign_tax.has_other_foreign_taxes",
+        json!(false),
+    );
+    set(
+        &mut session,
+        "us.foreign_tax.has_redetermination",
+        json!(false),
+    );
+
+    assert_eq!(
+        session.graph().get_value("us.sch3.l1").as_money(),
+        Some(Money::from_dollars(150))
+    );
+    let (_bytes, resp) = session.export_pdf_bytes().unwrap();
+    assert!(
+        !resp.forms.contains(&"f1116".to_string()),
+        "direct § 904(j) election must not export Form 1116: forms={:?}",
+        resp.forms
+    );
+}

@@ -1313,6 +1313,38 @@ impl Session {
                     _ => {}
                 }
             }
+            if self.handle.tax_year == 2025
+                && d.severity == t4a_graph::Severity::Unsupported
+                && d.citation
+                    .as_deref()
+                    .is_some_and(|c| c.contains("i1040sb (2025)"))
+                && let Some(base) = d
+                    .ids
+                    .iter()
+                    .find(|id| {
+                        id.strip_prefix("us.1099-int.")
+                            .is_some_and(|rest| rest.chars().all(|ch| ch.is_ascii_digit()))
+                    })
+                    .map(String::as_str)
+                && self
+                    .graph
+                    .get_value(&format!("{base}.box5"))
+                    .as_money()
+                    .unwrap_or(t4a_money::Money::ZERO)
+                    .is_zero()
+                && !self
+                    .graph
+                    .get_value(&format!("{base}.box6"))
+                    .as_money()
+                    .unwrap_or(t4a_money::Money::ZERO)
+                    .is_zero()
+            {
+                // Immutable `t4a-fed-2025/src/rules/schb.rs` unconditionally flags 1099-INT Box 6
+                // (foreign tax paid), even though `foreign_tax_credit.rs` and `f1116.rs` enforce
+                // real creditability checks and compute the Foreign Tax Credit. Still retain when
+                // Box 5 (investment expenses) is non-zero.
+                continue;
+            }
             if d.severity == t4a_graph::Severity::Unsupported {
                 if d.ids.iter().any(|id| id == "us.scha.mortgage.total_average") {
                     d.message = "Enter your average mortgage balance in Home Mortgage & Property Taxes (Schedule A) so the federal $750,000 / $1,000,000 debt limit can be checked (Pub. 936 Table 1).".to_string();
