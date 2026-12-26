@@ -540,8 +540,15 @@
 	let amendExporting = $state(false);
 	let amendError = $state<string | null>(null);
 	let amendView = $state<AmendReturnView | null>(null);
+	let amendDetailsOpen = $state(false);
 	let amendExportResult = $state<ExportPdfResult | null>(null);
 	let amendDownloadedMeta = $state<{ filename: string; pages: number } | null>(null);
+
+	$effect(() => {
+		if (amendView !== null || amendError !== null) {
+			amendDetailsOpen = true;
+		}
+	});
 
 	function currentAmendInputs(): AmendInputs {
 		const prior = amendPriorOverpayment.trim();
@@ -1225,7 +1232,7 @@
 	{/if}
 
 	<section class="card amend-card" aria-labelledby="amend-1040x-title">
-		<details class="amend-details" open={amendView !== null || amendError !== null}>
+		<details class="amend-details" bind:open={amendDetailsOpen}>
 			<summary class="amend-summary-toggle">
 				<span class="card-title-row">
 					<span class="card-icon" aria-hidden="true"><Icon name="document" /></span>
