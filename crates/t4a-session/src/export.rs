@@ -18,6 +18,136 @@ fn graph_bool(graph: &t4a_graph::Graph, id: &str) -> bool {
     graph.get_value(id).as_bool().unwrap_or(false)
 }
 
+fn graph_text(graph: &t4a_graph::Graph, id: &str) -> String {
+    match graph.get_value(id) {
+        t4a_graph::Value::Text(s) => s.trim().to_string(),
+        _ => String::new(),
+    }
+}
+
+fn enrich_state_cover(
+    state_code: &str,
+    session: &Session,
+    state_mod: Option<&Arc<dyn t4a_state::StateModule>>,
+    printed: &[PrintedForm],
+    cover: &mut Cover,
+) {
+    let graph = session.graph();
+    let is_mfj = graph.get_value("us.filing_status").as_str() == Some("mfj");
+    let has_direct_deposit = cover.attachments.iter().any(|line| {
+        let low = line.to_ascii_lowercase();
+        low.contains("direct deposit") || low.contains("routing")
+    });
+
+    match state_code {
+        "ca" => {
+            // Normalize immutable t4a-ca-2025's stale "Form 540NR Side 5" reference to Side 6.
+            for line in &mut cover.attachments {
+                if line.contains("Form 540NR Side 5") {
+                    *line = line.replace("Form 540NR Side 5", "Form 540NR Side 6");
+                }
+            }
+            let is_540nr = graph_bool(graph, "ca.f540nr.required")
+                || graph
+                    .get_value("ca.residency.status")
+                    .as_str()
+                    .is_some_and(|s| {
+                        matches!(s, "nonresident" | "part_year" | "part_year_resident")
+                    })
+                || printed.iter().any(|f| f.form_code() == "f540nr");
+            let sig_line = if is_540nr {
+                if is_mfj {
+                    "SIGN & DATE (California Form 540NR, Side 6 - Sign Here): Both spouses/RDPs must handwrite signatures and date in ink."
+                } else {
+                    "SIGN & DATE (California Form 540NR, Side 6 - Sign Here): Handwrite your signature and date in ink."
+                }
+            } else if is_mfj {
+                "SIGN & DATE (California Form 540, Side 6 - Sign Here): Both spouses/RDPs must handwrite signatures and date in ink."
+            } else {
+                "SIGN & DATE (California Form 540, Side 6 - Sign Here): Handwrite your signature and date in ink."
+            };
+            cover
+                .attachments
+                .retain(|line| !line.to_ascii_lowercase().contains("sign and date"));
+            cover.attachments.insert(0, sig_line.into());
+
+            let ca_refund = if is_540nr {
+                graph_money(graph, "ca.f540nr.l125")
+            } else {
+                graph_money(graph, "ca.f540.l115")
+            };
+            if ca_refund > Money::ZERO && !has_direct_deposit {
+                let dd_line = if is_540nr {
+                    "BANK DIRECT DEPOSIT (California Form 540NR, Side 5 - Line 126; Line 127 for 2nd account): Write your 9-digit routing number, check Checking or Savings, write your account number, and enter your Line 125 refund amount (whole dollars)."
+                } else {
+                    "BANK DIRECT DEPOSIT (California Form 540, Side 5 - Line 116; Line 117 for 2nd account): Write your 9-digit routing number, check Checking or Savings, write your account number, and enter your Line 115 refund amount (whole dollars)."
+                };
+                cover.attachments.insert(1, dd_line.into());
+            }
+        }
+        "ny" => {
+            let is_it203 = graph_bool(graph, "ny.it203.required")
+                || printed.iter().any(|f| f.form_code() == "it203");
+            let sig_line = if is_it203 {
+                if is_mfj {
+                    "SIGN & DATE (New York Form IT-203, Page 4 - Taxpayers must sign here): Both spouses must handwrite signatures and date in ink."
+                } else {
+                    "SIGN & DATE (New York Form IT-203, Page 4 - Taxpayers must sign here): Handwrite your signature and date in ink."
+                }
+            } else if is_mfj {
+                "SIGN & DATE (New York Form IT-201, Page 4 - Taxpayers must sign here): Both spouses must handwrite signatures and date in ink."
+            } else {
+                "SIGN & DATE (New York Form IT-201, Page 4 - Taxpayers must sign here): Handwrite your signature and date in ink."
+            };
+            cover
+                .attachments
+                .retain(|line| !line.to_ascii_lowercase().contains("sign and date"));
+            cover.attachments.insert(0, sig_line.into());
+
+            let ny_refund = if is_it203 {
+                graph_money(graph, "ny.it203.l68") > Money::ZERO
+                    || graph_money(graph, "ny.it203.l68b") > Money::ZERO
+            } else {
+                graph_money(graph, "ny.it201.l78") > Money::ZERO
+                    || graph_money(graph, "ny.it201.l78b") > Money::ZERO
+            };
+            let has_ny_bank = !graph_text(graph, "id.refund.routing_number").is_empty()
+                && !graph_text(graph, "id.refund.account_number").is_empty();
+            if ny_refund && !has_ny_bank && !has_direct_deposit {
+                let dd_line = if is_it203 {
+                    "BANK DIRECT DEPOSIT (New York Form IT-203, Page 4 - Lines 73a-73c): Mark account type (Line 73a), write your routing number (Line 73b) and account number (Line 73c), and check direct deposit on Line 68b."
+                } else {
+                    "BANK DIRECT DEPOSIT (New York Form IT-201, Page 4 - Lines 83a-83c): Mark account type (Line 83a), write your routing number (Line 83b) and account number (Line 83c), and check direct deposit on Line 78b."
+                };
+                cover.attachments.insert(1, dd_line.into());
+            }
+        }
+        _ => {
+            let has_sign = cover
+                .attachments
+                .iter()
+                .any(|line| line.to_ascii_lowercase().contains("sign"));
+            if !has_sign {
+                cover.attachments.insert(
+                    0,
+                    "SIGN & DATE: Handwrite your signature and date in ink on the signature page of your state return (both spouses if filing jointly).".into(),
+                );
+            }
+            let state_refund = state_mod
+                .and_then(|m| m.summary_config().refund_or_owed_line)
+                .map(|line_id| graph_money(graph, &line_id))
+                .unwrap_or(Money::ZERO);
+            if state_refund > Money::ZERO && !has_direct_deposit {
+                let insert_at = usize::from(!cover.attachments.is_empty());
+                cover.attachments.insert(
+                    insert_at,
+                    "BANK DIRECT DEPOSIT (State Return - Direct Deposit section): For direct deposit of your state refund, write your bank routing number, account type (Checking/Savings), and account number on your state return.".into(),
+                );
+            }
+        }
+    }
+}
+
 fn active_states(session: &Session) -> Vec<String> {
     let mut states = Vec::new();
     let mut add = |s: &str| {
@@ -706,18 +836,33 @@ pub fn export_pdf_bytes_impl(
             "page 126, \"Where Do You File?\"".into(),
         ],
     };
-    let mut fed_attachments = vec![
-        "Attach Copy B of all Form(s) W-2 to Form 1040 page 1.".into(),
-        "Attach original W-2 and corrected W-2c; attach Form 2439, if received.".into(),
-        "Attach Form(s) W-2G showing federal income tax withheld.".into(),
-        "Attach Form(s) 1099-R showing federal income tax withheld.".into(),
-        "Sign and date Form 1040 page 2 in ink before mailing.".into(),
-        if is_fed_balance_due || payment_enclosed > Money::ZERO {
-            "If paying by check or money order, enclose payment and 1040-V loose.".into()
-        } else {
-            "Keep a copy of all documents for your records.".into()
-        },
-    ];
+    let is_mfj = session.graph().get_value("us.filing_status").as_str() == Some("mfj");
+    let is_fed_refund = graph_money(session.graph(), "us.f1040.l35a") > Money::ZERO
+        || graph_money(session.graph(), "us.f1040.l34") > Money::ZERO;
+    let has_fed_bank_info = !graph_text(session.graph(), "id.bank.routing").is_empty()
+        && !graph_text(session.graph(), "id.bank.account").is_empty();
+    let prior_year = session.handle().tax_year.saturating_sub(1);
+    let mut fed_attachments = vec![if is_mfj {
+        "SIGN & DATE (Form 1040, Page 2 - Sign Here): Both spouses must handwrite signatures and date in ink. Typed or stamped signatures are invalid.".into()
+    } else {
+        "SIGN & DATE (Form 1040, Page 2 - Sign Here): Handwrite your signature and date in ink. Typed or stamped signatures are invalid.".into()
+    }];
+    if is_fed_refund && !has_fed_bank_info {
+        fed_attachments.push(
+            "BANK DIRECT DEPOSIT (Form 1040, Page 2 - Lines 35b-35d): For direct deposit of your refund, write your 9-digit routing number (Line 35b), check Checking or Savings (Line 35c), and write your account number (Line 35d). Leave blank for a paper check.".into(),
+        );
+    }
+    fed_attachments.push(format!(
+        "IP PIN / PRIOR-YEAR AGI (Form 1040, Page 2 - Sign Here, right of Occupation): Enter your 6-digit IRS Identity Protection PIN (Notice CP01A or IRS.gov/IPPIN) ONLY if issued; otherwise leave blank. Do NOT enter prior-year AGI here ({prior_year} Form 1040, Line 11 is for e-file only)."
+    ));
+    fed_attachments.push(
+        "ATTACHMENTS (Form 1040, Page 1): Staple Copy B of all Forms W-2 (plus original W-2 and W-2c, or Form 2439 if received) and any Form W-2G or 1099-R with federal tax withheld.".into(),
+    );
+    if is_fed_balance_due || payment_enclosed > Money::ZERO {
+        fed_attachments.push(
+            "PAYMENT (Form 1040-V): If paying by check or money order, make payable to \"United States Treasury\" and enclose payment and Form 1040-V loose (do not staple).".into(),
+        );
+    }
     if m("us.sch3.l1") > Money::ZERO
         && !b("us.f1116.ws.election.l3")
         && !fed_printed.iter().any(|f| f.form_code() == "f1116")
@@ -795,6 +940,9 @@ pub fn export_pdf_bytes_impl(
                 .into(),
         );
     }
+    fed_attachments.push(
+        "MAIL & KEEP COPY: Mail to the IRS address above (private delivery services cannot deliver to P.O. Boxes) and keep a signed copy for your records.".into(),
+    );
     let fed_cover = Cover {
         mailing_address: fed_address,
         attachments: fed_attachments,
@@ -888,6 +1036,13 @@ pub fn export_pdf_bytes_impl(
             }
             _ => {}
         }
+        enrich_state_cover(
+            state_code,
+            session,
+            state_mod.as_ref(),
+            &printed,
+            &mut cover,
+        );
         let assembled = assemble(state_code, printed, &cover)
             .map_err(|e| SessionError::Graph(e.to_string()))?;
         let doc = match policy {
@@ -5025,5 +5180,216 @@ mod export_bytes_tests {
             non_voucher_fed_pages,
             fed_resp.pages
         );
+    }
+
+    #[test]
+    fn federal_and_ca_cover_checklists_include_signature_bank_pin_and_checkboxes() {
+        // 1) Federal + CA Form 540 refund return
+        let mut s_ref = Session::new();
+        s_ref
+            .new_return(NewReturnRequest {
+                tax_year: 2025,
+                states: vec!["ca".into()],
+            })
+            .unwrap();
+        for (id, val) in [
+            ("us.filing_status", serde_json::json!("single")),
+            (
+                "us.taxpayer.marital_status_dec31",
+                serde_json::json!("never_married"),
+            ),
+            ("us.taxpayer.dob", serde_json::json!("1988-06-15")),
+            ("us.eic.opt_out", serde_json::json!(true)),
+            ("ca.residency.status", serde_json::json!("resident")),
+            ("ca.health_coverage.full_year", serde_json::json!(true)),
+            ("ca.use_tax.method", serde_json::json!("none")),
+            ("ca.ftb3514.opt_out", serde_json::json!(true)),
+        ] {
+            s_ref
+                .set_fact(SetFactRequest {
+                    id: id.into(),
+                    value: Some(val),
+                })
+                .unwrap();
+        }
+        s_ref
+            .add_document(AddDocumentRequest {
+                kind: "w2".into(),
+                owner: "taxpayer".into(),
+                boxes: BTreeMap::from([
+                    ("1".into(), "60000.00".into()),
+                    ("2".into(), "12000.00".into()),
+                    ("15".into(), "CA".into()),
+                    ("16".into(), "60000.00".into()),
+                    ("17".into(), "5000.00".into()),
+                ]),
+            })
+            .unwrap();
+        let (ref_bytes, _) = export_pdf_bytes_impl(&s_ref).unwrap();
+        let ref_doc = lopdf::Document::load_mem(&ref_bytes).unwrap();
+        let fed_cover_text = ref_doc.extract_text(&[1]).unwrap();
+        let fed_cover_flat = fed_cover_text
+            .split_whitespace()
+            .collect::<Vec<_>>()
+            .join(" ");
+        assert!(
+            fed_cover_flat.contains("Form 1040, Page 2"),
+            "fed sig:\n{fed_cover_text}"
+        );
+        assert!(
+            fed_cover_flat.contains("Lines 35b-35d"),
+            "fed dd:\n{fed_cover_text}"
+        );
+        assert!(
+            fed_cover_flat.contains("routing number") && fed_cover_flat.contains("account number"),
+            "fed bank wording:\n{fed_cover_text}"
+        );
+        assert!(
+            fed_cover_flat.contains("IP PIN") && fed_cover_flat.contains("2024 Form 1040, Line 11"),
+            "fed IP PIN / prior-year AGI wording:\n{fed_cover_text}"
+        );
+        assert!(
+            fed_cover_flat.contains("Ogden, UT 84201-0002"),
+            "fed mailing addr:\n{fed_cover_text}"
+        );
+        let page1_id = *ref_doc.get_pages().values().next().unwrap();
+        let p1_ops =
+            lopdf::content::Content::decode(&ref_doc.get_page_content(page1_id).unwrap()).unwrap();
+        let checkbox_count = p1_ops
+            .operations
+            .windows(2)
+            .filter(|w| w[0].operator == "re" && w[1].operator == "S")
+            .count();
+        assert!(
+            checkbox_count >= 5,
+            "expected >=5 vector checkboxes on federal cover, got {checkbox_count}"
+        );
+
+        // Locate CA cover page (first page containing "California Form 540, Side 6").
+        let total_pages = ref_doc.get_pages().len() as u32;
+        let ca_cover_text = (2..=total_pages)
+            .find_map(|p| {
+                let txt = ref_doc.extract_text(&[p]).ok()?;
+                let flat = txt.split_whitespace().collect::<Vec<_>>().join(" ");
+                flat.contains("California Form 540, Side 6").then_some(flat)
+            })
+            .expect("expected CA 540 cover page with Side 6 signature");
+        assert!(
+            ca_cover_text.contains("Side 5 - Line 116"),
+            "ca 540 dd:\n{ca_cover_text}"
+        );
+
+        // 2) Federal balance-due return omits refund direct deposit and includes Form 1040-V payment.
+        let mut s_due = Session::new();
+        s_due
+            .new_return(NewReturnRequest {
+                tax_year: 2025,
+                states: vec![],
+            })
+            .unwrap();
+        for (id, val) in [
+            ("us.filing_status", serde_json::json!("single")),
+            (
+                "us.taxpayer.marital_status_dec31",
+                serde_json::json!("never_married"),
+            ),
+            ("us.taxpayer.dob", serde_json::json!("1988-06-15")),
+            ("us.eic.opt_out", serde_json::json!(true)),
+        ] {
+            s_due
+                .set_fact(SetFactRequest {
+                    id: id.into(),
+                    value: Some(val),
+                })
+                .unwrap();
+        }
+        s_due
+            .add_document(AddDocumentRequest {
+                kind: "w2".into(),
+                owner: "taxpayer".into(),
+                boxes: BTreeMap::from([
+                    ("1".into(), "60000.00".into()),
+                    ("2".into(), "500.00".into()),
+                ]),
+            })
+            .unwrap();
+        let (due_bytes, _) = export_pdf_bytes_impl(&s_due).unwrap();
+        let due_doc = lopdf::Document::load_mem(&due_bytes).unwrap();
+        let due_cover_text = due_doc
+            .extract_text(&[1])
+            .unwrap()
+            .split_whitespace()
+            .collect::<Vec<_>>()
+            .join(" ");
+        assert!(
+            !due_cover_text.contains("Lines 35b-35d"),
+            "balance-due return must not include direct deposit:\n{due_cover_text}"
+        );
+        assert!(
+            due_cover_text.contains("Form 1040-V")
+                && due_cover_text.contains("United States Treasury"),
+            "balance-due return must include Form 1040-V payment instructions:\n{due_cover_text}"
+        );
+
+        // 3) California Form 540NR cover says Side 6 (not Side 5) for signature and Side 5 - Line 126 for DD.
+        let root = find_repo_root();
+        if root.join("forms/official/2025/f540nr.pdf").exists() {
+            let mut s_nr = Session::new();
+            s_nr.new_return(NewReturnRequest {
+                tax_year: 2025,
+                states: vec!["ca".into()],
+            })
+            .unwrap();
+            for (id, val) in [
+                ("us.filing_status", serde_json::json!("single")),
+                (
+                    "us.taxpayer.marital_status_dec31",
+                    serde_json::json!("never_married"),
+                ),
+                ("us.taxpayer.dob", serde_json::json!("1985-04-12")),
+                ("us.eic.opt_out", serde_json::json!(true)),
+                ("ca.residency.status", serde_json::json!("nonresident")),
+                ("ca.health_coverage.full_year", serde_json::json!(true)),
+                ("ca.use_tax.method", serde_json::json!("none")),
+                ("ca.ftb3514.opt_out", serde_json::json!(true)),
+                ("ca.schcanr.l1.c", serde_json::json!("10000.00")),
+            ] {
+                s_nr.set_fact(SetFactRequest {
+                    id: id.into(),
+                    value: Some(val),
+                })
+                .unwrap();
+            }
+            s_nr.add_document(AddDocumentRequest {
+                kind: "w2".into(),
+                owner: "taxpayer".into(),
+                boxes: BTreeMap::from([
+                    ("1".into(), "75000.00".into()),
+                    ("2".into(), "9000.00".into()),
+                    ("15".into(), "CA".into()),
+                    ("16".into(), "10000.00".into()),
+                    ("17".into(), "500.00".into()),
+                ]),
+            })
+            .unwrap();
+            let (nr_bytes, _) = export_pdf_bytes_impl(&s_nr).unwrap();
+            let nr_doc = lopdf::Document::load_mem(&nr_bytes).unwrap();
+            let nr_pages = nr_doc.get_pages().len() as u32;
+            let nr_cover_text = (2..=nr_pages)
+                .find_map(|p| {
+                    let txt = nr_doc.extract_text(&[p]).ok()?;
+                    let flat = txt.split_whitespace().collect::<Vec<_>>().join(" ");
+                    flat.contains("Form 540NR, Side 6").then_some(flat)
+                })
+                .expect("expected CA 540NR cover page with Side 6 signature");
+            assert!(
+                !nr_cover_text.contains("Form 540NR Side 5"),
+                "stale 540NR Side 5 signature line must be replaced:\n{nr_cover_text}"
+            );
+            assert!(
+                nr_cover_text.contains("Side 5 - Line 126"),
+                "540NR dd line:\n{nr_cover_text}"
+            );
+        }
     }
 }

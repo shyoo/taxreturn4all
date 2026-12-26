@@ -6,6 +6,11 @@ and keep `HANDOFF.md` under 200 lines for current state and next steps only.
 
 ## History
 
+- **PDF Cover & Export Paper Mailing Checklist (`2026-12-25`):**
+  - Upgraded generated PDF cover sheets in `crates/t4a-pdf/src/package.rs` (`wrap_cover_line`, `CoverRow`, dynamic single-page vertical spacing up to 72 rows, header hairline rule, and crisp 7.5x7.5pt stroked vector checkboxes `re` + `S`, keeping `Cover` struct signature and bare form-code lines intact) with unit tests verifying wrapping, checkboxes, empty-address rejection, and overflow rejection.
+  - Enriched Federal, State, and Form 1040-X cover checklists in `crates/t4a-session/src/export.rs` and `crates/t4a-session/src/amend.rs` (zero edits to immutable TY2025 crates): exact ink-signature form/page locations (MFJ-aware Form 1040 Page 2, CA Form 540/540NR Side 6 fixing stale `t4a-ca-2025` `"Side 5"`, NY IT-201/IT-203 Page 4, Form 1040-X Page 2 even when balance due), refund bank routing/account direct-deposit form/line instructions (`1040` L35b–35d, `540` L116, `540NR` L126, `IT-201` L83a–83c, `IT-203` L73a–73c), and IP PIN / prior-year AGI (`{prior_year} Form 1040, Line 11 is for e-file only`) clarification. Added `federal_and_ca_cover_checklists_include_signature_bank_pin_and_checkboxes`.
+  - Upgraded `app/src/lib/views/ExportView.svelte` to an interactive **Paper Mailing Checklist** using green `.t4a-checkbox.is-verified` checkboxes, hairline dividers, completion counter (`X of Y completed`), NY mailing addresses/lines, conditional direct-deposit row, and unit tests in `ExportView.svelte.spec.ts` (`5/5` passed).
+
 - **Website No-Cost Headline, Manifesto & README Website Links (`2026-12-25`):**
   - Updated `taxreturn4all.com` (`shyoo/taxreturn4all-site`: `src/data/site.ts`, `src/pages/index.astro`, `src/components/SiteHeader.astro`, `HANDOFF.md`) hero `<h1>` and meta description to lead with `"Prepare your US federal and state tax returns at no cost"`, added a dedicated `#manifesto` section (and header nav link) with alternating white/warm-paper bands preserved, and verified `astro check`, `astro build`, and zero glued inline tags in `dist/index.html`.
   - Updated `README.md` with the matching `## Manifesto` section, no-cost opening line, and prominent links to `https://taxreturn4all.com` (badge, nav link, and inline intro link).

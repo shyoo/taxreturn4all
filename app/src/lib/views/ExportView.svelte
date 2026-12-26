@@ -26,14 +26,34 @@
 	);
 	const usSummary = $derived(appState.summary.jurisdictions.find((j) => j.id === 'us'));
 	const caSummary = $derived(appState.summary.jurisdictions.find((j) => j.id === 'ca'));
+	const nySummary = $derived(appState.summary.jurisdictions.find((j) => j.id === 'ny'));
 	const stateJurisdictions = $derived(
 		appState.summary.jurisdictions.filter((j) => j.id !== 'us')
 	);
+	const isPositiveAmount = (val?: string) => {
+		if (!val || val.startsWith('-')) return false;
+		const n = Number(String(val).replace(/[^0-9.]/g, ''));
+		return Number.isFinite(n) && n > 0;
+	};
 	const usOwed = $derived(Boolean(usSummary?.refund_or_owed?.startsWith('-')));
 	const caOwed = $derived(Boolean(caSummary?.refund_or_owed?.startsWith('-')));
+	const nyOwed = $derived(Boolean(nySummary?.refund_or_owed?.startsWith('-')));
 	const anyOwed = $derived(
 		appState.summary.jurisdictions.some((j) => j.refund_or_owed?.startsWith('-'))
 	);
+	const usRefund = $derived(isPositiveAmount(usSummary?.refund_or_owed));
+	const caRefund = $derived(isPositiveAmount(caSummary?.refund_or_owed));
+	const nyRefund = $derived(isPositiveAmount(nySummary?.refund_or_owed));
+	const otherRefundStates = $derived(
+		stateJurisdictions.filter(
+			(j) => j.id !== 'ca' && j.id !== 'ny' && isPositiveAmount(j.refund_or_owed)
+		)
+	);
+	const otherStates = $derived(
+		stateJurisdictions.filter((j) => j.id !== 'ca' && j.id !== 'ny')
+	);
+	const anyRefund = $derived(usRefund || caRefund || nyRefund || otherRefundStates.length > 0);
+	const priorTaxYear = $derived(appState.taxYear - 1);
 
 	function formatExportErrorMessage(err: unknown): string {
 		const raw = errorMessage(err);
@@ -74,9 +94,38 @@
 
 	let scheduleBRequired = $state(false);
 	let form1116Required = $state(false);
+	let filingStatus = $state('');
 	let caResidencyStatus = $state('');
 	let caRequiresFederalCopy = $state(false);
+	let nyIsIt203 = $state(false);
 	let exportDocuments = $state<TaxDocument[]>([]);
+	let checklistChecked = $state<Record<string, boolean>>({});
+	let lastChecklistContext = '';
+
+	const isMfj = $derived(filingStatus === 'mfj');
+	const isCa540Nr = $derived(
+		caResidencyStatus === 'nonresident' ||
+			caResidencyStatus === 'part_year' ||
+			caResidencyStatus === 'part_year_resident'
+	);
+	const checklistKeys = $derived.by(() => {
+		const keys = ['sign'];
+		if (anyRefund) keys.push('direct_deposit');
+		keys.push('ip_pin', 'attachments', 'payment', 'address');
+		return keys;
+	});
+	const completedChecklistCount = $derived(
+		checklistKeys.filter((k) => Boolean(checklistChecked[k])).length
+	);
+	const totalChecklistCount = $derived(checklistKeys.length);
+
+	$effect(() => {
+		const ctx = `${appState.hasReturn}:${appState.taxYear}`;
+		if (ctx !== lastChecklistContext) {
+			lastChecklistContext = ctx;
+			checklistChecked = {};
+		}
+	});
 
 	$effect(() => {
 		void appState.deltaCounter;
@@ -122,14 +171,28 @@
 		Promise.all([
 			appState.engine.explain({ id: 'us.schb.required' }).catch(() => null),
 			appState.engine.explain({ id: 'us.f1116.full_form_active' }).catch(() => null),
-			appState.engine.explain({ id: 'us.f1116.ws.election.l3' }).catch(() => null)
-		]).then(([schbRes, f1116ActiveRes, f1116DirectRes]) => {
+			appState.engine.explain({ id: 'us.f1116.ws.election.l3' }).catch(() => null),
+			appState.engine.explain({ id: 'us.filing_status' }).catch(() => null)
+		]).then(([schbRes, f1116ActiveRes, f1116DirectRes, filingStatusRes]) => {
 			if (!cancelled) {
 				scheduleBRequired = schbRes?.value === 'true';
 				form1116Required =
 					f1116ActiveRes?.value === 'true' && f1116DirectRes?.value !== 'true';
+				filingStatus = String(filingStatusRes?.value ?? '')
+					.replace(/^"|"$/g, '')
+					.toLowerCase();
 			}
 		});
+		if (nySummary) {
+			appState.engine
+				.explain({ id: 'ny.it203.required' })
+				.catch(() => null)
+				.then((res) => {
+					if (!cancelled) nyIsIt203 = res?.value === 'true';
+				});
+		} else {
+			nyIsIt203 = false;
+		}
 		if (caSummary) {
 			Promise.all([
 				appState.engine.explain({ id: 'ca.residency.status' }).catch(() => null),
@@ -708,25 +771,112 @@
 			{/if}
 		</div>
 
-		<!-- Paper Filing Instructions Card -->
+		<!-- Paper Mailing Checklist Card -->
 		<div class="card instructions-card">
-			<div class="card-title-row">
-				<span class="card-icon" aria-hidden="true"><Icon name="mail" /></span>
-				<h2 class="card-title">Paper Mailing Instructions</h2>
-			</div>
-
-			<div class="steps-list">
-				<div class="step-item">
-					<span class="step-num">1</span>
-					<div class="step-text">
-						<strong>Sign and date:</strong> Sign Federal Form 1040 at the bottom of Page 2{caSummary ? (caResidencyStatus === 'nonresident' || caResidencyStatus === 'part_year' || caResidencyStatus === 'part_year_resident' ? ' and California Form 540NR on Side 5' : ' and California Form 540 on Side 6') : ''}.
-					</div>
+			<div class="checklist-header">
+				<div class="card-title-row">
+					<span class="card-icon" aria-hidden="true"><Icon name="mail" /></span>
+					<h2 class="card-title">Paper Mailing Checklist</h2>
 				</div>
+				<span
+					class="checklist-progress"
+					class:is-complete={completedChecklistCount === totalChecklistCount}
+					data-testid="mailing-checklist-progress"
+				>
+					{completedChecklistCount} of {totalChecklistCount} completed
+				</span>
+			</div>
+			<p class="checklist-intro">
+				Check off each step before sealing your envelope. These same checkboxes are printed on page 1 of your generated PDF package.
+			</p>
 
-				<div class="step-item">
-					<span class="step-num">2</span>
+			<div class="checklist-list">
+				<label class="checklist-row" class:is-checked={Boolean(checklistChecked.sign)}>
+					<input
+						type="checkbox"
+						class="t4a-checkbox is-verified checklist-box"
+						bind:checked={checklistChecked.sign}
+					/>
 					<div class="step-text">
-						<strong>Attach W-2 Copy B:</strong> Staple Copy B of each Form W-2 to the front of Form 1040 as indicated.
+						<strong>Sign and date in ink (required):</strong>
+						{isMfj
+							? 'Both spouses must handwrite signatures and date in ink — typed or stamped signatures are invalid.'
+							: 'Handwrite your signature and date in ink — typed or stamped signatures are invalid.'}
+						<ul class="checklist-sublist">
+							<li><strong>Federal:</strong> Form 1040, Page 2 ("Sign Here")</li>
+							{#if caSummary}
+								<li>
+									<strong>California:</strong> Form {isCa540Nr ? '540NR' : '540'}, Side 6 ("Sign Here")
+								</li>
+							{/if}
+							{#if nySummary}
+								<li>
+									<strong>New York:</strong> Form {nyIsIt203 ? 'IT-203' : 'IT-201'}, Page 4 ("Taxpayers must sign here")
+								</li>
+							{/if}
+							{#each otherStates as st (st.id)}
+								<li><strong>{st.label}:</strong> Signature page of your state return</li>
+							{/each}
+						</ul>
+					</div>
+				</label>
+
+				{#if anyRefund}
+					<label class="checklist-row" class:is-checked={Boolean(checklistChecked.direct_deposit)}>
+						<input
+							type="checkbox"
+							class="t4a-checkbox is-verified checklist-box"
+							bind:checked={checklistChecked.direct_deposit}
+						/>
+						<div class="step-text">
+							<strong>Write bank routing &amp; account numbers for direct deposit:</strong>
+							Fill in your 9-digit routing number, account type (Checking or Savings), and account number on each refund form below. Leave blank if you prefer a paper check.
+							<ul class="checklist-sublist">
+								{#if usRefund}
+									<li><strong>Federal:</strong> Form 1040, Page 2 — Lines 35b–35d (routing 35b, type 35c, account 35d)</li>
+								{/if}
+								{#if caRefund}
+									<li>
+										<strong>California:</strong> Form {isCa540Nr ? '540NR, Side 5 — Line 126' : '540, Side 5 — Line 116'} (use Line {isCa540Nr ? '127' : '117'} for a 2nd account; whole dollars)
+									</li>
+								{/if}
+								{#if nyRefund}
+									<li>
+										<strong>New York:</strong> Form {nyIsIt203 ? 'IT-203, Page 4 — Lines 73a–73c (check direct deposit on Line 68b)' : 'IT-201, Page 4 — Lines 83a–83c (check direct deposit on Line 78b)'}
+									</li>
+								{/if}
+								{#each otherRefundStates as st (st.id)}
+									<li><strong>{st.label}:</strong> Direct Deposit section of your state return</li>
+								{/each}
+							</ul>
+						</div>
+					</label>
+				{/if}
+
+				<label class="checklist-row" class:is-checked={Boolean(checklistChecked.ip_pin)}>
+					<input
+						type="checkbox"
+						class="t4a-checkbox is-verified checklist-box"
+						bind:checked={checklistChecked.ip_pin}
+					/>
+					<div class="step-text">
+						<strong>Check Identity Protection PIN (IP PIN) box:</strong>
+						On <strong>Form 1040, Page 2 ("Sign Here", right of Occupation)</strong>, enter your 6-digit IRS Identity Protection PIN (from Notice CP01A or IRS.gov/IPPIN) <em>only</em> if the IRS issued one; otherwise leave blank.
+						<div class="step-sub-note">
+							<strong>Prior-year AGI note:</strong> Do <em>not</em> write last year's AGI in the paper IP PIN box. If you need your prior-year AGI for e-file or IRS account verification, find it on <strong>{priorTaxYear} Form 1040, Line 11</strong>.
+						</div>
+					</div>
+				</label>
+
+				<label class="checklist-row" class:is-checked={Boolean(checklistChecked.attachments)}>
+					<input
+						type="checkbox"
+						class="t4a-checkbox is-verified checklist-box"
+						bind:checked={checklistChecked.attachments}
+					/>
+					<div class="step-text">
+						<strong>Attach required forms &amp; statements:</strong>
+						Staple Copy B of each Form W-2 (plus original W-2 and W-2c, or Form 2439 if received) and any Form W-2G or 1099-R with federal tax withheld to the front of Form 1040.
 						{#if caSummary}
 							<div class="step-sub-note">
 								{#if caRequiresFederalCopy}
@@ -743,36 +893,39 @@
 							</div>
 						{/if}
 					</div>
-				</div>
+				</label>
 
-				{#if anyOwed}
-					<div class="step-item">
-						<span class="step-num">3</span>
-						<div class="step-text">
+				<label class="checklist-row" class:is-checked={Boolean(checklistChecked.payment)}>
+					<input
+						type="checkbox"
+						class="t4a-checkbox is-verified checklist-box"
+						bind:checked={checklistChecked.payment}
+					/>
+					<div class="step-text">
+						{#if anyOwed}
 							{#if usOwed && caOwed}
-								<strong>Enclose payments:</strong> Mail federal payment with Form 1040-V to <em>"United States Treasury"</em>, and state payment with FTB 3582 to <em>"Franchise Tax Board"</em>.
+								<strong>Enclose payments (loose, do not staple):</strong> Mail federal payment with Form 1040-V to <em>"United States Treasury"</em>, and state payment with FTB 3582 to <em>"Franchise Tax Board"</em>.
 							{:else if usOwed}
-								<strong>Enclose federal payment:</strong> Make check payable to <em>"United States Treasury"</em> with voucher Form 1040-V.
+								<strong>Enclose federal payment (loose, do not staple):</strong> Make check payable to <em>"United States Treasury"</em> with voucher Form 1040-V.
 							{:else if caOwed}
-								<strong>Enclose California payment:</strong> Make check payable to <em>"Franchise Tax Board"</em> with voucher FTB 3582.
+								<strong>Enclose California payment (loose, do not staple):</strong> Make check payable to <em>"Franchise Tax Board"</em> with voucher FTB 3582.
 							{:else}
 								<strong>Enclose state payment:</strong> Follow your state agency's payment instructions for any balance due.
 							{/if}
-						</div>
-					</div>
-				{:else}
-					<div class="step-item">
-						<span class="step-num">3</span>
-						<div class="step-text">
+						{:else}
 							<strong>No payment check needed:</strong> Based on your computed totals, no payment voucher or check is required.
-						</div>
+						{/if}
 					</div>
-				{/if}
+				</label>
 
-				<div class="step-item">
-					<span class="step-num">4</span>
+				<label class="checklist-row" class:is-checked={Boolean(checklistChecked.address)}>
+					<input
+						type="checkbox"
+						class="t4a-checkbox is-verified checklist-box"
+						bind:checked={checklistChecked.address}
+					/>
 					<div class="step-text">
-						<strong>Mailing addresses:</strong>
+						<strong>Verify mailing address(es) &amp; keep a signed copy:</strong>
 						<div class="address-box">
 							<!-- Source: 2025 Instructions for Form 1040 p.126 (irs.i1040gi.2025), California row;
 							     see research/specs/2025/us/paper-filing-federal.md §2. -->
@@ -815,9 +968,31 @@
 									</p>
 								</div>
 							{/if}
+							{#if nySummary && !nyOwed}
+								<div class="addr-group">
+									<span class="addr-label">NY State (refund or no payment):</span>
+									<p class="addr-p">
+										State Processing Center<br />
+										PO Box 61000<br />
+										Albany, NY 12261-0001
+									</p>
+								</div>
+							{:else if nySummary}
+								<div class="addr-group">
+									<span class="addr-label">NY State (with payment):</span>
+									<p class="addr-p">
+										State Processing Center<br />
+										PO Box 15555<br />
+										Albany, NY 12212-5555
+									</p>
+								</div>
+							{/if}
+						</div>
+						<div class="step-sub-note">
+							Exact mailing addresses for every included federal and state package are also printed on each package's PDF cover page.
 						</div>
 					</div>
-				</div>
+				</label>
 			</div>
 		</div>
 	</div>
@@ -1601,36 +1776,73 @@
 		opacity: 0.9;
 	}
 
-	.steps-list {
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-3);
-	}
-
-	.step-item {
-		display: flex;
-		align-items: flex-start;
-		gap: var(--space-3);
-	}
-
-	.step-num {
-		width: 24px;
-		height: 24px;
-		border-radius: 50%;
-		background: var(--primary-subtle);
-		color: var(--primary);
-		font-weight: 700;
-		font-size: var(--text-xs);
+	.checklist-header {
 		display: flex;
 		align-items: center;
-		justify-content: center;
+		justify-content: space-between;
+		gap: var(--space-3);
+		flex-wrap: wrap;
+	}
+
+	.checklist-progress {
+		font-size: var(--text-xs);
+		font-weight: 600;
+		font-variant-numeric: tabular-nums;
+		color: var(--text-muted);
+	}
+
+	.checklist-progress.is-complete {
+		color: var(--refund);
+	}
+
+	.checklist-intro {
+		margin: 0;
+		font-size: var(--text-xs);
+		color: var(--text-muted);
+		line-height: 1.45;
+	}
+
+	.checklist-list {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.checklist-row {
+		display: flex;
+		align-items: flex-start;
+		gap: var(--space-2-5);
+		padding: var(--space-2-5) 0;
+		border-top: 1px solid var(--border-subtle);
+		cursor: pointer;
+	}
+
+	.checklist-box {
+		margin-top: 2px;
 		flex-shrink: 0;
+	}
+
+	.checklist-row.is-checked .step-text {
+		color: var(--text-muted);
+	}
+
+	.checklist-row.is-checked .step-text strong {
+		color: var(--text-secondary);
+	}
+
+	.checklist-sublist {
+		margin: var(--space-1-5) 0 0;
+		padding-left: var(--space-4);
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
 	}
 
 	.step-text {
 		font-size: var(--text-xs);
 		color: var(--text-secondary);
 		line-height: 1.5;
+		min-width: 0;
+		flex: 1 1 auto;
 	}
 
 	.address-box {

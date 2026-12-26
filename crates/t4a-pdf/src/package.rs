@@ -1,3 +1,5 @@
+#![allow(clippy::float_arithmetic)] // PDF geometry only; money is integer cents.
+
 use std::collections::BTreeMap;
 
 use lopdf::{Document, Object, Stream, content::Content, dictionary};
@@ -12,48 +14,208 @@ pub struct Cover {
     pub attachments: Vec<String>,
 }
 
+fn wrap_cover_line(text: &str, max_chars: usize) -> Vec<String> {
+    let trimmed = text.trim();
+    if trimmed.is_empty() {
+        return Vec::new();
+    }
+    let max_chars = max_chars.max(8);
+    let mut lines = Vec::new();
+    let mut current = String::new();
+    for word in trimmed.split_whitespace() {
+        let word_len = word.chars().count();
+        if current.is_empty() {
+            if word_len <= max_chars {
+                current.push_str(word);
+            } else {
+                let mut chunk = String::new();
+                for ch in word.chars() {
+                    if chunk.chars().count() >= max_chars {
+                        lines.push(std::mem::take(&mut chunk));
+                    }
+                    chunk.push(ch);
+                }
+                if !chunk.is_empty() {
+                    current = chunk;
+                }
+            }
+        } else if current.chars().count() + 1 + word_len <= max_chars {
+            current.push(' ');
+            current.push_str(word);
+        } else {
+            lines.push(std::mem::take(&mut current));
+            if word_len <= max_chars {
+                current.push_str(word);
+            } else {
+                let mut chunk = String::new();
+                for ch in word.chars() {
+                    if chunk.chars().count() >= max_chars {
+                        lines.push(std::mem::take(&mut chunk));
+                    }
+                    chunk.push(ch);
+                }
+                if !chunk.is_empty() {
+                    current = chunk;
+                }
+            }
+        }
+    }
+    if !current.is_empty() {
+        lines.push(current);
+    }
+    lines
+}
+
+enum CoverRow {
+    Title(String),
+    Heading(String),
+    Plain(String),
+    Indented(String),
+    FormCode(String),
+    CheckFirst(String),
+    CheckCont(String),
+}
+
 fn cover_page(forms: &[PrintedForm], cover: &Cover, options: &FillOptions<'_>) -> Result<Document> {
-    let mut lines = vec![
-        "Tax Return 4 All - paper filing package".to_string(),
-        "Sign and date your return before mailing.".to_string(),
-        "Review all pages and keep a copy for your records.".to_string(),
-        "Forms included:".to_string(),
-    ];
-    lines.extend(forms.iter().map(|f| f.form.clone()));
-    lines.push("Mailing address (provided by caller):".into());
-    lines.extend(cover.mailing_address.iter().cloned());
-    lines.push("What to attach (provided by caller):".into());
-    lines.extend(cover.attachments.iter().cloned());
-    if lines.len() > 43 || cover.mailing_address.is_empty() {
+    if cover.mailing_address.is_empty() {
         return Err(Error::Invalid(
             "cover is too long or missing mailing address".into(),
         ));
     }
+    let mut rows = vec![
+        CoverRow::Title("Tax Return 4 All - Paper Filing Instructions & Checklist".to_string()),
+        CoverRow::Plain(
+            "Review all pages, check off every box below in ink, and keep a copy for your records."
+                .to_string(),
+        ),
+        CoverRow::Heading("Forms included (in mailing order):".to_string()),
+    ];
+    for form in forms {
+        rows.push(CoverRow::FormCode(form.form.clone()));
+    }
+    rows.push(CoverRow::Heading("Mailing address:".to_string()));
+    for addr_line in &cover.mailing_address {
+        for wrapped in wrap_cover_line(addr_line, 86) {
+            rows.push(CoverRow::Indented(wrapped));
+        }
+    }
+    rows.push(CoverRow::Heading(
+        "Before mailing checklist (check off each step):".to_string(),
+    ));
+    let has_sign_item = cover
+        .attachments
+        .iter()
+        .any(|line| line.to_ascii_lowercase().contains("sign"));
+    let mut checklist_items: Vec<&str> = Vec::new();
+    if !has_sign_item {
+        checklist_items.push("Sign and date your return in ink before mailing.");
+    }
+    for line in &cover.attachments {
+        if !line.trim().is_empty() {
+            checklist_items.push(line.as_str());
+        }
+    }
+    for item in checklist_items {
+        let wrapped = wrap_cover_line(item, 86);
+        for (idx, part) in wrapped.into_iter().enumerate() {
+            if idx == 0 {
+                rows.push(CoverRow::CheckFirst(part));
+            } else {
+                rows.push(CoverRow::CheckCont(part));
+            }
+        }
+    }
+    let (step, line_h) = match rows.len() {
+        0..=50 => (13.5_f32, 12.0_f32),
+        51..=60 => (11.5_f32, 11.0_f32),
+        61..=72 => (9.8_f32, 9.5_f32),
+        _ => {
+            return Err(Error::Invalid(
+                "cover is too long or missing mailing address".into(),
+            ));
+        }
+    };
     let mut doc = Document::with_version("1.7");
     let pages = doc.new_object_id();
     let page = doc.add_object(dictionary! {"Type"=>"Page", "Parent"=>pages,
     "MediaBox"=>vec![0.into(),0.into(),612.into(),792.into()]});
     let mut operations = Vec::new();
     let mut used_unicode: BTreeMap<u16, (char, f32)> = BTreeMap::new();
-    for (i, line) in lines.iter().enumerate() {
-        let y = 744 - i as i32 * 16;
-        let rect = [36.0, y as f32, 576.0, (y + 14) as f32];
+    let render_text = |ops: &mut Vec<lopdf::content::Operation>,
+                       used: &mut BTreeMap<u16, (char, f32)>,
+                       line: &str,
+                       rect: [f32; 4]|
+     -> Result<()> {
         match text_ops(line, rect, false) {
-            Ok(ops) => operations.extend(ops),
+            Ok(rendered) => {
+                ops.extend(rendered);
+                Ok(())
+            }
             Err(winansi_err) => {
                 if let Some(unicode_font) = options.unicode_font
                     && encode_winansi(line).is_err()
                 {
-                    operations.extend(unicode_font.text_ops(
-                        line,
-                        rect,
-                        false,
-                        None,
-                        &mut used_unicode,
-                    )?);
+                    ops.extend(unicode_font.text_ops(line, rect, false, None, used)?);
+                    Ok(())
                 } else {
-                    return Err(winansi_err);
+                    Err(winansi_err)
                 }
+            }
+        }
+    };
+    for (i, row) in rows.iter().enumerate() {
+        let y = 750.0 - i as f32 * step;
+        match row {
+            CoverRow::Title(text) => {
+                let rect = [36.0, y, 576.0, y + line_h + 2.0];
+                render_text(&mut operations, &mut used_unicode, text, rect)?;
+                operations.extend([
+                    lopdf::content::Operation::new("q", vec![]),
+                    lopdf::content::Operation::new("w", vec![0.4_f32.into()]),
+                    lopdf::content::Operation::new("G", vec![0.into()]),
+                    lopdf::content::Operation::new("m", vec![36.0_f32.into(), (y - 1.5).into()]),
+                    lopdf::content::Operation::new("l", vec![576.0_f32.into(), (y - 1.5).into()]),
+                    lopdf::content::Operation::new("S", vec![]),
+                    lopdf::content::Operation::new("Q", vec![]),
+                ]);
+            }
+            CoverRow::Heading(text) => {
+                let rect = [36.0, y, 576.0, y + line_h];
+                render_text(&mut operations, &mut used_unicode, text, rect)?;
+            }
+            CoverRow::Plain(text) => {
+                let rect = [36.0, y, 576.0, y + line_h];
+                render_text(&mut operations, &mut used_unicode, text, rect)?;
+            }
+            CoverRow::Indented(text) | CoverRow::FormCode(text) => {
+                let rect = [46.0, y, 576.0, y + line_h];
+                render_text(&mut operations, &mut used_unicode, text, rect)?;
+            }
+            CoverRow::CheckFirst(text) => {
+                let box_size = 7.5_f32;
+                let box_y = y + 2.0;
+                operations.extend([
+                    lopdf::content::Operation::new("q", vec![]),
+                    lopdf::content::Operation::new("w", vec![0.75_f32.into()]),
+                    lopdf::content::Operation::new("G", vec![0.into()]),
+                    lopdf::content::Operation::new(
+                        "re",
+                        vec![
+                            38.0_f32.into(),
+                            box_y.into(),
+                            box_size.into(),
+                            box_size.into(),
+                        ],
+                    ),
+                    lopdf::content::Operation::new("S", vec![]),
+                    lopdf::content::Operation::new("Q", vec![]),
+                ]);
+                let rect = [52.0, y, 576.0, y + line_h];
+                render_text(&mut operations, &mut used_unicode, text, rect)?;
+            }
+            CoverRow::CheckCont(text) => {
+                let rect = [52.0, y, 576.0, y + line_h];
+                render_text(&mut operations, &mut used_unicode, text, rect)?;
             }
         }
     }
@@ -219,4 +381,53 @@ pub fn merge_documents(docs: Vec<Document>) -> Result<Document> {
     output.trailer.set("Root", catalog);
     output.prune_objects();
     Ok(output)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn cover_wraps_long_items_and_draws_vector_checkboxes() {
+        let long_item = "BANK DIRECT DEPOSIT (Form 1040, Page 2 - Lines 35b-35d): For direct deposit of your refund, write your 9-digit routing number (Line 35b), check Checking or Savings (Line 35c), and write your account number (Line 35d). Leave blank for a paper check.";
+        let cover = Cover {
+            mailing_address: vec![
+                "Department of the Treasury".into(),
+                "Internal Revenue Service".into(),
+                "Ogden, UT 84201-0002".into(),
+            ],
+            attachments: vec![long_item.into()],
+        };
+        let doc = cover_page(&[], &cover, &FillOptions::default()).unwrap();
+        let page_id = *doc.get_pages().values().next().unwrap();
+        let content_bytes = doc.get_page_content(page_id).unwrap();
+        let content = Content::decode(&content_bytes).unwrap();
+        // Expect at least 2 checkbox squares (auto-prepended Sign item + direct deposit item),
+        // each drawn with a 7.5 x 7.5 stroked rectangle (`re` followed by `S`).
+        let stroke_boxes = content
+            .operations
+            .windows(2)
+            .filter(|w| w[0].operator == "re" && w[1].operator == "S")
+            .count();
+        assert_eq!(stroke_boxes, 2, "expected 2 vector checkbox rectangles");
+        let text = doc.extract_text(&[1]).unwrap();
+        assert!(text.contains("Sign and date"), "got:\n{text}");
+        assert!(text.contains("Lines 35b-35d"), "got:\n{text}");
+        assert!(text.contains("Ogden, UT 84201-0002"), "got:\n{text}");
+    }
+
+    #[test]
+    fn cover_rejects_empty_address_and_overflow() {
+        let empty = Cover {
+            mailing_address: vec![],
+            attachments: vec!["Item".into()],
+        };
+        assert!(cover_page(&[], &empty, &FillOptions::default()).is_err());
+
+        let overflow = Cover {
+            mailing_address: vec!["PO Box 1".into()],
+            attachments: (0..75).map(|i| format!("Checklist item {i}")).collect(),
+        };
+        assert!(cover_page(&[], &overflow, &FillOptions::default()).is_err());
+    }
 }

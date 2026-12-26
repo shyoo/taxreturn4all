@@ -1,4 +1,4 @@
-import { cleanup, render, screen, waitFor } from '@testing-library/svelte';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, describe, expect, it } from 'vitest';
 import { MockEngine } from '../engine/mock';
 import { appState } from '../engine/state.svelte';
@@ -124,5 +124,83 @@ describe('ExportView IRS Exception 2 warning', () => {
 		render(ExportView);
 		const banner = await screen.findByTestId('export-1099b-exception2-warning');
 		expect(banner.textContent).toContain('Exception 2');
+	});
+});
+
+describe('ExportView Paper Mailing Checklist', () => {
+	afterEach(() => {
+		cleanup();
+	});
+
+	it('renders interactive checklist with signature, direct deposit, IP PIN / AGI note, and updates counter', async () => {
+		const engine = new MockEngine();
+		await engine.newReturn({ tax_year: 2025, states: ['ca'] });
+		appState.engine = engine;
+		appState.taxYear = 2025;
+		appState.hasReturn = true;
+		appState.summary = {
+			jurisdictions: [
+				{ id: 'us', label: 'Federal', refund_or_owed: '1250.00', total_tax: '5000.00' },
+				{ id: 'ca', label: 'California', refund_or_owed: '320.00', total_tax: '1500.00' }
+			]
+		};
+		appState.diagnostics = [];
+
+		render(ExportView);
+		const progress = await screen.findByTestId('mailing-checklist-progress');
+		expect(progress.textContent?.trim()).toBe('0 of 6 completed');
+
+		const signCheckbox = screen.getByRole('checkbox', { name: /Sign and date in ink/i });
+		const ddCheckbox = screen.getByRole('checkbox', {
+			name: /Write bank routing & account numbers/i
+		});
+		const ipPinCheckbox = screen.getByRole('checkbox', {
+			name: /Identity Protection PIN \(IP PIN\)/i
+		});
+		const attachCheckbox = screen.getByRole('checkbox', {
+			name: /Attach required forms & statements/i
+		});
+		const paymentCheckbox = screen.getByRole('checkbox', { name: /No payment check needed/i });
+		const addrCheckbox = screen.getByRole('checkbox', { name: /Verify mailing address/i });
+
+		expect(signCheckbox.closest('label')?.textContent).toContain('Form 1040, Page 2');
+		expect(signCheckbox.closest('label')?.textContent).toContain('Form 540, Side 6');
+		expect(ddCheckbox.closest('label')?.textContent).toContain('Lines 35b–35d');
+		expect(ddCheckbox.closest('label')?.textContent).toContain('Line 116');
+		expect(ipPinCheckbox.closest('label')?.textContent).toContain('2024 Form 1040, Line 11');
+		expect(attachCheckbox).toBeTruthy();
+		expect(paymentCheckbox).toBeTruthy();
+		expect(addrCheckbox).toBeTruthy();
+
+		await fireEvent.click(signCheckbox);
+		await fireEvent.click(ddCheckbox);
+		await waitFor(() => expect(progress.textContent?.trim()).toBe('2 of 6 completed'));
+	});
+
+	it('hides direct deposit checkbox when no refund is due', async () => {
+		const engine = new MockEngine();
+		await engine.newReturn({ tax_year: 2025, states: [] });
+		appState.engine = engine;
+		appState.taxYear = 2025;
+		appState.hasReturn = true;
+		appState.summary = {
+			jurisdictions: [
+				{ id: 'us', label: 'Federal', refund_or_owed: '-400.00', total_tax: '5400.00' }
+			]
+		};
+		appState.diagnostics = [];
+
+		render(ExportView);
+		const progress = await screen.findByTestId('mailing-checklist-progress');
+		expect(progress.textContent?.trim()).toBe('0 of 5 completed');
+		expect(
+			screen.queryByRole('checkbox', { name: /Write bank routing & account numbers/i })
+		).toBeNull();
+		expect(screen.getByRole('checkbox', { name: /Sign and date in ink/i })).toBeTruthy();
+		expect(
+			screen.getByRole('checkbox', { name: /Identity Protection PIN \(IP PIN\)/i })
+		).toBeTruthy();
+		expect(screen.getByRole('checkbox', { name: /Enclose federal payment/i })).toBeTruthy();
+		expect(screen.getByRole('checkbox', { name: /Verify mailing address/i })).toBeTruthy();
 	});
 });

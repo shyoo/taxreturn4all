@@ -863,17 +863,24 @@ impl Session {
             .flatten()
             .map_err(|e| SessionError::Graph(e.to_string()))?;
 
+        let prior_year = self.handle().tax_year.saturating_sub(1);
+        let mut attachments = vec![
+            "SIGN & DATE (Form 1040-X, Page 2 - Sign Here): Handwrite your signature and date in ink (both spouses if filing jointly).".into(),
+            format!(
+                "IP PIN / PRIOR-YEAR AGI (Form 1040-X, Page 2 - Sign Here): Enter your 6-digit IRS Identity Protection PIN (Notice CP01A or IRS.gov/IPPIN) ONLY if issued; otherwise leave blank. Do NOT enter prior-year AGI here ({prior_year} Form 1040, Line 11 is for e-file only)."
+            ),
+            "Attach a completed updated Form 1040 (and new/changed schedules) behind Form 1040-X.".into(),
+            "Attach copies of any corrected or additional Forms W-2, W-2c, or 1099-R with withholding.".into(),
+        ];
+        if view.amount_you_owe > Money::ZERO {
+            attachments.push(
+                "Pay Line 20 electronically at IRS.gov/Payments or enclose a check/money order loose.".into(),
+            );
+        }
+        attachments.push("Keep a signed copy of this amended return for your records.".into());
         let cover = Cover {
             mailing_address: view.mailing_address.clone(),
-            attachments: vec![
-                "Attach a completed updated Form 1040 (and new/changed schedules) behind Form 1040-X.".into(),
-                "Attach copies of any corrected or additional Forms W-2, W-2c, or 1099-R with withholding.".into(),
-                if view.amount_you_owe > Money::ZERO {
-                    "Pay Line 20 electronically at IRS.gov/Payments or enclose a check/money order loose.".into()
-                } else {
-                    "Sign and date Form 1040-X page 2 before mailing.".into()
-                },
-            ],
+            attachments,
         };
 
         let mut assembled = assemble("us", vec![printed], &cover)
