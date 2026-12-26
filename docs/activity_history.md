@@ -6,6 +6,11 @@ and keep `HANDOFF.md` under 200 lines for current state and next steps only.
 
 ## History
 
+- **Zero-Rebuild `/release promote` Workflow (`2026-12-25`):**
+  - Added `stripPrerelease` and `--core` mode to `scripts/version.mjs`, and added `scripts/release-promote.mjs` (`findMatchingRcTags`, `validatePromotableAssets`, plus `candidates`/`validate-sums` CLI subcommands) to identify matching dual-platform final-versioned RC releases while safely rejecting legacy `-rc.`-named artifacts so they fall back to a full rebuild without triggering an auto-update loop.
+  - Updated `.github/workflows/release.yml` so `preflight` outputs `artifact_version` (`X.Y.Z`) and `promote_from_rc`, `build` bakes `artifact_version` into both RC and final binaries and is skipped when `promote_from_rc` is set, and `publish` downloads/verifies RC artifacts via `sha256sum -c SHA256SUMS.txt` before re-attesting and publishing `--latest`.
+  - Updated `docs/RELEASING.md`, `.agents/skills/release/SKILL.md`, `.claude/skills/release/SKILL.md`, `HANDOFF.md`, and unit tests in `version.spec.ts` and `releaseScripts.spec.ts`.
+
 - **PDF Cover & Export Paper Mailing Checklist (`2026-12-25`):**
   - Upgraded generated PDF cover sheets in `crates/t4a-pdf/src/package.rs` (`wrap_cover_line`, `CoverRow`, dynamic single-page vertical spacing up to 72 rows, header hairline rule, and crisp 7.5x7.5pt stroked vector checkboxes `re` + `S`, keeping `Cover` struct signature and bare form-code lines intact) with unit tests verifying wrapping, checkboxes, empty-address rejection, and overflow rejection.
   - Enriched Federal, State, and Form 1040-X cover checklists in `crates/t4a-session/src/export.rs` and `crates/t4a-session/src/amend.rs` (zero edits to immutable TY2025 crates): exact ink-signature form/page locations (MFJ-aware Form 1040 Page 2, CA Form 540/540NR Side 6 fixing stale `t4a-ca-2025` `"Side 5"`, NY IT-201/IT-203 Page 4, Form 1040-X Page 2 even when balance due), refund bank routing/account direct-deposit form/line instructions (`1040` L35b–35d, `540` L116, `540NR` L126, `IT-201` L83a–83c, `IT-203` L73a–73c), and IP PIN / prior-year AGI (`{prior_year} Form 1040, Line 11 is for e-file only`) clarification. Added `federal_and_ca_cover_checklists_include_signature_bank_pin_and_checkboxes`.

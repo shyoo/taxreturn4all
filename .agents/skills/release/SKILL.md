@@ -88,7 +88,7 @@ node scripts/release-tag.mjs cut <version> --notes <notes-file> --dry-run
 node scripts/release-tag.mjs cut <version> --notes <notes-file>
 ```
 
-- **For `promote`, always pass `--commit <rc-commit>`** (the SHA printed by `plan promote`) so the final tag lands on the exact verified RC commit rather than a newer commit on `main`.
+- **For `promote`, always pass `--commit <rc-commit>`** (the SHA printed by `plan promote`) so the final tag lands on the exact verified RC commit rather than a newer commit on `main`. Because RC builds bake the final `X.Y.Z` core version (`scripts/version.mjs --core`), `release.yml` skips the build matrix and republishes the verified RC installers verbatim (falling back to a full rebuild if no final-versioned dual-platform RC release matches).
 - `--wait` waits for an in-progress `ci.yml` push run via `gh run watch --exit-status` before tagging.
 
 ## 4. Watch and report

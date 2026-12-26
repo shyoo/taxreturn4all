@@ -4,6 +4,7 @@ import {
 	isSemver,
 	resolveVersion,
 	stripBuildMetadata,
+	stripPrerelease,
 	toWixVersion,
 	versionFromDescribe
 } from '../../../../scripts/version.mjs';
@@ -26,6 +27,10 @@ describe('version resolution', () => {
 
 		expect(stripBuildMetadata('0.1.0')).toBe('0.1.0');
 		expect(stripBuildMetadata('0.2.0-rc.1+3.gabc1234')).toBe('0.2.0-rc.1');
+		expect(stripPrerelease('0.1.4')).toBe('0.1.4');
+		expect(stripPrerelease('0.1.4-rc.1')).toBe('0.1.4');
+		expect(stripPrerelease('0.1.4-rc.2+3.gabc1234')).toBe('0.1.4');
+		expect(() => stripPrerelease('invalid')).toThrow(/not a semver version/);
 	});
 
 	it('converts prerelease versions to WiX-safe numeric identifiers', () => {

@@ -42,6 +42,9 @@ jobs:
   preflight:
     name: validate release tag
     runs-on: ubuntu-latest
+    outputs:
+      artifact_version: ${{ steps.check.outputs.artifact_version }}
+      promote_from_rc: ${{ steps.check.outputs.promote_from_rc }}
     steps:
       - uses: actions/checkout@v4
         if: github.event_name == 'push'
@@ -54,6 +57,7 @@ jobs:
           node-version: 24
 
       - name: Verify the tag is semver, annotated, on main, and its commit passed CI
+        id: check
         if: github.event_name == 'push'
         shell: bash
         env:
@@ -86,7 +90,48 @@ jobs:
             echo "::error::CI (ci.yml) on $GITHUB_SHA concluded '$conclusion', not success."
             exit 1
           }
-          echo "$TAG: annotated, on origin/main, CI green. Building as $(node scripts/version.mjs)."
+
+          # Bake the final X.Y.Z core version into RC and final binaries alike so `/release promote`
+          # can republish the already-signed/notarized RC installers without a rebuild or auto-update loop.
+          artifact_version="$(node scripts/version.mjs --core)"
+          echo "artifact_version=$artifact_version" >> "$GITHUB_OUTPUT"
+          echo "$TAG: annotated, on origin/main, CI green. Artifact version: $artifact_version (tag version: $(node scripts/version.mjs))."
+
+          promote_from_rc=""
+          if [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            git fetch --quiet --tags origin
+            tmp_sums_dir="$(mktemp -d)"
+            trap 'rm -rf "$tmp_sums_dir"' EXIT
+            while IFS= read -r rc_tag; do
+              [ -n "$rc_tag" ] || continue
+              if ! release_json="$(gh release view "$rc_tag" --repo "$GITHUB_REPOSITORY" --json isDraft,assets 2>/dev/null)"; then
+                echo "Candidate $rc_tag has no published GitHub Release; skipping."
+                continue
+              fi
+              is_draft="$(printf '%s' "$release_json" | node -e "const d = JSON.parse(require('node:fs').readFileSync(0,'utf8')); console.log(d.isDraft ? 'true' : 'false');")"
+              if [ "$is_draft" = "true" ]; then
+                echo "Candidate $rc_tag is a draft release; skipping."
+                continue
+              fi
+              has_sums="$(printf '%s' "$release_json" | node -e "const d = JSON.parse(require('node:fs').readFileSync(0,'utf8')); console.log(d.assets.some(a => a.name === 'SHA256SUMS.txt') ? 'true' : 'false');")"
+              if [ "$has_sums" != "true" ]; then
+                echo "Candidate $rc_tag has no SHA256SUMS.txt asset; skipping."
+                continue
+              fi
+              if ! gh release download "$rc_tag" --repo "$GITHUB_REPOSITORY" --pattern "SHA256SUMS.txt" --dir "$tmp_sums_dir" --clobber >/dev/null 2>&1; then
+                echo "Failed to download SHA256SUMS.txt for $rc_tag; skipping."
+                continue
+              fi
+              if reason="$(node scripts/release-promote.mjs validate-sums --file "$tmp_sums_dir/SHA256SUMS.txt" --core "$artifact_version" 2>&1)"; then
+                promote_from_rc="$rc_tag"
+                echo "Zero-rebuild promotion eligible: reusing verified artifacts from $rc_tag (skipping build matrix)."
+                break
+              else
+                echo "Candidate $rc_tag is not promotable without rebuild: $reason"
+              fi
+            done < <(node scripts/release-promote.mjs candidates --tag "$TAG" --commit "$GITHUB_SHA")
+          fi
+          echo "promote_from_rc=$promote_from_rc" >> "$GITHUB_OUTPUT"
 
       - name: Manual dispatch note
         if: github.event_name == 'workflow_dispatch'
@@ -95,8 +140,11 @@ jobs:
   build:
     name: build · ${{ matrix.os }}
     needs: preflight
+    if: needs.preflight.outputs.promote_from_rc == ''
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
+    env:
+      T4A_VERSION: ${{ needs.preflight.outputs.artifact_version }}
     strategy:
       fail-fast: false
       matrix:
@@ -261,7 +309,8 @@ jobs:
 
   publish:
     name: attest · checksum · publish
-    needs: build
+    needs: [preflight, build]
+    if: always() && needs.preflight.result == 'success' && (needs.build.result == 'success' || (needs.build.result == 'skipped' && needs.preflight.outputs.promote_from_rc != ''))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -273,9 +322,23 @@ jobs:
           node-version: 24
 
       - uses: actions/download-artifact@v4
+        if: needs.preflight.outputs.promote_from_rc == ''
         with:
           path: staging
           merge-multiple: true
+
+      - name: Download and verify RC artifacts for zero-rebuild promotion
+        if: needs.preflight.outputs.promote_from_rc != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROMOTE_FROM_RC: ${{ needs.preflight.outputs.promote_from_rc }}
+        run: |
+          set -euo pipefail
+          mkdir -p staging
+          gh release download "$PROMOTE_FROM_RC" --repo "${{ github.repository }}" --dir staging
+          (cd staging && sha256sum -c SHA256SUMS.txt)
+          rm -f staging/SHA256SUMS.txt
+          ls -la staging
 
       - name: Read version and tag notes
         id: version
@@ -395,6 +458,7 @@ jobs:
           TAG: ${{ github.ref_type == 'tag' && github.ref_name || format('untagged-{0}', github.run_id) }}
           DRAFT: ${{ (github.event_name == 'workflow_dispatch' && inputs.draft) && '--draft' || '' }}
           PRERELEASE: ${{ (github.ref_type != 'tag' || steps.version.outputs.prerelease == 'true') && '--prerelease' || '' }}
+          PROMOTE_FROM_RC: ${{ needs.preflight.outputs.promote_from_rc }}
         run: |
           set -euo pipefail
           flags=()
@@ -417,4 +481,7 @@ jobs:
             echo "Install and verify it, then run \`/release promote\`." >> "$GITHUB_STEP_SUMMARY"
           else
             echo "### Latest release $TAG published" >> "$GITHUB_STEP_SUMMARY"
+            if [ -n "$PROMOTE_FROM_RC" ]; then
+              echo "Promoted verbatim from verified pre-release \`$PROMOTE_FROM_RC\` (no rebuild)." >> "$GITHUB_STEP_SUMMARY"
+            fi
           fi

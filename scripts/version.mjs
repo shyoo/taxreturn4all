@@ -10,6 +10,7 @@
 //
 //   node scripts/version.mjs        # prints the full version (e.g. 0.1.1+g1a2b3c4)
 //   node scripts/version.mjs --base # prints the Tauri/installer-safe version without +metadata
+//   node scripts/version.mjs --core # prints the X.Y.Z core version without -prerelease or +metadata
 //   node scripts/version.mjs --wix  # prints a WiX .msi-safe version (numeric prerelease <= 65535)
 
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -31,6 +32,13 @@ export function stripBuildMetadata(version) {
 	}
 	const plus = version.indexOf('+');
 	return plus === -1 ? version : version.slice(0, plus);
+}
+
+/** Strip `-...` prerelease and `+...` build metadata, returning the `X.Y.Z` core semver. */
+export function stripPrerelease(version) {
+	const base = stripBuildMetadata(version);
+	const dash = base.indexOf('-');
+	return dash === -1 ? base : base.slice(0, dash);
 }
 
 /**
@@ -125,6 +133,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
 	const version = resolveVersion();
 	if (args.includes('--wix')) {
 		console.log(toWixVersion(version));
+	} else if (args.includes('--core')) {
+		console.log(stripPrerelease(version));
 	} else if (args.includes('--base')) {
 		console.log(stripBuildMetadata(version));
 	} else {

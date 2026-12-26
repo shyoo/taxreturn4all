@@ -14,6 +14,10 @@ import {
 	planRelease
 } from '../../../../scripts/release-tag.mjs';
 import { judge } from '../../../../scripts/check-release-base.mjs';
+import {
+	findMatchingRcTags,
+	validatePromotableAssets
+} from '../../../../scripts/release-promote.mjs';
 
 describe('scripts/version.mjs', () => {
 	it('uses 0.1.1 as the baseline version and validates semver strings', () => {
@@ -177,5 +181,69 @@ describe('scripts/check-release-base.mjs', () => {
 		});
 		expect(dirty).toHaveLength(3);
 		expect(dirty[2]).toMatch(/4 uncommitted change\(s\) \(a\.rs, b\.rs, c\.rs, …\)/);
+	});
+});
+
+describe('scripts/release-promote.mjs', () => {
+	it('finds matching RC tags on the same commit sorted highest first', () => {
+		const sha = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';
+		const otherSha = 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb';
+		const tags = [
+			{ name: 'v0.1.4-rc.1', commit: sha },
+			{ name: 'v0.1.4-rc.3', commit: sha },
+			{ name: 'v0.1.4-rc.2', commit: otherSha },
+			{ name: 'v0.1.4-rc.10', commit: sha },
+			{ name: 'v0.1.5-rc.1', commit: sha },
+			{ name: 'v0.1.4', commit: sha }
+		];
+
+		expect(findMatchingRcTags({ tags, commit: sha, targetVersion: '0.1.4' })).toEqual([
+			'v0.1.4-rc.10',
+			'v0.1.4-rc.3',
+			'v0.1.4-rc.1'
+		]);
+		expect(findMatchingRcTags({ tags, commit: sha, targetVersion: '0.1.4-rc.1' })).toEqual([]);
+		expect(findMatchingRcTags({ tags, commit: otherSha, targetVersion: '0.1.4' })).toEqual([
+			'v0.1.4-rc.2'
+		]);
+		expect(findMatchingRcTags({ tags, commit: 'cccccccccccccccccccccccccccccccccccccccc', targetVersion: '0.1.4' })).toEqual([]);
+	});
+
+	it('validates promotable RC SHA256SUMS and rejects legacy -rc. or partial-platform releases', () => {
+		const h = 'a'.repeat(64);
+		const validSums = [
+			`${h}  Tax-Return-4-All_0.1.4_x64-setup.exe`,
+			`${h}  Tax-Return-4-All_0.1.4_x64_en-US.msi`,
+			`${h}  Tax-Return-4-All_0.1.4_x64-portable.zip`,
+			`${h}  Tax-Return-4-All_0.1.4_aarch64.dmg`,
+			`${h}  Tax-Return-4-All_0.1.4_x64.dmg`
+		].join('\n');
+		expect(validatePromotableAssets(validSums, '0.1.4')).toMatchObject({ ok: true });
+
+		const legacyRcSums = [
+			`${h}  Tax-Return-4-All_0.1.4-rc.1_x64-setup.exe`,
+			`${h}  Tax-Return-4-All_0.1.4-rc.1_aarch64.dmg`
+		].join('\n');
+		expect(validatePromotableAssets(legacyRcSums, '0.1.4')).toMatchObject({
+			ok: false,
+			reason: expect.stringMatching(/-rc\./)
+		});
+
+		const windowsOnly = `${h}  Tax-Return-4-All_0.1.4_x64-setup.exe`;
+		expect(validatePromotableAssets(windowsOnly, '0.1.4')).toMatchObject({
+			ok: false,
+			reason: expect.stringMatching(/macos=false/)
+		});
+
+		const wrongVersion = [
+			`${h}  Tax-Return-4-All_0.1.3_x64-setup.exe`,
+			`${h}  Tax-Return-4-All_0.1.3_aarch64.dmg`
+		].join('\n');
+		expect(validatePromotableAssets(wrongVersion, '0.1.4')).toMatchObject({
+			ok: false,
+			reason: expect.stringMatching(/_0\.1\.4_/)
+		});
+
+		expect(validatePromotableAssets('', '0.1.4')).toMatchObject({ ok: false });
 	});
 });

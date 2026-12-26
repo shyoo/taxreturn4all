@@ -6,9 +6,11 @@ Tax Return 4 All uses **git-tag-driven versioning** (`scripts/version.mjs`) and 
 - Every release candidate is an annotated `vX.Y.Z-rc.N` tag on a commit that is on `origin/main`
   and passed `ci.yml`.
 - Promoting an RC creates an annotated `vX.Y.Z` tag on the **same verified RC commit**.
-- `release.yml` validates the tag, builds Windows and macOS artifacts, generates `SHA256SUMS.txt`,
-  attests build provenance on public repositories, and publishes the GitHub Release with dynamic
-  notes and a beta / no-warranty notice.
+- `release.yml` validates the tag, bakes the final `X.Y.Z` core version into RC and final installers
+  alike (so `/release promote` skips the `build` matrix and republishes the already-signed/notarized
+  RC artifacts verbatim in ~20 seconds with zero rebuild or auto-update loop), generates
+  `SHA256SUMS.txt`, attests build provenance on public repositories, and publishes the GitHub
+  Release with dynamic notes and a beta / no-warranty notice.
 
 The current baseline version is **`0.1.1`**.
 
@@ -160,7 +162,11 @@ node scripts/release-tag.mjs cut 0.1.1 --commit <rc-commit> --notes /tmp/t4a-not
 node scripts/release-tag.mjs cut 0.1.1 --commit <rc-commit> --notes /tmp/t4a-notes.md --push
 ```
 
-Or simply invoke **`/release promote`**. The final tag publishes as `/releases/latest`.
+Or simply invoke **`/release promote`**. Because RCs bake the final `X.Y.Z` core version into the
+binary, installers, and macOS signatures, `release.yml` skips rebuilding and republishes the
+already-verified RC artifacts directly to `/releases/latest` (falling back to a full rebuild only
+if no matching final-versioned RC release with both Windows and macOS assets exists, e.g., for an
+older RC built with `-rc.` in its artifact names).
 
 ---
 
