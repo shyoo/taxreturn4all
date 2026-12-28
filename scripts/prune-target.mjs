@@ -5,8 +5,8 @@
 // across branch switches, which otherwise grows a busy Windows MSVC worktree past
 // 200+ GB within days. Invoked from `.warmstart/project.json` `prepare` before each
 // task claim:
-//   1. Fast-exits if a target directory is below `maxGiB` (25 GiB for root `target`,
-//      12 GiB for `app/src-tauri/target`).
+//   1. Fast-exits if a target directory is below `maxGiB` (18 GiB for root `target`,
+//      8 GiB for `app/src-tauri/target`).
 //   2. First removes stale artifacts older than `staleHours` (default 12h) in
 //      `debug/deps`, `debug/examples`, and whole crate subdirs in `debug/incremental`.
 //   3. If total size still exceeds `maxGiB` (e.g. heavy same-day task churn), evicts
@@ -24,13 +24,13 @@ const STALE_MS = Number(process.env.T4A_TARGET_STALE_HOURS ?? 12) * 3600 * 1000;
 const TARGETS = [
   {
     rel: "target",
-    maxBytes: Number(process.env.T4A_TARGET_MAX_GIB ?? 25) * GIB,
-    lowWaterBytes: Number(process.env.T4A_TARGET_LOW_GIB ?? 18) * GIB,
+    maxBytes: Number(process.env.T4A_TARGET_MAX_GIB ?? 18) * GIB,
+    lowWaterBytes: Number(process.env.T4A_TARGET_LOW_GIB ?? 12) * GIB,
   },
   {
     rel: path.join("app", "src-tauri", "target"),
-    maxBytes: Number(process.env.T4A_TAURI_TARGET_MAX_GIB ?? 12) * GIB,
-    lowWaterBytes: Number(process.env.T4A_TAURI_TARGET_LOW_GIB ?? 8) * GIB,
+    maxBytes: Number(process.env.T4A_TAURI_TARGET_MAX_GIB ?? 8) * GIB,
+    lowWaterBytes: Number(process.env.T4A_TAURI_TARGET_LOW_GIB ?? 5) * GIB,
   },
 ];
 

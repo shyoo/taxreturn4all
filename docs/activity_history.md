@@ -6,6 +6,10 @@ and keep `HANDOFF.md` under 200 lines for current state and next steps only.
 
 ## History
 
+- **Tightened Pooled Worktree Target Caps & `pruneOnRelease` (`scripts/prune-target.mjs`, `.warmstart/project.json`) (`2026-12-27`):**
+  - Lowered `scripts/prune-target.mjs` defaults from `25/18 GiB` to `18/12 GiB` for root `target/` and from `12/8 GiB` to `8/5 GiB` for `app/src-tauri/target/`.
+  - Added `"pruneOnRelease": ["app/src-tauri/target"]` inside gitignored `.warmstart/project.json` `workspaces` to release Tauri build outputs between pooled Warmstart claims.
+
 - **Dev-Version Update Suppression, Full ExportView Forms List & Refreshed Screenshots (`2026-12-26`):**
   - Suppressed auto-update prompts on development builds carrying non-empty `+build` metadata (e.g. `0.1.4+2.gdda281b`, `1.4.2+2`, `0.1.4+dirty`): added `is_dev_version` / `update_available_for` in `app/src-tauri/src/updater.rs`, `isDevVersion` in `app/src/lib/util/version.ts`, forwarded `APP_VERSION` into `checkForUpdates(APP_VERSION)` (`state.svelte.ts`), skipped silent launch checks on dev builds (`+layout.svelte`), guarded `update-available-btn` (`Sidebar.svelte`, optional `appVersion` prop), added dev-build status text hiding `Update & Restart` (`UpdateModal.svelte`), and exported `T4A_APP_VERSION` in `scripts/{update-installed.ps1,deploy.ps1,build-macos.sh}`.
   - Replaced `ExportView.svelte`'s hardcoded 6-item `Included Official Forms` preview with a single-source-of-truth `Session::list_export_forms()` (`ExportFormPreview`, shared `select_active_export_forms`, `export_form_copies`, and explicit `export_form_display` names for all `117` `forms/2025/*.fields.toml` maps in `crates/t4a-session/src/export.rs`), wired through `ui_driver.rs`, `app/src-tauri/src/lib.rs`, `app/src/lib/engine/{types,client,tauri,mock}.ts`, and `ExportView.svelte` (count `(N)`, copy/sheet badges, scrollable hairline list). Verified 1-for-1 match with `export_pdf_bytes()` (`list_export_forms_matches_exported_pdf_forms_one_for_one`) and explicit names across all 117 maps (`all_2025_field_maps_have_explicit_display_names`).
