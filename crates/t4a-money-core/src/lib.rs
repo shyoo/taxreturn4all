@@ -10,7 +10,10 @@
 //! - Forbids `unsafe` and denies floating-point arithmetic via workspace lints.
 
 /// Exact rational multiplier stored in lowest terms with a positive denominator.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+///
+/// Omits `Hash` because Aeneas's Lean stdlib does not provide a builtin `Hash<i128>` impl;
+/// `t4a_money::Rate` keeps its own `Hash` derive outside the extraction kernel.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct ExactRate {
     pub num: i128,
     pub den: i128,

@@ -113,24 +113,31 @@ fetch_prebuilt_bundle() {
     chmod +x "${AENEAS_CACHE_DIR}/charon" "${AENEAS_CACHE_DIR}/charon-driver" "${AENEAS_CACHE_DIR}/aeneas"
   fi
 
-  local channel="nightly-2026-11-25"
-  if [[ -f "${AENEAS_CACHE_DIR}/rust-toolchain" ]]; then
+  local channel=""
+  channel="$("${AENEAS_CACHE_DIR}/charon" toolchain-version 2>/dev/null || true)"
+  if [[ -z "${channel}" && -f "${AENEAS_CACHE_DIR}/rust-toolchain" ]]; then
     local parsed
     parsed="$(sed -n 's/^[[:space:]]*channel[[:space:]]*=[[:space:]]*"\([^"]*\)".*/\1/p' "${AENEAS_CACHE_DIR}/rust-toolchain" | head -n 1)"
     if [[ -n "${parsed}" ]]; then
       channel="${parsed}"
     fi
   fi
+  if [[ -z "${channel}" ]]; then
+    channel="nightly-2026-11-25"
+  fi
 
   if command -v rustup >/dev/null 2>&1; then
     rustup toolchain install "${channel}" \
       --profile minimal \
-      --component rustc-dev,llvm-tools,rust-src \
+      --component rustc-dev,llvm-tools,rust-src,miri \
       --no-self-update
     local sysroot
     sysroot="$(rustc "+${channel}" --print sysroot)"
     export PATH="${AENEAS_CACHE_DIR}:${sysroot}/bin:${PATH}"
     export LD_LIBRARY_PATH="${sysroot}/lib${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}"
+    if [[ "${os}" == "Darwin" ]]; then
+      export DYLD_LIBRARY_PATH="${sysroot}/lib${DYLD_LIBRARY_PATH:+:${DYLD_LIBRARY_PATH}}"
+    fi
     export CHARON_TOOLCHAIN_IS_IN_PATH=1
     export RUSTUP_TOOLCHAIN="${channel}"
   else
@@ -198,6 +205,6 @@ if [[ "${CHECK_ONLY}" -eq 1 ]]; then
     exit 0
   fi
   echo "==> Checking freshness against ${OUT_DIR}..."
-  diff -ru "${OUT_DIR}" "${DEST_DIR}"
+  diff -ru -x lean-toolchain "${OUT_DIR}" "${DEST_DIR}"
   echo "extract-aeneas: generated Lean 4 files are up to date."
 fi

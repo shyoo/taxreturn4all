@@ -6,6 +6,11 @@ and keep `HANDOFF.md` under 200 lines for current state and next steps only.
 
 ## History
 
+- **IRS ATS & Six-Pillar Testing Assurance Plan + Aeneas CI Fix (`t1792`, `2026-12-28`):**
+  - Fixed `.github/workflows/aeneas.yml` run `#52018456429` failure (`error: unexpected argument '--version' found` / exit code 2): Charon's `clap` CLI exposes `charon version`, not `charon --version`. Also hardened `.github/workflows/aeneas.yml` and `scripts/extract-aeneas.sh` to resolve the pinned channel via `charon toolchain-version`, install the `miri` component required by `charon cargo` for its full-MIR sysroot, export `DYLD_LIBRARY_PATH` on macOS, and align the Phase 1B freshness `diff -ru -x lean-toolchain` against `aeneas-out`.
+  - Removed unused `Hash` derive from `ExactRate` in `crates/t4a-money-core/src/lib.rs` because Aeneas's Lean stdlib has no builtin `Hash<i128>` impl (`t4a-money::Rate` retains its own `Hash` derive).
+  - Authored [`docs/TESTING_ASSURANCE_PLAN.md`](TESTING_ASSURANCE_PLAN.md) (baseline audit of `662` fixtures / `992` sources, IRS ATS Tier A public TY2025/TY2026 intake + Tier B free e-Services Software Developer SOR MeF Business Rules, 6-pillar architecture, clean-room PSL Tax-Calculator vs excluded AGPL/GPL boundaries, `T0`–`T4` roadmap, and owner decisions) and cross-linked it from `docs/FORMAL_VERIFICATION_PLAN.md`.
+
 - **Public beta guidance (`t1790`, `2026-12-28`):** Updated the project README and standalone website copy to recommend cross-verification of separately prepared returns and advise against filing with the current beta. Retained the use-at-your-own-risk and no-warranty disclosures.
 
 - **TY2025 comparison follow-up (`t1788`, `2026-12-28`):** Recovered the `t1571` finding on

@@ -61,8 +61,8 @@ jobs:
         run: |
           set -euo pipefail
           DIST="${RUNNER_TEMP}/aeneas-dist"
-          CHANNEL=""
-          if [[ -f "${DIST}/rust-toolchain" ]]; then
+          CHANNEL="$("${DIST}/charon" toolchain-version 2>/dev/null || true)"
+          if [[ -z "${CHANNEL}" && -f "${DIST}/rust-toolchain" ]]; then
             CHANNEL="$(sed -n 's/^[[:space:]]*channel[[:space:]]*=[[:space:]]*"\([^"]*\)".*/\1/p' "${DIST}/rust-toolchain" | head -n 1)"
           fi
           if [[ -z "${CHANNEL}" ]]; then
@@ -73,11 +73,11 @@ jobs:
           cat > "${DIST}/rust-toolchain" <<EOF
           [toolchain]
           channel = "${CHANNEL}"
-          components = [ "rustc-dev", "llvm-tools", "rust-src" ]
+          components = [ "rustc-dev", "llvm-tools", "rust-src", "miri" ]
           EOF
           rustup toolchain install "${CHANNEL}" \
             --profile minimal \
-            --component rustc-dev,llvm-tools,rust-src \
+            --component rustc-dev,llvm-tools,rust-src,miri \
             --no-self-update
           SYSROOT="$(rustc "+${CHANNEL}" --print sysroot)"
           echo "${DIST}" >> "${GITHUB_PATH}"
@@ -85,7 +85,8 @@ jobs:
           echo "LD_LIBRARY_PATH=${SYSROOT}/lib" >> "${GITHUB_ENV}"
           echo "CHARON_TOOLCHAIN_IS_IN_PATH=1" >> "${GITHUB_ENV}"
           echo "RUSTUP_TOOLCHAIN=${CHANNEL}" >> "${GITHUB_ENV}"
-          LD_LIBRARY_PATH="${SYSROOT}/lib" PATH="${DIST}:${SYSROOT}/bin:${PATH}" CHARON_TOOLCHAIN_IS_IN_PATH=1 charon --version
+          LD_LIBRARY_PATH="${SYSROOT}/lib" PATH="${DIST}:${SYSROOT}/bin:${PATH}" CHARON_TOOLCHAIN_IS_IN_PATH=1 charon version
+          LD_LIBRARY_PATH="${SYSROOT}/lib" PATH="${DIST}:${SYSROOT}/bin:${PATH}" CHARON_TOOLCHAIN_IS_IN_PATH=1 charon toolchain-version
           "${DIST}/aeneas" -version
 
       - name: Extract pure Rust kernels to Lean 4
@@ -100,7 +101,7 @@ jobs:
         run: |
           set -euo pipefail
           if [ -d formal/aeneas/generated ]; then
-            diff -ru -x lean-toolchain formal/aeneas/generated aeneas-out/t4a_money_core
+            diff -ru -x lean-toolchain formal/aeneas/generated aeneas-out
           else
             echo "formal/aeneas/generated not committed yet (Phase 1A); artifact uploaded for Phase 1B."
           fi
