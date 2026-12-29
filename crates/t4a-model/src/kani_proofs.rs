@@ -77,77 +77,100 @@ fn parse_structured_doc_box_keys_never_panic() {
     let k12 = std::str::from_utf8(&b12).expect("ASCII");
     assert_eq!(parse_w2_box12_key(k12).is_some(), c.is_ascii_lowercase());
 
-    let b14 = [b'1', b'4', b'.', c, b'.', b'l', b'a', b'b', b'e', b'l'];
-    let k14 = std::str::from_utf8(&b14).expect("ASCII");
-    assert_eq!(parse_w2_box14_key(k14).is_some(), c.is_ascii_digit());
+    assert_eq!(parse_w2_box14_key("14.0.label"), Some(("14.0", "label")));
+    assert_eq!(parse_w2_box14_key("14.9.code"), Some(("14.9", "code")));
+    assert_eq!(parse_w2_box14_key("14a.amount"), Some(("14a", "amount")));
+    assert_eq!(parse_w2_box14_key("14.x.label"), None);
+    assert_eq!(parse_w2_box14_key("14..label"), None);
 
-    let b1099b = [b'l', b'i', b'n', b'e', b's', b'.', c, b'.', b'1', b'd'];
-    let k1099b = std::str::from_utf8(&b1099b).expect("ASCII");
-    assert_eq!(parse_1099b_line_key(k1099b).is_some(), c.is_ascii_digit());
+    assert_eq!(parse_1099b_line_key("lines.0.1d"), Some((0, "1d")));
+    assert_eq!(parse_1099b_line_key("lines.12.2"), Some((12, "2")));
+    assert_eq!(parse_1099b_line_key("lines.a.1d"), None);
+    assert_eq!(parse_1099b_line_key("lines..1d"), None);
+    assert_eq!(parse_1099b_line_key("1a"), None);
 }
 
 #[kani::proof]
-#[kani::unwind(10)]
+#[kani::unwind(16)]
 fn classify_doc_box_field_never_misparses_code_or_text_as_auto() {
-    const W2_CODE: [&str; 2] = ["15", "12a.code"];
-    const W2_TEXT: [&str; 5] = ["b", "c", "9", "20", "14.0.label"];
-    const R_TEXT: [&str; 3] = ["15", "18", "payer"];
-    const B_CODE: [&str; 2] = ["2", "entry_mode"];
-    const B_TEXT: [&str; 5] = ["1a", "1b", "1c", "14", "15"];
+    let case: u8 = kani::any();
+    kani::assume(case < 24);
 
-    let idx: usize = kani::any();
-    if idx < W2_CODE.len() {
-        assert_eq!(
-            classify_doc_box_field("w2", W2_CODE[idx]),
+    match case {
+        0 => assert_eq!(classify_doc_box_field("w2", "15"), DocBoxFieldKind::Code),
+        1 => assert_eq!(
+            classify_doc_box_field("w2", "12a.code"),
             DocBoxFieldKind::Code
-        );
-    }
-    if idx < W2_TEXT.len() {
-        assert_eq!(
-            classify_doc_box_field("w2", W2_TEXT[idx]),
+        ),
+        2 => assert_eq!(classify_doc_box_field("w2", "b"), DocBoxFieldKind::Text),
+        3 => assert_eq!(classify_doc_box_field("w2", "c"), DocBoxFieldKind::Text),
+        4 => assert_eq!(classify_doc_box_field("w2", "9"), DocBoxFieldKind::Text),
+        5 => assert_eq!(classify_doc_box_field("w2", "20"), DocBoxFieldKind::Text),
+        6 => assert_eq!(
+            classify_doc_box_field("w2", "14.0.label"),
             DocBoxFieldKind::Text
-        );
-    }
-    assert_eq!(classify_doc_box_field("w2", "1"), DocBoxFieldKind::Auto);
-
-    assert_eq!(classify_doc_box_field("1099-r", "7"), DocBoxFieldKind::Code);
-    if idx < R_TEXT.len() {
-        assert_eq!(
-            classify_doc_box_field("1099-r", R_TEXT[idx]),
+        ),
+        7 => assert_eq!(classify_doc_box_field("w2", "1"), DocBoxFieldKind::Auto),
+        8 => assert_eq!(classify_doc_box_field("1099-r", "7"), DocBoxFieldKind::Code),
+        9 => assert_eq!(
+            classify_doc_box_field("1099-r", "15"),
             DocBoxFieldKind::Text
-        );
-    }
-    assert_eq!(
-        classify_doc_box_field("1099-r", "11"),
-        DocBoxFieldKind::Count
-    );
-    assert_eq!(classify_doc_box_field("1099-r", "1"), DocBoxFieldKind::Auto);
-
-    if idx < B_CODE.len() {
-        assert_eq!(
-            classify_doc_box_field("1099-b", B_CODE[idx]),
+        ),
+        10 => assert_eq!(
+            classify_doc_box_field("1099-r", "18"),
+            DocBoxFieldKind::Text
+        ),
+        11 => assert_eq!(
+            classify_doc_box_field("1099-r", "payer"),
+            DocBoxFieldKind::Text
+        ),
+        12 => assert_eq!(
+            classify_doc_box_field("1099-r", "11"),
+            DocBoxFieldKind::Count
+        ),
+        13 => assert_eq!(classify_doc_box_field("1099-r", "1"), DocBoxFieldKind::Auto),
+        14 => assert_eq!(classify_doc_box_field("1099-b", "2"), DocBoxFieldKind::Code),
+        15 => assert_eq!(
+            classify_doc_box_field("1099-b", "entry_mode"),
             DocBoxFieldKind::Code
-        );
-    }
-    if idx < B_TEXT.len() {
-        assert_eq!(
-            classify_doc_box_field("1099-b", B_TEXT[idx]),
+        ),
+        16 => assert_eq!(
+            classify_doc_box_field("1099-b", "1a"),
             DocBoxFieldKind::Text
-        );
+        ),
+        17 => assert_eq!(
+            classify_doc_box_field("1099-b", "1b"),
+            DocBoxFieldKind::Text
+        ),
+        18 => assert_eq!(
+            classify_doc_box_field("1099-b", "1c"),
+            DocBoxFieldKind::Text
+        ),
+        19 => assert_eq!(
+            classify_doc_box_field("1099-b", "14"),
+            DocBoxFieldKind::Text
+        ),
+        20 => assert_eq!(
+            classify_doc_box_field("1099-b", "15"),
+            DocBoxFieldKind::Text
+        ),
+        21 => assert_eq!(
+            classify_doc_box_field("1099-b", "1d"),
+            DocBoxFieldKind::Auto
+        ),
+        22 => {
+            let (_, inner_code) = parse_1099b_line_key("lines.0.2").expect("valid line key");
+            assert_eq!(
+                classify_doc_box_field("1099-b", inner_code),
+                DocBoxFieldKind::Code
+            );
+        }
+        _ => {
+            let (_, inner_text) = parse_1099b_line_key("lines.1.1a").expect("valid line key");
+            assert_eq!(
+                classify_doc_box_field("1099-b", inner_text),
+                DocBoxFieldKind::Text
+            );
+        }
     }
-    assert_eq!(
-        classify_doc_box_field("1099-b", "1d"),
-        DocBoxFieldKind::Auto
-    );
-
-    let (_, inner_code) = parse_1099b_line_key("lines.0.2").expect("valid line key");
-    assert_eq!(
-        classify_doc_box_field("1099-b", inner_code),
-        DocBoxFieldKind::Code
-    );
-    let (_, inner_text) = parse_1099b_line_key("lines.1.1a").expect("valid line key");
-    assert_eq!(
-        classify_doc_box_field("1099-b", inner_text),
-        DocBoxFieldKind::Text
-    );
 }

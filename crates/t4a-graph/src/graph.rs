@@ -93,8 +93,8 @@ pub(crate) fn topo_sort_dense(
     // 0 = unvisited, 1 = visiting, 2 = visited
     let mut marks: Vec<u8> = vec![0; node_count];
     let mut order_raw: Vec<usize> = Vec::with_capacity(node_count);
-    let mut path: Vec<usize> = Vec::new();
-    let mut stack: Vec<(usize, usize)> = Vec::new();
+    let mut path: Vec<usize> = Vec::with_capacity(node_count);
+    let mut stack: Vec<(usize, usize)> = Vec::with_capacity(node_count);
 
     for raw_idx in 0..node_count {
         if marks[raw_idx] != 0 {

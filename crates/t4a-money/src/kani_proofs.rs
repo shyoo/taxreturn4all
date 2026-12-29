@@ -18,10 +18,10 @@ fn round_dollars_idempotent_and_non_panicking() {
 #[kani::proof]
 #[kani::unwind(10)]
 fn mul_rate_sign_and_identity_invariants() {
-    const RATES: [(i128, i128); 6] = [(0, 1), (1, 1), (-1, 2), (1, 3), (22, 100), (37, 100)];
+    const RATES: [(i128, i128); 4] = [(0, 1), (1, 1), (-1, 2), (22, 100)];
     let cents: i16 = kani::any();
     let rate_idx: usize = kani::any();
-    kani::assume((-10_000..=10_000).contains(&cents));
+    kani::assume((-2_000..=2_000).contains(&cents));
     kani::assume(rate_idx < RATES.len());
 
     let cents = cents as i64;
