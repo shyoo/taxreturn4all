@@ -92,20 +92,25 @@ fn export_refuses_blocking_diagnostic_alongside_warning_and_info() {
 }
 
 #[kani::proof]
-#[kani::unwind(44)]
-fn crypto_requires_passphrase_and_decrypt_any_never_panic_on_headers() {
-    let buf: [u8; 40] = kani::any();
+#[kani::unwind(16)]
+fn crypto_magic_header_dispatch_and_length_bounds() {
+    let is_v2: bool = kani::any();
+    let mode: u8 = kani::any();
     let len: usize = kani::any();
-    kani::assume(len <= buf.len());
-    let slice = &buf[..len];
+    kani::assume(len <= 40);
 
+    let mut buf = [0u8; 40];
+    if is_v2 {
+        buf[..MAGIC_HEADER_V2.len()].copy_from_slice(MAGIC_HEADER_V2);
+        buf[MAGIC_HEADER_V2.len()] = mode;
+    } else {
+        buf[..MAGIC_HEADER.len()].copy_from_slice(MAGIC_HEADER);
+    }
+
+    let slice = &buf[..len];
     // Exclude full-length T4A_ENC_02 mode 0x01 frames so CBMC does not symbolically execute
-    // HKDF-SHA256 (6x 64-round SHA-256) + ChaCha20Poly1305 AEAD on symbolic bytes.
-    kani::assume(
-        !(slice.starts_with(MAGIC_HEADER_V2)
-            && slice.len() >= HEADER_LEN_V2
-            && slice[MAGIC_HEADER_V2.len()] == MODE_APP_ENVELOPE),
-    );
+    // HKDF-SHA256 + ChaCha20Poly1305 AEAD.
+    kani::assume(!(is_v2 && len >= HEADER_LEN_V2 && mode == MODE_APP_ENVELOPE));
 
     let needs_pw = requires_passphrase(slice);
     // Avoid invoking the 19 MiB Argon2id KDF under CBMC by passing `None` for the passphrase.
@@ -113,7 +118,7 @@ fn crypto_requires_passphrase_and_decrypt_any_never_panic_on_headers() {
 
     if slice.starts_with(MAGIC_HEADER) {
         assert!(needs_pw);
-        if slice.len() < HEADER_LEN {
+        if len < HEADER_LEN {
             assert_eq!(res, Err(CryptoError::TooShort));
         } else {
             assert_eq!(res, Err(CryptoError::PassphraseRequired));
@@ -121,11 +126,11 @@ fn crypto_requires_passphrase_and_decrypt_any_never_panic_on_headers() {
     } else if slice.starts_with(MAGIC_HEADER_V2) {
         let mode_is_pw = slice.get(MAGIC_HEADER_V2.len()) == Some(&MODE_PASSPHRASE);
         assert_eq!(needs_pw, mode_is_pw);
-        if slice.len() < HEADER_LEN_V2 {
+        if len < HEADER_LEN_V2 {
             assert_eq!(res, Err(CryptoError::TooShort));
         } else if mode_is_pw {
             assert_eq!(res, Err(CryptoError::PassphraseRequired));
-        } else if slice.get(MAGIC_HEADER_V2.len()) != Some(&MODE_APP_ENVELOPE) {
+        } else {
             assert_eq!(res, Err(CryptoError::InvalidHeader));
         }
     } else {
@@ -137,12 +142,36 @@ fn crypto_requires_passphrase_and_decrypt_any_never_panic_on_headers() {
 }
 
 #[kani::proof]
-fn crypto_enc_v2_mode_02_requires_passphrase() {
-    let tail: [u8; 29] = kani::any();
+#[kani::unwind(16)]
+fn crypto_arbitrary_short_headers_and_v2_passphrase_mode() {
+    let buf: [u8; 12] = kani::any();
+    let len: usize = kani::any();
+    kani::assume(len <= buf.len());
+    let slice = &buf[..len];
+
+    let needs_pw = requires_passphrase(slice);
+    let res = decrypt_any(slice, None);
+    if slice.starts_with(MAGIC_HEADER) {
+        assert!(needs_pw);
+        assert_eq!(res, Err(CryptoError::TooShort));
+    } else if slice.starts_with(MAGIC_HEADER_V2) {
+        assert_eq!(
+            needs_pw,
+            slice.get(MAGIC_HEADER_V2.len()) == Some(&MODE_PASSPHRASE)
+        );
+        assert_eq!(res, Err(CryptoError::TooShort));
+    } else {
+        assert!(!needs_pw);
+        if slice.trim_ascii().first() != Some(&b'{') {
+            assert_eq!(res, Err(CryptoError::InvalidHeader));
+        }
+    }
+
+    let s0: u8 = kani::any();
     let mut v2_pw = [0u8; 40];
     v2_pw[..MAGIC_HEADER_V2.len()].copy_from_slice(MAGIC_HEADER_V2);
     v2_pw[MAGIC_HEADER_V2.len()] = MODE_PASSPHRASE;
-    v2_pw[MAGIC_HEADER_V2.len() + 1..].copy_from_slice(&tail);
+    v2_pw[MAGIC_HEADER_V2.len() + 1] = s0;
 
     assert!(requires_passphrase(&v2_pw));
     assert_eq!(

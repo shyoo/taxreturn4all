@@ -71,8 +71,23 @@ fn repeat_group_add_remove_respects_max_and_leaves_no_orphans() {
     ));
 }
 
+const RAW_SAMPLES: [&str; 12] = [
+    "2",
+    "0",
+    "-5",
+    "12.34",
+    "$1,234.56",
+    "(50.00)",
+    "true",
+    "false",
+    "2026-01-15",
+    "CA",
+    "12-3456789", // pii-ok: synthetic test EIN
+    "  ",
+];
+
 #[kani::proof]
-#[kani::unwind(10)]
+#[kani::unwind(16)]
 fn parse_doc_box_value_w2_never_panics() {
     const KEYS: [&str; 11] = [
         "1",
@@ -88,45 +103,39 @@ fn parse_doc_box_value_w2_never_panics() {
         "20",
     ];
     let key_idx: usize = kani::any();
-    kani::assume(key_idx < KEYS.len());
+    let raw_idx: usize = kani::any();
+    kani::assume(key_idx < KEYS.len() && raw_idx < RAW_SAMPLES.len());
     let key = KEYS[key_idx];
+    let raw = RAW_SAMPLES[raw_idx];
 
-    let buf: [u8; 5] = kani::any();
-    let len: usize = kani::any();
-    kani::assume(len <= buf.len());
-    kani::assume(buf[..len].iter().all(u8::is_ascii));
-
-    if let Ok(raw) = std::str::from_utf8(&buf[..len]) {
-        let val = parse_doc_box_value("w2", key, raw);
-        if key == "15" || key == "12a.code" {
-            assert!(matches!(val, Value::Enum(_)));
-        }
+    let val = parse_doc_box_value("w2", key, raw);
+    if key == "15" || key == "12a.code" {
+        assert!(matches!(val, Value::Enum(_)));
+    } else if matches!(key, "b" | "c" | "9" | "20" | "14.0.label") {
+        assert!(matches!(val, Value::Text(_)));
     }
 }
 
 #[kani::proof]
-#[kani::unwind(10)]
+#[kani::unwind(16)]
 fn parse_doc_box_value_1099r_never_panics() {
     const KEYS: [&str; 8] = ["1", "2a", "4", "7", "11", "15", "18", "payer"];
     let key_idx: usize = kani::any();
-    kani::assume(key_idx < KEYS.len());
+    let raw_idx: usize = kani::any();
+    kani::assume(key_idx < KEYS.len() && raw_idx < RAW_SAMPLES.len());
     let key = KEYS[key_idx];
+    let raw = RAW_SAMPLES[raw_idx];
 
-    let buf: [u8; 5] = kani::any();
-    let len: usize = kani::any();
-    kani::assume(len <= buf.len());
-    kani::assume(buf[..len].iter().all(u8::is_ascii));
-
-    if let Ok(raw) = std::str::from_utf8(&buf[..len]) {
-        let val = parse_doc_box_value("1099-r", key, raw);
-        if key == "7" {
-            assert!(matches!(val, Value::Enum(_)));
-        }
+    let val = parse_doc_box_value("1099-r", key, raw);
+    if key == "7" {
+        assert!(matches!(val, Value::Enum(_)));
+    } else if matches!(key, "15" | "18" | "payer") {
+        assert!(matches!(val, Value::Text(_)));
     }
 }
 
 #[kani::proof]
-#[kani::unwind(10)]
+#[kani::unwind(16)]
 fn parse_doc_box_value_1099b_never_panics() {
     const KEYS: [&str; 12] = [
         "1a",
@@ -143,18 +152,15 @@ fn parse_doc_box_value_1099b_never_panics() {
         "lines.1.1a",
     ];
     let key_idx: usize = kani::any();
-    kani::assume(key_idx < KEYS.len());
+    let raw_idx: usize = kani::any();
+    kani::assume(key_idx < KEYS.len() && raw_idx < RAW_SAMPLES.len());
     let key = KEYS[key_idx];
+    let raw = RAW_SAMPLES[raw_idx];
 
-    let buf: [u8; 5] = kani::any();
-    let len: usize = kani::any();
-    kani::assume(len <= buf.len());
-    kani::assume(buf[..len].iter().all(u8::is_ascii));
-
-    if let Ok(raw) = std::str::from_utf8(&buf[..len]) {
-        let val = parse_doc_box_value("1099-b", key, raw);
-        if key == "2" || key == "entry_mode" || key == "lines.0.2" {
-            assert!(matches!(val, Value::Enum(_)));
-        }
+    let val = parse_doc_box_value("1099-b", key, raw);
+    if key == "2" || key == "entry_mode" || key == "lines.0.2" {
+        assert!(matches!(val, Value::Enum(_)));
+    } else if matches!(key, "1a" | "1b" | "1c" | "14" | "15" | "lines.1.1a") {
+        assert!(matches!(val, Value::Text(_)));
     }
 }

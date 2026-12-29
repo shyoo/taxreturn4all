@@ -148,11 +148,10 @@ pub fn compute_schedule_d_tax_worksheet(
     l[4] = non_negative_cents(f4952_4e_cents);
     l[5] = non_negative_cents(l[3] - l[4]);
     l[6] = non_negative_cents(l[2] - l[5]);
-    l[7] = if schd_l15_cents > 0 && schd_l16_cents > 0 {
-        min_i64(schd_l15_cents, schd_l16_cents)
-    } else {
-        0
-    };
+    l[7] = min_i64(
+        non_negative_cents(schd_l15_cents),
+        non_negative_cents(schd_l16_cents),
+    );
     l[8] = min_i64(l[3], l[4]);
     l[9] = non_negative_cents(l[7] - l[8]);
     l[10] = l[6] + l[9];
@@ -364,12 +363,32 @@ mod tests {
         assert_eq!(f4952.lines[47], d(90_228));
 
         // Edge guards: l15/l16 non-positive, l1 == l16, l1 == l32, l18 == l19 == 0
-        let l15_zero =
-            compute_schedule_d_tax_worksheet(d(100_000), 0, 0, 0, 0, d(-100), 0, 0, &brackets, p);
-        assert_eq!(l15_zero.lines[7], 0);
-        let l16_zero =
-            compute_schedule_d_tax_worksheet(d(100_000), 0, 0, 0, d(-100), 0, 0, 0, &brackets, p);
-        assert_eq!(l16_zero.lines[7], 0);
+        let l15_neg = compute_schedule_d_tax_worksheet(
+            d(100_000),
+            0,
+            0,
+            0,
+            d(-100),
+            d(100),
+            0,
+            0,
+            &brackets,
+            p,
+        );
+        assert_eq!(l15_neg.lines[7], 0);
+        let l16_neg = compute_schedule_d_tax_worksheet(
+            d(100_000),
+            0,
+            0,
+            0,
+            d(100),
+            d(-100),
+            0,
+            0,
+            &brackets,
+            p,
+        );
+        assert_eq!(l16_neg.lines[7], 0);
 
         let at_zero_ceil = compute_schedule_d_tax_worksheet(
             d(49_450),

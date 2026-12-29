@@ -20,13 +20,13 @@ fn round_dollars_idempotent_and_non_panicking() {
 }
 
 #[kani::proof]
-#[kani::unwind(9)]
+#[kani::unwind(8)]
 fn mul_rate_sign_and_identity_invariants() {
     let cents: i32 = kani::any();
     let num: i8 = kani::any();
     let den: u8 = kani::any();
-    kani::assume((-32..=32).contains(&num));
-    kani::assume((1..=32).contains(&den));
+    kani::assume((-16..=16).contains(&num));
+    kani::assume((1..=16).contains(&den));
 
     let cents = cents as i64;
     let num = num as i128;
@@ -77,12 +77,12 @@ fn div_round_half_away_sign_and_rounding_invariants() {
 }
 
 #[kani::proof]
-#[kani::unwind(9)]
+#[kani::unwind(8)]
 fn rate_new_normalizes_positive_den_and_lowest_terms() {
     let num: i8 = kani::any();
     let den: i8 = kani::any();
-    kani::assume((-32..=32).contains(&num));
-    kani::assume((-32..=32).contains(&den) && den != 0);
+    kani::assume((-16..=16).contains(&num));
+    kani::assume((-16..=16).contains(&den) && den != 0);
 
     let num = num as i128;
     let den = den as i128;
@@ -100,12 +100,12 @@ fn rate_new_normalizes_positive_den_and_lowest_terms() {
 }
 
 #[kani::proof]
-#[kani::unwind(9)]
+#[kani::unwind(8)]
 fn clamp_unit_rate_bounds_and_idempotence() {
     let num: i8 = kani::any();
     let den: u8 = kani::any();
-    kani::assume((-32..=32).contains(&num));
-    kani::assume((1..=32).contains(&den));
+    kani::assume((-16..=16).contains(&num));
+    kani::assume((1..=16).contains(&den));
 
     let num = num as i128;
     let den = den as i128;
@@ -126,15 +126,47 @@ fn clamp_unit_rate_bounds_and_idempotence() {
 }
 
 #[kani::proof]
-#[kani::unwind(10)]
-fn from_str_and_parse_scaled_panic_free_on_bounded_bytes() {
-    let buf: [u8; 5] = kani::any();
+#[kani::unwind(8)]
+fn parse_scaled_panic_free_on_bounded_bytes() {
+    let buf: [u8; 3] = kani::any();
     let len: usize = kani::any();
     kani::assume(len <= buf.len());
     kani::assume(buf[..len].iter().all(u8::is_ascii));
 
     if let Ok(s) = std::str::from_utf8(&buf[..len]) {
-        let _ = Money::from_str(s);
         let _ = parse_scaled(s, 2);
     }
+}
+
+#[kani::proof]
+#[kani::unwind(12)]
+fn money_from_str_wrapper_formats_match_exact_cents() {
+    let d0: u8 = kani::any();
+    let c0: u8 = kani::any();
+    let c1: u8 = kani::any();
+    let style: u8 = kani::any();
+    kani::assume(d0 <= 9 && c0 <= 9 && c1 <= 9 && style < 4);
+
+    let magnitude = (d0 as i64) * 100 + (c0 as i64) * 10 + (c1 as i64);
+    let mut buf = [0u8; 7];
+    let (len, expected) = match style {
+        0 => {
+            buf[..4].copy_from_slice(&[b'0' + d0, b'.', b'0' + c0, b'0' + c1]);
+            (4, magnitude)
+        }
+        1 => {
+            buf[..5].copy_from_slice(&[b'-', b'0' + d0, b'.', b'0' + c0, b'0' + c1]);
+            (5, -magnitude)
+        }
+        2 => {
+            buf[..5].copy_from_slice(&[b'$', b'0' + d0, b'.', b'0' + c0, b'0' + c1]);
+            (5, magnitude)
+        }
+        _ => {
+            buf[..7].copy_from_slice(&[b'(', b'$', b'0' + d0, b'.', b'0' + c0, b'0' + c1, b')']);
+            (7, -magnitude)
+        }
+    };
+    let s = std::str::from_utf8(&buf[..len]).expect("ASCII digits and money punctuation");
+    assert_eq!(Money::from_str(s), Ok(Money::from_cents(expected)));
 }

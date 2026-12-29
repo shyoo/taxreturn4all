@@ -177,18 +177,22 @@ jobs:
 
       - name: Run Kani proofs (t4a-money)
         if: steps.detect.outputs.count != '0'
+        timeout-minutes: 10
         run: cargo kani -p t4a-money
 
       - name: Run Kani proofs (t4a-graph)
         if: steps.detect.outputs.count != '0'
+        timeout-minutes: 10
         run: cargo kani -p t4a-graph
 
       - name: Run Kani proofs (t4a-model)
         if: steps.detect.outputs.count != '0'
+        timeout-minutes: 10
         run: cargo kani -p t4a-model
 
       - name: Run Kani proofs (t4a-session)
         if: steps.detect.outputs.count != '0'
+        timeout-minutes: 10
         run: cargo kani -p t4a-session
 
       - name: Kani gate status

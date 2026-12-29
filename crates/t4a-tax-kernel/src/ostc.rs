@@ -29,7 +29,7 @@ fn eval_proportional_ostc_inner(
     let home_tax = non_negative_cents(home_tax_before_credit_cents);
     let other_tax = non_negative_cents(other_state_tax_paid_cents);
     let qual = min_i64(non_negative_cents(other_qualifying_income_cents), base);
-    if qual == 0 || base == 0 || home_tax == 0 || other_tax == 0 {
+    if qual == 0 || home_tax == 0 || other_tax == 0 {
         return OstcKernelResult {
             ratio: ExactRate::ZERO,
             home_tax_limit_cents: 0,
@@ -142,7 +142,7 @@ pub fn eval_reverse_ostc(
     let other_tax = non_negative_cents(other_state_tax_paid_cents);
     let home_inc = non_negative_cents(home_taxable_cents);
     let other_inc = non_negative_cents(other_qualifying_taxable_cents);
-    if home_tax == 0 || other_tax == 0 || home_inc == 0 || other_inc == 0 {
+    if home_tax == 0 || other_tax == 0 {
         return OstcKernelResult {
             ratio: ExactRate::ZERO,
             home_tax_limit_cents: 0,
