@@ -6,6 +6,8 @@ and keep `HANDOFF.md` under 200 lines for current state and next steps only.
 
 ## History
 
+- **Public beta guidance (`t1790`, `2026-12-28`):** Updated the project README and standalone website copy to recommend cross-verification of separately prepared returns and advise against filing with the current beta. Retained the use-at-your-own-risk and no-warranty disclosures.
+
 - **TY2025 comparison follow-up (`t1788`, `2026-12-28`):** Recovered the `t1571` finding on
   amortized mortgage refinance points. The earlier comparison found that Schedule A line 8a
   matched and that T4A included the annual points on line 8c, while the comparison PDF omitted
