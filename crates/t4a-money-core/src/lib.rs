@@ -205,6 +205,13 @@ mod tests {
 
     #[test]
     fn rounding_half_away_ties_symmetry_and_idempotency() {
+        assert_eq!(abs_i64(-5), 5);
+        assert_eq!(abs_i64(5), 5);
+        assert_eq!(abs_i64(0), 0);
+        assert_eq!(abs_i128(-5), 5);
+        assert_eq!(abs_i128(5), 5);
+        assert_eq!(abs_i128(0), 0);
+
         assert_eq!(div_round_half_away(0, 100), 0);
         assert_eq!(div_round_half_away(49, 100), 0);
         assert_eq!(div_round_half_away(50, 100), 1);
@@ -212,6 +219,22 @@ mod tests {
         assert_eq!(div_round_half_away(-50, 100), -1);
         assert_eq!(div_round_half_away(250, -100), -3);
         assert_eq!(div_round_half_away(-250, -100), 3);
+
+        assert_eq!(div_round_half_away_i128(0, 100), 0);
+        assert_eq!(div_round_half_away_i128(49, 100), 0);
+        assert_eq!(div_round_half_away_i128(50, 100), 1);
+        assert_eq!(div_round_half_away_i128(-49, 100), 0);
+        assert_eq!(div_round_half_away_i128(-50, 100), -1);
+        assert_eq!(div_round_half_away_i128(250, -100), -3);
+        assert_eq!(div_round_half_away_i128(-250, -100), 3);
+        assert_eq!(div_round_half_away_i128(1, -2), -1);
+        assert_eq!(div_round_half_away_i128(-1, -2), 1);
+
+        assert_eq!(round_dollars_cents(49), 0);
+        assert_eq!(round_dollars_cents(50), 100);
+        assert_eq!(round_dollars_cents(-50), -100);
+        assert_eq!(round_dollars_cents(250), 300);
+        assert_eq!(round_dollars_cents(-250), -300);
 
         for c in [
             -123_450, -299, -250, -249, -51, -50, -49, 0, 49, 50, 51, 249, 250, 299, 123_450,
@@ -277,6 +300,24 @@ mod tests {
         );
         assert_eq!(
             div_rate_ceil_dollars_cents(100, ExactRate { num: 1, den: -2 }),
+            None
+        );
+        let min_q: i128 = (i64::MIN as i128) / 100;
+        let max_q: i128 = (i64::MAX as i128) / 100;
+        assert_eq!(
+            div_rate_ceil_dollars_cents((min_q * 100) as i64, ExactRate::ONE),
+            Some((min_q * 100) as i64)
+        );
+        assert_eq!(
+            div_rate_ceil_dollars_cents(i64::MIN, ExactRate { num: 1, den: 2 }),
+            None
+        );
+        assert_eq!(
+            div_rate_ceil_dollars_cents((max_q * 100) as i64, ExactRate::ONE),
+            Some((max_q * 100) as i64)
+        );
+        assert_eq!(
+            div_rate_ceil_dollars_cents((max_q * 100 + 1) as i64, ExactRate::ONE),
             None
         );
         assert_eq!(

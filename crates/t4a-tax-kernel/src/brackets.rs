@@ -19,7 +19,7 @@ pub struct BracketRow {
 /// by `rate` via [`mul_rate_cents`] (rounded half away from zero to the cent). Stops once
 /// `taxable_cents <= bracket.over_cents` and floors the total at `0`.
 pub fn eval_brackets_sorted(taxable_cents: i64, brackets: &[BracketRow]) -> i64 {
-    if taxable_cents <= 0 || brackets.is_empty() {
+    if taxable_cents <= 0 {
         return 0;
     }
     let len = brackets.len();
@@ -36,9 +36,7 @@ pub fn eval_brackets_sorted(taxable_cents: i64, brackets: &[BracketRow]) -> i64 
             taxable_cents
         };
         let slice = non_negative_cents(ceiling - row.over_cents);
-        if slice > 0 {
-            total += mul_rate_cents(slice, row.rate);
-        }
+        total += mul_rate_cents(slice, row.rate);
         i += 1;
     }
     non_negative_cents(total)

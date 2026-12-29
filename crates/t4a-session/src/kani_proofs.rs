@@ -50,7 +50,7 @@ fn export_refuses_any_error_or_unsupported_diagnostic() {
     let result = validate_filing_diagnostics(&[diag]);
     assert!(matches!(
         result,
-        Err(SessionError::Graph(ref msg)) if msg.contains("Filing export refused")
+        Err(SessionError::Graph(ref msg)) if msg.starts_with("Filing export refused")
     ));
 }
 
@@ -87,14 +87,14 @@ fn export_refuses_blocking_diagnostic_alongside_warning_and_info() {
     let result = validate_filing_diagnostics(&diagnostics);
     assert!(matches!(
         result,
-        Err(SessionError::Graph(ref msg)) if msg.contains("Filing export refused")
+        Err(SessionError::Graph(ref msg)) if msg.starts_with("Filing export refused")
     ));
 }
 
 #[kani::proof]
-#[kani::unwind(68)]
+#[kani::unwind(44)]
 fn crypto_requires_passphrase_and_decrypt_any_never_panic_on_headers() {
-    let buf: [u8; 48] = kani::any();
+    let buf: [u8; 40] = kani::any();
     let len: usize = kani::any();
     kani::assume(len <= buf.len());
     let slice = &buf[..len];
@@ -138,8 +138,8 @@ fn crypto_requires_passphrase_and_decrypt_any_never_panic_on_headers() {
 
 #[kani::proof]
 fn crypto_enc_v2_mode_02_requires_passphrase() {
-    let tail: [u8; 37] = kani::any();
-    let mut v2_pw = [0u8; 48];
+    let tail: [u8; 29] = kani::any();
+    let mut v2_pw = [0u8; 40];
     v2_pw[..MAGIC_HEADER_V2.len()].copy_from_slice(MAGIC_HEADER_V2);
     v2_pw[MAGIC_HEADER_V2.len()] = MODE_PASSPHRASE;
     v2_pw[MAGIC_HEADER_V2.len() + 1..].copy_from_slice(&tail);

@@ -47,9 +47,6 @@ pub fn disallowed_salt_income_tax(
         SaltDisallowanceModeKernel::ProportionalToCappedSalt => {
             let cap = non_negative_cents(capped_salt_cents);
             let raw_salt = non_negative_cents(total_salt_before_cap_cents);
-            if raw_salt == 0 || cap == 0 {
-                return 0;
-            }
             if raw_salt <= cap {
                 return min_i64(tax, raw_salt);
             }
@@ -75,7 +72,7 @@ pub fn apply_pease_limitation(
     round_dollars: bool,
 ) -> i64 {
     let total = non_negative_cents(total_itemized_cents);
-    if agi_cents <= threshold_cents || total == 0 {
+    if agi_cents <= threshold_cents {
         return total;
     }
     let subject = non_negative_cents(total - non_negative_cents(exempt_from_pease_cents));
@@ -137,6 +134,26 @@ mod tests {
         assert_eq!(
             disallowed_salt_income_tax(
                 d(8_000),
+                0,
+                d(10_000),
+                SaltDisallowanceModeKernel::ProportionalToCappedSalt,
+                true,
+            ),
+            0
+        );
+        assert_eq!(
+            disallowed_salt_income_tax(
+                d(8_000),
+                d(12_000),
+                0,
+                SaltDisallowanceModeKernel::ProportionalToCappedSalt,
+                true,
+            ),
+            0
+        );
+        assert_eq!(
+            disallowed_salt_income_tax(
+                d(8_000),
                 d(12_000),
                 d(10_000),
                 SaltDisallowanceModeKernel::DirectStateIncomeTax,
@@ -147,6 +164,14 @@ mod tests {
 
         let r3 = normalize_rate(3, 100);
         let r80 = normalize_rate(80, 100);
+        assert_eq!(
+            apply_pease_limitation(d(40_000), 0, d(332_700), d(332_700), r3, r80, true),
+            d(40_000)
+        );
+        assert_eq!(
+            apply_pease_limitation(0, 0, d(500_000), d(332_700), r3, r80, true),
+            0
+        );
         assert_eq!(
             apply_pease_limitation(d(40_000), 0, d(432_700), d(332_700), r3, r80, true),
             d(37_000)

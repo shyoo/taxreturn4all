@@ -141,7 +141,7 @@ jobs:
             --file crates/t4a-tax-kernel/src/apportionment.rs \
             --file crates/t4a-tax-kernel/src/ostc.rs \
             --file crates/t4a-tax-kernel/src/itemized.rs \
-            --timeout 60 \
+            --timeout 20 \
             --output mutants.out \
             --no-shuffle
 
@@ -175,9 +175,21 @@ jobs:
           cargo install --locked kani-verifier
           cargo kani setup
 
-      - name: Run Kani proofs
+      - name: Run Kani proofs (t4a-money)
         if: steps.detect.outputs.count != '0'
-        run: cargo kani -p t4a-money -p t4a-graph -p t4a-model -p t4a-session
+        run: cargo kani -p t4a-money
+
+      - name: Run Kani proofs (t4a-graph)
+        if: steps.detect.outputs.count != '0'
+        run: cargo kani -p t4a-graph
+
+      - name: Run Kani proofs (t4a-model)
+        if: steps.detect.outputs.count != '0'
+        run: cargo kani -p t4a-model
+
+      - name: Run Kani proofs (t4a-session)
+        if: steps.detect.outputs.count != '0'
+        run: cargo kani -p t4a-session
 
       - name: Kani gate status
         if: steps.detect.outputs.count == '0'

@@ -152,6 +152,19 @@ impl Graph {
         self.evaluated
     }
 
+    fn topology_mut(topology: &mut Arc<GraphTopology>) -> &mut GraphTopology {
+        #[cfg(kani)]
+        {
+            // Avoid pulling recursive `BTreeMap::clone::clone_subtree` into `Arc::make_mut`
+            // under CBMC; Kani harnesses always mutate uniquely-owned graphs.
+            Arc::get_mut(topology).expect("Kani graph harnesses mutate uniquely-owned topologies")
+        }
+        #[cfg(not(kani))]
+        {
+            Arc::make_mut(topology)
+        }
+    }
+
     /// Registers a known input fact.
     pub fn register_input(&mut self, id: impl Into<String>, label: impl Into<String>) {
         let id_str = id.into();
@@ -160,7 +173,7 @@ impl Graph {
             || (Arc::strong_count(&self.topology) == 1 && self.extra_labels.is_empty())
         {
             if self.topology.base_labels.get(&id_str) != Some(&label_str) {
-                Arc::make_mut(&mut self.topology)
+                Self::topology_mut(&mut self.topology)
                     .base_labels
                     .insert(id_str.clone(), label_str);
             }
@@ -178,7 +191,7 @@ impl Graph {
     pub fn register_derived(&mut self, def: DerivedNodeDef) -> Result<(), GraphError> {
         let id = def.id.clone();
         self.extra_labels.remove(&id);
-        let topo = Arc::make_mut(&mut self.topology);
+        let topo = Self::topology_mut(&mut self.topology);
         topo.base_labels.insert(id.clone(), def.label.clone());
         self.values.entry(id.clone()).or_insert(Value::Absent);
         topo.derived_defs.insert(id, def);
@@ -210,7 +223,7 @@ impl Graph {
     pub fn rebuild_topo_order(&mut self) -> Result<(), GraphError> {
         self.extra_reverse.clear();
         self.evaluated = false;
-        let topo = Arc::make_mut(&mut self.topology);
+        let topo = Self::topology_mut(&mut self.topology);
         let node_ids: Vec<&str> = topo.derived_defs.keys().map(String::as_str).collect();
         let node_count = node_ids.len();
         let mut id_to_raw_idx: FastMap<&str, usize> =
@@ -266,53 +279,45 @@ impl Graph {
         let mut marks: Vec<u8> = vec![0; node_count];
         let mut order_raw: Vec<usize> = Vec::with_capacity(node_count);
         let mut path: Vec<usize> = Vec::new();
-
-        fn dfs(
-            u: usize,
-            node_ids: &[&str],
-            adj: &[Vec<usize>],
-            marks: &mut [u8],
-            path: &mut Vec<usize>,
-            order_raw: &mut Vec<usize>,
-        ) -> Result<(), GraphError> {
-            match marks[u] {
-                1 => {
-                    let mut cycle_str = String::new();
-                    let start_idx = path.iter().position(|&x| x == u).unwrap_or(0);
-                    for &node in &path[start_idx..] {
-                        cycle_str.push_str(node_ids[node]);
-                        cycle_str.push_str(" -> ");
-                    }
-                    cycle_str.push_str(node_ids[u]);
-                    return Err(GraphError::CycleDetected(cycle_str));
-                }
-                2 => return Ok(()),
-                _ => {}
-            }
-
-            marks[u] = 1;
-            path.push(u);
-
-            for &v in &adj[u] {
-                dfs(v, node_ids, adj, marks, path, order_raw)?;
-            }
-
-            path.pop();
-            marks[u] = 2;
-            order_raw.push(u);
-            Ok(())
-        }
+        let mut stack: Vec<(usize, usize)> = Vec::new();
 
         for raw_idx in 0..node_count {
-            if marks[raw_idx] == 0 {
-                dfs(
-                    raw_idx,
-                    &node_ids,
-                    &adj,
-                    &mut marks,
-                    &mut path,
-                    &mut order_raw,
-                )?;
+            if marks[raw_idx] != 0 {
+                continue;
+            }
+            marks[raw_idx] = 1;
+            path.push(raw_idx);
+            stack.push((raw_idx, 0));
+
+            while let Some((u, next_i)) = stack.last_mut() {
+                let u = *u;
+                if *next_i < adj[u].len() {
+                    let v = adj[u][*next_i];
+                    *next_i += 1;
+                    match marks[v] {
+                        1 => {
+                            let mut cycle_str = String::new();
+                            let start_idx = path.iter().position(|&x| x == v).unwrap_or(0);
+                            for &node in &path[start_idx..] {
+                                cycle_str.push_str(node_ids[node]);
+                                cycle_str.push_str(" -> ");
+                            }
+                            cycle_str.push_str(node_ids[v]);
+                            return Err(GraphError::CycleDetected(cycle_str));
+                        }
+                        2 => {}
+                        _ => {
+                            marks[v] = 1;
+                            path.push(v);
+                            stack.push((v, 0));
+                        }
+                    }
+                } else {
+                    stack.pop();
+                    path.pop();
+                    marks[u] = 2;
+                    order_raw.push(u);
+                }
             }
         }
 

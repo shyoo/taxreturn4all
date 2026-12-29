@@ -215,10 +215,60 @@ mod tests {
         assert_eq!(rev.home_tax_limit_cents, d(800));
         assert_eq!(rev.credit_cents, d(800));
 
-        // Zero edge cases
-        let zero_prop = eval_proportional_ostc(0, d(100_000), d(4_800), d(2_500), 3, true);
-        assert_eq!(zero_prop.credit_cents, 0);
-        let zero_rev = eval_reverse_ostc(d(20_000), 0, d(1_000), d(3_200), 3, true);
-        assert_eq!(zero_rev.credit_cents, 0);
+        // Zero edge cases: test every single zero guard individually
+        let zero_out = OstcKernelResult {
+            ratio: ExactRate::ZERO,
+            home_tax_limit_cents: 0,
+            credit_cents: 0,
+        };
+        assert_eq!(
+            eval_proportional_ostc(0, d(100_000), d(4_800), d(2_500), 3, true),
+            zero_out
+        );
+        assert_eq!(
+            eval_proportional_ostc(d(40_000), 0, d(4_800), d(2_500), 3, true),
+            zero_out
+        );
+        assert_eq!(
+            eval_proportional_ostc(d(40_000), d(100_000), 0, d(2_500), 3, true),
+            zero_out
+        );
+        assert_eq!(
+            eval_proportional_ostc(d(40_000), d(100_000), d(4_800), 0, 3, true),
+            zero_out
+        );
+        let r307 = normalize_rate(307, 10_000);
+        assert_eq!(
+            eval_flat_rate_ostc(0, r307, d(3_070), d(2_500), true),
+            zero_out
+        );
+        assert_eq!(
+            eval_flat_rate_ostc(d(50_000), r307, 0, d(2_500), true),
+            zero_out
+        );
+        assert_eq!(
+            eval_flat_rate_ostc(d(50_000), r307, d(3_070), 0, true),
+            zero_out
+        );
+        assert_eq!(
+            eval_flat_rate_ostc(d(50_000), ExactRate::ZERO, d(3_070), d(2_500), true),
+            zero_out
+        );
+        assert_eq!(
+            eval_reverse_ostc(0, d(80_000), d(1_000), d(3_200), 3, true),
+            zero_out
+        );
+        assert_eq!(
+            eval_reverse_ostc(d(20_000), 0, d(1_000), d(3_200), 3, true),
+            zero_out
+        );
+        assert_eq!(
+            eval_reverse_ostc(d(20_000), d(80_000), 0, d(3_200), 3, true),
+            zero_out
+        );
+        assert_eq!(
+            eval_reverse_ostc(d(20_000), d(80_000), d(1_000), 0, 3, true),
+            zero_out
+        );
     }
 }

@@ -97,6 +97,10 @@ mod tests {
             box6_withheld_cents: d(33),
         };
         assert!(w2_has_blank_box5_with_box6(single_blank));
+        assert!(!w2_has_blank_box5_with_box6(W2MedicareRow {
+            box5_wages_cents: 0,
+            box6_withheld_cents: 0,
+        }));
         assert_eq!(compute_f8959_part5_withholding(&[single_blank], reg), 0);
 
         // Two W-2s: $50k/$725 + blank/$33 -> 0

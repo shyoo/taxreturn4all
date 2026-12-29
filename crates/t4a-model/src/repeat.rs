@@ -389,13 +389,19 @@ impl InterviewRegistry {
             }
         }
         // A nested count without its parent instance is not active.
-        let snapshot = counts.clone();
-        counts.retain(|path, _| {
-            self.resolve_group(path).is_ok_and(|(def, parent)| {
-                self.parent_of(def, parent)
-                    .is_none_or(|(pp, p)| snapshot.get(&pp).copied().unwrap_or(0) > p)
+        let inactive: Vec<String> = counts
+            .keys()
+            .filter(|path| {
+                !self.resolve_group(path).is_ok_and(|(def, parent)| {
+                    self.parent_of(def, parent)
+                        .is_none_or(|(pp, p)| counts.get(&pp).copied().unwrap_or(0) > p)
+                })
             })
-        });
+            .cloned()
+            .collect();
+        for path in inactive {
+            counts.remove(&path);
+        }
         counts
     }
 
@@ -494,9 +500,11 @@ impl InterviewRegistry {
         }
         // Nested counts are implied by the facts as well; keep the survivors' counts
         // explicit before renumbering so an empty vehicle still follows its business.
-        let mut nested = counts.clone();
-        nested.retain(|k, _| k != path && def.owns.iter().any(|t| match_template(t, k).is_some()));
-        stored.extend(nested);
+        stored.extend(
+            counts.into_iter().filter(|(k, _)| {
+                k != path && def.owns.iter().any(|t| match_template(t, k).is_some())
+            }),
+        );
         for template in &def.owns {
             *facts = shift_ids(std::mem::take(facts), template, parent, index);
             *stored = shift_ids(std::mem::take(stored), template, parent, index);

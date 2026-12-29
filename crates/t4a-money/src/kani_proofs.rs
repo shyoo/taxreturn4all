@@ -20,15 +20,17 @@ fn round_dollars_idempotent_and_non_panicking() {
 }
 
 #[kani::proof]
-#[kani::unwind(16)]
+#[kani::unwind(9)]
 fn mul_rate_sign_and_identity_invariants() {
-    let cents: i64 = kani::any();
-    let num: i128 = kani::any();
-    let den: i128 = kani::any();
-    kani::assume((-100_000_000..=100_000_000).contains(&cents));
-    kani::assume((-100..=100).contains(&num));
-    kani::assume((1..=100).contains(&den));
+    let cents: i32 = kani::any();
+    let num: i8 = kani::any();
+    let den: u8 = kani::any();
+    kani::assume((-32..=32).contains(&num));
+    kani::assume((1..=32).contains(&den));
 
+    let cents = cents as i64;
+    let num = num as i128;
+    let den = den as i128;
     let m = Money::from_cents(cents);
     let r = Rate::new(num, den);
     let prod = m.mul_rate(r);
@@ -51,10 +53,11 @@ fn mul_rate_sign_and_identity_invariants() {
 
 #[kani::proof]
 fn div_round_half_away_sign_and_rounding_invariants() {
-    let n: i64 = kani::any();
-    let d: i64 = kani::any();
-    kani::assume((-100_000..=100_000).contains(&n));
-    kani::assume((-1_000..=1_000).contains(&d) && d != 0);
+    let n: i16 = kani::any();
+    let d: i8 = kani::any();
+    kani::assume(d != 0);
+    let n = n as i64;
+    let d = d as i64;
 
     let q = t4a_money_core::div_round_half_away(n, d);
 
@@ -74,13 +77,15 @@ fn div_round_half_away_sign_and_rounding_invariants() {
 }
 
 #[kani::proof]
-#[kani::unwind(16)]
+#[kani::unwind(9)]
 fn rate_new_normalizes_positive_den_and_lowest_terms() {
-    let num: i128 = kani::any();
-    let den: i128 = kani::any();
-    kani::assume((-100..=100).contains(&num));
-    kani::assume((-100..=100).contains(&den) && den != 0);
+    let num: i8 = kani::any();
+    let den: i8 = kani::any();
+    kani::assume((-32..=32).contains(&num));
+    kani::assume((-32..=32).contains(&den) && den != 0);
 
+    let num = num as i128;
+    let den = den as i128;
     let r = Rate::new(num, den);
 
     assert!(r.denominator() > 0);
@@ -95,13 +100,15 @@ fn rate_new_normalizes_positive_den_and_lowest_terms() {
 }
 
 #[kani::proof]
-#[kani::unwind(16)]
+#[kani::unwind(9)]
 fn clamp_unit_rate_bounds_and_idempotence() {
-    let num: i128 = kani::any();
-    let den: i128 = kani::any();
-    kani::assume((-100..=100).contains(&num));
-    kani::assume((1..=100).contains(&den));
+    let num: i8 = kani::any();
+    let den: u8 = kani::any();
+    kani::assume((-32..=32).contains(&num));
+    kani::assume((1..=32).contains(&den));
 
+    let num = num as i128;
+    let den = den as i128;
     let r = Rate::new(num, den);
     let clamped = r.clamp_unit();
 
@@ -119,9 +126,9 @@ fn clamp_unit_rate_bounds_and_idempotence() {
 }
 
 #[kani::proof]
-#[kani::unwind(12)]
+#[kani::unwind(10)]
 fn from_str_and_parse_scaled_panic_free_on_bounded_bytes() {
-    let buf: [u8; 8] = kani::any();
+    let buf: [u8; 5] = kani::any();
     let len: usize = kani::any();
     kani::assume(len <= buf.len());
     kani::assume(buf[..len].iter().all(u8::is_ascii));

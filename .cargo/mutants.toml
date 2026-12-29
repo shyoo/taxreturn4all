@@ -1,0 +1,10 @@
+# Narrow exclusions for mathematically equivalent mutants and infinite-loop index increments.
+# Every non-equivalent mutant in the audited kernel slice must be killed by unit tests.
+exclude_re = [
+    # Aeneas-compatible `while i < len { ... i += 1; }` loop counter mutated to `i *= 1` (infinite loop when i = 0).
+    'crates/t4a-tax-kernel/src/(brackets|carryover|f8959)\.rs:.*replace \+= with \*= in (eval_brackets_sorted|apply_fifo_carryover_slices|compute_f8959_part5_withholding)',
+    # Mathematically equivalent at 0 (`-0 == 0` or unreachable `0` after `assert!(den != 0)` / `2*|r| >= |d|`).
+    'crates/t4a-money-core/src/lib\.rs:.*replace < with <= in (abs_i64|abs_i128|abs_to_u128|non_negative_cents|div_round_half_away|div_round_half_away_i128|normalize_rate)',
+    # Mathematically equivalent at 0 (`-0 == 0` yields zero carryover / zero deduction).
+    'crates/t4a-tax-kernel/src/capital\.rs:.*replace < with <= in (compute_capital_loss_carryover|compute_capital_loss_deduction)',
+]

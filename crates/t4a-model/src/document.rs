@@ -362,11 +362,13 @@ pub fn parse_doc_box_value(kind: &str, box_key: &str, raw: &str) -> Value {
     let key = box_key.trim();
     let trimmed = raw.trim();
 
-    if kind_lower == "1099-b"
+    let key = if kind_lower == "1099-b"
         && let Some((_, inner)) = parse_1099b_line_key(key)
     {
-        return parse_doc_box_value(&kind_lower, inner, trimmed);
-    }
+        inner.trim()
+    } else {
+        key
+    };
 
     let is_code = matches!(
         (kind_lower.as_str(), key),

@@ -263,6 +263,21 @@ mod tests {
         assert_eq!(high.l21, d(10_900));
         assert_eq!(high.l25, high.l23);
         assert!(high.l25 <= high.l24);
+
+        // Simultaneously positive l5, l9, l17, and l20
+        let all_buckets = compute_qdcgt_worksheet(d(600_000), d(20_000), d(560_000), &brackets, p);
+        assert_eq!(all_buckets.l5, d(20_000));
+        assert_eq!(all_buckets.l9, d(29_450));
+        assert_eq!(all_buckets.l12, d(550_550));
+        assert_eq!(all_buckets.l15, d(49_450));
+        assert_eq!(all_buckets.l17, d(496_050));
+        assert_eq!(all_buckets.l18, d(74_408));
+        assert_eq!(all_buckets.l19, d(525_500));
+        assert_eq!(all_buckets.l20, d(54_500));
+        assert_eq!(all_buckets.l21, d(10_900));
+        assert_eq!(all_buckets.l22, d(2_160));
+        assert_eq!(all_buckets.l23, d(87_468));
+        assert_eq!(all_buckets.l25, d(87_468));
     }
 
     #[test]
@@ -292,11 +307,113 @@ mod tests {
         assert_eq!(out.lines[10], d(110_000));
         assert_eq!(out.lines[11], d(50_000));
         assert_eq!(out.lines[13], d(60_000)); // 110k - 50k
+        assert_eq!(out.lines[25], d(60_000));
+        assert_eq!(out.lines[30], d(60_000));
+        assert_eq!(out.lines[31], d(9_000));
         assert_eq!(out.lines[38], d(15_700)); // (110k + 105.7k) - 200k absorbed by ordinary ceiling
         assert_eq!(out.lines[39], d(14_300)); // unrecaptured §1250 = 30k - 15.7k
         assert_eq!(out.lines[40], d(3_575)); // 14.3k * 25%
+        assert_eq!(out.lines[41], d(180_000));
         assert_eq!(out.lines[42], d(20_000)); // collectibles
         assert_eq!(out.lines[43], d(5_600)); // 20k * 28%
-        assert_eq!(out.lines[47], min_i64(out.lines[45], out.lines[46]));
+        assert_eq!(out.lines[44], d(18_755));
+        assert_eq!(out.lines[45], d(36_930));
+        assert_eq!(out.lines[46], d(51_760));
+        assert_eq!(out.lines[47], d(36_930));
+
+        // Comprehensive Form 4952 + positive l[22], l[30], l[33]
+        let f4952 = compute_schedule_d_tax_worksheet(
+            d(600_000),
+            d(25_000),
+            d(8_000),
+            d(3_000),
+            d(600_000),
+            d(590_000),
+            d(20_000),
+            d(30_000),
+            &brackets,
+            p,
+        );
+        assert_eq!(f4952.lines[5], d(5_000));
+        assert_eq!(f4952.lines[6], d(20_000));
+        assert_eq!(f4952.lines[7], d(590_000));
+        assert_eq!(f4952.lines[8], d(3_000));
+        assert_eq!(f4952.lines[9], d(587_000));
+        assert_eq!(f4952.lines[10], d(607_000));
+        assert_eq!(f4952.lines[13], d(557_000));
+        assert_eq!(f4952.lines[14], d(43_000));
+        assert_eq!(f4952.lines[18], 0);
+        assert_eq!(f4952.lines[21], d(43_000));
+        assert_eq!(f4952.lines[22], d(6_450));
+        assert_eq!(f4952.lines[25], d(550_550));
+        assert_eq!(f4952.lines[28], d(49_450));
+        assert_eq!(f4952.lines[29], d(496_050));
+        assert_eq!(f4952.lines[30], d(496_050));
+        assert_eq!(f4952.lines[31], d(74_408));
+        assert_eq!(f4952.lines[32], d(502_500));
+        assert_eq!(f4952.lines[33], d(54_500));
+        assert_eq!(f4952.lines[34], d(10_900));
+        assert_eq!(f4952.lines[38], d(50_000));
+        assert_eq!(f4952.lines[39], 0);
+        assert_eq!(f4952.lines[40], 0);
+        assert_eq!(f4952.lines[41], d(600_000));
+        assert_eq!(f4952.lines[42], 0);
+        assert_eq!(f4952.lines[43], 0);
+        assert_eq!(f4952.lines[44], d(4_920));
+        assert_eq!(f4952.lines[45], d(90_228));
+        assert_eq!(f4952.lines[47], d(90_228));
+
+        // Edge guards: l15/l16 non-positive, l1 == l16, l1 == l32, l18 == l19 == 0
+        let l15_zero =
+            compute_schedule_d_tax_worksheet(d(100_000), 0, 0, 0, 0, d(-100), 0, 0, &brackets, p);
+        assert_eq!(l15_zero.lines[7], 0);
+        let l16_zero =
+            compute_schedule_d_tax_worksheet(d(100_000), 0, 0, 0, d(-100), 0, 0, 0, &brackets, p);
+        assert_eq!(l16_zero.lines[7], 0);
+
+        let at_zero_ceil = compute_schedule_d_tax_worksheet(
+            d(49_450),
+            0,
+            0,
+            0,
+            d(49_450),
+            d(49_450),
+            d(10_000),
+            0,
+            &brackets,
+            p,
+        );
+        assert_eq!(at_zero_ceil.lines[23], 0);
+        assert_eq!(at_zero_ceil.lines[43], 0);
+
+        let at_l32 = compute_schedule_d_tax_worksheet(
+            d(200_000),
+            0,
+            0,
+            0,
+            d(250_000),
+            d(250_000),
+            0,
+            d(30_000),
+            &brackets,
+            p,
+        );
+        assert_eq!(at_l32.lines[32], d(200_000));
+        assert_eq!(at_l32.lines[37], 0);
+
+        let no_1250_or_coll = compute_schedule_d_tax_worksheet(
+            d(600_000),
+            d(100_000),
+            0,
+            0,
+            d(500_000),
+            d(500_000),
+            0,
+            0,
+            &brackets,
+            p,
+        );
+        assert_eq!(no_1250_or_coll.lines[37], 0);
+        assert_eq!(no_1250_or_coll.lines[41], 0);
     }
 }

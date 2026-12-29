@@ -90,6 +90,16 @@ mod tests {
             compute_ss_benefits_taxable(d(20_000), d(20_000), 0, 0, sp),
             d(2_500)
         );
+        // Non-zero tax-exempt interest (+$5k) pushes combined from $25k to $30k -> $2,500
+        assert_eq!(
+            compute_ss_benefits_taxable(d(20_000), d(15_000), d(5_000), 0, sp),
+            d(2_500)
+        );
+        // Non-zero worksheet adjustments (-$5k) pulls combined from $30k back to $25k -> $0
+        assert_eq!(
+            compute_ss_benefits_taxable(d(20_000), d(20_000), 0, d(5_000), sp),
+            0
+        );
         // Tier 2: combined = 10k + 30k = 40k -> min(4,500, 10k) + 85% * 6k = 4,500 + 5,100 = 9,600
         assert_eq!(
             compute_ss_benefits_taxable(d(20_000), d(30_000), 0, 0, sp),

@@ -28,8 +28,6 @@ pub fn compute_apportionment_ratio(
     let rounded = round_rate_places(raw, cfg.decimal_places);
     if cfg.cap_at_one {
         clamp_unit_rate(rounded)
-    } else if rounded.num < 0 {
-        ExactRate::ZERO
     } else {
         rounded
     }
@@ -50,8 +48,6 @@ pub fn compute_apportionment_ratio_truncated(
     let truncated = normalize_rate((raw.num * scale) / raw.den, scale);
     if cfg.cap_at_one {
         clamp_unit_rate(truncated)
-    } else if truncated.num < 0 {
-        ExactRate::ZERO
     } else {
         truncated
     }
@@ -169,12 +165,32 @@ mod tests {
             cap_at_one: true,
         };
         assert_eq!(
+            compute_apportionment_ratio_truncated(0, d(100_000), trunc_4),
+            ExactRate::ZERO
+        );
+        assert_eq!(
+            compute_apportionment_ratio_truncated(d(-100), d(100_000), trunc_4),
+            ExactRate::ZERO
+        );
+        assert_eq!(
+            compute_apportionment_ratio_truncated(d(50_000), 0, trunc_4),
+            ExactRate::ZERO
+        );
+        assert_eq!(
+            compute_apportionment_ratio_truncated(d(50_000), d(-100), trunc_4),
+            ExactRate::ZERO
+        );
+        assert_eq!(
             compute_apportionment_ratio_truncated(d(2), d(3), trunc_4),
             normalize_rate(6666, 10_000)
         );
         assert_eq!(
             compute_apportionment_ratio_truncated(d(120_000), d(100_000), trunc_4),
             ExactRate::ONE
+        );
+        assert_eq!(
+            compute_apportionment_ratio_truncated(d(50_000), d(40_000), nj_cfg),
+            normalize_rate(125, 100)
         );
     }
 

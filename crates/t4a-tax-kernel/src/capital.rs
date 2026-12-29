@@ -77,12 +77,50 @@ mod tests {
 
     #[test]
     fn carryover_st_lt_mixed_negative_ti_and_deduction_cap() {
-        // No carryover when prior_l21 >= 0
+        // No carryover when prior_l21 >= 0 (including l21 == 0 with negative l16, and l21 > 0 with negative TI)
         assert_eq!(
             compute_capital_loss_carryover(d(50_000), d(1_000), d(2_000), d(3_000), d(3_000)),
             CapitalCarryoverOut {
                 st_carryover_cents: 0,
                 lt_carryover_cents: 0,
+            }
+        );
+        assert_eq!(
+            compute_capital_loss_carryover(d(50_000), d(-5_000), 0, d(-5_000), 0),
+            CapitalCarryoverOut {
+                st_carryover_cents: 0,
+                lt_carryover_cents: 0,
+            }
+        );
+        assert_eq!(
+            compute_capital_loss_carryover(d(-1_000), d(2_000), d(3_000), d(5_000), d(1_000)),
+            CapitalCarryoverOut {
+                st_carryover_cents: 0,
+                lt_carryover_cents: 0,
+            }
+        );
+        // Slightly negative prior TI (-$1k) with l21 -$3k -> l3 = $2k, l4 = $2k -> ST CO = $3k
+        assert_eq!(
+            compute_capital_loss_carryover(d(-1_000), d(-5_000), 0, d(-5_000), d(-3_000)),
+            CapitalCarryoverOut {
+                st_carryover_cents: d(3_000),
+                lt_carryover_cents: 0,
+            }
+        );
+        // Small ST loss -$1k + larger LT loss -$5k, TI $50k, l21 -$3k -> ST CO $0, LT CO $3k
+        assert_eq!(
+            compute_capital_loss_carryover(d(50_000), d(-1_000), d(-5_000), d(-6_000), d(-3_000)),
+            CapitalCarryoverOut {
+                st_carryover_cents: 0,
+                lt_carryover_cents: d(3_000),
+            }
+        );
+        // Positive ST gain +$2k + LT loss -$8k, TI $50k, l21 -$3k -> l10=$2k, l11=$3k, l12=$5k, LT CO=$3k
+        assert_eq!(
+            compute_capital_loss_carryover(d(50_000), d(2_000), d(-8_000), d(-6_000), d(-3_000)),
+            CapitalCarryoverOut {
+                st_carryover_cents: 0,
+                lt_carryover_cents: d(3_000),
             }
         );
         // Mixed ST -$5k, LT -$5k, prior TI $50k, l21 -$3k -> ST CO $2k, LT CO $5k

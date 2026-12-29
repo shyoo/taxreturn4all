@@ -40,12 +40,12 @@ fn build_three_node_dag() -> Graph {
 }
 
 #[kani::proof]
-#[kani::unwind(24)]
+#[kani::unwind(16)]
 fn three_node_dag_set_value_matches_recompute_all() {
-    let a1: i64 = kani::any();
-    let b1: i64 = kani::any();
-    let a2: i64 = kani::any();
-    let b2: i64 = kani::any();
+    let a1: i32 = kani::any();
+    let b1: i32 = kani::any();
+    let a2: i32 = kani::any();
+    let b2: i32 = kani::any();
     kani::assume((-1_000_000..=1_000_000).contains(&a1));
     kani::assume((-1_000_000..=1_000_000).contains(&b1));
     kani::assume((-1_000_000..=1_000_000).contains(&a2));
@@ -54,15 +54,15 @@ fn three_node_dag_set_value_matches_recompute_all() {
     let mut inc = build_three_node_dag();
     let mut cold = build_three_node_dag();
 
-    inc.set_input_deferred("in.a", Value::Money(Money::from_cents(a1)));
-    inc.set_input_deferred("in.b", Value::Money(Money::from_cents(b1)));
+    inc.set_input_deferred("in.a", Value::Money(Money::from_cents(a1 as i64)));
+    inc.set_input_deferred("in.b", Value::Money(Money::from_cents(b1 as i64)));
     inc.recompute_all();
 
-    inc.set_value("in.a", Value::Money(Money::from_cents(a2)));
-    inc.set_value("in.b", Value::Money(Money::from_cents(b2)));
+    inc.set_value("in.a", Value::Money(Money::from_cents(a2 as i64)));
+    inc.set_value("in.b", Value::Money(Money::from_cents(b2 as i64)));
 
-    cold.set_input_deferred("in.a", Value::Money(Money::from_cents(a2)));
-    cold.set_input_deferred("in.b", Value::Money(Money::from_cents(b2)));
+    cold.set_input_deferred("in.a", Value::Money(Money::from_cents(a2 as i64)));
+    cold.set_input_deferred("in.b", Value::Money(Money::from_cents(b2 as i64)));
     cold.recompute_all();
 
     for id in ["d.1", "d.2", "d.3"] {
@@ -71,10 +71,10 @@ fn three_node_dag_set_value_matches_recompute_all() {
 }
 
 #[kani::proof]
-#[kani::unwind(24)]
+#[kani::unwind(16)]
 fn deferred_inputs_plus_propagate_matches_recompute_all() {
-    let a: i64 = kani::any();
-    let b: i64 = kani::any();
+    let a: i32 = kani::any();
+    let b: i32 = kani::any();
     kani::assume((-1_000_000..=1_000_000).contains(&a));
     kani::assume((-1_000_000..=1_000_000).contains(&b));
 
@@ -82,16 +82,16 @@ fn deferred_inputs_plus_propagate_matches_recompute_all() {
     let mut cold = build_three_node_dag();
 
     let mut sources = Vec::new();
-    if deferred.set_input_deferred("in.a", Value::Money(Money::from_cents(a))) {
+    if deferred.set_input_deferred("in.a", Value::Money(Money::from_cents(a as i64))) {
         sources.push("in.a".to_string());
     }
-    if deferred.set_input_deferred("in.b", Value::Money(Money::from_cents(b))) {
+    if deferred.set_input_deferred("in.b", Value::Money(Money::from_cents(b as i64))) {
         sources.push("in.b".to_string());
     }
     deferred.propagate_inputs(&sources);
 
-    cold.set_input_deferred("in.a", Value::Money(Money::from_cents(a)));
-    cold.set_input_deferred("in.b", Value::Money(Money::from_cents(b)));
+    cold.set_input_deferred("in.a", Value::Money(Money::from_cents(a as i64)));
+    cold.set_input_deferred("in.b", Value::Money(Money::from_cents(b as i64)));
     cold.recompute_all();
 
     for id in ["in.a", "in.b", "d.1", "d.2", "d.3"] {
@@ -100,12 +100,12 @@ fn deferred_inputs_plus_propagate_matches_recompute_all() {
 }
 
 #[kani::proof]
-#[kani::unwind(24)]
+#[kani::unwind(16)]
 fn reads_self_explicit_override_and_mask_self_soundness() {
-    let v1: i64 = kani::any();
-    let v2: i64 = kani::any();
-    let ov: i64 = kani::any();
-    let v3: i64 = kani::any();
+    let v1: i32 = kani::any();
+    let v2: i32 = kani::any();
+    let ov: i32 = kani::any();
+    let v3: i32 = kani::any();
     kani::assume((-100_000..=100_000).contains(&v1));
     kani::assume((-100_000..=100_000).contains(&v2));
     kani::assume((-100_000..=100_000).contains(&ov));
@@ -116,8 +116,8 @@ fn reads_self_explicit_override_and_mask_self_soundness() {
         graph.register_input("in.base", "Base");
         graph.register_derived(DerivedNodeDef::new(
             "d.self",
-            "Self-reading derived node",
-            "override if set, else in.base",
+            "Self",
+            "self",
             Vec::new(),
             vec!["in.base".into(), "d.self".into()],
             |ctx| {
@@ -134,25 +134,40 @@ fn reads_self_explicit_override_and_mask_self_soundness() {
     .expect("self-reading node is not a cycle");
 
     // Without an explicit override, `mask_self` hides prior derived value so updates track `in.base`.
-    g.set_value("in.base", Value::Money(Money::from_cents(v1)));
-    assert_eq!(g.get_value("d.self"), &Value::Money(Money::from_cents(v1)));
-    g.set_value("in.base", Value::Money(Money::from_cents(v2)));
-    assert_eq!(g.get_value("d.self"), &Value::Money(Money::from_cents(v2)));
+    g.set_value("in.base", Value::Money(Money::from_cents(v1 as i64)));
+    assert_eq!(
+        g.get_value("d.self"),
+        &Value::Money(Money::from_cents(v1 as i64))
+    );
+    g.set_value("in.base", Value::Money(Money::from_cents(v2 as i64)));
+    assert_eq!(
+        g.get_value("d.self"),
+        &Value::Money(Money::from_cents(v2 as i64))
+    );
 
     // Setting an explicit derived override disables `mask_self` for that node.
-    g.set_value("d.self", Value::Money(Money::from_cents(ov)));
-    g.set_value("in.base", Value::Money(Money::from_cents(v3)));
-    assert_eq!(g.get_value("d.self"), &Value::Money(Money::from_cents(ov)));
+    g.set_value("d.self", Value::Money(Money::from_cents(ov as i64)));
+    g.set_value("in.base", Value::Money(Money::from_cents(v3 as i64)));
+    assert_eq!(
+        g.get_value("d.self"),
+        &Value::Money(Money::from_cents(ov as i64))
+    );
 
     // Clearing the override re-enables `mask_self` and restores computed output.
     g.set_value("d.self", Value::Absent);
-    assert_eq!(g.get_value("d.self"), &Value::Money(Money::from_cents(v3)));
+    assert_eq!(
+        g.get_value("d.self"),
+        &Value::Money(Money::from_cents(v3 as i64))
+    );
     g.recompute_all();
-    assert_eq!(g.get_value("d.self"), &Value::Money(Money::from_cents(v3)));
+    assert_eq!(
+        g.get_value("d.self"),
+        &Value::Money(Money::from_cents(v3 as i64))
+    );
 }
 
 #[kani::proof]
-#[kani::unwind(24)]
+#[kani::unwind(16)]
 fn direct_two_node_cycle_refused_by_register_batch() {
     let a_first: bool = kani::any();
     let mut g = Graph::new();

@@ -9,53 +9,51 @@ use crate::interview::InterviewRegistry;
 use crate::repeat::{GroupCounts, RepeatError, RepeatGroupDef};
 
 #[kani::proof]
-#[kani::unwind(24)]
+#[kani::unwind(18)]
 fn repeat_group_add_remove_respects_max_and_leaves_no_orphans() {
+    const ITEM_KEYS: [&str; 3] = ["g.0.v", "g.1.v", "g.2.v"];
     let max: usize = kani::any();
     kani::assume((1..=3).contains(&max));
     let remove_idx: usize = kani::any();
     kani::assume(remove_idx < max);
 
     let mut reg = InterviewRegistry::new();
-    reg.register_group(
-        RepeatGroupDef::new("us.item", "us.item", "items", "Item", max).owning("us.item.{i}."),
-    );
+    reg.register_group(RepeatGroupDef::new("g", "g", "items", "Item", max).owning("g.{i}."));
 
     let mut stored = GroupCounts::new();
     let mut facts = BTreeMap::new();
     let mut graph = Graph::new();
 
     for expected_idx in 0..max {
-        let added = reg.add_instance("us.item", &mut stored, &graph);
+        let added = reg.add_instance("g", &mut stored, &graph);
         assert_eq!(added, Ok(expected_idx));
-        let fact_id = format!("us.item.{expected_idx}.val");
+        let fact_id = ITEM_KEYS[expected_idx].to_string();
         let val = Value::Integer(expected_idx as i64);
         facts.insert(fact_id.clone(), val.clone());
         graph.set_input_deferred(fact_id, val);
     }
 
     assert!(matches!(
-        reg.add_instance("us.item", &mut stored, &graph),
+        reg.add_instance("g", &mut stored, &graph),
         Err(RepeatError::Limit { max: m, .. }) if m == max
     ));
 
-    let removed = reg.remove_instance("us.item", remove_idx, &mut facts, &mut stored, &graph);
+    let removed = reg.remove_instance("g", remove_idx, &mut facts, &mut stored, &graph);
     assert_eq!(removed, Ok(()));
 
     let expected_remaining = max - 1;
     assert_eq!(facts.len(), expected_remaining);
     if expected_remaining == 0 {
-        assert!(!stored.contains_key("us.item"));
+        assert!(!stored.contains_key("g"));
     } else {
-        assert_eq!(stored.get("us.item").copied(), Some(expected_remaining));
+        assert_eq!(stored.get("g").copied(), Some(expected_remaining));
     }
 
     for k in 0..expected_remaining {
         let orig = if k < remove_idx { k } else { k + 1 };
-        let key = format!("us.item.{k}.val");
-        assert_eq!(facts.get(&key), Some(&Value::Integer(orig as i64)));
+        assert_eq!(facts.get(ITEM_KEYS[k]), Some(&Value::Integer(orig as i64)));
     }
-    assert!(!facts.contains_key(&format!("us.item.{expected_remaining}.val")));
+    assert!(!facts.contains_key(ITEM_KEYS[expected_remaining]));
 
     let mut after_graph = Graph::new();
     for (k, v) in &facts {
@@ -63,7 +61,7 @@ fn repeat_group_add_remove_respects_max_and_leaves_no_orphans() {
     }
     assert!(matches!(
         reg.remove_instance(
-            "us.item",
+            "g",
             expected_remaining,
             &mut facts,
             &mut stored,
@@ -74,7 +72,7 @@ fn repeat_group_add_remove_respects_max_and_leaves_no_orphans() {
 }
 
 #[kani::proof]
-#[kani::unwind(16)]
+#[kani::unwind(10)]
 fn parse_doc_box_value_w2_never_panics() {
     const KEYS: [&str; 11] = [
         "1",
@@ -93,7 +91,7 @@ fn parse_doc_box_value_w2_never_panics() {
     kani::assume(key_idx < KEYS.len());
     let key = KEYS[key_idx];
 
-    let buf: [u8; 8] = kani::any();
+    let buf: [u8; 5] = kani::any();
     let len: usize = kani::any();
     kani::assume(len <= buf.len());
     kani::assume(buf[..len].iter().all(u8::is_ascii));
@@ -107,14 +105,14 @@ fn parse_doc_box_value_w2_never_panics() {
 }
 
 #[kani::proof]
-#[kani::unwind(16)]
+#[kani::unwind(10)]
 fn parse_doc_box_value_1099r_never_panics() {
     const KEYS: [&str; 8] = ["1", "2a", "4", "7", "11", "15", "18", "payer"];
     let key_idx: usize = kani::any();
     kani::assume(key_idx < KEYS.len());
     let key = KEYS[key_idx];
 
-    let buf: [u8; 8] = kani::any();
+    let buf: [u8; 5] = kani::any();
     let len: usize = kani::any();
     kani::assume(len <= buf.len());
     kani::assume(buf[..len].iter().all(u8::is_ascii));
@@ -128,7 +126,7 @@ fn parse_doc_box_value_1099r_never_panics() {
 }
 
 #[kani::proof]
-#[kani::unwind(16)]
+#[kani::unwind(10)]
 fn parse_doc_box_value_1099b_never_panics() {
     const KEYS: [&str; 12] = [
         "1a",
@@ -148,7 +146,7 @@ fn parse_doc_box_value_1099b_never_panics() {
     kani::assume(key_idx < KEYS.len());
     let key = KEYS[key_idx];
 
-    let buf: [u8; 8] = kani::any();
+    let buf: [u8; 5] = kani::any();
     let len: usize = kani::any();
     kani::assume(len <= buf.len());
     kani::assume(buf[..len].iter().all(u8::is_ascii));

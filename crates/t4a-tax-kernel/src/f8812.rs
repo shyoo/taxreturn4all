@@ -107,6 +107,12 @@ mod tests {
         assert_eq!(compute_ctc_phaseout_reduction(d(201_000), p), d(50));
         // +$1 over step: $201,001 -> 2 steps = $100
         assert_eq!(compute_ctc_phaseout_reduction(20_100_100, p), d(100));
+        // Zero phaseout step guards against divide-by-zero
+        let zero_step = CtcParams {
+            phaseout_step_cents: 0,
+            ..p
+        };
+        assert_eq!(compute_ctc_phaseout_reduction(d(250_000), zero_step), 0);
 
         assert_eq!(
             compute_ctc_nonrefundable(d(4_400), d(100), d(1_500)),
@@ -118,6 +124,11 @@ mod tests {
         assert_eq!(
             compute_actc_refundable(1, d(2_200), d(2_200), 0, d(12_500), d(99_999), p),
             d(1_500)
+        );
+        // 1 child, $1,000 nonrefundable already used -> remaining unused CTC is $1,200
+        assert_eq!(
+            compute_actc_refundable(1, d(2_200), d(2_200), d(1_000), d(30_000), 0, p),
+            d(1_200)
         );
         // 3 children, low earned income ($0) but payroll tax alt = $2,400 -> $2,400
         assert_eq!(
