@@ -17,8 +17,25 @@ use t4a_states_common::{
 };
 use t4a_tax_kernel::capital::compute_capital_loss_carryover;
 use t4a_tax_kernel::carryover::apply_fifo_carryover_slices;
+use t4a_tax_kernel::core_forms::{
+    SeTaxParams, compute_amendment_line, compute_amendment_settlement,
+    compute_f1040_nonrefundable_credit_cap, compute_f1040_settlement, compute_f8960_niit,
+    compute_schse_deductible_half, compute_schse_person,
+};
+use t4a_tax_kernel::credits_retirement::{
+    AmtBracketParams, F8995Params, SaversTierKernel, compute_amt_exemption,
+    compute_amt_ordinary_tax, compute_f8606_pro_rata, compute_f8880_credit,
+    compute_f8880_person_contributions, compute_f8995_simplified, compute_hsa_contribution_summary,
+    compute_hsa_line6_allocated_limit,
+};
 use t4a_tax_kernel::f8959::{W2MedicareRow, compute_f8959_part5_withholding};
 use t4a_tax_kernel::ostc::eval_proportional_ostc as kernel_eval_proportional_ostc;
+use t4a_tax_kernel::schedules_ace::{
+    RentalSpecialAllowanceParams, SaltParamsKernel, SimplifiedHomeParamsKernel,
+    compute_scha_medical_deduction, compute_scha_medical_floor, compute_scha_salt_worksheet,
+    compute_schc_home_office_income_limit, compute_schc_simplified_home_office,
+    compute_sche_special_allowance,
+};
 use t4a_tax_kernel::ss_benefits::{SsBenefitsParams, compute_ss_benefits_taxable};
 
 const LEAN_VECTORS_JSON: &str = include_str!("lean_vectors.json");
@@ -48,6 +65,15 @@ struct LeanVectors {
     scha_salt: Vec<SchaSaltCase>,
     scha_medical: Vec<SchaMedicalCase>,
     sche_rental_allowance: Vec<ScheRentalAllowanceCase>,
+    f1116_ftc: Vec<F1116FtcCase>,
+    f2555_feie: Vec<F2555FeieCase>,
+    f8839_adoption: Vec<F8839AdoptionCase>,
+    f461_ebl: Vec<F461EblCase>,
+    f8829_home_office_simplified: Vec<F8829SimplifiedCase>,
+    f2441_dependent_care: Vec<F2441DependentCareCase>,
+    f8863_education: Vec<F8863EducationCase>,
+    f8615_kiddie: Vec<F8615KiddieCase>,
+    f2210_safe_harbor: Vec<F2210SafeHarborCase>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -312,6 +338,130 @@ struct ScheRentalAllowanceCase {
     net_loss: i64,
     cap: i64,
     allowance: i64,
+}
+
+#[derive(Debug, Deserialize)]
+struct F1116FtcCase {
+    wages: i64,
+    foreign_ti: i64,
+    foreign_tax: i64,
+    worldwide_ti: i64,
+    us_tax: i64,
+    ratio_scaled: i64,
+    limit: i64,
+    credit: i64,
+}
+
+#[derive(Debug, Deserialize)]
+struct F2555FeieCase {
+    fei: i64,
+    emp_provided: i64,
+    housing_exp: i64,
+    days: i64,
+    l29b: i64,
+    l30: i64,
+    l32: i64,
+    l33: i64,
+    l36: i64,
+    l40: i64,
+    l42: i64,
+    l43: i64,
+}
+
+#[derive(Debug, Deserialize)]
+struct F8839AdoptionCase {
+    magi: i64,
+    expenses: i64,
+    prior_claimed: i64,
+    l6: i64,
+    l10: i64,
+    l11a: i64,
+    l11b: i64,
+    l14: i64,
+}
+
+#[derive(Debug, Deserialize)]
+struct F461EblCase {
+    status: String,
+    net_biz_income: i64,
+    l15: i64,
+    l16: i64,
+    ebl: i64,
+    allowed_loss: i64,
+}
+
+#[derive(Debug, Deserialize)]
+struct F8829SimplifiedCase {
+    gross_receipts: i64,
+    total_expenses: i64,
+    sqft: i64,
+    tentative_profit: i64,
+    capped_sqft: i64,
+    tentative_ded: i64,
+    allowed_ded: i64,
+}
+
+#[derive(Debug, Deserialize)]
+struct F2441DependentCareCase {
+    status: String,
+    qp_count: i64,
+    expenses: i64,
+    tp_earned: i64,
+    sp_earned: i64,
+    agi: i64,
+    l3: i64,
+    l6: i64,
+    rate_pct: i64,
+    l9a: i64,
+    l10: i64,
+    l11: i64,
+}
+
+#[derive(Debug, Deserialize)]
+struct F8863EducationCase {
+    status: String,
+    credit_choice: String,
+    magi: i64,
+    qee: i64,
+    under24_restricted: bool,
+    l1: i64,
+    l7: i64,
+    l8: i64,
+    l9: i64,
+    l12: i64,
+    l18: i64,
+    l19: i64,
+}
+
+#[derive(Debug, Deserialize)]
+struct F8615KiddieCase {
+    earned: i64,
+    unearned: i64,
+    parent_status: String,
+    parent_ti: i64,
+    sibling_l5: i64,
+    child_ti: i64,
+    l5: i64,
+    final_tax: i64,
+    required: bool,
+}
+
+#[derive(Debug, Deserialize)]
+struct F2210SafeHarborCase {
+    status: String,
+    wages: i64,
+    withholding: i64,
+    has_prior_12mo: bool,
+    prior_tax: i64,
+    prior_agi: i64,
+    prior_zero_tax: bool,
+    l4: i64,
+    l5: i64,
+    l6: i64,
+    l7: i64,
+    l8: i64,
+    l9: i64,
+    exempt: bool,
 }
 
 fn parse_status(s: &str) -> FilingStatus {
@@ -858,9 +1008,40 @@ fn lean_golden_vectors_match_rust_bit_for_bit() {
             case.l37,
             "f1040_balance[{idx}] l37 mismatch"
         );
+
+        let k_cap = compute_f1040_nonrefundable_credit_cap(case.l18, case.l21);
+        assert_eq!(
+            k_cap.tax_after_credits_cents, case.l22,
+            "kernel f1040_balance[{idx}] l22 mismatch"
+        );
+        let k_settle = compute_f1040_settlement(case.l24, 0, case.l33, case.requested_apply);
+        assert_eq!(
+            k_settle.overpaid_cents, case.l34,
+            "kernel f1040_balance[{idx}] l34 mismatch"
+        );
+        assert_eq!(
+            k_settle.applied_to_estimated_tax_cents, case.l36,
+            "kernel f1040_balance[{idx}] l36 mismatch"
+        );
+        assert_eq!(
+            k_settle.refund_cents, case.l35a,
+            "kernel f1040_balance[{idx}] l35a mismatch"
+        );
+        assert_eq!(
+            k_settle.amount_owed_cents, case.l37,
+            "kernel f1040_balance[{idx}] l37 mismatch"
+        );
     }
 
     assert!(!vectors.sch_se.is_empty());
+    let se_params = SeTaxParams {
+        net_earnings_factor: normalize_rate(9235, 10_000),
+        min_net_earnings_cents: 40_000,
+        ss_wage_base_cents: 18_450_000,
+        ss_rate: normalize_rate(124, 1_000),
+        medicare_rate: normalize_rate(29, 1_000),
+        deductible_fraction: normalize_rate(1, 2),
+    };
     for (idx, case) in vectors.sch_se.iter().enumerate() {
         let mut g = template.clone();
         g.set_input_deferred("us.filing_status", Value::Text("single".into()));
@@ -902,9 +1083,31 @@ fn lean_golden_vectors_match_rust_bit_for_bit() {
             case.l13,
             "sch_se[{idx}] l13 mismatch"
         );
+
+        let k_se = compute_schse_person(case.net_profit, case.w2_ss_wages, se_params);
+        let k_l13 =
+            compute_schse_deductible_half(k_se.total_se_tax_l12_cents, normalize_rate(1, 2));
+        assert_eq!(
+            k_se.net_earnings_l4a_cents, case.l4a,
+            "kernel sch_se[{idx}] l4a mismatch"
+        );
+        assert_eq!(
+            k_se.ss_tax_l10_cents, case.l10,
+            "kernel sch_se[{idx}] l10 mismatch"
+        );
+        assert_eq!(
+            k_se.medicare_tax_l11_cents, case.l11,
+            "kernel sch_se[{idx}] l11 mismatch"
+        );
+        assert_eq!(
+            k_se.total_se_tax_l12_cents, case.l12,
+            "kernel sch_se[{idx}] l12 mismatch"
+        );
+        assert_eq!(k_l13, case.l13, "kernel sch_se[{idx}] l13 mismatch");
     }
 
     assert!(!vectors.f8960_niit.is_empty());
+    let niit_rate = normalize_rate(38, 1_000);
     for (idx, case) in vectors.f8960_niit.iter().enumerate() {
         let mut g = template.clone();
         g.set_input_deferred("us.filing_status", Value::Text(case.status.clone()));
@@ -928,6 +1131,17 @@ fn lean_golden_vectors_match_rust_bit_for_bit() {
             money_node(&g, "us.f8960.l17"),
             case.niit,
             "f8960_niit[{idx}] niit mismatch"
+        );
+
+        let thr = match case.status.as_str() {
+            "mfj" => 25_000_000,
+            "mfs" => 12_500_000,
+            _ => 20_000_000,
+        };
+        assert_eq!(
+            compute_f8960_niit(case.nii, case.magi, thr, niit_rate),
+            case.niit,
+            "kernel f8960_niit[{idx}] niit mismatch"
         );
     }
 
@@ -1044,9 +1258,45 @@ fn lean_golden_vectors_match_rust_bit_for_bit() {
             case.applied_est,
             "f1040x[{idx}] applied_est mismatch"
         );
+
+        let k_col_b = compute_amendment_line(case.agi_a, case.agi_c);
+        assert_eq!(k_col_b, case.agi_b, "kernel f1040x[{idx}] agi_b mismatch");
+        let orig_tax = money_node(orig.graph(), "us.f1040.l24");
+        let prior_overpay = (case.orig_withholding - orig_tax).max(0);
+        let k_amend = compute_amendment_settlement(
+            case.total_tax_c,
+            case.orig_withholding + case.tax_paid_orig,
+            prior_overpay,
+            case.apply_est,
+        );
+        assert_eq!(
+            k_amend.line19_available_cents, case.l19,
+            "kernel f1040x[{idx}] l19 mismatch"
+        );
+        assert_eq!(
+            k_amend.amount_you_owe_cents, case.owed,
+            "kernel f1040x[{idx}] owed mismatch"
+        );
+        assert_eq!(
+            k_amend.overpayment_cents, case.overpayment,
+            "kernel f1040x[{idx}] overpayment mismatch"
+        );
+        assert_eq!(
+            k_amend.refund_cents, case.refund,
+            "kernel f1040x[{idx}] refund mismatch"
+        );
+        assert_eq!(
+            k_amend.applied_to_estimated_tax_cents, case.applied_est,
+            "kernel f1040x[{idx}] applied_est mismatch"
+        );
     }
 
     assert!(!vectors.f8995_qbi.is_empty());
+    let f8995_params = F8995Params {
+        qbi_rate: normalize_rate(20, 100),
+        active_qbi_min_threshold_cents: 100_000,
+        active_qbi_min_deduction_cents: 40_000,
+    };
     for (idx, case) in vectors.f8995_qbi.iter().enumerate() {
         let mut g = template.clone();
         g.set_input_deferred("us.filing_status", Value::Text("single".into()));
@@ -1108,6 +1358,34 @@ fn lean_golden_vectors_match_rust_bit_for_bit() {
             case.l15,
             "f8995_qbi[{idx}] l15 mismatch"
         );
+
+        let active_qbi = if case.is_active { case.total_qbi } else { 0 };
+        let k_qbi = compute_f8995_simplified(
+            &[case.total_qbi],
+            0,
+            case.reit_ptp,
+            0,
+            case.taxable_before_qbi,
+            case.qual_div,
+            active_qbi,
+            f8995_params,
+        );
+        assert_eq!(
+            k_qbi.l5_cents, case.l5,
+            "kernel f8995_qbi[{idx}] l5 mismatch"
+        );
+        assert_eq!(
+            k_qbi.l9_cents, case.l9,
+            "kernel f8995_qbi[{idx}] l9 mismatch"
+        );
+        assert_eq!(
+            k_qbi.l14_cents, case.l14,
+            "kernel f8995_qbi[{idx}] l14 mismatch"
+        );
+        assert_eq!(
+            k_qbi.l15_cents, case.l15,
+            "kernel f8995_qbi[{idx}] l15 mismatch"
+        );
     }
 
     assert!(!vectors.f6251_amt.is_empty());
@@ -1142,6 +1420,24 @@ fn lean_golden_vectors_match_rust_bit_for_bit() {
             case.l7,
             "f6251_amt[{idx}] l7 mismatch"
         );
+
+        let (base_ex, start, bp, off) = match case.status.as_str() {
+            "mfj" => (14_020_000, 100_000_000, 24_450_000, 489_000),
+            "mfs" => (7_010_000, 50_000_000, 12_225_000, 244_500),
+            _ => (9_010_000, 50_000_000, 24_450_000, 489_000),
+        };
+        let k_l5 = compute_amt_exemption(case.amti_raw, base_ex, start, normalize_rate(50, 100));
+        let k_l7 = compute_amt_ordinary_tax(
+            case.l6,
+            AmtBracketParams {
+                breakpoint_cents: bp,
+                breakpoint_offset_cents: off,
+                rate_26: normalize_rate(26, 100),
+                rate_28: normalize_rate(28, 100),
+            },
+        );
+        assert_eq!(k_l5, case.l5, "kernel f6251_amt[{idx}] l5 mismatch");
+        assert_eq!(k_l7, case.l7, "kernel f6251_amt[{idx}] l7 mismatch");
     }
 
     assert!(!vectors.f8889_hsa.is_empty());
@@ -1231,6 +1527,65 @@ fn lean_golden_vectors_match_rust_bit_for_bit() {
             case.excess_sp,
             "f8889_hsa[{idx}] excess_sp mismatch"
         );
+
+        let pool = 875_000_i64;
+        let alloc_sp = pool - case.alloc_tp;
+        let k_lim_tp = compute_hsa_line6_allocated_limit(
+            pool,
+            pool,
+            true,
+            case.custom_split,
+            case.alloc_tp,
+            case.custom_split,
+            true,
+            true,
+        );
+        let k_lim_sp = compute_hsa_line6_allocated_limit(
+            pool,
+            pool,
+            true,
+            case.custom_split,
+            alloc_sp,
+            case.custom_split,
+            true,
+            true,
+        );
+        assert_eq!(
+            k_lim_tp, case.limit_tp,
+            "kernel f8889_hsa[{idx}] limit_tp mismatch"
+        );
+        assert_eq!(
+            k_lim_sp, case.limit_sp,
+            "kernel f8889_hsa[{idx}] limit_sp mismatch"
+        );
+        let k_tp = compute_hsa_contribution_summary(
+            k_lim_tp,
+            case.personal_tp,
+            case.employer_tp,
+            case.timely_tp,
+        );
+        let k_sp = compute_hsa_contribution_summary(
+            k_lim_sp,
+            case.personal_sp,
+            case.employer_sp,
+            case.timely_sp,
+        );
+        assert_eq!(
+            k_tp.l13_deduction_cents, case.ded_tp,
+            "kernel f8889_hsa[{idx}] ded_tp mismatch"
+        );
+        assert_eq!(
+            k_sp.l13_deduction_cents, case.ded_sp,
+            "kernel f8889_hsa[{idx}] ded_sp mismatch"
+        );
+        assert_eq!(
+            k_tp.excess_contributions_cents, case.excess_tp,
+            "kernel f8889_hsa[{idx}] excess_tp mismatch"
+        );
+        assert_eq!(
+            k_sp.excess_contributions_cents, case.excess_sp,
+            "kernel f8889_hsa[{idx}] excess_sp mismatch"
+        );
     }
 
     let mut template_2025 = Graph::new();
@@ -1279,6 +1634,37 @@ fn lean_golden_vectors_match_rust_bit_for_bit() {
             case.taxable,
             "f8606_pro_rata[{idx}] taxable (l15a) mismatch"
         );
+
+        let k_pr = compute_f8606_pro_rata(
+            0,
+            case.basis,
+            0,
+            case.year_end_value,
+            case.distribution,
+            case.conversion,
+        );
+        assert_eq!(
+            k_pr.l12_nontaxable_distribution_cents + k_pr.l15a_taxable_distribution_cents,
+            case.distribution,
+            "kernel f8606_pro_rata[{idx}] distribution conservation mismatch"
+        );
+        assert_eq!(
+            k_pr.l13_total_nontaxable_cents + k_pr.l14_remaining_basis_cents,
+            k_pr.l3_total_basis_cents,
+            "kernel f8606_pro_rata[{idx}] basis conservation mismatch"
+        );
+        // credits_retirement rounds Form 8606 Line 10 to 3 decimal places per IRS instructions,
+        // while the legacy TY2025 golden vector uses 6 decimal places.
+        if case.ratio_scaled % 1_000 == 0 {
+            assert_eq!(
+                k_pr.l12_nontaxable_distribution_cents, case.nontaxable,
+                "kernel f8606_pro_rata[{idx}] nontaxable mismatch"
+            );
+            assert_eq!(
+                k_pr.l15a_taxable_distribution_cents, case.taxable,
+                "kernel f8606_pro_rata[{idx}] taxable mismatch"
+            );
+        }
     }
 
     assert!(!vectors.f8880_savers.is_empty());
@@ -1323,6 +1709,76 @@ fn lean_golden_vectors_match_rust_bit_for_bit() {
             case.credit,
             "f8880_savers[{idx}] l12 mismatch"
         );
+
+        let tiers = match case.status.as_str() {
+            "mfj" => [
+                SaversTierKernel {
+                    max_agi_cents: 4_850_000,
+                    rate: normalize_rate(50, 100),
+                },
+                SaversTierKernel {
+                    max_agi_cents: 5_250_000,
+                    rate: normalize_rate(20, 100),
+                },
+                SaversTierKernel {
+                    max_agi_cents: 8_050_000,
+                    rate: normalize_rate(10, 100),
+                },
+            ],
+            "hoh" => [
+                SaversTierKernel {
+                    max_agi_cents: 3_637_500,
+                    rate: normalize_rate(50, 100),
+                },
+                SaversTierKernel {
+                    max_agi_cents: 3_937_500,
+                    rate: normalize_rate(20, 100),
+                },
+                SaversTierKernel {
+                    max_agi_cents: 6_037_500,
+                    rate: normalize_rate(10, 100),
+                },
+            ],
+            _ => [
+                SaversTierKernel {
+                    max_agi_cents: 2_425_000,
+                    rate: normalize_rate(50, 100),
+                },
+                SaversTierKernel {
+                    max_agi_cents: 2_625_000,
+                    rate: normalize_rate(20, 100),
+                },
+                SaversTierKernel {
+                    max_agi_cents: 4_025_000,
+                    rate: normalize_rate(10, 100),
+                },
+            ],
+        };
+        let q_tp = compute_f8880_person_contributions(
+            true,
+            case.contrib_tp,
+            0,
+            case.distributions_tp,
+            200_000,
+        );
+        let q_sp = if case.status == "mfj" {
+            compute_f8880_person_contributions(true, case.contrib_sp, 0, 0, 200_000)
+        } else {
+            0
+        };
+        let k_savers = compute_f8880_credit(q_tp, q_sp, case.wages, case.tax_limit, 0, &tiers);
+        assert_eq!(
+            k_savers.l10_tentative_cents, case.tentative,
+            "kernel f8880_savers[{idx}] tentative mismatch"
+        );
+        assert_eq!(
+            k_savers.l11_tax_limit_cents, case.tax_limit,
+            "kernel f8880_savers[{idx}] tax_limit mismatch"
+        );
+        assert_eq!(
+            k_savers.l12_credit_cents, case.credit,
+            "kernel f8880_savers[{idx}] credit mismatch"
+        );
     }
 
     assert!(!vectors.scha_salt.is_empty());
@@ -1346,9 +1802,36 @@ fn lean_golden_vectors_match_rust_bit_for_bit() {
             "scha_salt[{idx}] allowed (l5e, cap={}) mismatch",
             case.cap
         );
+
+        let is_mfs = case.status == "mfs";
+        let k_salt = compute_scha_salt_worksheet(
+            case.salt_paid,
+            case.magi,
+            SaltParamsKernel {
+                cap_cents: 4_040_000,
+                floor_cents: 1_000_000,
+                phase_down_rate: normalize_rate(30, 100),
+                threshold_cents: if is_mfs { 25_250_000 } else { 50_500_000 },
+                mfs_divisor: 2,
+                is_mfs,
+            },
+        );
+        assert_eq!(
+            k_salt.floored_cap_cents, case.l9,
+            "kernel scha_salt[{idx}] l9 mismatch"
+        );
+        assert_eq!(
+            k_salt.effective_cap_cents, case.cap,
+            "kernel scha_salt[{idx}] cap mismatch"
+        );
+        assert_eq!(
+            k_salt.allowed_salt_cents, case.allowed,
+            "kernel scha_salt[{idx}] allowed mismatch"
+        );
     }
 
     assert!(!vectors.scha_medical.is_empty());
+    let med_floor_rate = normalize_rate(75, 1_000);
     for (idx, case) in vectors.scha_medical.iter().enumerate() {
         let mut g = template.clone();
         g.set_input_deferred("us.filing_status", Value::Text("single".into()));
@@ -1367,6 +1850,17 @@ fn lean_golden_vectors_match_rust_bit_for_bit() {
             money_node(&g, "us.scha.l4"),
             case.deduction,
             "scha_medical[{idx}] deduction (l4) mismatch"
+        );
+
+        assert_eq!(
+            compute_scha_medical_floor(case.agi, med_floor_rate),
+            case.floor,
+            "kernel scha_medical[{idx}] floor mismatch"
+        );
+        assert_eq!(
+            compute_scha_medical_deduction(case.expenses, case.agi, med_floor_rate),
+            case.deduction,
+            "kernel scha_medical[{idx}] deduction mismatch"
         );
     }
 
@@ -1400,6 +1894,578 @@ fn lean_golden_vectors_match_rust_bit_for_bit() {
             money_node(&g, "us.f8582.l9"),
             case.allowance,
             "sche_rental_allowance[{idx}] allowance (l9) mismatch"
+        );
+
+        let (max_allowance_cents, phaseout_ceiling_cents) =
+            if case.status == "mfs" && case.mfs_apart {
+                (1_250_000, 7_500_000)
+            } else if case.status == "mfs" {
+                (0, 0)
+            } else {
+                (2_500_000, 15_000_000)
+            };
+        let k_rent = compute_sche_special_allowance(
+            case.net_loss,
+            case.magi,
+            RentalSpecialAllowanceParams {
+                max_allowance_cents,
+                phaseout_ceiling_cents,
+                phaseout_rate: normalize_rate(50, 100),
+            },
+        );
+        assert_eq!(
+            k_rent.phased_cap_cents, case.cap,
+            "kernel sche_rental_allowance[{idx}] cap mismatch"
+        );
+        assert_eq!(
+            k_rent.special_allowance_cents, case.allowance,
+            "kernel sche_rental_allowance[{idx}] allowance mismatch"
+        );
+    }
+
+    // ---- Wave 2D spec-first IRS-rule golden vectors ----
+
+    assert!(!vectors.f1116_ftc.is_empty());
+    for (idx, case) in vectors.f1116_ftc.iter().enumerate() {
+        let mut g = template.clone();
+        g.set_input_deferred("us.filing_status", Value::Text("single".into()));
+        g.set_input_deferred("us.eic.opt_out", Value::Bool(true));
+        g.set_input_deferred("us.f1116.elect_full_form", Value::Bool(true));
+        g.set_input_deferred("us.w2.0.box1", Value::Money(Money::from_cents(case.wages)));
+        g.set_input_deferred("us.f1116.passive.l3a_override", Value::Money(Money::ZERO));
+        g.set_input_deferred("us.f1116.passive.l3b_override", Value::Money(Money::ZERO));
+        g.set_input_deferred(
+            "us.f1116.passive.gross_foreign_income",
+            Value::Money(Money::from_cents(case.foreign_ti)),
+        );
+        g.set_input_deferred(
+            "us.f1116.passive.tax_paid",
+            Value::Money(Money::from_cents(case.foreign_tax)),
+        );
+        g.recompute_all();
+        assert_eq!(
+            money_node(&g, "us.f1116.l18"),
+            case.worldwide_ti,
+            "f1116_ftc[{idx}] l18 mismatch"
+        );
+        assert_eq!(
+            money_node(&g, "us.f1116.l20"),
+            case.us_tax,
+            "f1116_ftc[{idx}] l20 mismatch"
+        );
+        assert_eq!(
+            g.get_value("us.f1116.passive.l19").as_rate(),
+            Some(Rate::new(i128::from(case.ratio_scaled), 10_000)),
+            "f1116_ftc[{idx}] l19 ratio mismatch"
+        );
+        assert_eq!(
+            money_node(&g, "us.f1116.passive.l21"),
+            case.limit,
+            "f1116_ftc[{idx}] l21 limit mismatch"
+        );
+        assert_eq!(
+            money_node(&g, "us.f1116.passive.l24"),
+            case.credit,
+            "f1116_ftc[{idx}] l24 credit mismatch"
+        );
+    }
+
+    assert!(!vectors.f2555_feie.is_empty());
+    for (idx, case) in vectors.f2555_feie.iter().enumerate() {
+        let mut g = template.clone();
+        g.set_input_deferred("us.filing_status", Value::Text("single".into()));
+        g.set_input_deferred("us.f2555.elected", Value::Bool(true));
+        g.set_input_deferred("us.f2555.qualifies_test", Value::Bool(true));
+        g.set_input_deferred("us.f2555.l19", Value::Money(Money::from_cents(case.fei)));
+        g.set_input_deferred("us.f2555.qualifying_days", Value::Integer(case.days));
+        if case.emp_provided != case.fei {
+            g.set_input_deferred(
+                "us.f2555.l34",
+                Value::Money(Money::from_cents(case.emp_provided)),
+            );
+        }
+        if case.housing_exp > 0 {
+            g.set_input_deferred("us.f2555.claiming_housing", Value::Bool(true));
+            g.set_input_deferred(
+                "us.f2555.l28",
+                Value::Money(Money::from_cents(case.housing_exp)),
+            );
+        }
+        g.recompute_all();
+        assert_eq!(
+            money_node(&g, "us.f2555.l29b"),
+            case.l29b,
+            "f2555_feie[{idx}] l29b mismatch"
+        );
+        assert_eq!(
+            money_node(&g, "us.f2555.l30"),
+            case.l30,
+            "f2555_feie[{idx}] l30 mismatch"
+        );
+        assert_eq!(
+            money_node(&g, "us.f2555.l32"),
+            case.l32,
+            "f2555_feie[{idx}] l32 mismatch"
+        );
+        assert_eq!(
+            money_node(&g, "us.f2555.l33"),
+            case.l33,
+            "f2555_feie[{idx}] l33 mismatch"
+        );
+        assert_eq!(
+            money_node(&g, "us.f2555.l36"),
+            case.l36,
+            "f2555_feie[{idx}] l36 mismatch"
+        );
+        assert_eq!(
+            money_node(&g, "us.f2555.l40"),
+            case.l40,
+            "f2555_feie[{idx}] l40 mismatch"
+        );
+        assert_eq!(
+            money_node(&g, "us.f2555.l42"),
+            case.l42,
+            "f2555_feie[{idx}] l42 mismatch"
+        );
+        assert_eq!(
+            money_node(&g, "us.f2555.l43"),
+            case.l43,
+            "f2555_feie[{idx}] l43 mismatch"
+        );
+    }
+
+    assert!(!vectors.f8839_adoption.is_empty());
+    for (idx, case) in vectors.f8839_adoption.iter().enumerate() {
+        let mut g = template.clone();
+        g.set_input_deferred("us.filing_status", Value::Text("single".into()));
+        g.set_input_deferred("us.w2.0.box1", Value::Money(Money::from_cents(case.magi)));
+        g.set_input_deferred(
+            "us.f8839.child.0.qualified_expenses",
+            Value::Money(Money::from_cents(case.expenses)),
+        );
+        if case.prior_claimed > 0 {
+            g.set_input_deferred(
+                "us.f8839.child.0.l3",
+                Value::Money(Money::from_cents(case.prior_claimed)),
+            );
+        }
+        g.recompute_all();
+        assert_eq!(
+            money_node(&g, "us.f8839.child.0.l6"),
+            case.l6,
+            "f8839_adoption[{idx}] l6 mismatch"
+        );
+        assert_eq!(
+            money_node(&g, "us.f8839.child.0.l10"),
+            case.l10,
+            "f8839_adoption[{idx}] l10 mismatch"
+        );
+        assert_eq!(
+            money_node(&g, "us.f8839.child.0.l11a"),
+            case.l11a,
+            "f8839_adoption[{idx}] l11a mismatch"
+        );
+        assert_eq!(
+            money_node(&g, "us.f8839.child.0.l11b"),
+            case.l11b,
+            "f8839_adoption[{idx}] l11b mismatch"
+        );
+        assert_eq!(
+            money_node(&g, "us.f8839.l14"),
+            case.l14,
+            "f8839_adoption[{idx}] l14 mismatch"
+        );
+    }
+
+    assert!(!vectors.f461_ebl.is_empty());
+    for (idx, case) in vectors.f461_ebl.iter().enumerate() {
+        let mut g = template.clone();
+        g.set_input_deferred("us.filing_status", Value::Text(case.status.clone()));
+        g.set_input_deferred("us.schc.0.owner", Value::Text("taxpayer".into()));
+        g.set_input_deferred(
+            "us.schc.0.l31_override",
+            Value::Money(Money::from_cents(case.net_biz_income)),
+        );
+        g.set_input_deferred("us.schc.0.is_qbi_eligible", Value::Bool(false));
+        g.recompute_all();
+        assert_eq!(
+            money_node(&g, "us.f461.l15"),
+            case.l15,
+            "f461_ebl[{idx}] l15 mismatch"
+        );
+        assert_eq!(
+            money_node(&g, "us.f461.l16"),
+            case.l16,
+            "f461_ebl[{idx}] l16 mismatch"
+        );
+        assert_eq!(
+            money_node(&g, "us.f461.excess_business_loss"),
+            case.ebl,
+            "f461_ebl[{idx}] ebl mismatch"
+        );
+        if case.net_biz_income < 0 {
+            assert_eq!(
+                case.allowed_loss + case.ebl,
+                -case.net_biz_income,
+                "f461_ebl[{idx}] loss conservation mismatch"
+            );
+        }
+    }
+
+    assert!(!vectors.f8829_home_office_simplified.is_empty());
+    let home_params = SimplifiedHomeParamsKernel {
+        rate_per_sqft_cents: 500,
+        max_sqft: 300,
+        months_per_year: 12,
+    };
+    for (idx, case) in vectors.f8829_home_office_simplified.iter().enumerate() {
+        let mut g = template.clone();
+        g.set_input_deferred("us.filing_status", Value::Text("single".into()));
+        g.set_input_deferred("us.schc.0.owner", Value::Text("taxpayer".into()));
+        g.set_input_deferred(
+            "us.schc.0.gross_receipts",
+            Value::Money(Money::from_cents(case.gross_receipts)),
+        );
+        g.set_input_deferred(
+            "us.schc.0.total_expenses",
+            Value::Money(Money::from_cents(case.total_expenses)),
+        );
+        g.set_input_deferred("us.schc.0.home.method", Value::Text("simplified".into()));
+        g.set_input_deferred("us.schc.0.home.area_sqft", Value::Integer(case.sqft));
+        g.recompute_all();
+        assert_eq!(
+            money_node(&g, "us.schc.0.l29"),
+            case.tentative_profit,
+            "f8829_home_office_simplified[{idx}] l29 mismatch"
+        );
+        assert_eq!(
+            g.get_value("us.schc.0.l30.b").as_integer(),
+            Some(case.capped_sqft),
+            "f8829_home_office_simplified[{idx}] l30.b sqft mismatch"
+        );
+        assert_eq!(
+            money_node(&g, "us.schc.0.ws.sm.l4"),
+            case.tentative_ded,
+            "f8829_home_office_simplified[{idx}] ws.sm.l4 mismatch"
+        );
+        assert_eq!(
+            money_node(&g, "us.schc.0.ws.sm.l5"),
+            case.allowed_ded,
+            "f8829_home_office_simplified[{idx}] ws.sm.l5 mismatch"
+        );
+
+        let k_home = compute_schc_simplified_home_office(
+            case.tentative_profit,
+            case.sqft,
+            &[],
+            0,
+            normalize_rate(1, 1),
+            home_params,
+        );
+        assert_eq!(
+            k_home.l2_floor, case.capped_sqft,
+            "kernel f8829_home_office_simplified[{idx}] l2_floor mismatch"
+        );
+        assert_eq!(
+            k_home.l4_cents, case.tentative_ded,
+            "kernel f8829_home_office_simplified[{idx}] l4 mismatch"
+        );
+        assert_eq!(
+            k_home.l5_cents, case.allowed_ded,
+            "kernel f8829_home_office_simplified[{idx}] l5 mismatch"
+        );
+        assert_eq!(
+            compute_schc_home_office_income_limit(case.tentative_profit, case.tentative_ded),
+            case.allowed_ded,
+            "kernel f8829_home_office_simplified[{idx}] income limit mismatch"
+        );
+    }
+
+    assert!(!vectors.f2441_dependent_care.is_empty());
+    for (idx, case) in vectors.f2441_dependent_care.iter().enumerate() {
+        let mut g = template.clone();
+        g.set_input_deferred("us.filing_status", Value::Text(case.status.clone()));
+        g.set_input_deferred("us.eic.opt_out", Value::Bool(true));
+        g.set_input_deferred(
+            "us.dcare.qualifying_persons_count",
+            Value::Integer(case.qp_count),
+        );
+        g.set_input_deferred(
+            "us.dcare.expenses_paid_2026",
+            Value::Money(Money::from_cents(case.expenses)),
+        );
+        g.set_input_deferred("us.w2.0.owner", Value::Text("taxpayer".into()));
+        g.set_input_deferred(
+            "us.w2.0.box1",
+            Value::Money(Money::from_cents(case.tp_earned)),
+        );
+        let mut earned_total = case.tp_earned;
+        if case.status == "mfj" {
+            g.set_input_deferred("us.w2.1.owner", Value::Text("spouse".into()));
+            g.set_input_deferred(
+                "us.w2.1.box1",
+                Value::Money(Money::from_cents(case.sp_earned)),
+            );
+            earned_total += case.sp_earned;
+        }
+        if case.agi > earned_total {
+            g.set_input_deferred(
+                "us.1099-int.0.box1",
+                Value::Money(Money::from_cents(case.agi - earned_total)),
+            );
+        }
+        g.recompute_all();
+        assert_eq!(
+            money_node(&g, "us.f2441.l3"),
+            case.l3,
+            "f2441_dependent_care[{idx}] l3 mismatch"
+        );
+        assert_eq!(
+            money_node(&g, "us.f2441.l6"),
+            case.l6,
+            "f2441_dependent_care[{idx}] l6 mismatch"
+        );
+        assert_eq!(
+            g.get_value("us.f2441.l8").as_rate(),
+            Some(Rate::new(i128::from(case.rate_pct), 100)),
+            "f2441_dependent_care[{idx}] l8 rate mismatch"
+        );
+        assert_eq!(
+            money_node(&g, "us.f2441.l9a"),
+            case.l9a,
+            "f2441_dependent_care[{idx}] l9a mismatch"
+        );
+        assert_eq!(
+            money_node(&g, "us.f2441.l10"),
+            case.l10,
+            "f2441_dependent_care[{idx}] l10 mismatch"
+        );
+        assert_eq!(
+            money_node(&g, "us.f2441.l11"),
+            case.l11,
+            "f2441_dependent_care[{idx}] l11 mismatch"
+        );
+    }
+
+    assert!(!vectors.f8863_education.is_empty());
+    for (idx, case) in vectors.f8863_education.iter().enumerate() {
+        let mut g = template.clone();
+        g.set_input_deferred("us.filing_status", Value::Text(case.status.clone()));
+        g.set_input_deferred("us.eic.opt_out", Value::Bool(true));
+        g.set_input_deferred("us.w2.0.box1", Value::Money(Money::from_cents(case.magi)));
+        if case.under24_restricted {
+            g.set_input_deferred("us.taxpayer.dob", Value::Date(Date::new(2005, 6, 15)));
+            g.set_input_deferred("us.taxpayer.is_full_time_student", Value::Bool(true));
+            g.set_input_deferred(
+                "us.taxpayer.earned_income_under_half_support",
+                Value::Bool(true),
+            );
+            g.set_input_deferred("us.taxpayer.parent_alive", Value::Bool(true));
+        } else {
+            g.set_input_deferred("us.taxpayer.dob", Value::Date(Date::new(1990, 6, 15)));
+        }
+        g.set_input_deferred("us.edu.filer_not_claimed_confirmed", Value::Bool(true));
+        g.set_input_deferred("us.edu.residency_confirmed", Value::Bool(true));
+        g.set_input_deferred("us.taxpayer.ssn_valid_for_employment", Value::Bool(true));
+        if case.status == "mfj" {
+            g.set_input_deferred("us.spouse.ssn_valid_for_employment", Value::Bool(true));
+        }
+        g.set_input_deferred(
+            "us.edu.student.0.qee_paid_2026",
+            Value::Money(Money::from_cents(case.qee)),
+        );
+        g.set_input_deferred(
+            "us.edu.student.0.credit_choice",
+            Value::Text(case.credit_choice.clone()),
+        );
+        g.set_input_deferred("us.edu.student.0.aotc_prior_years", Value::Integer(0));
+        g.set_input_deferred("us.edu.student.0.half_time_degree", Value::Bool(true));
+        g.set_input_deferred(
+            "us.edu.student.0.completed_4_years_before_2026",
+            Value::Bool(false),
+        );
+        g.set_input_deferred("us.edu.student.0.felony_drug", Value::Bool(false));
+        g.set_input_deferred(
+            "us.edu.student.0.eligible_person_confirmed",
+            Value::Bool(true),
+        );
+        g.set_input_deferred(
+            "us.edu.student.0.tin_by_due_date_confirmed",
+            Value::Bool(true),
+        );
+        g.set_input_deferred(
+            "us.edu.student.0.institution_eligible_confirmed",
+            Value::Bool(true),
+        );
+        g.set_input_deferred(
+            "us.edu.student.0.form_1098t_requirement_confirmed",
+            Value::Bool(true),
+        );
+        g.set_input_deferred("us.edu.student.0.aotc_ein_confirmed", Value::Bool(true));
+        g.recompute_all();
+        assert_eq!(
+            money_node(&g, "us.f8863.l1"),
+            case.l1,
+            "f8863_education[{idx}] l1 mismatch"
+        );
+        assert_eq!(
+            money_node(&g, "us.f8863.l7"),
+            case.l7,
+            "f8863_education[{idx}] l7 mismatch"
+        );
+        assert_eq!(
+            money_node(&g, "us.f8863.l8"),
+            case.l8,
+            "f8863_education[{idx}] l8 mismatch"
+        );
+        assert_eq!(
+            money_node(&g, "us.f8863.l9"),
+            case.l9,
+            "f8863_education[{idx}] l9 mismatch"
+        );
+        assert_eq!(
+            money_node(&g, "us.f8863.l12"),
+            case.l12,
+            "f8863_education[{idx}] l12 mismatch"
+        );
+        assert_eq!(
+            money_node(&g, "us.f8863.l18"),
+            case.l18,
+            "f8863_education[{idx}] l18 mismatch"
+        );
+        assert_eq!(
+            money_node(&g, "us.f8863.l19"),
+            case.l19,
+            "f8863_education[{idx}] l19 mismatch"
+        );
+    }
+
+    assert!(!vectors.f8615_kiddie.is_empty());
+    for (idx, case) in vectors.f8615_kiddie.iter().enumerate() {
+        let mut g = template.clone();
+        g.set_input_deferred("us.filing_status", Value::Text("single".into()));
+        g.set_input_deferred("us.taxpayer.dob", Value::Date(Date::new(2012, 6, 15)));
+        g.set_input_deferred("us.taxpayer.can_be_claimed_as_dependent", Value::Bool(true));
+        if case.earned > 0 {
+            g.set_input_deferred("us.w2.0.box1", Value::Money(Money::from_cents(case.earned)));
+        }
+        g.set_input_deferred(
+            "us.1099-int.0.box1",
+            Value::Money(Money::from_cents(case.unearned)),
+        );
+        g.set_input_deferred(
+            "us.f8615.parent_taxable_income",
+            Value::Money(Money::from_cents(case.parent_ti)),
+        );
+        g.set_input_deferred(
+            "us.f8615.parent_filing_status",
+            Value::Text(case.parent_status.clone()),
+        );
+        if case.sibling_l5 > 0 {
+            g.set_input_deferred(
+                "us.f8615.sibling_line5_total",
+                Value::Money(Money::from_cents(case.sibling_l5)),
+            );
+        }
+        g.recompute_all();
+        assert_eq!(
+            g.get_value("us.f8615.required").as_bool(),
+            Some(case.required),
+            "f8615_kiddie[{idx}] required mismatch"
+        );
+        assert_eq!(
+            money_node(&g, "us.f1040.l15"),
+            case.child_ti,
+            "f8615_kiddie[{idx}] child_ti mismatch"
+        );
+        assert_eq!(
+            money_node(&g, "us.f8615.l5"),
+            case.l5,
+            "f8615_kiddie[{idx}] l5 mismatch"
+        );
+        assert_eq!(
+            money_node(&g, "us.f1040.l16"),
+            case.final_tax,
+            "f8615_kiddie[{idx}] f1040.l16 mismatch"
+        );
+        if case.required {
+            assert_eq!(
+                money_node(&g, "us.f8615.l18"),
+                case.final_tax,
+                "f8615_kiddie[{idx}] f8615.l18 mismatch"
+            );
+        }
+    }
+
+    assert!(!vectors.f2210_safe_harbor.is_empty());
+    for (idx, case) in vectors.f2210_safe_harbor.iter().enumerate() {
+        let mut g = template.clone();
+        g.set_input_deferred("us.filing_status", Value::Text(case.status.clone()));
+        g.set_input_deferred("us.eic.opt_out", Value::Bool(true));
+        g.set_input_deferred("us.f2210.compute_regular_penalty", Value::Bool(true));
+        g.set_input_deferred("us.w2.0.box1", Value::Money(Money::from_cents(case.wages)));
+        g.set_input_deferred(
+            "us.w2.0.box2",
+            Value::Money(Money::from_cents(case.withholding)),
+        );
+        g.set_input_deferred(
+            "us.prior.return_filed_12_months",
+            Value::Bool(case.has_prior_12mo),
+        );
+        if case.has_prior_12mo {
+            g.set_input_deferred(
+                "us.prior.tax_2025",
+                Value::Money(Money::from_cents(case.prior_tax)),
+            );
+            g.set_input_deferred(
+                "us.prior.agi_2025",
+                Value::Money(Money::from_cents(case.prior_agi)),
+            );
+        }
+        g.set_input_deferred(
+            "us.prior.no_tax_liability_2025",
+            Value::Bool(case.prior_zero_tax),
+        );
+        g.recompute_all();
+        assert_eq!(
+            money_node(&g, "us.f2210.l4"),
+            case.l4,
+            "f2210_safe_harbor[{idx}] l4 mismatch"
+        );
+        assert_eq!(
+            money_node(&g, "us.f2210.l5"),
+            case.l5,
+            "f2210_safe_harbor[{idx}] l5 mismatch"
+        );
+        assert_eq!(
+            money_node(&g, "us.f2210.l6"),
+            case.l6,
+            "f2210_safe_harbor[{idx}] l6 mismatch"
+        );
+        assert_eq!(
+            money_node(&g, "us.f2210.l7"),
+            case.l7,
+            "f2210_safe_harbor[{idx}] l7 mismatch"
+        );
+        assert_eq!(
+            money_node(&g, "us.f2210.l8"),
+            case.l8,
+            "f2210_safe_harbor[{idx}] l8 mismatch"
+        );
+        assert_eq!(
+            money_node(&g, "us.f2210.l9"),
+            case.l9,
+            "f2210_safe_harbor[{idx}] l9 mismatch"
+        );
+        let l17_sum = money_node(&g, "us.f2210.l17.a")
+            + money_node(&g, "us.f2210.l17.b")
+            + money_node(&g, "us.f2210.l17.c")
+            + money_node(&g, "us.f2210.l17.d");
+        let l19 = money_node(&g, "us.f2210.l19");
+        assert_eq!(
+            l17_sum == 0 && l19 == 0,
+            case.exempt,
+            "f2210_safe_harbor[{idx}] exempt mismatch (l17_sum={l17_sum}, l19={l19})"
         );
     }
 }
