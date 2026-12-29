@@ -32,7 +32,13 @@ and keep `HANDOFF.md` under 200 lines for current state and next steps only.
   - Removed unused `Hash` derive from `ExactRate` in `crates/t4a-money-core/src/lib.rs` because Aeneas's Lean stdlib has no builtin `Hash<i128>` impl (`t4a-money::Rate` retains its own `Hash` derive).
   - Authored [`docs/TESTING_ASSURANCE_PLAN.md`](TESTING_ASSURANCE_PLAN.md) (baseline audit of `662` fixtures / `992` sources, IRS ATS Tier A public TY2025/TY2026 intake + Tier B free e-Services Software Developer SOR MeF Business Rules, 6-pillar architecture, clean-room PSL Tax-Calculator vs excluded AGPL/GPL boundaries, `T0`–`T4` roadmap, and owner decisions) and cross-linked it from `docs/FORMAL_VERIFICATION_PLAN.md`.
 
-- **Public beta guidance (`t1790`, `2026-12-28`):** Updated the project README and standalone website copy to recommend cross-verification of separately prepared returns and advise against filing with the current beta. Retained the use-at-your-own-risk and no-warranty disclosures.
+- **Public headline and warning wording (`t1790`, `2026-12-28`):** Restored the free tax preparation headline in the README and website and revised the beta filing warning to refer to the software directly.
+
+- **Public beta guidance (`t1790`, `2026-12-28`):** Updated the README and standalone website to recommend using the beta only to cross-check a separately prepared return and advise against filing with it. Retained the use-at-your-own-risk and no-warranty disclosures.
+
+- **CI Mobile Resize Fix — Synchronous `InspectorPane` / `TopBar` Hide Below `1280px` (`2026-12-28`):**
+  - Fixed the `e2e · ubuntu-latest` failure in `app/e2e/form1098_mortgage.spec.ts` (`Form 1098 mobile: clippedElements` on `"Back to Deductions & Credits"` and `"Delete this Document"` in CI run `52430975561`). Previously, `InspectorPane` (`296px`) and `TopBar`'s `.inspector-toggle` were unmounted only via JS `matchMedia('(min-width: 1280px)')`'s async `change` event, causing a 1-frame CSS layout crush (`390 - 296 = 94px`) during desktop-to-mobile resize.
+  - Added synchronous `@media (max-width: 1279px)` `display: none` rules in `InspectorPane.svelte` and `TopBar.svelte`, added a static guardrail in `app/src/lib/engine/ui_guidelines.spec.ts`, and asserted `.inspector-pane` is hidden on mobile resizes in `app/e2e/form1098_mortgage.spec.ts`.
 
 - **TY2025 comparison follow-up (`t1788`, `2026-12-28`):** Recovered the `t1571` finding on
   amortized mortgage refinance points. The earlier comparison found that Schedule A line 8a

@@ -416,4 +416,16 @@ describe('docs/UI_GUIDELINES.md static structural guardrails', () => {
 			/\.form-item\s*\{[^}]*background:\s*transparent;[^}]*border:\s*none;[^}]*border-bottom:\s*1px solid var\(--border-subtle\);/s
 		);
 	});
+
+	it('hides InspectorPane and TopBar inspector toggle synchronously below 1280px via CSS media query', () => {
+		const inspectorSrc = readFileSync(join(LIB_DIR, 'components', 'InspectorPane.svelte'), 'utf8');
+		expect(inspectorSrc).toMatch(
+			/@media\s*\(max-width:\s*1279px\)\s*\{[^}]*\.inspector-pane\s*\{[^}]*display:\s*none;/s
+		);
+
+		const topBarSrc = readFileSync(join(LIB_DIR, 'components', 'TopBar.svelte'), 'utf8');
+		expect(topBarSrc).toMatch(
+			/@media\s*\(max-width:\s*1279px\)\s*\{[^}]*\.inspector-toggle\s*\{[^}]*display:\s*none;/s
+		);
+	});
 });

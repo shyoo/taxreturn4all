@@ -11,10 +11,10 @@
   <p><a href="https://taxreturn4all.com">Website (taxreturn4all.com)</a> · <a href="#motivation">Motivation</a> · <a href="#what-it-does">Features</a> · <a href="#download">Download</a> · <a href="#build-from-source">Build from source</a> · <a href="#documentation">Documentation</a></p>
 </div>
 
-**Cross-check your US federal and state tax calculations for free on your own computer.** Tax Return 4 All calculates Federal Form 1040 (plus 1040-X amendments) and all 50 states, DC, and Puerto Rico right on your computer, showing the exact math and official IRS or state citation on every line. It also exports filled official PDFs for review. No accounts, no paywalls, no upsells, and zero telemetry. Nothing leaves your machine unless you explicitly choose to enable optional AI document import. Learn more at **[taxreturn4all.com](https://taxreturn4all.com)**.
+**Prepare your US federal and state tax returns for free on your own computer.** Tax Return 4 All calculates Federal Form 1040 (plus 1040-X amendments) and all 50 states, DC, and Puerto Rico right on your computer, showing the exact math and official IRS or state citation on every line. It also exports filled official PDFs for review. No accounts, no paywalls, no upsells, and zero telemetry. Nothing leaves your machine unless you explicitly choose to enable optional AI document import. Learn more at **[taxreturn4all.com](https://taxreturn4all.com)**.
 
 > [!WARNING]
-> **Beta software. We do not recommend using this release to file a tax return.** For now, use Tax Return 4 All to cross-check the calculations on a return prepared separately. Compare the results line by line and report discrepancies. This software is provided **"AS IS" WITH NO WARRANTY OF ANY KIND**. **USE AT YOUR OWN RISK.** It is not tax or legal advice.
+> **Beta software. We do not recommend using this software to file a tax return yet.** Instead, use it only to cross-check your separately prepared return, for now. This software is provided **"AS IS" WITH NO WARRANTY OF ANY KIND**. **USE AT YOUR OWN RISK.** It is not tax or legal advice.
 
 ![Guided interview and live return ledger](docs/images/interview.png)
 
