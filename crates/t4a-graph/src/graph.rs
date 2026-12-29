@@ -84,54 +84,111 @@ use crate::diagnostic::{Diagnostic, Explanation, ExplanationInput};
 use crate::node::{DerivedNodeDef, RuleFn, matches_pattern, pattern_literal_prefix};
 use crate::value::Value;
 
+/// Reusable caller-owned scratch buffers for allocation-free dense topological sort.
+pub(crate) struct TopoScratch<'a> {
+    pub(crate) marks: &'a mut [u8],
+    pub(crate) order: &'a mut [usize],
+    pub(crate) path: &'a mut [usize],
+    pub(crate) stack: &'a mut [(usize, usize)],
+    pub(crate) cycle: &'a mut [usize],
+}
+
+/// Allocation-free iterative topological sort over dense node indices `0..node_count`.
+/// Returns `Ok(order_len)` when acyclic, or `Err(cycle_len)` writing the cycle (ending
+/// with the repeated entry node) into `scratch.cycle[..cycle_len]`.
+pub(crate) fn topo_sort_dense_buf<A: AsRef<[usize]>>(
+    node_count: usize,
+    adj: &[A],
+    scratch: &mut TopoScratch<'_>,
+) -> Result<usize, usize> {
+    // 0 = unvisited, 1 = visiting, 2 = visited
+    scratch.marks[..node_count].fill(0);
+    let mut order_len = 0usize;
+    let mut path_len = 0usize;
+    let mut stack_len = 0usize;
+
+    for raw_idx in 0..node_count {
+        if scratch.marks[raw_idx] != 0 {
+            continue;
+        }
+        scratch.marks[raw_idx] = 1;
+        scratch.path[path_len] = raw_idx;
+        path_len += 1;
+        scratch.stack[stack_len] = (raw_idx, 0);
+        stack_len += 1;
+
+        while stack_len > 0 {
+            let top = stack_len - 1;
+            let (u, next_i) = scratch.stack[top];
+            let neighbors = adj[u].as_ref();
+            if next_i < neighbors.len() {
+                let v = neighbors[next_i];
+                scratch.stack[top].1 = next_i + 1;
+                match scratch.marks[v] {
+                    1 => {
+                        let mut start_idx = 0usize;
+                        for (i, &node) in scratch.path[..path_len].iter().enumerate() {
+                            if node == v {
+                                start_idx = i;
+                                break;
+                            }
+                        }
+                        let seg_len = path_len - start_idx;
+                        for k in 0..seg_len {
+                            scratch.cycle[k] = scratch.path[start_idx + k];
+                        }
+                        scratch.cycle[seg_len] = v;
+                        return Err(seg_len + 1);
+                    }
+                    2 => {}
+                    _ => {
+                        scratch.marks[v] = 1;
+                        scratch.path[path_len] = v;
+                        path_len += 1;
+                        scratch.stack[stack_len] = (v, 0);
+                        stack_len += 1;
+                    }
+                }
+            } else {
+                stack_len -= 1;
+                path_len -= 1;
+                scratch.marks[u] = 2;
+                scratch.order[order_len] = u;
+                order_len += 1;
+            }
+        }
+    }
+    Ok(order_len)
+}
+
 /// Iterative topological sort over dense node indices `0..node_count`.
 /// Returns `Ok(postorder)` when acyclic, or `Err(cycle)` ending with the repeated entry node.
 pub(crate) fn topo_sort_dense(
     node_count: usize,
     adj: &[Vec<usize>],
 ) -> Result<Vec<usize>, Vec<usize>> {
-    // 0 = unvisited, 1 = visiting, 2 = visited
-    let mut marks: Vec<u8> = vec![0; node_count];
-    let mut order_raw: Vec<usize> = Vec::with_capacity(node_count);
-    let mut path: Vec<usize> = Vec::with_capacity(node_count);
-    let mut stack: Vec<(usize, usize)> = Vec::with_capacity(node_count);
-
-    for raw_idx in 0..node_count {
-        if marks[raw_idx] != 0 {
-            continue;
+    let mut marks = vec![0u8; node_count];
+    let mut order = vec![0usize; node_count];
+    let mut path = vec![0usize; node_count];
+    let mut stack = vec![(0usize, 0usize); node_count];
+    let mut cycle = vec![0usize; node_count + 1];
+    let mut scratch = TopoScratch {
+        marks: &mut marks,
+        order: &mut order,
+        path: &mut path,
+        stack: &mut stack,
+        cycle: &mut cycle,
+    };
+    match topo_sort_dense_buf(node_count, adj, &mut scratch) {
+        Ok(len) => {
+            order.truncate(len);
+            Ok(order)
         }
-        marks[raw_idx] = 1;
-        path.push(raw_idx);
-        stack.push((raw_idx, 0));
-
-        while let Some((u, next_i)) = stack.last_mut() {
-            let u = *u;
-            if *next_i < adj[u].len() {
-                let v = adj[u][*next_i];
-                *next_i += 1;
-                match marks[v] {
-                    1 => {
-                        let start_idx = path.iter().position(|&x| x == v).unwrap_or(0);
-                        let mut cycle = path[start_idx..].to_vec();
-                        cycle.push(v);
-                        return Err(cycle);
-                    }
-                    2 => {}
-                    _ => {
-                        marks[v] = 1;
-                        path.push(v);
-                        stack.push((v, 0));
-                    }
-                }
-            } else {
-                stack.pop();
-                path.pop();
-                marks[u] = 2;
-                order_raw.push(u);
-            }
+        Err(len) => {
+            cycle.truncate(len);
+            Err(cycle)
         }
     }
-    Ok(order_raw)
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]

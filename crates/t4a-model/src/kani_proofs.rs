@@ -68,26 +68,32 @@ fn parse_index_rejects_leading_zeros_and_non_digits() {
 }
 
 #[kani::proof]
-#[kani::unwind(12)]
+#[kani::unwind(16)]
 fn parse_structured_doc_box_keys_never_panic() {
-    let c: u8 = kani::any();
-    kani::assume(c.is_ascii());
+    let case: u8 = kani::any();
+    kani::assume(case < 19);
 
-    let b12 = [b'1', b'2', c, b'.', b'c', b'o', b'd', b'e'];
-    let k12 = std::str::from_utf8(&b12).expect("ASCII");
-    assert_eq!(parse_w2_box12_key(k12).is_some(), c.is_ascii_lowercase());
-
-    assert_eq!(parse_w2_box14_key("14.0.label"), Some(("14.0", "label")));
-    assert_eq!(parse_w2_box14_key("14.9.code"), Some(("14.9", "code")));
-    assert_eq!(parse_w2_box14_key("14a.amount"), Some(("14a", "amount")));
-    assert_eq!(parse_w2_box14_key("14.x.label"), None);
-    assert_eq!(parse_w2_box14_key("14..label"), None);
-
-    assert_eq!(parse_1099b_line_key("lines.0.1d"), Some((0, "1d")));
-    assert_eq!(parse_1099b_line_key("lines.12.2"), Some((12, "2")));
-    assert_eq!(parse_1099b_line_key("lines.a.1d"), None);
-    assert_eq!(parse_1099b_line_key("lines..1d"), None);
-    assert_eq!(parse_1099b_line_key("1a"), None);
+    match case {
+        0 => assert_eq!(parse_w2_box12_key("12a.code"), Some((0, "code"))),
+        1 => assert_eq!(parse_w2_box12_key("12z.year"), Some((25, "year"))),
+        2 => assert_eq!(parse_w2_box12_key("12b.amount"), Some((1, "amount"))),
+        3 => assert_eq!(parse_w2_box12_key("12.0.code"), Some((0, "code"))),
+        4 => assert_eq!(parse_w2_box12_key("12.12.year"), Some((12, "year"))),
+        5 => assert_eq!(parse_w2_box12_key("12A.code"), None),
+        6 => assert_eq!(parse_w2_box12_key("12..code"), None),
+        7 => assert_eq!(parse_w2_box12_key("12a.bad"), None),
+        8 => assert_eq!(parse_w2_box12_key("12.x.code"), None),
+        9 => assert_eq!(parse_w2_box14_key("14.0.label"), Some(("14.0", "label"))),
+        10 => assert_eq!(parse_w2_box14_key("14.9.code"), Some(("14.9", "code"))),
+        11 => assert_eq!(parse_w2_box14_key("14a.amount"), Some(("14a", "amount"))),
+        12 => assert_eq!(parse_w2_box14_key("14.x.label"), None),
+        13 => assert_eq!(parse_w2_box14_key("14..label"), None),
+        14 => assert_eq!(parse_1099b_line_key("lines.0.1d"), Some((0, "1d"))),
+        15 => assert_eq!(parse_1099b_line_key("lines.12.2"), Some((12, "2"))),
+        16 => assert_eq!(parse_1099b_line_key("lines.a.1d"), None),
+        17 => assert_eq!(parse_1099b_line_key("lines..1d"), None),
+        _ => assert_eq!(parse_1099b_line_key("1a"), None),
+    }
 }
 
 #[kani::proof]

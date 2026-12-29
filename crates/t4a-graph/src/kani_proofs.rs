@@ -2,55 +2,88 @@
 
 use t4a_money::Money;
 
-use crate::graph::topo_sort_dense;
+use crate::graph::{TopoScratch, topo_sort_dense_buf};
 use crate::node::{matches_pattern, pattern_literal_prefix};
 use crate::value::{Date, Value, days_in_month};
 
 #[kani::proof]
-#[kani::unwind(12)]
+#[kani::unwind(11)]
 fn topo_sort_dense_sound_and_complete_for_all_3_node_graphs() {
     let e01: bool = kani::any();
     let e02: bool = kani::any();
+    let e10: bool = kani::any();
     let e12: bool = kani::any();
     let e20: bool = kani::any();
+    let e21: bool = kani::any();
 
-    let mut adj = [
-        Vec::with_capacity(2),
-        Vec::with_capacity(2),
-        Vec::with_capacity(2),
-    ];
+    let mut adj0 = [0usize; 2];
+    let mut len0 = 0usize;
     if e01 {
-        adj[0].push(1);
+        adj0[len0] = 1;
+        len0 += 1;
     }
     if e02 {
-        adj[0].push(2);
+        adj0[len0] = 2;
+        len0 += 1;
+    }
+
+    let mut adj1 = [0usize; 2];
+    let mut len1 = 0usize;
+    if e10 {
+        adj1[len1] = 0;
+        len1 += 1;
     }
     if e12 {
-        adj[1].push(2);
+        adj1[len1] = 2;
+        len1 += 1;
     }
+
+    let mut adj2 = [0usize; 2];
+    let mut len2 = 0usize;
     if e20 {
-        adj[2].push(0);
+        adj2[len2] = 0;
+        len2 += 1;
+    }
+    if e21 {
+        adj2[len2] = 1;
+        len2 += 1;
     }
 
-    let has_cycle = (e02 && e20) || (e01 && e12 && e20);
+    let adj: [&[usize]; 3] = [&adj0[..len0], &adj1[..len1], &adj2[..len2]];
 
-    match topo_sort_dense(3, &adj) {
-        Err(cycle) => {
+    let mut marks = [0u8; 3];
+    let mut order = [0usize; 3];
+    let mut path = [0usize; 3];
+    let mut stack = [(0usize, 0usize); 3];
+    let mut cycle = [0usize; 4];
+    let mut scratch = TopoScratch {
+        marks: &mut marks,
+        order: &mut order,
+        path: &mut path,
+        stack: &mut stack,
+        cycle: &mut cycle,
+    };
+
+    let has_cycle =
+        (e01 && e10) || (e02 && e20) || (e12 && e21) || (e01 && e12 && e20) || (e02 && e21 && e10);
+
+    match topo_sort_dense_buf(3, &adj, &mut scratch) {
+        Err(cycle_len) => {
             assert!(has_cycle);
-            assert!(cycle.len() >= 2);
-            assert_eq!(cycle[0], cycle[cycle.len() - 1]);
+            assert!((2..=4).contains(&cycle_len));
+            assert_eq!(cycle[0], cycle[cycle_len - 1]);
         }
-        Ok(order) => {
+        Ok(order_len) => {
             assert!(!has_cycle);
-            assert_eq!(order.len(), 3);
+            assert_eq!(order_len, 3);
             let mut pos = [3usize; 3];
-            for (p, &node) in order.iter().enumerate() {
+            for (p, &node) in order[..order_len].iter().enumerate() {
                 assert!(node < 3);
                 assert_eq!(pos[node], 3);
                 pos[node] = p;
             }
             for u in 0..3 {
-                for &v in &adj[u] {
+                for &v in adj[u] {
                     assert!(pos[v] < pos[u]);
                 }
             }
