@@ -8,10 +8,21 @@
 
 use std::collections::BTreeSet;
 
-use super::{bool_node, money, text_node, times, unsupported};
+use super::{bool_node, money, text_node, unsupported};
 use crate::{Phase4Params, SchHParams};
 use t4a_graph::{Date, EvalContext, Graph, GraphError};
-use t4a_money::Money;
+use t4a_money::{ExactRate, Money, Rate};
+use t4a_tax_kernel::family_education::{
+    SchHEmployeeInput, SchHParamsKernel, compute_schh_combined_total,
+    compute_schh_employee_cash_wages, compute_schh_employee_exemptions, compute_schh_owner,
+};
+
+fn to_exact(r: Rate) -> ExactRate {
+    ExactRate {
+        num: r.numerator(),
+        den: r.denominator(),
+    }
+}
 
 const CITE: &str = "irs.dft.f1040sh.2026, pp. 1-2; irs.dft.i1040sh.2026, pp. 1-10; irs.p926.2026, pp. 1-9; irs.p15.2026, p. 2; irs.dft.f1040s2.2026, Line 17a";
 const OWNERS: [&str; 2] = ["taxpayer", "spouse"];
@@ -44,7 +55,6 @@ fn collect_employees(c: &EvalContext, owner: &str, p: &SchHParams) -> Vec<Employ
         let ep = format!("{prefix}{key}");
         let raw_cash = c.get_money(&format!("{ep}.cash_wages")).non_negative();
         let months = c.get_integer(&format!("{ep}.months_worked")).max(1);
-        let limit_total = times(p.transit_parking_monthly_limit, months);
         let transit = c
             .get_money(&format!("{ep}.transit_benefits"))
             .non_negative();
@@ -52,14 +62,14 @@ fn collect_employees(c: &EvalContext, owner: &str, p: &SchHParams) -> Vec<Employ
             .get_money(&format!("{ep}.parking_benefits"))
             .non_negative();
         let included_fringe = c.get_bool(&format!("{ep}.benefits_included_in_cash_wages"));
-        let cash_wages = if included_fringe {
-            let excludable = transit.min(limit_total) + parking.min(limit_total);
-            (raw_cash - excludable).non_negative()
-        } else {
-            let taxable_excess =
-                (transit - limit_total).non_negative() + (parking - limit_total).non_negative();
-            raw_cash + taxable_excess
-        };
+        let cash_wages = Money::from_cents(compute_schh_employee_cash_wages(
+            raw_cash.cents(),
+            months,
+            p.transit_parking_monthly_limit.cents(),
+            transit.cents(),
+            parking.cents(),
+            included_fringe,
+        ));
         let fit_withheld = c.get_money(&format!("{ep}.fit_withheld")).non_negative();
 
         let rel = c
@@ -86,11 +96,16 @@ fn collect_employees(c: &EvalContext, owner: &str, p: &SchHParams) -> Vec<Employ
             || age_end.is_some_and(|a| a < p.household_minor_under_age);
         let principal_occ = c.get_bool(&format!("{ep}.principal_occupation_household"));
 
-        let ss_med_exempt = is_spouse
-            || is_child_under_21
-            || (is_parent && !parent_exception)
-            || (is_under_18 && !principal_occ);
-        let futa_exempt = is_spouse || is_child_under_21 || is_parent;
+        let exemptions = compute_schh_employee_exemptions(
+            is_spouse,
+            is_child_under_21,
+            is_parent,
+            parent_exception,
+            is_under_18,
+            principal_occ,
+        );
+        let ss_med_exempt = exemptions.ss_med_exempt;
+        let futa_exempt = exemptions.futa_exempt;
 
         // Read informational excluded fields so unread_fact_errors stays clean.
         let _ = c.get(&format!("{ep}.noncash_wages"));
@@ -135,13 +150,7 @@ fn eval_owner(c: &EvalContext, owner: &str, emit_diags: bool) -> SchHOwnerEval {
     let op = format!("us.schh.{owner}");
     let emps = collect_employees(c, owner, p);
 
-    let line_a = emps
-        .iter()
-        .any(|e| !e.ss_med_exempt && e.cash_wages >= p.cash_wage_threshold);
-    let l7: Money = emps.iter().map(|e| e.fit_withheld).sum();
-    let line_b = l7 > Money::ZERO;
-
-    let any_q_1000 = [
+    let quarterly_futa: Vec<i64> = [
         "q1_2025_futa_wages",
         "q2_2025_futa_wages",
         "q3_2025_futa_wages",
@@ -152,30 +161,31 @@ fn eval_owner(c: &EvalContext, owner: &str, emit_diags: bool) -> SchHOwnerEval {
         "q4_2026_futa_wages",
     ]
     .iter()
-    .any(|q| c.get_money(&format!("{op}.{q}")) >= p.futa_quarterly_threshold);
-    let line_c = any_q_1000
-        || c.get_bool(&format!("{op}.futa_quarterly_threshold_met"))
+    .map(|q| c.get_money(&format!("{op}.{q}")).cents())
+    .collect();
+    let futa_flag_override = c.get_bool(&format!("{op}.futa_quarterly_threshold_met"))
         || c.get_bool(&format!("{op}.line_c_input"));
 
-    let l1: Money = emps
+    let kernel_emps: Vec<SchHEmployeeInput> = emps
         .iter()
-        .filter(|e| !e.ss_med_exempt && e.cash_wages >= p.cash_wage_threshold)
-        .map(|e| e.cash_wages.min(p.ss_wage_base))
-        .sum();
-    let l2 = l1.mul_rate_dollars(p.ss_rate);
-    let l3: Money = emps
-        .iter()
-        .filter(|e| !e.ss_med_exempt && e.cash_wages >= p.cash_wage_threshold)
-        .map(|e| e.cash_wages)
-        .sum();
-    let l4 = l3.mul_rate_dollars(p.medicare_rate);
-    let l5: Money = emps
-        .iter()
-        .filter(|e| !e.ss_med_exempt && e.cash_wages >= p.cash_wage_threshold)
-        .map(|e| (e.cash_wages - p.addl_medicare_threshold).non_negative())
-        .sum();
-    let l6 = l5.mul_rate_dollars(p.addl_medicare_rate);
-    let l8 = l2 + l4 + l6 + l7;
+        .map(|e| SchHEmployeeInput {
+            cash_wages_cents: e.cash_wages.cents(),
+            fit_withheld_cents: e.fit_withheld.cents(),
+            ss_med_exempt: e.ss_med_exempt,
+            futa_exempt: e.futa_exempt,
+        })
+        .collect();
+    let kernel_params = SchHParamsKernel {
+        cash_wage_threshold_cents: p.cash_wage_threshold.cents(),
+        ss_wage_base_cents: p.ss_wage_base.cents(),
+        ss_rate: to_exact(p.ss_rate),
+        medicare_rate: to_exact(p.medicare_rate),
+        addl_medicare_threshold_cents: p.addl_medicare_threshold.cents(),
+        addl_medicare_rate: to_exact(p.addl_medicare_rate),
+        futa_quarterly_threshold_cents: p.futa_quarterly_threshold.cents(),
+        futa_wage_base_cents: p.futa_wage_base.cents(),
+        futa_net_rate: to_exact(p.futa_net_rate),
+    };
 
     let state = c
         .get_str(&format!("{op}.suta_state"))
@@ -204,7 +214,17 @@ fn eval_owner(c: &EvalContext, owner: &str, emit_diags: bool) -> SchHOwnerEval {
         .unwrap_or(true);
     let l14 = c.get_money(&format!("{op}.suta_paid")).non_negative();
 
-    let active_employer = line_a || line_b || line_c;
+    let res = compute_schh_owner(
+        &kernel_emps,
+        &quarterly_futa,
+        futa_flag_override,
+        l10,
+        l11,
+        l12,
+        kernel_params,
+    );
+
+    let active_employer = res.line_a || res.line_b || res.line_c;
     if emit_diags {
         if c.get_money(&format!("{op}.state_disability_offset")) > Money::ZERO {
             unsupported(c, &format!("{op}.state_disability_offset"), CITE);
@@ -218,7 +238,7 @@ fn eval_owner(c: &EvalContext, owner: &str, emit_diags: bool) -> SchHOwnerEval {
                 unsupported(c, &format!("{op}.{flag}"), CITE);
             }
         }
-        if active_employer && line_c {
+        if active_employer && res.line_c {
             if !l10 {
                 let reason = if is_credit_red_state || cr_checked {
                     format!(
@@ -246,48 +266,27 @@ fn eval_owner(c: &EvalContext, owner: &str, emit_diags: bool) -> SchHOwnerEval {
         }
     }
 
-    let l15 = if line_c {
-        emps.iter()
-            .filter(|e| !e.futa_exempt)
-            .map(|e| e.cash_wages.min(p.futa_wage_base))
-            .sum()
-    } else {
-        Money::ZERO
-    };
-    let l16 = if line_c && l10 && l11 && l12 {
-        l15.mul_rate_dollars(p.futa_net_rate)
-    } else {
-        Money::ZERO
-    };
-
-    let l25 = if line_c && !line_a && !line_b {
-        Money::ZERO
-    } else {
-        l8
-    };
-    let l26 = if line_c { l25 + l16 } else { l25 };
-
     SchHOwnerEval {
-        line_a,
-        line_b,
-        line_c,
-        l1,
-        l2,
-        l3,
-        l4,
-        l5,
-        l6,
-        l7,
-        l8,
+        line_a: res.line_a,
+        line_b: res.line_b,
+        line_c: res.line_c,
+        l1: Money::from_cents(res.l1_cents),
+        l2: Money::from_cents(res.l2_cents),
+        l3: Money::from_cents(res.l3_cents),
+        l4: Money::from_cents(res.l4_cents),
+        l5: Money::from_cents(res.l5_cents),
+        l6: Money::from_cents(res.l6_cents),
+        l7: Money::from_cents(res.l7_cents),
+        l8: Money::from_cents(res.l8_cents),
         l10,
         l11,
         l12,
         l13: state,
         l14,
-        l15,
-        l16,
-        l25,
-        l26,
+        l15: Money::from_cents(res.l15_cents),
+        l16: Money::from_cents(res.l16_cents),
+        l25: Money::from_cents(res.l25_cents),
+        l26: Money::from_cents(res.l26_cents),
     }
 }
 
@@ -622,15 +621,14 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
             "us.schh.spouse.l26",
         ],
         |c| {
-            let mut sum = Money::ZERO;
-            for owner in OWNERS {
-                if c.get_bool(&format!("us.schh.{owner}.l9")) {
-                    sum += c.get_money(&format!("us.schh.{owner}.l26"));
-                } else {
-                    sum += c.get_money(&format!("us.schh.{owner}.l8"));
-                }
-            }
-            sum
+            Money::from_cents(compute_schh_combined_total(
+                c.get_bool("us.schh.taxpayer.l9"),
+                c.get_money("us.schh.taxpayer.l8").cents(),
+                c.get_money("us.schh.taxpayer.l26").cents(),
+                c.get_bool("us.schh.spouse.l9"),
+                c.get_money("us.schh.spouse.l8").cents(),
+                c.get_money("us.schh.spouse.l26").cents(),
+            ))
         },
     )?;
 

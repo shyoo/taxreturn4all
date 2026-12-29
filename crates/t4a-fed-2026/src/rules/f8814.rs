@@ -10,7 +10,8 @@
 use super::{bool_node, money, node};
 use crate::Phase6Params;
 use t4a_graph::{EvalContext, Graph, GraphError, Value};
-use t4a_money::{Money, Rate};
+use t4a_money::{ExactRate, Money, Rate};
+use t4a_tax_kernel::family_education::{F8814ChildInput, F8814ParamsKernel, compute_f8814_child};
 
 const MAX_CHILDREN: usize = 3;
 const CITE: &str = "irs.dft.f8814.2026, pp. 1-2; irs.dft.i8814.2026, pp. 2-5; irs.rp-25-32.2025 § 4.02, p. 12; congress.usc26.2026 § 1(g)(7)";
@@ -101,7 +102,26 @@ fn eval_child(c: &EvalContext, idx: usize, emit_diags: bool) -> Child8814 {
         );
     }
 
-    let l4 = l1a + l2a + l3;
+    let res = compute_f8814_child(
+        F8814ChildInput {
+            l1a_taxable_interest_cents: l1a.cents(),
+            l2a_ordinary_dividends_cents: l2a.cents(),
+            l2b_qualified_dividends_cents: l2b.cents(),
+            l3_cap_gain_dist_cents: l3.cents(),
+            alaska_pfd_cents: apfd.cents(),
+        },
+        F8814ParamsKernel {
+            unearned_threshold_cents: p6.unearned_threshold.cents(),
+            base_amount_cents: p6.base_amount.cents(),
+            max_tax_per_child_cents: p6.max_tax_per_child.cents(),
+            gross_income_ceiling_cents: p6.gross_income_ceiling.cents(),
+            child_rate: ExactRate {
+                num: p6.child_rate.numerator(),
+                den: p6.child_rate.denominator(),
+            },
+        },
+    );
+    let l4 = Money::from_cents(res.l4_cents);
     let mut eligible = true;
     if c.get("us.f8814.parent_qualifies").as_bool() == Some(false) {
         eligible = false;
@@ -145,7 +165,7 @@ fn eval_child(c: &EvalContext, idx: usize, emit_diags: bool) -> Child8814 {
             );
         }
     }
-    if l2b > l2a {
+    if res.qual_div_exceeds_ord {
         eligible = false;
         if emit_diags {
             c.emit_error(
@@ -155,7 +175,7 @@ fn eval_child(c: &EvalContext, idx: usize, emit_diags: bool) -> Child8814 {
             );
         }
     }
-    if l4 >= p6.gross_income_ceiling {
+    if res.exceeds_gross_ceiling {
         eligible = false;
         if emit_diags {
             c.emit_error(
@@ -176,77 +196,22 @@ fn eval_child(c: &EvalContext, idx: usize, emit_diags: bool) -> Child8814 {
         };
     }
 
-    let l5 = p6.base_amount;
-    let l6 = (l4 - l5).non_negative();
-    let (l7, l8, l9, l10, l11, l12) = if l6.is_zero() || (l2b.is_zero() && l3.is_zero()) {
-        (
-            Rate::ZERO,
-            Rate::ZERO,
-            Money::ZERO,
-            Money::ZERO,
-            Money::ZERO,
-            l6,
-        )
-    } else {
-        let l7 = l2b
-            .ratio(l4)
-            .unwrap_or(Rate::ZERO)
-            .round_places(4)
-            .clamp_unit();
-        let l8 = l3
-            .ratio(l4)
-            .unwrap_or(Rate::ZERO)
-            .round_places(4)
-            .clamp_unit();
-        let l9 = l6.mul_rate_dollars(l7);
-        let l10 = l6.mul_rate_dollars(l8);
-        let l11 = l9 + l10;
-        let l12 = (l6 - l11).non_negative();
-        (l7, l8, l9, l10, l11, l12)
-    };
-
-    let l12_nii = if l12 <= Money::ZERO || apfd <= Money::ZERO {
-        l12
-    } else {
-        let ord_non_qual = (l2a - l2b).non_negative();
-        let non_pref = l1a + ord_non_qual;
-        let capped_apfd = apfd.min(ord_non_qual);
-        if non_pref <= Money::ZERO || capped_apfd <= Money::ZERO {
-            l12
-        } else {
-            let apfd_ratio = capped_apfd
-                .ratio(non_pref)
-                .unwrap_or(Rate::ZERO)
-                .clamp_unit();
-            (l12 - l12.mul_rate_dollars(apfd_ratio)).non_negative()
-        }
-    };
-
-    let l13 = p6.unearned_threshold;
-    let l14 = (l4 - l13).non_negative();
-    let l15 = if l14 >= p6.unearned_threshold {
-        p6.max_tax_per_child
-    } else {
-        l14.mul_rate_dollars(p6.child_rate)
-            .min(p6.max_tax_per_child)
-    };
-
     Child8814 {
         active: true,
         eligible: true,
         l4,
-        l5,
-        l6,
-        l7,
-        l8,
-        l9,
-        l10,
-        l11,
-        l12,
-        l12_nii,
-        l13,
-        l14,
-        l15,
+        l5: Money::from_cents(res.l5_cents),
+        l6: Money::from_cents(res.l6_cents),
+        l7: Rate::new(res.l7_ratio.num, res.l7_ratio.den),
+        l8: Rate::new(res.l8_ratio.num, res.l8_ratio.den),
+        l9: Money::from_cents(res.l9_cents),
+        l10: Money::from_cents(res.l10_cents),
+        l11: Money::from_cents(res.l11_cents),
+        l12: Money::from_cents(res.l12_cents),
+        l12_nii: Money::from_cents(res.l12_nii_cents),
+        l13: Money::from_cents(res.l13_cents),
+        l14: Money::from_cents(res.l14_cents),
+        l15: Money::from_cents(res.l15_cents),
         pab,
     }
 }

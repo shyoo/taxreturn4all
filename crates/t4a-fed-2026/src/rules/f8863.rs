@@ -5,6 +5,30 @@
 
 use super::*;
 use crate::Phase2Params;
+use t4a_money::ExactRate;
+use t4a_tax_kernel::family_education::{
+    F8863AotcStudentParams, compute_f8863_allowable_aotc, compute_f8863_llc_allowable,
+    compute_f8863_llc_capped_expenses, compute_f8863_llc_tentative, compute_f8863_magi_headroom,
+    compute_f8863_nonrefundable_aotc, compute_f8863_nonrefundable_credit_limit,
+    compute_f8863_period_aqee, compute_f8863_phaseout_ratio, compute_f8863_refundable_aotc,
+    compute_f8863_student,
+};
+
+fn to_exact(r: Rate) -> ExactRate {
+    ExactRate {
+        num: r.numerator(),
+        den: r.denominator(),
+    }
+}
+
+fn student_aotc_params() -> F8863AotcStudentParams {
+    let p = &Phase2Params::load().education_credits;
+    F8863AotcStudentParams {
+        max_expenses_cents: p.aotc_max_expenses.cents(),
+        full_rate_expenses_cents: p.aotc_full_rate_expenses.cents(),
+        second_tier_rate: to_exact(p.aotc_second_tier_rate),
+    }
+}
 
 const C: &str = "congress.pl119-21.2025 § 70606; congress.usc26.2026 § 25A; irs.dft.f8863.2026 pp.1-3; irs.dft.i8863.2026 pp.1-10";
 
@@ -103,7 +127,12 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         "max(0, line 2 - line 3)",
         C,
         &["us.f8863.l2", "us.f8863.l3"],
-        |c| (c.get_money("us.f8863.l2") - c.get_money("us.f8863.l3")).non_negative(),
+        |c| {
+            Money::from_cents(compute_f8863_magi_headroom(
+                c.get_money("us.f8863.l2").cents(),
+                c.get_money("us.f8863.l3").cents(),
+            ))
+        },
     )?;
 
     // Line 5: Phaseout range ($20,000 MFJ; $10,000 Single, HOH, QSS)
@@ -131,16 +160,11 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         C,
         &["us.f8863.l4", "us.f8863.l5"],
         |c| {
-            let l4 = c.get_money("us.f8863.l4");
-            let l5 = c.get_money("us.f8863.l5");
-            if l4.is_zero() || l5.is_zero() {
-                Value::Rate(Rate::ZERO)
-            } else if l4 >= l5 {
-                Value::Rate(Rate::ONE)
-            } else {
-                let r = l4.ratio(l5).unwrap_or(Rate::ZERO).round_places(3);
-                Value::Rate(r)
-            }
+            let er = compute_f8863_phaseout_ratio(
+                c.get_money("us.f8863.l4").cents(),
+                c.get_money("us.f8863.l5").cents(),
+            );
+            Value::Rate(Rate::new(er.num, er.den))
         },
     )?;
 
@@ -155,7 +179,7 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         |c| {
             let l1 = c.get_money("us.f8863.l1");
             let l6 = c.get("us.f8863.l6").as_rate().unwrap_or(Rate::ZERO);
-            l1.mul_rate_dollars(l6)
+            Money::from_cents(compute_f8863_allowable_aotc(l1.cents(), to_exact(l6)))
         },
     )?;
 
@@ -190,15 +214,13 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
             "us.f8863.eligibility_confirmed",
         ],
         |c| {
-            if !c.get_bool("us.f8863.eligibility_confirmed")
-                || c.get_bool("us.f8863.under_24_restricted")
-            {
-                Money::ZERO
-            } else {
-                let p = &Phase2Params::load().education_credits;
-                c.get_money("us.f8863.l7")
-                    .mul_rate_dollars(p.aotc_refundable_rate)
-            }
+            let p = &Phase2Params::load().education_credits;
+            Money::from_cents(compute_f8863_refundable_aotc(
+                c.get_money("us.f8863.l7").cents(),
+                c.get_bool("us.f8863.eligibility_confirmed"),
+                c.get_bool("us.f8863.under_24_restricted"),
+                to_exact(p.aotc_refundable_rate),
+            ))
         },
     )?;
 
@@ -212,7 +234,12 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         "line 7 - line 8",
         C,
         &["us.f8863.l7", "us.f8863.l8"],
-        |c| (c.get_money("us.f8863.l7") - c.get_money("us.f8863.l8")).non_negative(),
+        |c| {
+            Money::from_cents(compute_f8863_nonrefundable_aotc(
+                c.get_money("us.f8863.l7").cents(),
+                c.get_money("us.f8863.l8").cents(),
+            ))
+        },
     )?;
 
     // Line 10: Total of all amounts from all Parts III, line 31
@@ -246,7 +273,10 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         &["us.f8863.l10"],
         |c| {
             let p = &Phase2Params::load().education_credits;
-            c.get_money("us.f8863.l10").min(p.llc_max_expenses)
+            Money::from_cents(compute_f8863_llc_capped_expenses(
+                c.get_money("us.f8863.l10").cents(),
+                p.llc_max_expenses.cents(),
+            ))
         },
     )?;
 
@@ -260,7 +290,10 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         &["us.f8863.l11"],
         |c| {
             let p = &Phase2Params::load().education_credits;
-            c.get_money("us.f8863.l11").mul_rate_dollars(p.llc_rate)
+            Money::from_cents(compute_f8863_llc_tentative(
+                c.get_money("us.f8863.l11").cents(),
+                to_exact(p.llc_rate),
+            ))
         },
     )?;
 
@@ -274,7 +307,12 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         "max(0, line 13 - line 14)",
         C,
         &["us.f8863.l13", "us.f8863.l14"],
-        |c| (c.get_money("us.f8863.l13") - c.get_money("us.f8863.l14")).non_negative(),
+        |c| {
+            Money::from_cents(compute_f8863_magi_headroom(
+                c.get_money("us.f8863.l13").cents(),
+                c.get_money("us.f8863.l14").cents(),
+            ))
+        },
     )?;
     copy(g, "us.f8863.l16", "us.f8863.l5", C)?;
     node(
@@ -301,13 +339,13 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
             "us.f8863.l17",
         ],
         |c| {
-            if c.get_money("us.f8863.l10").is_zero() || c.get_money("us.f8863.l15").is_zero() {
-                Money::ZERO
-            } else {
-                let l12 = c.get_money("us.f8863.l12");
-                let l17 = c.get("us.f8863.l17").as_rate().unwrap_or(Rate::ZERO);
-                l12.mul_rate_dollars(l17)
-            }
+            let l17 = c.get("us.f8863.l17").as_rate().unwrap_or(Rate::ZERO);
+            Money::from_cents(compute_f8863_llc_allowable(
+                c.get_money("us.f8863.l10").cents(),
+                c.get_money("us.f8863.l12").cents(),
+                c.get_money("us.f8863.l15").cents(),
+                to_exact(l17),
+            ))
         },
     )?;
 
@@ -329,17 +367,17 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
             "us.sch3.l6l",
         ],
         |c| {
-            if !c.get_bool("us.f8863.eligibility_confirmed") {
-                return Money::ZERO;
-            }
-            let total_tentative = c.get_money("us.f8863.l18") + c.get_money("us.f8863.l9");
-            let tax = c.get_money("us.f1040.l18");
             let prior_credits = c.get_money("us.sch3.l1")
                 + c.get_money("us.sch3.l2")
                 + c.get_money("us.sch3.l6d")
                 + c.get_money("us.sch3.l6l");
-            let limit = (tax - prior_credits).non_negative();
-            total_tentative.min(limit)
+            Money::from_cents(compute_f8863_nonrefundable_credit_limit(
+                c.get_bool("us.f8863.eligibility_confirmed"),
+                c.get_money("us.f8863.l18").cents(),
+                c.get_money("us.f8863.l9").cents(),
+                c.get_money("us.f1040.l18").cents(),
+                prior_credits.cents(),
+            ))
         },
     )?;
 
@@ -534,7 +572,8 @@ fn register_student(g: &mut Graph, s: usize) -> Result<(), GraphError> {
                     }
 
                     if !has_error {
-                        total_aqee += (qee - asst).non_negative().round_dollars();
+                        total_aqee +=
+                            Money::from_cents(compute_f8863_period_aqee(qee.cents(), asst.cents()));
                     }
                 }
 
@@ -572,7 +611,7 @@ fn register_student(g: &mut Graph, s: usize) -> Result<(), GraphError> {
                 if has_error {
                     Money::ZERO
                 } else {
-                    (qee - asst).non_negative().round_dollars()
+                    Money::from_cents(compute_f8863_period_aqee(qee.cents(), asst.cents()))
                 }
             }
         },
@@ -694,11 +733,15 @@ fn register_student(g: &mut Graph, s: usize) -> Result<(), GraphError> {
         C,
         &[&format!("{p}.aqee"), &format!("{p}.aotc_eligible")],
         move |c| {
-            if !c.get_bool(&format!("{p2}.aotc_eligible")) {
-                return Money::ZERO;
-            }
-            c.get_money(&format!("{p2}.aqee"))
-                .min(Phase2Params::load().education_credits.aotc_max_expenses)
+            Money::from_cents(
+                compute_f8863_student(
+                    c.get_money(&format!("{p2}.aqee")).cents(),
+                    c.get_bool(&format!("{p2}.aotc_eligible")),
+                    false,
+                    student_aotc_params(),
+                )
+                .l27_cents,
+            )
         },
     )?;
 
@@ -711,11 +754,15 @@ fn register_student(g: &mut Graph, s: usize) -> Result<(), GraphError> {
         C,
         &[&format!("{p}.l27")],
         move |c| {
-            (c.get_money(&format!("{p3}.l27"))
-                - Phase2Params::load()
-                    .education_credits
-                    .aotc_full_rate_expenses)
-                .non_negative()
+            Money::from_cents(
+                compute_f8863_student(
+                    c.get_money(&format!("{p3}.l27")).cents(),
+                    true,
+                    false,
+                    student_aotc_params(),
+                )
+                .l28_cents,
+            )
         },
     )?;
 
@@ -728,8 +775,14 @@ fn register_student(g: &mut Graph, s: usize) -> Result<(), GraphError> {
         C,
         &[&format!("{p}.l28")],
         move |c| {
-            c.get_money(&format!("{p4}.l28"))
-                .mul_rate_dollars(Phase2Params::load().education_credits.aotc_second_tier_rate)
+            let params = student_aotc_params();
+            let l27_equiv =
+                c.get_money(&format!("{p4}.l28")).cents() + params.full_rate_expenses_cents;
+            let s_params = F8863AotcStudentParams {
+                max_expenses_cents: l27_equiv,
+                ..params
+            };
+            Money::from_cents(compute_f8863_student(l27_equiv, true, false, s_params).l29_cents)
         },
     )?;
 
@@ -772,11 +825,15 @@ fn register_student(g: &mut Graph, s: usize) -> Result<(), GraphError> {
         move |c| {
             let to_llc =
                 claims_llc(c, &f) || c.get(&format!("{p6}.aotc_eligible")).as_bool() == Some(false);
-            if to_llc {
-                c.get_money(&format!("{p6}.aqee"))
-            } else {
-                Money::ZERO
-            }
+            Money::from_cents(
+                compute_f8863_student(
+                    c.get_money(&format!("{p6}.aqee")).cents(),
+                    false,
+                    to_llc,
+                    student_aotc_params(),
+                )
+                .l31_cents,
+            )
         },
     )?;
 

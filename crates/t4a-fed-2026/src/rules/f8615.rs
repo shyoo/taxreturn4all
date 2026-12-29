@@ -13,6 +13,11 @@ use crate::tax_computation::regular_tax;
 use t4a_graph::{EvalContext, Graph, GraphError, Value};
 use t4a_model::FilingStatus;
 use t4a_money::{Money, Rate};
+use t4a_tax_kernel::family_education::{
+    compute_f8615_allocable_tax, compute_f8615_child_non_kiddie_income,
+    compute_f8615_combined_taxable_income, compute_f8615_earned_income, compute_f8615_part1,
+    compute_f8615_unearned_income, is_f8615_earned_at_most_half_support,
+};
 
 const CITE: &str = "irs.dft.f8615.2026, pp. 1-2; irs.dft.i8615.2026, pp. 1-7; irs.rp-25-32.2025 § 4.02, p. 12; congress.usc26.2026 § 1(g)";
 
@@ -81,17 +86,20 @@ impl Default for F8615Eval {
 fn eval_f8615(c: &EvalContext, emit_diags: bool) -> F8615Eval {
     let p7 = &Phase7Params::load().f8615;
     let fs = status(c);
-    let earned = (c.get_money("us.f1040.l1z")
-        + c.get_money("us.schc.total_net_profit").non_negative())
-    .non_negative();
+    let earned = Money::from_cents(compute_f8615_earned_income(
+        c.get_money("us.f1040.l1z").cents(),
+        c.get_money("us.schc.total_net_profit").cents(),
+    ));
 
     let explicit_unearned = c.get("us.f8615.unearned_input").as_money();
     let unearned = explicit_unearned
         .unwrap_or_else(|| {
-            (c.get_money("us.f1040.l9") + c.get_money("us.f2555.excluded_income")
-                - earned
-                - c.get_money("us.sch1.l18"))
-            .non_negative()
+            Money::from_cents(compute_f8615_unearned_income(
+                c.get_money("us.f1040.l9").cents(),
+                c.get_money("us.f2555.excluded_income").cents(),
+                earned.cents(),
+                c.get_money("us.sch1.l18").cents(),
+            ))
         })
         .non_negative();
 
@@ -112,7 +120,7 @@ fn eval_f8615(c: &EvalContext, emit_diags: bool) -> F8615Eval {
             {
                 under_half
             } else if let Some(support) = c.get("us.f8615.total_support").as_money() {
-                earned.cents().saturating_mul(2) <= support.non_negative().cents()
+                is_f8615_earned_at_most_half_support(earned.cents(), support.cents())
             } else {
                 earned <= unearned
             }
@@ -132,19 +140,19 @@ fn eval_f8615(c: &EvalContext, emit_diags: bool) -> F8615Eval {
         return F8615Eval::default();
     }
 
-    let l1 = unearned;
-    let l2 = if c.get_bool("us.f1040.itemizes") {
-        let direct_itemized = c
-            .get_money("us.f8615.directly_connected_itemized")
-            .non_negative();
-        p7.unearned_threshold
-            .max(p7.dep_min_std_deduction + direct_itemized)
-    } else {
-        p7.unearned_threshold
-    };
-    let l3 = (l1 - l2).non_negative();
-    let l4 = c.get_money("us.f1040.l15").non_negative();
-    let l5 = l3.min(l4);
+    let p1 = compute_f8615_part1(
+        unearned.cents(),
+        c.get_bool("us.f1040.itemizes"),
+        c.get_money("us.f8615.directly_connected_itemized").cents(),
+        c.get_money("us.f1040.l15").cents(),
+        p7.unearned_threshold.cents(),
+        p7.dep_min_std_deduction.cents(),
+    );
+    let l1 = Money::from_cents(p1.l1_cents);
+    let l2 = Money::from_cents(p1.l2_cents);
+    let l3 = Money::from_cents(p1.l3_cents);
+    let l4 = Money::from_cents(p1.l4_cents);
+    let l5 = Money::from_cents(p1.l5_cents);
 
     if l5 <= Money::ZERO {
         return F8615Eval {
@@ -204,29 +212,36 @@ fn eval_f8615(c: &EvalContext, emit_diags: bool) -> F8615Eval {
 
     let l6 = parent_ti_raw.non_negative();
     let l7 = c.get_money("us.f8615.sibling_line5_total").non_negative();
-    let l8 = l5 + l6 + l7;
+    let l8 = Money::from_cents(compute_f8615_combined_taxable_income(
+        l5.cents(),
+        l6.cents(),
+        l7.cents(),
+    ));
     let l9 = regular_tax(parent_fs, l8);
     let l10 = c
         .get("us.f8615.parent_regular_tax_override")
         .as_money()
         .map(Money::non_negative)
         .unwrap_or_else(|| regular_tax(parent_fs, l6));
-    let l11 = (l9 - l10).non_negative();
-    let l12a = l5 + l7;
-    let (l12b, l13) = if l7 <= Money::ZERO {
-        (Rate::ONE, l11)
-    } else {
-        let ratio = l5
-            .ratio(l12a)
-            .unwrap_or(Rate::ZERO)
-            .round_places(4)
-            .clamp_unit();
-        (ratio, l11.mul_rate_dollars(ratio))
-    };
-    let l14 = (l4 - l5).non_negative();
+    let l14 = Money::from_cents(compute_f8615_child_non_kiddie_income(
+        l4.cents(),
+        l5.cents(),
+    ));
     let l15 = regular_tax(fs, l14);
-    let l16 = l13 + l15;
-    let l18 = l16.max(l17);
+    let alloc = compute_f8615_allocable_tax(
+        l5.cents(),
+        l7.cents(),
+        l9.cents(),
+        l10.cents(),
+        l15.cents(),
+        l17.cents(),
+    );
+    let l11 = Money::from_cents(alloc.l11_cents);
+    let l12a = Money::from_cents(alloc.l12a_cents);
+    let l12b = Rate::new(alloc.l12b_ratio.num, alloc.l12b_ratio.den);
+    let l13 = Money::from_cents(alloc.l13_cents);
+    let l16 = Money::from_cents(alloc.l16_cents);
+    let l18 = Money::from_cents(alloc.l18_cents);
 
     F8615Eval {
         required: true,
