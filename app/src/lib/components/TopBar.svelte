@@ -342,6 +342,12 @@
 		display: none;
 	}
 
+	@media (max-width: 1279px) {
+		.inspector-toggle {
+			display: none;
+		}
+	}
+
 	@media (max-width: 1100px) {
 		.top-bar {
 			height: auto;

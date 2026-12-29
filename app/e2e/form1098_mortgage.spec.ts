@@ -71,6 +71,7 @@ test('Form 1098 transferred mortgage and refinance points modal compute cleanly 
 	// Geometry probe: Form 1098 manual editor (desktop & mobile)
 	await assertZeroUxFlags(page, 'Form 1098 desktop');
 	await page.setViewportSize({ width: 390, height: 844 });
+	await expect(page.locator('.inspector-pane')).toBeHidden();
 	await assertZeroUxFlags(page, 'Form 1098 mobile');
 	await page.setViewportSize({ width: 1480, height: 960 });
 
@@ -127,6 +128,7 @@ test('Form 1098 transferred mortgage and refinance points modal compute cleanly 
 	// Geometry probe: MortgagePointsModal (desktop & mobile)
 	await assertZeroUxFlags(page, 'MortgagePointsModal desktop');
 	await page.setViewportSize({ width: 390, height: 844 });
+	await expect(page.locator('.inspector-pane')).toBeHidden();
 	await assertZeroUxFlags(page, 'MortgagePointsModal mobile');
 	await page.setViewportSize({ width: 1480, height: 960 });
 
@@ -141,6 +143,7 @@ test('Form 1098 transferred mortgage and refinance points modal compute cleanly 
 	// Geometry probe: ScheduleATopic (desktop & mobile)
 	await assertZeroUxFlags(page, 'ScheduleATopic desktop');
 	await page.setViewportSize({ width: 390, height: 844 });
+	await expect(page.locator('.inspector-pane')).toBeHidden();
 	await assertZeroUxFlags(page, 'ScheduleATopic mobile');
 	await page.setViewportSize({ width: 1480, height: 960 });
 

@@ -798,4 +798,10 @@
 		color: var(--text-muted);
 		margin: 0;
 	}
+
+	@media (max-width: 1279px) {
+		.inspector-pane {
+			display: none;
+		}
+	}
 </style>
