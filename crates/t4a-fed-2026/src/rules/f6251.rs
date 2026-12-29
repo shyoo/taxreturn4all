@@ -13,25 +13,36 @@ use super::{bool_node, money, status, unsupported};
 use crate::{Params, Phase3Params, Phase5Params};
 use t4a_graph::{EvalContext, Graph, GraphError};
 use t4a_model::FilingStatus;
-use t4a_money::Money;
+use t4a_money::{ExactRate, Money, Rate};
+use t4a_tax_kernel::credits_retirement::{
+    AmtBracketParams, AmtTmtInput, AmtTmtParams, compute_amt_amti_with_mfs_addback,
+    compute_amt_exemption, compute_amt_final, compute_amt_ordinary_tax,
+    compute_amt_tentative_minimum_tax,
+};
 
-const CITE: &str = "irs.rp-25-32.2025 §§ 4.10-4.11, pp. 16-17; congress.pl119-21.2025 § 70107, pp. 92-93; congress.usc26.2026 §§ 55(d)(2),(4), 56(b)(1)(D); irs.f6251.2025; irs.i6251.2025";
-const CITE_AMT_FTC: &str = "irs.dft.f6251.2026, Line 8; irs.dft.i6251.2026, pp. 10-12; congress.usc26.2026 §§ 59(a)(1)-(3), 904(b)(2)(B)";
+fn exact_rate(r: Rate) -> ExactRate {
+    ExactRate {
+        num: r.numerator(),
+        den: r.denominator(),
+    }
+}
 
-fn amt_ordinary_tax(fs: FilingStatus, amt_taxable_excess: Money) -> Money {
-    let p = Params::load();
-    let x = amt_taxable_excess.non_negative();
+fn amt_bracket_params(p: &Params, fs: FilingStatus) -> AmtBracketParams {
     let (bp, off) = if fs == FilingStatus::Mfs {
         (p.amt.breakpoint_mfs, p.amt.breakpoint_offset_mfs)
     } else {
         (p.amt.breakpoint_other, p.amt.breakpoint_offset_other)
     };
-    if x <= bp {
-        x.mul_rate(p.amt.rate_26).round_dollars()
-    } else {
-        (x.mul_rate(p.amt.rate_28) - off).round_dollars()
+    AmtBracketParams {
+        breakpoint_cents: bp.cents(),
+        breakpoint_offset_cents: off.cents(),
+        rate_26: exact_rate(p.amt.rate_26),
+        rate_28: exact_rate(p.amt.rate_28),
     }
 }
+
+const CITE: &str = "irs.rp-25-32.2025 §§ 4.10-4.11, pp. 16-17; congress.pl119-21.2025 § 70107, pp. 92-93; congress.usc26.2026 §§ 55(d)(2),(4), 56(b)(1)(D); irs.f6251.2025; irs.i6251.2025";
+const CITE_AMT_FTC: &str = "irs.dft.f6251.2026, Line 8; irs.dft.i6251.2026, pp. 10-12; congress.usc26.2026 §§ 59(a)(1)-(3), 904(b)(2)(B)";
 
 fn tentative_minimum_tax_parts(c: &EvalContext) -> (Money, Money, bool) {
     let p = Params::load();
@@ -40,7 +51,7 @@ fn tentative_minimum_tax_parts(c: &EvalContext) -> (Money, Money, bool) {
     if l12.is_zero() {
         return (Money::ZERO, Money::ZERO, false);
     }
-    let ord_tmt = amt_ordinary_tax(fs, l12);
+    let brackets = amt_bracket_params(p, fs);
     let has_pref = c.get_money("us.f1040.l3a") > Money::ZERO
         || if c.get_bool("us.capital.schedule_required") {
             c.get_money("us.schd.l15") > Money::ZERO && c.get_money("us.schd.l16") > Money::ZERO
@@ -48,7 +59,11 @@ fn tentative_minimum_tax_parts(c: &EvalContext) -> (Money, Money, bool) {
             c.get_money("us.f1040.l7a") > Money::ZERO
         };
     if !has_pref {
-        return (ord_tmt, l12, false);
+        return (
+            Money::from_cents(compute_amt_ordinary_tax(l12.cents(), brackets)),
+            l12,
+            false,
+        );
     }
     let needs_schd_ws = c.get_bool("us.tax_calc.needs_schd_ws");
     let (l13, l14, l10_cap, l20_ord, l27_ord) = if needs_schd_ws {
@@ -64,35 +79,30 @@ fn tentative_minimum_tax_parts(c: &EvalContext) -> (Money, Money, bool) {
         let q5 = c.get_money("us.f1040.ws.qdcgt.l5");
         (q4, Money::ZERO, q4, q5, q5)
     };
-    let l15 = (l13 + l14).min(l10_cap);
-    let l16 = l12.min(l15);
-    let l17 = (l12 - l16).non_negative();
-    let l18 = amt_ordinary_tax(fs, l17);
-
-    let zero_ceil = p.capital_gains.zero_ceiling.get(fs);
-    let l21 = (zero_ceil - l20_ord).non_negative();
-    let l22 = l12.min(l13);
-    let l23 = l21.min(l22);
-    let l24 = (l22 - l23).non_negative();
-    let fifteen_ceil = p.capital_gains.fifteen_ceiling.get(fs);
-    let l26 = l12.min(fifteen_ceil);
-    let l29 = l27_ord + l23;
-    let l30 = (l26 - l29).non_negative();
-    let l31 = l24.min(l30);
-    let l32 = l31.mul_rate(p.capital_gains.rates.fifteen).round_dollars();
-    let l33 = l23 + l31;
-    let l34 = (l22 - l33).non_negative();
-    let l35 = l34.mul_rate(p.capital_gains.rates.twenty).round_dollars();
-    let l38 = if l14 > Money::ZERO {
-        let rem_25 = (l12 - l17 - l22).non_negative().min(l14);
-        rem_25
-            .mul_rate(p.capital_gains.rates.unrecaptured_1250_max)
-            .round_dollars()
-    } else {
-        Money::ZERO
-    };
-    let pref_tmt = l18 + l32 + l35 + l38;
-    (pref_tmt.min(ord_tmt), l17, pref_tmt < ord_tmt)
+    let out = compute_amt_tentative_minimum_tax(
+        AmtTmtInput {
+            amt_taxable_excess_cents: l12.cents(),
+            has_preferential_income: true,
+            l13_cents: l13.cents(),
+            l14_cents: l14.cents(),
+            l10_cap_cents: l10_cap.cents(),
+            l20_ord_cents: l20_ord.cents(),
+            l27_ord_cents: l27_ord.cents(),
+        },
+        AmtTmtParams {
+            brackets,
+            zero_ceiling_cents: p.capital_gains.zero_ceiling.get(fs).cents(),
+            fifteen_ceiling_cents: p.capital_gains.fifteen_ceiling.get(fs).cents(),
+            rate_fifteen: exact_rate(p.capital_gains.rates.fifteen),
+            rate_twenty: exact_rate(p.capital_gains.rates.twenty),
+            rate_unrecaptured_1250: exact_rate(p.capital_gains.rates.unrecaptured_1250_max),
+        },
+    );
+    (
+        Money::from_cents(out.tmt_before_ftc_cents),
+        Money::from_cents(out.l17_ordinary_excess_cents),
+        out.part3_reduced,
+    )
 }
 
 /// Registers Form 6251 AMT lines (`l1a`, `l1b`, `l2a..l11`).
@@ -251,16 +261,13 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         &["us.filing_status", "us.f6251.l4_raw"],
         |c| {
             let p = Params::load();
-            let raw = c.get_money("us.f6251.l4_raw");
-            if status(c) == FilingStatus::Mfs && raw > p.amt.mfs_addback_start {
-                let addback = (raw - p.amt.mfs_addback_start)
-                    .mul_rate(p.amt.mfs_addback_rate)
-                    .round_dollars()
-                    .min(p.amt.exemption_mfs);
-                raw + addback
-            } else {
-                raw
-            }
+            Money::from_cents(compute_amt_amti_with_mfs_addback(
+                c.get_money("us.f6251.l4_raw").cents(),
+                status(c) == FilingStatus::Mfs,
+                p.amt.mfs_addback_start.cents(),
+                exact_rate(p.amt.mfs_addback_rate),
+                p.amt.exemption_mfs.cents(),
+            ))
         },
     )?;
 
@@ -274,11 +281,12 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         |c| {
             let p = Params::load();
             let fs = status(c);
-            let ex = p.amt.exemption(fs);
-            let start = p.amt.phaseout_start(fs);
-            let excess = (c.get_money("us.f6251.l4_raw") - start).non_negative();
-            let red = excess.mul_rate(p.amt.phaseout_rate).round_dollars();
-            (ex - red).non_negative()
+            Money::from_cents(compute_amt_exemption(
+                c.get_money("us.f6251.l4_raw").cents(),
+                p.amt.exemption(fs).cents(),
+                p.amt.phaseout_start(fs).cents(),
+                exact_rate(p.amt.phaseout_rate),
+            ))
         },
     )?;
 
@@ -591,7 +599,14 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         "max(0, line 7 - line 8 AMT foreign tax credit)",
         CITE,
         &["us.f6251.l7", "us.f6251.l8"],
-        |c| (c.get_money("us.f6251.l7") - c.get_money("us.f6251.l8")).non_negative(),
+        |c| {
+            let (l9, _) = compute_amt_final(
+                c.get_money("us.f6251.l7").cents(),
+                c.get_money("us.f6251.l8").cents(),
+                0,
+            );
+            Money::from_cents(l9)
+        },
     )?;
 
     money(
@@ -611,7 +626,14 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         "max(0, tentative minimum tax - regular tax) (-> Schedule 2 line 2)",
         CITE,
         &["us.f6251.l9", "us.f6251.l10"],
-        |c| (c.get_money("us.f6251.l9") - c.get_money("us.f6251.l10")).non_negative(),
+        |c| {
+            let (_, l11) = compute_amt_final(
+                c.get_money("us.f6251.l9").cents(),
+                0,
+                c.get_money("us.f6251.l10").cents(),
+            );
+            Money::from_cents(l11)
+        },
     )?;
 
     Ok(())

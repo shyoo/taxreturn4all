@@ -7,12 +7,40 @@
 //! allocation, Part V marriage alternative calculation, SEHI circular calculation, QSEHRA
 //! (`W-2 box 12 code FF`), mixed-status enrollees, and unaffordable employer MEC exceptions.
 
+use std::sync::OnceLock;
+
 use super::document_fields::iter_w2_box12_slots;
 use super::{bool_node, int_node, money, node, status};
 use crate::F8962Params;
 use t4a_graph::{EvalContext, Graph, GraphError, Value};
 use t4a_model::FilingStatus;
-use t4a_money::{Money, Rate};
+use t4a_money::{ExactRate, Money, Rate};
+use t4a_tax_kernel::credits_retirement::{
+    compute_f8962_fpl, compute_f8962_fpl_pct, compute_f8962_household_income,
+    compute_f8962_reconciliation, lookup_f8962_applicable_figure,
+};
+
+static TABLE2_EXACT: OnceLock<Vec<ExactRate>> = OnceLock::new();
+
+fn table2_exact(p: &F8962Params) -> &'static [ExactRate] {
+    TABLE2_EXACT.get_or_init(|| {
+        p.table2
+            .figures
+            .iter()
+            .map(|r| ExactRate {
+                num: r.numerator(),
+                den: r.denominator(),
+            })
+            .collect()
+    })
+}
+
+fn exact_rate(r: Rate) -> ExactRate {
+    ExactRate {
+        num: r.numerator(),
+        den: r.denominator(),
+    }
+}
 
 const CITE: &str = "irs.rp-25-25.2025 § 3.01, p. 3; irs.dft.f8962.2026, pp. 1-2; irs.dft.i8962.2026, pp. 2, 9-19; irs.f1095a.2025, p. 1";
 
@@ -240,20 +268,30 @@ fn eval_f8962(c: &EvalContext, emit_diags: bool) -> F8962Eval {
         base_tp + base_sp + c.get_integer("us.dependents.total").max(0)
     };
 
-    let l2a = (c.get_money("us.f1040.l11a")
-        + c.get_money("us.f1040.l2a")
-        + c.get_money("us.f2555.excluded_income")
-        + (c.get_money("us.f1040.l6a") - c.get_money("us.f1040.l6b")).non_negative())
-    .round_dollars();
-    let l3 = (l2a + l2b).non_negative().round_dollars();
+    let (l2a_cents, l3_cents) = compute_f8962_household_income(
+        c.get_money("us.f1040.l11a").cents(),
+        c.get_money("us.f1040.l2a").cents(),
+        c.get_money("us.f2555.excluded_income").cents(),
+        c.get_money("us.f1040.l6a").cents(),
+        c.get_money("us.f1040.l6b").cents(),
+        l2b.cents(),
+    );
+    let l2a = Money::from_cents(l2a_cents);
+    let l3 = Money::from_cents(l3_cents);
 
     let state = resolve_state(c);
-    let l4 = p.fpl_for(&state, l1);
-    let l5 = if l4 <= Money::ZERO || l3 > Money::from_cents(l4.cents() * 4) {
-        p.ineligible_cliff_pct
-    } else {
-        (l3.cents() * 100) / l4.cents()
+    let fpl_table = match state.trim().to_ascii_uppercase().as_str() {
+        "AK" | "ALASKA" => &p.fpl_alaska,
+        "HI" | "HAWAII" => &p.fpl_hawaii,
+        _ => &p.fpl_contiguous,
     };
+    let fpl_base = fpl_table.base.map(Money::cents);
+    let l4 = Money::from_cents(compute_f8962_fpl(
+        &fpl_base,
+        fpl_table.additional_per_person.cents(),
+        l1,
+    ));
+    let l5 = compute_f8962_fpl_pct(l3.cents(), l4.cents(), p.ineligible_cliff_pct);
     let l6 = l5 > p.max_fpl_pct;
 
     // Total APTC (Line 25) is needed before testing the < 100% FPL estimated-income exception
@@ -271,93 +309,61 @@ fn eval_f8962(c: &EvalContext, emit_diags: bool) -> F8962Eval {
 
     let eligible = !claimed_as_dep && !mfs_disallowed && !l6 && !below_100_disallowed;
 
-    let l7 = if eligible {
-        p.applicable_figure(l5)
+    let l7_exact = if eligible {
+        lookup_f8962_applicable_figure(
+            l5,
+            p.table2_start_pct,
+            p.max_fpl_pct,
+            exact_rate(p.below_133_figure),
+            exact_rate(p.ceiling_300_to_400_figure),
+            table2_exact(p),
+        )
     } else {
-        Rate::ZERO
+        ExactRate::ZERO
     };
-    let l8a = if eligible {
-        l3.mul_rate_dollars(l7)
-    } else {
-        Money::ZERO
-    };
-    let l8b = if eligible {
-        l8a.mul_rate_dollars(Rate::new(1, 12))
-    } else {
-        Money::ZERO
-    };
+    let l7 = Rate::new(l7_exact.num, l7_exact.den);
 
-    let mut l11 = Row::default();
+    let mon_a_cents = mon_a.map(Money::cents);
+    let mon_b_cents = mon_b.map(Money::cents);
+    let mon_c_cents = mon_c.map(Money::cents);
+    let rec = compute_f8962_reconciliation(
+        l3.cents(),
+        l7_exact,
+        eligible,
+        has_monthly,
+        ann_a.cents(),
+        ann_b.cents(),
+        ann_c.cents(),
+        &mon_a_cents,
+        &mon_b_cents,
+        &mon_c_cents,
+    );
+
+    let l8a = Money::from_cents(rec.l8a_cents);
+    let l8b = Money::from_cents(rec.l8b_cents);
+    let l11 = Row {
+        a: Money::from_cents(rec.l11.a_cents),
+        b: Money::from_cents(rec.l11.b_cents),
+        c: Money::from_cents(rec.l11.c_cents),
+        d: Money::from_cents(rec.l11.d_cents),
+        e: Money::from_cents(rec.l11.e_cents),
+        f: Money::from_cents(rec.l11.f_cents),
+    };
     let mut months = [Row::default(); 12];
-    let mut l24 = Money::ZERO;
-    let l25;
-
-    if has_monthly {
-        let mut aptc_sum = Money::ZERO;
-        for m in 0..12 {
-            let a = mon_a[m].round_dollars();
-            let b = mon_b[m].round_dollars();
-            let f = mon_c[m].round_dollars();
-            let active_month = a > Money::ZERO || b > Money::ZERO || f > Money::ZERO;
-            let (col_c, col_d, col_e) = if active_month && eligible {
-                let contrib = if a == Money::ZERO && b == Money::ZERO {
-                    Money::ZERO
-                } else {
-                    l8b
-                };
-                let max_ptc = (b - contrib).non_negative();
-                let allowed = a.min(max_ptc);
-                (contrib, max_ptc, allowed)
-            } else {
-                (Money::ZERO, Money::ZERO, Money::ZERO)
-            };
-            months[m] = Row {
-                a,
-                b,
-                c: col_c,
-                d: col_d,
-                e: col_e,
-                f,
-            };
-            l24 += col_e;
-            aptc_sum += f;
-        }
-        l25 = aptc_sum;
-    } else {
-        let a = ann_a.round_dollars();
-        let b = ann_b.round_dollars();
-        let f = ann_c.round_dollars();
-        let active_ann = a > Money::ZERO || b > Money::ZERO || f > Money::ZERO;
-        let (col_c, col_d, col_e) = if active_ann && eligible {
-            let contrib = if a == Money::ZERO && b == Money::ZERO {
-                Money::ZERO
-            } else {
-                l8a
-            };
-            let max_ptc = (b - contrib).non_negative();
-            let allowed = a.min(max_ptc);
-            (contrib, max_ptc, allowed)
-        } else {
-            (Money::ZERO, Money::ZERO, Money::ZERO)
+    for (dst, mr) in months.iter_mut().zip(rec.months.iter()) {
+        *dst = Row {
+            a: Money::from_cents(mr.a_cents),
+            b: Money::from_cents(mr.b_cents),
+            c: Money::from_cents(mr.c_cents),
+            d: Money::from_cents(mr.d_cents),
+            e: Money::from_cents(mr.e_cents),
+            f: Money::from_cents(mr.f_cents),
         };
-        l11 = Row {
-            a,
-            b,
-            c: col_c,
-            d: col_d,
-            e: col_e,
-            f,
-        };
-        l24 = col_e;
-        l25 = f;
     }
-
-    if !eligible {
-        l24 = Money::ZERO;
-    }
-
-    let l26 = (l24 - l25).non_negative();
-    let l27 = (l25 - l24).non_negative();
+    let l24 = Money::from_cents(rec.l24_cents);
+    let l25 = Money::from_cents(rec.l25_cents);
+    let l26 = Money::from_cents(rec.l26_cents);
+    let l27 = Money::from_cents(rec.l27_cents);
 
     F8962Eval {
         active,

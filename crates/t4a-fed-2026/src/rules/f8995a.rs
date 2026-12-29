@@ -10,7 +10,17 @@
 use super::{bool_node, money, status};
 use crate::Phase7Params;
 use t4a_graph::{EvalContext, Graph, GraphError};
-use t4a_money::{Money, Rate};
+use t4a_money::{ExactRate, Money, Rate};
+use t4a_tax_kernel::credits_retirement::{
+    F8995ABizInput, F8995ABizOutput, F8995AParamsKernel, compute_f8995a,
+};
+
+fn exact_rate(r: Rate) -> ExactRate {
+    ExactRate {
+        num: r.numerator(),
+        den: r.denominator(),
+    }
+}
 
 const MAX_BIZ: usize = 5;
 const TOTAL_BIZ: usize = MAX_BIZ + super::k1::MAX_K1_FORMS;
@@ -53,18 +63,6 @@ struct F8995AEval {
     l42: Money,
 }
 
-fn scale_signed(amount: Money, rate: Rate) -> Money {
-    if rate == Rate::ONE {
-        amount
-    } else if rate == Rate::ZERO {
-        Money::ZERO
-    } else if amount < Money::ZERO {
-        -((-amount).mul_rate_dollars(rate))
-    } else {
-        amount.mul_rate_dollars(rate)
-    }
-}
-
 fn any_explicit_f8995a_inputs(c: &EvalContext) -> bool {
     if c.get_bool("us.f8995a.uses_aggregation")
         || c.get_money("us.f8995a.coop_reduction") > Money::ZERO
@@ -92,8 +90,6 @@ fn eval_f8995a(c: &EvalContext, emit_diags: bool) -> F8995AEval {
     let thresh = p7.threshold(fs);
     let span = p7.phasein_range(fs);
     let above_thresh = ti > thresh;
-    let above_ceiling = ti >= thresh + span;
-    let in_phasein = above_thresh && !above_ceiling;
 
     let active = above_thresh || any_explicit_f8995a_inputs(c);
     if !active {
@@ -120,210 +116,113 @@ fn eval_f8995a(c: &EvalContext, emit_diags: bool) -> F8995AEval {
         }
     }
 
-    let phasein_pct = if in_phasein {
-        (ti - thresh)
-            .ratio(span)
-            .unwrap_or(Rate::ZERO)
-            .round_places(4)
-            .clamp_unit()
-    } else if above_ceiling {
-        Rate::ONE
-    } else {
-        Rate::ZERO
-    };
+    let mut biz_in = [F8995ABizInput {
+        raw_qbi_cents: 0,
+        raw_w2_wages_cents: 0,
+        raw_ubia_cents: 0,
+        is_sstb: false,
+        is_active: false,
+    }; TOTAL_BIZ];
 
-    // Step 1: Schedule A (SSTB applicable percentage scaling across Schedule C + Schedule K-1)
-    let mut eff_qbi = [Money::ZERO; TOTAL_BIZ];
-    let mut eff_w2 = [Money::ZERO; TOTAL_BIZ];
-    let mut eff_ubia = [Money::ZERO; TOTAL_BIZ];
-    let mut is_active = [false; TOTAL_BIZ];
-
-    let sst_pct = if !above_thresh {
-        Rate::ONE
-    } else if above_ceiling {
-        Rate::ZERO
-    } else {
-        Rate::new(
-            phasein_pct.denominator() - phasein_pct.numerator(),
-            phasein_pct.denominator(),
-        )
-        .clamp_unit()
-    };
-
-    for i in 0..MAX_BIZ {
+    for (i, slot) in biz_in.iter_mut().enumerate().take(MAX_BIZ) {
         let p = format!("us.f8995a.biz.{i}");
         let raw_qbi = c
             .get(&format!("{p}.qbi_input"))
             .as_money()
             .unwrap_or_else(|| c.get_money(&format!("us.f8995.l1.{i}.c")));
-        let is_sstb = c.get_bool(&format!("{p}.is_sstb"));
-        let raw_w2 = c.get_money(&format!("{p}.w2_wages")).non_negative();
-        let raw_ubia = c.get_money(&format!("{p}.ubia")).non_negative();
-        is_active[i] = c.get_bool(&format!("{p}.is_active"))
-            || c.get_bool(&format!("us.schc.{i}.materially_participated"))
-            || c.get_bool(&format!("us.schc.{i}.active"))
-            || c.get_bool(&format!("us.f8995.l1.{i}.is_active"));
-
-        let app_pct = if !is_sstb { Rate::ONE } else { sst_pct };
-        eff_qbi[i] = scale_signed(raw_qbi, app_pct);
-        eff_w2[i] = raw_w2.mul_rate_dollars(app_pct);
-        eff_ubia[i] = raw_ubia.mul_rate_dollars(app_pct);
+        *slot = F8995ABizInput {
+            raw_qbi_cents: raw_qbi.cents(),
+            raw_w2_wages_cents: c.get_money(&format!("{p}.w2_wages")).non_negative().cents(),
+            raw_ubia_cents: c.get_money(&format!("{p}.ubia")).non_negative().cents(),
+            is_sstb: c.get_bool(&format!("{p}.is_sstb")),
+            is_active: c.get_bool(&format!("{p}.is_active"))
+                || c.get_bool(&format!("us.schc.{i}.materially_participated"))
+                || c.get_bool(&format!("us.schc.{i}.active"))
+                || c.get_bool(&format!("us.f8995.l1.{i}.is_active")),
+        };
     }
     for k in 0..super::k1::MAX_K1_FORMS {
-        let idx = MAX_BIZ + k;
         let p = format!("us.k1.qbi.{k}");
-        let raw_qbi = c.get_money(&format!("{p}.income"));
-        let is_sstb = c.get_bool(&format!("{p}.is_sstb"));
-        let raw_w2 = c.get_money(&format!("{p}.w2_wages")).non_negative();
-        let raw_ubia = c.get_money(&format!("{p}.ubia")).non_negative();
-        is_active[idx] = c.get_bool(&format!("{p}.is_active"));
-
-        let app_pct = if !is_sstb { Rate::ONE } else { sst_pct };
-        eff_qbi[idx] = scale_signed(raw_qbi, app_pct);
-        eff_w2[idx] = raw_w2.mul_rate_dollars(app_pct);
-        eff_ubia[idx] = raw_ubia.mul_rate_dollars(app_pct);
+        biz_in[MAX_BIZ + k] = F8995ABizInput {
+            raw_qbi_cents: c.get_money(&format!("{p}.income")).cents(),
+            raw_w2_wages_cents: c.get_money(&format!("{p}.w2_wages")).non_negative().cents(),
+            raw_ubia_cents: c.get_money(&format!("{p}.ubia")).non_negative().cents(),
+            is_sstb: c.get_bool(&format!("{p}.is_sstb")),
+            is_active: c.get_bool(&format!("{p}.is_active")),
+        };
     }
 
-    // Step 2: Schedule C (Loss Netting and Carryforward)
     let prior_loss = c
         .get("us.f8995a.prior_loss")
         .as_money()
-        .unwrap_or_else(|| c.get_money("us.f8995.l3"))
-        .abs();
-    let curr_losses: Money = eff_qbi
-        .iter()
-        .copied()
-        .filter(|&q| q < Money::ZERO)
-        .map(|q| -q)
-        .sum();
-    let loss_pool = prior_loss + curr_losses;
-    let total_pos: Money = eff_qbi.iter().copied().filter(|&q| q > Money::ZERO).sum();
-
-    let mut adj_qbi = [Money::ZERO; TOTAL_BIZ];
-    let schc_l6 = if loss_pool >= total_pos {
-        loss_pool - total_pos
-    } else {
-        for i in 0..TOTAL_BIZ {
-            if eff_qbi[i] > Money::ZERO {
-                if loss_pool > Money::ZERO {
-                    let share = eff_qbi[i].ratio(total_pos).unwrap_or(Rate::ZERO);
-                    let reduction = loss_pool.mul_rate_dollars(share);
-                    adj_qbi[i] = (eff_qbi[i] - reduction).non_negative();
-                } else {
-                    adj_qbi[i] = eff_qbi[i];
-                }
-            }
-        }
-        Money::ZERO
-    };
-
-    // Step 3: Parts II & III per business
-    let mut biz = [BizEval::default(); MAX_BIZ];
-    let mut l16 = Money::ZERO;
-    for i in 0..TOTAL_BIZ {
-        let q = adj_qbi[i];
-        if q <= Money::ZERO {
-            continue;
-        }
-        let l3 = q.mul_rate_dollars(p7.qbi_rate);
-        let entry = if !above_thresh {
-            BizEval {
-                l2: q,
-                l3,
-                l4: eff_w2[i],
-                l7: eff_ubia[i],
-                l13: l3,
-                l15: l3,
-                ..BizEval::default()
-            }
-        } else {
-            let l4 = eff_w2[i];
-            let l5 = l4.mul_rate_dollars(p7.w2_only_rate);
-            let l6 = l4.mul_rate_dollars(p7.w2_mixed_rate);
-            let l7 = eff_ubia[i];
-            let l8 = l7.mul_rate_dollars(p7.ubia_rate);
-            let l9 = l6 + l8;
-            let l10 = l5.max(l9);
-            let l11 = l3.min(l10);
-            let l12 = if in_phasein && l10 < l3 {
-                let l19 = l3 - l10;
-                let l25 = l19.mul_rate_dollars(phasein_pct);
-                (l3 - l25).non_negative()
-            } else {
-                Money::ZERO
-            };
-            let l13 = l11.max(l12);
-            let l15 = l13;
-            BizEval {
-                l2: q,
-                l3,
-                l4,
-                l5,
-                l6,
-                l7,
-                l8,
-                l9,
-                l10,
-                l11,
-                l12,
-                l13,
-                l15,
-            }
-        };
-        l16 += entry.l15;
-        if i < MAX_BIZ {
-            biz[i] = entry;
-        }
-    }
-
-    // Step 4: Part IV (lines 27..42)
-    let l28 = c.get("us.f8995a.reit_ptp").as_money().unwrap_or_else(|| {
+        .unwrap_or_else(|| c.get_money("us.f8995.l3"));
+    let reit_ptp = c.get("us.f8995a.reit_ptp").as_money().unwrap_or_else(|| {
         c.get_money("us.qbi.reit_ptp") + c.get_money("us.k1.total_reit_dividends")
     });
     let reit_prior = c
         .get("us.f8995a.reit_prior_loss")
         .as_money()
-        .unwrap_or_else(|| c.get_money("us.f8995.l8"))
-        .abs();
-    let l29 = -reit_prior;
-    let net_reit = l28 + l29;
-    let l30 = net_reit.non_negative();
-    let l31 = l30.mul_rate_dollars(p7.qbi_rate);
-    let l32 = l16 + l31;
-    let l33 = ti;
-    let l36 = c.get_money("us.f8995.l14");
-    let l37 = l32.min(l36);
-    let l39 = l37;
+        .unwrap_or_else(|| c.get_money("us.f8995.l8"));
 
-    let active_qbi_sum: Money = (0..TOTAL_BIZ)
-        .filter(|&i| is_active[i])
-        .map(|i| adj_qbi[i])
-        .sum();
-    let l40 = if active_qbi_sum >= p7.active_qbi_min_threshold {
-        p7.active_qbi_min_deduction
-    } else {
-        Money::ZERO
+    let kp = F8995AParamsKernel {
+        threshold_cents: thresh.cents(),
+        phasein_range_cents: span.cents(),
+        qbi_rate: exact_rate(p7.qbi_rate),
+        w2_only_rate: exact_rate(p7.w2_only_rate),
+        w2_mixed_rate: exact_rate(p7.w2_mixed_rate),
+        ubia_rate: exact_rate(p7.ubia_rate),
+        active_qbi_min_threshold_cents: p7.active_qbi_min_threshold.cents(),
+        active_qbi_min_deduction_cents: p7.active_qbi_min_deduction.cents(),
     };
-    let l41 = l39.max(l40);
-    let l42 = (-net_reit).non_negative();
+    let mut biz_out = [F8995ABizOutput::ZERO; MAX_BIZ];
+    let summary = compute_f8995a(
+        ti.cents(),
+        c.get_money("us.f8995.l14").cents(),
+        prior_loss.cents(),
+        reit_ptp.cents(),
+        reit_prior.cents(),
+        &biz_in,
+        &mut biz_out,
+        kp,
+    );
+
+    let mut biz = [BizEval::default(); MAX_BIZ];
+    for i in 0..MAX_BIZ {
+        let bo = biz_out[i];
+        biz[i] = BizEval {
+            l2: Money::from_cents(bo.l2_cents),
+            l3: Money::from_cents(bo.l3_cents),
+            l4: Money::from_cents(bo.l4_cents),
+            l5: Money::from_cents(bo.l5_cents),
+            l6: Money::from_cents(bo.l6_cents),
+            l7: Money::from_cents(bo.l7_cents),
+            l8: Money::from_cents(bo.l8_cents),
+            l9: Money::from_cents(bo.l9_cents),
+            l10: Money::from_cents(bo.l10_cents),
+            l11: Money::from_cents(bo.l11_cents),
+            l12: Money::from_cents(bo.l12_cents),
+            l13: Money::from_cents(bo.l13_cents),
+            l15: Money::from_cents(bo.l15_cents),
+        };
+    }
 
     F8995AEval {
         active: true,
         biz,
-        schc_l6,
-        l16,
-        l28,
-        l29,
-        l30,
-        l31,
-        l32,
-        l33,
-        l36,
-        l37,
-        l39,
-        l40,
-        l41,
-        l42,
+        schc_l6: Money::from_cents(summary.schc_l6_carryforward_cents),
+        l16: Money::from_cents(summary.l16_cents),
+        l28: Money::from_cents(summary.l28_cents),
+        l29: Money::from_cents(summary.l29_cents),
+        l30: Money::from_cents(summary.l30_cents),
+        l31: Money::from_cents(summary.l31_cents),
+        l32: Money::from_cents(summary.l32_cents),
+        l33: Money::from_cents(summary.l33_cents),
+        l36: Money::from_cents(summary.l36_cents),
+        l37: Money::from_cents(summary.l37_cents),
+        l39: Money::from_cents(summary.l39_cents),
+        l40: Money::from_cents(summary.l40_cents),
+        l41: Money::from_cents(summary.l41_cents),
+        l42: Money::from_cents(summary.l42_cents),
     }
 }
 

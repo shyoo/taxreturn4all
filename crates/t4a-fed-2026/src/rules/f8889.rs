@@ -6,7 +6,32 @@ use super::{
 };
 use crate::Params;
 use t4a_graph::{EvalContext, Graph, GraphError, Value};
-use t4a_money::{Money, Rate};
+use t4a_money::{ExactRate, Money, Rate};
+use t4a_tax_kernel::credits_retirement::{
+    HsaCoverageKind, HsaLimitParams, compute_hsa_contribution_summary,
+    compute_hsa_effective_months, compute_hsa_line3_limit, compute_hsa_line6_allocated_limit,
+    compute_hsa_line7_catchup, compute_hsa_nonqualified_distribution_tax,
+    compute_hsa_shared_family_months, compute_hsa_shared_family_pool,
+};
+
+fn exact_rate(r: Rate) -> ExactRate {
+    ExactRate {
+        num: r.numerator(),
+        den: r.denominator(),
+    }
+}
+
+fn to_cov_array(covs: &[Option<&'static str>; 12]) -> [HsaCoverageKind; 12] {
+    let mut out = [HsaCoverageKind::None; 12];
+    for (dst, src) in out.iter_mut().zip(covs.iter()) {
+        *dst = match src {
+            Some("self_only") => HsaCoverageKind::SelfOnly,
+            Some("family") => HsaCoverageKind::Family,
+            _ => HsaCoverageKind::None,
+        };
+    }
+    out
+}
 
 const CITE: &str = "irs.rp-25-19.2025 §§ 2.01-2.02, pp. 1-2; congress.usc26.2026 § 223(b)(3), (b)(5); irs.i8889.2025 pp. 4-7";
 
@@ -100,47 +125,27 @@ fn effective_month_counts(c: &EvalContext, person: &str) -> (i64, i64, bool) {
     } else {
         [None; 12]
     };
-    let mut self_only = 0_i64;
-    let mut family = 0_i64;
-    for idx in 0..12 {
-        let Some(cov) = own[idx] else {
-            continue;
-        };
-        if cov == "none" {
-            continue;
-        }
-        if cov == "family" || (is_married && other[idx] == Some("family")) {
-            family += 1;
-        } else {
-            self_only += 1;
-        }
-    }
-    (self_only, family, any_months)
+    let counts =
+        compute_hsa_effective_months(&to_cov_array(&own), &to_cov_array(&other), is_married);
+    (counts.self_only_months, counts.family_months, any_months)
 }
 
 fn shared_family_months(c: &EvalContext) -> i64 {
-    if !married(c) {
+    let is_married = married(c);
+    if !is_married {
         return 0;
     }
     let tp = raw_monthly_coverage(c, "taxpayer").0;
     let sp = raw_monthly_coverage(c, "spouse").0;
-    let mut count = 0_i64;
-    for idx in 0..12 {
-        let tp_elig = matches!(tp[idx], Some("self_only" | "family"));
-        let sp_elig = matches!(sp[idx], Some("self_only" | "family"));
-        if tp_elig && sp_elig && (tp[idx] == Some("family") || sp[idx] == Some("family")) {
-            count += 1;
-        }
-    }
-    count
+    compute_hsa_shared_family_months(&to_cov_array(&tp), &to_cov_array(&sp), is_married)
 }
 
 fn shared_family_pool(c: &EvalContext) -> Money {
     let months = shared_family_months(c);
-    if months == 0 {
-        return Money::ZERO;
-    }
-    Money::from_cents((Params::load().hsa.family.cents() * months) / 12).round_dollars()
+    Money::from_cents(compute_hsa_shared_family_pool(
+        months,
+        Params::load().hsa.family.cents(),
+    ))
 }
 
 fn person_has_hsa_activity(c: &EvalContext, person: &str) -> bool {
@@ -313,8 +318,6 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
                 if total_months == 0 {
                     return Money::ZERO;
                 }
-                let base_cents =
-                    (params.hsa.self_only.cents() * so + params.hsa.family.cents() * fam) / 12;
                 let age_55_plus = c.get_date(&format!("us.{p_c}.dob")).is_some_and(|dob| {
                     attained_age_by_year_end(
                         dob,
@@ -323,13 +326,17 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
                     )
                 });
                 // Per Form 8889 instructions pp. 4-7, married family-month catch-up belongs on line 7.
-                let catch_up_months = if married(c) { so } else { total_months };
-                let catch_up_cents = if age_55_plus {
-                    (params.hsa.catch_up_55_plus.cents() * catch_up_months) / 12
-                } else {
-                    0
-                };
-                Money::from_cents(base_cents + catch_up_cents).round_dollars()
+                Money::from_cents(compute_hsa_line3_limit(
+                    so,
+                    fam,
+                    married(c),
+                    age_55_plus,
+                    HsaLimitParams {
+                        self_only_cents: params.hsa.self_only.cents(),
+                        family_cents: params.hsa.family.cents(),
+                        catch_up_55_plus_cents: params.hsa.catch_up_55_plus.cents(),
+                    },
+                ))
             },
         )?;
 
@@ -386,7 +393,12 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
                     return Money::ZERO;
                 }
                 let (_, fam, _) = effective_month_counts(c, &p_c);
-                Money::from_cents((params.hsa.catch_up_55_plus.cents() * fam) / 12).round_dollars()
+                Money::from_cents(compute_hsa_line7_catchup(
+                    fam,
+                    married(c),
+                    age_55_plus,
+                    params.hsa.catch_up_55_plus.cents(),
+                ))
             },
         )?;
     }
@@ -441,7 +453,7 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
                 let own_set = !c.get(&alloc_id).is_absent();
                 let other_set = !c.get(&other_alloc_id).is_absent();
 
-                let allocation = if own_set {
+                let own_override = if own_set {
                     if !c.get_bool(&format!("us.hsa.{p_c}.is_family_allocation_confirmed")) {
                         unsupported(
                             c,
@@ -458,20 +470,27 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
                         );
                     }
                     val
-                } else if !other_set {
-                    let own_active = person_has_hsa_activity(c, &p_c);
-                    let other_active = person_has_hsa_activity(c, other);
-                    if own_active && !other_active {
-                        pool
-                    } else if !own_active && other_active {
-                        Money::ZERO
-                    } else {
-                        pool.mul_rate(Rate::new(1, 2))
-                    }
                 } else {
-                    pool.mul_rate(Rate::new(1, 2))
+                    Money::ZERO
                 };
-                (own_l3 - pool).non_negative() + allocation
+                let (own_active, other_active) = if !own_set && !other_set {
+                    (
+                        person_has_hsa_activity(c, &p_c),
+                        person_has_hsa_activity(c, other),
+                    )
+                } else {
+                    (false, false)
+                };
+                Money::from_cents(compute_hsa_line6_allocated_limit(
+                    own_l3.cents(),
+                    pool.cents(),
+                    married(c),
+                    own_set,
+                    own_override.cents(),
+                    other_set,
+                    own_active,
+                    other_active,
+                ))
             },
         )?;
 
@@ -493,7 +512,15 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
             "max(0, line 8 - line 9)",
             CITE,
             &[l8_id.as_str(), l9_id.as_str()],
-            move |c| (c.get_money(&l8_c2) - c.get_money(&l9_c2)).non_negative(),
+            move |c| {
+                let sum = compute_hsa_contribution_summary(
+                    c.get_money(&l8_c2).cents(),
+                    0,
+                    c.get_money(&l9_c2).cents(),
+                    0,
+                );
+                Money::from_cents(sum.l12_remaining_limit_cents)
+            },
         )?;
 
         money(
@@ -509,11 +536,13 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
                 &format!("us.hsa.{person}.year_end_value"),
             ],
             move |c| {
-                let direct = c.get_money(&contrib_c).non_negative();
-                let emp = c.get_money(&l9_c);
-                let limit = c.get_money(&l8_c);
-                let room = (limit - emp).non_negative();
-                direct.min(room)
+                let sum = compute_hsa_contribution_summary(
+                    c.get_money(&l8_c).cents(),
+                    c.get_money(&contrib_c).cents(),
+                    c.get_money(&l9_c).cents(),
+                    0,
+                );
+                Money::from_cents(sum.l13_deduction_cents)
             },
         )?;
 
@@ -536,11 +565,13 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
                 timely_id.as_str(),
             ],
             move |c| {
-                let direct = c.get_money(&contrib_c3).non_negative();
-                let emp = c.get_money(&l9_c3).non_negative();
-                let limit = c.get_money(&l8_c3).non_negative();
-                let timely = c.get_money(&timely_c3).non_negative();
-                (direct + emp - limit - timely).non_negative()
+                let sum = compute_hsa_contribution_summary(
+                    c.get_money(&l8_c3).cents(),
+                    c.get_money(&contrib_c3).cents(),
+                    c.get_money(&l9_c3).cents(),
+                    c.get_money(&timely_c3).cents(),
+                );
+                Money::from_cents(sum.excess_contributions_cents)
             },
         )?;
 
@@ -563,7 +594,12 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
             &dist_refs,
             move |c| {
                 let (gross, qual) = sum_sa_distributions(c, &p_c);
-                (gross - qual).non_negative()
+                let (l16, _) = compute_hsa_nonqualified_distribution_tax(
+                    gross.cents(),
+                    qual.cents(),
+                    exact_rate(Params::load().hsa.nonqualified_penalty_rate),
+                );
+                Money::from_cents(l16)
             },
         )?;
         let l16_c = l16_id.clone();
@@ -575,9 +611,12 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
             CITE,
             &[l16_id.as_str()],
             move |c| {
-                c.get_money(&l16_c)
-                    .mul_rate(Params::load().hsa.nonqualified_penalty_rate)
-                    .round_dollars()
+                let (_, l17b) = compute_hsa_nonqualified_distribution_tax(
+                    c.get_money(&l16_c).cents(),
+                    0,
+                    exact_rate(Params::load().hsa.nonqualified_penalty_rate),
+                );
+                Money::from_cents(l17b)
             },
         )?;
     }
