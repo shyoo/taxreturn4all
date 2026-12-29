@@ -5,6 +5,49 @@
 use super::sche::MAX_RENTAL_PROPERTIES;
 use super::*;
 use crate::Phase2Params;
+use t4a_money::ExactRate;
+use t4a_tax_kernel::business_assets::{
+    F8582AllowanceParamsKernel, compute_f8582_base_limit, compute_f8582_max_allowance,
+    compute_f8582_part1, compute_f8582_phased_allowance, compute_f8582_property_allowed_loss,
+    compute_f8582_property_unallowed_loss, compute_f8582_special_allowance,
+};
+
+fn to_exact(r: Rate) -> ExactRate {
+    ExactRate {
+        num: r.numerator(),
+        den: r.denominator(),
+    }
+}
+
+fn allowance_params() -> F8582AllowanceParamsKernel {
+    let p = &Phase2Params::load().rental_passive_loss;
+    F8582AllowanceParamsKernel {
+        phaseout_ceiling_cents: p.phaseout_ceiling.cents(),
+        phaseout_ceiling_mfs_apart_cents: p.phaseout_ceiling_mfs_apart.cents(),
+        special_allowance_max_cents: p.special_allowance_max.cents(),
+        special_allowance_mfs_apart_cents: p.special_allowance_mfs_apart.cents(),
+        special_allowance_mfs_together_cents: p.special_allowance_mfs_together.cents(),
+        phaseout_rate: to_exact(p.phaseout_rate),
+    }
+}
+
+fn property_nets(c: &EvalContext) -> [i64; MAX_RENTAL_PROPERTIES] {
+    let mut nets = [0i64; MAX_RENTAL_PROPERTIES];
+    for (p, slot) in nets.iter_mut().enumerate() {
+        *slot = c.get_money(&format!("us.rental.property.{p}.l21")).cents();
+    }
+    nets
+}
+
+fn property_priors(c: &EvalContext) -> [i64; MAX_RENTAL_PROPERTIES] {
+    let mut priors = [0i64; MAX_RENTAL_PROPERTIES];
+    for (p, slot) in priors.iter_mut().enumerate() {
+        *slot = c
+            .get_money(&format!("us.rental.property.{p}.prior_unallowed_loss"))
+            .cents();
+    }
+    priors
+}
 
 const C_F8582: &str = "congress.usc26.2026 § 469(i); irs.dft.f8582.2026; irs.p925.2025";
 
@@ -43,12 +86,8 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
             "us.rental.property.2.l21",
         ],
         |c| {
-            (0..MAX_RENTAL_PROPERTIES)
-                .map(|p| {
-                    c.get_money(&format!("us.rental.property.{p}.l21"))
-                        .non_negative()
-                })
-                .sum()
+            let nets = property_nets(c);
+            Money::from_cents(compute_f8582_part1(&nets, &[], 0).l1a_rental_income_cents)
         },
     )?;
 
@@ -64,9 +103,8 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
             "us.rental.property.2.l21",
         ],
         |c| {
-            (0..MAX_RENTAL_PROPERTIES)
-                .map(|p| (-c.get_money(&format!("us.rental.property.{p}.l21"))).non_negative())
-                .sum()
+            let nets = property_nets(c);
+            Money::from_cents(compute_f8582_part1(&nets, &[], 0).l1b_rental_loss_cents)
         },
     )?;
 
@@ -140,8 +178,8 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         C_F8582,
         &["us.f8582.l1d", "us.f8582.l3"],
         |c| {
-            let l3 = c.get_money("us.f8582.l3");
-            if l3 < Money::ZERO { -l3 } else { Money::ZERO }
+            let l3 = c.get_money("us.f8582.l3").cents();
+            Money::from_cents(compute_f8582_part1(&[], &[], l3).l4_loss_for_allowance_cents)
         },
     )?;
 
@@ -157,17 +195,11 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
             "us.mfs.lived_apart_all_year",
         ],
         |c| {
-            let p = &Phase2Params::load().rental_passive_loss;
-            match status(c) {
-                FilingStatus::Mfs => {
-                    if mfs_lived_apart(c) {
-                        p.phaseout_ceiling_mfs_apart
-                    } else {
-                        Money::ZERO
-                    }
-                }
-                _ => p.phaseout_ceiling,
-            }
+            Money::from_cents(compute_f8582_base_limit(
+                status(c) == FilingStatus::Mfs,
+                mfs_lived_apart(c),
+                allowance_params(),
+            ))
         },
     )?;
 
@@ -254,22 +286,14 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
             "us.mfs.lived_apart_all_year",
         ],
         |c| {
-            let p = &Phase2Params::load().rental_passive_loss;
-            let max_allowance = match status(c) {
-                FilingStatus::Mfs => {
-                    if mfs_lived_apart(c) {
-                        p.special_allowance_mfs_apart
-                    } else {
-                        p.special_allowance_mfs_together
-                    }
-                }
-                _ => p.special_allowance_max,
-            };
-            let half = c
-                .get_money("us.f8582.l7")
-                .mul_rate(p.phaseout_rate)
-                .round_dollars();
-            half.min(max_allowance)
+            let ap = allowance_params();
+            let max_allowance =
+                compute_f8582_max_allowance(status(c) == FilingStatus::Mfs, mfs_lived_apart(c), ap);
+            Money::from_cents(compute_f8582_phased_allowance(
+                c.get_money("us.f8582.l7").cents(),
+                max_allowance,
+                ap.phaseout_rate,
+            ))
         },
     )?;
 
@@ -279,8 +303,28 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         "Special allowance for rental real estate",
         "min(line 4, line 8)",
         C_F8582,
-        &["us.f8582.l4", "us.f8582.l8"],
-        |c| c.get_money("us.f8582.l4").min(c.get_money("us.f8582.l8")),
+        &[
+            "us.f8582.l4",
+            "us.f8582.l5",
+            "us.f8582.l6",
+            "us.f8582.l8",
+            "us.f8582.l1a",
+            "us.filing_status",
+            "us.mfs_lived_apart_all_year",
+            "us.mfs.lived_apart_all_year",
+        ],
+        |c| {
+            let out = compute_f8582_special_allowance(
+                c.get_money("us.f8582.l4").cents(),
+                c.get_money("us.f8582.l5").cents(),
+                c.get_money("us.f8582.l6").cents(),
+                c.get_money("us.f8582.l1a").cents(),
+                status(c) == FilingStatus::Mfs,
+                mfs_lived_apart(c),
+                allowance_params(),
+            );
+            Money::from_cents(out.l9_special_allowance_cents)
+        },
     )?;
 
     copy(g, "us.f8582.l10", "us.f8582.l1a", C_F8582)?;
@@ -426,72 +470,25 @@ fn mfs_lived_apart(c: &EvalContext) -> bool {
 }
 
 fn compute_property_unallowed_loss(c: &EvalContext, target_p: usize) -> Money {
-    let l3 = c.get_money("us.f8582.l3");
-    if l3 >= Money::ZERO {
-        return Money::ZERO;
-    }
-    let special_allowance = c.get_money("us.f8582.l9");
-    let total_loss = -l3;
-    let unallowed_total = (total_loss - special_allowance).non_negative();
-    if unallowed_total.is_zero() {
-        return Money::ZERO;
-    }
-
-    let mut overall_losses = [Money::ZERO; MAX_RENTAL_PROPERTIES];
-    let mut total_overall_loss = Money::ZERO;
-    for (p, loss_slot) in overall_losses.iter_mut().enumerate() {
-        let pr = format!("us.rental.property.{p}");
-        let l21 = c.get_money(&format!("{pr}.l21"));
-        let prior = c.get_money(&format!("{pr}.prior_unallowed_loss"));
-        let cur_loss = (-l21).non_negative();
-        let cur_inc = l21.non_negative();
-        let overall_loss = (cur_loss + prior - cur_inc).non_negative();
-        *loss_slot = overall_loss;
-        total_overall_loss += overall_loss;
-    }
-
-    if total_overall_loss.is_zero() {
-        return Money::ZERO;
-    }
-
-    let mut remaining_losses = [Money::ZERO; MAX_RENTAL_PROPERTIES];
-    let mut total_remaining_loss = Money::ZERO;
-    for p in 0..MAX_RENTAL_PROPERTIES {
-        if !overall_losses[p].is_zero() {
-            let allowance_p = special_allowance
-                .mul_rate(Rate::new(
-                    overall_losses[p].cents() as i128,
-                    total_overall_loss.cents() as i128,
-                ))
-                .round_dollars();
-            let rem_p = (overall_losses[p] - allowance_p).non_negative();
-            remaining_losses[p] = rem_p;
-            total_remaining_loss += rem_p;
-        }
-    }
-
-    if total_remaining_loss.is_zero() {
-        return Money::ZERO;
-    }
-
-    unallowed_total
-        .mul_rate(Rate::new(
-            remaining_losses[target_p].cents() as i128,
-            total_remaining_loss.cents() as i128,
-        ))
-        .round_dollars()
+    let nets = property_nets(c);
+    let priors = property_priors(c);
+    Money::from_cents(compute_f8582_property_unallowed_loss(
+        c.get_money("us.f8582.l3").cents(),
+        c.get_money("us.f8582.l9").cents(),
+        &nets,
+        &priors,
+        target_p,
+    ))
 }
 
 fn compute_property_allowed_loss(c: &EvalContext, target_p: usize) -> Money {
-    let pr = format!("us.rental.property.{target_p}");
-    let l21 = c.get_money(&format!("{pr}.l21"));
-    if l21 >= Money::ZERO {
-        return Money::ZERO;
-    }
-    let cur_loss = -l21;
-    let prior = c.get_money(&format!("{pr}.prior_unallowed_loss"));
-    let total_loss = cur_loss + prior;
-
-    let unallowed = compute_property_unallowed_loss(c, target_p);
-    (total_loss - unallowed).non_negative()
+    let nets = property_nets(c);
+    let priors = property_priors(c);
+    Money::from_cents(compute_f8582_property_allowed_loss(
+        c.get_money("us.f8582.l3").cents(),
+        c.get_money("us.f8582.l9").cents(),
+        &nets,
+        &priors,
+        target_p,
+    ))
 }
