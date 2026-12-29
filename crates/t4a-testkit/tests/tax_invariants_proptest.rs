@@ -98,60 +98,60 @@ fn set_base_taxpayer(g: &mut Graph, fs_code: &str, tax_year: i32) {
     } else {
         "unmarried"
     };
-    g.set_value("us.filing_status", Value::Enum(fs_code.into()));
-    g.set_value(
+    g.set_input_deferred("us.filing_status", Value::Enum(fs_code.into()));
+    g.set_input_deferred(
         "us.taxpayer.marital_status_dec31",
         Value::Enum(marital.into()),
     );
-    g.set_value(
+    g.set_input_deferred(
         "us.taxpayer.dob",
         Value::Date(Date::new(tax_year - 38, 6, 15)),
     );
-    g.set_value("us.taxpayer.ssn_valid_for_employment", Value::Bool(true));
-    g.set_value("us.eic.opt_out", Value::Bool(true));
+    g.set_input_deferred("us.taxpayer.ssn_valid_for_employment", Value::Bool(true));
+    g.set_input_deferred("us.eic.opt_out", Value::Bool(true));
     if fs_code == "mfj" {
-        g.set_value(
+        g.set_input_deferred(
             "us.spouse.dob",
             Value::Date(Date::new(tax_year - 36, 3, 20)),
         );
-        g.set_value("us.spouse.ssn_valid_for_employment", Value::Bool(true));
+        g.set_input_deferred("us.spouse.ssn_valid_for_employment", Value::Bool(true));
     }
     if fs_code == "qss" {
-        g.set_value(
+        g.set_input_deferred(
             "us.taxpayer.spouse_date_of_death",
             Value::Date(Date::new(tax_year - 1, 5, 1)),
         );
-        g.set_value(
+        g.set_input_deferred(
             "us.taxpayer.remarried_before_end_of_year",
             Value::Bool(false),
         );
-        g.set_value("us.taxpayer.qualified_mfj_in_death_year", Value::Bool(true));
-        g.set_value("us.taxpayer.paid_over_half_home_costs", Value::Bool(true));
-        g.set_value("us.person.0.relationship", Value::Enum("son".into()));
-        g.set_value(
+        g.set_input_deferred("us.taxpayer.qualified_mfj_in_death_year", Value::Bool(true));
+        g.set_input_deferred("us.taxpayer.paid_over_half_home_costs", Value::Bool(true));
+        g.set_input_deferred("us.person.0.relationship", Value::Enum("son".into()));
+        g.set_input_deferred(
             "us.person.0.dob",
             Value::Date(Date::new(tax_year - 8, 5, 1)),
         );
-        g.set_value("us.person.0.months_lived_with_taxpayer", Value::Integer(12));
-        g.set_value("us.person.0.citizenship", Value::Enum("us_citizen".into()));
-        g.set_value("us.person.0.has_valid_tin", Value::Bool(true));
-        g.set_value("us.person.0.ssn_valid_for_employment", Value::Bool(true));
-        g.set_value("us.person.0.is_us_citizen", Value::Bool(true));
-        g.set_value("us.person.0.is_resident", Value::Bool(true));
+        g.set_input_deferred("us.person.0.months_lived_with_taxpayer", Value::Integer(12));
+        g.set_input_deferred("us.person.0.citizenship", Value::Enum("us_citizen".into()));
+        g.set_input_deferred("us.person.0.has_valid_tin", Value::Bool(true));
+        g.set_input_deferred("us.person.0.ssn_valid_for_employment", Value::Bool(true));
+        g.set_input_deferred("us.person.0.is_us_citizen", Value::Bool(true));
+        g.set_input_deferred("us.person.0.is_resident", Value::Bool(true));
     }
     if fs_code == "hoh" {
-        g.set_value("us.taxpayer.paid_over_half_home_costs", Value::Bool(true));
-        g.set_value("us.person.0.relationship", Value::Enum("daughter".into()));
-        g.set_value(
+        g.set_input_deferred("us.taxpayer.paid_over_half_home_costs", Value::Bool(true));
+        g.set_input_deferred("us.person.0.relationship", Value::Enum("daughter".into()));
+        g.set_input_deferred(
             "us.person.0.dob",
             Value::Date(Date::new(tax_year - 9, 4, 1)),
         );
-        g.set_value("us.person.0.months_lived_with_taxpayer", Value::Integer(12));
-        g.set_value("us.person.0.citizenship", Value::Enum("us_citizen".into()));
-        g.set_value("us.person.0.has_valid_tin", Value::Bool(true));
-        g.set_value("us.person.0.ssn_valid_for_employment", Value::Bool(true));
-        g.set_value("us.person.0.is_us_citizen", Value::Bool(true));
-        g.set_value("us.person.0.is_resident", Value::Bool(true));
+        g.set_input_deferred("us.person.0.months_lived_with_taxpayer", Value::Integer(12));
+        g.set_input_deferred("us.person.0.citizenship", Value::Enum("us_citizen".into()));
+        g.set_input_deferred("us.person.0.has_valid_tin", Value::Bool(true));
+        g.set_input_deferred("us.person.0.ssn_valid_for_employment", Value::Bool(true));
+        g.set_input_deferred("us.person.0.is_us_citizen", Value::Bool(true));
+        g.set_input_deferred("us.person.0.is_resident", Value::Bool(true));
     }
 }
 
@@ -217,17 +217,17 @@ fn ordinary_w2_f8959_rounding_tie_invariance() {
 
     let mut g = fed_2026_graph();
     set_base_taxpayer(&mut g, "single", 2026);
-    g.set_value("us.w2.0.owner", Value::Enum("taxpayer".into()));
+    g.set_input_deferred("us.w2.0.owner", Value::Enum("taxpayer".into()));
 
     for (idx, box5_dollars) in box5_samples.into_iter().enumerate() {
         let box5 = d(box5_dollars);
         let box6 = box5.mul_rate(med_rate).round_dollars();
         let box2 = d(rng.range_i64(0, box5_dollars / 3 + 1));
 
-        g.set_value("us.w2.0.box1", Value::Money(box5));
-        g.set_value("us.w2.0.box2", Value::Money(box2));
-        g.set_value("us.w2.0.box5", Value::Money(box5));
-        g.set_value("us.w2.0.box6", Value::Money(box6));
+        g.set_input_deferred("us.w2.0.box1", Value::Money(box5));
+        g.set_input_deferred("us.w2.0.box2", Value::Money(box2));
+        g.set_input_deferred("us.w2.0.box5", Value::Money(box5));
+        g.set_input_deferred("us.w2.0.box6", Value::Money(box6));
         g.recompute_all();
 
         let l24 = money_of(&g, "us.f8959.l24");
@@ -247,21 +247,47 @@ fn ordinary_w2_f8959_rounding_tie_invariance() {
 #[test]
 fn blank_w2_box5_never_creates_phantom_credit() {
     let mut rng = Rng::new(0xB1A4_B055);
+    let med_rate = Rate::new(145, 10_000);
     let mut g = fed_2026_graph();
     set_base_taxpayer(&mut g, "single", 2026);
-    g.set_value("us.w2.0.owner", Value::Enum("taxpayer".into()));
+    g.set_input_deferred("us.w2.0.owner", Value::Enum("taxpayer".into()));
     for idx in 0..50 {
         let wages = d(rng.range_i64(1_000, 180_000));
         let box6 = d(rng.range_i64(1, 5_000));
-        g.set_value("us.w2.0.box1", Value::Money(wages));
+        g.set_input_deferred("us.w2.0.box1", Value::Money(wages));
         // Deliberately leave Box 5 blank/absent while Box 6 is positive.
-        g.set_value("us.w2.0.box6", Value::Money(box6));
+        g.set_input_deferred("us.w2.0.box6", Value::Money(box6));
         g.recompute_all();
 
         assert_eq!(
             money_of(&g, "us.f8959.l24"),
             Money::ZERO,
             "sample {idx}: blank Box 5 with Box 6={box6} created phantom f8959.l24"
+        );
+    }
+
+    // Multi-W-2 regression: ordinary W-2 #0 paired with blank-Box-5 W-2 #1 carrying positive Box 6.
+    let mut g_multi = fed_2026_graph();
+    set_base_taxpayer(&mut g_multi, "single", 2026);
+    g_multi.set_input_deferred("us.w2.0.owner", Value::Enum("taxpayer".into()));
+    g_multi.set_input_deferred("us.w2.1.owner", Value::Enum("taxpayer".into()));
+    for idx in 0..50 {
+        let wages0 = d(rng.range_i64(1_000, 180_000));
+        let box6_0 = wages0.mul_rate(med_rate).round_dollars();
+        let wages1 = d(rng.range_i64(1_000, 50_000));
+        let box6_1 = d(rng.range_i64(1, 5_000));
+        g_multi.set_input_deferred("us.w2.0.box1", Value::Money(wages0));
+        g_multi.set_input_deferred("us.w2.0.box5", Value::Money(wages0));
+        g_multi.set_input_deferred("us.w2.0.box6", Value::Money(box6_0));
+        g_multi.set_input_deferred("us.w2.1.box1", Value::Money(wages1));
+        // Deliberately leave us.w2.1.box5 blank/absent while Box 6 is positive.
+        g_multi.set_input_deferred("us.w2.1.box6", Value::Money(box6_1));
+        g_multi.recompute_all();
+
+        assert_eq!(
+            money_of(&g_multi, "us.f8959.l24"),
+            Money::ZERO,
+            "multi sample {idx}: W-2 #1 blank Box 5 with Box 6={box6_1} created phantom f8959.l24"
         );
     }
 }
@@ -283,12 +309,12 @@ fn multi_w2_split_invariance() {
 
     let mut g_one = fed_2026_graph();
     set_base_taxpayer(&mut g_one, "single", 2026);
-    g_one.set_value("us.w2.0.owner", Value::Enum("taxpayer".into()));
+    g_one.set_input_deferred("us.w2.0.owner", Value::Enum("taxpayer".into()));
 
     let mut g_two = fed_2026_graph();
     set_base_taxpayer(&mut g_two, "single", 2026);
-    g_two.set_value("us.w2.0.owner", Value::Enum("taxpayer".into()));
-    g_two.set_value("us.w2.1.owner", Value::Enum("taxpayer".into()));
+    g_two.set_input_deferred("us.w2.0.owner", Value::Enum("taxpayer".into()));
+    g_two.set_input_deferred("us.w2.1.owner", Value::Enum("taxpayer".into()));
 
     for idx in 0..50 {
         let total_wages = rng.range_i64(2_000, 200_000);
@@ -303,20 +329,20 @@ fn multi_w2_split_invariance() {
         let box6_a = d(split_a).mul_rate(med_rate);
         let box6_b = box6_total - box6_a;
 
-        g_one.set_value("us.w2.0.box1", Value::Money(d(total_wages)));
-        g_one.set_value("us.w2.0.box2", Value::Money(d(total_box2)));
-        g_one.set_value("us.w2.0.box5", Value::Money(d(total_wages)));
-        g_one.set_value("us.w2.0.box6", Value::Money(box6_total));
+        g_one.set_input_deferred("us.w2.0.box1", Value::Money(d(total_wages)));
+        g_one.set_input_deferred("us.w2.0.box2", Value::Money(d(total_box2)));
+        g_one.set_input_deferred("us.w2.0.box5", Value::Money(d(total_wages)));
+        g_one.set_input_deferred("us.w2.0.box6", Value::Money(box6_total));
         g_one.recompute_all();
 
-        g_two.set_value("us.w2.0.box1", Value::Money(d(split_a)));
-        g_two.set_value("us.w2.0.box2", Value::Money(d(box2_a)));
-        g_two.set_value("us.w2.0.box5", Value::Money(d(split_a)));
-        g_two.set_value("us.w2.0.box6", Value::Money(box6_a));
-        g_two.set_value("us.w2.1.box1", Value::Money(d(split_b)));
-        g_two.set_value("us.w2.1.box2", Value::Money(d(box2_b)));
-        g_two.set_value("us.w2.1.box5", Value::Money(d(split_b)));
-        g_two.set_value("us.w2.1.box6", Value::Money(box6_b));
+        g_two.set_input_deferred("us.w2.0.box1", Value::Money(d(split_a)));
+        g_two.set_input_deferred("us.w2.0.box2", Value::Money(d(box2_a)));
+        g_two.set_input_deferred("us.w2.0.box5", Value::Money(d(split_a)));
+        g_two.set_input_deferred("us.w2.0.box6", Value::Money(box6_a));
+        g_two.set_input_deferred("us.w2.1.box1", Value::Money(d(split_b)));
+        g_two.set_input_deferred("us.w2.1.box2", Value::Money(d(box2_b)));
+        g_two.set_input_deferred("us.w2.1.box5", Value::Money(d(split_b)));
+        g_two.set_input_deferred("us.w2.1.box6", Value::Money(box6_b));
         g_two.recompute_all();
 
         for line in check_lines {
@@ -343,6 +369,8 @@ fn multi_w2_split_invariance() {
 fn accounting_conservation_and_credit_caps() {
     let mut rng = Rng::new(0xACC0_0104);
     let med_rate = Rate::new(145, 10_000);
+    let template_2025 = fed_2025_graph();
+    let template_2026 = fed_2026_graph();
 
     for idx in 0..100 {
         let is_2026 = idx % 2 == 0;
@@ -356,64 +384,60 @@ fn accounting_conservation_and_credit_caps() {
         let extra_withheld = rng.range_i64(100, 15_000);
         let add_child = rng.chance(1, 2);
 
-        let setup = |g: &mut Graph, w2_box2: i64| {
-            set_base_taxpayer(g, fs_code, tax_year);
-            g.set_value("us.w2.0.owner", Value::Enum("taxpayer".into()));
-            g.set_value("us.w2.0.box1", Value::Money(d(wages)));
-            g.set_value("us.w2.0.box2", Value::Money(d(w2_box2)));
-            g.set_value("us.w2.0.box5", Value::Money(d(wages)));
-            g.set_value(
-                "us.w2.0.box6",
-                Value::Money(d(wages).mul_rate(med_rate).round_dollars()),
-            );
-            if interest > 0 {
-                g.set_value("us.1099-int.0.owner", Value::Enum("taxpayer".into()));
-                g.set_value("us.1099-int.0.box1", Value::Money(d(interest)));
-            }
-            if ord_div > 0 {
-                g.set_value("us.1099-div.0.owner", Value::Enum("taxpayer".into()));
-                g.set_value("us.1099-div.0.box1a", Value::Money(d(ord_div)));
-                g.set_value("us.1099-div.0.box1b", Value::Money(d(qual_div)));
-            }
-            if add_child {
-                let child_idx = if matches!(fs_code, "hoh" | "qss") {
-                    1
-                } else {
-                    0
-                };
-                g.set_value(
-                    format!("us.person.{child_idx}.relationship"),
-                    Value::Enum("son".into()),
-                );
-                g.set_value(
-                    format!("us.person.{child_idx}.dob"),
-                    Value::Date(Date::new(tax_year - 7, 3, 1)),
-                );
-                g.set_value(
-                    format!("us.person.{child_idx}.months_lived_with_taxpayer"),
-                    Value::Integer(12),
-                );
-                g.set_value(
-                    format!("us.person.{child_idx}.ssn_valid_for_employment"),
-                    Value::Bool(true),
-                );
-                g.set_value(
-                    format!("us.person.{child_idx}.is_us_citizen"),
-                    Value::Bool(true),
-                );
-                g.set_value(
-                    format!("us.person.{child_idx}.is_resident"),
-                    Value::Bool(true),
-                );
-            }
-        };
-
         let mut g = if is_2026 {
-            fed_2026_graph()
+            template_2026.clone()
         } else {
-            fed_2025_graph()
+            template_2025.clone()
         };
-        setup(&mut g, box2);
+        set_base_taxpayer(&mut g, fs_code, tax_year);
+        g.set_input_deferred("us.w2.0.owner", Value::Enum("taxpayer".into()));
+        g.set_input_deferred("us.w2.0.box1", Value::Money(d(wages)));
+        g.set_input_deferred("us.w2.0.box2", Value::Money(d(box2)));
+        g.set_input_deferred("us.w2.0.box5", Value::Money(d(wages)));
+        g.set_input_deferred(
+            "us.w2.0.box6",
+            Value::Money(d(wages).mul_rate(med_rate).round_dollars()),
+        );
+        if interest > 0 {
+            g.set_input_deferred("us.1099-int.0.owner", Value::Enum("taxpayer".into()));
+            g.set_input_deferred("us.1099-int.0.box1", Value::Money(d(interest)));
+        }
+        if ord_div > 0 {
+            g.set_input_deferred("us.1099-div.0.owner", Value::Enum("taxpayer".into()));
+            g.set_input_deferred("us.1099-div.0.box1a", Value::Money(d(ord_div)));
+            g.set_input_deferred("us.1099-div.0.box1b", Value::Money(d(qual_div)));
+        }
+        if add_child {
+            let child_idx = if matches!(fs_code, "hoh" | "qss") {
+                1
+            } else {
+                0
+            };
+            g.set_input_deferred(
+                format!("us.person.{child_idx}.relationship"),
+                Value::Enum("son".into()),
+            );
+            g.set_input_deferred(
+                format!("us.person.{child_idx}.dob"),
+                Value::Date(Date::new(tax_year - 7, 3, 1)),
+            );
+            g.set_input_deferred(
+                format!("us.person.{child_idx}.months_lived_with_taxpayer"),
+                Value::Integer(12),
+            );
+            g.set_input_deferred(
+                format!("us.person.{child_idx}.ssn_valid_for_employment"),
+                Value::Bool(true),
+            );
+            g.set_input_deferred(
+                format!("us.person.{child_idx}.is_us_citizen"),
+                Value::Bool(true),
+            );
+            g.set_input_deferred(
+                format!("us.person.{child_idx}.is_resident"),
+                Value::Bool(true),
+            );
+        }
         g.recompute_all();
 
         let l18 = money_of(&g, "us.f1040.l18");
@@ -583,11 +607,11 @@ fn ty2025_vs_ty2026_structural_differential() {
     for &(fs_code, wages, box2) in cases {
         let mut g25 = fed_2025_graph();
         set_base_taxpayer(&mut g25, fs_code, 2025);
-        g25.set_value("us.w2.0.owner", Value::Enum("taxpayer".into()));
-        g25.set_value("us.w2.0.box1", Value::Money(d(wages)));
-        g25.set_value("us.w2.0.box2", Value::Money(d(box2)));
-        g25.set_value("us.w2.0.box5", Value::Money(d(wages)));
-        g25.set_value(
+        g25.set_input_deferred("us.w2.0.owner", Value::Enum("taxpayer".into()));
+        g25.set_input_deferred("us.w2.0.box1", Value::Money(d(wages)));
+        g25.set_input_deferred("us.w2.0.box2", Value::Money(d(box2)));
+        g25.set_input_deferred("us.w2.0.box5", Value::Money(d(wages)));
+        g25.set_input_deferred(
             "us.w2.0.box6",
             Value::Money(d(wages).mul_rate(med_rate).round_dollars()),
         );
@@ -595,11 +619,11 @@ fn ty2025_vs_ty2026_structural_differential() {
 
         let mut g26 = fed_2026_graph();
         set_base_taxpayer(&mut g26, fs_code, 2026);
-        g26.set_value("us.w2.0.owner", Value::Enum("taxpayer".into()));
-        g26.set_value("us.w2.0.box1", Value::Money(d(wages)));
-        g26.set_value("us.w2.0.box2", Value::Money(d(box2)));
-        g26.set_value("us.w2.0.box5", Value::Money(d(wages)));
-        g26.set_value(
+        g26.set_input_deferred("us.w2.0.owner", Value::Enum("taxpayer".into()));
+        g26.set_input_deferred("us.w2.0.box1", Value::Money(d(wages)));
+        g26.set_input_deferred("us.w2.0.box2", Value::Money(d(box2)));
+        g26.set_input_deferred("us.w2.0.box5", Value::Money(d(wages)));
+        g26.set_input_deferred(
             "us.w2.0.box6",
             Value::Money(d(wages).mul_rate(med_rate).round_dollars()),
         );

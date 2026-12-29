@@ -31,6 +31,13 @@ private def formatFifoCase (buckets : List Int) (cap : Int) : String :=
 private def formatF8959Part5Case (box5 box6 : Int) : String :=
   s!"\{\"box5\": {box5}, \"box6\": {box6}, \"withholding\": {f8959Part5Withholding [(box5, box6)]}}"
 
+private def formatW2Pair (p : Int × Int) : String :=
+  s!"\{\"box5\": {p.1}, \"box6\": {p.2}}"
+
+private def formatF8959Part5MultiCase (w2s : List (Int × Int)) : String :=
+  let w2sJson := jsonArray (w2s.map formatW2Pair)
+  s!"\{\"w2s\": {w2sJson}, \"withholding\": {f8959Part5Withholding w2s}}"
+
 private def fed2025SingleBrackets : List Bracket := [
   { over := 0,        rateNum := 10, rateDen := 100 },
   { over := 1192500,  rateNum := 12, rateDen := 100 },
@@ -134,6 +141,15 @@ private def f8959Part5Inputs : List (Int × Int) := [
   (19900000, 288600),
   (25000000, 407500),
   (10000000, 140000)
+]
+
+-- Multi-W-2 Form 8959 Part V cases verifying blank Box 5 exclusion regardless of order (irs.i8959.2025 p. 4)
+private def f8959Part5MultiInputs : List (List (Int × Int)) := [
+  [(3500000, 50800), (0, 3300)],
+  [(0, 3300), (3500000, 50800)],
+  [(0, 3300), (0, 4500)],
+  [(15000000, 217500), (25000000, 407500)],
+  [(15000000, 217500), (0, 50000), (25000000, 407500)]
 ]
 
 private def formatQdcgtCase (status : String) (taxable qualDiv netCapGain : Int) : String :=
@@ -247,6 +263,7 @@ def renderVectorsJson : String :=
   let brackets := jsonArray (bracketInputs.map fun (name, bs, t) => formatBracketCase name bs t)
   let fifo := jsonArray (fifoInputs.map fun (bs, cap) => formatFifoCase bs cap)
   let f8959 := jsonArray (f8959Part5Inputs.map fun (b5, b6) => formatF8959Part5Case b5 b6)
+  let f8959Multi := jsonArray (f8959Part5MultiInputs.map formatF8959Part5MultiCase)
   let qdcgt := jsonArray (qdcgtInputs.map fun (st, ti, qd, cg) => formatQdcgtCase st ti qd cg)
   let ss := jsonArray (ssInputs.map fun (st, mt, s, o, te, adj) => formatSsCase st mt s o te adj)
   let capCo := jsonArray (capitalCarryoverInputs.map fun (ti, l7, l15, l16, l21) => formatCapitalCarryoverCase ti l7 l15 l16 l21)
@@ -258,6 +275,7 @@ def renderVectorsJson : String :=
   s!"  \"eval_brackets\": {brackets},\n" ++
   s!"  \"apply_fifo\": {fifo},\n" ++
   s!"  \"f8959_part5\": {f8959},\n" ++
+  s!"  \"f8959_part5_multi\": {f8959Multi},\n" ++
   s!"  \"qdcgt\": {qdcgt},\n" ++
   s!"  \"ss_benefits\": {ss},\n" ++
   s!"  \"capital_carryover\": {capCo},\n" ++

@@ -22,8 +22,10 @@ t4a-ca-2025 = { path = "../t4a-ca-2025" }
 t4a-ca-2026 = { path = "../t4a-ca-2026" }
 t4a-fed-2025 = { path = "../t4a-fed-2025" }
 t4a-fed-2026 = { path = "../t4a-fed-2026" }
+t4a-money-core = { path = "../t4a-money-core" }
 t4a-ny-2025 = { path = "../t4a-ny-2025" }
 t4a-ny-2026 = { path = "../t4a-ny-2026" }
+t4a-tax-kernel = { path = "../t4a-tax-kernel" }
 
 [lints]
 workspace = true

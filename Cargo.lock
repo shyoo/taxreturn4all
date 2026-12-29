@@ -1286,11 +1286,13 @@ dependencies = [
  "t4a-graph",
  "t4a-model",
  "t4a-money",
+ "t4a-money-core",
  "t4a-ny-2025",
  "t4a-ny-2026",
  "t4a-session",
  "t4a-state",
  "t4a-states-common",
+ "t4a-tax-kernel",
 ]
 
 [[package]]

@@ -8,9 +8,15 @@ use t4a_fed_2026::tax_computation::qdcgt_worksheet;
 use t4a_graph::{Date, Graph, Value};
 use t4a_model::{FilingStatus, InterviewRegistry};
 use t4a_money::{Money, Rate};
+use t4a_money_core::normalize_rate;
 use t4a_states_common::{
     Bracket, OstcRatioConfig, apply_fifo_carryover, eval_brackets, eval_proportional_ostc,
 };
+use t4a_tax_kernel::capital::compute_capital_loss_carryover;
+use t4a_tax_kernel::carryover::apply_fifo_carryover_slices;
+use t4a_tax_kernel::f8959::{W2MedicareRow, compute_f8959_part5_withholding};
+use t4a_tax_kernel::ostc::eval_proportional_ostc as kernel_eval_proportional_ostc;
+use t4a_tax_kernel::ss_benefits::{SsBenefitsParams, compute_ss_benefits_taxable};
 
 const LEAN_VECTORS_JSON: &str = include_str!("lean_vectors.json");
 
@@ -21,6 +27,7 @@ struct LeanVectors {
     eval_brackets: Vec<BracketCase>,
     apply_fifo: Vec<FifoCase>,
     f8959_part5: Vec<F8959Part5Case>,
+    f8959_part5_multi: Vec<F8959Part5MultiCase>,
     qdcgt: Vec<QdcgtCase>,
     ss_benefits: Vec<SsBenefitsCase>,
     capital_carryover: Vec<CapitalCarryoverCase>,
@@ -68,6 +75,18 @@ struct FifoCase {
 struct F8959Part5Case {
     box5: i64,
     box6: i64,
+    withholding: i64,
+}
+
+#[derive(Debug, Deserialize)]
+struct W2Pair {
+    box5: i64,
+    box6: i64,
+}
+
+#[derive(Debug, Deserialize)]
+struct F8959Part5MultiCase {
+    w2s: Vec<W2Pair>,
     withholding: i64,
 }
 
@@ -209,14 +228,41 @@ fn lean_golden_vectors_match_rust_bit_for_bit() {
             "apply_fifo remaining mismatch for buckets={:?}, cap={}",
             case.buckets, case.cap
         );
+
+        let mut k_used = vec![0i64; case.buckets.len()];
+        let mut k_rem = vec![0i64; case.buckets.len()];
+        apply_fifo_carryover_slices(&case.buckets, case.cap, &mut k_used, &mut k_rem);
+        assert_eq!(
+            k_used, case.used,
+            "kernel apply_fifo used mismatch for buckets={:?}, cap={}",
+            case.buckets, case.cap
+        );
+        assert_eq!(
+            k_rem, case.remaining,
+            "kernel apply_fifo remaining mismatch for buckets={:?}, cap={}",
+            case.buckets, case.cap
+        );
     }
 
+    let reg_med_rate = normalize_rate(145, 10_000);
     let mut template = Graph::new();
     let mut interview = InterviewRegistry::new();
     t4a_fed_2026::register(&mut template, &mut interview).expect("register t4a_fed_2026");
 
     assert!(!vectors.f8959_part5.is_empty());
     for case in &vectors.f8959_part5 {
+        let kernel_row = [W2MedicareRow {
+            box5_wages_cents: case.box5,
+            box6_withheld_cents: case.box6,
+        }];
+        assert_eq!(
+            compute_f8959_part5_withholding(&kernel_row, reg_med_rate),
+            case.withholding,
+            "kernel f8959_part5 mismatch for box5={}, box6={}",
+            case.box5,
+            case.box6
+        );
+
         let mut g = template.clone();
         g.set_input_deferred("us.filing_status", Value::Text("single".into()));
         g.set_input_deferred("us.w2.0.box5", Value::Money(Money::from_cents(case.box5)));
@@ -240,6 +286,44 @@ fn lean_golden_vectors_match_rust_bit_for_bit() {
             "f8959_part5 mismatch for box5={}, box6={}",
             case.box5,
             case.box6
+        );
+    }
+
+    assert!(!vectors.f8959_part5_multi.is_empty());
+    for (case_idx, case) in vectors.f8959_part5_multi.iter().enumerate() {
+        let rows: Vec<W2MedicareRow> = case
+            .w2s
+            .iter()
+            .map(|w| W2MedicareRow {
+                box5_wages_cents: w.box5,
+                box6_withheld_cents: w.box6,
+            })
+            .collect();
+        assert_eq!(
+            compute_f8959_part5_withholding(&rows, reg_med_rate),
+            case.withholding,
+            "kernel f8959_part5_multi case {case_idx} mismatch"
+        );
+
+        let mut g = template.clone();
+        g.set_input_deferred("us.filing_status", Value::Text("single".into()));
+        for (i, w) in case.w2s.iter().enumerate() {
+            if w.box5 > 0 {
+                g.set_input_deferred(
+                    format!("us.w2.{i}.box5"),
+                    Value::Money(Money::from_cents(w.box5)),
+                );
+            }
+            g.set_input_deferred(
+                format!("us.w2.{i}.box6"),
+                Value::Money(Money::from_cents(w.box6)),
+            );
+        }
+        g.recompute_all();
+        assert_eq!(
+            money_node(&g, "us.f8959.l24"),
+            case.withholding,
+            "graph f8959_part5_multi case {case_idx} mismatch"
         );
     }
 
@@ -283,6 +367,33 @@ fn lean_golden_vectors_match_rust_bit_for_bit() {
 
     assert!(!vectors.ss_benefits.is_empty());
     for case in &vectors.ss_benefits {
+        let (base_cents, adjusted_base_cents) = if case.mfs_together {
+            (0, 0)
+        } else if case.status == "mfj" {
+            (3_200_000, 4_400_000)
+        } else {
+            (2_500_000, 3_400_000)
+        };
+        let kernel_ss = compute_ss_benefits_taxable(
+            case.ss,
+            case.other_income,
+            case.tax_exempt,
+            case.adjustments,
+            SsBenefitsParams {
+                base_cents,
+                adjusted_base_cents,
+                tier1_rate: normalize_rate(50, 100),
+                tier2_rate: normalize_rate(85, 100),
+                max_taxable_rate: normalize_rate(85, 100),
+                mfs_lived_together: case.mfs_together,
+            },
+        );
+        assert_eq!(
+            kernel_ss, case.taxable,
+            "kernel ss_benefits mismatch for status={}, mfs_together={}, ss={}, other={}",
+            case.status, case.mfs_together, case.ss, case.other_income
+        );
+
         let mut g = template.clone();
         g.set_input_deferred("us.filing_status", Value::Text(case.status.clone()));
         if case.status == "mfs" && !case.mfs_together {
@@ -318,6 +429,24 @@ fn lean_golden_vectors_match_rust_bit_for_bit() {
 
     assert!(!vectors.capital_carryover.is_empty());
     for case in &vectors.capital_carryover {
+        let k_co = compute_capital_loss_carryover(
+            case.prior_ti,
+            case.prior_l7,
+            case.prior_l15,
+            case.prior_l16,
+            case.prior_l21,
+        );
+        assert_eq!(
+            k_co.st_carryover_cents, case.st_carryover,
+            "kernel capital_carryover ST mismatch for ti={}, l7={}, l15={}, l16={}, l21={}",
+            case.prior_ti, case.prior_l7, case.prior_l15, case.prior_l16, case.prior_l21
+        );
+        assert_eq!(
+            k_co.lt_carryover_cents, case.lt_carryover,
+            "kernel capital_carryover LT mismatch for ti={}, l7={}, l15={}, l16={}, l21={}",
+            case.prior_ti, case.prior_l7, case.prior_l15, case.prior_l16, case.prior_l21
+        );
+
         let mut g = template.clone();
         g.set_input_deferred(
             "us.capital_loss.prior.taxable_income",
@@ -438,6 +567,25 @@ fn lean_golden_vectors_match_rust_bit_for_bit() {
             case.home_base,
             case.other_paid,
             case.decimal_places
+        );
+
+        let k_res = kernel_eval_proportional_ostc(
+            case.other_qual,
+            case.home_base,
+            case.home_tax,
+            case.other_paid,
+            case.decimal_places,
+            true,
+        );
+        assert_eq!(
+            k_res.home_tax_limit_cents, case.home_limit,
+            "kernel ostc home_limit mismatch for other_qual={}, home_base={}, dp={}",
+            case.other_qual, case.home_base, case.decimal_places
+        );
+        assert_eq!(
+            k_res.credit_cents, case.credit,
+            "kernel ostc credit mismatch for other_qual={}, home_base={}, other_paid={}, dp={}",
+            case.other_qual, case.home_base, case.other_paid, case.decimal_places
         );
     }
 }
