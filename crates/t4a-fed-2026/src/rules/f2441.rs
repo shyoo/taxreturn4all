@@ -27,7 +27,8 @@ fn to_exact(r: Rate) -> ExactRate {
 
 fn to_rate_row(r: &DependentCareRateRow) -> F2441RateRow {
     F2441RateRow {
-        agi_up_to_cents: r.agi_up_to.map(Money::cents),
+        has_agi_cap: r.agi_up_to.is_some(),
+        agi_up_to_cents: r.agi_up_to.map_or(0, Money::cents),
         rate: to_exact(r.rate),
     }
 }

@@ -12,10 +12,17 @@ use std::collections::BTreeSet;
 use t4a_model::{Choice, QuestionDef, QuestionKind, RepeatGroupDef};
 use t4a_money::ExactRate;
 use t4a_tax_kernel::international_credits::{
-    F8938FilingCategory, F8938Thresholds, FbarThresholdDecision, check_f8938_threshold,
-    compute_fbar_aggregate_and_threshold, convert_fbar_account_value_usd, f8938_last_day_threshold,
-    is_fbar_many_accounts,
+    F8938FilingCategory, F8938Thresholds, FbarAccountValue, FbarThresholdDecision,
+    check_f8938_threshold, compute_fbar_aggregate_and_threshold, convert_fbar_account_value_usd,
+    f8938_last_day_threshold, is_fbar_many_accounts,
 };
+
+fn fbar_account_val(usd: Option<Money>) -> FbarAccountValue {
+    FbarAccountValue {
+        known: usd.is_some(),
+        usd_cents: usd.map_or(0, Money::cents),
+    }
+}
 
 fn f8938_thresholds() -> F8938Thresholds {
     let t = &params().f8938;
@@ -414,7 +421,8 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
                 if mine.is_empty() {
                     return Value::Absent;
                 }
-                let vals: Vec<Option<i64>> = mine.iter().map(|a| a.usd.map(Money::cents)).collect();
+                let vals: Vec<FbarAccountValue> =
+                    mine.iter().map(|a| fbar_account_val(a.usd)).collect();
                 let res =
                     compute_fbar_aggregate_and_threshold(&vals, params().fbar.threshold.cents());
                 if res.all_values_known {
@@ -462,8 +470,8 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
                 }
                 let reportable: Vec<&AccountCalc> = all.iter().filter(|a| !a.excepted).collect();
                 let threshold = params().fbar.threshold;
-                let vals: Vec<Option<i64>> =
-                    reportable.iter().map(|a| a.usd.map(Money::cents)).collect();
+                let vals: Vec<FbarAccountValue> =
+                    reportable.iter().map(|a| fbar_account_val(a.usd)).collect();
                 let res = compute_fbar_aggregate_and_threshold(&vals, threshold.cents());
                 let is_required = match res.decision {
                     FbarThresholdDecision::Required => true,
@@ -680,7 +688,8 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
             let abroad = c.get_bool("us.f8938.lives_abroad");
             let threshold_cents =
                 f8938_last_day_threshold(f8938_category(status), abroad, f8938_thresholds());
-            let vals: Vec<Option<i64>> = held.iter().map(|a| a.usd.map(Money::cents)).collect();
+            let vals: Vec<FbarAccountValue> =
+                held.iter().map(|a| fbar_account_val(a.usd)).collect();
             let Some((total_cents, exceeds)) = check_f8938_threshold(&vals, threshold_cents) else {
                 return Value::Absent;
             };

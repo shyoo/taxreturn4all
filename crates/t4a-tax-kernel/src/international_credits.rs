@@ -657,6 +657,14 @@ pub struct FbarAggregateResult {
     pub decision: FbarThresholdDecision,
 }
 
+/// Flat representation of an optional account USD maximum value (avoids multi-variant enum
+/// expansion behind a slice index in Aeneas).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct FbarAccountValue {
+    pub known: bool,
+    pub usd_cents: i64,
+}
+
 /// Filing-status grouping used by Form 8938 threshold tables (`irs.i8938.2021, p. 4`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum F8938FilingCategory {
@@ -696,16 +704,18 @@ pub fn convert_fbar_account_value_usd(
 /// filing test (returning `Required` even with unknown accounts once known values exceed the
 /// threshold) (`FinCEN Form 114 instructions (v1.4) pp. 4, 10-11; 31 CFR 1010.350`).
 pub fn compute_fbar_aggregate_and_threshold(
-    account_usd_values: &[Option<i64>],
+    account_usd_values: &[FbarAccountValue],
     threshold_cents: i64,
 ) -> FbarAggregateResult {
     let mut known_total_cents: i64 = 0;
     let mut all_values_known = true;
     let mut i: usize = 0;
     while i < account_usd_values.len() {
-        match account_usd_values[i] {
-            Some(v) => known_total_cents += v,
-            None => all_values_known = false,
+        let item = account_usd_values[i];
+        if item.known {
+            known_total_cents += item.usd_cents;
+        } else {
+            all_values_known = false;
         }
         i += 1;
     }
@@ -770,7 +780,7 @@ pub fn f8938_any_time_threshold(
 /// threshold; returns `None` if any account's USD value is undecided
 /// (`irs.i8938.2021, pp. 4-5; congress.usc26.2026 § 6038D`).
 pub fn check_f8938_threshold(
-    account_usd_values: &[Option<i64>],
+    account_usd_values: &[FbarAccountValue],
     last_day_threshold_cents: i64,
 ) -> Option<(i64, bool)> {
     let agg = compute_fbar_aggregate_and_threshold(account_usd_values, last_day_threshold_cents);
@@ -1024,6 +1034,7 @@ pub fn compute_f8839_fifo_carryforward(
     let mut allowed: i64 = 0;
     let mut expired_oldest_cents: i64 = 0;
     let mut next_year = [0_i64; 5];
+    let mut total_cf: i64 = 0;
 
     let mut i: usize = 0;
     while i < 5 {
@@ -1036,21 +1047,17 @@ pub fn compute_f8839_fifo_carryforward(
             expired_oldest_cents = left;
         } else {
             next_year[i - 1] = left;
+            total_cf += left;
         }
         i += 1;
     }
 
     let curr_avail = non_negative_cents(current_nonrefundable_l14_cents);
     let curr_used = min_i64(curr_avail, remaining_limit);
+    let curr_left = curr_avail - curr_used;
     allowed += curr_used;
-    next_year[4] = curr_avail - curr_used;
-
-    let mut total_cf: i64 = 0;
-    i = 0;
-    while i < 5 {
-        total_cf += next_year[i];
-        i += 1;
-    }
+    next_year[4] = curr_left;
+    total_cf += curr_left;
 
     F8839FifoCarryforwardResult {
         allowed_credit_l18a_cents: allowed,
@@ -1487,18 +1494,29 @@ mod tests {
         );
 
         // Strict > $10,000 FBAR boundary
-        let at_limit = compute_fbar_aggregate_and_threshold(&[Some(d(10_000))], d(10_000));
+        let known = |cents: i64| FbarAccountValue {
+            known: true,
+            usd_cents: cents,
+        };
+        let unknown = FbarAccountValue {
+            known: false,
+            usd_cents: 0,
+        };
+
+        let at_limit = compute_fbar_aggregate_and_threshold(&[known(d(10_000))], d(10_000));
         assert!(at_limit.all_values_known);
         assert_eq!(at_limit.decision, FbarThresholdDecision::NotRequired);
 
-        let over_limit = compute_fbar_aggregate_and_threshold(&[Some(d(10_001))], d(10_000));
+        let over_limit = compute_fbar_aggregate_and_threshold(&[known(d(10_001))], d(10_000));
         assert_eq!(over_limit.decision, FbarThresholdDecision::Required);
 
-        let partial_req = compute_fbar_aggregate_and_threshold(&[Some(d(12_000)), None], d(10_000));
+        let partial_req =
+            compute_fbar_aggregate_and_threshold(&[known(d(12_000)), unknown], d(10_000));
         assert!(!partial_req.all_values_known);
         assert_eq!(partial_req.decision, FbarThresholdDecision::Required);
 
-        let partial_und = compute_fbar_aggregate_and_threshold(&[Some(d(4_000)), None], d(10_000));
+        let partial_und =
+            compute_fbar_aggregate_and_threshold(&[known(d(4_000)), unknown], d(10_000));
         assert_eq!(partial_und.decision, FbarThresholdDecision::Undecided);
 
         assert!(!is_fbar_many_accounts(24, 25));
@@ -1530,12 +1548,20 @@ mod tests {
             f8938_any_time_threshold(F8938FilingCategory::Mfs, true, t),
             d(300_000)
         );
+        let known = |cents: i64| FbarAccountValue {
+            known: true,
+            usd_cents: cents,
+        };
+        let unknown = FbarAccountValue {
+            known: false,
+            usd_cents: 0,
+        };
         assert_eq!(
-            check_f8938_threshold(&[Some(d(30_000)), Some(d(20_001))], d(50_000)),
+            check_f8938_threshold(&[known(d(30_000)), known(d(20_001))], d(50_000)),
             Some((d(50_001), true))
         );
         assert_eq!(
-            check_f8938_threshold(&[Some(d(30_000)), None], d(50_000)),
+            check_f8938_threshold(&[known(d(30_000)), unknown], d(50_000)),
             None
         );
     }

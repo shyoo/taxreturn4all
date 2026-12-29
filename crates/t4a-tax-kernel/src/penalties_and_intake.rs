@@ -523,6 +523,33 @@ fn accumulate_f2210_slice(
     }
 }
 
+#[allow(clippy::too_many_arguments)]
+fn apply_f2210_col(
+    out: &mut F2210SectionBOut,
+    rem_col: &mut i64,
+    amt: &mut i64,
+    col: usize,
+    due_day: i64,
+    end_day: i64,
+    denominator_days: i64,
+    rate_periods: &[F2210RatePeriodKernel],
+) {
+    if *rem_col > 0 && *amt > 0 {
+        let take = min_i64(*rem_col, *amt);
+        accumulate_f2210_slice(
+            out,
+            col,
+            take,
+            due_day,
+            end_day,
+            denominator_days,
+            rate_periods,
+        );
+        *rem_col -= take;
+        *amt -= take;
+    }
+}
+
 /// Computes Form 2210 Part III Section B Regular Method underpayment penalty worksheet across
 /// 4 installment columns and up to 4 `IRC § 6621` rate periods, given `sorted_pool` sorted by
 /// civil day (`irs.dft.f2210.2026, p. 4; congress.usc26.2026 §§ 6621, 6654`).
@@ -539,8 +566,11 @@ pub fn compute_f2210_section_b(
         cents: [[0; 4]; 4],
     };
 
-    let mut rem = rem_l1a;
-    if rem[0] <= 0 && rem[1] <= 0 && rem[2] <= 0 && rem[3] <= 0 {
+    let mut rem0 = rem_l1a[0];
+    let mut rem1 = rem_l1a[1];
+    let mut rem2 = rem_l1a[2];
+    let mut rem3 = rem_l1a[3];
+    if rem0 <= 0 && rem1 <= 0 && rem2 <= 0 && rem3 <= 0 {
         return out;
     }
 
@@ -559,42 +589,101 @@ pub fn compute_f2210_section_b(
                 4
             };
             let end_day = min_i64(t, return_due_day);
-            let mut col: usize = 0;
-            while col < k {
-                if rem[col] > 0 && amt > 0 {
-                    let take = min_i64(rem[col], amt);
-                    accumulate_f2210_slice(
-                        &mut out,
-                        col,
-                        take,
-                        due_days[col],
-                        end_day,
-                        denominator_days,
-                        rate_periods,
-                    );
-                    rem[col] -= take;
-                    amt -= take;
-                }
-                col += 1;
+            if k >= 1 {
+                apply_f2210_col(
+                    &mut out,
+                    &mut rem0,
+                    &mut amt,
+                    0,
+                    due_days[0],
+                    end_day,
+                    denominator_days,
+                    rate_periods,
+                );
+            }
+            if k >= 2 {
+                apply_f2210_col(
+                    &mut out,
+                    &mut rem1,
+                    &mut amt,
+                    1,
+                    due_days[1],
+                    end_day,
+                    denominator_days,
+                    rate_periods,
+                );
+            }
+            if k >= 3 {
+                apply_f2210_col(
+                    &mut out,
+                    &mut rem2,
+                    &mut amt,
+                    2,
+                    due_days[2],
+                    end_day,
+                    denominator_days,
+                    rate_periods,
+                );
+            }
+            if k >= 4 {
+                apply_f2210_col(
+                    &mut out,
+                    &mut rem3,
+                    &mut amt,
+                    3,
+                    due_days[3],
+                    end_day,
+                    denominator_days,
+                    rate_periods,
+                );
             }
         }
         p_idx += 1;
     }
 
-    let mut col: usize = 0;
-    while col < 4 {
-        if rem[col] > 0 {
-            accumulate_f2210_slice(
-                &mut out,
-                col,
-                rem[col],
-                due_days[col],
-                return_due_day,
-                denominator_days,
-                rate_periods,
-            );
-        }
-        col += 1;
+    if rem0 > 0 {
+        accumulate_f2210_slice(
+            &mut out,
+            0,
+            rem0,
+            due_days[0],
+            return_due_day,
+            denominator_days,
+            rate_periods,
+        );
+    }
+    if rem1 > 0 {
+        accumulate_f2210_slice(
+            &mut out,
+            1,
+            rem1,
+            due_days[1],
+            return_due_day,
+            denominator_days,
+            rate_periods,
+        );
+    }
+    if rem2 > 0 {
+        accumulate_f2210_slice(
+            &mut out,
+            2,
+            rem2,
+            due_days[2],
+            return_due_day,
+            denominator_days,
+            rate_periods,
+        );
+    }
+    if rem3 > 0 {
+        accumulate_f2210_slice(
+            &mut out,
+            3,
+            rem3,
+            due_days[3],
+            return_due_day,
+            denominator_days,
+            rate_periods,
+        );
     }
 
     out

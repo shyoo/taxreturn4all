@@ -1,7 +1,7 @@
 //! Interview metadata and guided question flow.
 
 use serde::{Deserialize, Serialize};
-use std::collections::HashMap;
+use std::collections::BTreeMap;
 use std::sync::Arc;
 use t4a_graph::{Diagnostic, Graph, Value};
 
@@ -318,7 +318,7 @@ pub struct InterviewRegistry {
     sections: Vec<SectionDef>,
     questions: Vec<QuestionDef>,
     groups: Vec<RepeatGroupDef>,
-    question_index: HashMap<String, usize>,
+    question_index: BTreeMap<String, usize>,
     wildcard_facts: Vec<String>,
 }
 
@@ -358,7 +358,7 @@ impl InterviewRegistry {
         if expansions.is_empty() {
             return;
         }
-        let targets: HashMap<&str, usize> = expansions.iter().copied().collect();
+        let targets: BTreeMap<&str, usize> = expansions.iter().copied().collect();
         if !targets
             .keys()
             .any(|pat| self.question_index.contains_key(*pat))

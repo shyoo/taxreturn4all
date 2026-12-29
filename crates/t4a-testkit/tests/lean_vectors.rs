@@ -2327,7 +2327,8 @@ fn lean_golden_vectors_match_rust_bit_for_bit() {
         .tier1_table
         .iter()
         .map(|r| F2441RateRow {
-            agi_up_to_cents: r.agi_up_to.map(Money::cents),
+            has_agi_cap: r.agi_up_to.is_some(),
+            agi_up_to_cents: r.agi_up_to.map_or(0, Money::cents),
             rate: ExactRate {
                 num: r.rate.numerator(),
                 den: r.rate.denominator(),
@@ -2338,7 +2339,8 @@ fn lean_golden_vectors_match_rust_bit_for_bit() {
         .mfj_tier2_table
         .iter()
         .map(|r| F2441RateRow {
-            agi_up_to_cents: r.agi_up_to.map(Money::cents),
+            has_agi_cap: r.agi_up_to.is_some(),
+            agi_up_to_cents: r.agi_up_to.map_or(0, Money::cents),
             rate: ExactRate {
                 num: r.rate.numerator(),
                 den: r.rate.denominator(),
@@ -2349,7 +2351,8 @@ fn lean_golden_vectors_match_rust_bit_for_bit() {
         .other_tier2_table
         .iter()
         .map(|r| F2441RateRow {
-            agi_up_to_cents: r.agi_up_to.map(Money::cents),
+            has_agi_cap: r.agi_up_to.is_some(),
+            agi_up_to_cents: r.agi_up_to.map_or(0, Money::cents),
             rate: ExactRate {
                 num: r.rate.numerator(),
                 den: r.rate.denominator(),

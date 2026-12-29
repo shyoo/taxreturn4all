@@ -23,7 +23,8 @@ use crate::{max_i64, min_i64};
 /// (`congress.pl119-21.2025 § 70405; irs.dft.f2441.2026 p.1`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct F2441RateRow {
-    pub agi_up_to_cents: Option<i64>,
+    pub has_agi_cap: bool,
+    pub agi_up_to_cents: i64,
     pub rate: ExactRate,
 }
 
@@ -281,6 +282,21 @@ pub const fn compute_f2441_earned_income_limit(
     }
 }
 
+fn lookup_f2441_rate(rows: &[F2441RateRow], agi_cents: i64) -> (bool, ExactRate) {
+    let mut found = false;
+    let mut rate = ExactRate::ZERO;
+    let mut i: usize = 0;
+    while i < rows.len() {
+        let row = rows[i];
+        if !found && (!row.has_agi_cap || agi_cents <= row.agi_up_to_cents) {
+            found = true;
+            rate = row.rate;
+        }
+        i += 1;
+    }
+    (found, rate)
+}
+
 /// Form 2441 line 8: two-tier credit decimal rate lookup by filing status and AGI
 /// (`congress.pl119-21.2025 § 70405; irs.dft.f2441.2026 p.1`).
 pub fn compute_f2441_rate(
@@ -290,30 +306,14 @@ pub fn compute_f2441_rate(
     mfj_tier2: &[F2441RateRow],
     other_tier2: &[F2441RateRow],
 ) -> ExactRate {
-    let mut i: usize = 0;
-    while i < tier1.len() {
-        let matched = match tier1[i].agi_up_to_cents {
-            Some(cap) => agi_cents <= cap,
-            None => true,
-        };
-        if matched {
-            return tier1[i].rate;
-        }
-        i += 1;
+    let (found1, rate1) = lookup_f2441_rate(tier1, agi_cents);
+    if found1 {
+        rate1
+    } else {
+        let tier2 = if is_mfj { mfj_tier2 } else { other_tier2 };
+        let (_, rate2) = lookup_f2441_rate(tier2, agi_cents);
+        rate2
     }
-    let tier2 = if is_mfj { mfj_tier2 } else { other_tier2 };
-    let mut j: usize = 0;
-    while j < tier2.len() {
-        let matched = match tier2[j].agi_up_to_cents {
-            Some(cap) => agi_cents <= cap,
-            None => true,
-        };
-        if matched {
-            return tier2[j].rate;
-        }
-        j += 1;
-    }
-    ExactRate::ZERO
 }
 
 /// Form 2441 line 9a: tentative credit `line 6 * line 8` rounded to whole dollars
@@ -1431,20 +1431,24 @@ mod tests {
 
         let tier1 = [
             F2441RateRow {
-                agi_up_to_cents: Some(d(15_000)),
+                has_agi_cap: true,
+                agi_up_to_cents: d(15_000),
                 rate: normalize_rate(50, 100),
             },
             F2441RateRow {
-                agi_up_to_cents: Some(d(45_000)),
+                has_agi_cap: true,
+                agi_up_to_cents: d(45_000),
                 rate: normalize_rate(35, 100),
             },
         ];
         let mfj_t2 = [F2441RateRow {
-            agi_up_to_cents: None,
+            has_agi_cap: false,
+            agi_up_to_cents: 0,
             rate: normalize_rate(20, 100),
         }];
         let oth_t2 = [F2441RateRow {
-            agi_up_to_cents: None,
+            has_agi_cap: false,
+            agi_up_to_cents: 0,
             rate: normalize_rate(20, 100),
         }];
         let credit = compute_f2441_credit(
