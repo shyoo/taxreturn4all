@@ -409,6 +409,9 @@ fn group_thousands(mut n: u64) -> String {
     groups.join(",")
 }
 
+#[cfg(kani)]
+mod kani_proofs;
+
 #[cfg(test)]
 mod tests {
     #[test]

@@ -12,6 +12,9 @@ mod schc_interview;
 pub mod session;
 pub mod types;
 
+#[cfg(kani)]
+mod kani_proofs;
+
 use std::collections::HashMap;
 use std::sync::{Arc, OnceLock, RwLock};
 
