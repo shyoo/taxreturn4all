@@ -3,6 +3,9 @@
 use super::{bool_node, money};
 use t4a_graph::{Graph, GraphError};
 use t4a_money::Money;
+use t4a_tax_kernel::core_forms::{
+    compute_schb_dividend_total, compute_schb_interest_total, compute_schb_required,
+};
 
 const CITE: &str = "irs.i1040sb.2025, pp. 1-3; irs.f1040.2025, p. 1";
 
@@ -50,9 +53,11 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
             "us.k1.total_interest",
         ],
         |c| {
-            c.get_money("us.documents.taxable_interest")
-                + c.get_money("us.interest.direct")
-                + c.get_money("us.k1.total_interest")
+            Money::from_cents(compute_schb_interest_total(&[
+                c.get_money("us.documents.taxable_interest").cents(),
+                c.get_money("us.interest.direct").cents(),
+                c.get_money("us.k1.total_interest").cents(),
+            ]))
         },
     )?;
 
@@ -79,10 +84,12 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
             "us.f8814.total_l9",
         ],
         |c| {
-            c.get_money("us.documents.ordinary_dividends")
-                + c.get_money("us.dividends.ordinary_direct")
-                + c.get_money("us.k1.total_ordinary_dividends")
-                + c.get_money("us.f8814.total_l9")
+            Money::from_cents(compute_schb_dividend_total(&[
+                c.get_money("us.documents.ordinary_dividends").cents(),
+                c.get_money("us.dividends.ordinary_direct").cents(),
+                c.get_money("us.k1.total_ordinary_dividends").cents(),
+                c.get_money("us.f8814.total_l9").cents(),
+            ]))
         },
     )?;
 
@@ -126,11 +133,13 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
                     Some(CITE.into()),
                 );
             }
-            c.get_money("us.schb.l4") > threshold
-                || c.get_money("us.schb.l6") > threshold
-                || c.get_bool("us.schb.l7a")
-                || c.get_bool("us.schb.l7a.account")
-                || c.get_bool("us.schb.l8")
+            compute_schb_required(
+                c.get_money("us.schb.l4").cents(),
+                c.get_money("us.schb.l6").cents(),
+                threshold.cents(),
+                c.get_bool("us.schb.l7a") || c.get_bool("us.schb.l7a.account"),
+                c.get_bool("us.schb.l8"),
+            )
         },
     )?;
 

@@ -5,7 +5,12 @@ use crate::Params;
 use crate::tax_computation::{qdcgt_worksheet, regular_tax, schedule_d_tax_worksheet};
 use t4a_graph::{Graph, GraphError};
 use t4a_model::FilingStatus;
-use t4a_money::Money;
+use t4a_money::{ExactRate, Money};
+use t4a_tax_kernel::core_forms::{
+    compute_f1040_agi, compute_f1040_applied_to_est, compute_f1040_non_itemizer_charity,
+    compute_f1040_nonrefundable_credit_cap, compute_f1040_other_payments, compute_f1040_refund,
+    compute_f1040_settlement, compute_f1040_taxable_income, compute_f1040_total_payments,
+};
 
 const CITE_1040: &str =
     "irs.f1040.2025, pp. 1-2; irs.f1040es.2026, pp. 10-12; irs.p505.2026, pp. 31-39";
@@ -244,7 +249,12 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         "Total income (line 9) minus adjustments (line 10)",
         CITE_1040,
         &["us.f1040.l9", "us.f1040.l10"],
-        |c| c.get_money("us.f1040.l9") - c.get_money("us.f1040.l10"),
+        |c| {
+            Money::from_cents(compute_f1040_agi(
+                c.get_money("us.f1040.l9").cents(),
+                c.get_money("us.f1040.l10").cents(),
+            ))
+        },
     )?;
     super::copy(g, "us.f1040.l11b", "us.f1040.l11a", CITE_1040)?;
 
@@ -399,12 +409,16 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
             }
             let p = Params::load();
             let cap = p.charity_cap(status(c));
-            let agi_cap = c
-                .get_money("us.f1040.l11b")
-                .non_negative()
-                .mul_rate(p.charity_non_itemizer.agi_limit_rate)
-                .round_dollars();
-            cash.min(cap).min(agi_cap)
+            let agi_rate = ExactRate {
+                num: p.charity_non_itemizer.agi_limit_rate.numerator(),
+                den: p.charity_non_itemizer.agi_limit_rate.denominator(),
+            };
+            Money::from_cents(compute_f1040_non_itemizer_charity(
+                cash.cents(),
+                cap.cents(),
+                c.get_money("us.f1040.l11b").cents(),
+                agi_rate,
+            ))
         },
     )?;
 
@@ -432,7 +446,12 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         "max(0, AGI - total deductions)",
         CITE_1040,
         &["us.f1040.l11b", "us.f1040.l14"],
-        |c| (c.get_money("us.f1040.l11b") - c.get_money("us.f1040.l14")).non_negative(),
+        |c| {
+            Money::from_cents(compute_f1040_taxable_income(
+                c.get_money("us.f1040.l11b").cents(),
+                c.get_money("us.f1040.l14").cents(),
+            ))
+        },
     )?;
 
     // Tax computation method determination and worksheets
@@ -679,7 +698,15 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         "max(0, line 18 - line 21)",
         CITE_1040,
         &["us.f1040.l18", "us.f1040.l21"],
-        |c| (c.get_money("us.f1040.l18") - c.get_money("us.f1040.l21")).non_negative(),
+        |c| {
+            Money::from_cents(
+                compute_f1040_nonrefundable_credit_cap(
+                    c.get_money("us.f1040.l18").cents(),
+                    c.get_money("us.f1040.l21").cents(),
+                )
+                .tax_after_credits_cents,
+            )
+        },
     )?;
     super::copy(g, "us.f1040.l23", "us.sch2.l21", CITE_1040)?;
     super::sum(
@@ -755,22 +782,32 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
             "us.sch3a.l8",
         ],
         |c| {
-            (c.get_money("us.f1040.l27a")
-                + c.get_money("us.f1040.l28")
-                + c.get_money("us.f1040.l29")
-                + c.get_money("us.f1040.l30")
-                + c.get_money("us.f1040.l31")
-                - c.get_money("us.sch3a.l8"))
-            .non_negative()
+            Money::from_cents(compute_f1040_other_payments(
+                &[
+                    c.get_money("us.f1040.l27a").cents(),
+                    c.get_money("us.f1040.l28").cents(),
+                    c.get_money("us.f1040.l29").cents(),
+                    c.get_money("us.f1040.l30").cents(),
+                    c.get_money("us.f1040.l31").cents(),
+                ],
+                c.get_money("us.sch3a.l8").cents(),
+            ))
         },
     )?;
-    super::sum(
+    money(
         g,
         "us.f1040.l33",
         "Form 1040 line 33: Total payments",
         "Lines 25d + 26 + 32",
         CITE_1040,
         &["us.f1040.l25d", "us.f1040.l26", "us.f1040.l32"],
+        |c| {
+            Money::from_cents(compute_f1040_total_payments(
+                c.get_money("us.f1040.l25d").cents(),
+                c.get_money("us.f1040.l26").cents(),
+                c.get_money("us.f1040.l32").cents(),
+            ))
+        },
     )?;
 
     money(
@@ -800,7 +837,17 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         "max(0, total payments - total tax)",
         CITE_1040,
         &["us.f1040.l33", "us.f1040.l24"],
-        |c| (c.get_money("us.f1040.l33") - c.get_money("us.f1040.l24")).non_negative(),
+        |c| {
+            Money::from_cents(
+                compute_f1040_settlement(
+                    c.get_money("us.f1040.l24").cents(),
+                    0,
+                    c.get_money("us.f1040.l33").cents(),
+                    0,
+                )
+                .overpaid_cents,
+            )
+        },
     )?;
 
     money(
@@ -815,10 +862,11 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
             "us.f1040.l38",
         ],
         |c| {
-            let avail = (c.get_money("us.f1040.l34") - c.get_money("us.f1040.l38")).non_negative();
-            c.get_money("us.refund.apply_to_estimated_tax")
-                .non_negative()
-                .min(avail)
+            Money::from_cents(compute_f1040_applied_to_est(
+                c.get_money("us.f1040.l34").cents(),
+                c.get_money("us.f1040.l38").cents(),
+                c.get_money("us.refund.apply_to_estimated_tax").cents(),
+            ))
         },
     )?;
 
@@ -830,10 +878,11 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         CITE_1040,
         &["us.f1040.l34", "us.f1040.l38", "us.f1040.l36"],
         |c| {
-            (c.get_money("us.f1040.l34")
-                - c.get_money("us.f1040.l38")
-                - c.get_money("us.f1040.l36"))
-            .non_negative()
+            Money::from_cents(compute_f1040_refund(
+                c.get_money("us.f1040.l34").cents(),
+                c.get_money("us.f1040.l38").cents(),
+                c.get_money("us.f1040.l36").cents(),
+            ))
         },
     )?;
 
@@ -845,9 +894,15 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         CITE_1040,
         &["us.f1040.l24", "us.f1040.l38", "us.f1040.l33"],
         |c| {
-            (c.get_money("us.f1040.l24") + c.get_money("us.f1040.l38")
-                - c.get_money("us.f1040.l33"))
-            .non_negative()
+            Money::from_cents(
+                compute_f1040_settlement(
+                    c.get_money("us.f1040.l24").cents(),
+                    c.get_money("us.f1040.l38").cents(),
+                    c.get_money("us.f1040.l33").cents(),
+                    0,
+                )
+                .amount_owed_cents,
+            )
         },
     )?;
 

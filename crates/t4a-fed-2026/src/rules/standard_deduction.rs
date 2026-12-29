@@ -5,6 +5,10 @@ use crate::Params;
 use t4a_graph::{EvalContext, Graph, GraphError};
 use t4a_model::FilingStatus;
 use t4a_money::Money;
+use t4a_tax_kernel::core_forms::{
+    StandardDeductionParams, compute_additional_standard_deduction, compute_standard_deduction,
+    count_additional_std_ded_conditions,
+};
 
 const CITE: &str = "irs.rp-25-32.2025 § 4.14, p. 18; irs.p505.2026, Worksheet 2-4, p. 35; congress.pl119-21.2025 § 70102, pp. 88-89";
 
@@ -56,22 +60,13 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         ],
         |c| {
             let fs = status(c);
-            let mut n = 0;
-            if c.get_bool("us.std_ded.taxpayer_65_or_older") {
-                n += 1;
-            }
-            if c.get_bool("us.taxpayer.is_blind") {
-                n += 1;
-            }
-            if matches!(fs, FilingStatus::Mfj | FilingStatus::Mfs) {
-                if c.get_bool("us.std_ded.spouse_65_or_older") {
-                    n += 1;
-                }
-                if c.get_bool("us.spouse.is_blind") {
-                    n += 1;
-                }
-            }
-            n
+            count_additional_std_ded_conditions(
+                c.get_bool("us.std_ded.taxpayer_65_or_older"),
+                c.get_bool("us.taxpayer.is_blind"),
+                matches!(fs, FilingStatus::Mfj | FilingStatus::Mfs),
+                c.get_bool("us.std_ded.spouse_65_or_older"),
+                c.get_bool("us.spouse.is_blind"),
+            )
         },
     )?;
 
@@ -112,7 +107,10 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         |c| {
             let p = Params::load();
             let count = c.get_integer("us.std_ded.additional_count");
-            Money::from_cents(p.standard_deduction.additional(status(c)).cents() * count)
+            Money::from_cents(compute_additional_standard_deduction(
+                p.standard_deduction.additional(status(c)).cents(),
+                count,
+            ))
         },
     )?;
 
@@ -133,28 +131,26 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
             "us.schc.total_net_profit",
         ],
         |c| {
-            if c.get_bool("us.std_ded.ineligible") {
-                return Money::ZERO;
-            }
             let p = Params::load();
             let fs = status(c);
             let basic = c.get_money("us.std_deduction.basic");
             let additional = c.get_money("us.std_deduction.additional");
             let dependent = c.get_bool("us.taxpayer.can_be_claimed_as_dependent")
                 || (fs == FilingStatus::Mfj && c.get_bool("us.spouse.can_be_claimed_as_dependent"));
-            if dependent {
-                let earned = (c.get_money("us.documents.wages")
-                    + c.get_money("us.schc.total_net_profit"))
-                .non_negative();
-                let dep_basic = p
-                    .standard_deduction
-                    .dependent_min
-                    .max(earned + p.standard_deduction.dependent_earned_add)
-                    .min(basic);
-                dep_basic + additional
-            } else {
-                basic + additional
-            }
+            let earned =
+                c.get_money("us.documents.wages") + c.get_money("us.schc.total_net_profit");
+            Money::from_cents(compute_standard_deduction(
+                c.get_bool("us.std_ded.ineligible"),
+                dependent,
+                additional.cents(),
+                earned.cents(),
+                StandardDeductionParams {
+                    basic_cents: basic.cents(),
+                    additional_per_condition_cents: p.standard_deduction.additional(fs).cents(),
+                    dependent_min_cents: p.standard_deduction.dependent_min.cents(),
+                    dependent_earned_add_cents: p.standard_deduction.dependent_earned_add.cents(),
+                },
+            ))
         },
     )?;
 
