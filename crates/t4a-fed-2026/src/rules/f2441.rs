@@ -4,7 +4,33 @@
 //! `irs.dft.f2441.2026` pp.1-2, `irs.dft.i2441.2026` pp.1-7, `irs.p503.2025` pp.1-13.
 
 use super::*;
-use crate::{Params, Phase2Params};
+use crate::{DependentCareRateRow, Params, Phase2Params};
+use t4a_money::ExactRate;
+use t4a_tax_kernel::family_education::{
+    F2441MonthInput, F2441RateRow, compute_f2441_allowable_expenses,
+    compute_f2441_credit_after_limit, compute_f2441_dcb_deductible, compute_f2441_dcb_earned_limit,
+    compute_f2441_dcb_employee_benefits, compute_f2441_dcb_excluded,
+    compute_f2441_dcb_statutory_limit, compute_f2441_dcb_taxable,
+    compute_f2441_deemed_monthly_income, compute_f2441_deemed_total_earned_income,
+    compute_f2441_earned_income_limit, compute_f2441_expense_limit, compute_f2441_liability_limit,
+    compute_f2441_monthly_earned_income, compute_f2441_net_benefits, compute_f2441_net_w2_benefits,
+    compute_f2441_part3_credit_expenses, compute_f2441_rate, compute_f2441_remaining_expense_limit,
+    compute_f2441_se_earned_income_adj, compute_f2441_tentative_credit,
+};
+
+fn to_exact(r: Rate) -> ExactRate {
+    ExactRate {
+        num: r.numerator(),
+        den: r.denominator(),
+    }
+}
+
+fn to_rate_row(r: &DependentCareRateRow) -> F2441RateRow {
+    F2441RateRow {
+        agi_up_to_cents: r.agi_up_to.map(Money::cents),
+        rate: to_exact(r.rate),
+    }
+}
 
 const C: &str = "congress.pl119-21.2025 §§ 70404-70405; irs.dft.f2441.2026 pp.1-2; irs.dft.i2441.2026 pp.1-7; irs.p503.2025 pp.1-13";
 
@@ -157,9 +183,11 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         C,
         &["us.f2441.l12", "us.f2441.l13", "us.f2441.l14"],
         |c| {
-            (c.get_money("us.f2441.l12") + c.get_money("us.f2441.l13")
-                - c.get_money("us.f2441.l14"))
-            .non_negative()
+            Money::from_cents(compute_f2441_net_benefits(
+                c.get_money("us.f2441.l12").cents(),
+                c.get_money("us.f2441.l13").cents(),
+                c.get_money("us.f2441.l14").cents(),
+            ))
         },
     )?;
 
@@ -296,10 +324,11 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         C,
         &["us.f2441.l17", "us.f2441.l18", "us.f2441.l19"],
         |c| {
-            c.get_money("us.f2441.l17")
-                .min(c.get_money("us.f2441.l18"))
-                .min(c.get_money("us.f2441.l19"))
-                .non_negative()
+            Money::from_cents(compute_f2441_dcb_earned_limit(
+                c.get_money("us.f2441.l17").cents(),
+                c.get_money("us.f2441.l18").cents(),
+                c.get_money("us.f2441.l19").cents(),
+            ))
         },
     )?;
 
@@ -320,16 +349,13 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         ],
         |c| {
             let p = &Phase2Params::load().dependent_care;
-            let limit = if status(c) == FilingStatus::Mfs && !is_considered_unmarried(c) {
-                p.benefit_exclusion_mfs
-            } else {
-                p.benefit_exclusion_other
-            };
-            if let Some(plan_max) = c.get("us.dcare.plan_max").as_money() {
-                limit.min(plan_max)
-            } else {
-                limit
-            }
+            let plan_max = c.get("us.dcare.plan_max").as_money().map(Money::cents);
+            Money::from_cents(compute_f2441_dcb_statutory_limit(
+                status(c) == FilingStatus::Mfs && !is_considered_unmarried(c),
+                p.benefit_exclusion_mfs.cents(),
+                p.benefit_exclusion_other.cents(),
+                plan_max,
+            ))
         },
     )?;
 
@@ -358,7 +384,12 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         "line 15 - line 22",
         C,
         &["us.f2441.l15", "us.f2441.l22"],
-        |c| (c.get_money("us.f2441.l15") - c.get_money("us.f2441.l22")).non_negative(),
+        |c| {
+            Money::from_cents(compute_f2441_dcb_employee_benefits(
+                c.get_money("us.f2441.l15").cents(),
+                c.get_money("us.f2441.l22").cents(),
+            ))
+        },
     )?;
 
     // Line 24: Deductible benefits
@@ -370,9 +401,11 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         C,
         &["us.f2441.l20", "us.f2441.l21", "us.f2441.l22"],
         |c| {
-            c.get_money("us.f2441.l20")
-                .min(c.get_money("us.f2441.l21"))
-                .min(c.get_money("us.f2441.l22"))
+            Money::from_cents(compute_f2441_dcb_deductible(
+                c.get_money("us.f2441.l20").cents(),
+                c.get_money("us.f2441.l21").cents(),
+                c.get_money("us.f2441.l22").cents(),
+            ))
         },
     )?;
 
@@ -390,12 +423,12 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
             "us.f2441.l24",
         ],
         |c| {
-            let min_20_21 = c.get_money("us.f2441.l20").min(c.get_money("us.f2441.l21"));
-            if c.get_money("us.f2441.l22").is_zero() {
-                min_20_21
-            } else {
-                (min_20_21 - c.get_money("us.f2441.l24")).non_negative()
-            }
+            Money::from_cents(compute_f2441_dcb_excluded(
+                c.get_money("us.f2441.l20").cents(),
+                c.get_money("us.f2441.l21").cents(),
+                c.get_money("us.f2441.l22").cents(),
+                c.get_money("us.f2441.l24").cents(),
+            ))
         },
     )?;
 
@@ -407,7 +440,12 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         "max(0, line 23 - line 25)",
         C,
         &["us.f2441.l23", "us.f2441.l25"],
-        |c| (c.get_money("us.f2441.l23") - c.get_money("us.f2441.l25")).non_negative(),
+        |c| {
+            Money::from_cents(compute_f2441_dcb_taxable(
+                c.get_money("us.f2441.l23").cents(),
+                c.get_money("us.f2441.l25").cents(),
+            ))
+        },
     )?;
 
     // Line 27: Dollar limit based on qualifying persons count ($3,000 or $6,000)
@@ -421,13 +459,11 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         |c| {
             let p = &Phase2Params::load().dependent_care;
             let count = c.get_integer("us.f2441.qualifying_persons_count");
-            if count >= 2 {
-                p.expense_limit_two_or_more
-            } else if count == 1 {
-                p.expense_limit_one
-            } else {
-                Money::ZERO
-            }
+            Money::from_cents(compute_f2441_expense_limit(
+                count,
+                p.expense_limit_one.cents(),
+                p.expense_limit_two_or_more.cents(),
+            ))
         },
     )?;
 
@@ -449,7 +485,12 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         "max(0, line 27 - line 28)",
         C,
         &["us.f2441.l27", "us.f2441.l28"],
-        |c| (c.get_money("us.f2441.l27") - c.get_money("us.f2441.l28")).non_negative(),
+        |c| {
+            Money::from_cents(compute_f2441_remaining_expense_limit(
+                c.get_money("us.f2441.l27").cents(),
+                c.get_money("us.f2441.l28").cents(),
+            ))
+        },
     )?;
 
     // Line 30: Qualifying care expenses incurred and paid in 2026 (net of line 28 benefits)
@@ -482,11 +523,12 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
             "us.f2441.l30",
         ],
         |c| {
-            if c.get_money("us.f2441.l27") <= c.get_money("us.f2441.l28") {
-                Money::ZERO
-            } else {
-                c.get_money("us.f2441.l29").min(c.get_money("us.f2441.l30"))
-            }
+            Money::from_cents(compute_f2441_part3_credit_expenses(
+                c.get_money("us.f2441.l27").cents(),
+                c.get_money("us.f2441.l28").cents(),
+                c.get_money("us.f2441.l29").cents(),
+                c.get_money("us.f2441.l30").cents(),
+            ))
         },
     )?;
 
@@ -507,13 +549,13 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
             "us.f2441.l30",
         ],
         |c| {
-            if c.get_money("us.f2441.l12") > Money::ZERO
-                || c.get_money("us.f2441.l13") > Money::ZERO
-            {
-                c.get_money("us.f2441.l31")
-            } else {
-                c.get_money("us.f2441.l30").min(c.get_money("us.f2441.l27"))
-            }
+            Money::from_cents(compute_f2441_allowable_expenses(
+                c.get_money("us.f2441.l12").cents(),
+                c.get_money("us.f2441.l13").cents(),
+                c.get_money("us.f2441.l31").cents(),
+                c.get_money("us.f2441.l27").cents(),
+                c.get_money("us.f2441.l30").cents(),
+            ))
         },
     )?;
 
@@ -616,13 +658,12 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
             "us.mfs.paid_over_half_home_cost",
         ],
         |c| {
-            if status(c) == FilingStatus::Mfs && !is_considered_unmarried(c) {
-                return Money::ZERO;
-            }
-            c.get_money("us.f2441.l3")
-                .min(c.get_money("us.f2441.l4"))
-                .min(c.get_money("us.f2441.l5"))
-                .non_negative()
+            Money::from_cents(compute_f2441_earned_income_limit(
+                status(c) == FilingStatus::Mfs && !is_considered_unmarried(c),
+                c.get_money("us.f2441.l3").cents(),
+                c.get_money("us.f2441.l4").cents(),
+                c.get_money("us.f2441.l5").cents(),
+            ))
         },
     )?;
 
@@ -638,9 +679,19 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         C,
         &["us.filing_status", "us.f2441.l7"],
         |c| {
-            let agi = c.get_money("us.f2441.l7");
-            let rate = Phase2Params::load().dependent_care.rate_for(status(c), agi);
-            Value::Rate(rate)
+            let p = &Phase2Params::load().dependent_care;
+            let tier1: Vec<F2441RateRow> = p.tier1_table.iter().map(to_rate_row).collect();
+            let mfj_tier2: Vec<F2441RateRow> = p.mfj_tier2_table.iter().map(to_rate_row).collect();
+            let other_tier2: Vec<F2441RateRow> =
+                p.other_tier2_table.iter().map(to_rate_row).collect();
+            let er = compute_f2441_rate(
+                c.get_money("us.f2441.l7").cents(),
+                status(c) == FilingStatus::Mfj,
+                &tier1,
+                &mfj_tier2,
+                &other_tier2,
+            );
+            Value::Rate(Rate::new(er.num, er.den))
         },
     )?;
 
@@ -655,7 +706,7 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         |c| {
             let l6 = c.get_money("us.f2441.l6");
             let l8 = c.get("us.f2441.l8").as_rate().unwrap_or(Rate::ZERO);
-            l6.mul_rate_dollars(l8)
+            Money::from_cents(compute_f2441_tentative_credit(l6.cents(), to_exact(l8)))
         },
     )?;
 
@@ -695,9 +746,11 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         C,
         &["us.f1040.l18", "us.sch3.l1", "us.sch3.l6l"],
         |c| {
-            let tax = c.get_money("us.f1040.l18");
-            let prior_credits = c.get_money("us.sch3.l1") + c.get_money("us.sch3.l6l");
-            (tax - prior_credits).non_negative()
+            Money::from_cents(compute_f2441_liability_limit(
+                c.get_money("us.f1040.l18").cents(),
+                c.get_money("us.sch3.l1").cents(),
+                c.get_money("us.sch3.l6l").cents(),
+            ))
         },
     )?;
 
@@ -709,7 +762,12 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         "min(line 9c, line 10)",
         C,
         &["us.f2441.l9c", "us.f2441.l10"],
-        |c| c.get_money("us.f2441.l9c").min(c.get_money("us.f2441.l10")),
+        |c| {
+            Money::from_cents(compute_f2441_credit_after_limit(
+                c.get_money("us.f2441.l9c").cents(),
+                c.get_money("us.f2441.l10").cents(),
+            ))
+        },
     )?;
 
     Ok(())
@@ -884,39 +942,35 @@ fn monthly_earned_income(c: &EvalContext, person: &str, deemed_monthly: Money) -
         "taxpayer"
     };
     let is_mfj = status(c) == FilingStatus::Mfj;
-    let mut total = Money::ZERO;
+    let mut months = [F2441MonthInput {
+        actual_cents: 0,
+        is_student_or_disabled: false,
+        other_actual_cents: 0,
+        other_student_or_disabled: false,
+    }; 12];
 
-    for m in 1..=12 {
-        let actual = c.get_money(&format!("us.{person}.dcare.month.{m}.earned_income"));
-        let is_sd = c.get_bool(&format!("us.{person}.dcare.month.{m}.student_or_disabled"));
-
-        if !is_sd {
-            total += actual;
-        } else {
-            let other_sd =
-                is_mfj && c.get_bool(&format!("us.{other}.dcare.month.{m}.student_or_disabled"));
-            let qualifies_for_deemed = if other_sd {
-                let other_actual =
-                    c.get_money(&format!("us.{other}.dcare.month.{m}.earned_income"));
-                if actual < other_actual {
-                    true
-                } else if actual > other_actual {
-                    false
-                } else {
-                    person == "taxpayer"
-                }
-            } else {
-                true
-            };
-
-            if qualifies_for_deemed {
-                total += actual.max(deemed_monthly);
-            } else {
-                total += actual;
-            }
-        }
+    for (idx, slot) in months.iter_mut().enumerate() {
+        let m = idx + 1;
+        *slot = F2441MonthInput {
+            actual_cents: c
+                .get_money(&format!("us.{person}.dcare.month.{m}.earned_income"))
+                .cents(),
+            is_student_or_disabled: c
+                .get_bool(&format!("us.{person}.dcare.month.{m}.student_or_disabled")),
+            other_actual_cents: c
+                .get_money(&format!("us.{other}.dcare.month.{m}.earned_income"))
+                .cents(),
+            other_student_or_disabled: c
+                .get_bool(&format!("us.{other}.dcare.month.{m}.student_or_disabled")),
+        };
     }
-    total
+
+    Money::from_cents(compute_f2441_monthly_earned_income(
+        &months,
+        is_mfj,
+        person == "taxpayer",
+        deemed_monthly.cents(),
+    ))
 }
 
 fn compute_earned_income(c: &EvalContext, person: &str, exclude_benefits: bool) -> Money {
@@ -955,11 +1009,11 @@ fn compute_earned_income(c: &EvalContext, person: &str, exclude_benefits: bool) 
     }
 
     let p = &Phase2Params::load().dependent_care;
-    let deemed_per_month = if c.get_integer("us.f2441.qualifying_persons_count") >= 2 {
-        p.deemed_monthly_income_two_or_more
-    } else {
-        p.deemed_monthly_income_one
-    };
+    let deemed_per_month = Money::from_cents(compute_f2441_deemed_monthly_income(
+        c.get_integer("us.f2441.qualifying_persons_count"),
+        p.deemed_monthly_income_one.cents(),
+        p.deemed_monthly_income_two_or_more.cents(),
+    ));
 
     if has_monthly_data(c, person) {
         let monthly = monthly_earned_income(c, person, deemed_per_month);
@@ -985,11 +1039,12 @@ fn compute_earned_income(c: &EvalContext, person: &str, exclude_benefits: bool) 
 
     let se_profit = c.get_money(&format!("us.schc.{person}.net_profit"));
     let se_tax = c.get_money(&format!("us.schse.{person}.l12"));
-    let half_se = se_tax
-        .mul_rate(Params::load().se_tax.deductible_fraction)
-        .round_dollars();
     has_actual_earnings |= !se_profit.is_zero();
-    total += se_profit - half_se;
+    total += Money::from_cents(compute_f2441_se_earned_income_adj(
+        se_profit.cents(),
+        se_tax.cents(),
+        to_exact(Params::load().se_tax.deductible_fraction),
+    ));
 
     let person_months = months(c, person);
     let active = !expenses_paid_total(c).is_zero()
@@ -1023,7 +1078,11 @@ fn compute_earned_income(c: &EvalContext, person: &str, exclude_benefits: bool) 
                 "irs.dft.i2441.2026 p.4, If You or Your Spouse Was a Student or Disabled",
             );
         }
-        total = total.max(times(deemed_per_month, person_months.clamp(0, 12)));
+        total = Money::from_cents(compute_f2441_deemed_total_earned_income(
+            total.cents(),
+            deemed_per_month.cents(),
+            person_months,
+        ));
     }
     total
 }
@@ -1059,7 +1118,10 @@ fn net_benefits(c: &EvalContext, person: &str) -> Money {
             Some("irs.dft.i2441.2026 p.5, Line 12".into()),
         );
     }
-    (gross - included).non_negative()
+    Money::from_cents(compute_f2441_net_w2_benefits(
+        gross.cents(),
+        included.cents(),
+    ))
 }
 
 fn register_checks(g: &mut Graph) -> Result<(), GraphError> {

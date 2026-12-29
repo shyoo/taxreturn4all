@@ -10,6 +10,11 @@ use super::{money, node, sum, unsupported};
 use crate::{Phase3Params, TAX_YEAR};
 use t4a_graph::{Date, EvalContext, Graph, GraphError, Value};
 use t4a_money::Money;
+use t4a_tax_kernel::family_education::{
+    compute_f8283_section_a_effective_fmv, compute_f8283_section_a_waivers,
+    compute_f8283_section_b_deductible_claim, is_f8283_appraisal_too_early,
+    is_f8283_held_over_months, is_f8283_required, requires_f8283_section_b_by_value,
+};
 
 const CITE_A: &str = "irs.f8283.2025, p. 1; irs.i8283.2025, pp. 1-8";
 const CITE_B: &str =
@@ -57,20 +62,6 @@ fn parse_ymd(s: &str) -> Option<(i32, i32, i32)> {
     Some((y, m, d))
 }
 
-fn days_from_civil(year: i32, month: u8, day: u8) -> i64 {
-    let mut y = i64::from(year);
-    let m = i64::from(month);
-    let d = i64::from(day);
-    if m <= 2 {
-        y -= 1;
-    }
-    let era = if y >= 0 { y } else { y - 399 } / 400;
-    let yoe = y - era * 400;
-    let doy = (153 * (m + if m > 2 { -3 } else { 9 }) + 2) / 5 + d - 1;
-    let doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
-    era * 146_097 + doe - 719_468
-}
-
 fn is_nonresponsive_text(s: &str) -> bool {
     s.trim().eq_ignore_ascii_case("available upon request")
 }
@@ -90,8 +81,13 @@ fn infer_a_held_over_12_months(
     if let (Some((ay, am)), Some((cy, cm, _))) =
         (parse_year_month(date_acquired), parse_ymd(date_contributed))
     {
-        let months = (cy - ay) * 12 + (cm - am);
-        return months > Phase3Params::load().f8283.long_term_holding_months;
+        return is_f8283_held_over_months(
+            ay,
+            am,
+            cy,
+            cm,
+            Phase3Params::load().f8283.long_term_holding_months,
+        );
     }
     is_security || matches!(category, "capital_gain_first" | "capital_gain_other")
 }
@@ -116,8 +112,13 @@ fn infer_b_held_over_12_months(
         return b;
     }
     if let (Some((ay, am)), Some(dr)) = (parse_year_month(date_acquired), date_received) {
-        let months = (dr.year - ay) * 12 + (i32::from(dr.month) - am);
-        return months > Phase3Params::load().f8283.long_term_holding_months;
+        return is_f8283_held_over_months(
+            ay,
+            am,
+            dr.year,
+            i32::from(dr.month),
+            Phase3Params::load().f8283.long_term_holding_months,
+        );
     }
     matches!(category, "capital_gain_first" | "capital_gain_other")
 }
@@ -569,7 +570,12 @@ fn evaluate_section_a(c: &EvalContext, emit_diagnostics: bool) -> Vec<F8283ARowE
         }
 
         // Section B boundary (> $5,000 non-exempt item or similar-item group)
-        if !*is_sec && !vehicle_section_a_exempt && row.group_fmv > t.appraisal {
+        if requires_f8283_section_b_by_value(
+            *is_sec,
+            vehicle_section_a_exempt,
+            row.group_fmv.cents(),
+            t.appraisal.cents(),
+        ) {
             row.effective_fmv = Money::ZERO;
             row.valid_for_section_a = false;
             if emit_diagnostics {
@@ -616,18 +622,26 @@ fn evaluate_section_a(c: &EvalContext, emit_diagnostics: bool) -> Vec<F8283ARowE
         }
 
         // Basis cap for short-term, ordinary_first, or 50% basis election (when basis provided)
-        let cap_basis = (!*held_12
-            || row.category == "ordinary_first"
-            || (row.category == "capital_gain_first" && elects_50pct_basis))
-            && row.basis > Money::ZERO;
-        if cap_basis && row.raw_fmv > row.basis {
-            row.effective_fmv = row.basis;
-        }
+        row.effective_fmv = Money::from_cents(compute_f8283_section_a_effective_fmv(
+            row.raw_fmv.cents(),
+            row.basis.cents(),
+            *held_12,
+            row.category == "ordinary_first",
+            row.category == "capital_gain_first",
+            elects_50pct_basis,
+        ));
 
-        row.cols_efg_waived = row.group_fmv <= t.form8283;
-        row.col_e_waived = row.cols_efg_waived || (*is_sec && !*held_12);
-        row.col_f_waived = row.cols_efg_waived;
-        row.col_g_waived = row.cols_efg_waived || (*is_sec && *held_12 && !elects_50pct_basis);
+        let waivers = compute_f8283_section_a_waivers(
+            row.group_fmv.cents(),
+            t.form8283.cents(),
+            *is_sec,
+            *held_12,
+            elects_50pct_basis,
+        );
+        row.cols_efg_waived = waivers.cols_efg_waived;
+        row.col_e_waived = waivers.col_e_waived;
+        row.col_f_waived = waivers.col_f_waived;
+        row.col_g_waived = waivers.col_g_waived;
     }
 
     rows
@@ -940,18 +954,24 @@ fn evaluate_section_b(c: &EvalContext, emit_diagnostics: bool) -> F8283BEval {
                 );
             }
         }
-        if let Some(recv_d) = p5_date_received {
-            let days_before = days_from_civil(recv_d.year, recv_d.month, recv_d.day)
-                - days_from_civil(signed_d.year, signed_d.month, signed_d.day);
-            if days_before > t.earliest_appraisal_days_before {
-                blocked = true;
-                if emit_diagnostics {
-                    c.emit_error(
-                        "Qualified appraisal valuation/signing date cannot be earlier than 60 days before the contribution date",
-                        vec!["us.f8283.b.p4.date_signed".into()],
-                        Some(CITE_B.into()),
-                    );
-                }
+        if let Some(recv_d) = p5_date_received
+            && is_f8283_appraisal_too_early(
+                recv_d.year,
+                recv_d.month,
+                recv_d.day,
+                signed_d.year,
+                signed_d.month,
+                signed_d.day,
+                t.earliest_appraisal_days_before,
+            )
+        {
+            blocked = true;
+            if emit_diagnostics {
+                c.emit_error(
+                    "Qualified appraisal valuation/signing date cannot be earlier than 60 days before the contribution date",
+                    vec!["us.f8283.b.p4.date_signed".into()],
+                    Some(CITE_B.into()),
+                );
             }
         }
     }
@@ -1211,15 +1231,16 @@ fn evaluate_section_b(c: &EvalContext, emit_diagnostics: bool) -> F8283BEval {
                 value_as_string(c.get(&format!("{prefix}.date_acquired"))).unwrap_or_default();
             let held_over_12 =
                 infer_b_held_over_12_months(c, r, &date_acquired, p5_date_received, &row.category);
-            let cap_to_basis = !held_over_12
-                || row.category == "ordinary_first"
-                || (is_tangible && unrelated_use)
-                || (row.category == "capital_gain_first" && elects_50pct_basis);
-            row.deductible_claim = if cap_to_basis {
-                row.appraised_fmv.min(row.basis)
-            } else {
-                row.appraised_fmv
-            };
+            row.deductible_claim = Money::from_cents(compute_f8283_section_b_deductible_claim(
+                row.appraised_fmv.cents(),
+                row.basis.cents(),
+                held_over_12,
+                row.category == "ordinary_first",
+                row.category == "capital_gain_first",
+                is_tangible,
+                unrelated_use,
+                elects_50pct_basis,
+            ));
         }
     }
 
@@ -1598,11 +1619,14 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
                         })
                     })
                     .sum();
-            let req = c.get_money("us.f8283.noncash_before_limits") > threshold
-                || c.get_money("us.f8283.a.raw_over_500_claim") > threshold
-                || c.get_bool("us.f8283.b.required")
-                || c.get_bool("us.f8283.l0.has_noncash_carryover")
-                || noncash_carry > Money::ZERO;
+            let req = is_f8283_required(
+                c.get_money("us.f8283.noncash_before_limits").cents(),
+                c.get_money("us.f8283.a.raw_over_500_claim").cents(),
+                threshold.cents(),
+                c.get_bool("us.f8283.b.required"),
+                c.get_bool("us.f8283.l0.has_noncash_carryover"),
+                noncash_carry.cents(),
+            );
             Value::Bool(req)
         },
     )?;
