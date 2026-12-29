@@ -3573,6 +3573,7 @@ dependencies = [
  "t4a-graph",
  "t4a-model",
  "t4a-money",
+ "t4a-tax-kernel",
  "toml 0.9.12+spec-1.1.0",
 ]
 
@@ -3690,6 +3691,7 @@ dependencies = [
  "t4a-state",
  "t4a-states-2025",
  "t4a-states-2026",
+ "t4a-tax-kernel",
  "thiserror 2.0.21",
 ]
 
@@ -3739,6 +3741,14 @@ dependencies = [
  "t4a-model",
  "t4a-money",
  "t4a-state",
+ "t4a-tax-kernel",
+]
+
+[[package]]
+name = "t4a-tax-kernel"
+version = "0.1.0"
+dependencies = [
+ "t4a-money-core",
 ]
 
 [[package]]
