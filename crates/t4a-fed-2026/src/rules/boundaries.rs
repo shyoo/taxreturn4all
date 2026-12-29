@@ -7,17 +7,19 @@
 use super::money;
 use t4a_graph::{EvalContext, Graph, GraphError, Value};
 use t4a_money::Money;
+use t4a_tax_kernel::penalties_and_intake::{BoundaryScalar, is_boundary_scalar_triggered};
 
 const CITE_SPEC: &str = "research/specs/2026/us/phase2-forms.md, Section 6; research/specs/2026/us/f1040-core.md, Boundaries 1-7";
 
 fn value_triggered(v: &Value) -> bool {
-    match v {
-        Value::Bool(b) => *b,
-        Value::Money(m) => *m != Money::ZERO,
-        Value::Integer(n) => *n != 0,
-        Value::Enum(s) | Value::Text(s) => !s.trim().is_empty(),
-        Value::Rate(_) | Value::Date(_) | Value::Absent => false,
-    }
+    let scalar = match v {
+        Value::Bool(b) => BoundaryScalar::Bool(*b),
+        Value::Money(m) => BoundaryScalar::MoneyCents(m.cents()),
+        Value::Integer(n) => BoundaryScalar::Integer(*n),
+        Value::Enum(s) | Value::Text(s) => BoundaryScalar::NonEmptyText(!s.trim().is_empty()),
+        Value::Rate(_) | Value::Date(_) | Value::Absent => BoundaryScalar::Ignored,
+    };
+    is_boundary_scalar_triggered(scalar)
 }
 
 fn check_pattern_unsupported(c: &EvalContext, pattern: &str, msg: &str, cite: &str) {

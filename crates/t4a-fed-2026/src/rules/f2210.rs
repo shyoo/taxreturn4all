@@ -9,22 +9,40 @@ use std::collections::BTreeMap;
 use super::{money, node, status, unsupported};
 use crate::{F2210Params, Phase3Params};
 use t4a_graph::{Date, EvalContext, Graph, GraphError, Value};
-use t4a_money::{Money, Rate};
+use t4a_money::{ExactRate, Money, Rate};
+use t4a_tax_kernel::penalties_and_intake::{
+    F2210EarlyReturnInput, F2210L11Input, F2210PaymentEvent, F2210PriorYearInput,
+    F2210RatePeriodKernel, F2210SchHInput, compute_f2210_early_return_paid_in_full,
+    compute_f2210_l3_refundable_credits, compute_f2210_l4_current_year_tax,
+    compute_f2210_l5_current_year_pct, compute_f2210_l7_net_tax_after_wh,
+    compute_f2210_l8_prior_year_safe_harbor, compute_f2210_l9_required_annual_payment,
+    compute_f2210_l10_regular_installment, compute_f2210_l11_columns,
+    compute_f2210_l15_available_payment, compute_f2210_l16_unabsorbed_shortfall,
+    compute_f2210_l17_underpayment, compute_f2210_l18_overpayment, compute_f2210_l19_penalty,
+    compute_f2210_part1_no_penalty, compute_f2210_schh_included, compute_f2210_section_b,
+    days_from_civil, f2210_payment_date_in_range, sum_document_cents,
+};
 
 const CITE: &str = "irs.dft.f2210.2026, pp. 1-4; irs.i2210.2025, pp. 1-8; irs.f1040es.2026, pp. 4-5; irs.p505.2026, p. 25; irs.irb-26-08.2026; irs.irb-26-22.2026; irs.rr-26-15.2026; irs.rr-26-25.2026";
 
-fn days_from_civil(d: Date) -> i64 {
-    let y = i64::from(d.year) - i64::from(d.month <= 2);
-    let era = if y >= 0 { y } else { y - 399 } / 400;
-    let yoe = y - era * 400;
-    let m = i64::from(d.month);
-    let doy = (153 * (m + if m > 2 { -3 } else { 9 }) + 2) / 5 + i64::from(d.day) - 1;
-    let doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
-    era * 146_097 + doe - 719_468
+fn to_exact(r: Rate) -> ExactRate {
+    ExactRate {
+        num: r.numerator(),
+        den: r.denominator(),
+    }
 }
 
-fn days_between(start: Date, end: Date) -> i64 {
-    days_from_civil(end) - days_from_civil(start)
+fn date_day(d: Date) -> i64 {
+    days_from_civil(d.year, u32::from(d.month), u32::from(d.day))
+}
+
+fn due_days(p: &F2210Params) -> [i64; 4] {
+    [
+        date_day(p.due_dates[0]),
+        date_day(p.due_dates[1]),
+        date_day(p.due_dates[2]),
+        date_day(p.due_dates[3]),
+    ]
 }
 
 fn parse_date_value(v: &Value) -> Option<Date> {
@@ -74,20 +92,6 @@ fn collect_estimated_payments(c: &EvalContext) -> Vec<EstimatedPayment> {
         .collect()
 }
 
-fn column_for_date(d: Date, p: &F2210Params) -> Option<usize> {
-    if d <= p.due_dates[0] {
-        Some(0)
-    } else if d <= p.due_dates[1] {
-        Some(1)
-    } else if d <= p.due_dates[2] {
-        Some(2)
-    } else if d <= p.due_dates[3] {
-        Some(3)
-    } else {
-        None
-    }
-}
-
 fn exception1_applies(c: &EvalContext) -> bool {
     c.get_bool("us.prior.no_tax_liability_2025")
         && c.get("us.prior.citizen_resident_all_2025")
@@ -100,66 +104,73 @@ fn exception1_applies(c: &EvalContext) -> bool {
 
 fn part1_no_penalty(c: &EvalContext) -> bool {
     let p = &Phase3Params::load().f2210;
-    let l4 = c.get_money("us.f2210.l4");
-    let l6 = c.get_money("us.f2210.l6");
-    let l7 = c.get_money("us.f2210.l7");
-    let l9 = c.get_money("us.f2210.l9");
-    l4 < p.min_balance_due || l7 < p.min_balance_due || exception1_applies(c) || l6 >= l9
+    compute_f2210_part1_no_penalty(
+        c.get_money("us.f2210.l4").cents(),
+        c.get_money("us.f2210.l6").cents(),
+        c.get_money("us.f2210.l7").cents(),
+        c.get_money("us.f2210.l9").cents(),
+        p.min_balance_due.cents(),
+        exception1_applies(c),
+    )
 }
 
 fn early_return_paid_in_full(c: &EvalContext, es_total: Money, prior_ovp: Money) -> bool {
     let p = &Phase3Params::load().f2210;
-    let Some(filed) = parse_date_value(c.get("us.f2210.return_filed_date")) else {
-        return false;
-    };
-    if filed > p.early_return_cutoff {
-        return false;
-    }
-    let bal_paid = c.get_money("us.f2210.return_balance_paid").non_negative();
-    let l4 = c.get_money("us.f2210.l4");
-    let l6 = c.get_money("us.f2210.l6");
-    l6 + es_total + prior_ovp + bal_paid >= l4
+    let filed = parse_date_value(c.get("us.f2210.return_filed_date"));
+    compute_f2210_early_return_paid_in_full(F2210EarlyReturnInput {
+        has_filed_date: filed.is_some(),
+        filed_day: filed.map_or(0, date_day),
+        early_return_cutoff_day: date_day(p.early_return_cutoff),
+        l4_cents: c.get_money("us.f2210.l4").cents(),
+        l6_cents: c.get_money("us.f2210.l6").cents(),
+        es_total_cents: es_total.cents(),
+        prior_ovp_cents: prior_ovp.cents(),
+        bal_paid_cents: c.get_money("us.f2210.return_balance_paid").cents(),
+    })
 }
 
 fn compute_l11_columns(c: &EvalContext) -> [Money; 4] {
     let p = &Phase3Params::load().f2210;
-    let mut cols = [Money::ZERO; 4];
-
-    let wh_q = c
-        .get_money("us.f2210.l6")
-        .mul_rate_dollars(p.installment_fraction());
-    for col in &mut cols {
-        *col += wh_q;
-    }
-
     let prior_ovp = c
         .get_money("us.f2210.prior_overpayment_applied")
         .non_negative();
-    if prior_ovp > Money::ZERO {
-        let ovp_date =
-            parse_date_value(c.get("us.f2210.prior_overpayment_date")).unwrap_or(p.due_dates[0]);
-        if let Some(idx) = column_for_date(ovp_date, p) {
-            cols[idx] += prior_ovp;
-        }
-    }
+    let ovp_date =
+        parse_date_value(c.get("us.f2210.prior_overpayment_date")).unwrap_or(p.due_dates[0]);
 
     let es = collect_estimated_payments(c);
     let mut es_total = Money::ZERO;
+    let mut dated_events: Vec<F2210PaymentEvent> = Vec::with_capacity(es.len());
     for ev in &es {
         let amt = ev.amount.non_negative();
         es_total += amt;
-        if let Some(d) = ev.date
-            && let Some(idx) = column_for_date(d, p)
-        {
-            cols[idx] += amt;
+        if let Some(d) = ev.date {
+            dated_events.push(F2210PaymentEvent {
+                day: date_day(d),
+                amount_cents: amt.cents(),
+            });
         }
     }
 
-    if early_return_paid_in_full(c, es_total, prior_ovp) {
-        cols[3] += c.get_money("us.f2210.return_balance_paid").non_negative();
-    }
+    let early_bal = if early_return_paid_in_full(c, es_total, prior_ovp) {
+        c.get_money("us.f2210.return_balance_paid")
+            .non_negative()
+            .cents()
+    } else {
+        0
+    };
 
-    cols.map(Money::round_dollars)
+    let cols = compute_f2210_l11_columns(
+        F2210L11Input {
+            l6_cents: c.get_money("us.f2210.l6").cents(),
+            installment_fraction: to_exact(p.installment_fraction()),
+            due_days: due_days(p),
+            prior_ovp_cents: prior_ovp.cents(),
+            prior_ovp_day: date_day(ovp_date),
+            early_return_bal_paid_cents: early_bal,
+        },
+        &dated_events,
+    );
+    cols.map(Money::from_cents)
 }
 
 #[derive(Debug, Clone, Default)]
@@ -175,17 +186,17 @@ fn compute_section_b(c: &EvalContext) -> SectionBResult {
     }
 
     let p = &Phase3Params::load().f2210;
-    let mut rem = [
-        c.get_money("us.f2210.ws.b.l1a.a"),
-        c.get_money("us.f2210.ws.b.l1a.b"),
-        c.get_money("us.f2210.ws.b.l1a.c"),
-        c.get_money("us.f2210.ws.b.l1a.d"),
+    let rem = [
+        c.get_money("us.f2210.ws.b.l1a.a").cents(),
+        c.get_money("us.f2210.ws.b.l1a.b").cents(),
+        c.get_money("us.f2210.ws.b.l1a.c").cents(),
+        c.get_money("us.f2210.ws.b.l1a.d").cents(),
     ];
-    if rem.iter().all(|&m| m <= Money::ZERO) {
+    if rem.iter().all(|&m| m <= 0) {
         return out;
     }
 
-    let mut pool: Vec<(Date, Money)> = Vec::new();
+    let mut pool: Vec<F2210PaymentEvent> = Vec::new();
     let d0 = p.due_dates[0];
 
     for ev in collect_estimated_payments(c) {
@@ -193,7 +204,10 @@ fn compute_section_b(c: &EvalContext) -> SectionBResult {
             && d > d0
             && ev.amount > Money::ZERO
         {
-            pool.push((d, ev.amount));
+            pool.push(F2210PaymentEvent {
+                day: date_day(d),
+                amount_cents: ev.amount.cents(),
+            });
         }
     }
 
@@ -204,16 +218,28 @@ fn compute_section_b(c: &EvalContext) -> SectionBResult {
         && let Some(ovp_date) = parse_date_value(c.get("us.f2210.prior_overpayment_date"))
         && ovp_date > d0
     {
-        pool.push((ovp_date, prior_ovp));
+        pool.push(F2210PaymentEvent {
+            day: date_day(ovp_date),
+            amount_cents: prior_ovp.cents(),
+        });
     }
 
     let wh_q = c
         .get_money("us.f2210.l6")
         .mul_rate_dollars(p.installment_fraction());
     if wh_q > Money::ZERO {
-        pool.push((p.due_dates[1], wh_q));
-        pool.push((p.due_dates[2], wh_q));
-        pool.push((p.due_dates[3], wh_q));
+        pool.push(F2210PaymentEvent {
+            day: date_day(p.due_dates[1]),
+            amount_cents: wh_q.cents(),
+        });
+        pool.push(F2210PaymentEvent {
+            day: date_day(p.due_dates[2]),
+            amount_cents: wh_q.cents(),
+        });
+        pool.push(F2210PaymentEvent {
+            day: date_day(p.due_dates[3]),
+            amount_cents: wh_q.cents(),
+        });
     }
 
     let bal_paid = c.get_money("us.f2210.return_balance_paid").non_negative();
@@ -222,81 +248,40 @@ fn compute_section_b(c: &EvalContext) -> SectionBResult {
             .unwrap_or(p.return_due_date)
             .min(p.return_due_date);
         if filed > d0 {
-            pool.push((filed, bal_paid));
-        }
-    }
-
-    pool.sort_by_key(|(d, _)| *d);
-
-    #[derive(Debug, Clone, Copy)]
-    struct Slice {
-        col: usize,
-        amount: Money,
-        start: Date,
-        end: Date,
-    }
-    let mut slices: Vec<Slice> = Vec::new();
-
-    for (t, mut amt) in pool {
-        if amt <= Money::ZERO {
-            continue;
-        }
-        let k = if t <= p.due_dates[1] {
-            1
-        } else if t <= p.due_dates[2] {
-            2
-        } else if t <= p.due_dates[3] {
-            3
-        } else {
-            4
-        };
-        let end_date = t.min(p.return_due_date);
-        for (col, rem_col) in rem.iter_mut().enumerate().take(k) {
-            if *rem_col > Money::ZERO && amt > Money::ZERO {
-                let take = (*rem_col).min(amt);
-                slices.push(Slice {
-                    col,
-                    amount: take,
-                    start: p.due_dates[col],
-                    end: end_date,
-                });
-                *rem_col -= take;
-                amt -= take;
-            }
-        }
-    }
-
-    for (col, unpaid) in rem.into_iter().enumerate() {
-        if unpaid > Money::ZERO {
-            slices.push(Slice {
-                col,
-                amount: unpaid,
-                start: p.due_dates[col],
-                end: p.return_due_date,
+            pool.push(F2210PaymentEvent {
+                day: date_day(filed),
+                amount_cents: bal_paid.cents(),
             });
         }
     }
 
-    for slice in slices {
-        for (rp_idx, rp) in p.rate_periods.iter().enumerate() {
-            if rp.full_days[slice.col] == 0 {
-                continue;
-            }
-            let eff_start = slice.start.max(rp.start);
-            let eff_end = slice.end.min(rp.end);
-            if eff_end > eff_start {
-                let days = days_between(eff_start, eff_end);
-                let rate = Rate::new(
-                    i128::from(days) * rp.rate_pct.numerator(),
-                    i128::from(p.denominator_days) * rp.rate_pct.denominator(),
-                );
-                let pen = slice.amount.mul_rate(rate);
-                out.cents[rp_idx][slice.col] += pen;
-                out.days[rp_idx][slice.col] = out.days[rp_idx][slice.col].max(days);
-            }
+    pool.sort_by_key(|ev| ev.day);
+
+    let rps: Vec<F2210RatePeriodKernel> = p
+        .rate_periods
+        .iter()
+        .map(|rp| F2210RatePeriodKernel {
+            start_day: date_day(rp.start),
+            end_day: date_day(rp.end),
+            rate_pct: to_exact(rp.rate_pct),
+            full_days: rp.full_days,
+        })
+        .collect();
+
+    let res = compute_f2210_section_b(
+        rem,
+        due_days(p),
+        date_day(p.return_due_date),
+        p.denominator_days,
+        &pool,
+        &rps,
+    );
+    out.days = res.days;
+    for r in 0..4 {
+        for col in 0..4 {
+            out.cents[r][col] = Money::from_cents(res.cents[r][col]);
         }
     }
-
     out
 }
 
@@ -438,31 +423,28 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
             "us.prior.return_filed_12_months",
         ],
         |c| {
-            let schh = c.get_money("us.sch2.l17a");
-            if schh <= Money::ZERO {
-                return Money::ZERO;
-            }
-            let other_l2 = c.get_money("us.sch2.l4")
-                + c.get_money("us.sch2.l5")
-                + c.get_money("us.sch2.l6")
-                + c.get_money("us.sch2.l7")
-                + c.get_money("us.sch2.l8")
-                + c.get_money("us.sch2.l9")
-                + c.get_money("us.sch2.l10")
-                + c.get_money("us.sch2.l11")
-                + c.get_money("us.sch2.l13c")
-                + c.get_money("us.sch2.l17b");
-            let l4_without_schh =
-                (c.get_money("us.f2210.l1") + other_l2 + c.get_money("us.f2210.l3")).non_negative();
+            let other_l2 = sum_document_cents(&[
+                c.get_money("us.sch2.l4").cents(),
+                c.get_money("us.sch2.l5").cents(),
+                c.get_money("us.sch2.l6").cents(),
+                c.get_money("us.sch2.l7").cents(),
+                c.get_money("us.sch2.l8").cents(),
+                c.get_money("us.sch2.l9").cents(),
+                c.get_money("us.sch2.l10").cents(),
+                c.get_money("us.sch2.l11").cents(),
+                c.get_money("us.sch2.l13c").cents(),
+                c.get_money("us.sch2.l17b").cents(),
+            ]);
             let p = &Phase3Params::load().f2210;
-            let no_wh = c.get_money("us.f1040.l25d") == Money::ZERO;
-            let not_required_without_schh =
-                l4_without_schh < p.min_balance_due || exception1_applies(c);
-            if no_wh && not_required_without_schh {
-                Money::ZERO
-            } else {
-                schh
-            }
+            Money::from_cents(compute_f2210_schh_included(F2210SchHInput {
+                schh_cents: c.get_money("us.sch2.l17a").cents(),
+                l1_cents: c.get_money("us.f2210.l1").cents(),
+                other_l2_cents: other_l2,
+                l3_cents: c.get_money("us.f2210.l3").cents(),
+                withholding_l25d_cents: c.get_money("us.f1040.l25d").cents(),
+                min_balance_due_cents: p.min_balance_due.cents(),
+                exception1: exception1_applies(c),
+            }))
         },
     )?;
 
@@ -486,17 +468,19 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
             "us.sch2.l17b",
         ],
         |c| {
-            c.get_money("us.sch2.l4")
-                + c.get_money("us.sch2.l5")
-                + c.get_money("us.sch2.l6")
-                + c.get_money("us.sch2.l7")
-                + c.get_money("us.sch2.l8")
-                + c.get_money("us.sch2.l9")
-                + c.get_money("us.sch2.l10")
-                + c.get_money("us.sch2.l11")
-                + c.get_money("us.sch2.l13c")
-                + c.get_money("us.f2210.schh_included")
-                + c.get_money("us.sch2.l17b")
+            Money::from_cents(sum_document_cents(&[
+                c.get_money("us.sch2.l4").cents(),
+                c.get_money("us.sch2.l5").cents(),
+                c.get_money("us.sch2.l6").cents(),
+                c.get_money("us.sch2.l7").cents(),
+                c.get_money("us.sch2.l8").cents(),
+                c.get_money("us.sch2.l9").cents(),
+                c.get_money("us.sch2.l10").cents(),
+                c.get_money("us.sch2.l11").cents(),
+                c.get_money("us.sch2.l13c").cents(),
+                c.get_money("us.f2210.schh_included").cents(),
+                c.get_money("us.sch2.l17b").cents(),
+            ]))
         },
     )?;
 
@@ -522,14 +506,15 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
                     unsupported(c, unsup, CITE);
                 }
             }
-            -(c.get_money("us.f1040.l27a")
-                + c.get_money("us.f1040.l28")
-                + c.get_money("us.f1040.l29")
-                + c.get_money("us.f1040.l30")
-                + c.get_money("us.sch3.l9")
-                + c.get_money("us.sch3.l12")
-                + c.get_money("us.sch3.l13b"))
-            .non_negative()
+            Money::from_cents(compute_f2210_l3_refundable_credits(&[
+                c.get_money("us.f1040.l27a").cents(),
+                c.get_money("us.f1040.l28").cents(),
+                c.get_money("us.f1040.l29").cents(),
+                c.get_money("us.f1040.l30").cents(),
+                c.get_money("us.sch3.l9").cents(),
+                c.get_money("us.sch3.l12").cents(),
+                c.get_money("us.sch3.l13b").cents(),
+            ]))
         },
     )?;
 
@@ -541,8 +526,11 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         CITE,
         &["us.f2210.l1", "us.f2210.l2", "us.f2210.l3"],
         |c| {
-            (c.get_money("us.f2210.l1") + c.get_money("us.f2210.l2") + c.get_money("us.f2210.l3"))
-                .non_negative()
+            Money::from_cents(compute_f2210_l4_current_year_tax(
+                c.get_money("us.f2210.l1").cents(),
+                c.get_money("us.f2210.l2").cents(),
+                c.get_money("us.f2210.l3").cents(),
+            ))
         },
     )?;
 
@@ -558,8 +546,10 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
                 unsupported(c, "us.farm_fish_two_thirds", CITE);
                 return Money::ZERO;
             }
-            c.get_money("us.f2210.l4")
-                .mul_rate_dollars(Phase3Params::load().f2210.current_year_pct)
+            Money::from_cents(compute_f2210_l5_current_year_pct(
+                c.get_money("us.f2210.l4").cents(),
+                to_exact(Phase3Params::load().f2210.current_year_pct),
+            ))
         },
     )?;
 
@@ -580,7 +570,12 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         "max(0, Line 4 - Line 6)",
         CITE,
         &["us.f2210.l4", "us.f2210.l6"],
-        |c| (c.get_money("us.f2210.l4") - c.get_money("us.f2210.l6")).non_negative(),
+        |c| {
+            Money::from_cents(compute_f2210_l7_net_tax_after_wh(
+                c.get_money("us.f2210.l4").cents(),
+                c.get_money("us.f2210.l6").cents(),
+            ))
+        },
     )?;
 
     money(
@@ -596,20 +591,19 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
             "us.prior.return_filed_12_months",
         ],
         |c| {
-            if c.get("us.prior.tax_2025").is_absent()
-                || c.get("us.prior.return_filed_12_months").as_bool() == Some(false)
-            {
-                return Money::ZERO;
-            }
-            let tax_2025 = c.get_money("us.prior.tax_2025").non_negative();
-            let agi_2025 = c.get_money("us.prior.agi_2025");
             let p = &Phase3Params::load().f2210;
-            let rate = if agi_2025 > p.high_agi_threshold(status(c)) {
-                p.prior_year_pct_high_agi
-            } else {
-                p.prior_year_pct
-            };
-            tax_2025.mul_rate_dollars(rate)
+            Money::from_cents(compute_f2210_l8_prior_year_safe_harbor(
+                F2210PriorYearInput {
+                    prior_tax_present: !c.get("us.prior.tax_2025").is_absent(),
+                    return_filed_12_months: c.get("us.prior.return_filed_12_months").as_bool()
+                        != Some(false),
+                    prior_tax_cents: c.get_money("us.prior.tax_2025").cents(),
+                    prior_agi_cents: c.get_money("us.prior.agi_2025").cents(),
+                    high_agi_threshold_cents: p.high_agi_threshold(status(c)).cents(),
+                    prior_year_pct: to_exact(p.prior_year_pct),
+                    prior_year_pct_high_agi: to_exact(p.prior_year_pct_high_agi),
+                },
+            ))
         },
     )?;
 
@@ -626,14 +620,12 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
             "us.prior.return_filed_12_months",
         ],
         |c| {
-            let l5 = c.get_money("us.f2210.l5");
-            if c.get("us.prior.tax_2025").is_absent()
-                || c.get("us.prior.return_filed_12_months").as_bool() == Some(false)
-            {
-                l5
-            } else {
-                l5.min(c.get_money("us.f2210.l8"))
-            }
+            Money::from_cents(compute_f2210_l9_required_annual_payment(
+                c.get_money("us.f2210.l5").cents(),
+                c.get_money("us.f2210.l8").cents(),
+                !c.get("us.prior.tax_2025").is_absent(),
+                c.get("us.prior.return_filed_12_months").as_bool() != Some(false),
+            ))
         },
     )?;
 
@@ -751,7 +743,12 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
                     );
                 }
                 match ev.date {
-                    Some(d) if d >= p.earliest_payment_date && d <= p.return_due_date => {}
+                    Some(d)
+                        if f2210_payment_date_in_range(
+                            date_day(d),
+                            date_day(p.earliest_payment_date),
+                            date_day(p.return_due_date),
+                        ) => {}
                     _ => {
                         c.emit_error(
                             "Form 2210 estimated tax payment date must be between 2026-01-01 and 2027-04-15",
@@ -821,8 +818,10 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
                 if c.get_bool("us.f2210.l0.box_c") {
                     return c.get_money(&sch_ai_c);
                 }
-                c.get_money("us.f2210.l9")
-                    .mul_rate_dollars(Phase3Params::load().f2210.installment_fraction())
+                Money::from_cents(compute_f2210_l10_regular_installment(
+                    c.get_money("us.f2210.l9").cents(),
+                    to_exact(Phase3Params::load().f2210.installment_fraction()),
+                ))
             },
         )?;
         money(
@@ -905,7 +904,12 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
                 "max(0, Line 13 - Line 14)",
                 CITE,
                 &[&l13_id, &l14_id],
-                move |c| (c.get_money(&l13_c) - c.get_money(&l14_c)).non_negative(),
+                move |c| {
+                    Money::from_cents(compute_f2210_l15_available_payment(
+                        c.get_money(&l13_c).cents(),
+                        c.get_money(&l14_c).cents(),
+                    ))
+                },
             )?;
             let (l13_c2, l14_c2, l15_c2) = (l13_id.clone(), l14_id.clone(), l15_id.clone());
             money(
@@ -916,11 +920,11 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
                 CITE,
                 &[&l13_id, &l14_id, &l15_id],
                 move |c| {
-                    if c.get_money(&l15_c2) == Money::ZERO {
-                        (c.get_money(&l14_c2) - c.get_money(&l13_c2)).non_negative()
-                    } else {
-                        Money::ZERO
-                    }
+                    Money::from_cents(compute_f2210_l16_unabsorbed_shortfall(
+                        c.get_money(&l13_c2).cents(),
+                        c.get_money(&l14_c2).cents(),
+                        c.get_money(&l15_c2).cents(),
+                    ))
                 },
             )?;
         }
@@ -936,11 +940,11 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
             CITE,
             &l17_deps,
             move |c| {
-                if part1_no_penalty(c) {
-                    Money::ZERO
-                } else {
-                    (c.get_money(&l10_c) - c.get_money(&l15_c)).non_negative()
-                }
+                Money::from_cents(compute_f2210_l17_underpayment(
+                    c.get_money(&l10_c).cents(),
+                    c.get_money(&l15_c).cents(),
+                    part1_no_penalty(c),
+                ))
             },
         )?;
         let (l10_c2, l15_c2) = (l10_id.clone(), l15_id.clone());
@@ -952,11 +956,11 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
             CITE,
             &l17_deps,
             move |c| {
-                if part1_no_penalty(c) {
-                    Money::ZERO
-                } else {
-                    (c.get_money(&l15_c2) - c.get_money(&l10_c2)).non_negative()
-                }
+                Money::from_cents(compute_f2210_l18_overpayment(
+                    c.get_money(&l10_c2).cents(),
+                    c.get_money(&l15_c2).cents(),
+                    part1_no_penalty(c),
+                ))
             },
         )?;
     }
@@ -1030,7 +1034,10 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         "Sum of Lines 4, 7, 10, and 13 across columns (a)-(d)",
         CITE,
         &l14_dep_refs,
-        move |c| Value::Money(l14_owned.iter().map(|id| c.get_money(id)).sum()),
+        move |c| {
+            let vals: Vec<i64> = l14_owned.iter().map(|id| c.get_money(id).cents()).collect();
+            Value::Money(Money::from_cents(sum_document_cents(&vals)))
+        },
     )?;
 
     money(
@@ -1040,7 +1047,11 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         "Whole dollars rounded from Section B Worksheet Line 14",
         CITE,
         &["us.f2210.ws.b.l14"],
-        |c| c.get_money("us.f2210.ws.b.l14").round_dollars(),
+        |c| {
+            Money::from_cents(compute_f2210_l19_penalty(
+                c.get_money("us.f2210.ws.b.l14").cents(),
+            ))
+        },
     )?;
 
     money(

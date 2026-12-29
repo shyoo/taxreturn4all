@@ -6,24 +6,43 @@ use super::document_fields::{
 use super::{doc_owner_matches, money};
 use t4a_graph::{EvalContext, Graph, GraphError};
 use t4a_money::Money;
+use t4a_tax_kernel::penalties_and_intake::{
+    aggregate_other_withholding_cents, aggregate_qualified_overtime_cents,
+    aggregate_qualified_tips_cents, aggregate_ssa_benefits_cents,
+    aggregate_tax_exempt_interest_cents, aggregate_taxable_interest_cents,
+    aggregate_w2_ss_wages_cents, sum_document_cents, sum_document_cents_filtered,
+};
 
 const CITE: &str =
     "irs.f1040.2025, p. 1; irs.f1040es.2026, p. 3; irs.p505.2026, p. 2; irs.fw2.2025";
 
-fn sum_for_owner(c: &EvalContext, pattern: &str, person: Option<&str>) -> Money {
-    let mut total = Money::ZERO;
-    for (id, val) in c.query(pattern) {
-        if let Some(p) = person {
-            let prefix = id.rsplit_once('.').map_or("", |(head, _)| head);
-            if !doc_owner_matches(c, prefix, p) {
-                continue;
+fn collect_money_cents(c: &EvalContext, pattern: &str) -> Vec<i64> {
+    c.query(pattern)
+        .into_iter()
+        .filter_map(|(_, val)| val.as_money().map(Money::cents))
+        .collect()
+}
+
+fn sum_for_owner_cents(c: &EvalContext, pattern: &str, person: Option<&str>) -> i64 {
+    if let Some(p) = person {
+        let mut amounts = Vec::new();
+        let mut include = Vec::new();
+        for (id, val) in c.query(pattern) {
+            if let Some(m) = val.as_money() {
+                let prefix = id.rsplit_once('.').map_or("", |(head, _)| head);
+                amounts.push(m.cents());
+                include.push(doc_owner_matches(c, prefix, p));
             }
         }
-        if let Some(m) = val.as_money() {
-            total += m;
-        }
+        sum_document_cents_filtered(&amounts, &include)
+    } else {
+        let amounts = collect_money_cents(c, pattern);
+        sum_document_cents(&amounts)
     }
-    total
+}
+
+fn sum_for_owner(c: &EvalContext, pattern: &str, person: Option<&str>) -> Money {
+    Money::from_cents(sum_for_owner_cents(c, pattern, person))
 }
 
 /// Registers derived `us.documents.*` totals from W-2 and 1099 forms.
@@ -141,7 +160,7 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
                     }
                 }
             }
-            c.sum_money("us.w2.*.box1")
+            Money::from_cents(sum_document_cents(&collect_money_cents(c, "us.w2.*.box1")))
         },
     )?;
 
@@ -166,8 +185,30 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
             CITE,
             &["us.w2.*.box3", "us.w2.*.box7", "us.w2.*.owner"],
             move |c| {
-                sum_for_owner(c, "us.w2.*.box3", Some(&p))
-                    + sum_for_owner(c, "us.w2.*.box7", Some(&p))
+                let box3 = collect_money_cents(c, "us.w2.*.box3");
+                let box3_flags: Vec<bool> = c
+                    .query("us.w2.*.box3")
+                    .into_iter()
+                    .filter(|(_, val)| val.as_money().is_some())
+                    .map(|(id, _)| {
+                        let prefix = id.rsplit_once('.').map_or("", |(head, _)| head);
+                        doc_owner_matches(c, prefix, &p)
+                    })
+                    .collect();
+                let box7 = collect_money_cents(c, "us.w2.*.box7");
+                let box7_flags: Vec<bool> = c
+                    .query("us.w2.*.box7")
+                    .into_iter()
+                    .filter(|(_, val)| val.as_money().is_some())
+                    .map(|(id, _)| {
+                        let prefix = id.rsplit_once('.').map_or("", |(head, _)| head);
+                        doc_owner_matches(c, prefix, &p)
+                    })
+                    .collect();
+                Money::from_cents(aggregate_w2_ss_wages_cents(
+                    &[sum_document_cents_filtered(&box3, &box3_flags)],
+                    &[sum_document_cents_filtered(&box7, &box7_flags)],
+                ))
             },
         )?;
 
@@ -190,7 +231,7 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         "Sum of W-2 box 2",
         CITE,
         &["us.w2.*.box2"],
-        |c| c.sum_money("us.w2.*.box2"),
+        |c| Money::from_cents(sum_document_cents(&collect_money_cents(c, "us.w2.*.box2"))),
     )?;
 
     money(
@@ -212,16 +253,18 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
             "us.ssa-1099.*.box6",
         ],
         |c| {
-            c.sum_money("us.1099-int.*.box4")
-                + c.sum_money("us.1099-oid.*.box4")
-                + c.sum_money("us.1099-div.*.box4")
-                + c.sum_money("us.1099-r.*.box4")
-                + c.sum_money("us.1099-b.*.box4")
-                + c.sum_money("us.1099-nec.*.box4")
-                + c.sum_money("us.1099-misc.*.box4")
-                + c.sum_money("us.1099-k.*.box4")
-                + c.sum_money("us.1099-g.*.box4")
-                + c.sum_money("us.ssa-1099.*.box6")
+            Money::from_cents(aggregate_other_withholding_cents(&[
+                c.sum_money("us.1099-int.*.box4").cents(),
+                c.sum_money("us.1099-oid.*.box4").cents(),
+                c.sum_money("us.1099-div.*.box4").cents(),
+                c.sum_money("us.1099-r.*.box4").cents(),
+                c.sum_money("us.1099-b.*.box4").cents(),
+                c.sum_money("us.1099-nec.*.box4").cents(),
+                c.sum_money("us.1099-misc.*.box4").cents(),
+                c.sum_money("us.1099-k.*.box4").cents(),
+                c.sum_money("us.1099-g.*.box4").cents(),
+                c.sum_money("us.ssa-1099.*.box6").cents(),
+            ]))
         },
     )?;
 
@@ -232,7 +275,7 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         "Sum of W-2 box 5 across all forms",
         CITE,
         &["us.w2.*.box5"],
-        |c| c.sum_money("us.w2.*.box5"),
+        |c| Money::from_cents(sum_document_cents(&collect_money_cents(c, "us.w2.*.box5"))),
     )?;
 
     money(
@@ -242,7 +285,7 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         "Sum of W-2 box 6 across all forms",
         CITE,
         &["us.w2.*.box6"],
-        |c| c.sum_money("us.w2.*.box6"),
+        |c| Money::from_cents(sum_document_cents(&collect_money_cents(c, "us.w2.*.box6"))),
     )?;
 
     money(
@@ -327,7 +370,12 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
             "us.w2.*.box12.*.code",
             "us.w2.*.box12.*.amount",
         ],
-        |c| c.sum_money("us.w2.*.box7_qualified_tips") + sum_w2_box12_by_codes(c, &["TP"], None),
+        |c| {
+            Money::from_cents(aggregate_qualified_tips_cents(&[
+                c.sum_money("us.w2.*.box7_qualified_tips").cents(),
+                sum_w2_box12_by_codes(c, &["TP"], None).cents(),
+            ]))
+        },
     )?;
 
     money(
@@ -366,12 +414,14 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
             "us.1099-k.*.box1d",
         ],
         |c| {
-            c.sum_money("us.1099-nec.*.box1b")
-                + c.sum_money("us.1099-nec.*.box1c")
-                + c.sum_money("us.1099-misc.*.box13a")
-                + c.sum_money("us.1099-misc.*.box13b")
-                + c.sum_money("us.1099-k.*.box1c")
-                + c.sum_money("us.1099-k.*.box1d")
+            Money::from_cents(aggregate_qualified_tips_cents(&[
+                c.sum_money("us.1099-nec.*.box1b").cents(),
+                c.sum_money("us.1099-nec.*.box1c").cents(),
+                c.sum_money("us.1099-misc.*.box13a").cents(),
+                c.sum_money("us.1099-misc.*.box13b").cents(),
+                c.sum_money("us.1099-k.*.box1c").cents(),
+                c.sum_money("us.1099-k.*.box1d").cents(),
+            ]))
         },
     )?;
 
@@ -382,7 +432,12 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         "Sum of TY2026 1099 overtime boxes",
         CITE,
         &["us.1099-nec.*.box1d", "us.1099-misc.*.box14"],
-        |c| c.sum_money("us.1099-nec.*.box1d") + c.sum_money("us.1099-misc.*.box14"),
+        |c| {
+            Money::from_cents(aggregate_qualified_overtime_cents(&[
+                c.sum_money("us.1099-nec.*.box1d").cents(),
+                c.sum_money("us.1099-misc.*.box14").cents(),
+            ]))
+        },
     )?;
 
     money(
@@ -399,11 +454,13 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
             "us.1099-oid.*.box8",
         ],
         |c| {
-            c.sum_money("us.1099-int.*.box1")
-                + c.sum_money("us.1099-int.*.box3")
-                + c.sum_money("us.1099-oid.*.box1")
-                + c.sum_money("us.1099-oid.*.box2")
-                + c.sum_money("us.1099-oid.*.box8")
+            Money::from_cents(aggregate_taxable_interest_cents(&[
+                c.sum_money("us.1099-int.*.box1").cents(),
+                c.sum_money("us.1099-int.*.box3").cents(),
+                c.sum_money("us.1099-oid.*.box1").cents(),
+                c.sum_money("us.1099-oid.*.box2").cents(),
+                c.sum_money("us.1099-oid.*.box8").cents(),
+            ]))
         },
     )?;
 
@@ -419,9 +476,11 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
             "us.1099-div.*.box12",
         ],
         |c| {
-            c.sum_money("us.1099-int.*.box8")
-                + c.sum_money("us.1099-oid.*.box11")
-                + c.sum_money("us.1099-div.*.box12")
+            Money::from_cents(aggregate_tax_exempt_interest_cents(&[
+                c.sum_money("us.1099-int.*.box8").cents(),
+                c.sum_money("us.1099-oid.*.box11").cents(),
+                c.sum_money("us.1099-div.*.box12").cents(),
+            ]))
         },
     )?;
 
@@ -432,7 +491,12 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         "Sum of 1099-INT box 9 and 1099-DIV box 13",
         CITE,
         &["us.1099-int.*.box9", "us.1099-div.*.box13"],
-        |c| c.sum_money("us.1099-int.*.box9") + c.sum_money("us.1099-div.*.box13"),
+        |c| {
+            Money::from_cents(sum_document_cents(&[
+                c.sum_money("us.1099-int.*.box9").cents(),
+                c.sum_money("us.1099-div.*.box13").cents(),
+            ]))
+        },
     )?;
 
     money(
@@ -442,7 +506,12 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         "Sum of 1099-DIV box 1a",
         CITE,
         &["us.1099-div.*.box1a"],
-        |c| c.sum_money("us.1099-div.*.box1a"),
+        |c| {
+            Money::from_cents(sum_document_cents(&collect_money_cents(
+                c,
+                "us.1099-div.*.box1a",
+            )))
+        },
     )?;
 
     money(
@@ -452,7 +521,12 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         "Sum of 1099-DIV box 1b",
         CITE,
         &["us.1099-div.*.box1b"],
-        |c| c.sum_money("us.1099-div.*.box1b"),
+        |c| {
+            Money::from_cents(sum_document_cents(&collect_money_cents(
+                c,
+                "us.1099-div.*.box1b",
+            )))
+        },
     )?;
 
     money(
@@ -462,7 +536,12 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         "Sum of 1099-DIV box 2a",
         CITE,
         &["us.1099-div.*.box2a"],
-        |c| c.sum_money("us.1099-div.*.box2a"),
+        |c| {
+            Money::from_cents(sum_document_cents(&collect_money_cents(
+                c,
+                "us.1099-div.*.box2a",
+            )))
+        },
     )?;
 
     money(
@@ -472,7 +551,12 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         "Sum of 1099-INT box 2 and 1099-OID box 3",
         CITE,
         &["us.1099-int.*.box2", "us.1099-oid.*.box3"],
-        |c| c.sum_money("us.1099-int.*.box2") + c.sum_money("us.1099-oid.*.box3"),
+        |c| {
+            Money::from_cents(sum_document_cents(&[
+                c.sum_money("us.1099-int.*.box2").cents(),
+                c.sum_money("us.1099-oid.*.box3").cents(),
+            ]))
+        },
     )?;
 
     money(
@@ -482,7 +566,12 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         "Sum of SSA-1099 box 5 plus direct us.ssa1099.benefits",
         CITE,
         &["us.ssa-1099.*.box5", "us.ssa1099.benefits"],
-        |c| c.sum_money("us.ssa-1099.*.box5") + c.get_money("us.ssa1099.benefits"),
+        |c| {
+            Money::from_cents(aggregate_ssa_benefits_cents(
+                &collect_money_cents(c, "us.ssa-1099.*.box5"),
+                c.get_money("us.ssa1099.benefits").cents(),
+            ))
+        },
     )?;
 
     Ok(())
