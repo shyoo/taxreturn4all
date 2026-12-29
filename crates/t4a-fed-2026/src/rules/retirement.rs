@@ -7,6 +7,10 @@ use crate::{Params, RetirementParams};
 use t4a_graph::{EvalContext, Graph, GraphError};
 use t4a_model::FilingStatus;
 use t4a_money::Money;
+use t4a_tax_kernel::credits_retirement::{
+    compute_f8606_nondeductible, compute_ira_contribution_limit,
+    compute_ira_worksheet_1_2_deductible, compute_qcd_reduction,
+};
 
 const CITE_IRA: &str = "irs.n-25-67.2025, pp. 1, 4-5; congress.usc26.2026 § 219(b)(5)(B); irs.p590a.2025, Worksheet 1-2";
 const CITE_R: &str =
@@ -27,11 +31,12 @@ fn ira_limit_for(c: &EvalContext, person: &str) -> Money {
     let age_50_plus = c.get_date(&format!("us.{person}.dob")).is_some_and(|dob| {
         attained_age_by_year_end(dob, person_death_date(c, person), p.ira.catch_up_age)
     });
-    if age_50_plus {
-        p.ira.limit + p.ira.catch_up_50_plus
-    } else {
-        p.ira.limit
-    }
+    Money::from_cents(compute_ira_contribution_limit(
+        p.ira.limit.cents(),
+        p.ira.catch_up_50_plus.cents(),
+        age_50_plus,
+        p.ira.limit.cents() + p.ira.catch_up_50_plus.cents(),
+    ))
 }
 
 /// IRS Pub 590-A Worksheet 1-2 phased deduction limit (rounds up to next $10, min $200 if > 0).
@@ -42,29 +47,13 @@ fn worksheet_1_2_deductible(
     low: Money,
     high: Money,
 ) -> Money {
-    if contrib.is_zero() || magi >= high {
-        return Money::ZERO;
-    }
-    if magi <= low {
-        return contrib.min(limit);
-    }
-    let span_dollars = (high.cents() - low.cents()) / 100;
-    let rem_dollars = (high.cents() - magi.cents()) / 100;
-    let limit_dollars = limit.cents() / 100;
-    if span_dollars <= 0 || rem_dollars <= 0 {
-        return Money::ZERO;
-    }
-    // Exact numerator/denominator in whole dollars: round UP to next multiple of $10.
-    let num = rem_dollars * limit_dollars;
-    let raw_dollars = num / span_dollars;
-    let exact_rem = num % span_dollars;
-    let rounded_up_10 = if raw_dollars % 10 == 0 && exact_rem == 0 {
-        raw_dollars
-    } else {
-        ((raw_dollars / 10) + 1) * 10
-    };
-    let floor_200 = rounded_up_10.max(200);
-    contrib.min(Money::from_dollars(floor_200))
+    Money::from_cents(compute_ira_worksheet_1_2_deductible(
+        limit.cents(),
+        contrib.cents(),
+        magi.cents(),
+        low.cents(),
+        high.cents(),
+    ))
 }
 
 fn mfs_lived_apart_all_year(c: &EvalContext) -> bool {
@@ -166,24 +155,27 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
                 gross
             };
 
-            let qcd = if want_ira
+            let taxable = if want_ira
                 && (c.get_bool(&format!("{prefix}.has_qcd"))
                     || c.get_money(&format!("{prefix}.qcd_amount")) > Money::ZERO)
             {
                 let requested = c
                     .get(&format!("{prefix}.qcd_amount"))
                     .as_money()
-                    .unwrap_or(raw_taxable)
-                    .non_negative();
-                let room = (rp.qcd_limit - qcd_used).non_negative();
-                let allowed = requested.min(raw_taxable).min(room);
-                qcd_used += allowed;
-                allowed
+                    .unwrap_or(raw_taxable);
+                let step = compute_qcd_reduction(
+                    raw_taxable.cents(),
+                    requested.cents(),
+                    rp.qcd_limit.cents(),
+                    qcd_used.cents(),
+                );
+                qcd_used = Money::from_cents(step.new_qcd_used_cents);
+                Money::from_cents(step.taxable_after_qcd_cents)
             } else {
-                Money::ZERO
+                raw_taxable
             };
 
-            total += (raw_taxable - qcd).non_negative();
+            total += taxable;
         }
         total
     };
@@ -417,14 +409,16 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
                 let _b = c.get_money(&format!("us.f8606.{p_c}.l2"));
                 let c27 = c.get_money(&format!("us.f8606.{p_c}.contributions_in_2027"));
                 let a27 = c.get_money(&format!("us.f8606.{p_c}.all_contributions_in_2027"));
-                if c27 > (trad - ded).non_negative() && c27 > a27 {
+                let nonded =
+                    Money::from_cents(compute_f8606_nondeductible(trad.cents(), ded.cents()));
+                if c27 > nonded && c27 > a27 {
                     c.emit_error(
                         "2027 nondeductible contribution portion exceeds total nondeductible contributions",
                         vec![format!("us.f8606.{p_c}.contributions_in_2027")],
                         Some("irs.i8606.2025".into()),
                     );
                 }
-                (trad - ded).non_negative()
+                nonded
             },
         )?;
     }

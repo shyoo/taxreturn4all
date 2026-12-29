@@ -4,7 +4,18 @@
 use super::money;
 use crate::Params;
 use t4a_graph::{EvalContext, Graph, GraphError};
-use t4a_money::{Money, Rate};
+use t4a_money::{ExactRate, Money};
+use t4a_tax_kernel::credits_retirement::{
+    F8995Params, compute_f8995_business_qbi, compute_f8995_component, compute_f8995_deduction,
+    compute_f8995_reit_ptp_component,
+};
+
+fn exact_rate(r: t4a_money::Rate) -> ExactRate {
+    ExactRate {
+        num: r.numerator(),
+        den: r.denominator(),
+    }
+}
 
 const CITE: &str = "irs.rp-25-32.2025 § 4.26, pp. 21-22; congress.pl119-21.2025 § 70105, pp. 91-92; congress.usc26.2026 § 199A(a),(i); irs.i8995.2025";
 const BUSINESS_SLOTS: usize = 5;
@@ -27,32 +38,18 @@ fn business_qbi(c: &EvalContext, idx: usize) -> Money {
         "taxpayer"
     };
     let person_np = c.get_money(&format!("us.schc.{person}.net_profit"));
-    let se_tax_ded = if net > Money::ZERO && person_np > Money::ZERO {
-        let half_se = c
-            .get_money(&format!("us.schse.{person}.l12"))
-            .mul_rate(Rate::new(1, 2))
-            .round_dollars();
-        Money::from_cents(
-            (half_se.cents() * net.cents() + person_np.cents() / 2) / person_np.cents(),
-        )
-        .round_dollars()
-    } else {
-        Money::ZERO
-    };
-    let se_hi = if net > Money::ZERO && c.get_money("us.schc.total_net_profit") > Money::ZERO {
-        let total_hi = c.get_money("us.f7206.l14");
-        let total_np = c.get_money("us.schc.total_net_profit");
-        Money::from_cents(
-            (total_hi.cents() * net.cents() + total_np.cents() / 2) / total_np.cents(),
-        )
-        .round_dollars()
-    } else {
-        Money::ZERO
-    };
-    let excluded_tips = c
-        .get_money(&format!("{prefix}.excluded_section_224_qualified_tips"))
-        .non_negative();
-    net - se_tax_ded - se_hi - excluded_tips
+    let person_se_tax = c.get_money(&format!("us.schse.{person}.l12"));
+    let total_np = c.get_money("us.schc.total_net_profit");
+    let total_hi = c.get_money("us.f7206.l14");
+    let excluded_tips = c.get_money(&format!("{prefix}.excluded_section_224_qualified_tips"));
+    Money::from_cents(compute_f8995_business_qbi(
+        net.cents(),
+        person_np.cents(),
+        person_se_tax.cents(),
+        total_np.cents(),
+        total_hi.cents(),
+        excluded_tips.cents(),
+    ))
 }
 
 fn is_active_business(c: &EvalContext, idx: usize) -> bool {
@@ -148,10 +145,10 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         CITE,
         &["us.f8995.l4"],
         |c| {
-            c.get_money("us.f8995.l4")
-                .non_negative()
-                .mul_rate(Params::load().qbi.rate)
-                .round_dollars()
+            Money::from_cents(compute_f8995_component(
+                c.get_money("us.f8995.l4").cents(),
+                exact_rate(Params::load().qbi.rate),
+            ))
         },
     )?;
 
@@ -181,10 +178,11 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         CITE,
         &["us.f8995.l6", "us.f8995.l8"],
         |c| {
-            let net = c.get_money("us.f8995.l6") - c.get_money("us.f8995.l8").abs();
-            net.non_negative()
-                .mul_rate(Params::load().qbi.rate)
-                .round_dollars()
+            Money::from_cents(compute_f8995_reit_ptp_component(
+                c.get_money("us.f8995.l6").cents(),
+                c.get_money("us.f8995.l8").cents(),
+                exact_rate(Params::load().qbi.rate),
+            ))
         },
     )?;
 
@@ -296,9 +294,10 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         CITE,
         &["us.f8995.l13"],
         |c| {
-            c.get_money("us.f8995.l13")
-                .mul_rate(Params::load().qbi.rate)
-                .round_dollars()
+            Money::from_cents(compute_f8995_component(
+                c.get_money("us.f8995.l13").cents(),
+                exact_rate(Params::load().qbi.rate),
+            ))
         },
     )?;
 
@@ -361,16 +360,17 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
                 .map(|i| c.get_money(&format!("us.k1.qbi.{i}.income")))
                 .sum();
             let active_qbi = schc_active + k1_active;
-            let active_min_applies = active_qbi >= p.qbi.active_qbi_min_threshold;
-            if l10.is_zero() && !active_min_applies {
-                return Money::ZERO;
-            }
-            let standard = l10.min(c.get_money("us.f8995.l14"));
-            if active_min_applies {
-                standard.max(p.qbi.active_qbi_min_deduction)
-            } else {
-                standard
-            }
+            let kp = F8995Params {
+                qbi_rate: exact_rate(p.qbi.rate),
+                active_qbi_min_threshold_cents: p.qbi.active_qbi_min_threshold.cents(),
+                active_qbi_min_deduction_cents: p.qbi.active_qbi_min_deduction.cents(),
+            };
+            Money::from_cents(compute_f8995_deduction(
+                l10.cents(),
+                c.get_money("us.f8995.l14").cents(),
+                active_qbi.cents(),
+                kp,
+            ))
         },
     )?;
 

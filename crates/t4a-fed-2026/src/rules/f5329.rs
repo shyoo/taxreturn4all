@@ -17,7 +17,19 @@ use super::{
 use crate::{Params, Phase3Params};
 use t4a_graph::{EvalContext, Graph, GraphError, Value};
 use t4a_model::FilingStatus;
-use t4a_money::{Money, Rate};
+use t4a_money::{ExactRate, Money, Rate};
+use t4a_tax_kernel::credits_retirement::{
+    compute_f5329_early_distribution_tax, compute_f5329_excess_contribution_tax,
+    compute_f5329_flat_rate_tax, compute_f5329_rmd_shortfall_tax, compute_ira_contribution_limit,
+    compute_roth_ira_contribution_cap,
+};
+
+fn exact_rate(r: Rate) -> ExactRate {
+    ExactRate {
+        num: r.numerator(),
+        den: r.denominator(),
+    }
+}
 
 const CITE_5329: &str =
     "irs.f5329.2026, pp. 1-3; irs.dft.i5329.2026, pp. 3-11; irs.dft.f1040s2.2026, Lines 5, 18";
@@ -37,13 +49,6 @@ const CITE_P10_11: &str =
     "irs.f5329.2026, p. 3, Parts X-XI; irs.dft.i5329.2026, pp. 10-11; congress.pl119-21.2025";
 
 const SUPPORTED_PART1_EXCEPTIONS: [&str; 6] = ["03", "10", "12", "15", "18", "21"];
-
-fn ceil_steps(amount: Money, step: Money) -> i64 {
-    if amount <= Money::ZERO || step <= Money::ZERO {
-        return 0;
-    }
-    (amount.cents() + step.cents() - 1) / step.cents()
-}
 
 fn code_as_upper(v: &Value, zero_pad_2: bool) -> String {
     match v {
@@ -84,11 +89,12 @@ fn ira_cap_for(c: &EvalContext, person: &str) -> Money {
     let age_50_plus = c.get_date(&format!("us.{person}.dob")).is_some_and(|dob| {
         attained_age_by_year_end(dob, person_death_date(c, person), p.ira.catch_up_age)
     });
-    if age_50_plus {
-        p.ira.limit + p.ira.catch_up_50_plus
-    } else {
-        p.ira.limit
-    }
+    Money::from_cents(compute_ira_contribution_limit(
+        p.ira.limit.cents(),
+        p.ira.catch_up_50_plus.cents(),
+        age_50_plus,
+        p.ira.limit.cents() + p.ira.catch_up_50_plus.cents(),
+    ))
 }
 
 fn person_active(c: &EvalContext, person: &str) -> bool {
@@ -122,23 +128,16 @@ fn roth_cap_for(c: &EvalContext, person: &str, trad_contrib: Money, contrib_limi
     } else {
         c.get_money("us.f1040.l11b").non_negative()
     };
-    let reduced = if magi >= high {
-        Money::ZERO
-    } else if magi <= low {
-        contrib_limit
-    } else {
-        let fraction = (magi - low)
-            .ratio(high - low)
-            .unwrap_or(Rate::ZERO)
-            .round_places(f5329.ratio_places)
-            .clamp_unit();
-        let raw = contrib_limit - contrib_limit.mul_rate(fraction);
-        let steps = ceil_steps(raw, f5329.ira_round_step);
-        Money::from_cents(f5329.ira_round_step.cents() * steps)
-            .max(f5329.ira_minimum)
-            .min(contrib_limit)
-    };
-    reduced.min((contrib_limit - trad_contrib).non_negative())
+    Money::from_cents(compute_roth_ira_contribution_cap(
+        contrib_limit.cents(),
+        trad_contrib.cents(),
+        magi.cents(),
+        low.cents(),
+        high.cents(),
+        f5329.ratio_places,
+        f5329.ira_round_step.cents(),
+        f5329.ira_minimum.cents(),
+    ))
 }
 
 fn eval_1099r_early_bases(c: &EvalContext, person: &str) -> (Money, Money, Money, Money, bool) {
@@ -582,24 +581,16 @@ fn register_person(g: &mut Graph, person: &'static str) -> Result<(), GraphError
                 );
             }
 
-            let (ord_rem, simple_rem) =
-                if explicit_ord_exc > Money::ZERO || explicit_simple_exc > Money::ZERO {
-                    (
-                        (ord - explicit_ord_exc.min(total_exc)).non_negative(),
-                        (simple - explicit_simple_exc.min(total_exc)).non_negative(),
-                    )
-                } else {
-                    let ord_used = total_exc.min(ord);
-                    let rem_exc = (total_exc - ord_used).non_negative();
-                    (
-                        (ord - ord_used).non_negative(),
-                        (simple - rem_exc).non_negative(),
-                    )
-                };
-
             let p5329 = &Phase3Params::load().f5329;
-            ord_rem.mul_rate_dollars(p5329.early_rate)
-                + simple_rem.mul_rate_dollars(p5329.simple_early_rate)
+            Money::from_cents(compute_f5329_early_distribution_tax(
+                ord.cents(),
+                simple.cents(),
+                total_exc.cents(),
+                explicit_ord_exc.cents(),
+                explicit_simple_exc.cents(),
+                exact_rate(p5329.early_rate),
+                exact_rate(p5329.simple_early_rate),
+            ))
         },
     )?;
 
@@ -663,8 +654,10 @@ fn register_person(g: &mut Graph, person: &'static str) -> Result<(), GraphError
         CITE_P2,
         &[&q("l7")],
         move |c| {
-            c.get_money(&format!("us.f5329.{person}.l7"))
-                .mul_rate_dollars(Phase3Params::load().f5329.early_rate)
+            Money::from_cents(compute_f5329_flat_rate_tax(
+                c.get_money(&format!("us.f5329.{person}.l7")).cents(),
+                exact_rate(Phase3Params::load().f5329.early_rate),
+            ))
         },
     )?;
 
@@ -905,9 +898,11 @@ fn register_person(g: &mut Graph, person: &'static str) -> Result<(), GraphError
                 );
                 return Money::ZERO;
             }
-            excess
-                .min(fmv)
-                .mul_rate_dollars(Phase3Params::load().f5329.excess_rate)
+            Money::from_cents(compute_f5329_excess_contribution_tax(
+                excess.cents(),
+                fmv.cents(),
+                exact_rate(Phase3Params::load().f5329.excess_rate),
+            ))
         },
     )?;
 
@@ -1152,9 +1147,11 @@ fn register_person(g: &mut Graph, person: &'static str) -> Result<(), GraphError
                 );
                 return Money::ZERO;
             }
-            excess
-                .min(fmv)
-                .mul_rate_dollars(Phase3Params::load().f5329.excess_rate)
+            Money::from_cents(compute_f5329_excess_contribution_tax(
+                excess.cents(),
+                fmv.cents(),
+                exact_rate(Phase3Params::load().f5329.excess_rate),
+            ))
         },
     )?;
 
@@ -1383,9 +1380,11 @@ fn register_person(g: &mut Graph, person: &'static str) -> Result<(), GraphError
                 );
                 return Money::ZERO;
             }
-            excess
-                .min(fmv)
-                .mul_rate_dollars(Phase3Params::load().f5329.excess_rate)
+            Money::from_cents(compute_f5329_excess_contribution_tax(
+                excess.cents(),
+                fmv.cents(),
+                exact_rate(Phase3Params::load().f5329.excess_rate),
+            ))
         },
     )?;
 
@@ -1479,9 +1478,11 @@ fn register_person(g: &mut Graph, person: &'static str) -> Result<(), GraphError
                 );
                 return Money::ZERO;
             }
-            excess
-                .min(fmv)
-                .mul_rate_dollars(Phase3Params::load().f5329.excess_rate)
+            Money::from_cents(compute_f5329_excess_contribution_tax(
+                excess.cents(),
+                fmv.cents(),
+                exact_rate(Phase3Params::load().f5329.excess_rate),
+            ))
         },
     )?;
 
@@ -1519,9 +1520,11 @@ fn register_person(g: &mut Graph, person: &'static str) -> Result<(), GraphError
                 unsupported(c, &format!("us.f5329.{person}.l52a"), CITE_P9);
                 return Money::ZERO;
             }
-            (rmd - dist)
-                .non_negative()
-                .mul_rate_dollars(Phase3Params::load().f5329.rmd_corrected_rate)
+            Money::from_cents(compute_f5329_rmd_shortfall_tax(
+                rmd.cents(),
+                dist.cents(),
+                exact_rate(Phase3Params::load().f5329.rmd_corrected_rate),
+            ))
         },
     )?;
 
@@ -1546,9 +1549,11 @@ fn register_person(g: &mut Graph, person: &'static str) -> Result<(), GraphError
                 unsupported(c, &format!("us.f5329.{person}.l52b"), CITE_P9);
                 return Money::ZERO;
             }
-            (rmd - dist)
-                .non_negative()
-                .mul_rate_dollars(Phase3Params::load().f5329.rmd_uncorrected_rate)
+            Money::from_cents(compute_f5329_rmd_shortfall_tax(
+                rmd.cents(),
+                dist.cents(),
+                exact_rate(Phase3Params::load().f5329.rmd_uncorrected_rate),
+            ))
         },
     )?;
 

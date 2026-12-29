@@ -6,7 +6,30 @@ use super::{doc_owner_matches, money, status};
 use crate::Params;
 use t4a_graph::{Date, EvalContext, Graph, GraphError};
 use t4a_model::FilingStatus;
-use t4a_money::Money;
+use t4a_money::{ExactRate, Money};
+use t4a_tax_kernel::credits_retirement::{
+    SaversTierKernel, compute_f8880_credit, compute_f8880_person_contributions,
+};
+
+fn savers_tiers(p: &Params, fs: FilingStatus) -> Vec<SaversTierKernel> {
+    let tiers = match fs {
+        FilingStatus::Mfj => &p.savers_credit.tiers_mfj,
+        FilingStatus::Hoh => &p.savers_credit.tiers_hoh,
+        FilingStatus::Single | FilingStatus::Mfs | FilingStatus::Qss => {
+            &p.savers_credit.tiers_other
+        }
+    };
+    tiers
+        .iter()
+        .map(|t| SaversTierKernel {
+            max_agi_cents: t.max_agi.cents(),
+            rate: ExactRate {
+                num: t.rate.numerator(),
+                den: t.rate.denominator(),
+            },
+        })
+        .collect()
+}
 
 const CITE: &str = "irs.n-25-67.2025, pp. 3-4; congress.pl119-21.2025 § 70116, pp. 96-97; congress.usc26.2026 § 25B; irs.f8880.2025";
 const MAX_BIRTH_DATE: Date = Date::new(2009, 1, 1);
@@ -60,9 +83,7 @@ fn person_able_contrib(c: &EvalContext, person: &str) -> Money {
 }
 
 fn net_qualified_contrib(c: &EvalContext, person: &str, col: &str) -> Money {
-    if !eligible_for_savers_credit(c, person) {
-        return Money::ZERO;
-    }
+    let eligible = eligible_for_savers_credit(c, person);
     let ira_direct = c
         .get(&format!("us.f8880.l1.{col}"))
         .as_money()
@@ -79,12 +100,17 @@ fn net_qualified_contrib(c: &EvalContext, person: &str, col: &str) -> Money {
         .get(&format!("us.f8880.l2.{col}"))
         .as_money()
         .unwrap_or_else(|| saver_elective_deferrals(c, person));
-    let dist = c
-        .get_money(&format!("us.{person}.saver_distributions"))
-        .non_negative();
-    (ira_direct + plan_direct - dist)
-        .non_negative()
-        .min(Params::load().savers_credit.max_contribution_per_person)
+    let dist = c.get_money(&format!("us.{person}.saver_distributions"));
+    Money::from_cents(compute_f8880_person_contributions(
+        eligible,
+        ira_direct.cents(),
+        plan_direct.cents(),
+        dist.cents(),
+        Params::load()
+            .savers_credit
+            .max_contribution_per_person
+            .cents(),
+    ))
 }
 
 /// Registers Form 8880 Saver's Credit (`us.f8880.l12 -> us.sch3.l4`).
@@ -248,8 +274,16 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         &["us.filing_status", "us.f1040.l11b", "us.f8880.l7"],
         |c| {
             let p = Params::load();
-            let rate = p.savers_rate(status(c), c.get_money("us.f1040.l11b"));
-            c.get_money("us.f8880.l7").mul_rate(rate).round_dollars()
+            let tiers = savers_tiers(p, status(c));
+            let res = compute_f8880_credit(
+                c.get_money("us.f8880.l7").cents(),
+                0,
+                c.get_money("us.f1040.l11b").cents(),
+                0,
+                0,
+                &tiers,
+            );
+            Money::from_cents(res.l10_tentative_cents)
         },
     )?;
 
@@ -260,7 +294,17 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         "Form 1040 line 18 minus Schedule 3 line 1 foreign tax credit",
         CITE,
         &["us.f1040.l18", "us.sch3.l1"],
-        |c| (c.get_money("us.f1040.l18") - c.get_money("us.sch3.l1")).non_negative(),
+        |c| {
+            let res = compute_f8880_credit(
+                0,
+                0,
+                0,
+                c.get_money("us.f1040.l18").cents(),
+                c.get_money("us.sch3.l1").cents(),
+                &[],
+            );
+            Money::from_cents(res.l11_tax_limit_cents)
+        },
     )?;
 
     money(
