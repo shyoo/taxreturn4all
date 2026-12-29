@@ -153,21 +153,21 @@ pub(crate) fn topo_sort_dense_buf<A: AsRef<[usize]>>(
 
     if let Some(v) = cycle_node {
         let mut start_idx = 0usize;
-        for i in 0..node_count {
+        for (i, &node) in scratch.path.iter().take(node_count).enumerate() {
             if i >= path_len {
                 break;
             }
-            if scratch.path[i] == v {
+            if node == v {
                 start_idx = i;
                 break;
             }
         }
         let seg_len = path_len - start_idx;
-        for k in 0..node_count {
+        for (k, dst) in scratch.cycle.iter_mut().take(node_count).enumerate() {
             if k >= seg_len {
                 break;
             }
-            scratch.cycle[k] = scratch.path[start_idx + k];
+            *dst = scratch.path[start_idx + k];
         }
         scratch.cycle[seg_len] = v;
         return Err(seg_len + 1);
@@ -855,6 +855,76 @@ impl Graph {
                 inputs: Vec::new(),
                 citations: Vec::new(),
             })
+        }
+    }
+}
+
+#[cfg(test)]
+mod topo_tests {
+    use super::topo_sort_dense;
+
+    #[test]
+    fn topo_sort_dense_matches_all_64_three_node_graphs() {
+        for mask in 0u8..64 {
+            let e01 = (mask & (1 << 0)) != 0;
+            let e02 = (mask & (1 << 1)) != 0;
+            let e10 = (mask & (1 << 2)) != 0;
+            let e12 = (mask & (1 << 3)) != 0;
+            let e20 = (mask & (1 << 4)) != 0;
+            let e21 = (mask & (1 << 5)) != 0;
+
+            let mut adj = [Vec::new(), Vec::new(), Vec::new()];
+            if e01 {
+                adj[0].push(1);
+            }
+            if e02 {
+                adj[0].push(2);
+            }
+            if e10 {
+                adj[1].push(0);
+            }
+            if e12 {
+                adj[1].push(2);
+            }
+            if e20 {
+                adj[2].push(0);
+            }
+            if e21 {
+                adj[2].push(1);
+            }
+
+            let has_cycle = (e01 && e10)
+                || (e02 && e20)
+                || (e12 && e21)
+                || (e01 && e12 && e20)
+                || (e02 && e21 && e10);
+
+            match topo_sort_dense(3, &adj) {
+                Err(cycle) => {
+                    assert!(has_cycle, "false cycle for mask {mask}: {cycle:?}");
+                    assert!(cycle.len() >= 2, "short cycle for mask {mask}: {cycle:?}");
+                    assert_eq!(
+                        cycle[0],
+                        cycle[cycle.len() - 1],
+                        "open cycle for mask {mask}"
+                    );
+                }
+                Ok(order) => {
+                    assert!(!has_cycle, "missed cycle for mask {mask}: {order:?}");
+                    assert_eq!(order.len(), 3);
+                    let mut pos = [3usize; 3];
+                    for (p, &node) in order.iter().enumerate() {
+                        assert!(node < 3);
+                        assert_eq!(pos[node], 3);
+                        pos[node] = p;
+                    }
+                    for u in 0..3 {
+                        for &v in &adj[u] {
+                            assert!(pos[v] < pos[u], "bad order for mask {mask}: {order:?}");
+                        }
+                    }
+                }
+            }
         }
     }
 }

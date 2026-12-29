@@ -16,42 +16,13 @@ fn topo_sort_dense_sound_and_complete_for_all_3_node_graphs() {
     let e20: bool = kani::any();
     let e21: bool = kani::any();
 
-    let mut adj_buf = [[0usize; 2]; 3];
-    let mut len0 = 0usize;
-    if e01 {
-        adj_buf[0][len0] = 1;
-        len0 += 1;
-    }
-    if e02 {
-        adj_buf[0][len0] = 2;
-        len0 += 1;
-    }
-
-    let mut len1 = 0usize;
-    if e10 {
-        adj_buf[1][len1] = 0;
-        len1 += 1;
-    }
-    if e12 {
-        adj_buf[1][len1] = 2;
-        len1 += 1;
-    }
-
-    let mut len2 = 0usize;
-    if e20 {
-        adj_buf[2][len2] = 0;
-        len2 += 1;
-    }
-    if e21 {
-        adj_buf[2][len2] = 1;
-        len2 += 1;
-    }
-
-    let adj: [&[usize]; 3] = [
-        &adj_buf[0][..len0],
-        &adj_buf[1][..len1],
-        &adj_buf[2][..len2],
-    ];
+    let adj0 = [if e01 { 1 } else { 2 }, 2];
+    let len0 = usize::from(e01) + usize::from(e02);
+    let adj1 = [if e10 { 0 } else { 2 }, 2];
+    let len1 = usize::from(e10) + usize::from(e12);
+    let adj2 = [if e20 { 0 } else { 1 }, 1];
+    let len2 = usize::from(e20) + usize::from(e21);
+    let adj: [&[usize]; 3] = [&adj0[..len0], &adj1[..len1], &adj2[..len2]];
 
     let mut marks = [0u8; 3];
     let mut order = [0usize; 3];
