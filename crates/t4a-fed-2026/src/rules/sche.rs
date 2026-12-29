@@ -5,6 +5,12 @@
 
 use super::*;
 use crate::Phase2Params;
+use t4a_tax_kernel::schedules_ace::{
+    compute_sche_deductible_loss, compute_sche_domestic_gds_2026, compute_sche_foreign_ads_2026,
+    compute_sche_l24_rental_and_royalty_income, compute_sche_part_net, compute_sche_rental_net,
+    compute_sche_rental_total_expenses, compute_sche_total_income,
+    compute_sche_unallowed_carryforward,
+};
 
 const C_SCHE: &str = "irs.dft.f1040se.2026; irs.p527.2025 p.14; irs.p946.2025 pp.33, 40-41";
 
@@ -221,12 +227,10 @@ fn register_property(g: &mut Graph, p: usize) -> Result<(), GraphError> {
                         {
                             return dep;
                         }
-                    } else if (1998..=2025).contains(&year) {
-                        // Domestic 27.5-yr GDS full year: basis * 2 / 55 (Pub 527)
-                        return basis.mul_rate(Rate::new(2, 55)).round_dollars();
-                    } else if year == 2026 && (1..=12).contains(&month) {
-                        let half_months = 2 * (12 - i128::from(month)) + 1;
-                        return basis.mul_rate(Rate::new(half_months, 660)).round_dollars();
+                    } else if let Some(dep) =
+                        compute_sche_domestic_gds_2026(basis.cents(), year, month)
+                    {
+                        return Money::from_cents(dep);
                     } else {
                         unsupported(c, &format!("{pr}.placed_in_service_year"), C_SCHE);
                         return Money::ZERO;
@@ -282,11 +286,12 @@ fn register_property(g: &mut Graph, p: usize) -> Result<(), GraphError> {
             let p_idx = p;
             move |c| {
                 let pr = format!("us.rental.property.{p_idx}");
-                let mut sum = c.get_money(&format!("{pr}.l18"));
-                for n in (5..=17).chain(19..=19) {
-                    sum += c.get_money(&format!("{pr}.l{n}"));
+                let mut all = [0i64; 15];
+                for (idx, n) in (5..=17).chain(19..=19).enumerate() {
+                    all[idx] = c.get_money(&format!("{pr}.l{n}")).cents();
                 }
-                sum
+                all[14] = c.get_money(&format!("{pr}.l18")).cents();
+                Money::from_cents(compute_sche_rental_total_expenses(&all))
             }
         },
     )?;
@@ -303,7 +308,10 @@ fn register_property(g: &mut Graph, p: usize) -> Result<(), GraphError> {
             let p_idx = p;
             move |c| {
                 let pr = format!("us.rental.property.{p_idx}");
-                c.get_money(&format!("{pr}.l3")) - c.get_money(&format!("{pr}.l20"))
+                Money::from_cents(compute_sche_rental_net(
+                    c.get_money(&format!("{pr}.l3")).cents(),
+                    c.get_money(&format!("{pr}.l20")).cents(),
+                ))
             }
         },
     )?;
@@ -324,14 +332,11 @@ fn register_property(g: &mut Graph, p: usize) -> Result<(), GraphError> {
             let p_idx = p;
             move |c| {
                 let pr = format!("us.rental.property.{p_idx}");
-                let l21 = c.get_money(&format!("{pr}.l21"));
-                if l21 >= Money::ZERO {
-                    Money::ZERO
-                } else if !c.get_bool("us.f8582.required") {
-                    -l21
-                } else {
-                    c.get_money(&format!("us.f8582.pt8.{p_idx}.col_c"))
-                }
+                Money::from_cents(compute_sche_deductible_loss(
+                    c.get_money(&format!("{pr}.l21")).cents(),
+                    c.get_bool("us.f8582.required"),
+                    c.get_money(&format!("us.f8582.pt8.{p_idx}.col_c")).cents(),
+                ))
             }
         },
     )?;
@@ -352,12 +357,11 @@ fn register_property(g: &mut Graph, p: usize) -> Result<(), GraphError> {
             let p_idx = p;
             move |c| {
                 let pr = format!("us.rental.property.{p_idx}");
-                let l21 = c.get_money(&format!("{pr}.l21"));
-                if l21 >= Money::ZERO || !c.get_bool("us.f8582.required") {
-                    Money::ZERO
-                } else {
-                    c.get_money(&format!("us.f8582.pt7.{p_idx}.col_c"))
-                }
+                Money::from_cents(compute_sche_unallowed_carryforward(
+                    c.get_money(&format!("{pr}.l21")).cents(),
+                    c.get_bool("us.f8582.required"),
+                    c.get_money(&format!("us.f8582.pt7.{p_idx}.col_c")).cents(),
+                ))
             }
         },
     )?;
@@ -411,16 +415,13 @@ fn foreign_residential_ads_2026(
     } else {
         params.foreign_ads_recovery_years
     };
-    let first_year_half_months = 2 * (12 - i128::from(month)) + 1;
-    let recovery_half_months = i128::from(recovery_years) * 24;
-    let rate = if year == 2026 {
-        Rate::new(first_year_half_months, recovery_half_months)
-    } else {
-        let elapsed = first_year_half_months + 24 * i128::from(2026 - year - 1);
-        Rate::new(24, recovery_half_months - elapsed)
-    };
-    let opening = basis - prior;
-    Some(opening.mul_rate(rate).min(opening).round_dollars())
+    Some(Money::from_cents(compute_sche_foreign_ads_2026(
+        basis.cents(),
+        prior.cents(),
+        year,
+        month,
+        recovery_years,
+    )))
 }
 
 fn register_summary(g: &mut Graph) -> Result<(), GraphError> {
@@ -514,13 +515,14 @@ fn register_summary(g: &mut Graph) -> Result<(), GraphError> {
             "us.sche.l23b",
         ],
         |c| {
-            let rent_gains: Money = (0..MAX_RENTAL_PROPERTIES)
-                .map(|p| {
-                    c.get_money(&format!("us.rental.property.{p}.l21"))
-                        .non_negative()
-                })
-                .sum();
-            rent_gains + c.get_money("us.sche.l23b").non_negative()
+            let mut nets = [0i64; MAX_RENTAL_PROPERTIES];
+            for (p, slot) in nets.iter_mut().enumerate() {
+                *slot = c.get_money(&format!("us.rental.property.{p}.l21")).cents();
+            }
+            Money::from_cents(compute_sche_l24_rental_and_royalty_income(
+                &nets,
+                c.get_money("us.sche.l23b").cents(),
+            ))
         },
     )?;
 
@@ -544,7 +546,12 @@ fn register_summary(g: &mut Graph) -> Result<(), GraphError> {
         "us.sche.l24 - us.sche.l25",
         C_SCHE,
         &["us.sche.l24", "us.sche.l25"],
-        |c| c.get_money("us.sche.l24") - c.get_money("us.sche.l25"),
+        |c| {
+            Money::from_cents(compute_sche_part_net(
+                c.get_money("us.sche.l24").cents(),
+                c.get_money("us.sche.l25").cents(),
+            ))
+        },
     )?;
 
     // Part II: Partnerships and S Corporations (Schedule K-1)
@@ -575,7 +582,12 @@ fn register_summary(g: &mut Graph) -> Result<(), GraphError> {
         "Line 30 - line 31",
         C_SCHE,
         &["us.sche.l30", "us.sche.l31"],
-        |c| c.get_money("us.sche.l30") - c.get_money("us.sche.l31"),
+        |c| {
+            Money::from_cents(compute_sche_part_net(
+                c.get_money("us.sche.l30").cents(),
+                c.get_money("us.sche.l31").cents(),
+            ))
+        },
     )?;
 
     // Part III: Estates and Trusts (Schedule K-1 Form 1041)
@@ -606,7 +618,12 @@ fn register_summary(g: &mut Graph) -> Result<(), GraphError> {
         "Line 35 - line 36",
         C_SCHE,
         &["us.sche.l35", "us.sche.l36"],
-        |c| c.get_money("us.sche.l35") - c.get_money("us.sche.l36"),
+        |c| {
+            Money::from_cents(compute_sche_part_net(
+                c.get_money("us.sche.l35").cents(),
+                c.get_money("us.sche.l36").cents(),
+            ))
+        },
     )?;
 
     money(
@@ -643,7 +660,11 @@ fn register_summary(g: &mut Graph) -> Result<(), GraphError> {
             }
             let _ = c.get_money("us.sche.l23b");
             let _ = c.get_bool("us.k1.scope_check");
-            c.get_money("us.sche.l26") + c.get_money("us.sche.l32") + c.get_money("us.sche.l37")
+            Money::from_cents(compute_sche_total_income(
+                c.get_money("us.sche.l26").cents(),
+                c.get_money("us.sche.l32").cents(),
+                c.get_money("us.sche.l37").cents(),
+            ))
         },
     )?;
 

@@ -8,7 +8,28 @@ use super::{
 use crate::Phase2Params;
 use t4a_graph::{EvalContext, Graph, GraphError, Value};
 use t4a_model::FilingStatus;
-use t4a_money::{Money, Rate};
+use t4a_money::{ExactRate, Money, Rate};
+use t4a_tax_kernel::schedules_ace::{
+    MipParamsKernel, PointsInputKernel, apply_scha_charity_floor, compute_scha_charity_agi_limit,
+    compute_scha_charity_fifo_step, compute_scha_charity_floor, compute_scha_gambling_loss,
+    compute_scha_medical_floor, compute_scha_mip_deduction, compute_scha_mortgage_cap,
+    compute_scha_mortgage_deductible, compute_scha_mortgage_first_last_avg,
+    compute_scha_mortgage_interest_rate_avg, compute_scha_mortgage_l11,
+    compute_scha_mortgage_ratio, compute_scha_points_current, compute_scha_salt_allowed,
+    compute_scha_salt_floored_cap, compute_scha_salt_reduction, compute_scha_sec68_reduction,
+    compute_scha_total_after_sec68,
+};
+
+fn to_exact(r: Rate) -> ExactRate {
+    ExactRate {
+        num: r.numerator(),
+        den: r.denominator(),
+    }
+}
+
+fn from_exact(e: ExactRate) -> Rate {
+    Rate::new(e.num, e.den)
+}
 
 const C_A: &str = "irs.dft.f1040sa.2026, pp. 1-3; congress.pl119-21.2025 §§ 70108-70120, 70425";
 const C_MILEAGE: &str = "irs.n-26-10.2026 § 3, p. 4; irs.irb-26-29.2026, Ann. 2026-11, p. 49; congress.usc26.2026 § 170(i)";
@@ -467,9 +488,10 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         C_A,
         &["us.scha.l2"],
         |c| {
-            c.get_money("us.scha.l2")
-                .non_negative()
-                .mul_rate_dollars(Phase2Params::load().medical.agi_floor_rate)
+            Money::from_cents(compute_scha_medical_floor(
+                c.get_money("us.scha.l2").cents(),
+                to_exact(Phase2Params::load().medical.agi_floor_rate),
+            ))
         },
     )?;
     difference(
@@ -667,9 +689,11 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         &["us.scha.gambling_losses", "us.scha.gambling_winnings"],
         |c| {
             let gp = &Phase2Params::load().gambling;
-            let losses = c.get_money("us.scha.gambling_losses").non_negative();
-            let winnings = c.get_money("us.scha.gambling_winnings").non_negative();
-            losses.mul_rate_dollars(gp.loss_rate).min(winnings)
+            Money::from_cents(compute_scha_gambling_loss(
+                c.get_money("us.scha.gambling_losses").cents(),
+                c.get_money("us.scha.gambling_winnings").cents(),
+                to_exact(gp.loss_rate),
+            ))
         },
     )?;
 
@@ -803,31 +827,31 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
             "us.f1040.l13b",
         ],
         |c| {
-            let pre = c.get_money("us.scha.ws.pre_sec68_total").non_negative();
-            if pre.is_zero() {
-                return Money::ZERO;
-            }
             let s68 = &Phase2Params::load().sec68;
-            let thresh = s68.threshold(status(c));
-            let ti_plus_item = (c.get_money("us.f1040.l11b")
-                - c.get_money("us.f1040.l13a")
-                - c.get_money("us.f1040.l13b"))
-            .non_negative();
-            if ti_plus_item <= thresh {
-                return Money::ZERO;
-            }
-            let excess = ti_plus_item - thresh;
-            pre.min(excess).mul_rate_dollars(s68.rate())
+            Money::from_cents(compute_scha_sec68_reduction(
+                c.get_money("us.scha.ws.pre_sec68_total").cents(),
+                c.get_money("us.f1040.l11b").cents(),
+                c.get_money("us.f1040.l13a").cents(),
+                c.get_money("us.f1040.l13b").cents(),
+                s68.threshold(status(c)).cents(),
+                to_exact(s68.rate()),
+            ))
         },
     )?;
 
-    difference(
+    money(
         g,
         "us.scha.l18",
         "Schedule A line 18: Total itemized deductions",
+        "max(0, us.scha.ws.pre_sec68_total - us.scha.ws.sec68.reduction)",
         C_A,
-        "us.scha.ws.pre_sec68_total",
-        "us.scha.ws.sec68.reduction",
+        &["us.scha.ws.pre_sec68_total", "us.scha.ws.sec68.reduction"],
+        |c| {
+            Money::from_cents(compute_scha_total_after_sec68(
+                c.get_money("us.scha.ws.pre_sec68_total").cents(),
+                c.get_money("us.scha.ws.sec68.reduction").cents(),
+            ))
+        },
     )?;
 
     bool_node(
@@ -937,8 +961,10 @@ fn register_salt_worksheet(g: &mut Graph) -> Result<(), GraphError> {
         C_SALT,
         &["us.scha.ws.salt.l6"],
         |c| {
-            c.get_money("us.scha.ws.salt.l6")
-                .mul_rate_dollars(Phase2Params::load().salt.phase_down_rate)
+            Money::from_cents(compute_scha_salt_reduction(
+                c.get_money("us.scha.ws.salt.l6").cents(),
+                to_exact(Phase2Params::load().salt.phase_down_rate),
+            ))
         },
     )?;
     money(
@@ -958,8 +984,10 @@ fn register_salt_worksheet(g: &mut Graph) -> Result<(), GraphError> {
         C_SALT,
         &["us.scha.ws.salt.l8"],
         |c| {
-            c.get_money("us.scha.ws.salt.l8")
-                .max(Phase2Params::load().salt.floor)
+            Money::from_cents(compute_scha_salt_floored_cap(
+                c.get_money("us.scha.ws.salt.l8").cents(),
+                Phase2Params::load().salt.floor.cents(),
+            ))
         },
     )?;
     money(
@@ -970,15 +998,12 @@ fn register_salt_worksheet(g: &mut Graph) -> Result<(), GraphError> {
         C_SALT,
         &["us.scha.ws.salt.l9", "us.scha.l5d", "us.filing_status"],
         |c| {
-            let divisor = if status(c) == FilingStatus::Mfs {
-                i128::from(Phase2Params::load().salt.mfs_divisor)
-            } else {
-                1
-            };
-            c.get_money("us.scha.l5d").min(
-                c.get_money("us.scha.ws.salt.l9")
-                    .mul_rate_dollars(Rate::new(1, divisor)),
-            )
+            Money::from_cents(compute_scha_salt_allowed(
+                c.get_money("us.scha.l5d").cents(),
+                c.get_money("us.scha.ws.salt.l9").cents(),
+                status(c) == FilingStatus::Mfs,
+                Phase2Params::load().salt.mfs_divisor,
+            ))
         },
     )
 }
@@ -1017,8 +1042,9 @@ fn register_mortgage_and_mip(g: &mut Graph) -> Result<(), GraphError> {
         C_MORT,
         &["us.scha.ws.balance.l3"],
         |c| {
-            c.get_money("us.scha.ws.balance.l3")
-                .mul_rate_dollars(Rate::new(1, 2))
+            Money::from_cents(compute_scha_mortgage_first_last_avg(
+                c.get_money("us.scha.ws.balance.l3").cents(),
+            ))
         },
     )?;
     copy(
@@ -1055,7 +1081,10 @@ fn register_mortgage_and_mip(g: &mut Graph) -> Result<(), GraphError> {
             if let Some(rate) = c.get_rate("us.scha.ws.interestbalance.l2")
                 && rate.numerator() > 0
             {
-                return interest.mul_rate_dollars(Rate::new(rate.denominator(), rate.numerator()));
+                return Money::from_cents(compute_scha_mortgage_interest_rate_avg(
+                    interest.cents(),
+                    to_exact(rate),
+                ));
             }
             if interest != Money::ZERO {
                 unsupported(c, "us.scha.mortgage.annual_rate_percent", C_MORT);
@@ -1122,16 +1151,11 @@ fn register_mortgage_and_mip(g: &mut Graph) -> Result<(), GraphError> {
                         }
                         let paid = v.as_money().unwrap_or_default();
                         qualified(c, base, paid, C_MORT);
-                        if c.get_bool(&format!("{base}.has_ended"))
-                            && c.get_bool(&format!("{base}.is_same_lender_refinance"))
-                        {
+                        let has_ended = c.get_bool(&format!("{base}.has_ended"));
+                        let is_same_lender_refinance =
+                            c.get_bool(&format!("{base}.is_same_lender_refinance"));
+                        if has_ended && is_same_lender_refinance {
                             unsupported(c, base, C_MORT);
-                        }
-                        if c.get_bool(&format!("{base}.has_ended"))
-                            && !c.get_bool(&format!("{base}.is_same_lender_refinance"))
-                        {
-                            return (paid - c.get_money(&format!("{base}.previously_deducted")))
-                                .non_negative();
                         }
                         let immediate = c
                             .get_money(&format!("{base}.eligible_immediate_share"))
@@ -1139,19 +1163,23 @@ fn register_mortgage_and_mip(g: &mut Graph) -> Result<(), GraphError> {
                             .non_negative();
                         let term = c.get_integer(&format!("{base}.term_months"));
                         let payments = c.get_integer(&format!("{base}.payments_this_year"));
-                        if paid > immediate && (term <= 0 || payments < 0 || payments > term) {
+                        if !(has_ended && !is_same_lender_refinance)
+                            && paid > immediate
+                            && (term <= 0 || payments < 0 || payments > term)
+                        {
                             unsupported(c, id, C_MORT);
-                            return immediate;
                         }
-                        immediate
-                            + if term > 0 {
-                                (paid - immediate).mul_rate_dollars(Rate::new(
-                                    i128::from(payments),
-                                    i128::from(term),
-                                ))
-                            } else {
-                                Money::ZERO
-                            }
+                        Money::from_cents(compute_scha_points_current(PointsInputKernel {
+                            paid_cents: paid.cents(),
+                            previously_deducted_cents: c
+                                .get_money(&format!("{base}.previously_deducted"))
+                                .cents(),
+                            eligible_immediate_share_cents: immediate.cents(),
+                            has_ended,
+                            is_same_lender_refinance,
+                            term_months: term,
+                            payments_this_year: payments,
+                        }))
                     })
                     .sum()
             },
@@ -1243,12 +1271,11 @@ fn register_mortgage_and_mip(g: &mut Graph) -> Result<(), GraphError> {
             move |c| {
                 let mp = &Phase2Params::load().mortgage;
                 let cap = if older { mp.older_cap } else { mp.newer_cap };
-                let div = if status(c) == FilingStatus::Mfs {
-                    i128::from(mp.mfs_divisor)
-                } else {
-                    1
-                };
-                cap.mul_rate_dollars(Rate::new(1, div))
+                Money::from_cents(compute_scha_mortgage_cap(
+                    cap.cents(),
+                    status(c) == FilingStatus::Mfs,
+                    mp.mfs_divisor,
+                ))
             },
         )?;
     }
@@ -1289,12 +1316,14 @@ fn register_mortgage_and_mip(g: &mut Graph) -> Result<(), GraphError> {
             C_MORT,
             &dep_refs,
             move |c| {
-                if n == 11
-                    && (c.get_money("us.scha.ws.mortgage.l7") == Money::ZERO
-                        || c.get_money("us.scha.ws.mortgage.l6")
-                            >= c.get_money("us.scha.ws.mortgage.l8"))
-                {
-                    return c.get_money("us.scha.ws.mortgage.l6");
+                if n == 11 {
+                    return Money::from_cents(compute_scha_mortgage_l11(
+                        c.get_money("us.scha.ws.mortgage.l6").cents(),
+                        c.get_money("us.scha.ws.mortgage.l7").cents(),
+                        c.get_money("us.scha.ws.mortgage.l8").cents(),
+                        c.get_money(&aa).cents(),
+                        c.get_money(&bb).cents(),
+                    ));
                 }
                 if is_min {
                     c.get_money(&aa).min(c.get_money(&bb))
@@ -1356,15 +1385,10 @@ fn register_mortgage_and_mip(g: &mut Graph) -> Result<(), GraphError> {
             if total != Money::ZERO && avg <= Money::ZERO {
                 unsupported(c, "us.scha.mortgage.total_average", C_MORT);
             }
-            Value::Rate(if avg > Money::ZERO {
-                c.get_money("us.scha.ws.mortgage.l11")
-                    .min(avg)
-                    .ratio(avg)
-                    .unwrap_or(Rate::ZERO)
-                    .round_places(3)
-            } else {
-                Rate::ZERO
-            })
+            Value::Rate(from_exact(compute_scha_mortgage_ratio(
+                c.get_money("us.scha.ws.mortgage.l11").cents(),
+                avg.cents(),
+            )))
         },
     ))?;
 
@@ -1376,8 +1400,10 @@ fn register_mortgage_and_mip(g: &mut Graph) -> Result<(), GraphError> {
         C_MORT,
         &["us.scha.ws.mortgage.l13", "us.scha.ws.mortgage.l14"],
         |c| {
-            c.get_money("us.scha.ws.mortgage.l13")
-                .mul_rate_dollars(c.get_rate("us.scha.ws.mortgage.l14").unwrap_or(Rate::ZERO))
+            Money::from_cents(compute_scha_mortgage_deductible(
+                c.get_money("us.scha.ws.mortgage.l13").cents(),
+                to_exact(c.get_rate("us.scha.ws.mortgage.l14").unwrap_or(Rate::ZERO)),
+            ))
         },
     )?;
     difference(
@@ -1441,10 +1467,10 @@ fn register_mortgage_and_mip(g: &mut Graph) -> Result<(), GraphError> {
                             c.get_money(id)
                         }
                     };
-                    (get(&int_s) + get(&int_short_s) + get(&pts_s) + get(&pts_short_s))
-                        .mul_rate_dollars(
-                            c.get_rate("us.scha.ws.mortgage.l14").unwrap_or(Rate::ZERO),
-                        )
+                    Money::from_cents(compute_scha_mortgage_deductible(
+                        (get(&int_s) + get(&int_short_s) + get(&pts_s) + get(&pts_short_s)).cents(),
+                        to_exact(c.get_rate("us.scha.ws.mortgage.l14").unwrap_or(Rate::ZERO)),
+                    ))
                 },
             )?;
             money(
@@ -1479,10 +1505,10 @@ fn register_mortgage_and_mip(g: &mut Graph) -> Result<(), GraphError> {
                             c.get_money(id)
                         }
                     };
-                    (get(&int_s) + get(&int_short_s) + get(&pts_s) + get(&pts_short_s))
-                        .mul_rate_dollars(
-                            c.get_rate("us.scha.ws.mortgage.l14").unwrap_or(Rate::ZERO),
-                        )
+                    Money::from_cents(compute_scha_mortgage_deductible(
+                        (get(&int_s) + get(&int_short_s) + get(&pts_s) + get(&pts_short_s)).cents(),
+                        to_exact(c.get_rate("us.scha.ws.mortgage.l14").unwrap_or(Rate::ZERO)),
+                    ))
                 },
             )?;
         }
@@ -1537,16 +1563,14 @@ fn register_mortgage_and_mip(g: &mut Graph) -> Result<(), GraphError> {
             } else {
                 (mip.threshold_other, mip.step_other)
             };
-            let agi = c.get_money("us.f1040.l11b").non_negative();
-            let excess = (agi - thresh).non_negative();
-            if excess.is_zero() {
-                return raw.round_dollars();
-            }
-            let step_c = step.cents();
-            let steps = (excess.cents() + step_c - 1) / step_c;
-            let pct_num = steps.min(10);
-            let disallowed = raw.mul_rate_dollars(Rate::new(i128::from(pct_num), 10));
-            (raw.round_dollars() - disallowed).non_negative()
+            Money::from_cents(compute_scha_mip_deduction(
+                raw.cents(),
+                c.get_money("us.f1040.l11b").cents(),
+                MipParamsKernel {
+                    threshold_cents: thresh.cents(),
+                    step_cents: step.cents(),
+                },
+            ))
         },
     )?;
 
@@ -1733,9 +1757,10 @@ fn register_charity(g: &mut Graph) -> Result<(), GraphError> {
                     30 => cp.other_rate,
                     _ => cp.capital_gain_other_rate,
                 };
-                c.get_money("us.scha.ws.charity.l11")
-                    .non_negative()
-                    .mul_rate_dollars(rate)
+                Money::from_cents(compute_scha_charity_agi_limit(
+                    c.get_money("us.scha.ws.charity.l11").cents(),
+                    to_exact(rate),
+                ))
             },
         )?;
     }
@@ -1895,8 +1920,11 @@ fn register_charity(g: &mut Graph) -> Result<(), GraphError> {
                 &dep_refs,
                 move |c| {
                     let used: Money = prior_abs.iter().map(|id| c.get_money(id)).sum();
-                    let rem_cap = (c.get_money(&cap_id) - used).non_negative();
-                    c.get_money(&open_id).min(rem_cap)
+                    Money::from_cents(compute_scha_charity_fifo_step(
+                        c.get_money(&open_id).cents(),
+                        c.get_money(&cap_id).cents(),
+                        used.cents(),
+                    ))
                 },
             )?;
             difference(
@@ -2298,9 +2326,10 @@ fn register_charity(g: &mut Graph) -> Result<(), GraphError> {
         C_CHARITY,
         &["us.scha.ws.charity.l11"],
         |c| {
-            c.get_money("us.scha.ws.charity.l11")
-                .non_negative()
-                .mul_rate_dollars(Phase2Params::load().charity.agi_floor_rate)
+            Money::from_cents(compute_scha_charity_floor(
+                c.get_money("us.scha.ws.charity.l11").cents(),
+                to_exact(Phase2Params::load().charity.agi_floor_rate),
+            ))
         },
     )?;
 
@@ -2357,16 +2386,18 @@ fn register_charity(g: &mut Graph) -> Result<(), GraphError> {
             C_CHARITY,
             &floor_deps,
             move |c| {
-                let mut rem = c.get_money("us.scha.ws.charity.floor").non_negative();
-                for (i, (_, allow_id, _)) in ordered_buckets.iter().enumerate() {
-                    let allow = c.get_money(allow_id).non_negative();
-                    let absorbed = allow.min(rem);
-                    rem -= absorbed;
-                    if i == idx {
-                        return (allow - absorbed).non_negative();
-                    }
+                let mut tentative = [0i64; 5];
+                let mut excess = [0i64; 5];
+                for (i, (_, allow_id, excess_id)) in ordered_buckets.iter().enumerate() {
+                    tentative[i] = c.get_money(allow_id).cents();
+                    excess[i] = c.get_money(excess_id).cents();
                 }
-                Money::ZERO
+                let out = apply_scha_charity_floor(
+                    c.get_money("us.scha.ws.charity.floor").cents(),
+                    tentative,
+                    excess,
+                );
+                Money::from_cents(out.after_floor_cents[idx])
             },
         )?;
 
@@ -2378,20 +2409,18 @@ fn register_charity(g: &mut Graph) -> Result<(), GraphError> {
             C_CHARITY,
             &floor_deps,
             move |c| {
-                let mut rem = c.get_money("us.scha.ws.charity.floor").non_negative();
+                let mut tentative = [0i64; 5];
+                let mut excess = [0i64; 5];
                 for (i, (_, allow_id, excess_id)) in ordered_buckets.iter().enumerate() {
-                    let allow = c.get_money(allow_id).non_negative();
-                    let absorbed = allow.min(rem);
-                    rem -= absorbed;
-                    if i == idx {
-                        let excess = c.get_money(excess_id).non_negative();
-                        if excess > Money::ZERO {
-                            return excess + absorbed;
-                        }
-                        return Money::ZERO;
-                    }
+                    tentative[i] = c.get_money(allow_id).cents();
+                    excess[i] = c.get_money(excess_id).cents();
                 }
-                Money::ZERO
+                let out = apply_scha_charity_floor(
+                    c.get_money("us.scha.ws.charity.floor").cents(),
+                    tentative,
+                    excess,
+                );
+                Money::from_cents(out.carryforward_2026_cents[idx])
             },
         )?;
 

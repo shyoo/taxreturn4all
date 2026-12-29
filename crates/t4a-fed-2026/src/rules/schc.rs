@@ -3,10 +3,26 @@
 use std::collections::BTreeSet;
 
 use super::f8829::MAX_HOMES;
-use super::{doc_owner_matches, int_node, money, node, sum_mileage_dollars, unsupported};
+use super::{doc_owner_matches, int_node, money, node, unsupported};
 use crate::{Phase2Params, Phase4Params};
 use t4a_graph::{EvalContext, Graph, GraphError, Value};
-use t4a_money::{Money, Rate};
+use t4a_money::{ExactRate, Money, Rate};
+use t4a_tax_kernel::schedules_ace::{
+    SimplifiedHomeParamsKernel, compute_schc_gross_income, compute_schc_net_profit,
+    compute_schc_simplified_home_office, compute_schc_tentative_profit,
+    compute_schc_total_expenses, compute_split_mileage_dollars,
+};
+
+fn to_exact(r: Rate) -> ExactRate {
+    ExactRate {
+        num: r.numerator(),
+        den: r.denominator(),
+    }
+}
+
+fn from_exact(e: ExactRate) -> Rate {
+    Rate::new(e.num, e.den)
+}
 
 const CITE: &str = "irs.i1040sc.2025, pp. 1-14; irs.n-26-10.2026 § 3, p. 3; irs.irb-26-29.2026, Ann. 2026-11, p. 49; congress.usc26.2026 §§ 199A, 469(h)";
 const CITE_HOME_SIMPLIFIED: &str = "irs.rp-13-13.2013 §§ 4.01-4.08, pp. 4-9; irs.f1040sc.2026, Lines 29-31; irs.dft.i1040sc.2026, pp. 11-13";
@@ -124,12 +140,12 @@ fn check_undated_mileage_and_compute_l9(c: &EvalContext, idx: usize) -> Money {
     }
 
     let mp = &Phase2Params::load().mileage;
-    let mileage_ded = sum_mileage_dollars(
+    let mileage_ded = Money::from_cents(compute_split_mileage_dollars(
         miles_h1_total,
-        mp.business_h1,
+        to_exact(mp.business_h1),
         miles_h2_total,
-        mp.business_h2,
-    );
+        to_exact(mp.business_h2),
+    ));
     (mileage_ded + tolls_total).round_dollars()
 }
 
@@ -138,7 +154,10 @@ fn net_profit_for_instance(c: &EvalContext, idx: usize) -> Money {
     if let Some(explicit) = c.get(&format!("{p}.l31_override")).as_money() {
         return explicit;
     }
-    c.get_money(&format!("{p}.l29")) - c.get_money(&format!("{p}.l30"))
+    Money::from_cents(compute_schc_net_profit(
+        c.get_money(&format!("{p}.l29")).cents(),
+        c.get_money(&format!("{p}.l30")).cents(),
+    ))
 }
 
 #[derive(Debug, Clone)]
@@ -261,27 +280,15 @@ fn eval_simplified_home(c: &EvalContext, idx: usize, emit_diags: bool) -> Simpli
 
     let total_sqft = read_sqft_int(c, &format!("{p}.home.total_sqft"));
     let l29 = c.get_money(&format!("{p}.l29"));
-    let l1 = l29.non_negative();
 
-    let mut has_monthly = false;
-    let mut monthly_sum = 0_i64;
+    let mut monthly_sqft_present = Vec::new();
     for m in 1..=12 {
         let mid = format!("{p}.home.monthly_sqft.{m}");
         if !c.get(&mid).is_absent() {
-            has_monthly = true;
-            let m_sqft = read_sqft_int(c, &mid).min(sp.max_sqft);
-            monthly_sum += m_sqft;
+            monthly_sqft_present.push(read_sqft_int(c, &mid));
         }
     }
-    let remaining_cap = (sp.max_sqft - prior_sqft_allocated).max(0);
-    let l2_rate = if has_monthly {
-        let capped_sum = monthly_sum.min(remaining_cap * sp.months_per_year);
-        Rate::new(i128::from(capped_sum), i128::from(sp.months_per_year))
-    } else {
-        let area = read_sqft_int(c, &format!("{p}.home.area_sqft")).min(remaining_cap);
-        Rate::new(i128::from(area), 1)
-    };
-    let l2_floor = (l2_rate.numerator() / l2_rate.denominator()) as i64;
+    let area_sqft = read_sqft_int(c, &format!("{p}.home.area_sqft"));
 
     let l3a = sp.rate_per_sqft;
     let daycare = c.get_bool(&format!("{p}.home.daycare_nonexclusive"));
@@ -301,10 +308,18 @@ fn eval_simplified_home(c: &EvalContext, idx: usize, emit_diags: bool) -> Simpli
     } else {
         Rate::new(1, 1)
     };
-    // SMW 3c rounded to cents (2 decimal places)
-    let l3c = l3a.mul_rate(l3b);
-    let l4 = l3c.mul_rate(l2_rate);
-    let l5 = l1.min(l4.round_dollars()).non_negative();
+    let out = compute_schc_simplified_home_office(
+        l29.cents(),
+        area_sqft,
+        &monthly_sqft_present,
+        prior_sqft_allocated,
+        to_exact(l3b),
+        SimplifiedHomeParamsKernel {
+            rate_per_sqft_cents: l3a.cents(),
+            max_sqft: sp.max_sqft,
+            months_per_year: sp.months_per_year,
+        },
+    );
     let l6a = c
         .get_money(&format!("{p}.home.prior_operating_carryover"))
         .non_negative();
@@ -314,14 +329,14 @@ fn eval_simplified_home(c: &EvalContext, idx: usize, emit_diags: bool) -> Simpli
 
     SimplifiedHomeEval {
         total_sqft,
-        l1,
-        l2_rate,
-        l2_floor,
+        l1: Money::from_cents(out.l1_cents),
+        l2_rate: from_exact(out.l2_rate),
+        l2_floor: out.l2_floor,
         l3a,
         l3b,
-        l3c,
-        l4,
-        l5,
+        l3c: Money::from_cents(out.l3c_cents),
+        l4: Money::from_cents(out.l4_cents),
+        l5: Money::from_cents(out.l5_cents),
         l6a,
         l6b,
     }
@@ -493,10 +508,12 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
             ],
             move |c| {
                 let pr = format!("us.schc.{idx}");
-                (c.get_money(&format!("{pr}.gross_receipts"))
-                    - c.get_money(&format!("{pr}.returns_and_allowances"))
-                    - c.get_money(&format!("{pr}.cost_of_goods_sold")))
-                    + c.get_money(&format!("{pr}.other_income"))
+                Money::from_cents(compute_schc_gross_income(
+                    c.get_money(&format!("{pr}.gross_receipts")).cents(),
+                    c.get_money(&format!("{pr}.returns_and_allowances")).cents(),
+                    c.get_money(&format!("{pr}.cost_of_goods_sold")).cents(),
+                    c.get_money(&format!("{pr}.other_income")).cents(),
+                ))
             },
         )?;
 
@@ -584,22 +601,27 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
             ],
             move |c| {
                 let pr = format!("us.schc.{idx}");
-                let mut total_exp = c.get_money(&format!("{pr}.total_expenses"))
-                    + c.get_money(&format!("{pr}.l9"))
-                    + c.get_money(&format!("{pr}.l13"))
-                    + c.get_money(&format!("{pr}.l48"));
+                let mut part_ii = Vec::with_capacity(EXPENSE_FIELDS.len());
+                let mut meals_cents = 0i64;
                 for field in EXPENSE_FIELDS {
                     if *field == "home_office" {
                         continue;
                     }
-                    let amt = c.get_money(&format!("{pr}.exp.{field}"));
+                    let amt = c.get_money(&format!("{pr}.exp.{field}")).cents();
                     if *field == "meals" {
-                        total_exp += amt.mul_rate(Rate::new(1, 2));
+                        meals_cents = amt;
                     } else {
-                        total_exp += amt;
+                        part_ii.push(amt);
                     }
                 }
-                total_exp
+                Money::from_cents(compute_schc_total_expenses(
+                    c.get_money(&format!("{pr}.total_expenses")).cents(),
+                    c.get_money(&format!("{pr}.l9")).cents(),
+                    c.get_money(&format!("{pr}.l13")).cents(),
+                    c.get_money(&format!("{pr}.l48")).cents(),
+                    &part_ii,
+                    meals_cents,
+                ))
             },
         )?;
 
@@ -612,7 +634,10 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
             &[&format!("{p}.l7"), &format!("{p}.l28")],
             move |c| {
                 let pr = format!("us.schc.{idx}");
-                c.get_money(&format!("{pr}.l7")) - c.get_money(&format!("{pr}.l28"))
+                Money::from_cents(compute_schc_tentative_profit(
+                    c.get_money(&format!("{pr}.l7")).cents(),
+                    c.get_money(&format!("{pr}.l28")).cents(),
+                ))
             },
         )?;
 
