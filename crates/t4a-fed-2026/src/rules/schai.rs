@@ -13,7 +13,23 @@ use crate::tax_computation::{qdcgt_worksheet, regular_tax, schedule_d_tax_worksh
 use crate::{CapitalParams, Params, Phase2Params, Phase4Params};
 use t4a_graph::{EvalContext, Graph, GraphError, Value};
 use t4a_model::FilingStatus;
-use t4a_money::{Money, Rate};
+use t4a_money::{ExactRate, Money, Rate};
+use t4a_tax_kernel::penalties_and_intake::{
+    SchAiAmtBaseInput, SchAiAmtPrefInput, SchAiCreditsInput, SchAiItemizedInput, SchAiPart2Input,
+    SchAiQbiInput, SchAiSch1aInput, compute_schai_addl_medicare, compute_schai_amt_base,
+    compute_schai_amt_pref_tmt, compute_schai_annual_sch1a, compute_schai_credits_l18,
+    compute_schai_installment_step, compute_schai_niit, compute_schai_part2_period,
+    compute_schai_period_itemized, compute_schai_qbi_l9a, compute_schai_taxable_ss_annualized,
+    schai_annualize_cents, schai_deannualize_cents, schai_period_se_deduction_cents,
+};
+use t4a_tax_kernel::ss_benefits::SsBenefitsParams;
+
+fn to_exact(r: Rate) -> ExactRate {
+    ExactRate {
+        num: r.numerator(),
+        den: r.denominator(),
+    }
+}
 
 const CITE: &str = "irs.dft.f2210.2026, p. 3; irs.p505.2026, pp. 27, 30, 33-43; irs.i2210.2025, pp. 8-10; irs.rp-25-32.2025 § 4.01";
 const COLS: [&str; 4] = ["a", "b", "c", "d"];
@@ -40,38 +56,12 @@ fn period_money(c: &EvalContext, col: &str, field: &str) -> Money {
     c.get_money(&format!("us.f2210.sch_ai.period.{col}.{field}"))
 }
 
-fn step_phaseout(
-    magi: Money,
-    threshold: Money,
-    step: Money,
-    reduction_per_step: Money,
-    ceil: bool,
-) -> Money {
-    let excess = (magi - threshold).non_negative();
-    if excess <= Money::ZERO {
-        return Money::ZERO;
-    }
-    let step_c = step.cents();
-    let steps = if ceil {
-        (excess.cents() + step_c - 1) / step_c
-    } else {
-        excess.cents() / step_c
-    };
-    Money::from_cents(reduction_per_step.cents() * steps)
-}
-
 fn taxable_ss_annualized(
     c: &EvalContext,
     annual_other_income: Money,
     annual_gross_ss: Money,
 ) -> Money {
-    if annual_gross_ss <= Money::ZERO {
-        return Money::ZERO;
-    }
     let p = Params::load();
-    let half_ss = annual_gross_ss.mul_rate(Rate::new(1, 2));
-    let tax_exempt = c.get_money("us.documents.tax_exempt_interest");
-    let combined = (half_ss + annual_other_income + tax_exempt).non_negative();
     let fs = status(c);
     let mfs_together = fs == FilingStatus::Mfs
         && !(c.get_bool("us.spouse.lived_apart_all_year")
@@ -92,29 +82,19 @@ fn taxable_ss_annualized(
             p.social_security.adjusted_base_single,
         )
     };
-    if combined <= base {
-        return Money::ZERO;
-    }
-    let cap = annual_gross_ss
-        .mul_rate(p.social_security.max_taxable_rate)
-        .round_dollars();
-    if mfs_together {
-        return combined
-            .mul_rate(p.social_security.tier2_rate)
-            .round_dollars()
-            .min(cap);
-    }
-    let l9 = (combined - base).non_negative();
-    let tier1_max = (adj_base - base)
-        .non_negative()
-        .mul_rate(p.social_security.tier1_rate);
-    let l12 = l9
-        .mul_rate(p.social_security.tier1_rate)
-        .min(tier1_max)
-        .min(half_ss);
-    let l13 = (combined - adj_base).non_negative();
-    let l14 = l13.mul_rate(p.social_security.tier2_rate);
-    (l12 + l14).round_dollars().min(cap)
+    Money::from_cents(compute_schai_taxable_ss_annualized(
+        annual_gross_ss.cents(),
+        annual_other_income.cents(),
+        c.get_money("us.documents.tax_exempt_interest").cents(),
+        SsBenefitsParams {
+            base_cents: base.cents(),
+            adjusted_base_cents: adj_base.cents(),
+            tier1_rate: to_exact(p.social_security.tier1_rate),
+            tier2_rate: to_exact(p.social_security.tier2_rate),
+            max_taxable_rate: to_exact(p.social_security.max_taxable_rate),
+            mfs_lived_together: mfs_together,
+        },
+    ))
 }
 
 #[derive(Debug, Clone, Copy)]
@@ -160,32 +140,26 @@ fn eval_part2_person(c: &EvalContext, person: &str, idx: usize, emit_diags: bool
         );
     }
 
-    let se_profit = period_person_money(c, person, col, "se_net_profit").non_negative();
-    let raw_ne = se_profit.mul_rate_dollars(p.se_tax.net_earnings_factor);
-    let l28 = if raw_ne < p.se_tax.min_net_earnings {
-        Money::ZERO
-    } else {
-        raw_ne
-    };
-    let l29 = p4.ss_limits[idx];
-    let l30 = period_person_money(c, person, col, "ss_wages").non_negative();
-    let l31 = (l29 - l30).non_negative();
-    let l32 = p4.se_ss_rates[idx];
-    let l33 = l28.min(l31).mul_rate_dollars(l32);
-    let l34 = p4.se_medicare_rates[idx];
-    let l35 = l28.mul_rate_dollars(l34);
-    let l36 = l33 + l35;
+    let out = compute_schai_part2_period(SchAiPart2Input {
+        se_net_profit_cents: period_person_money(c, person, col, "se_net_profit").cents(),
+        ss_wages_cents: period_person_money(c, person, col, "ss_wages").cents(),
+        net_earnings_factor: to_exact(p.se_tax.net_earnings_factor),
+        min_net_earnings_cents: p.se_tax.min_net_earnings.cents(),
+        ss_limit_cents: p4.ss_limits[idx].cents(),
+        se_ss_rate: to_exact(p4.se_ss_rates[idx]),
+        se_medicare_rate: to_exact(p4.se_medicare_rates[idx]),
+    });
 
     Part2Period {
-        l28,
-        l29,
-        l30,
-        l31,
-        l32,
-        l33,
-        l34,
-        l35,
-        l36,
+        l28: Money::from_cents(out.l28_cents),
+        l29: Money::from_cents(out.l29_cents),
+        l30: Money::from_cents(out.l30_cents),
+        l31: Money::from_cents(out.l31_cents),
+        l32: p4.se_ss_rates[idx],
+        l33: Money::from_cents(out.l33_cents),
+        l34: p4.se_medicare_rates[idx],
+        l35: Money::from_cents(out.l35_cents),
+        l36: Money::from_cents(out.l36_cents),
     }
 }
 
@@ -202,118 +176,65 @@ fn compute_annual_sch1a(
 ) -> (Money, Money) {
     let p = Params::load();
     let fs = status(c);
-    let ssn_ok = valid_joint_or_tp_ssn(c);
-
-    // Part II: Qualified Tips
-    let tips_raw = period_money(c, col, "qualified_tips")
-        .non_negative()
-        .mul_rate_dollars(factor);
-    let tips_ded = if tips_raw > Money::ZERO && fs != FilingStatus::Mfs && ssn_ok {
-        let capped = tips_raw.min(p.qualified_tips.max_deduction);
-        let thr = if fs == FilingStatus::Mfj {
+    let is_mfj = fs == FilingStatus::Mfj;
+    let out = compute_schai_annual_sch1a(SchAiSch1aInput {
+        factor: to_exact(factor),
+        annual_magi_cents: annual_magi.cents(),
+        is_mfs: fs == FilingStatus::Mfs,
+        ssn_ok: valid_joint_or_tp_ssn(c),
+        period_tips_cents: period_money(c, col, "qualified_tips").cents(),
+        tips_max_cents: p.qualified_tips.max_deduction.cents(),
+        tips_phaseout_cents: if is_mfj {
             p.qualified_tips.phaseout_mfj
         } else {
             p.qualified_tips.phaseout_single
-        };
-        let red = step_phaseout(
-            annual_magi,
-            thr,
-            p.qualified_tips.step,
-            p.qualified_tips.reduction_per_thousand,
-            false,
-        );
-        (capped - red).non_negative()
-    } else {
-        Money::ZERO
-    };
-
-    // Part III: Qualified Overtime
-    let ot_raw = period_money(c, col, "qualified_overtime")
-        .non_negative()
-        .mul_rate_dollars(factor);
-    let ot_ded = if ot_raw > Money::ZERO && fs != FilingStatus::Mfs && ssn_ok {
-        let cap = if fs == FilingStatus::Mfj {
+        }
+        .cents(),
+        tips_step_cents: p.qualified_tips.step.cents(),
+        tips_reduction_per_step_cents: p.qualified_tips.reduction_per_thousand.cents(),
+        period_ot_cents: period_money(c, col, "qualified_overtime").cents(),
+        ot_max_cents: if is_mfj {
             p.qualified_overtime.max_mfj
         } else {
             p.qualified_overtime.max_single
-        };
-        let thr = if fs == FilingStatus::Mfj {
+        }
+        .cents(),
+        ot_phaseout_cents: if is_mfj {
             p.qualified_overtime.phaseout_mfj
         } else {
             p.qualified_overtime.phaseout_single
-        };
-        let red = step_phaseout(
-            annual_magi,
-            thr,
-            p.qualified_overtime.step,
-            p.qualified_overtime.reduction_per_thousand,
-            false,
-        );
-        (ot_raw.min(cap) - red).non_negative()
-    } else {
-        Money::ZERO
-    };
-
-    // Part IV: Car Loan Interest
-    let car_raw = period_money(c, col, "car_loan_interest")
-        .non_negative()
-        .mul_rate_dollars(factor);
-    let car_ded = if car_raw > Money::ZERO {
-        let thr = if fs == FilingStatus::Mfj {
+        }
+        .cents(),
+        ot_step_cents: p.qualified_overtime.step.cents(),
+        ot_reduction_per_step_cents: p.qualified_overtime.reduction_per_thousand.cents(),
+        period_car_interest_cents: period_money(c, col, "car_loan_interest").cents(),
+        car_max_cents: p.car_loan_interest.max_deduction.cents(),
+        car_phaseout_cents: if is_mfj {
             p.car_loan_interest.phaseout_mfj
         } else {
             p.car_loan_interest.phaseout_single
-        };
-        let red = step_phaseout(
-            annual_magi,
-            thr,
-            p.car_loan_interest.step,
-            p.car_loan_interest.reduction_per_thousand,
-            true,
-        );
-        (car_raw.min(p.car_loan_interest.max_deduction) - red).non_negative()
-    } else {
-        Money::ZERO
-    };
-
-    // Part V: Enhanced Senior Deduction
-    let senior_ded = if fs != FilingStatus::Mfs {
-        let thr = if fs == FilingStatus::Mfj {
+        }
+        .cents(),
+        car_step_cents: p.car_loan_interest.step.cents(),
+        car_reduction_per_step_cents: p.car_loan_interest.reduction_per_thousand.cents(),
+        senior_amount_cents: p.senior_deduction.amount.cents(),
+        senior_phaseout_cents: if is_mfj {
             p.senior_deduction.phaseout_mfj
         } else {
             p.senior_deduction.phaseout_single
-        };
-        let red = (annual_magi - thr)
-            .non_negative()
-            .mul_rate_dollars(p.senior_deduction.phaseout_rate);
-        let per_person = (p.senior_deduction.amount - red).non_negative();
-        let tp_el = c.get_bool("us.std_ded.taxpayer_65_or_older")
-            && c.get_bool("us.taxpayer.ssn_valid_for_employment");
-        let sp_el = fs == FilingStatus::Mfj
+        }
+        .cents(),
+        senior_phaseout_rate: to_exact(p.senior_deduction.phaseout_rate),
+        tp_senior_eligible: c.get_bool("us.std_ded.taxpayer_65_or_older")
+            && c.get_bool("us.taxpayer.ssn_valid_for_employment"),
+        sp_senior_eligible: is_mfj
             && c.get_bool("us.std_ded.spouse_65_or_older")
-            && c.get_bool("us.spouse.ssn_valid_for_employment");
-        (if tp_el { per_person } else { Money::ZERO })
-            + (if sp_el { per_person } else { Money::ZERO })
-    } else {
-        Money::ZERO
-    };
-
-    (tips_ded + ot_ded + car_ded + senior_ded, senior_ded)
-}
-
-fn amt_ordinary_tax(fs: FilingStatus, excess: Money) -> Money {
-    let p = Params::load();
-    let x = excess.non_negative();
-    let (bp, off) = if fs == FilingStatus::Mfs {
-        (p.amt.breakpoint_mfs, p.amt.breakpoint_offset_mfs)
-    } else {
-        (p.amt.breakpoint_other, p.amt.breakpoint_offset_other)
-    };
-    if x <= bp {
-        x.mul_rate_dollars(p.amt.rate_26)
-    } else {
-        (x.mul_rate(p.amt.rate_28) - off).round_dollars()
-    }
+            && c.get_bool("us.spouse.ssn_valid_for_employment"),
+    });
+    (
+        Money::from_cents(out.total_cents),
+        Money::from_cents(out.senior_cents),
+    )
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -336,35 +257,41 @@ fn compute_annual_amt(
     ann_28: Money,
 ) -> (Money, Money) {
     let p = Params::load();
-    // Form 6251 Line 1a = regular deductions excluding Schedule 1-A senior deduction
-    let f6251_l1a = l8_ded + l9a_qbi + (l9b_sch1a - l9b_senior).non_negative();
-    let f6251_l1b = l3_annual_agi - f6251_l1a;
-    let f6251_l2a = if itemizes { annual_salt_ded } else { l7_std };
-    let l4_raw = f6251_l1b + f6251_l2a + annual_amt_prefs;
-    let l4 = if fs == FilingStatus::Mfs && l4_raw > p.amt.mfs_addback_start {
-        let addback = (l4_raw - p.amt.mfs_addback_start)
-            .mul_rate_dollars(p.amt.mfs_addback_rate)
-            .min(p.amt.exemption_mfs);
-        l4_raw + addback
+    let (bp, off) = if fs == FilingStatus::Mfs {
+        (p.amt.breakpoint_mfs, p.amt.breakpoint_offset_mfs)
     } else {
-        l4_raw
+        (p.amt.breakpoint_other, p.amt.breakpoint_offset_other)
     };
-    let ex = p.amt.exemption(fs);
-    let start = p.amt.phaseout_start(fs);
-    let red = (l4_raw - start)
-        .non_negative()
-        .mul_rate_dollars(p.amt.phaseout_rate);
-    let l5 = (ex - red).non_negative();
-    let l6 = (l4 - l5).non_negative();
-    if l6 <= Money::ZERO {
+    let base = compute_schai_amt_base(SchAiAmtBaseInput {
+        is_mfs: fs == FilingStatus::Mfs,
+        l3_annual_agi_cents: l3_annual_agi.cents(),
+        l7_std_cents: l7_std.cents(),
+        l8_ded_cents: l8_ded.cents(),
+        l9a_qbi_cents: l9a_qbi.cents(),
+        l9b_sch1a_cents: l9b_sch1a.cents(),
+        l9b_senior_cents: l9b_senior.cents(),
+        itemizes,
+        annual_salt_ded_cents: annual_salt_ded.cents(),
+        annual_amt_prefs_cents: annual_amt_prefs.cents(),
+        exemption_cents: p.amt.exemption(fs).cents(),
+        exemption_mfs_cents: p.amt.exemption_mfs.cents(),
+        phaseout_start_cents: p.amt.phaseout_start(fs).cents(),
+        phaseout_rate: to_exact(p.amt.phaseout_rate),
+        mfs_addback_start_cents: p.amt.mfs_addback_start.cents(),
+        mfs_addback_rate: to_exact(p.amt.mfs_addback_rate),
+        breakpoint_cents: bp.cents(),
+        breakpoint_offset_cents: off.cents(),
+        rate_26: to_exact(p.amt.rate_26),
+        rate_28: to_exact(p.amt.rate_28),
+    });
+    if base.l6_cents <= 0 {
         return (Money::ZERO, Money::ZERO);
     }
 
-    let ord_tmt = amt_ordinary_tax(fs, l6);
     let has_pref =
         ann_qual_div > Money::ZERO || (ann_ltcg_pos > Money::ZERO && ann_cap_net > Money::ZERO);
-    let tmt = if !has_pref {
-        ord_tmt
+    let tmt_cents = if !has_pref {
+        base.ord_tmt_cents
     } else {
         let ann_ti = (l3_annual_agi - l8_ded - l9a_qbi - l9b_sch1a).non_negative();
         let needs_schd_ws = ann_ltcg_pos > Money::ZERO
@@ -394,35 +321,27 @@ fn compute_annual_amt(
             let q = qdcgt_worksheet(fs, ann_ti, ann_qual_div, ncg);
             (q.l4, Money::ZERO, q.l4, q.l5, q.l5)
         };
-        let l15 = (l13 + l14).min(l10_cap);
-        let l16 = l6.min(l15);
-        let l17 = (l6 - l16).non_negative();
-        let l18 = amt_ordinary_tax(fs, l17);
-        let zero_ceil = p.capital_gains.zero_ceiling.get(fs);
-        let l21 = (zero_ceil - l20_ord).non_negative();
-        let l22 = l6.min(l13);
-        let l23 = l21.min(l22);
-        let l24 = (l22 - l23).non_negative();
-        let fifteen_ceil = p.capital_gains.fifteen_ceiling.get(fs);
-        let l26 = l6.min(fifteen_ceil);
-        let l29 = l27_ord + l23;
-        let l30 = (l26 - l29).non_negative();
-        let l31 = l24.min(l30);
-        let l32 = l31.mul_rate_dollars(p.capital_gains.rates.fifteen);
-        let l33 = l23 + l31;
-        let l34 = (l22 - l33).non_negative();
-        let l35 = l34.mul_rate_dollars(p.capital_gains.rates.twenty);
-        let l38 = if l14 > Money::ZERO {
-            (l6 - l17 - l22)
-                .non_negative()
-                .min(l14)
-                .mul_rate_dollars(p.capital_gains.rates.unrecaptured_1250_max)
-        } else {
-            Money::ZERO
-        };
-        (l18 + l32 + l35 + l38).min(ord_tmt)
+        compute_schai_amt_pref_tmt(SchAiAmtPrefInput {
+            l6_cents: base.l6_cents,
+            ord_tmt_cents: base.ord_tmt_cents,
+            l10_cap_cents: l10_cap.cents(),
+            l13_cents: l13.cents(),
+            l14_cents: l14.cents(),
+            l20_ord_cents: l20_ord.cents(),
+            l27_ord_cents: l27_ord.cents(),
+            zero_ceil_cents: p.capital_gains.zero_ceiling.get(fs).cents(),
+            fifteen_ceil_cents: p.capital_gains.fifteen_ceiling.get(fs).cents(),
+            rate_fifteen: to_exact(p.capital_gains.rates.fifteen),
+            rate_twenty: to_exact(p.capital_gains.rates.twenty),
+            rate_1250_max: to_exact(p.capital_gains.rates.unrecaptured_1250_max),
+            breakpoint_cents: bp.cents(),
+            breakpoint_offset_cents: off.cents(),
+            rate_26: to_exact(p.amt.rate_26),
+            rate_28: to_exact(p.amt.rate_28),
+        })
     };
 
+    let tmt = Money::from_cents(tmt_cents);
     ((tmt - l14_reg_tax).non_negative(), tmt)
 }
 
@@ -549,8 +468,10 @@ fn eval_all_periods(c: &EvalContext, diag_col: Option<usize>) -> [Part1Period; 4
         let tp_p2 = eval_part2_person(c, "taxpayer", idx, emit_col);
         let sp_p2 = eval_part2_person(c, "spouse", idx, emit_col);
         let l15 = tp_p2.l36 + sp_p2.l36;
-        let period_se_ded =
-            l15.mul_rate_dollars(Rate::new(factor.denominator(), 2 * factor.numerator()));
+        let period_se_ded = Money::from_cents(schai_period_se_deduction_cents(
+            l15.cents(),
+            to_exact(factor),
+        ));
 
         let tp_se_profit = period_person_money(c, "taxpayer", col, "se_net_profit");
         let sp_se_profit = period_person_money(c, "spouse", col, "se_net_profit");
@@ -599,7 +520,7 @@ fn eval_all_periods(c: &EvalContext, diag_col: Option<usize>) -> [Part1Period; 4
             Money::ZERO
         };
         let period_ss =
-            annual_ss.mul_rate_dollars(Rate::new(factor.denominator(), factor.numerator()));
+            Money::from_cents(schai_deannualize_cents(annual_ss.cents(), to_exact(factor)));
 
         let l1 = if let Some(direct_agi) = c
             .get(&format!("us.f2210.sch_ai.period.{col}.agi"))
@@ -610,7 +531,7 @@ fn eval_all_periods(c: &EvalContext, diag_col: Option<usize>) -> [Part1Period; 4
             non_ss_income + period_ss - period_adj - period_se_ded
         };
         let l2 = factor;
-        let l3 = l1.mul_rate_dollars(l2);
+        let l3 = Money::from_cents(schai_annualize_cents(l1.cents(), to_exact(l2)));
 
         // Itemized deductions (Lines 4–6)
         let (l4, l6, ann_salt_ded) = if !itemizes {
@@ -620,52 +541,36 @@ fn eval_all_periods(c: &EvalContext, diag_col: Option<usize>) -> [Part1Period; 4
             .as_money()
         {
             let d = direct_item.non_negative();
-            let ann_d = d.mul_rate_dollars(factor);
-            let ann_salt = period_money(c, col, "itemized_salt")
-                .non_negative()
-                .mul_rate_dollars(factor);
+            let ann_d = Money::from_cents(schai_annualize_cents(d.cents(), to_exact(factor)));
+            let ann_salt = Money::from_cents(schai_annualize_cents(
+                period_money(c, col, "itemized_salt").non_negative().cents(),
+                to_exact(factor),
+            ));
             (d, ann_d, ann_salt)
         } else {
-            let med_paid = period_money(c, col, "itemized_medical").non_negative();
-            let ann_med = (med_paid.mul_rate_dollars(factor)
-                - l3.non_negative()
-                    .mul_rate_dollars(p2.medical.agi_floor_rate))
-            .non_negative();
-            let per_med =
-                ann_med.mul_rate_dollars(Rate::new(factor.denominator(), factor.numerator()));
-
-            let mfs_div = if fs == FilingStatus::Mfs {
-                i128::from(p2.salt.mfs_divisor)
-            } else {
-                1
-            };
-            let div_r = Rate::new(1, mfs_div);
-            let salt_red = (l3 - p2.salt.threshold(fs))
-                .non_negative()
-                .mul_rate_dollars(p2.salt.phase_down_rate);
-            let salt_cap = (p2.salt.cap - salt_red)
-                .max(p2.salt.floor)
-                .mul_rate_dollars(div_r);
-            let per_salt_cap =
-                salt_cap.mul_rate_dollars(Rate::new(factor.denominator(), factor.numerator()));
-            let salt_paid = period_money(c, col, "itemized_salt").non_negative();
-            let per_salt = salt_paid.min(per_salt_cap);
-            let ann_salt = per_salt.mul_rate_dollars(factor);
-
-            let mort_mip = period_money(c, col, "itemized_mortgage_mip").non_negative();
-            let ch_cash = period_money(c, col, "itemized_charity_cash").non_negative();
-            let ch_noncash = period_money(c, col, "itemized_charity_noncash").non_negative();
-            let ann_ch_total = (ch_cash + ch_noncash).mul_rate_dollars(factor);
-            let ann_ch_floor = l3
-                .non_negative()
-                .mul_rate_dollars(p2.charity.agi_floor_rate);
-            let per_ch = (ann_ch_total - ann_ch_floor)
-                .non_negative()
-                .mul_rate_dollars(Rate::new(factor.denominator(), factor.numerator()));
-            let item_other = period_money(c, col, "itemized_other").non_negative();
-
-            let d4 = per_med + per_salt + mort_mip + per_ch + item_other;
-            (d4, d4.mul_rate_dollars(factor), ann_salt)
+            let item = compute_schai_period_itemized(SchAiItemizedInput {
+                factor: to_exact(factor),
+                l3_annual_agi_cents: l3.cents(),
+                med_paid_cents: period_money(c, col, "itemized_medical").cents(),
+                med_agi_floor_rate: to_exact(p2.medical.agi_floor_rate),
+                salt_paid_cents: period_money(c, col, "itemized_salt").cents(),
+                is_mfs: fs == FilingStatus::Mfs,
+                salt_mfs_divisor: p2.salt.mfs_divisor,
+                salt_threshold_cents: p2.salt.threshold(fs).cents(),
+                salt_phase_down_rate: to_exact(p2.salt.phase_down_rate),
+                salt_cap_cents: p2.salt.cap.cents(),
+                salt_floor_cents: p2.salt.floor.cents(),
+                mort_mip_cents: period_money(c, col, "itemized_mortgage_mip").cents(),
+                ch_cash_cents: period_money(c, col, "itemized_charity_cash").cents(),
+                ch_noncash_cents: period_money(c, col, "itemized_charity_noncash").cents(),
+                charity_agi_floor_rate: to_exact(p2.charity.agi_floor_rate),
+                item_other_cents: period_money(c, col, "itemized_other").cents(),
+            });
+            (
+                Money::from_cents(item.l4_cents),
+                Money::from_cents(item.l6_cents),
+                Money::from_cents(item.ann_salt_cents),
+            )
         };
         let l5 = factor;
         let l8 = l6.max(l7_std);
@@ -689,8 +594,8 @@ fn eval_all_periods(c: &EvalContext, diag_col: Option<usize>) -> [Part1Period; 4
             let excl_tips = period_money(c, col, "excluded_tips").non_negative();
             (se_profit_total - period_se_ded - excl_tips).non_negative()
         };
-        let ann_qbi = period_qbi.mul_rate_dollars(factor);
-        let qbi_20 = ann_qbi.non_negative().mul_rate_dollars(p.qbi.rate);
+        let ann_qbi =
+            Money::from_cents(schai_annualize_cents(period_qbi.cents(), to_exact(factor)));
 
         let ann_qual_div = qual_div.mul_rate_dollars(factor);
         let ann_ltcg_pos = ltcg.non_negative().mul_rate_dollars(factor);
@@ -699,8 +604,19 @@ fn eval_all_periods(c: &EvalContext, diag_col: Option<usize>) -> [Part1Period; 4
         let ann_pref_total = ann_qual_div + ann_ncg;
 
         let ti_before_qbi = (l3 - l8 - l9b).non_negative();
-        let ord_ti_before_qbi = (ti_before_qbi - ann_pref_total).non_negative();
-        let ti_qbi_cap = ord_ti_before_qbi.mul_rate_dollars(p.qbi.rate);
+        let is_active_qbi = c.get_bool(&format!("us.f2210.sch_ai.period.{col}.is_active_qbi"))
+            || c.get_bool("us.schc.0.materially_participated");
+        let qbi_out = compute_schai_qbi_l9a(SchAiQbiInput {
+            ann_qbi_cents: ann_qbi.cents(),
+            qbi_rate: to_exact(p.qbi.rate),
+            ti_before_qbi_cents: ti_before_qbi.cents(),
+            ann_pref_total_cents: ann_pref_total.cents(),
+            is_active_qbi,
+            active_qbi_min_threshold_cents: p.qbi.active_qbi_min_threshold.cents(),
+            active_qbi_min_deduction_cents: p.qbi.active_qbi_min_deduction.cents(),
+        });
+        let qbi_20 = Money::from_cents(qbi_out.qbi_20_cents);
+        let l9a = Money::from_cents(qbi_out.l9a_cents);
 
         if emit_col && box_c && qbi_20 > Money::ZERO && ti_before_qbi > p.qbi.threshold(fs) {
             c.emit_unsupported(
@@ -709,18 +625,6 @@ fn eval_all_periods(c: &EvalContext, diag_col: Option<usize>) -> [Part1Period; 4
                 Some(CITE.into()),
             );
         }
-
-        let is_active_qbi = c.get_bool(&format!("us.f2210.sch_ai.period.{col}.is_active_qbi"))
-            || c.get_bool("us.schc.0.materially_participated");
-        let l9a = if qbi_20 <= Money::ZERO
-            && !(is_active_qbi && ann_qbi >= p.qbi.active_qbi_min_threshold)
-        {
-            Money::ZERO
-        } else if is_active_qbi && ann_qbi >= p.qbi.active_qbi_min_threshold {
-            qbi_20.min(ti_qbi_cap).max(p.qbi.active_qbi_min_deduction)
-        } else {
-            qbi_20.min(ti_qbi_cap)
-        };
 
         if emit_col && box_c && itemizes {
             let s68_thr = p2.sec68.threshold(fs);
@@ -787,10 +691,12 @@ fn eval_all_periods(c: &EvalContext, diag_col: Option<usize>) -> [Part1Period; 4
         let ann_nii = (tax_int + ord_div + cap_net_raw.non_negative())
             .non_negative()
             .mul_rate_dollars(factor);
-        let niit_excess = (l3 - p.medicare_niit.niit_threshold(fs)).non_negative();
-        let niit = ann_nii
-            .min(niit_excess)
-            .mul_rate_dollars(p.medicare_niit.niit_rate);
+        let niit = Money::from_cents(compute_schai_niit(
+            ann_nii.cents(),
+            l3.cents(),
+            p.medicare_niit.niit_threshold(fs).cents(),
+            to_exact(p.medicare_niit.niit_rate),
+        ));
 
         let period_med_wages = if !c
             .get(&format!("us.f2210.sch_ai.period.{col}.medicare_wages"))
@@ -802,11 +708,12 @@ fn eval_all_periods(c: &EvalContext, diag_col: Option<usize>) -> [Part1Period; 4
         };
         let ann_med_wages = period_med_wages.mul_rate_dollars(factor);
         let ann_se_ne = (tp_p2.l28 + sp_p2.l28).mul_rate_dollars(factor);
-        let addl_thr = p.medicare_niit.addl_medicare_threshold(fs);
-        let w_ex = (ann_med_wages - addl_thr).non_negative();
-        let rem_thr = (addl_thr - ann_med_wages).non_negative();
-        let se_ex = (ann_se_ne - rem_thr).non_negative();
-        let addl_med = (w_ex + se_ex).mul_rate_dollars(p.medicare_niit.addl_medicare_rate);
+        let addl_med = Money::from_cents(compute_schai_addl_medicare(
+            ann_med_wages.cents(),
+            ann_se_ne.cents(),
+            p.medicare_niit.addl_medicare_threshold(fs).cents(),
+            to_exact(p.medicare_niit.addl_medicare_rate),
+        ));
 
         let other_taxes = if !c
             .get(&format!("us.f2210.sch_ai.period.{col}.other_taxes"))
@@ -831,49 +738,52 @@ fn eval_all_periods(c: &EvalContext, diag_col: Option<usize>) -> [Part1Period; 4
         {
             cr.non_negative()
         } else {
-            let tax_cap = l14 + amt.max(tmt - l14);
-            let tent_ctc = c.get_money("us.sch8812.l8");
             let ctc_thr = if fs == FilingStatus::Mfj {
                 p.child_tax_credit.phaseout_threshold_mfj
             } else {
                 p.child_tax_credit.phaseout_threshold_other
             };
-            let ctc_red = step_phaseout(
-                l3,
-                ctc_thr,
-                p.child_tax_credit.phaseout_step,
-                p.child_tax_credit.phaseout_reduction,
-                true,
-            );
-            let ctc_allowed = (tent_ctc - ctc_red).non_negative().min(tax_cap);
-            let rem_tax = (tax_cap - ctc_allowed).non_negative();
-            let savers = c
-                .get_money("us.f8880.l7")
-                .mul_rate_dollars(p.savers_rate(fs, l3))
-                .min(rem_tax);
-            let rem_tax2 = (rem_tax - savers).non_negative();
-            let other_nonref = (c.get_money("us.sch3.l1")
+            let other_nonref = c.get_money("us.sch3.l1")
                 + c.get_money("us.sch3.l2")
                 + c.get_money("us.sch3.l3")
-                + c.get_money("us.sch3.l5a"))
-            .min(rem_tax2);
-            let refundable = (-c.get_money("us.f2210.l3")).non_negative();
-            ctc_allowed + savers + other_nonref + refundable
+                + c.get_money("us.sch3.l5a");
+            Money::from_cents(compute_schai_credits_l18(SchAiCreditsInput {
+                l14_reg_tax_cents: l14.cents(),
+                amt_cents: amt.cents(),
+                tmt_cents: tmt.cents(),
+                l3_agi_cents: l3.cents(),
+                tent_ctc_cents: c.get_money("us.sch8812.l8").cents(),
+                ctc_threshold_cents: ctc_thr.cents(),
+                ctc_step_cents: p.child_tax_credit.phaseout_step.cents(),
+                ctc_reduction_cents: p.child_tax_credit.phaseout_reduction.cents(),
+                f8880_l7_cents: c.get_money("us.f8880.l7").cents(),
+                savers_rate: to_exact(p.savers_rate(fs, l3)),
+                other_nonref_cents: other_nonref.cents(),
+                refundable_credits_cents: (-c.get_money("us.f2210.l3")).cents(),
+            }))
         };
 
         let l19 = (l17 - l18).non_negative();
         let l20 = p4.applicable_pcts[idx];
-        let l21 = l19.mul_rate_dollars(l20);
-        let l22 = cum_l27;
-        let l23 = (l21 - l22).non_negative();
-        let l24 = l24_reg;
-        let l25 = if idx == 0 {
-            Money::ZERO
+        let prev_unabsorbed = if idx == 0 {
+            0
         } else {
-            (out[idx - 1].l26 - out[idx - 1].l27).non_negative()
+            (out[idx - 1].l26 - out[idx - 1].l27).non_negative().cents()
         };
-        let l26 = l24 + l25;
-        let l27 = l23.min(l26);
+        let step = compute_schai_installment_step(
+            l19.cents(),
+            to_exact(l20),
+            cum_l27.cents(),
+            l24_reg.cents(),
+            prev_unabsorbed,
+        );
+        let l21 = Money::from_cents(step.l21_cents);
+        let l22 = Money::from_cents(step.l22_cents);
+        let l23 = Money::from_cents(step.l23_cents);
+        let l24 = Money::from_cents(step.l24_cents);
+        let l25 = Money::from_cents(step.l25_cents);
+        let l26 = Money::from_cents(step.l26_cents);
+        let l27 = Money::from_cents(step.l27_cents);
         cum_l27 += l27;
 
         out[idx] = Part1Period {

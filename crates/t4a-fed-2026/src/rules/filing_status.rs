@@ -5,6 +5,13 @@ use crate::{Params, TAX_YEAR};
 use std::collections::BTreeSet;
 use t4a_graph::{Date, EvalContext, Graph, GraphError};
 use t4a_model::FilingStatus;
+use t4a_tax_kernel::penalties_and_intake::{
+    MaritalStatusValidation, QualifyingChildInput, QualifyingRelativeInput, count_true_flags,
+    effective_qss_death_year, fails_dependent_joint_return_test, is_claimed_dependent,
+    is_ctc_qualifying_child, is_decedent_in_tax_year, is_eic_qualifying_child, is_odc_dependent,
+    is_qss_death_year_valid, is_qualifying_child_eligible, is_qualifying_relative_eligible,
+    lived_with_taxpayer_over_half_year, validate_marital_status_consistency,
+};
 
 const CITE_DEP: &str =
     "irs.rp-25-32.2025 §§ 4.05, 4.23; congress.usc26.2026 §§ 24(c)(1), 152; irs.p501.2025, Table 5";
@@ -60,22 +67,20 @@ fn person_lived_over_half_year(
     dob: Date,
     death: Option<Date>,
 ) -> bool {
-    if c.get_bool(&format!("{prefix}.lived_with_taxpayer_more_than_half_year"))
-        || c.get_bool(&format!("{prefix}.lived_with_taxpayer_all_year"))
-    {
-        return true;
-    }
-    let months = c.get_integer(&format!("{prefix}.months_lived_with_taxpayer"));
-    if months > 6 {
-        return true;
-    }
-    // Born or died during the tax year and lived with taxpayer while alive.
-    (dob.year == TAX_YEAR || death.is_some_and(|d| d.year == TAX_YEAR)) && months > 0
+    lived_with_taxpayer_over_half_year(
+        c.get_bool(&format!("{prefix}.lived_with_taxpayer_more_than_half_year")),
+        c.get_bool(&format!("{prefix}.lived_with_taxpayer_all_year")),
+        c.get_integer(&format!("{prefix}.months_lived_with_taxpayer")),
+        dob.year == TAX_YEAR,
+        death.is_some_and(|d| d.year == TAX_YEAR),
+    )
 }
 
 fn fails_joint_return_test(c: &EvalContext, prefix: &str) -> bool {
-    c.get_bool(&format!("{prefix}.files_joint_return"))
-        && !c.get_bool(&format!("{prefix}.joint_return_filed_only_for_refund"))
+    fails_dependent_joint_return_test(
+        c.get_bool(&format!("{prefix}.files_joint_return")),
+        c.get_bool(&format!("{prefix}.joint_return_filed_only_for_refund")),
+    )
 }
 
 /// Evaluates whether `us.person.{idx}` is a qualifying child under IRC § 152(c) (ignoring citizenship/TIN).
@@ -85,49 +90,38 @@ pub fn is_qualifying_child_core(c: &EvalContext, idx: usize) -> Option<(i32, Dat
     let dob = c.get_date(&format!("{prefix}.dob"))?;
     let death = c.get_date(&format!("{prefix}.date_of_death"));
     let rel = c.get_str(&format!("{prefix}.relationship")).unwrap_or("");
-    if !is_qc_relationship(rel) {
-        return None;
-    }
-    if fails_joint_return_test(c, &prefix) {
-        return None;
-    }
-    if c.get_bool(&format!("{prefix}.provided_over_half_own_support")) {
-        return None;
-    }
-    if !person_lived_over_half_year(c, &prefix, dob, death) {
-        return None;
-    }
     let age = anniversary_age_at_year_end(dob, death);
-    let disabled = c.get_bool(&format!("{prefix}.is_permanently_disabled"));
-    let student = c.get_bool(&format!("{prefix}.is_full_time_student"));
-    let age_ok = disabled
-        || age < p.dependents.child_age_limit
-        || (student && age < p.dependents.student_age_limit);
-    if !age_ok {
-        return None;
-    }
-    Some((age, dob, death))
+    let ok = is_qualifying_child_eligible(QualifyingChildInput {
+        relationship_ok: is_qc_relationship(rel),
+        files_joint_return: c.get_bool(&format!("{prefix}.files_joint_return")),
+        joint_return_only_for_refund: c
+            .get_bool(&format!("{prefix}.joint_return_filed_only_for_refund")),
+        provided_over_half_own_support: c
+            .get_bool(&format!("{prefix}.provided_over_half_own_support")),
+        lived_over_half_year: person_lived_over_half_year(c, &prefix, dob, death),
+        age,
+        is_permanently_disabled: c.get_bool(&format!("{prefix}.is_permanently_disabled")),
+        is_full_time_student: c.get_bool(&format!("{prefix}.is_full_time_student")),
+        child_age_limit: p.dependents.child_age_limit,
+        student_age_limit: p.dependents.student_age_limit,
+    });
+    if ok { Some((age, dob, death)) } else { None }
 }
 
 /// Evaluates whether `us.person.{idx}` is a qualifying relative under IRC § 152(d).
 pub fn is_qualifying_relative(c: &EvalContext, idx: usize) -> bool {
-    if is_qualifying_child_core(c, idx).is_some() {
-        return false;
-    }
     let p = Params::load();
     let prefix = format!("us.person.{idx}");
-    if fails_joint_return_test(c, &prefix) {
-        return false;
-    }
-    if !is_us_citizen_or_resident(c, &prefix, true) {
-        return false;
-    }
-    let gi = c.get_money(&format!("{prefix}.gross_income"));
-    if gi >= p.dependents.qualifying_relative_gross_income_limit {
-        return false;
-    }
-    let support_id = format!("{prefix}.taxpayer_provided_over_half_support");
-    c.get_bool(&support_id)
+    is_qualifying_relative_eligible(QualifyingRelativeInput {
+        is_qualifying_child: is_qualifying_child_core(c, idx).is_some(),
+        files_joint_return: fails_joint_return_test(c, &prefix),
+        joint_return_only_for_refund: false,
+        citizenship_ok_with_can_mex: is_us_citizen_or_resident(c, &prefix, true),
+        gross_income_cents: c.get_money(&format!("{prefix}.gross_income")).cents(),
+        gross_income_limit_cents: p.dependents.qualifying_relative_gross_income_limit.cents(),
+        taxpayer_provided_over_half_support: c
+            .get_bool(&format!("{prefix}.taxpayer_provided_over_half_support")),
+    })
 }
 
 fn is_valid_tin(c: &EvalContext, prefix: &str) -> bool {
@@ -321,31 +315,40 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
                 .map(|s| s.trim().to_ascii_lowercase());
             if let Some(m) = marital.as_deref() {
                 let married = matches!(m, "married" | "married_dec31");
-                if matches!(fs, FilingStatus::Mfj | FilingStatus::Mfs) && !married {
-                    c.emit_error(
-                        "Married filing status requires married status on December 31",
-                        vec!["us.filing_status".into()],
-                        Some(CITE_FS.into()),
-                    );
-                    return false;
-                }
-                if fs == FilingStatus::Single
+                let sep = fs == FilingStatus::Single
                     && married
-                    && !c.get_bool("us.mfs.separated_spouse_rule")
-                {
-                    c.emit_error(
-                        "Married taxpayers generally cannot file Single unless considered unmarried",
-                        vec!["us.filing_status".into()],
-                        Some(CITE_FS.into()),
-                    );
-                    return false;
+                    && c.get_bool("us.mfs.separated_spouse_rule");
+                match validate_marital_status_consistency(
+                    matches!(fs, FilingStatus::Mfj | FilingStatus::Mfs),
+                    fs == FilingStatus::Single,
+                    married,
+                    sep,
+                ) {
+                    MaritalStatusValidation::MarriedStatusRequiresMarriedDec31 => {
+                        c.emit_error(
+                            "Married filing status requires married status on December 31",
+                            vec!["us.filing_status".into()],
+                            Some(CITE_FS.into()),
+                        );
+                        return false;
+                    }
+                    MaritalStatusValidation::MarriedCannotFileSingle => {
+                        c.emit_error(
+                            "Married taxpayers generally cannot file Single unless considered unmarried",
+                            vec!["us.filing_status".into()],
+                            Some(CITE_FS.into()),
+                        );
+                        return false;
+                    }
+                    MaritalStatusValidation::Valid => {}
                 }
             }
             if fs == FilingStatus::Qss {
-                let died = c
-                    .get_integer("us.qss.spouse_died_year")
-                    .max(c.get_integer("us.taxpayer.qualifying_widow_spouse_died_year"));
-                if died != 0 && !matches!(died, 2024 | 2025) {
+                let died = effective_qss_death_year(
+                    c.get_integer("us.qss.spouse_died_year"),
+                    c.get_integer("us.taxpayer.qualifying_widow_spouse_died_year"),
+                );
+                if !is_qss_death_year_valid(died, i64::from(TAX_YEAR)) {
                     c.emit_error(
                         "Qualifying Surviving Spouse for TY2026 requires spouse died in 2024 or 2025",
                         vec!["us.qss.spouse_died_year".into()],
@@ -367,21 +370,22 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         &["us.person.*.*", "us.filing_status"],
         |c| {
             let p = Params::load();
-            person_indices(c)
+            let flags: Vec<bool> = person_indices(c)
                 .into_iter()
-                .filter(|&idx| {
+                .map(|idx| {
                     let prefix = format!("us.person.{idx}");
-                    if c.get_bool(&format!("{prefix}.child_for_care_or_hoh_only")) {
-                        return false;
-                    }
-                    let Some((age, _dob, _death)) = is_qualifying_child_core(c, idx) else {
-                        return false;
-                    };
-                    age < p.child_tax_credit.qualifying_child_under_age
-                        && is_us_citizen_or_resident(c, &prefix, false)
-                        && c.get_bool(&format!("{prefix}.ssn_valid_for_employment"))
+                    let qc = is_qualifying_child_core(c, idx);
+                    is_ctc_qualifying_child(
+                        c.get_bool(&format!("{prefix}.child_for_care_or_hoh_only")),
+                        qc.is_some(),
+                        qc.map_or(i32::MAX, |(age, _, _)| age),
+                        p.child_tax_credit.qualifying_child_under_age,
+                        is_us_citizen_or_resident(c, &prefix, false),
+                        c.get_bool(&format!("{prefix}.ssn_valid_for_employment")),
+                    )
                 })
-                .count() as i64
+                .collect();
+            count_true_flags(&flags)
         },
     )?;
 
@@ -394,24 +398,30 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         &["us.person.*.*"],
         |c| {
             let p = Params::load();
-            person_indices(c)
+            let flags: Vec<bool> = person_indices(c)
                 .into_iter()
-                .filter(|&idx| {
+                .map(|idx| {
                     let prefix = format!("us.person.{idx}");
-                    if c.get_bool(&format!("{prefix}.child_for_care_or_hoh_only")) {
-                        return false;
-                    }
-                    if let Some((age, _, _)) = is_qualifying_child_core(c, idx) {
-                        let ctc_ok = age < p.child_tax_credit.qualifying_child_under_age
-                            && is_us_citizen_or_resident(c, &prefix, false)
-                            && c.get_bool(&format!("{prefix}.ssn_valid_for_employment"));
-                        return !ctc_ok
-                            && is_us_citizen_or_resident(c, &prefix, true)
-                            && is_valid_tin(c, &prefix);
-                    }
-                    is_qualifying_relative(c, idx) && is_valid_tin(c, &prefix)
+                    let qc = is_qualifying_child_core(c, idx);
+                    let ctc_ok = is_ctc_qualifying_child(
+                        false,
+                        qc.is_some(),
+                        qc.map_or(i32::MAX, |(age, _, _)| age),
+                        p.child_tax_credit.qualifying_child_under_age,
+                        is_us_citizen_or_resident(c, &prefix, false),
+                        c.get_bool(&format!("{prefix}.ssn_valid_for_employment")),
+                    );
+                    is_odc_dependent(
+                        c.get_bool(&format!("{prefix}.child_for_care_or_hoh_only")),
+                        qc.is_some(),
+                        ctc_ok,
+                        is_us_citizen_or_resident(c, &prefix, true),
+                        is_qualifying_relative(c, idx),
+                        is_valid_tin(c, &prefix),
+                    )
                 })
-                .count() as i64
+                .collect();
+            count_true_flags(&flags)
         },
     )?;
 
@@ -423,18 +433,19 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         CITE_DEP,
         &["us.person.*.*"],
         |c| {
-            person_indices(c)
+            let flags: Vec<bool> = person_indices(c)
                 .into_iter()
-                .filter(|&idx| {
+                .map(|idx| {
                     let prefix = format!("us.person.{idx}");
-                    if c.get_bool(&format!("{prefix}.child_for_care_or_hoh_only")) {
-                        return false;
-                    }
-                    is_qualifying_child_core(c, idx)
-                        .is_some_and(|_| is_us_citizen_or_resident(c, &prefix, true))
-                        || is_qualifying_relative(c, idx)
+                    is_claimed_dependent(
+                        c.get_bool(&format!("{prefix}.child_for_care_or_hoh_only")),
+                        is_qualifying_child_core(c, idx).is_some(),
+                        is_us_citizen_or_resident(c, &prefix, true),
+                        is_qualifying_relative(c, idx),
+                    )
                 })
-                .count() as i64
+                .collect();
+            count_true_flags(&flags)
         },
     )?;
 
@@ -446,20 +457,21 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         "irs.rp-25-32.2025 § 4.06; congress.usc26.2026 § 32(c)(3)",
         &["us.person.*.*"],
         |c| {
-            person_indices(c)
+            let flags: Vec<bool> = person_indices(c)
                 .into_iter()
-                .filter(|&idx| {
+                .map(|idx| {
                     let prefix = format!("us.person.{idx}");
-                    let Some(_qc) = is_qualifying_child_core(c, idx) else {
-                        return false;
-                    };
-                    let valid_ssn = c.get_bool(&format!("{prefix}.ssn_valid_for_eic"))
-                        || c.get_bool(&format!("{prefix}.ssn_valid_for_employment"));
-                    let eic_us_home = c.get(&format!("{prefix}.eic_home_in_us_confirmed"));
-                    let home_ok = eic_us_home.as_bool().unwrap_or(true);
-                    valid_ssn && home_ok
+                    is_eic_qualifying_child(
+                        is_qualifying_child_core(c, idx).is_some(),
+                        c.get_bool(&format!("{prefix}.ssn_valid_for_eic")),
+                        c.get_bool(&format!("{prefix}.ssn_valid_for_employment")),
+                        c.get(&format!("{prefix}.eic_home_in_us_confirmed"))
+                            .as_bool()
+                            .unwrap_or(true),
+                    )
                 })
-                .count() as i64
+                .collect();
+            count_true_flags(&flags)
         },
     )?;
 
@@ -481,7 +493,10 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         "True if taxpayer date_of_death is in 2026",
         CITE_FS,
         &["us.taxpayer.date_of_death"],
-        |c| person_death_date(c, "taxpayer").is_some_and(|d| d.year == TAX_YEAR),
+        |c| {
+            let death = person_death_date(c, "taxpayer");
+            is_decedent_in_tax_year(death.is_some(), death.map_or(0, |d| d.year), TAX_YEAR)
+        },
     )?;
 
     Ok(())

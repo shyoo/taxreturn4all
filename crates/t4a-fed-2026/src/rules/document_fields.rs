@@ -4,6 +4,11 @@ use std::collections::BTreeSet;
 use t4a_graph::{EvalContext, Graph};
 use t4a_model::document::{W2Box14Category, classify_w2_box14_label};
 use t4a_money::Money;
+use t4a_tax_kernel::penalties_and_intake::{
+    Box14AmountValidation, is_w2_active_retirement_participant, is_w2_box12_unsupported_triggered,
+    is_w2_box14_raw_nonzero, is_w2_box14_unclassified_triggered, sum_document_cents_non_negative,
+    sum_non_negative_selected_cents, validate_w2_box14_amount,
+};
 
 /// Recognized W-2 box 12 codes (`irs.fw2.2025`, `irs.f1040es.2026`, p. 3; `irs.p505.2026`, p. 2).
 pub const W2_ELECTIVE_DEFERRAL_CODES: &[&str] = &["D", "E", "F", "G", "S", "AA", "BB", "EE"];
@@ -417,15 +422,15 @@ fn classify_w2_box14_slot(
 ///
 /// Citations: `irs.i1040sca.2025`, p. 3 (Line 5a); Rev. Rul. 81-194, 1981-2 C.B. 54.
 pub fn sum_w2_box14_mandatory_salt(c: &EvalContext) -> Money {
-    let mut total = Money::ZERO;
+    let mut amounts = Vec::new();
+    let mut selected = Vec::new();
     for (doc_prefix, slot_prefix) in iter_w2_box14_slots(c) {
         let state_box15 = c.get(&format!("{doc_prefix}.box15")).as_str();
         let (category, _) = classify_w2_box14_slot(c, &slot_prefix, state_box15);
-        if category == W2Box14Category::CaliforniaMandatorySdi {
-            total += c.get_money(&format!("{slot_prefix}.amount")).non_negative();
-        }
+        amounts.push(c.get_money(&format!("{slot_prefix}.amount")).cents());
+        selected.push(category == W2Box14Category::CaliforniaMandatorySdi);
     }
-    total
+    Money::from_cents(sum_non_negative_selected_cents(&amounts, &selected))
 }
 
 /// Validates W-2 box 12 codes (`TP`, `TT`, `W`, deferrals, etc.) and W-2 box 14 entries
@@ -434,7 +439,7 @@ pub fn validate_w2_documents(c: &EvalContext) {
     for (id, _doc_prefix, slot_prefix, code) in iter_w2_box12_slots(c) {
         if W2_UNSUPPORTED_CODES.contains(&code.as_str()) {
             let amt_id = format!("{slot_prefix}.amount");
-            if c.get_money(&amt_id) > Money::ZERO {
+            if is_w2_box12_unsupported_triggered(c.get_money(&amt_id).cents()) {
                 c.emit_unsupported(
                     format!("W-2 box 12 code {code} requires specialized rules outside TY2026 core Form 1040 scope"),
                     vec![id, amt_id],
@@ -454,7 +459,9 @@ pub fn validate_w2_documents(c: &EvalContext) {
 
     for (id, val) in c.query("us.w2.*.box14") {
         if val.is_absent()
-            || val.as_money() == Some(Money::ZERO)
+            || val
+                .as_money()
+                .is_some_and(|m| !is_w2_box14_raw_nonzero(m.cents()))
             || val.as_str().is_some_and(|s| s.trim().is_empty())
         {
             continue;
@@ -471,9 +478,13 @@ pub fn validate_w2_documents(c: &EvalContext) {
         let (category, display_label) = classify_w2_box14_slot(c, &slot_prefix, state_box15);
         let amt_id = format!("{slot_prefix}.amount");
         let amt_val = c.get(&amt_id);
+        let is_absent = amt_val.is_absent();
+        let money_opt = amt_val.as_money();
+        let is_money = money_opt.is_some();
+        let amount_cents = money_opt.map_or(0, Money::cents);
 
-        if let Some(m) = amt_val.as_money() {
-            if m < Money::ZERO {
+        match validate_w2_box14_amount(is_absent, is_money, amount_cents) {
+            Box14AmountValidation::NegativeAmount => {
                 c.emit_error(
                     "W-2 box 14 amount cannot be negative",
                     vec![format!("{doc_prefix}.box14"), amt_id],
@@ -481,18 +492,23 @@ pub fn validate_w2_documents(c: &EvalContext) {
                 );
                 continue;
             }
-        } else if !amt_val.is_absent() {
-            c.emit_error(
-                "W-2 box 14 amount must be a dollar value",
-                vec![format!("{doc_prefix}.box14"), amt_id],
-                Some("irs.fw2.2025, p. 9".into()),
-            );
-            continue;
+            Box14AmountValidation::NotMoney => {
+                c.emit_error(
+                    "W-2 box 14 amount must be a dollar value",
+                    vec![format!("{doc_prefix}.box14"), amt_id],
+                    Some("irs.fw2.2025, p. 9".into()),
+                );
+                continue;
+            }
+            Box14AmountValidation::Valid => {}
         }
 
-        if category == W2Box14Category::Unclassified
-            && (amt_val.is_absent() || amt_val.as_money().is_some_and(|m| m > Money::ZERO))
-        {
+        if is_w2_box14_unclassified_triggered(
+            category == W2Box14Category::Unclassified,
+            is_absent,
+            is_money,
+            amount_cents,
+        ) {
             let mut ids = vec![format!("{doc_prefix}.box14")];
             for field in ["label", "code", "amount"] {
                 let candidate = format!("{slot_prefix}.{field}");
@@ -517,7 +533,7 @@ pub fn validate_w2_documents(c: &EvalContext) {
 
 /// Returns total W-2 box 12 amounts matching any code in `codes`, filtered optionally by `owner`.
 pub fn sum_w2_box12_by_codes(c: &EvalContext, codes: &[&str], owner: Option<&str>) -> Money {
-    let mut total = Money::ZERO;
+    let mut amounts = Vec::new();
     for (_id, doc_prefix, slot_prefix, code) in iter_w2_box12_slots(c) {
         if !codes.contains(&code.as_str()) {
             continue;
@@ -527,20 +543,25 @@ pub fn sum_w2_box12_by_codes(c: &EvalContext, codes: &[&str], owner: Option<&str
         {
             continue;
         }
-        total += c.get_money(&format!("{slot_prefix}.amount")).non_negative();
+        amounts.push(c.get_money(&format!("{slot_prefix}.amount")).cents());
     }
-    total
+    Money::from_cents(sum_document_cents_non_negative(&amounts))
 }
 
 /// Returns true if any W-2 for `person` has box 13 retirement plan checked, or box 12 deferral > 0.
 pub fn w2_active_retirement_participant(c: &EvalContext, person: &str) -> bool {
+    let mut has_box13 = false;
     for (id, val) in c.query("us.w2.*.box13.retirement") {
         if val.as_bool() == Some(true) {
             let prefix = id.strip_suffix(".box13.retirement").unwrap_or("");
             if super::doc_owner_matches(c, prefix, person) {
-                return true;
+                has_box13 = true;
+                break;
             }
         }
     }
-    sum_w2_box12_by_codes(c, W2_ELECTIVE_DEFERRAL_CODES, Some(person)) > Money::ZERO
+    is_w2_active_retirement_participant(
+        has_box13,
+        sum_w2_box12_by_codes(c, W2_ELECTIVE_DEFERRAL_CODES, Some(person)).cents(),
+    )
 }
