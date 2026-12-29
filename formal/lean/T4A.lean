@@ -7,3 +7,6 @@ import T4A.Spec.SsBenefits
 import T4A.Spec.CapitalCarryover
 import T4A.Spec.Credits
 import T4A.Spec.ApportionmentOstc
+import T4A.Spec.CoreForms
+import T4A.Spec.QbiAmtHsa
+import T4A.Spec.SchedulesAce
