@@ -6,6 +6,13 @@ and keep `HANDOFF.md` under 200 lines for current state and next steps only.
 
 ## History
 
+- **TY2025 comparison follow-up (`t1788`, `2026-12-28`):** Recovered the `t1571` finding on
+  amortized mortgage refinance points. The earlier comparison found that Schedule A line 8a
+  matched and that T4A included the annual points on line 8c, while the comparison PDF omitted
+  them. Both federal results used the standard deduction. The difference carried through to
+  California Form 540 line 18 because the California return itemized. The comparison established
+  the output discrepancy. The cause in the comparison software remains unverified.
+
 - **TY2026 State Forms Intake, 9 Active State Reconciliations & New Mexico Unblock (`t1754`, `2026-12-28`):**
   - Re-audited all 11 deferred TY2026 states and newly published 2026 annual return forms across 9 active states; normalized random WordPress GTranslate wrapper IDs (`gt-wrapper-<digits>`) in `xtask/src/sources.rs` (`11/11` `sources::tests`). All 10 modified registries (`az, ga, hi, ks, mo, ne, nj, nm, ok, va`) pass cold `cargo xtask fetch-sources`; removed 3 rolled-to-2027 `/current/` ES entries (`nj-dot.nj1040es.2026`, `nj-dot.nj1040esi.2026`, `ok-otc.ow8es.2026`).
   - **9 active states reconciled** (all mailing addresses verified unchanged; paper PDF export remains gated `form_required -> Some(false)`): **AZ** (unblocked `$1,000` HOH/QSS charitable std ded), **OK** (tax table ceiling lowered `$100k -> $95k`, worksheet bases `$4,060/$3,845`), **GA** (implemented new TY2026 `Form IND-CR 215` `$250` under-age-6 Child Tax Credit with PY/NR proration into Form 500 Line 20 and non-dependent young household member filtering), **VA** (finalized 2026 HHS Poverty Guidelines, unblocked LIC vs 20% EIC election, Educator Code `118`), **MO** (`$4,500` `MO-WFTC` investment income cap, `$6,718`/spouse `RRTA Tier II` cap, `$40,400/$505,000` SALT triggers), **NJ** (ported `$50`-bin 2026 NJ Tax Table & pension/retirement exclusion with Line 28a `l20a` percentage base, Worksheet D/E `l27` base, and PY proration for `<= $100k`, updated CTC params `$1,250..$250`, still guarded `Unsupported`), and **HI, KS, NE** (pinned 2026 booklet/form citations).

@@ -188,6 +188,8 @@ activity in [`docs/activity_history.md`](docs/activity_history.md) and replace s
   focus, high contrast, and 200% scaling.
 - **Real-taxpayer commercial-software parity comparison:** Run owner's own prior-year W-2/1099
   packet through local BYOA ingestion & desktop app against prior-year commercial-software output (kept strictly outside repo).
+  The TY2025 refinance-points discrepancy from `t1571` remains a PDF finding. The cause in the
+  comparison software remains unverified. See [`docs/activity_history.md`](docs/activity_history.md).
 - **Android CI / code signing / iOS & final TY2026 releases:** Push to GitHub remote for
   `.github/workflows/android.yml`, configure Windows/Android signing if publishing, run `tauri ios init`
   on macOS, and re-audit the `10` deferred states + final 2026 IRS/FTB/NYS tables/PDFs when published.
