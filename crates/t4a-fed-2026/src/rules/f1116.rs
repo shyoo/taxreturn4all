@@ -16,7 +16,26 @@ use super::{bool_node, copy, money, node, status, sum, unsupported};
 use crate::{Phase3Params, Phase5Params};
 use t4a_graph::{EvalContext, Graph, GraphError, Value};
 use t4a_model::FilingStatus;
-use t4a_money::{Money, Rate};
+use t4a_money::{ExactRate, Money, Rate};
+use t4a_tax_kernel::international_credits::{
+    DirectFtcParams, apply_f1116_sec68_scale, compute_f1116_apportioned_deductions,
+    compute_f1116_credit_l24, compute_f1116_home_mortgage_interest, compute_f1116_income_ratio,
+    compute_f1116_limitation_l21, compute_f1116_net_credit_l35, compute_f1116_net_taxes_l14,
+    compute_f1116_other_interest, compute_f1116_ptep_creditable_tax,
+    compute_f1116_sec68_scale_rate, compute_f1116_worldwide_taxable_income,
+    f1116_qdcg_exception_applies, is_direct_ftc_election_eligible,
+};
+
+fn exact_rate(r: Rate) -> ExactRate {
+    ExactRate {
+        num: r.numerator(),
+        den: r.denominator(),
+    }
+}
+
+fn from_exact(r: ExactRate) -> Rate {
+    Rate::new(r.num, r.den)
+}
 
 const CITE: &str = "irs.dft.f1116.2026, pp. 1-3; irs.dft.i1116.2026, pp. 2-5, 7, 11-12, 19-29; congress.usc26.2026 §§ 904(b)(2)(B), 904(b)(5), 904(b)(6), 904(c), 904(d), 904(j), 960(d)(4)";
 const CITE_951A: &str = "irs.dft.f1116.2026, pp. 1-3; irs.dft.i1116.2026, pp. 2, 4, 7, 19-22; congress.pl119-21.2025 §§ 70311-70312, 70323, pp. 132-136; congress.usc26.2026 §§ 904(b)(5), 904(c), 951A, 960(d)(4)";
@@ -86,30 +105,12 @@ fn direct_statement_taxes(c: &EvalContext) -> Money {
 
 /// Evaluates whether the `IRC § 904(j)` direct no-Form-1116 election applies.
 pub(super) fn direct_election_applies(c: &EvalContext) -> bool {
-    if c.get_bool("us.f1116.elect_full_form")
-        || has_category_activity(c, "section_951a")
+    let any_cat_activity = has_category_activity(c, "section_951a")
         || has_category_activity(c, "branch")
         || has_category_activity(c, "general")
-    {
-        return false;
-    }
-    // If passive Form 1116 inputs are supplied directly, run full Form 1116 unless user opted out.
-    if has_category_activity(c, "passive") {
-        return false;
-    }
+        || has_category_activity(c, "passive");
     let paid = direct_statement_taxes(c);
-    if paid.is_zero() {
-        return false;
-    }
     let fp = &Phase3Params::load().f1116;
-    let limit = if status(c) == FilingStatus::Mfj {
-        fp.direct_credit_limit_mfj
-    } else {
-        fp.direct_credit_limit_single
-    };
-    if paid > limit {
-        return false;
-    }
     let ind_ok = c
         .get("us.foreign_tax.is_eligible_individual")
         .as_bool()
@@ -118,30 +119,35 @@ pub(super) fn direct_election_applies(c: &EvalContext) -> bool {
         .query("us.1099-div.*.foreign_tax.is_eligible")
         .into_iter()
         .all(|(_, v)| v.as_bool().unwrap_or(true));
-    let no_l12 = c.get_money("us.f1116.passive.l12_input").is_zero()
-        && c.get_money("us.f1116.passive.tax_reductions").is_zero()
-        && c.get_money("us.f1116.passive.l10_input").is_zero()
-        && !c.get_bool("us.f1116.has_redetermination");
-    ind_ok && div_ok && no_l12
+    let has_disq_adj = !c.get_money("us.f1116.passive.l12_input").is_zero()
+        || !c.get_money("us.f1116.passive.tax_reductions").is_zero()
+        || !c.get_money("us.f1116.passive.l10_input").is_zero()
+        || c.get_bool("us.f1116.has_redetermination");
+    is_direct_ftc_election_eligible(
+        paid.cents(),
+        status(c) == FilingStatus::Mfj,
+        c.get_bool("us.f1116.elect_full_form"),
+        any_cat_activity,
+        ind_ok,
+        div_ok,
+        has_disq_adj,
+        DirectFtcParams {
+            direct_credit_limit_single_cents: fp.direct_credit_limit_single.cents(),
+            direct_credit_limit_mfj_cents: fp.direct_credit_limit_mfj.cents(),
+        },
+    )
 }
 
-fn sec68_scale_rate(c: &EvalContext) -> Option<Rate> {
-    if !c.get_bool("us.f1040.itemizes") {
-        return None;
-    }
-    let red = c.get_money("us.scha.ws.sec68.reduction");
-    if red <= Money::ZERO {
-        return None;
-    }
-    let pre = c.get_money("us.scha.ws.pre_sec68_total");
-    (pre - red).non_negative().ratio(pre)
+fn sec68_scale_rate(c: &EvalContext) -> Option<ExactRate> {
+    compute_f1116_sec68_scale_rate(
+        c.get_bool("us.f1040.itemizes"),
+        c.get_money("us.scha.ws.pre_sec68_total").cents(),
+        c.get_money("us.scha.ws.sec68.reduction").cents(),
+    )
 }
 
-fn scale_if_sec68(m: Money, scale: Option<Rate>) -> Money {
-    match scale {
-        Some(r) => m.mul_rate_dollars(r),
-        None => m,
-    }
+fn scale_if_sec68(m: Money, scale: Option<ExactRate>) -> Money {
+    Money::from_cents(apply_f1116_sec68_scale(m.cents(), scale))
 }
 
 /// Registers Form 1116 multi-basket (`section_951a`, `branch`, `passive`, `general`)
@@ -319,9 +325,11 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         CITE,
         &["us.f1040.l11b", "us.f1040.l14", "us.sch1a.l37"],
         |c| {
-            ((c.get_money("us.f1040.l11b") - c.get_money("us.f1040.l14"))
-                + c.get_money("us.sch1a.l37"))
-            .non_negative()
+            Money::from_cents(compute_f1116_worldwide_taxable_income(
+                c.get_money("us.f1040.l11b").cents(),
+                c.get_money("us.f1040.l14").cents(),
+                c.get_money("us.sch1a.l37").cents(),
+            ))
         },
     )?;
 
@@ -546,9 +554,12 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
                     } else {
                         c.get_money("us.f1040.ws.qdcgt.l5")
                     };
-                    let exc_ok = foreign_qdcg >= Money::ZERO
-                        && foreign_qdcg < fp.qdcg_exception_foreign_gain_limit
-                        && ord_line <= fp.qdcg_ordinary_ceiling(status(c));
+                    let exc_ok = f1116_qdcg_exception_applies(
+                        foreign_qdcg.cents(),
+                        fp.qdcg_exception_foreign_gain_limit.cents(),
+                        ord_line.cents(),
+                        fp.qdcg_ordinary_ceiling(status(c)).cents(),
+                    );
                     if !exc_ok {
                         unsupported(c, "us.f1116.passive.foreign_capital_gain_net", CITE);
                     }
@@ -608,7 +619,10 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         &["us.f1116.l33", "us.f1116.l34", "us.f1116.supported_scope"],
         |c| {
             let _ = c.get("us.f1116.supported_scope");
-            (c.get_money("us.f1116.l33") - c.get_money("us.f1116.l34")).non_negative()
+            Money::from_cents(compute_f1116_net_credit_l35(
+                c.get_money("us.f1116.l33").cents(),
+                c.get_money("us.f1116.l34").cents(),
+            ))
         },
     )?;
 
@@ -813,15 +827,11 @@ fn register_category(g: &mut Graph, cat: &'static str) -> Result<(), GraphError>
             let d = c.get_money(&format!("us.f1116.{cat}.l3d")).non_negative();
             let e = c.get_money(&format!("us.f1116.{cat}.l3e")).non_negative();
             let places = Phase3Params::load().f1116.ratio_places;
-            let r = if d.is_zero() || e.is_zero() {
-                Rate::ZERO
-            } else {
-                d.ratio(e)
-                    .unwrap_or(Rate::ZERO)
-                    .round_places(places)
-                    .clamp_unit()
-            };
-            Value::Rate(r)
+            Value::Rate(from_exact(compute_f1116_income_ratio(
+                d.cents(),
+                e.cents(),
+                places,
+            )))
         },
     )?;
 
@@ -833,14 +843,15 @@ fn register_category(g: &mut Graph, cat: &'static str) -> Result<(), GraphError>
         cite,
         &[&p("l3c"), &p("l3f")],
         move |c| {
-            if is_951a {
-                return Money::ZERO;
-            }
             let l3c = c.get_money(&format!("us.f1116.{cat}.l3c"));
             let l3f = c
                 .get_rate(&format!("us.f1116.{cat}.l3f"))
                 .unwrap_or(Rate::ZERO);
-            l3c.mul_rate_dollars(l3f)
+            Money::from_cents(compute_f1116_apportioned_deductions(
+                l3c.cents(),
+                exact_rate(l3f),
+                is_951a,
+            ))
         },
     )?;
 
@@ -904,19 +915,18 @@ fn register_category(g: &mut Graph, cat: &'static str) -> Result<(), GraphError>
                 let exempt = Phase3Params::load()
                     .f1116
                     .gross_foreign_income_interest_exempt_threshold;
-                if c.get_money("us.f1116.total_gross_foreign_income") <= exempt
-                    || !c.get_bool("us.f1040.itemizes")
-                {
-                    return Money::ZERO;
-                }
-                let l8e = scale_if_sec68(
-                    c.get_money("us.scha.l8e").non_negative(),
-                    sec68_scale_rate(c),
-                );
                 let l3f = c
                     .get_rate(&format!("us.f1116.{cat}.l3f"))
                     .unwrap_or(Rate::ZERO);
-                l8e.mul_rate_dollars(l3f)
+                Money::from_cents(compute_f1116_home_mortgage_interest(
+                    c.get_money("us.scha.l8e").cents(),
+                    exact_rate(l3f),
+                    c.get_money("us.f1116.total_gross_foreign_income").cents(),
+                    exempt.cents(),
+                    c.get_bool("us.f1040.itemizes"),
+                    is_951a,
+                    sec68_scale_rate(c),
+                ))
             },
         )?;
 
@@ -940,31 +950,35 @@ fn register_category(g: &mut Graph, cat: &'static str) -> Result<(), GraphError>
                 let exempt = Phase3Params::load()
                     .f1116
                     .gross_foreign_income_interest_exempt_threshold;
-                if c.get_money("us.f1116.total_gross_foreign_income") <= exempt
-                    || c.get_money(&format!("us.f1116.{cat}.l1a")).is_zero()
-                {
-                    return Money::ZERO;
-                }
+                let tot_gross = c.get_money("us.f1116.total_gross_foreign_income");
+                let cat_l1a = c.get_money(&format!("us.f1116.{cat}.l1a"));
                 let explicit = (c.get_money(&format!("us.f1116.{cat}.l4b_input"))
                     + c.get_money(&format!("us.f1116.{cat}.apportioned_other_interest")))
                 .non_negative();
-                if explicit > Money::ZERO {
-                    return explicit;
-                }
                 let other_int = c.get_money("us.sch1.l21").non_negative()
                     + c.get_money("us.sch1a.l30").non_negative()
                     + c.get_money("us.scha.l9").non_negative();
-                if other_int.is_zero() {
-                    return Money::ZERO;
-                }
-                if let Some(asset_ratio) = c
+                let asset_ratio = c
                     .get(&format!("us.f1116.{cat}.interest_asset_ratio"))
                     .as_rate()
+                    .map(exact_rate);
+                if tot_gross > exempt
+                    && !cat_l1a.is_zero()
+                    && explicit.is_zero()
+                    && !other_int.is_zero()
+                    && asset_ratio.is_none()
                 {
-                    return other_int.mul_rate_dollars(asset_ratio.clamp_unit());
+                    unsupported(c, &format!("us.f1116.{cat}.interest_asset_ratio"), CITE);
                 }
-                unsupported(c, &format!("us.f1116.{cat}.interest_asset_ratio"), CITE);
-                Money::ZERO
+                Money::from_cents(compute_f1116_other_interest(
+                    tot_gross.cents(),
+                    exempt.cents(),
+                    cat_l1a.cents(),
+                    explicit.cents(),
+                    other_int.cents(),
+                    asset_ratio,
+                    is_951a,
+                ))
             },
         )?;
     }
@@ -1040,10 +1054,11 @@ fn register_category(g: &mut Graph, cat: &'static str) -> Result<(), GraphError>
                 let ptep_raw = c
                     .get_money("us.f1116.section_951a.ptep_post_062825_tax_paid")
                     .non_negative();
-                if ptep_raw > Money::ZERO {
-                    let rate = Phase5Params::load().f1116_phase5.ptep_creditable_rate;
-                    explicit += ptep_raw.mul_rate_dollars(rate);
-                }
+                let rate = Phase5Params::load().f1116_phase5.ptep_creditable_rate;
+                explicit += Money::from_cents(compute_f1116_ptep_creditable_tax(
+                    ptep_raw.cents(),
+                    exact_rate(rate),
+                ));
             }
             if explicit > Money::ZERO || cat != "passive" {
                 return explicit;
@@ -1130,9 +1145,10 @@ fn register_category(g: &mut Graph, cat: &'static str) -> Result<(), GraphError>
         cite,
         &[&p("l11"), &p("l12"), &p("l13")],
         move |c| {
-            (c.get_money(&format!("us.f1116.{cat}.l11"))
-                - c.get_money(&format!("us.f1116.{cat}.l12")))
-            .non_negative()
+            Money::from_cents(compute_f1116_net_taxes_l14(
+                c.get_money(&format!("us.f1116.{cat}.l11")).cents(),
+                c.get_money(&format!("us.f1116.{cat}.l12")).cents(),
+            ))
         },
     )?;
 
@@ -1192,15 +1208,11 @@ fn register_category(g: &mut Graph, cat: &'static str) -> Result<(), GraphError>
             let l17 = c.get_money(&format!("us.f1116.{cat}.l17"));
             let l18 = c.get_money("us.f1116.l18");
             let places = Phase3Params::load().f1116.ratio_places;
-            let r = if l17 <= Money::ZERO || l18 <= Money::ZERO {
-                Rate::ZERO
-            } else {
-                l17.ratio(l18)
-                    .unwrap_or(Rate::ZERO)
-                    .round_places(places)
-                    .clamp_unit()
-            };
-            Value::Rate(r)
+            Value::Rate(from_exact(compute_f1116_income_ratio(
+                l17.cents(),
+                l18.cents(),
+                places,
+            )))
         },
     )?;
 
@@ -1216,7 +1228,7 @@ fn register_category(g: &mut Graph, cat: &'static str) -> Result<(), GraphError>
             let l19 = c
                 .get_rate(&format!("us.f1116.{cat}.l19"))
                 .unwrap_or(Rate::ZERO);
-            l20.mul_rate_dollars(l19)
+            Money::from_cents(compute_f1116_limitation_l21(l20.cents(), exact_rate(l19)))
         },
     )?;
     money(
@@ -1236,13 +1248,19 @@ fn register_category(g: &mut Graph, cat: &'static str) -> Result<(), GraphError>
         cite,
         &[&p("l21"), &p("l22")],
     )?;
-    super::minimum(
+    money(
         g,
         &p("l24"),
         &format!("Form 1116 ({cat}) Line 24: Foreign tax credit for basket"),
+        "min(Line 14, Line 23)",
         cite,
-        &p("l14"),
-        &p("l23"),
+        &[&p("l14"), &p("l23")],
+        move |c| {
+            Money::from_cents(compute_f1116_credit_l24(
+                c.get_money(&format!("us.f1116.{cat}.l14")).cents(),
+                c.get_money(&format!("us.f1116.{cat}.l23")).cents(),
+            ))
+        },
     )?;
 
     Ok(())
@@ -1349,7 +1367,12 @@ fn register_amt_f1116(g: &mut Graph) -> Result<(), GraphError> {
         "max(0, AMT Line 33 - AMT Line 34) (-> Form 6251 Line 8)",
         CITE_AMT,
         &["us.f1116.amt.l33", "us.f1116.amt.l34"],
-        |c| (c.get_money("us.f1116.amt.l33") - c.get_money("us.f1116.amt.l34")).non_negative(),
+        |c| {
+            Money::from_cents(compute_f1116_net_credit_l35(
+                c.get_money("us.f1116.amt.l33").cents(),
+                c.get_money("us.f1116.amt.l34").cents(),
+            ))
+        },
     )?;
     copy(g, "us.f1116.amt.total", "us.f1116.amt.l35", CITE_AMT)?;
 
@@ -1545,15 +1568,11 @@ fn register_amt_category(g: &mut Graph, cat: &'static str) -> Result<(), GraphEr
                 .get_money(&format!("us.f1116.amt.{cat}.l3e"))
                 .non_negative();
             let places = Phase3Params::load().f1116.ratio_places;
-            let r = if d.is_zero() || e.is_zero() {
-                Rate::ZERO
-            } else {
-                d.ratio(e)
-                    .unwrap_or(Rate::ZERO)
-                    .round_places(places)
-                    .clamp_unit()
-            };
-            Value::Rate(r)
+            Value::Rate(from_exact(compute_f1116_income_ratio(
+                d.cents(),
+                e.cents(),
+                places,
+            )))
         },
     )?;
 
@@ -1565,14 +1584,18 @@ fn register_amt_category(g: &mut Graph, cat: &'static str) -> Result<(), GraphEr
         CITE_AMT,
         &["us.f6251.amt_ftc_simplified", &ap("l3c"), &ap("l3f")],
         move |c| {
-            if c.get_bool("us.f6251.amt_ftc_simplified") || is_951a {
+            if c.get_bool("us.f6251.amt_ftc_simplified") {
                 return Money::ZERO;
             }
             let l3c = c.get_money(&format!("us.f1116.amt.{cat}.l3c"));
             let l3f = c
                 .get_rate(&format!("us.f1116.amt.{cat}.l3f"))
                 .unwrap_or(Rate::ZERO);
-            l3c.mul_rate_dollars(l3f)
+            Money::from_cents(compute_f1116_apportioned_deductions(
+                l3c.cents(),
+                exact_rate(l3f),
+                is_951a,
+            ))
         },
     )?;
 
@@ -1613,17 +1636,22 @@ fn register_amt_category(g: &mut Graph, cat: &'static str) -> Result<(), GraphEr
                 let exempt = Phase3Params::load()
                     .f1116
                     .gross_foreign_income_interest_exempt_threshold;
-                if c.get_bool("us.f6251.amt_ftc_simplified")
-                    || c.get_money("us.f1116.amt.total_gross_foreign_income") <= exempt
-                    || !c.get_bool("us.f1040.itemizes")
-                {
+                if c.get_bool("us.f6251.amt_ftc_simplified") {
                     return Money::ZERO;
                 }
-                let l8e = c.get_money("us.scha.l8e").non_negative();
                 let l3f = c
                     .get_rate(&format!("us.f1116.amt.{cat}.l3f"))
                     .unwrap_or(Rate::ZERO);
-                l8e.mul_rate_dollars(l3f)
+                Money::from_cents(compute_f1116_home_mortgage_interest(
+                    c.get_money("us.scha.l8e").cents(),
+                    exact_rate(l3f),
+                    c.get_money("us.f1116.amt.total_gross_foreign_income")
+                        .cents(),
+                    exempt.cents(),
+                    c.get_bool("us.f1040.itemizes"),
+                    is_951a,
+                    None,
+                ))
             },
         )?;
 
@@ -1650,9 +1678,11 @@ fn register_amt_category(g: &mut Graph, cat: &'static str) -> Result<(), GraphEr
                 let exempt = Phase3Params::load()
                     .f1116
                     .gross_foreign_income_interest_exempt_threshold;
+                let tot_gross = c.get_money("us.f1116.amt.total_gross_foreign_income");
+                let cat_l1a = c.get_money(&format!("us.f1116.amt.{cat}.l1a"));
                 if c.get_bool("us.f6251.amt_ftc_simplified")
-                    || c.get_money("us.f1116.amt.total_gross_foreign_income") <= exempt
-                    || c.get_money(&format!("us.f1116.amt.{cat}.l1a")).is_zero()
+                    || tot_gross <= exempt
+                    || cat_l1a.is_zero()
                 {
                     return Money::ZERO;
                 }
@@ -1663,24 +1693,23 @@ fn register_amt_category(g: &mut Graph, cat: &'static str) -> Result<(), GraphEr
                 let explicit = (c.get_money(&format!("us.f1116.{cat}.l4b_input"))
                     + c.get_money(&format!("us.f1116.{cat}.apportioned_other_interest")))
                 .non_negative();
-                if explicit > Money::ZERO {
-                    return explicit;
-                }
                 let other_int = (c.get_money("us.scha.l9") + c.get_money("us.amt.adjustment2c"))
                     .non_negative()
                     + c.get_money("us.sch1.l21").non_negative()
                     + c.get_money("us.sch1a.l30").non_negative();
-                if other_int.is_zero() {
-                    return Money::ZERO;
-                }
-                if let Some(asset_ratio) = c
+                let asset_ratio = c
                     .get(&format!("us.f1116.{cat}.interest_asset_ratio"))
                     .as_rate()
-                {
-                    other_int.mul_rate_dollars(asset_ratio.clamp_unit())
-                } else {
-                    Money::ZERO
-                }
+                    .map(exact_rate);
+                Money::from_cents(compute_f1116_other_interest(
+                    tot_gross.cents(),
+                    exempt.cents(),
+                    cat_l1a.cents(),
+                    explicit.cents(),
+                    other_int.cents(),
+                    asset_ratio,
+                    is_951a,
+                ))
             },
         )?;
     }
@@ -1786,9 +1815,10 @@ fn register_amt_category(g: &mut Graph, cat: &'static str) -> Result<(), GraphEr
         CITE_AMT,
         &[&ap("l11"), &ap("l12"), &ap("l13")],
         move |c| {
-            (c.get_money(&format!("us.f1116.amt.{cat}.l11"))
-                - c.get_money(&format!("us.f1116.amt.{cat}.l12")))
-            .non_negative()
+            Money::from_cents(compute_f1116_net_taxes_l14(
+                c.get_money(&format!("us.f1116.amt.{cat}.l11")).cents(),
+                c.get_money(&format!("us.f1116.amt.{cat}.l12")).cents(),
+            ))
         },
     )?;
 
@@ -1856,15 +1886,11 @@ fn register_amt_category(g: &mut Graph, cat: &'static str) -> Result<(), GraphEr
             let l17 = c.get_money(&format!("us.f1116.amt.{cat}.l17"));
             let l18 = c.get_money("us.f1116.amt.l18");
             let places = Phase3Params::load().f1116.ratio_places;
-            let r = if l17 <= Money::ZERO || l18 <= Money::ZERO {
-                Rate::ZERO
-            } else {
-                l17.ratio(l18)
-                    .unwrap_or(Rate::ZERO)
-                    .round_places(places)
-                    .clamp_unit()
-            };
-            Value::Rate(r)
+            Value::Rate(from_exact(compute_f1116_income_ratio(
+                l17.cents(),
+                l18.cents(),
+                places,
+            )))
         },
     )?;
 
@@ -1880,7 +1906,7 @@ fn register_amt_category(g: &mut Graph, cat: &'static str) -> Result<(), GraphEr
             let l19 = c
                 .get_rate(&format!("us.f1116.amt.{cat}.l19"))
                 .unwrap_or(Rate::ZERO);
-            l20.mul_rate_dollars(l19)
+            Money::from_cents(compute_f1116_limitation_l21(l20.cents(), exact_rate(l19)))
         },
     )?;
     money(
@@ -1900,13 +1926,19 @@ fn register_amt_category(g: &mut Graph, cat: &'static str) -> Result<(), GraphEr
         CITE_AMT,
         &[&ap("l21"), &ap("l22")],
     )?;
-    super::minimum(
+    money(
         g,
         &ap("l24"),
         &format!("AMT Form 1116 ({cat}) Line 24"),
+        "min(AMT Line 14, AMT Line 23)",
         CITE_AMT,
-        &ap("l14"),
-        &ap("l23"),
+        &[&ap("l14"), &ap("l23")],
+        move |c| {
+            Money::from_cents(compute_f1116_credit_l24(
+                c.get_money(&format!("us.f1116.amt.{cat}.l14")).cents(),
+                c.get_money(&format!("us.f1116.amt.{cat}.l23")).cents(),
+            ))
+        },
     )?;
 
     Ok(())

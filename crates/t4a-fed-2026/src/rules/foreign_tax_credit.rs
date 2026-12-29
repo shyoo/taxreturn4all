@@ -3,6 +3,8 @@
 
 use super::money;
 use t4a_graph::{Graph, GraphError};
+use t4a_money::Money;
+use t4a_tax_kernel::international_credits::compute_sch3_l1_foreign_tax_credit;
 
 const CITE: &str = "irs.dft.f1116.2026; irs.dft.i1116.2026, pp. 2-3; irs.dft.f1040s3.2026, Line 1; congress.usc26.2026 § 904(j)";
 
@@ -35,15 +37,15 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         ],
         |c| {
             let _ = c.get("us.f1116.supported_scope");
-            if c.get_bool("us.f1116.direct_election_applied") {
-                let paid = (c.sum_money("us.1099-div.*.box7")
-                    + c.sum_money("us.1099-int.*.box6")
-                    + c.get_money("us.foreign_tax.paid_direct"))
-                .non_negative();
-                paid.min(c.get_money("us.f1040.l16"))
-            } else {
-                c.get_money("us.f1116.l35")
-            }
+            let direct = c.get_bool("us.f1116.direct_election_applied");
+            Money::from_cents(compute_sch3_l1_foreign_tax_credit(
+                direct,
+                c.sum_money("us.1099-div.*.box7").cents(),
+                c.sum_money("us.1099-int.*.box6").cents(),
+                c.get_money("us.foreign_tax.paid_direct").cents(),
+                c.get_money("us.f1040.l16").cents(),
+                c.get_money("us.f1116.l35").cents(),
+            ))
         },
     )?;
 

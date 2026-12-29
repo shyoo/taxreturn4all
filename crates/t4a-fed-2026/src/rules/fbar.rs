@@ -10,6 +10,38 @@ use crate::fbar::{
 };
 use std::collections::BTreeSet;
 use t4a_model::{Choice, QuestionDef, QuestionKind, RepeatGroupDef};
+use t4a_money::ExactRate;
+use t4a_tax_kernel::international_credits::{
+    F8938FilingCategory, F8938Thresholds, FbarThresholdDecision, check_f8938_threshold,
+    compute_fbar_aggregate_and_threshold, convert_fbar_account_value_usd, f8938_last_day_threshold,
+    is_fbar_many_accounts,
+};
+
+fn f8938_thresholds() -> F8938Thresholds {
+    let t = &params().f8938;
+    F8938Thresholds {
+        us_unmarried_last_day_cents: t.us_unmarried_last_day.cents(),
+        us_unmarried_any_time_cents: t.us_unmarried_any_time.cents(),
+        us_mfj_last_day_cents: t.us_mfj_last_day.cents(),
+        us_mfj_any_time_cents: t.us_mfj_any_time.cents(),
+        us_mfs_last_day_cents: t.us_mfs_last_day.cents(),
+        us_mfs_any_time_cents: t.us_mfs_any_time.cents(),
+        abroad_unmarried_last_day_cents: t.abroad_unmarried_last_day.cents(),
+        abroad_unmarried_any_time_cents: t.abroad_unmarried_any_time.cents(),
+        abroad_mfj_last_day_cents: t.abroad_mfj_last_day.cents(),
+        abroad_mfj_any_time_cents: t.abroad_mfj_any_time.cents(),
+        abroad_mfs_last_day_cents: t.abroad_mfs_last_day.cents(),
+        abroad_mfs_any_time_cents: t.abroad_mfs_any_time.cents(),
+    }
+}
+
+fn f8938_category(status: &str) -> F8938FilingCategory {
+    match status {
+        "mfj" => F8938FilingCategory::Mfj,
+        "mfs" => F8938FilingCategory::Mfs,
+        _ => F8938FilingCategory::Unmarried,
+    }
+}
 
 const WHO: &str =
     "FinCEN Form 114 instructions (v1.4) p.4, Who Must File an FBAR; 31 CFR 1010.350(a)-(b)";
@@ -273,7 +305,14 @@ fn calc(c: &EvalContext, n: usize) -> AccountCalc {
         None
     } else if let Some(max) = c.get(&f("max_value")).as_money() {
         rate.and_then(|rate| {
-            let usd = max.non_negative().div_rate_ceil_dollars(rate);
+            let usd = convert_fbar_account_value_usd(
+                max.cents(),
+                ExactRate {
+                    num: rate.numerator(),
+                    den: rate.denominator(),
+                },
+            )
+            .map(Money::from_cents);
             if usd.is_none() {
                 error(
                     c,
@@ -375,10 +414,14 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
                 if mine.is_empty() {
                     return Value::Absent;
                 }
-                mine.iter()
-                    .map(|a| a.usd)
-                    .sum::<Option<Money>>()
-                    .map_or(Value::Absent, Value::Money)
+                let vals: Vec<Option<i64>> = mine.iter().map(|a| a.usd.map(Money::cents)).collect();
+                let res =
+                    compute_fbar_aggregate_and_threshold(&vals, params().fbar.threshold.cents());
+                if res.all_values_known {
+                    Value::Money(Money::from_cents(res.known_total_cents))
+                } else {
+                    Value::Absent
+                }
             },
         )?;
         node(
@@ -419,21 +462,20 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
                 }
                 let reportable: Vec<&AccountCalc> = all.iter().filter(|a| !a.excepted).collect();
                 let threshold = params().fbar.threshold;
-                let known: Money = reportable.iter().filter_map(|a| a.usd).sum();
-                let decided = reportable.iter().all(|a| a.usd.is_some());
-                let is_required = if known > threshold {
-                    true
-                } else if decided {
-                    false
-                } else {
-                    return Value::Absent;
+                let vals: Vec<Option<i64>> =
+                    reportable.iter().map(|a| a.usd.map(Money::cents)).collect();
+                let res = compute_fbar_aggregate_and_threshold(&vals, threshold.cents());
+                let is_required = match res.decision {
+                    FbarThresholdDecision::Required => true,
+                    FbarThresholdDecision::NotRequired => false,
+                    FbarThresholdDecision::Undecided => return Value::Absent,
                 };
                 if is_required {
                     let financial = reportable
                         .iter()
                         .filter(|a| a.part != Part::SignatureOnly)
                         .count();
-                    let many = financial >= params().fbar.many_accounts;
+                    let many = is_fbar_many_accounts(financial, params().fbar.many_accounts);
                     if !many && reportable.iter().any(|a| a.part == Part::Joint) {
                         unsupported_fbar(
                             c,
@@ -634,13 +676,17 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
             if held.is_empty() {
                 return Value::Absent;
             }
-            let Some(total) = held.iter().map(|a| a.usd).sum::<Option<Money>>() else {
-                return Value::Absent;
-            };
             let status = c.get_str("us.filing_status").unwrap_or("single");
             let abroad = c.get_bool("us.f8938.lives_abroad");
-            let threshold = params().f8938.last_day_threshold(status, abroad);
-            if total > threshold {
+            let threshold_cents =
+                f8938_last_day_threshold(f8938_category(status), abroad, f8938_thresholds());
+            let vals: Vec<Option<i64>> = held.iter().map(|a| a.usd.map(Money::cents)).collect();
+            let Some((total_cents, exceeds)) = check_f8938_threshold(&vals, threshold_cents) else {
+                return Value::Absent;
+            };
+            let total = Money::from_cents(total_cents);
+            let threshold = Money::from_cents(threshold_cents);
+            if exceeds {
                 let hint = if c.get("us.f8938.lives_abroad").is_absent() {
                     " (thresholds for taxpayers living in the United States were used; answer us.f8938.lives_abroad if you meet a presence abroad test)"
                 } else {

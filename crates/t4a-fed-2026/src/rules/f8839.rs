@@ -14,7 +14,25 @@ use super::{bool_node, copy, difference, money, money_exact, node, status};
 use crate::Phase6Params;
 use t4a_graph::{EvalContext, Graph, GraphError, Value};
 use t4a_model::FilingStatus;
-use t4a_money::{Money, Rate};
+use t4a_money::{ExactRate, Money, Rate};
+use t4a_tax_kernel::international_credits::{
+    compute_f8839_carryforward_l18b, compute_f8839_child_cap, compute_f8839_child_l5_expenses,
+    compute_f8839_child_l24_exclusion_limit, compute_f8839_child_phaseout_reduction,
+    compute_f8839_child_refundable_cap, compute_f8839_credit_limit_l17, compute_f8839_excess_magi,
+    compute_f8839_phaseout_rate, compute_f8839_prior_carryforward_l15,
+    compute_f8839_taxable_benefits_l31, compute_sch3a_public_benefit_from_l2,
+};
+
+fn exact_rate(r: Rate) -> ExactRate {
+    ExactRate {
+        num: r.numerator(),
+        den: r.denominator(),
+    }
+}
+
+fn from_exact(r: ExactRate) -> Rate {
+    Rate::new(r.num, r.den)
+}
 
 const MAX_CHILDREN: usize = 3;
 const CITE: &str = "irs.dft.f8839.2026, pp. 1-2; irs.dft.i8839.2026, pp. 2-11; irs.rp-25-32.2025 §§ 4.04(1)-(3), 4.18; congress.pl119-21.2025 §§ 70402-70403; congress.usc26.2026 §§ 23, 137";
@@ -54,43 +72,25 @@ fn child_part3_active(c: &EvalContext, idx: usize) -> bool {
 
 fn child_l5_expenses(c: &EvalContext, idx: usize, max_credit: Money) -> Money {
     let p = format!("us.f8839.child.{idx}");
-    let foreign = c.get_bool(&format!("{p}.foreign_child"));
-    let final_2026 = c.get_bool(&format!("{p}.final_in_2026"));
-    let final_or_earlier = final_2026 || c.get_bool(&format!("{p}.final_before_2026"));
-    if foreign && !final_or_earlier {
-        return Money::ZERO;
-    }
-    let l3 = c.get_money(&format!("{p}.l3")).non_negative();
-    if !foreign && final_2026 && c.get_bool(&format!("{p}.special_needs")) {
-        return (max_credit - l3).non_negative();
-    }
     let direct = c.get(&format!("{p}.qualified_expenses"));
-    if !direct.is_absent() {
-        return direct.as_money().unwrap_or_default().non_negative();
-    }
-    let paid_2025 = c
-        .get_money(&format!("{p}.expenses_paid_2025"))
-        .non_negative();
-    let paid_2026 = c
-        .get_money(&format!("{p}.expenses_paid_2026"))
-        .non_negative();
-    let paid_prior_foreign = c
-        .get_money(&format!("{p}.expenses_paid_prior_foreign"))
-        .non_negative();
-    if c.get_bool(&format!("{p}.final_before_2026")) {
-        paid_2026
-    } else if final_2026 {
-        paid_2025
-            + paid_2026
-            + if foreign {
-                paid_prior_foreign
-            } else {
-                Money::ZERO
-            }
+    let direct_opt = if !direct.is_absent() {
+        Some(direct.as_money().unwrap_or_default().cents())
     } else {
-        // Domestic adoption not yet finalized by end of 2026: only 2025 payments qualify in 2026
-        paid_2025
-    }
+        None
+    };
+    Money::from_cents(compute_f8839_child_l5_expenses(
+        max_credit.cents(),
+        c.get_money(&format!("{p}.l3")).cents(),
+        c.get_bool(&format!("{p}.foreign_child")),
+        c.get_bool(&format!("{p}.final_in_2026")),
+        c.get_bool(&format!("{p}.final_before_2026")),
+        c.get_bool(&format!("{p}.special_needs")),
+        direct_opt,
+        c.get_money(&format!("{p}.expenses_paid_2025")).cents(),
+        c.get_money(&format!("{p}.expenses_paid_2026")).cents(),
+        c.get_money(&format!("{p}.expenses_paid_prior_foreign"))
+            .cents(),
+    ))
 }
 
 fn child_part2_active(c: &EvalContext, idx: usize, max_credit: Money) -> bool {
@@ -111,12 +111,23 @@ fn prior_carryforward_buckets(c: &EvalContext) -> [Money; 5] {
 
 fn carryforward_total_l15(c: &EvalContext) -> Money {
     let explicit = c.get("us.f8839.l15_input");
-    let bucket_sum: Money = prior_carryforward_buckets(c).into_iter().sum();
-    if !explicit.is_absent() {
-        explicit.as_money().unwrap_or_default().non_negative()
+    let explicit_opt = if !explicit.is_absent() {
+        Some(explicit.as_money().unwrap_or_default().cents())
     } else {
-        bucket_sum
-    }
+        None
+    };
+    let b = prior_carryforward_buckets(c);
+    let bucket_cents = [
+        b[0].cents(),
+        b[1].cents(),
+        b[2].cents(),
+        b[3].cents(),
+        b[4].cents(),
+    ];
+    Money::from_cents(compute_f8839_prior_carryforward_l15(
+        explicit_opt,
+        &bucket_cents,
+    ))
 }
 
 /// Registers Form 8839 Part I–III lines and Schedule 3-A refundable verification nodes.
@@ -248,16 +259,15 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
             CITE,
             &dep_refs,
             move |c| {
-                if !child_part3_active(c, idx) {
-                    return Money::ZERO;
-                }
+                let active = child_part3_active(c, idx);
                 let cap = Phase6Params::load().f8839.max_exclusion_per_child;
                 let s = c.get(&format!("us.f8839.child.{idx}.shared_exclusion_limit"));
-                if s.is_absent() {
-                    cap
+                let shared_opt = if s.is_absent() {
+                    None
                 } else {
-                    s.as_money().unwrap_or(cap).non_negative().min(cap)
-                }
+                    Some(s.as_money().unwrap_or(cap).cents())
+                };
+                Money::from_cents(compute_f8839_child_cap(active, cap.cents(), shared_opt))
             },
         )?;
 
@@ -314,34 +324,31 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
                 let l21 = c.get_money(&format!("{p}.l21"));
                 let sn = c.get_bool(&format!("{p}.special_needs"));
                 let final_2026 = c.get_bool(&format!("{p}.final_in_2026"));
-                let final_or_earlier = final_2026 || c.get_bool(&format!("{p}.final_before_2026"));
                 let foreign = c.get_bool(&format!("{p}.foreign_child"));
                 let has_plan = c
                     .get("us.f8839.employer_has_qualified_plan")
                     .as_bool()
                     .unwrap_or(l22 > Money::ZERO);
 
-                if mfs_disallowed(c) {
-                    if l22 > Money::ZERO {
-                        c.emit_error(
-                            "Married filing separately taxpayers generally cannot exclude employer-provided adoption benefits unless considered unmarried under § 23(f)(1)",
-                            vec!["us.filing_status".into(), format!("{p}.l22")],
-                            Some(CITE.into()),
-                        );
-                    }
-                    return Money::ZERO;
+                let mfs = mfs_disallowed(c);
+                if mfs && l22 > Money::ZERO {
+                    c.emit_error(
+                        "Married filing separately taxpayers generally cannot exclude employer-provided adoption benefits unless considered unmarried under § 23(f)(1)",
+                        vec!["us.filing_status".into(), format!("{p}.l22")],
+                        Some(CITE.into()),
+                    );
                 }
-                if c.get_bool("us.f8839.scorp_over_2pct_owner") {
-                    return Money::ZERO;
-                }
-                if foreign && !final_or_earlier {
-                    return Money::ZERO;
-                }
-                if sn && final_2026 && !foreign && has_plan {
-                    l21
-                } else {
-                    l21.min(l22)
-                }
+                Money::from_cents(compute_f8839_child_l24_exclusion_limit(
+                    l21.cents(),
+                    l22.cents(),
+                    sn,
+                    final_2026,
+                    c.get_bool(&format!("{p}.final_before_2026")),
+                    foreign,
+                    has_plan,
+                    mfs,
+                    c.get_bool("us.f8839.scorp_over_2pct_owner"),
+                ))
             },
         )?;
     }
@@ -439,8 +446,10 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         CITE,
         &["us.f8839.l25"],
         |c| {
-            (c.get_money("us.f8839.l25") - Phase6Params::load().f8839.magi_phaseout_start)
-                .non_negative()
+            Money::from_cents(compute_f8839_excess_magi(
+                c.get_money("us.f8839.l25").cents(),
+                Phase6Params::load().f8839.magi_phaseout_start.cents(),
+            ))
         },
     )?;
 
@@ -452,16 +461,11 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         CITE,
         &["us.f8839.l26"],
         |c| {
-            let l26 = c.get_money("us.f8839.l26");
-            if l26 <= Money::ZERO {
-                return Value::Rate(Rate::ZERO);
-            }
-            let r = l26
-                .ratio(Phase6Params::load().f8839.magi_phaseout_span)
-                .unwrap_or(Rate::ZERO)
-                .round_places(4)
-                .clamp_unit();
-            Value::Rate(r)
+            let r = compute_f8839_phaseout_rate(
+                c.get_money("us.f8839.l26").cents(),
+                Phase6Params::load().f8839.magi_phaseout_span.cents(),
+            );
+            Value::Rate(from_exact(r))
         },
     )?;
 
@@ -477,8 +481,10 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
             CITE,
             &[&l24_id, "us.f8839.l27"],
             move |c| {
-                c.get_money(&format!("us.f8839.child.{idx}.l24"))
-                    .mul_rate_dollars(c.get_rate("us.f8839.l27").unwrap_or(Rate::ZERO))
+                Money::from_cents(compute_f8839_child_phaseout_reduction(
+                    c.get_money(&format!("us.f8839.child.{idx}.l24")).cents(),
+                    exact_rate(c.get_rate("us.f8839.l27").unwrap_or(Rate::ZERO)),
+                ))
             },
         )?;
         difference(
@@ -512,7 +518,12 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         "line 23 - line 30 (signed; flows to Form 1040 line 1f)",
         CITE,
         &["us.f8839.l23", "us.f8839.l30"],
-        |c| (c.get_money("us.f8839.l23") - c.get_money("us.f8839.l30")).round_dollars(),
+        |c| {
+            Money::from_cents(compute_f8839_taxable_benefits_l31(
+                c.get_money("us.f8839.l23").cents(),
+                c.get_money("us.f8839.l30").cents(),
+            ))
+        },
     )?;
 
     // Leaf boundary check for circular MAGI / Form 8829 items when Part III is active
@@ -580,15 +591,14 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
             &dep_refs,
             move |c| {
                 let max_c = Phase6Params::load().f8839.max_credit_per_child;
-                if !child_part2_active(c, idx, max_c) {
-                    return Money::ZERO;
-                }
+                let active = child_part2_active(c, idx, max_c);
                 let s = c.get(&format!("us.f8839.child.{idx}.shared_credit_limit"));
-                if s.is_absent() {
-                    max_c
+                let shared_opt = if s.is_absent() {
+                    None
                 } else {
-                    s.as_money().unwrap_or(max_c).non_negative().min(max_c)
-                }
+                    Some(s.as_money().unwrap_or(max_c).cents())
+                };
+                Money::from_cents(compute_f8839_child_cap(active, max_c.cents(), shared_opt))
             },
         )?;
 
@@ -680,8 +690,10 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         CITE,
         &["us.f8839.l7"],
         |c| {
-            (c.get_money("us.f8839.l7") - Phase6Params::load().f8839.magi_phaseout_start)
-                .non_negative()
+            Money::from_cents(compute_f8839_excess_magi(
+                c.get_money("us.f8839.l7").cents(),
+                Phase6Params::load().f8839.magi_phaseout_start.cents(),
+            ))
         },
     )?;
 
@@ -693,16 +705,11 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         CITE,
         &["us.f8839.l8"],
         |c| {
-            let l8 = c.get_money("us.f8839.l8");
-            if l8 <= Money::ZERO {
-                return Value::Rate(Rate::ZERO);
-            }
-            let r = l8
-                .ratio(Phase6Params::load().f8839.magi_phaseout_span)
-                .unwrap_or(Rate::ZERO)
-                .round_places(4)
-                .clamp_unit();
-            Value::Rate(r)
+            let r = compute_f8839_phaseout_rate(
+                c.get_money("us.f8839.l8").cents(),
+                Phase6Params::load().f8839.magi_phaseout_span.cents(),
+            );
+            Value::Rate(from_exact(r))
         },
     )?;
 
@@ -720,8 +727,10 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
             CITE,
             &[&l6_id, "us.f8839.l9"],
             move |c| {
-                c.get_money(&format!("us.f8839.child.{idx}.l6"))
-                    .mul_rate_dollars(c.get_rate("us.f8839.l9").unwrap_or(Rate::ZERO))
+                Money::from_cents(compute_f8839_child_phaseout_reduction(
+                    c.get_money(&format!("us.f8839.child.{idx}.l6")).cents(),
+                    exact_rate(c.get_rate("us.f8839.l9").unwrap_or(Rate::ZERO)),
+                ))
             },
         )?;
         difference(
@@ -740,8 +749,10 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
             CITE,
             &[&l11a_id],
             move |c| {
-                c.get_money(&format!("us.f8839.child.{idx}.l11a"))
-                    .min(Phase6Params::load().f8839.refundable_cap_per_child)
+                Money::from_cents(compute_f8839_child_refundable_cap(
+                    c.get_money(&format!("us.f8839.child.{idx}.l11a")).cents(),
+                    Phase6Params::load().f8839.refundable_cap_per_child.cents(),
+                ))
             },
         )?;
     }
@@ -846,8 +857,11 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
                 + c.get_money("us.sch3.l4")
                 + c.get_money("us.sch3.l6d")
                 + c.get_money("us.sch3.l6l");
-            let cap = (c.get_money("us.f1040.l18") - prior).non_negative();
-            l16.min(cap)
+            Money::from_cents(compute_f8839_credit_limit_l17(
+                l16.cents(),
+                c.get_money("us.f1040.l18").cents(),
+                prior.cents(),
+            ))
         },
     )?;
 
@@ -868,11 +882,11 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         CITE,
         &["us.f8839.l16", "us.f8839.l18a", "us.f8839.cf_2021"],
         |c| {
-            let unused =
-                (c.get_money("us.f8839.l16") - c.get_money("us.f8839.l18a")).non_negative();
-            let cf21 = c.get_money("us.f8839.cf_2021").non_negative();
-            let expiring_2021 = (cf21 - c.get_money("us.f8839.l18a")).non_negative();
-            (unused - expiring_2021).non_negative()
+            Money::from_cents(compute_f8839_carryforward_l18b(
+                c.get_money("us.f8839.l16").cents(),
+                c.get_money("us.f8839.l18a").cents(),
+                c.get_money("us.f8839.cf_2021").cents(),
+            ))
         },
     )?;
 
@@ -905,9 +919,10 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         CITE_3A,
         &["us.sch3a.l2", "us.f1040.l24", "us.f8839.l13"],
         |c| {
-            let l2 = c.get_money("us.sch3a.l2");
-            let l24 = c.get_money("us.f1040.l24");
-            (l2 - l24).non_negative()
+            Money::from_cents(compute_sch3a_public_benefit_from_l2(
+                c.get_money("us.sch3a.l2").cents(),
+                c.get_money("us.f1040.l24").cents(),
+            ))
         },
     )?;
 

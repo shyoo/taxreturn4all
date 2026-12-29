@@ -10,7 +10,15 @@ use super::{bool_node, money, money_exact, node, status};
 use crate::Phase7Params;
 use crate::tax_computation::regular_tax;
 use t4a_graph::{EvalContext, Graph, GraphError, Value};
-use t4a_money::{Money, Rate};
+use t4a_money::{ExactRate, Money, Rate};
+use t4a_tax_kernel::international_credits::{
+    F2555Input, F2555ParamsKernel, compute_f2555, compute_f2555_feiw_stacking_bases,
+    compute_f2555_feiw_tax,
+};
+
+fn from_exact(r: ExactRate) -> Rate {
+    Rate::new(r.num, r.den)
+}
 
 const CITE: &str = "irs.dft.f2555.2026, pp. 2-4; irs.dft.i2555.2026, pp. 3-8; irs.dft.i1040gi.2026, p. 40; irs.rp-25-32.2025 § 4.39, p. 25; congress.usc26.2026 § 911";
 
@@ -71,26 +79,35 @@ impl Default for F2555Eval {
 
 fn eval_f2555(c: &EvalContext, emit_diags: bool) -> F2555Eval {
     let p7 = &Phase7Params::load().f2555;
-    let l19 = c.get_money("us.f2555.l19").non_negative();
-    let l20a = c.get_money("us.f2555.l20a").non_negative();
-    let l20b = c.get_money("us.f2555.l20b").non_negative();
-    let l21a = c.get_money("us.f2555.l21a").non_negative();
-    let l21b = c.get_money("us.f2555.l21b").non_negative();
-    let l21c = c.get_money("us.f2555.l21c").non_negative();
-    let l21d = c.get_money("us.f2555.l21d").non_negative();
-    let l22g = c.get_money("us.f2555.l22g_input").non_negative();
-    let l23 = c.get_money("us.f2555.l23").non_negative();
-    let l24 = l19 + l20a + l20b + l21a + l21b + l21c + l21d + l22g + l23;
-    let l25 = c.get_money("us.f2555.l25").non_negative();
-    let l26 = (l24 - l25).non_negative();
-
+    let l19 = c.get_money("us.f2555.l19");
+    let l20a = c.get_money("us.f2555.l20a");
+    let l20b = c.get_money("us.f2555.l20b");
+    let l21a = c.get_money("us.f2555.l21a");
+    let l21b = c.get_money("us.f2555.l21b");
+    let l21c = c.get_money("us.f2555.l21c");
+    let l21d = c.get_money("us.f2555.l21d");
+    let l22g = c.get_money("us.f2555.l22g_input");
+    let l23 = c.get_money("us.f2555.l23");
+    let l25 = c.get_money("us.f2555.l25");
+    let l24 = l19.non_negative()
+        + l20a.non_negative()
+        + l20b.non_negative()
+        + l21a.non_negative()
+        + l21b.non_negative()
+        + l21c.non_negative()
+        + l21d.non_negative()
+        + l22g.non_negative()
+        + l23.non_negative();
+    let l26 = (l24 - l25.non_negative()).non_negative();
     let elected = c.get_bool("us.f2555.elected");
-    let has_data = l26 > Money::ZERO || c.get_money("us.f2555.l28") > Money::ZERO || elected;
+    let l28 = c.get_money("us.f2555.l28");
+    let has_data = l26 > Money::ZERO || l28.non_negative() > Money::ZERO || elected;
     if !has_data {
         return F2555Eval::default();
     }
 
-    if c.get("us.f2555.qualifies_test").as_bool() == Some(false) {
+    let qualifies_test = c.get("us.f2555.qualifies_test").as_bool() != Some(false);
+    if !qualifies_test {
         if emit_diags {
             c.emit_error(
                 "Taxpayer does not satisfy the bona fide residence or physical presence test (330 full days) required for Form 2555",
@@ -101,116 +118,61 @@ fn eval_f2555(c: &EvalContext, emit_diags: bool) -> F2555Eval {
         return F2555Eval::default();
     }
 
-    let raw_days = c.get("us.f2555.qualifying_days").as_integer();
-    let l31 = raw_days
-        .unwrap_or(p7.tax_year_days)
-        .clamp(0, p7.tax_year_days);
-    let claiming_housing =
-        c.get_bool("us.f2555.claiming_housing") || c.get_money("us.f2555.l28") > Money::ZERO;
-    let l28 = c.get_money("us.f2555.l28").non_negative();
-
-    let (l29b, l30, l32, l33, l35, l36) = if claiming_housing {
-        let limit = c
-            .get("us.f2555.l29b_override")
-            .as_money()
-            .map(Money::non_negative)
-            .unwrap_or_else(|| {
-                if l31 >= p7.tax_year_days {
-                    p7.housing_limit_annual
-                } else {
-                    Money::from_cents(p7.housing_limit_daily.cents() * l31)
-                }
-            });
-        let l30 = l28.min(limit);
-        let l32 = if l31 >= p7.tax_year_days {
-            p7.housing_base_annual
-        } else {
-            Money::from_cents(p7.housing_base_daily.cents() * l31).round_dollars()
-        };
-        let l33 = (l30 - l32).non_negative();
-        let emp_default = l19 + l21a + l21b + l21c + l21d + l22g + l23;
-        let l34 = c
-            .get("us.f2555.l34")
-            .as_money()
-            .map(Money::non_negative)
-            .unwrap_or(emp_default);
-        let l35 = if l33 <= Money::ZERO || l26 <= Money::ZERO {
-            Rate::ZERO
-        } else {
-            l34.ratio(l26)
-                .unwrap_or(Rate::ZERO)
-                .round_places(4)
-                .clamp_unit()
-        };
-        let l36 = l34.min(l33.mul_rate_dollars(l35));
-        (limit, l30, l32, l33, l35, l36)
-    } else {
-        (
-            Money::ZERO,
-            Money::ZERO,
-            Money::ZERO,
-            Money::ZERO,
-            Rate::ZERO,
-            Money::ZERO,
-        )
-    };
-
-    let l37 = p7.max_exclusion;
-    let l39 = if l31 >= p7.tax_year_days {
-        Rate::ONE
-    } else {
-        Rate::new(l31.into(), p7.tax_year_days.into())
-            .round_places(4)
-            .clamp_unit()
-    };
-    let l40 = l37.mul_rate_dollars(l39);
-    let l41 = (l26 - l36).non_negative();
-    let l42 = l40.min(l41);
-    let l43 = l36 + l42;
-    let l44 = c.get_money("us.f2555.l44").non_negative();
-    let l45 = (l43 - l44).non_negative();
-
-    let (l46, l47, l48, l49, l50) = if l33 > l36 && l26 > l43 {
-        let l46 = l33 - l36;
-        let l47 = l26 - l43;
-        let l48 = l46.min(l47);
-        let prior = c.get_money("us.f2555.l49_prior_carryover").non_negative();
-        let l49 = prior.min((l47 - l48).non_negative());
-        let l50 = l48 + l49;
-        (l46, l47, l48, l49, l50)
-    } else {
-        (
-            Money::ZERO,
-            Money::ZERO,
-            Money::ZERO,
-            Money::ZERO,
-            Money::ZERO,
-        )
-    };
+    let out = compute_f2555(
+        F2555Input {
+            elected,
+            qualifies_test,
+            qualifying_days_opt: c.get("us.f2555.qualifying_days").as_integer(),
+            l19_cents: l19.cents(),
+            l20a_cents: l20a.cents(),
+            l20b_cents: l20b.cents(),
+            l21a_cents: l21a.cents(),
+            l21b_cents: l21b.cents(),
+            l21c_cents: l21c.cents(),
+            l21d_cents: l21d.cents(),
+            l22g_cents: l22g.cents(),
+            l23_cents: l23.cents(),
+            l25_cents: l25.cents(),
+            claiming_housing: c.get_bool("us.f2555.claiming_housing"),
+            l28_cents: l28.non_negative().cents(),
+            l29b_override_cents: c.get("us.f2555.l29b_override").as_money().map(Money::cents),
+            l34_override_cents: c.get("us.f2555.l34").as_money().map(Money::cents),
+            l44_cents: c.get_money("us.f2555.l44").cents(),
+            l49_prior_carryover_cents: c.get_money("us.f2555.l49_prior_carryover").cents(),
+        },
+        F2555ParamsKernel {
+            max_exclusion_cents: p7.max_exclusion.cents(),
+            tax_year_days: p7.tax_year_days,
+            housing_base_daily_cents: p7.housing_base_daily.cents(),
+            housing_base_annual_cents: p7.housing_base_annual.cents(),
+            housing_limit_daily_cents: p7.housing_limit_daily.cents(),
+            housing_limit_annual_cents: p7.housing_limit_annual.cents(),
+        },
+    );
 
     F2555Eval {
-        filed: l45 > Money::ZERO || l50 > Money::ZERO || elected,
-        l24,
-        l26,
-        l29b,
-        l30,
-        l31,
-        l32,
-        l33,
-        l35,
-        l36,
-        l37,
-        l39,
-        l40,
-        l41,
-        l42,
-        l43,
-        l45,
-        l46,
-        l47,
-        l48,
-        l49,
-        l50,
+        filed: out.filed,
+        l24: Money::from_cents(out.l24_cents),
+        l26: Money::from_cents(out.l26_cents),
+        l29b: Money::from_cents(out.l29b_cents),
+        l30: Money::from_cents(out.l30_cents),
+        l31: out.l31_days,
+        l32: Money::from_cents(out.l32_cents),
+        l33: Money::from_cents(out.l33_cents),
+        l35: from_exact(out.l35_ratio),
+        l36: Money::from_cents(out.l36_cents),
+        l37: Money::from_cents(out.l37_cents),
+        l39: from_exact(out.l39_ratio),
+        l40: Money::from_cents(out.l40_cents),
+        l41: Money::from_cents(out.l41_cents),
+        l42: Money::from_cents(out.l42_cents),
+        l43: Money::from_cents(out.l43_cents),
+        l45: Money::from_cents(out.l45_cents),
+        l46: Money::from_cents(out.l46_cents),
+        l47: Money::from_cents(out.l47_cents),
+        l48: Money::from_cents(out.l48_cents),
+        l49: Money::from_cents(out.l49_cents),
+        l50: Money::from_cents(out.l50_cents),
     }
 }
 
@@ -552,14 +514,14 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
                 );
             }
             let fs = status(c);
-            let line2c = (c.get_money("us.f2555.excluded_income")
-                - c.get_money("us.f2555.feitw_disallowed_itemized")
-                    .non_negative())
-            .non_negative();
-            let line3 = l15 + line2c;
-            let line4 = regular_tax(fs, line3);
-            let line5 = regular_tax(fs, line2c);
-            (line4 - line5).non_negative()
+            let (line2c_cents, line3_cents) = compute_f2555_feiw_stacking_bases(
+                l15.cents(),
+                c.get_money("us.f2555.excluded_income").cents(),
+                c.get_money("us.f2555.feitw_disallowed_itemized").cents(),
+            );
+            let line4 = regular_tax(fs, Money::from_cents(line3_cents));
+            let line5 = regular_tax(fs, Money::from_cents(line2c_cents));
+            Money::from_cents(compute_f2555_feiw_tax(line4.cents(), line5.cents()))
         },
     )?;
 
