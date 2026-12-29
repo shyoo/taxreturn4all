@@ -6,6 +6,8 @@ and keep `HANDOFF.md` under 200 lines for current state and next steps only.
 
 ## History
 
+- **Public headline and warning wording (`t1790`, `2026-12-28`):** Restored the free tax preparation headline in the README and website and revised the beta filing warning to refer to the software directly.
+
 - **Public beta guidance (`t1790`, `2026-12-28`):** Updated the README and standalone website to recommend using the beta only to cross-check a separately prepared return and advise against filing with it. Retained the use-at-your-own-risk and no-warranty disclosures.
 
 - **CI Mobile Resize Fix — Synchronous `InspectorPane` / `TopBar` Hide Below `1280px` (`2026-12-28`):**
