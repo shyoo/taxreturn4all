@@ -101,62 +101,76 @@ pub(crate) fn topo_sort_dense_buf<A: AsRef<[usize]>>(
     adj: &[A],
     scratch: &mut TopoScratch<'_>,
 ) -> Result<usize, usize> {
-    // 0 = unvisited, 1 = visiting, 2 = visited
     scratch.marks[..node_count].fill(0);
     let mut order_len = 0usize;
     let mut path_len = 0usize;
     let mut stack_len = 0usize;
+    let mut next_root = 0usize;
+    let mut cycle_node: Option<usize> = None;
 
-    for raw_idx in 0..node_count {
-        if scratch.marks[raw_idx] != 0 {
+    while stack_len > 0 || next_root < node_count {
+        if stack_len == 0 {
+            let r = next_root;
+            next_root += 1;
+            if scratch.marks[r] != 0 {
+                continue;
+            }
+            scratch.marks[r] = 1;
+            scratch.path[path_len] = r;
+            path_len += 1;
+            scratch.stack[stack_len] = (r, 0);
+            stack_len += 1;
             continue;
         }
-        scratch.marks[raw_idx] = 1;
-        scratch.path[path_len] = raw_idx;
-        path_len += 1;
-        scratch.stack[stack_len] = (raw_idx, 0);
-        stack_len += 1;
-
-        while stack_len > 0 {
-            let top = stack_len - 1;
-            let (u, next_i) = scratch.stack[top];
-            let neighbors = adj[u].as_ref();
-            if next_i < neighbors.len() {
-                let v = neighbors[next_i];
-                scratch.stack[top].1 = next_i + 1;
-                match scratch.marks[v] {
-                    1 => {
-                        let mut start_idx = 0usize;
-                        for (i, &node) in scratch.path[..path_len].iter().enumerate() {
-                            if node == v {
-                                start_idx = i;
-                                break;
-                            }
-                        }
-                        let seg_len = path_len - start_idx;
-                        for k in 0..seg_len {
-                            scratch.cycle[k] = scratch.path[start_idx + k];
-                        }
-                        scratch.cycle[seg_len] = v;
-                        return Err(seg_len + 1);
-                    }
-                    2 => {}
-                    _ => {
-                        scratch.marks[v] = 1;
-                        scratch.path[path_len] = v;
-                        path_len += 1;
-                        scratch.stack[stack_len] = (v, 0);
-                        stack_len += 1;
-                    }
+        let top = stack_len - 1;
+        let (u, next_i) = scratch.stack[top];
+        let neighbors = adj[u].as_ref();
+        if next_i < neighbors.len() {
+            let v = neighbors[next_i];
+            scratch.stack[top].1 = next_i + 1;
+            match scratch.marks[v] {
+                1 => {
+                    cycle_node = Some(v);
+                    break;
                 }
-            } else {
-                stack_len -= 1;
-                path_len -= 1;
-                scratch.marks[u] = 2;
-                scratch.order[order_len] = u;
-                order_len += 1;
+                2 => {}
+                _ => {
+                    scratch.marks[v] = 1;
+                    scratch.path[path_len] = v;
+                    path_len += 1;
+                    scratch.stack[stack_len] = (v, 0);
+                    stack_len += 1;
+                }
+            }
+        } else {
+            stack_len -= 1;
+            path_len -= 1;
+            scratch.marks[u] = 2;
+            scratch.order[order_len] = u;
+            order_len += 1;
+        }
+    }
+
+    if let Some(v) = cycle_node {
+        let mut start_idx = 0usize;
+        for i in 0..node_count {
+            if i >= path_len {
+                break;
+            }
+            if scratch.path[i] == v {
+                start_idx = i;
+                break;
             }
         }
+        let seg_len = path_len - start_idx;
+        for k in 0..node_count {
+            if k >= seg_len {
+                break;
+            }
+            scratch.cycle[k] = scratch.path[start_idx + k];
+        }
+        scratch.cycle[seg_len] = v;
+        return Err(seg_len + 1);
     }
     Ok(order_len)
 }

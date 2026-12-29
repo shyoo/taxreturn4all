@@ -7,7 +7,7 @@ use crate::node::{matches_pattern, pattern_literal_prefix};
 use crate::value::{Date, Value, days_in_month};
 
 #[kani::proof]
-#[kani::unwind(11)]
+#[kani::unwind(14)]
 fn topo_sort_dense_sound_and_complete_for_all_3_node_graphs() {
     let e01: bool = kani::any();
     let e02: bool = kani::any();
@@ -16,40 +16,42 @@ fn topo_sort_dense_sound_and_complete_for_all_3_node_graphs() {
     let e20: bool = kani::any();
     let e21: bool = kani::any();
 
-    let mut adj0 = [0usize; 2];
+    let mut adj_buf = [[0usize; 2]; 3];
     let mut len0 = 0usize;
     if e01 {
-        adj0[len0] = 1;
+        adj_buf[0][len0] = 1;
         len0 += 1;
     }
     if e02 {
-        adj0[len0] = 2;
+        adj_buf[0][len0] = 2;
         len0 += 1;
     }
 
-    let mut adj1 = [0usize; 2];
     let mut len1 = 0usize;
     if e10 {
-        adj1[len1] = 0;
+        adj_buf[1][len1] = 0;
         len1 += 1;
     }
     if e12 {
-        adj1[len1] = 2;
+        adj_buf[1][len1] = 2;
         len1 += 1;
     }
 
-    let mut adj2 = [0usize; 2];
     let mut len2 = 0usize;
     if e20 {
-        adj2[len2] = 0;
+        adj_buf[2][len2] = 0;
         len2 += 1;
     }
     if e21 {
-        adj2[len2] = 1;
+        adj_buf[2][len2] = 1;
         len2 += 1;
     }
 
-    let adj: [&[usize]; 3] = [&adj0[..len0], &adj1[..len1], &adj2[..len2]];
+    let adj: [&[usize]; 3] = [
+        &adj_buf[0][..len0],
+        &adj_buf[1][..len1],
+        &adj_buf[2][..len2],
+    ];
 
     let mut marks = [0u8; 3];
     let mut order = [0usize; 3];
@@ -77,15 +79,28 @@ fn topo_sort_dense_sound_and_complete_for_all_3_node_graphs() {
             assert!(!has_cycle);
             assert_eq!(order_len, 3);
             let mut pos = [3usize; 3];
-            for (p, &node) in order[..order_len].iter().enumerate() {
+            for (p, &node) in order.iter().enumerate() {
                 assert!(node < 3);
                 assert_eq!(pos[node], 3);
                 pos[node] = p;
             }
-            for u in 0..3 {
-                for &v in adj[u] {
-                    assert!(pos[v] < pos[u]);
-                }
+            if e01 {
+                assert!(pos[1] < pos[0]);
+            }
+            if e02 {
+                assert!(pos[2] < pos[0]);
+            }
+            if e10 {
+                assert!(pos[0] < pos[1]);
+            }
+            if e12 {
+                assert!(pos[2] < pos[1]);
+            }
+            if e20 {
+                assert!(pos[0] < pos[2]);
+            }
+            if e21 {
+                assert!(pos[1] < pos[2]);
             }
         }
     }
