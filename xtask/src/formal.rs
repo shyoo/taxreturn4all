@@ -1,7 +1,7 @@
-//! Formal verification runner (`cargo xtask verify-formal`).
+//! Formal verification runner (`cargo xtask verify-formal`, `cargo xtask import-aeneas`).
 //!
-//! Orchestrates Z3 SMT proofs, TLA+ TLC model checking, and Lean 4 executable
-//! golden-vector parity checks.
+//! Orchestrates Z3 SMT proofs, TLA+ TLC model checking, Lean 4 executable
+//! golden-vector parity checks, and importing Aeneas-generated Lean 4 code.
 
 use std::collections::BTreeSet;
 use std::ffi::{OsStr, OsString};
@@ -272,7 +272,327 @@ fn run_lean(root: &Path) -> Result<(), String> {
     }
 
     println!("  [PASS] Lean 4 build & golden vector parity verified.");
+
+    let aeneas_dir = root.join("formal/aeneas");
+    if aeneas_dir.join("lakefile.toml").is_file() {
+        println!("==> Running `lake build` in formal/aeneas/...");
+        run_lake_build(&aeneas_dir, path_env.as_deref())?;
+        println!("  [PASS] Aeneas Lean 4 package built.");
+    }
     Ok(())
+}
+
+fn run_lake_build(dir: &Path, path_env: Option<&OsStr>) -> Result<(), String> {
+    let mut build_cmd = Command::new("lake");
+    build_cmd.arg("build").current_dir(dir);
+    if let Some(p) = path_env {
+        build_cmd.env("PATH", p);
+    }
+    let status = build_cmd
+        .status()
+        .map_err(|e| format!("failed to run `lake build` in {}: {e}", dir.display()))?;
+    if !status.success() {
+        return Err(format!(
+            "`lake build` in {} exited with {status}",
+            dir.display()
+        ));
+    }
+    Ok(())
+}
+
+fn lake_is_available(path_env: Option<&OsStr>) -> bool {
+    let mut cmd = Command::new("lake");
+    cmd.arg("--version");
+    if let Some(p) = path_env {
+        cmd.env("PATH", p);
+    }
+    cmd.output().is_ok_and(|out| out.status.success())
+}
+
+const DEFAULT_AENEAS_LAKEFILE: &str = "\
+name = \"t4a-aeneas\"
+version = \"0.1.0\"
+defaultTargets = [\"T4AAeneas\"]
+
+[[lean_lib]]
+name = \"T4AAeneas\"
+";
+
+const DEFAULT_AENEAS_ROOT_LEAN: &str = "\
+-- Aeneas-extracted Lean 4 root module for Tax Return 4 All.
+-- Generated modules imported from CI live under `generated/`.
+";
+
+#[derive(Debug, PartialEq, Eq)]
+struct ImportAeneasSummary {
+    lean_files_copied: usize,
+    copied_toolchain: bool,
+    scaffolded_lakefile: bool,
+    scaffolded_root_module: bool,
+}
+
+fn parse_import_aeneas_args(args: &[String]) -> Result<(Option<PathBuf>, Option<String>), String> {
+    let mut from_dir: Option<PathBuf> = None;
+    let mut run_id: Option<String> = None;
+    let mut i = 0;
+    while i < args.len() {
+        let arg = &args[i];
+        if arg == "--from-dir" {
+            let val = args
+                .get(i + 1)
+                .ok_or_else(|| "import-aeneas: --from-dir requires a path".to_string())?;
+            from_dir = Some(PathBuf::from(val));
+            i += 1;
+        } else if let Some(val) = arg.strip_prefix("--from-dir=") {
+            if val.is_empty() {
+                return Err("import-aeneas: --from-dir= requires a non-empty path".to_string());
+            }
+            from_dir = Some(PathBuf::from(val));
+        } else if arg == "--run-id" {
+            let val = args
+                .get(i + 1)
+                .ok_or_else(|| "import-aeneas: --run-id requires a value".to_string())?;
+            run_id = Some(val.clone());
+            i += 1;
+        } else if let Some(val) = arg.strip_prefix("--run-id=") {
+            if val.is_empty() {
+                return Err("import-aeneas: --run-id= requires a non-empty value".to_string());
+            }
+            run_id = Some(val.to_string());
+        } else {
+            return Err(format!("import-aeneas: unknown argument {arg:?}"));
+        }
+        i += 1;
+    }
+    if from_dir.is_some() && run_id.is_some() {
+        return Err("import-aeneas: pass either --from-dir or --run-id, not both".to_string());
+    }
+    Ok((from_dir, run_id))
+}
+
+fn download_aeneas_artifact(run_id: Option<&str>, dest_dir: &Path) -> Result<String, String> {
+    let resolved_id = match run_id {
+        Some(id) => id.to_string(),
+        None => {
+            let out = Command::new("gh")
+                .args([
+                    "run",
+                    "list",
+                    "--workflow",
+                    "aeneas.yml",
+                    "--status",
+                    "success",
+                    "--limit",
+                    "1",
+                    "--json",
+                    "databaseId",
+                    "--jq",
+                    ".[0].databaseId",
+                ])
+                .output()
+                .map_err(|e| format!("failed to run `gh run list`: {e}"))?;
+            if !out.status.success() {
+                return Err(format!(
+                    "`gh run list` exited with {}: {}",
+                    out.status,
+                    String::from_utf8_lossy(&out.stderr).trim()
+                ));
+            }
+            let id = String::from_utf8_lossy(&out.stdout).trim().to_string();
+            if id.is_empty() || id == "null" {
+                return Err("no successful `aeneas.yml` workflow run found via `gh`".to_string());
+            }
+            id
+        }
+    };
+
+    fs::create_dir_all(dest_dir)
+        .map_err(|e| format!("failed to create {}: {e}", dest_dir.display()))?;
+
+    println!("==> Downloading aeneas-lean-generated from run {resolved_id}...");
+    let status = Command::new("gh")
+        .args([
+            "run",
+            "download",
+            &resolved_id,
+            "-n",
+            "aeneas-lean-generated",
+            "-D",
+        ])
+        .arg(dest_dir)
+        .status()
+        .map_err(|e| format!("failed to run `gh run download`: {e}"))?;
+    if !status.success() {
+        return Err(format!(
+            "`gh run download` for run {resolved_id} exited with {status}"
+        ));
+    }
+    Ok(resolved_id)
+}
+
+fn import_aeneas_from_dir(root: &Path, src_dir: &Path) -> Result<ImportAeneasSummary, String> {
+    if !src_dir.is_dir() {
+        return Err(format!(
+            "artifact directory does not exist: {}",
+            src_dir.display()
+        ));
+    }
+
+    let mut lean_files = Vec::new();
+    collect_files_with_ext(src_dir, "lean", ".lake", &mut lean_files);
+    lean_files.sort();
+    if lean_files.is_empty() {
+        return Err(format!(
+            "no .lean files found in artifact directory {}",
+            src_dir.display()
+        ));
+    }
+
+    let aeneas_dir = root.join("formal/aeneas");
+    let generated_dir = aeneas_dir.join("generated");
+    if generated_dir.exists() {
+        fs::remove_dir_all(&generated_dir)
+            .map_err(|e| format!("failed to clean existing {}: {e}", generated_dir.display()))?;
+    }
+    fs::create_dir_all(&generated_dir)
+        .map_err(|e| format!("failed to create {}: {e}", generated_dir.display()))?;
+
+    for src_file in &lean_files {
+        let rel = src_file.strip_prefix(src_dir).map_err(|e| {
+            format!(
+                "failed to compute relative path for {}: {e}",
+                src_file.display()
+            )
+        })?;
+        let dst_file = generated_dir.join(rel);
+        if let Some(parent) = dst_file.parent() {
+            fs::create_dir_all(parent)
+                .map_err(|e| format!("failed to create {}: {e}", parent.display()))?;
+        }
+        fs::copy(src_file, &dst_file).map_err(|e| {
+            format!(
+                "failed to copy {} to {}: {e}",
+                src_file.display(),
+                dst_file.display()
+            )
+        })?;
+    }
+
+    let src_toolchain = src_dir.join("lean-toolchain");
+    let copied_toolchain = if src_toolchain.is_file() {
+        let dst_toolchain = aeneas_dir.join("lean-toolchain");
+        let content = fs::read_to_string(&src_toolchain)
+            .map_err(|e| format!("failed to read {}: {e}", src_toolchain.display()))?;
+        fs::write(&dst_toolchain, content)
+            .map_err(|e| format!("failed to write {}: {e}", dst_toolchain.display()))?;
+        true
+    } else {
+        false
+    };
+
+    let lakefile_path = aeneas_dir.join("lakefile.toml");
+    let scaffolded_lakefile = if !lakefile_path.exists() {
+        fs::write(&lakefile_path, DEFAULT_AENEAS_LAKEFILE)
+            .map_err(|e| format!("failed to write {}: {e}", lakefile_path.display()))?;
+        true
+    } else {
+        false
+    };
+
+    let root_module_path = aeneas_dir.join("T4AAeneas.lean");
+    let scaffolded_root_module = if !root_module_path.exists() {
+        fs::write(&root_module_path, DEFAULT_AENEAS_ROOT_LEAN)
+            .map_err(|e| format!("failed to write {}: {e}", root_module_path.display()))?;
+        true
+    } else {
+        false
+    };
+
+    Ok(ImportAeneasSummary {
+        lean_files_copied: lean_files.len(),
+        copied_toolchain,
+        scaffolded_lakefile,
+        scaffolded_root_module,
+    })
+}
+
+pub fn run_import_aeneas(args: &[String]) -> ExitCode {
+    let (from_dir, run_id) = match parse_import_aeneas_args(args) {
+        Ok(parsed) => parsed,
+        Err(msg) => {
+            eprintln!("{msg}");
+            eprintln!("usage: cargo xtask import-aeneas [--from-dir <dir>] [--run-id <id>]");
+            return ExitCode::FAILURE;
+        }
+    };
+
+    let root = repo_root();
+    let mut temp_download_dir: Option<PathBuf> = None;
+    let artifact_dir = match from_dir {
+        Some(dir) => dir,
+        None => {
+            let nonce = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .map(|d| d.as_nanos())
+                .unwrap_or(0);
+            let tmp = std::env::temp_dir().join(format!("t4a_aeneas_import_{nonce}"));
+            temp_download_dir = Some(tmp.clone());
+            if let Err(msg) = download_aeneas_artifact(run_id.as_deref(), &tmp) {
+                let _ = fs::remove_dir_all(&tmp);
+                eprintln!("import-aeneas failed: {msg}");
+                return ExitCode::FAILURE;
+            }
+            tmp
+        }
+    };
+
+    let summary = import_aeneas_from_dir(&root, &artifact_dir);
+    if let Some(tmp) = temp_download_dir {
+        let _ = fs::remove_dir_all(&tmp);
+    }
+
+    let summary = match summary {
+        Ok(s) => s,
+        Err(msg) => {
+            eprintln!("import-aeneas failed: {msg}");
+            return ExitCode::FAILURE;
+        }
+    };
+
+    println!(
+        "Imported {} generated Lean file(s) into formal/aeneas/generated/ (toolchain: {}, scaffolded lakefile: {}, scaffolded T4AAeneas.lean: {}).",
+        summary.lean_files_copied,
+        if summary.copied_toolchain {
+            "copied"
+        } else {
+            "unchanged"
+        },
+        if summary.scaffolded_lakefile {
+            "yes"
+        } else {
+            "no"
+        },
+        if summary.scaffolded_root_module {
+            "yes"
+        } else {
+            "no"
+        }
+    );
+
+    let path_env = build_elan_path();
+    let aeneas_dir = root.join("formal/aeneas");
+    if lake_is_available(path_env.as_deref()) {
+        println!("==> Running `lake build` in formal/aeneas/...");
+        if let Err(msg) = run_lake_build(&aeneas_dir, path_env.as_deref()) {
+            eprintln!("import-aeneas failed: {msg}");
+            return ExitCode::FAILURE;
+        }
+        println!("  [PASS] formal/aeneas built successfully.");
+    } else {
+        println!("  [SKIP] `lake` not found on PATH; skipping `lake build` in formal/aeneas/.");
+    }
+
+    ExitCode::SUCCESS
 }
 
 fn build_elan_path() -> Option<OsString> {
@@ -825,7 +1145,10 @@ mod tests {
     use std::path::PathBuf;
     use std::time::{SystemTime, UNIX_EPOCH};
 
-    use super::{find_forbidden_lean_tokens, find_java_from_home};
+    use super::{
+        ImportAeneasSummary, find_forbidden_lean_tokens, find_java_from_home,
+        import_aeneas_from_dir, parse_import_aeneas_args,
+    };
 
     #[test]
     fn find_java_prefers_existing_java_home_binary_and_falls_back() {
@@ -887,5 +1210,151 @@ axiom bad3 : False
                 (8, "axiom".to_string()),
             ]
         );
+    }
+
+    #[test]
+    fn parse_import_aeneas_args_handles_flags_and_conflicts() {
+        assert_eq!(parse_import_aeneas_args(&[]), Ok((None, None)));
+        assert_eq!(
+            parse_import_aeneas_args(&["--from-dir".into(), "/tmp/art".into()]),
+            Ok((Some(PathBuf::from("/tmp/art")), None))
+        );
+        assert_eq!(
+            parse_import_aeneas_args(&["--from-dir=/tmp/art".into()]),
+            Ok((Some(PathBuf::from("/tmp/art")), None))
+        );
+        assert_eq!(
+            parse_import_aeneas_args(&["--run-id".into(), "12345".into()]),
+            Ok((None, Some("12345".into())))
+        );
+        assert_eq!(
+            parse_import_aeneas_args(&["--run-id=12345".into()]),
+            Ok((None, Some("12345".into())))
+        );
+        assert!(
+            parse_import_aeneas_args(&[
+                "--from-dir".into(),
+                "/tmp/a".into(),
+                "--run-id".into(),
+                "9".into()
+            ])
+            .is_err()
+        );
+        assert!(parse_import_aeneas_args(&["--bogus".into()]).is_err());
+    }
+
+    #[test]
+    fn import_aeneas_from_dir_copies_lean_files_toolchain_and_scaffolds_once() {
+        let nonce = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .expect("clock")
+            .as_nanos();
+        let base = std::env::temp_dir().join(format!("t4a_import_aeneas_test_{nonce}"));
+        let root = base.join("repo");
+        let artifact = base.join("artifact");
+        let money_dir = artifact.join("t4a_money_core");
+        let kernel_dir = artifact.join("t4a_tax_kernel");
+        fs::create_dir_all(&money_dir).expect("create money artifact dir");
+        fs::create_dir_all(&kernel_dir).expect("create kernel artifact dir");
+        fs::create_dir_all(&root).expect("create fake repo root");
+
+        fs::write(
+            money_dir.join("T4aMoneyCore.lean"),
+            "def moneyZero : Int := 0\n",
+        )
+        .expect("write money lean");
+        fs::write(
+            kernel_dir.join("T4aTaxKernel.lean"),
+            "def kernelZero : Int := 0\n",
+        )
+        .expect("write kernel lean");
+        fs::write(
+            artifact.join("lean-toolchain"),
+            "leanprover/lean4:v4.36.0\n",
+        )
+        .expect("write toolchain");
+
+        // Stale file in generated/ must be replaced on import.
+        let stale = root.join("formal/aeneas/generated/stale.lean");
+        fs::create_dir_all(stale.parent().unwrap()).expect("create stale dir");
+        fs::write(&stale, "-- stale\n").expect("write stale file");
+
+        let first = import_aeneas_from_dir(&root, &artifact).expect("first import");
+        assert_eq!(
+            first,
+            ImportAeneasSummary {
+                lean_files_copied: 2,
+                copied_toolchain: true,
+                scaffolded_lakefile: true,
+                scaffolded_root_module: true,
+            }
+        );
+        assert!(!stale.exists());
+        assert_eq!(
+            fs::read_to_string(
+                root.join("formal/aeneas/generated/t4a_money_core/T4aMoneyCore.lean")
+            )
+            .expect("read money lean"),
+            "def moneyZero : Int := 0\n"
+        );
+        assert_eq!(
+            fs::read_to_string(
+                root.join("formal/aeneas/generated/t4a_tax_kernel/T4aTaxKernel.lean")
+            )
+            .expect("read kernel lean"),
+            "def kernelZero : Int := 0\n"
+        );
+        assert_eq!(
+            fs::read_to_string(root.join("formal/aeneas/lean-toolchain")).expect("read toolchain"),
+            "leanprover/lean4:v4.36.0\n"
+        );
+        assert!(root.join("formal/aeneas/lakefile.toml").is_file());
+        assert!(root.join("formal/aeneas/T4AAeneas.lean").is_file());
+
+        // Custom lakefile/root module must not be overwritten on a subsequent import.
+        let custom_lakefile = "name = \"custom\"\n";
+        let custom_root = "-- custom root\n";
+        fs::write(root.join("formal/aeneas/lakefile.toml"), custom_lakefile)
+            .expect("write custom lakefile");
+        fs::write(root.join("formal/aeneas/T4AAeneas.lean"), custom_root)
+            .expect("write custom root");
+
+        let second = import_aeneas_from_dir(&root, &artifact).expect("second import");
+        assert_eq!(
+            second,
+            ImportAeneasSummary {
+                lean_files_copied: 2,
+                copied_toolchain: true,
+                scaffolded_lakefile: false,
+                scaffolded_root_module: false,
+            }
+        );
+        assert_eq!(
+            fs::read_to_string(root.join("formal/aeneas/lakefile.toml")).expect("read lakefile"),
+            custom_lakefile
+        );
+        assert_eq!(
+            fs::read_to_string(root.join("formal/aeneas/T4AAeneas.lean")).expect("read root"),
+            custom_root
+        );
+
+        let _ = fs::remove_dir_all(&base);
+    }
+
+    #[test]
+    fn import_aeneas_from_dir_errors_when_no_lean_files() {
+        let nonce = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .expect("clock")
+            .as_nanos();
+        let base = std::env::temp_dir().join(format!("t4a_import_aeneas_empty_{nonce}"));
+        let root = base.join("repo");
+        let empty = base.join("empty");
+        fs::create_dir_all(&root).expect("create repo");
+        fs::create_dir_all(&empty).expect("create empty artifact");
+
+        assert!(import_aeneas_from_dir(&root, &empty).is_err());
+        assert!(!root.join("formal/aeneas").exists());
+        let _ = fs::remove_dir_all(&base);
     }
 }

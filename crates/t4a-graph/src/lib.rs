@@ -9,6 +9,9 @@ pub mod graph;
 pub mod node;
 pub mod value;
 
+#[cfg(kani)]
+mod kani_proofs;
+
 pub use context::EvalContext;
 pub use diagnostic::{Citation, Diagnostic, Explanation, ExplanationInput, Severity};
 pub use graph::{Graph, GraphError};

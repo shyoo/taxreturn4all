@@ -9,6 +9,9 @@ pub mod residency;
 pub mod save_file;
 pub mod scenario;
 
+#[cfg(kani)]
+mod kani_proofs;
+
 pub use document::Document;
 pub use filing_status::FilingStatus;
 pub use interview::{
