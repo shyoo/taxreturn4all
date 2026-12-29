@@ -9,7 +9,6 @@
 use std::collections::BTreeMap;
 use std::path::PathBuf;
 
-use lopdf::Document;
 use t4a_pdf::{FieldMap, fill, read_values};
 use t4a_session::{
     AddDocumentRequest, ExportPdfRequest, GetFormRequest, NewReturnRequest, Session, SetFactRequest,
@@ -166,7 +165,7 @@ fn test_re1_rental_profit_export() {
     // Verify Schedule E field mappings via read_values
     let sche_map = load_map("forms/2025/sche.fields.toml");
     let sche_vals = t4a_session::export::extract_form_values(&session, &sche_map);
-    let sche_doc = Document::load(repo_root().join(&sche_map.pdf)).unwrap();
+    let sche_doc = t4a_pdf::load(repo_root().join(&sche_map.pdf)).unwrap();
     let sche_filled = fill(sche_doc, &sche_map, &sche_vals).unwrap();
     let sche_read = read_values(sche_filled.document(), &sche_map).unwrap();
 
@@ -350,7 +349,7 @@ fn test_re2_rental_loss_export() {
     let sche_map = load_map("forms/2025/sche.fields.toml");
     let sche_vals = t4a_session::export::extract_form_values(&session, &sche_map);
     let sche_filled = fill(
-        Document::load(repo_root().join(&sche_map.pdf)).unwrap(),
+        t4a_pdf::load(repo_root().join(&sche_map.pdf)).unwrap(),
         &sche_map,
         &sche_vals,
     )
@@ -392,7 +391,7 @@ fn test_re2_rental_loss_export() {
     let f8582_map = load_map("forms/2025/f8582.fields.toml");
     let f8582_vals = t4a_session::export::extract_form_values(&session, &f8582_map);
     let f8582_filled = fill(
-        Document::load(repo_root().join(&f8582_map.pdf)).unwrap(),
+        t4a_pdf::load(repo_root().join(&f8582_map.pdf)).unwrap(),
         &f8582_map,
         &f8582_vals,
     )
@@ -428,7 +427,7 @@ fn test_re2_rental_loss_export() {
     let f3801_map = load_map("forms/2025/f3801.fields.toml");
     let f3801_vals = t4a_session::export::extract_form_values(&session, &f3801_map);
     let f3801_filled = fill(
-        Document::load(repo_root().join(&f3801_map.pdf)).unwrap(),
+        t4a_pdf::load(repo_root().join(&f3801_map.pdf)).unwrap(),
         &f3801_map,
         &f3801_vals,
     )
@@ -584,7 +583,7 @@ fn test_re3_two_properties_magi_phaseout_export() {
     let sche_map = load_map("forms/2025/sche.fields.toml");
     let sche_vals = t4a_session::export::extract_form_values(&session, &sche_map);
     let sche_filled = fill(
-        Document::load(repo_root().join(&sche_map.pdf)).unwrap(),
+        t4a_pdf::load(repo_root().join(&sche_map.pdf)).unwrap(),
         &sche_map,
         &sche_vals,
     )
@@ -614,7 +613,7 @@ fn test_re3_two_properties_magi_phaseout_export() {
     let f8582_map = load_map("forms/2025/f8582.fields.toml");
     let f8582_vals = t4a_session::export::extract_form_values(&session, &f8582_map);
     let f8582_filled = fill(
-        Document::load(repo_root().join(&f8582_map.pdf)).unwrap(),
+        t4a_pdf::load(repo_root().join(&f8582_map.pdf)).unwrap(),
         &f8582_map,
         &f8582_vals,
     )
@@ -666,7 +665,7 @@ fn test_re3_two_properties_magi_phaseout_export() {
     let f3801_map = load_map("forms/2025/f3801.fields.toml");
     let f3801_vals = t4a_session::export::extract_form_values(&session, &f3801_map);
     let f3801_filled = fill(
-        Document::load(repo_root().join(&f3801_map.pdf)).unwrap(),
+        t4a_pdf::load(repo_root().join(&f3801_map.pdf)).unwrap(),
         &f3801_map,
         &f3801_vals,
     )
@@ -871,7 +870,7 @@ fn test_re4_foreign_rental_ads_adjustment_export() {
     let sche_map = load_map("forms/2025/sche.fields.toml");
     let sche_vals = t4a_session::export::extract_form_values(&session, &sche_map);
     let sche_filled = fill(
-        Document::load(repo_root().join(&sche_map.pdf)).unwrap(),
+        t4a_pdf::load(repo_root().join(&sche_map.pdf)).unwrap(),
         &sche_map,
         &sche_vals,
     )
@@ -905,7 +904,7 @@ fn test_re4_foreign_rental_ads_adjustment_export() {
     let f8582_map = load_map("forms/2025/f8582.fields.toml");
     let f8582_vals = t4a_session::export::extract_form_values(&session, &f8582_map);
     let f8582_filled = fill(
-        Document::load(repo_root().join(&f8582_map.pdf)).unwrap(),
+        t4a_pdf::load(repo_root().join(&f8582_map.pdf)).unwrap(),
         &f8582_map,
         &f8582_vals,
     )
@@ -941,7 +940,7 @@ fn test_re4_foreign_rental_ads_adjustment_export() {
     let f3885a_map = load_map("forms/2025/f3885a.fields.toml");
     let f3885a_vals = t4a_session::export::extract_form_values(&session, &f3885a_map);
     let f3885a_filled = fill(
-        Document::load(repo_root().join(&f3885a_map.pdf)).unwrap(),
+        t4a_pdf::load(repo_root().join(&f3885a_map.pdf)).unwrap(),
         &f3885a_map,
         &f3885a_vals,
     )
@@ -965,7 +964,7 @@ fn test_re4_foreign_rental_ads_adjustment_export() {
     let f3801_map = load_map("forms/2025/f3801.fields.toml");
     let f3801_vals = t4a_session::export::extract_form_values(&session, &f3801_map);
     let f3801_filled = fill(
-        Document::load(repo_root().join(&f3801_map.pdf)).unwrap(),
+        t4a_pdf::load(repo_root().join(&f3801_map.pdf)).unwrap(),
         &f3801_map,
         &f3801_vals,
     )
@@ -1001,7 +1000,7 @@ fn test_re4_foreign_rental_ads_adjustment_export() {
     let schca_map = load_map("forms/2025/schca.fields.toml");
     let schca_vals = t4a_session::export::extract_form_values(&session, &schca_map);
     let schca_filled = fill(
-        Document::load(repo_root().join(&schca_map.pdf)).unwrap(),
+        t4a_pdf::load(repo_root().join(&schca_map.pdf)).unwrap(),
         &schca_map,
         &schca_vals,
     )

@@ -71,15 +71,18 @@ pub(crate) fn binary_priority_rank(crate_name: &str, target_name: &str) -> u8 {
         (_, "t4a_states_2025") => 3,
         ("t4a-fed-2025", "itemized") => 4,
         ("t4a-pdf", "official") => 5,
-        ("t4a-fed-2025", "capital") => 6,
-        ("t4a-fed-2025", "federal") => 7,
-        (_, "t4a_states_2026") => 8,
-        ("t4a-fed-2026", "integration") => 9,
-        ("t4a-fed-2025", "fbar") => 10,
-        (_, "states_2026_scenarios") => 11,
-        ("t4a-extract", "integration") => 12,
-        (_, "formal_drift_conformance") => 13,
-        _ => 14,
+        (_, "tax_invariants_proptest") => 6,
+        ("t4a-fed-2025", "capital") => 7,
+        ("t4a-fed-2025", "federal") => 8,
+        (_, "t4a_states_2026") => 9,
+        ("t4a-fed-2026", "integration") => 10,
+        ("t4a-fed-2025", "f8880") => 11,
+        (_, "fixture_corpus") => 12,
+        ("t4a-fed-2025", "fbar") => 13,
+        (_, "states_2026_scenarios") => 14,
+        ("t4a-extract", "integration") => 15,
+        (_, "formal_drift_conformance") => 16,
+        _ => 17,
     }
 }
 
@@ -190,11 +193,11 @@ fn execute_binaries_parallel(
     let (concurrency, per_bin_threads, default_inner_threads, heavy_inner_threads) =
         if parallel_with_e2e {
             (
-                jobs.unwrap_or_else(|| (cpus / 5).clamp(2, 4))
+                jobs.unwrap_or_else(|| (cpus / 6).clamp(2, 3))
                     .min(binaries.len()),
-                (cpus / 4).clamp(3, 5),
-                (cpus / 5).clamp(2, 4),
                 (cpus / 3).clamp(4, 6),
+                (cpus / 5).clamp(2, 4),
+                (cpus / 3).clamp(4, 8),
             )
         } else {
             (
@@ -364,12 +367,17 @@ fn run_playwright_e2e(root: &Path) -> Result<u128, String> {
     if !pw_cli.is_file() {
         return Err(format!("Playwright CLI not found at {}", pw_cli.display()));
     }
+    let cpus = std::thread::available_parallelism().map_or(2, |n| n.get());
     let started = Instant::now();
-    let status = Command::new("node")
-        .arg(&pw_cli)
+    let mut cmd = Command::new("node");
+    cmd.arg(&pw_cli)
         .arg("test")
         .env("T4A_E2E_FAST_REPORTER", "1")
-        .current_dir(&app_dir)
+        .current_dir(&app_dir);
+    if std::env::var_os("PW_WORKERS").is_none() {
+        cmd.env("PW_WORKERS", (cpus / 3).clamp(2, 6).to_string());
+    }
+    let status = cmd
         .status()
         .map_err(|e| format!("failed to spawn node playwright test: {e}"))?;
     let elapsed_ms = started.elapsed().as_millis();

@@ -1211,6 +1211,7 @@ dependencies = [
  "t4a-state",
  "t4a-states-2025",
  "t4a-states-2026",
+ "t4a-tax-kernel",
  "thiserror",
 ]
 

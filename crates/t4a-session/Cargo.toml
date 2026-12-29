@@ -21,6 +21,7 @@ t4a-states-2025 = { path = "../t4a-states-2025" }
 t4a-states-2026 = { path = "../t4a-states-2026" }
 t4a-money = { path = "../t4a-money" }
 t4a-pdf = { path = "../t4a-pdf" }
+t4a-tax-kernel = { path = "../t4a-tax-kernel" }
 lopdf = { version = "0.38", default-features = false }
 serde.workspace = true
 serde_json.workspace = true

@@ -249,7 +249,7 @@ fn p08_can_be_entered_with_concrete_interview_questions_and_reopened_encrypted()
     let f3532_vals = t4a_session::export::extract_form_values(&fresh, &f3532_map);
 
     let f1040_filled = fill(
-        lopdf::Document::load(root.join(&f1040_map.pdf)).unwrap(),
+        t4a_pdf::load(root.join(&f1040_map.pdf)).unwrap(),
         &f1040_map,
         &f1040_vals,
     )
@@ -293,7 +293,7 @@ fn p08_can_be_entered_with_concrete_interview_questions_and_reopened_encrypted()
     );
 
     let sch8812_filled = fill(
-        lopdf::Document::load(root.join(&sch8812_map.pdf)).unwrap(),
+        t4a_pdf::load(root.join(&sch8812_map.pdf)).unwrap(),
         &sch8812_map,
         &sch8812_vals,
     )
@@ -313,7 +313,7 @@ fn p08_can_be_entered_with_concrete_interview_questions_and_reopened_encrypted()
     );
 
     let f540_filled = fill(
-        lopdf::Document::load(root.join(&f540_map.pdf)).unwrap(),
+        t4a_pdf::load(root.join(&f540_map.pdf)).unwrap(),
         &f540_map,
         &f540_vals,
     )
@@ -343,7 +343,7 @@ fn p08_can_be_entered_with_concrete_interview_questions_and_reopened_encrypted()
     );
 
     let f3532_filled = fill(
-        lopdf::Document::load(root.join(&f3532_map.pdf)).unwrap(),
+        t4a_pdf::load(root.join(&f3532_map.pdf)).unwrap(),
         &f3532_map,
         &f3532_vals,
     )

@@ -12,7 +12,7 @@ const port = getPort();
 const baseURL = `http://127.0.0.1:${port}`;
 const defaultWorkers = process.env.CI
 	? 2
-	: Math.max(2, Math.min(6, Math.floor(os.cpus().length / 3)));
+	: Math.max(2, Math.min(8, Math.floor(os.cpus().length / 2.5)));
 const workers = process.env.PW_WORKERS ? parseInt(process.env.PW_WORKERS, 10) : defaultWorkers;
 
 export default defineConfig({

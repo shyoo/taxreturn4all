@@ -20,8 +20,9 @@ playwright-report/
 test-results/
 transient_docs/
 
-# Private developed tools and provenance
+# Private developed tools, internal guides, and provenance
 /internal_tools/
+/internal_docs/
 
 # Formal verification caches and build artifacts
 /formal/.cache/

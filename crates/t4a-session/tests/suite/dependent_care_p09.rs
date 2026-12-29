@@ -202,7 +202,7 @@ fn p09_interview_entry_encrypted_save_reopen_and_export() {
     let f3506_vals = t4a_session::export::extract_form_values(&fresh, &f3506_map);
 
     let f1040_filled = fill(
-        lopdf::Document::load(root.join(&f1040_map.pdf)).unwrap(),
+        t4a_pdf::load(root.join(&f1040_map.pdf)).unwrap(),
         &f1040_map,
         &f1040_vals,
     )
@@ -218,7 +218,7 @@ fn p09_interview_entry_encrypted_save_reopen_and_export() {
     );
 
     let sch3_filled = fill(
-        lopdf::Document::load(root.join(&sch3_map.pdf)).unwrap(),
+        t4a_pdf::load(root.join(&sch3_map.pdf)).unwrap(),
         &sch3_map,
         &sch3_vals,
     )
@@ -227,7 +227,7 @@ fn p09_interview_entry_encrypted_save_reopen_and_export() {
     assert_eq!(sch3_read.get("us.sch3.l2").map(String::as_str), Some("600"));
 
     let f2441_filled = fill(
-        lopdf::Document::load(root.join(&f2441_map.pdf)).unwrap(),
+        t4a_pdf::load(root.join(&f2441_map.pdf)).unwrap(),
         &f2441_map,
         &f2441_vals,
     )
@@ -263,7 +263,7 @@ fn p09_interview_entry_encrypted_save_reopen_and_export() {
     );
 
     let f540_filled = fill(
-        lopdf::Document::load(root.join(&f540_map.pdf)).unwrap(),
+        t4a_pdf::load(root.join(&f540_map.pdf)).unwrap(),
         &f540_map,
         &f540_vals,
     )
@@ -275,7 +275,7 @@ fn p09_interview_entry_encrypted_save_reopen_and_export() {
     );
 
     let f3506_filled = fill(
-        lopdf::Document::load(root.join(&f3506_map.pdf)).unwrap(),
+        t4a_pdf::load(root.join(&f3506_map.pdf)).unwrap(),
         &f3506_map,
         &f3506_vals,
     )

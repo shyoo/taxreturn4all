@@ -137,6 +137,34 @@ fn set_fact_if_known(session: &mut Session, id: &str, value: serde_json::Value) 
     }
 }
 
+fn insert_if_known(session: &Session, facts: &mut BTreeMap<String, Value>, id: &str, value: Value) {
+    if session
+        .interview_registry()
+        .is_known_fact(session.graph(), id)
+    {
+        facts.insert(id.to_string(), value);
+    }
+}
+
+fn insert_choice_or_text(
+    session: &Session,
+    facts: &mut BTreeMap<String, Value>,
+    id: &str,
+    s: &str,
+) {
+    if session
+        .interview_registry()
+        .is_known_fact(session.graph(), id)
+    {
+        let value = if session.interview_registry().is_choice_value(id, s) {
+            Value::Enum(s.to_string())
+        } else {
+            Value::Text(s.to_string())
+        };
+        facts.insert(id.to_string(), value);
+    }
+}
+
 /// Populates minimal full-year resident baseline facts so valid returns do not emit
 /// missing-confirmation diagnostics unrelated to the property under test:
 /// - `us.filing_status`, `us.taxpayer.dob` (+ `us.spouse.dob` for `mfj`), `us.eic.opt_out`
@@ -145,76 +173,110 @@ fn set_fact_if_known(session: &mut Session, id: &str, value: serde_json::Value) 
 /// - NY: `ny.county`, `ny.school_district.{name,code}`, `ny.sales_use_tax`, `ny.{nyc,yonkers}.{living_quarters,full_year_resident}`, `ny.deduction_choice`
 pub fn apply_baseline_resident_facts(session: &mut Session, state_code: &str, filing_status: &str) {
     let st = state_code.to_ascii_lowercase();
-    set_fact(
-        session,
-        "us.filing_status",
-        Some(serde_json::json!(filing_status)),
-    );
+    let mut facts = BTreeMap::new();
+    insert_choice_or_text(session, &mut facts, "us.filing_status", filing_status);
     let marital = if matches!(filing_status, "mfj" | "mfs") {
         "married"
     } else {
         "unmarried"
     };
-    set_fact_if_known(
+    insert_choice_or_text(
         session,
+        &mut facts,
         "us.taxpayer.marital_status_dec31",
-        serde_json::json!(marital),
+        marital,
     );
-    set_fact_if_known(session, "us.taxpayer.dob", serde_json::json!("1985-06-15"));
-    set_fact_if_known(session, "us.eic.opt_out", serde_json::json!(true));
+    insert_if_known(
+        session,
+        &mut facts,
+        "us.taxpayer.dob",
+        Value::Date(t4a_graph::Date::new(1985, 6, 15)),
+    );
+    insert_if_known(session, &mut facts, "us.eic.opt_out", Value::Bool(true));
     if filing_status == "mfj" {
-        set_fact_if_known(session, "us.spouse.dob", serde_json::json!("1986-07-20"));
+        insert_if_known(
+            session,
+            &mut facts,
+            "us.spouse.dob",
+            Value::Date(t4a_graph::Date::new(1986, 7, 20)),
+        );
     }
 
-    set_fact_if_known(
+    insert_choice_or_text(
         session,
+        &mut facts,
         &format!("{st}.residency"),
-        serde_json::json!("full_year_resident"),
+        "full_year_resident",
     );
 
     match st.as_str() {
         "ca" => {
-            set_fact_if_known(
+            insert_if_known(
                 session,
+                &mut facts,
                 "ca.health_coverage.full_year",
-                serde_json::json!(true),
+                Value::Bool(true),
             );
-            set_fact_if_known(session, "ca.use_tax.method", serde_json::json!("none"));
-            set_fact_if_known(session, "ca.ftb3514.opt_out", serde_json::json!(true));
+            insert_choice_or_text(session, &mut facts, "ca.use_tax.method", "none");
+            insert_if_known(session, &mut facts, "ca.ftb3514.opt_out", Value::Bool(true));
         }
         "ny" => {
-            set_fact_if_known(session, "ny.county", serde_json::json!("Albany"));
-            set_fact_if_known(
+            insert_if_known(
                 session,
+                &mut facts,
+                "ny.county",
+                Value::Text("Albany".to_string()),
+            );
+            insert_if_known(
+                session,
+                &mut facts,
                 "ny.school_district.name",
-                serde_json::json!("Albany"),
+                Value::Text("Albany".to_string()),
             );
-            set_fact_if_known(session, "ny.school_district.code", serde_json::json!("010"));
-            set_fact_if_known(session, "ny.sales_use_tax", serde_json::json!("0.00"));
-            set_fact_if_known(session, "ny.nyc.living_quarters", serde_json::json!(false));
-            set_fact_if_known(
+            insert_if_known(
                 session,
+                &mut facts,
+                "ny.school_district.code",
+                Value::Text("010".to_string()),
+            );
+            insert_if_known(
+                session,
+                &mut facts,
+                "ny.sales_use_tax",
+                Value::Money(Money::ZERO),
+            );
+            insert_if_known(
+                session,
+                &mut facts,
+                "ny.nyc.living_quarters",
+                Value::Bool(false),
+            );
+            insert_if_known(
+                session,
+                &mut facts,
                 "ny.nyc.full_year_resident",
-                serde_json::json!(false),
+                Value::Bool(false),
             );
-            set_fact_if_known(
+            insert_if_known(
                 session,
+                &mut facts,
                 "ny.yonkers.living_quarters",
-                serde_json::json!(false),
+                Value::Bool(false),
             );
-            set_fact_if_known(
+            insert_if_known(
                 session,
+                &mut facts,
                 "ny.yonkers.full_year_resident",
-                serde_json::json!(false),
+                Value::Bool(false),
             );
-            set_fact_if_known(
-                session,
-                "ny.deduction_choice",
-                serde_json::json!("standard"),
-            );
+            insert_choice_or_text(session, &mut facts, "ny.deduction_choice", "standard");
         }
         _ => {}
     }
+
+    session.apply_facts(facts).unwrap_or_else(|e| {
+        panic!("apply_baseline_resident_facts({state_code}, {filing_status}) failed: {e}")
+    });
 }
 
 fn new_state_session(tax_year: u32, states: &[&str]) -> Session {

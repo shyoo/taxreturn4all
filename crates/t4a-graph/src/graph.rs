@@ -2,8 +2,82 @@
 
 use std::cmp::Reverse;
 use std::collections::{BTreeMap, BinaryHeap, HashMap, HashSet};
+use std::hash::{BuildHasher, Hasher};
 use std::ops::Bound;
 use std::sync::Arc;
+
+/// Fast, non-cryptographic FxHash-style hasher for internal graph ID lookups.
+/// Uses zero `unsafe` and zero external dependencies.
+#[derive(Default)]
+struct FastHasher {
+    state: u64,
+}
+
+impl FastHasher {
+    const K: u64 = 0x517c_c1b7_2722_0a95;
+
+    #[inline]
+    fn add_word(&mut self, word: u64) {
+        self.state = (self.state.rotate_left(5) ^ word).wrapping_mul(Self::K);
+    }
+}
+
+impl Hasher for FastHasher {
+    #[inline]
+    fn finish(&self) -> u64 {
+        self.state
+    }
+
+    #[inline]
+    fn write(&mut self, mut bytes: &[u8]) {
+        while bytes.len() >= 8 {
+            let mut chunk = [0u8; 8];
+            chunk.copy_from_slice(&bytes[..8]);
+            self.add_word(u64::from_ne_bytes(chunk));
+            bytes = &bytes[8..];
+        }
+        if bytes.len() >= 4 {
+            let mut chunk = [0u8; 4];
+            chunk.copy_from_slice(&bytes[..4]);
+            self.add_word(u64::from(u32::from_ne_bytes(chunk)));
+            bytes = &bytes[4..];
+        }
+        if bytes.len() >= 2 {
+            let mut chunk = [0u8; 2];
+            chunk.copy_from_slice(&bytes[..2]);
+            self.add_word(u64::from(u16::from_ne_bytes(chunk)));
+            bytes = &bytes[2..];
+        }
+        if let Some(&b) = bytes.first() {
+            self.add_word(u64::from(b));
+        }
+    }
+
+    #[inline]
+    fn write_u64(&mut self, i: u64) {
+        self.add_word(i);
+    }
+
+    #[inline]
+    fn write_usize(&mut self, i: usize) {
+        self.add_word(i as u64);
+    }
+}
+
+#[derive(Clone, Default)]
+struct FastBuildHasher;
+
+impl BuildHasher for FastBuildHasher {
+    type Hasher = FastHasher;
+
+    #[inline]
+    fn build_hasher(&self) -> Self::Hasher {
+        FastHasher::default()
+    }
+}
+
+type FastMap<K, V> = HashMap<K, V, FastBuildHasher>;
+type FastSet<K> = HashSet<K, FastBuildHasher>;
 
 use crate::context::EvalContext;
 use crate::diagnostic::{Diagnostic, Explanation, ExplanationInput};
@@ -36,7 +110,7 @@ struct GraphTopology {
     /// `(pattern, literal_prefix, dependent_topo_indices)`
     wildcard_reverse: Vec<(String, String, Vec<usize>)>,
     topo_nodes: Vec<TopoNode>,
-    reverse_idx: HashMap<String, Vec<usize>>,
+    reverse_idx: FastMap<String, Vec<usize>>,
 }
 
 /// A fact-graph engine that manages inputs, derived formulas, dependency tracking,
@@ -46,8 +120,8 @@ pub struct Graph {
     values: BTreeMap<String, Value>,
     extra_labels: BTreeMap<String, String>,
     topology: Arc<GraphTopology>,
-    extra_reverse: HashMap<String, Vec<usize>>,
-    explicit_derived_overrides: HashSet<String>,
+    extra_reverse: FastMap<String, Vec<usize>>,
+    explicit_derived_overrides: FastSet<String>,
     diagnostics: BTreeMap<String, Vec<Diagnostic>>,
     registering_batch: bool,
     evaluated: bool,
@@ -65,8 +139,8 @@ impl Graph {
             values: BTreeMap::new(),
             extra_labels: BTreeMap::new(),
             topology: Arc::new(GraphTopology::default()),
-            extra_reverse: HashMap::new(),
-            explicit_derived_overrides: HashSet::new(),
+            extra_reverse: FastMap::default(),
+            explicit_derived_overrides: FastSet::default(),
             diagnostics: BTreeMap::new(),
             registering_batch: false,
             evaluated: false,
@@ -139,14 +213,15 @@ impl Graph {
         let topo = Arc::make_mut(&mut self.topology);
         let node_ids: Vec<&str> = topo.derived_defs.keys().map(String::as_str).collect();
         let node_count = node_ids.len();
-        let mut id_to_raw_idx: HashMap<&str, usize> = HashMap::with_capacity(node_count);
+        let mut id_to_raw_idx: FastMap<&str, usize> =
+            HashMap::with_capacity_and_hasher(node_count, FastBuildHasher);
         for (raw_idx, &id) in node_ids.iter().enumerate() {
             id_to_raw_idx.insert(id, raw_idx);
         }
 
         // Build adjacency list using dense indices: adj[a] contains b if a depends on b
         let mut adj: Vec<Vec<usize>> = Vec::with_capacity(node_count);
-        let mut wildcard_derived_cache: HashMap<&str, Vec<usize>> = HashMap::new();
+        let mut wildcard_derived_cache: FastMap<&str, Vec<usize>> = FastMap::default();
         for (raw_idx, &id) in node_ids.iter().enumerate() {
             let def = &topo.derived_defs[id];
             let mut deps = Vec::new();
@@ -243,12 +318,11 @@ impl Graph {
 
         let derived_defs = &topo.derived_defs;
         let reverse_idx = &mut topo.reverse_idx;
-        let mut wildcard_sets: HashMap<&str, Vec<usize>> = HashMap::new();
+        let mut wildcard_sets: FastMap<&str, Vec<usize>> = FastMap::default();
         reverse_idx.clear();
-        reverse_idx.reserve(self.values.len() + node_count);
+        reverse_idx.reserve(node_count);
         let mut known_keys: Vec<&str> = Vec::with_capacity(self.values.len() + node_count * 2);
         for id in self.values.keys() {
-            reverse_idx.entry(id.clone()).or_default();
             known_keys.push(id.as_str());
         }
         for (topo_idx, &raw_idx) in order_raw.iter().enumerate() {
@@ -285,10 +359,11 @@ impl Graph {
                 if !prefix.is_empty() && !id.starts_with(prefix) {
                     break;
                 }
-                if matches_pattern(pattern, id)
-                    && let Some(entry) = reverse_idx.get_mut(id)
-                {
-                    entry.extend(deps.iter().copied());
+                if matches_pattern(pattern, id) {
+                    reverse_idx
+                        .entry(id.to_string())
+                        .or_default()
+                        .extend(deps.iter().copied());
                 }
             }
             wildcard_reverse.push((pattern.to_string(), prefix.to_string(), deps));
@@ -441,7 +516,9 @@ impl Graph {
         let topology = Arc::clone(&self.topology);
         let mut changed = Vec::new();
         for node in &topology.topo_nodes {
-            let mask_self = node.reads_self && !self.explicit_derived_overrides.contains(&node.id);
+            let mask_self = node.reads_self
+                && (self.explicit_derived_overrides.is_empty()
+                    || !self.explicit_derived_overrides.contains(&node.id));
             let ctx = EvalContext::for_topo_node(
                 &self.values,
                 &node.id,
@@ -512,7 +589,9 @@ impl Graph {
         // Evaluate only reachable dirty nodes in strict ascending topological order
         while let Some(Reverse(idx)) = heap.pop() {
             let node = &topology.topo_nodes[idx];
-            let mask_self = node.reads_self && !self.explicit_derived_overrides.contains(&node.id);
+            let mask_self = node.reads_self
+                && (self.explicit_derived_overrides.is_empty()
+                    || !self.explicit_derived_overrides.contains(&node.id));
 
             let ctx = EvalContext::for_topo_node(
                 &self.values,

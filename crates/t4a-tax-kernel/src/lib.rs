@@ -13,11 +13,14 @@ pub mod apportionment;
 pub mod brackets;
 pub mod capital;
 pub mod carryover;
+pub mod core_forms;
+pub mod credits_retirement;
 pub mod eic;
 pub mod f8812;
 pub mod f8959;
 pub mod itemized;
 pub mod ostc;
+pub mod schedules_ace;
 pub mod ss_benefits;
 pub mod tax_computation;
 

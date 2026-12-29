@@ -239,7 +239,7 @@ fn p07_can_be_entered_with_concrete_interview_questions_and_reopened_encrypted()
 
     // Form 1040 widget bindings and read_values round trip
     let f1040_filled = fill(
-        lopdf::Document::load(root.join(&f1040_map.pdf)).unwrap(),
+        t4a_pdf::load(root.join(&f1040_map.pdf)).unwrap(),
         &f1040_map,
         &f1040_vals,
     )
@@ -318,7 +318,7 @@ fn p07_can_be_entered_with_concrete_interview_questions_and_reopened_encrypted()
 
     // Schedule EIC widget bindings and read_values round trip
     let scheic_filled = fill(
-        lopdf::Document::load(root.join(&scheic_map.pdf)).unwrap(),
+        t4a_pdf::load(root.join(&scheic_map.pdf)).unwrap(),
         &scheic_map,
         &scheic_vals,
     )
@@ -403,7 +403,7 @@ fn p07_can_be_entered_with_concrete_interview_questions_and_reopened_encrypted()
 
     // Form 540 widget bindings and read_values round trip
     let f540_filled = fill(
-        lopdf::Document::load(root.join(&f540_map.pdf)).unwrap(),
+        t4a_pdf::load(root.join(&f540_map.pdf)).unwrap(),
         &f540_map,
         &f540_vals,
     )
@@ -461,7 +461,7 @@ fn p07_can_be_entered_with_concrete_interview_questions_and_reopened_encrypted()
 
     // FTB 3514 widget bindings and read_values round trip
     let f3514_filled = fill(
-        lopdf::Document::load(root.join(&f3514_map.pdf)).unwrap(),
+        t4a_pdf::load(root.join(&f3514_map.pdf)).unwrap(),
         &f3514_map,
         &f3514_vals,
     )

@@ -1600,7 +1600,7 @@ fn ca_f540_line6_dependent_checkbox_and_field_map_audit() {
     let read_f540_l6 = |session: &Session| {
         let vals = t4a_session::export::extract_form_values(session, &f540_map);
         let filled = t4a_pdf::fill(
-            lopdf::Document::load(root.join(&f540_map.pdf)).unwrap(),
+            t4a_pdf::load(root.join(&f540_map.pdf)).unwrap(),
             &f540_map,
             &vals,
         )
