@@ -11,6 +11,7 @@
 
 pub mod apportionment;
 pub mod brackets;
+pub mod business_assets;
 pub mod capital;
 pub mod carryover;
 pub mod core_forms;
@@ -18,8 +19,11 @@ pub mod credits_retirement;
 pub mod eic;
 pub mod f8812;
 pub mod f8959;
+pub mod family_education;
+pub mod international_credits;
 pub mod itemized;
 pub mod ostc;
+pub mod penalties_and_intake;
 pub mod schedules_ace;
 pub mod ss_benefits;
 pub mod tax_computation;
