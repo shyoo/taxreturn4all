@@ -1,0 +1,917 @@
+{
+  "coverage_pct": 100.0,
+  "files": [
+    {
+      "checks_run": 8,
+      "kind": "toml",
+      "path": "crates/t4a-ca-2025/charity-params.toml",
+      "sections": 1,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 267,
+      "kind": "toml",
+      "path": "crates/t4a-ca-2025/params.toml",
+      "sections": 18,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 235,
+      "kind": "toml",
+      "path": "crates/t4a-ca-2026/params.toml",
+      "sections": 13,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 9,
+      "kind": "toml",
+      "path": "crates/t4a-ca-2026/phase2-params.toml",
+      "sections": 4,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 4,
+      "kind": "toml",
+      "path": "crates/t4a-fed-2025/capital-params.toml",
+      "sections": 1,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 6,
+      "kind": "toml",
+      "path": "crates/t4a-fed-2025/f2210-regular-params.toml",
+      "sections": 1,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 3,
+      "kind": "toml",
+      "path": "crates/t4a-fed-2025/f8283-params.toml",
+      "sections": 1,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 5,
+      "kind": "toml",
+      "path": "crates/t4a-fed-2025/fbar-params.toml",
+      "sections": 2,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 4,
+      "kind": "toml",
+      "path": "crates/t4a-fed-2025/foreign-tax-params.toml",
+      "sections": 1,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 10,
+      "kind": "toml",
+      "path": "crates/t4a-fed-2025/itemized-params.toml",
+      "sections": 2,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 19,
+      "kind": "toml",
+      "path": "crates/t4a-fed-2025/params-batch3.toml",
+      "sections": 4,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 23,
+      "kind": "toml",
+      "path": "crates/t4a-fed-2025/params-batch4.toml",
+      "sections": 5,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 11,
+      "kind": "toml",
+      "path": "crates/t4a-fed-2025/params-f8962.toml",
+      "sections": 1,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 5,
+      "kind": "toml",
+      "path": "crates/t4a-fed-2025/params-retirement.toml",
+      "sections": 1,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 413,
+      "kind": "toml",
+      "path": "crates/t4a-fed-2025/params.toml",
+      "sections": 38,
+      "z3_proofs": 12
+    },
+    {
+      "checks_run": 4,
+      "kind": "toml",
+      "path": "crates/t4a-fed-2026/capital-params.toml",
+      "sections": 1,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 5,
+      "kind": "toml",
+      "path": "crates/t4a-fed-2026/fbar-params.toml",
+      "sections": 2,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 4,
+      "kind": "toml",
+      "path": "crates/t4a-fed-2026/foreign-tax-params.toml",
+      "sections": 1,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 6,
+      "kind": "toml",
+      "path": "crates/t4a-fed-2026/params-f8962.toml",
+      "sections": 1,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 19,
+      "kind": "toml",
+      "path": "crates/t4a-fed-2026/params-phase4.toml",
+      "sections": 5,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 8,
+      "kind": "toml",
+      "path": "crates/t4a-fed-2026/params-phase5.toml",
+      "sections": 3,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 10,
+      "kind": "toml",
+      "path": "crates/t4a-fed-2026/params-phase6.toml",
+      "sections": 3,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 17,
+      "kind": "toml",
+      "path": "crates/t4a-fed-2026/params-phase7.toml",
+      "sections": 3,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 11,
+      "kind": "toml",
+      "path": "crates/t4a-fed-2026/params-retirement.toml",
+      "sections": 1,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 222,
+      "kind": "toml",
+      "path": "crates/t4a-fed-2026/params.toml",
+      "sections": 24,
+      "z3_proofs": 9
+    },
+    {
+      "checks_run": 185,
+      "kind": "toml",
+      "path": "crates/t4a-fed-2026/phase2-params.toml",
+      "sections": 12,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 30,
+      "kind": "toml",
+      "path": "crates/t4a-fed-2026/phase3-params.toml",
+      "sections": 4,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 277,
+      "kind": "toml",
+      "path": "crates/t4a-ny-2025/credits_params.toml",
+      "sections": 5,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 12,
+      "kind": "toml",
+      "path": "crates/t4a-ny-2025/it2105_9-regular-params.toml",
+      "sections": 1,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 80,
+      "kind": "toml",
+      "path": "crates/t4a-ny-2025/it360_1_params.toml",
+      "sections": 6,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 20,
+      "kind": "toml",
+      "path": "crates/t4a-ny-2025/itemized_params.toml",
+      "sections": 4,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 4,
+      "kind": "toml",
+      "path": "crates/t4a-ny-2025/modifications_params.toml",
+      "sections": 3,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 85,
+      "kind": "toml",
+      "path": "crates/t4a-ny-2025/nyc_params.toml",
+      "sections": 5,
+      "z3_proofs": 1
+    },
+    {
+      "checks_run": 231,
+      "kind": "toml",
+      "path": "crates/t4a-ny-2025/params.toml",
+      "sections": 10,
+      "z3_proofs": 1
+    },
+    {
+      "checks_run": 12,
+      "kind": "toml",
+      "path": "crates/t4a-ny-2025/yonkers_mctmt_params.toml",
+      "sections": 3,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 42,
+      "kind": "toml",
+      "path": "crates/t4a-ny-2026/credits_params.toml",
+      "sections": 2,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 80,
+      "kind": "toml",
+      "path": "crates/t4a-ny-2026/it360_1_params.toml",
+      "sections": 6,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 23,
+      "kind": "toml",
+      "path": "crates/t4a-ny-2026/itemized_params.toml",
+      "sections": 5,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 4,
+      "kind": "toml",
+      "path": "crates/t4a-ny-2026/modifications_params.toml",
+      "sections": 3,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 299,
+      "kind": "toml",
+      "path": "crates/t4a-ny-2026/params.toml",
+      "sections": 15,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 2,
+      "kind": "toml",
+      "path": "crates/t4a-states-2025/params/ak.toml",
+      "sections": 1,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 224,
+      "kind": "toml",
+      "path": "crates/t4a-states-2025/params/al.toml",
+      "sections": 7,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 104,
+      "kind": "toml",
+      "path": "crates/t4a-states-2025/params/ar.toml",
+      "sections": 8,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 21,
+      "kind": "toml",
+      "path": "crates/t4a-states-2025/params/az.toml",
+      "sections": 8,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 21,
+      "kind": "toml",
+      "path": "crates/t4a-states-2025/params/co.toml",
+      "sections": 6,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 598,
+      "kind": "toml",
+      "path": "crates/t4a-states-2025/params/ct.toml",
+      "sections": 11,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 119,
+      "kind": "toml",
+      "path": "crates/t4a-states-2025/params/dc.toml",
+      "sections": 4,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 133,
+      "kind": "toml",
+      "path": "crates/t4a-states-2025/params/de.toml",
+      "sections": 8,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 2,
+      "kind": "toml",
+      "path": "crates/t4a-states-2025/params/fl.toml",
+      "sections": 1,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 18,
+      "kind": "toml",
+      "path": "crates/t4a-states-2025/params/ga.toml",
+      "sections": 7,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 193,
+      "kind": "toml",
+      "path": "crates/t4a-states-2025/params/hi.toml",
+      "sections": 7,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 9,
+      "kind": "toml",
+      "path": "crates/t4a-states-2025/params/ia.toml",
+      "sections": 6,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 33,
+      "kind": "toml",
+      "path": "crates/t4a-states-2025/params/id.toml",
+      "sections": 14,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 36,
+      "kind": "toml",
+      "path": "crates/t4a-states-2025/params/il.toml",
+      "sections": 8,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 14,
+      "kind": "toml",
+      "path": "crates/t4a-states-2025/params/in.toml",
+      "sections": 5,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 45,
+      "kind": "toml",
+      "path": "crates/t4a-states-2025/params/ks.toml",
+      "sections": 7,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 12,
+      "kind": "toml",
+      "path": "crates/t4a-states-2025/params/ky.toml",
+      "sections": 7,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 15,
+      "kind": "toml",
+      "path": "crates/t4a-states-2025/params/la.toml",
+      "sections": 7,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 35,
+      "kind": "toml",
+      "path": "crates/t4a-states-2025/params/ma.toml",
+      "sections": 11,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 280,
+      "kind": "toml",
+      "path": "crates/t4a-states-2025/params/md.toml",
+      "sections": 13,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 78,
+      "kind": "toml",
+      "path": "crates/t4a-states-2025/params/me.toml",
+      "sections": 10,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 11,
+      "kind": "toml",
+      "path": "crates/t4a-states-2025/params/mi.toml",
+      "sections": 6,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 93,
+      "kind": "toml",
+      "path": "crates/t4a-states-2025/params/mn.toml",
+      "sections": 7,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 159,
+      "kind": "toml",
+      "path": "crates/t4a-states-2025/params/mo.toml",
+      "sections": 10,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 16,
+      "kind": "toml",
+      "path": "crates/t4a-states-2025/params/ms.toml",
+      "sections": 6,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 48,
+      "kind": "toml",
+      "path": "crates/t4a-states-2025/params/mt.toml",
+      "sections": 6,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 76,
+      "kind": "toml",
+      "path": "crates/t4a-states-2025/params/nc.toml",
+      "sections": 5,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 58,
+      "kind": "toml",
+      "path": "crates/t4a-states-2025/params/nd.toml",
+      "sections": 5,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 80,
+      "kind": "toml",
+      "path": "crates/t4a-states-2025/params/ne.toml",
+      "sections": 9,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 5,
+      "kind": "toml",
+      "path": "crates/t4a-states-2025/params/nh.toml",
+      "sections": 2,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 142,
+      "kind": "toml",
+      "path": "crates/t4a-states-2025/params/nj.toml",
+      "sections": 9,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 213,
+      "kind": "toml",
+      "path": "crates/t4a-states-2025/params/nm.toml",
+      "sections": 10,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 2,
+      "kind": "toml",
+      "path": "crates/t4a-states-2025/params/nv.toml",
+      "sections": 1,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 37,
+      "kind": "toml",
+      "path": "crates/t4a-states-2025/params/oh.toml",
+      "sections": 8,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 115,
+      "kind": "toml",
+      "path": "crates/t4a-states-2025/params/ok.toml",
+      "sections": 8,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 79,
+      "kind": "toml",
+      "path": "crates/t4a-states-2025/params/or.toml",
+      "sections": 9,
+      "z3_proofs": 1
+    },
+    {
+      "checks_run": 21,
+      "kind": "toml",
+      "path": "crates/t4a-states-2025/params/pa.toml",
+      "sections": 5,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 92,
+      "kind": "toml",
+      "path": "crates/t4a-states-2025/params/pr.toml",
+      "sections": 7,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 63,
+      "kind": "toml",
+      "path": "crates/t4a-states-2025/params/ri.toml",
+      "sections": 8,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 63,
+      "kind": "toml",
+      "path": "crates/t4a-states-2025/params/sc.toml",
+      "sections": 4,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 6,
+      "kind": "toml",
+      "path": "crates/t4a-states-2025/params/sd.toml",
+      "sections": 2,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 7,
+      "kind": "toml",
+      "path": "crates/t4a-states-2025/params/tn.toml",
+      "sections": 2,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 3,
+      "kind": "toml",
+      "path": "crates/t4a-states-2025/params/tx.toml",
+      "sections": 1,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 25,
+      "kind": "toml",
+      "path": "crates/t4a-states-2025/params/ut.toml",
+      "sections": 8,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 75,
+      "kind": "toml",
+      "path": "crates/t4a-states-2025/params/va.toml",
+      "sections": 8,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 85,
+      "kind": "toml",
+      "path": "crates/t4a-states-2025/params/vt.toml",
+      "sections": 7,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 11,
+      "kind": "toml",
+      "path": "crates/t4a-states-2025/params/wa.toml",
+      "sections": 2,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 89,
+      "kind": "toml",
+      "path": "crates/t4a-states-2025/params/wi.toml",
+      "sections": 10,
+      "z3_proofs": 3
+    },
+    {
+      "checks_run": 102,
+      "kind": "toml",
+      "path": "crates/t4a-states-2025/params/wv.toml",
+      "sections": 7,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 3,
+      "kind": "toml",
+      "path": "crates/t4a-states-2025/params/wy.toml",
+      "sections": 1,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 2,
+      "kind": "toml",
+      "path": "crates/t4a-states-2026/params/ak.toml",
+      "sections": 1,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 224,
+      "kind": "toml",
+      "path": "crates/t4a-states-2026/params/al.toml",
+      "sections": 7,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 25,
+      "kind": "toml",
+      "path": "crates/t4a-states-2026/params/az.toml",
+      "sections": 9,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 21,
+      "kind": "toml",
+      "path": "crates/t4a-states-2026/params/co.toml",
+      "sections": 6,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 598,
+      "kind": "toml",
+      "path": "crates/t4a-states-2026/params/ct.toml",
+      "sections": 11,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 133,
+      "kind": "toml",
+      "path": "crates/t4a-states-2026/params/de.toml",
+      "sections": 8,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 2,
+      "kind": "toml",
+      "path": "crates/t4a-states-2026/params/fl.toml",
+      "sections": 1,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 20,
+      "kind": "toml",
+      "path": "crates/t4a-states-2026/params/ga.toml",
+      "sections": 7,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 193,
+      "kind": "toml",
+      "path": "crates/t4a-states-2026/params/hi.toml",
+      "sections": 7,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 9,
+      "kind": "toml",
+      "path": "crates/t4a-states-2026/params/ia.toml",
+      "sections": 6,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 30,
+      "kind": "toml",
+      "path": "crates/t4a-states-2026/params/il.toml",
+      "sections": 9,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 14,
+      "kind": "toml",
+      "path": "crates/t4a-states-2026/params/in.toml",
+      "sections": 5,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 45,
+      "kind": "toml",
+      "path": "crates/t4a-states-2026/params/ks.toml",
+      "sections": 7,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 12,
+      "kind": "toml",
+      "path": "crates/t4a-states-2026/params/ky.toml",
+      "sections": 7,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 15,
+      "kind": "toml",
+      "path": "crates/t4a-states-2026/params/la.toml",
+      "sections": 7,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 13,
+      "kind": "toml",
+      "path": "crates/t4a-states-2026/params/mi.toml",
+      "sections": 8,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 159,
+      "kind": "toml",
+      "path": "crates/t4a-states-2026/params/mo.toml",
+      "sections": 10,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 16,
+      "kind": "toml",
+      "path": "crates/t4a-states-2026/params/ms.toml",
+      "sections": 6,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 77,
+      "kind": "toml",
+      "path": "crates/t4a-states-2026/params/nc.toml",
+      "sections": 6,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 65,
+      "kind": "toml",
+      "path": "crates/t4a-states-2026/params/ne.toml",
+      "sections": 9,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 5,
+      "kind": "toml",
+      "path": "crates/t4a-states-2026/params/nh.toml",
+      "sections": 2,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 145,
+      "kind": "toml",
+      "path": "crates/t4a-states-2026/params/nj.toml",
+      "sections": 12,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 213,
+      "kind": "toml",
+      "path": "crates/t4a-states-2026/params/nm.toml",
+      "sections": 10,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 2,
+      "kind": "toml",
+      "path": "crates/t4a-states-2026/params/nv.toml",
+      "sections": 1,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 36,
+      "kind": "toml",
+      "path": "crates/t4a-states-2026/params/oh.toml",
+      "sections": 10,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 86,
+      "kind": "toml",
+      "path": "crates/t4a-states-2026/params/ok.toml",
+      "sections": 9,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 24,
+      "kind": "toml",
+      "path": "crates/t4a-states-2026/params/pa.toml",
+      "sections": 6,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 6,
+      "kind": "toml",
+      "path": "crates/t4a-states-2026/params/sd.toml",
+      "sections": 2,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 7,
+      "kind": "toml",
+      "path": "crates/t4a-states-2026/params/tn.toml",
+      "sections": 2,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 3,
+      "kind": "toml",
+      "path": "crates/t4a-states-2026/params/tx.toml",
+      "sections": 1,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 25,
+      "kind": "toml",
+      "path": "crates/t4a-states-2026/params/ut.toml",
+      "sections": 8,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 79,
+      "kind": "toml",
+      "path": "crates/t4a-states-2026/params/va.toml",
+      "sections": 11,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 11,
+      "kind": "toml",
+      "path": "crates/t4a-states-2026/params/wa.toml",
+      "sections": 2,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 89,
+      "kind": "toml",
+      "path": "crates/t4a-states-2026/params/wi.toml",
+      "sections": 10,
+      "z3_proofs": 3
+    },
+    {
+      "checks_run": 94,
+      "kind": "toml",
+      "path": "crates/t4a-states-2026/params/wv.toml",
+      "sections": 7,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 3,
+      "kind": "toml",
+      "path": "crates/t4a-states-2026/params/wy.toml",
+      "sections": 1,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 98,
+      "kind": "inline_rust",
+      "path": "crates/t4a-states-2026/src/mn.rs",
+      "sections": 9,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 94,
+      "kind": "inline_rust",
+      "path": "crates/t4a-states-2026/src/pr.rs",
+      "sections": 8,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 60,
+      "kind": "inline_rust",
+      "path": "crates/t4a-states-2026/src/ri.rs",
+      "sections": 7,
+      "z3_proofs": 0
+    },
+    {
+      "checks_run": 87,
+      "kind": "inline_rust",
+      "path": "crates/t4a-states-2026/src/vt.rs",
+      "sections": 7,
+      "z3_proofs": 0
+    }
+  ],
+  "total_files": 130,
+  "verified_files": 130
+}
