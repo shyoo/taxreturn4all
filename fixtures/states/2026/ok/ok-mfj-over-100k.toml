@@ -3,8 +3,8 @@ id = "ok-mfj-over-100k"
 tax_year = 2026
 jurisdictions = ["us", "ok"]
 provenance = "synthetic"
-source = "research/specs/2026/ok/resident.md"
-notes = "MFJ with $150,000 W-2 ($135,300 taxable income) using HB 2764 $100,000+ formula ($4,070.50 + 4.5% excess)."
+source = "ok-otc.f511-pkt.2026 pp.25, 35; research/specs/2026/ok/resident.md"
+notes = "MFJ with $150,000 W-2 ($135,300 taxable income) using HB 2764 $95,000+ worksheet ($3,845 + 4.5% excess = $5,658.50 -> $5,659)."
 
 [facts]
 "us.filing_status" = "mfj"

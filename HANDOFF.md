@@ -6,8 +6,8 @@ activity in [`docs/activity_history.md`](docs/activity_history.md) and replace s
 
 ## Where things stand
 
-- **Coverage & verification (`2026-12-23`):** `53/53` jurisdictions (`us` + `52` sub-federal TY2025),
-  `954/954` SHA-256-verified sources (`research/sources/*.toml`), `220/220` verified specs (100% active + `11` `DEFERRED.md` TY2026 notes), full formal suite passing (`cargo xtask verify-formal --all`: Z3 incl. `verify_phaseouts.py`, TLA+ TLC, zero-`sorry` Lean 4, `formal-coverage`, CI `formal` job, plus `formal_drift_conformance.rs`), `680` scenarios, and `117` official PDF maps (`44` jurisdictions; `76` `OFFICIAL_BLANKS`).
+- **Coverage & verification (`2026-12-28`):** `53/53` jurisdictions (`us` + `52` sub-federal TY2025),
+  `992/992` SHA-256-verified sources (`research/sources/*.toml`), `221/221` verified specs (100% active + `10` `DEFERRED.md` TY2026 notes), full formal suite passing (`cargo xtask verify-formal --all`: Z3 incl. `verify_phaseouts.py`, TLA+ TLC, zero-`sorry` Lean 4, `formal-coverage`, CI `formal` job, plus `formal_drift_conformance.rs`), `685` scenarios, and `117` official PDF maps (`44` jurisdictions; `76` `OFFICIAL_BLANKS`).
 - **TY2025 Federal, CA, NY & 50 Other States (immutable except approved exceptions) + Form 1040-X (`amend.rs`):** Full TY2025
   `t4a-fed-2025`, `t4a-ca-2025`, `t4a-ny-2025`, and `t4a-states-2025` (`52` sub-federal modules, `117`
   official PDF maps — `112` AcroForm incl. `f1040x` 88-field, `f8995a` 111-field, `f1116` 118-field, & `caschd` 125-field maps + `5` overlay maps in `t4a-pdf` —
@@ -21,13 +21,9 @@ activity in [`docs/activity_history.md`](docs/activity_history.md) and replace s
   - **California & New York Phase 3 (`t4a-ca-2026`, `t4a-ny-2026`):** CA Form 540, Schedule D, FTB
     3885A/3801, FTB 3532 HoH, FTB 3506, Schedule P (540) (`amt.rs`, conservative 2025-floor AMT + safe K-1 handling; `FTB 3514/5805`, L51–53 stay `Unsupported`), and Form 540NR / Schedule CA 540NR; NY IT-201, IT-112-R, IT-203/B/ATT, IT-360.1/IT-201-ATT,
     Form Y-203, and `$150k` MCTMT (`IT-2105.9`, `IT-209`, `IT-227` stay `Unsupported`).
-  - **All `30` Active Tier-2 States (`41` Active TY2026 Sub-Federal Jurisdictions):** `9`
-    no-income-tax + all `30` active non-CA/NY income-tax states (`Waves A–F`: `IL, PA, NJ, VA, GA,
-    OH, NC, MI, CO, MN, WI, IN, MO, AZ, AL, CT, KY, LA, OK, UT, IA, KS, MS, NE, WV, DE, HI, PR, RI,
-    VT`) complete with shared primitives in `t4a-states-common`, `Forms View` coverage across all
-    `20` federal + `41` state jurisdictions (`ty2026_forms_audit.rs`), and Playwright E2E coverage.
-  - **Deferred TY2026 states (`11` total, re-audited `2026-12-02`, `0/11` unblocked):** `ar, dc, id,
-    ma, md, me, mt, nd, nm, or, sc`.
+  - **All `31` Active Tier-2 States (`42` Active TY2026 Sub-Federal Jurisdictions, updated `2026-12-28`):** `9`
+    no-income-tax + `31` active non-CA/NY income-tax states (`Waves A–F` + **`nm` unblocked `2026-12-28`** with CPI-indexed CTC `$656–$27` & `nm.obbba_2026_pending` guard). Reconciled **9 newly published final 2026 state forms** (`az, ga, hi, ks, mo, ne, nj, ok, va`: AZ HOH `$1,000` charity; OK `$95k` table ceiling; GA new `Form IND-CR 215` `$250` CTC; VA 2026 poverty guidelines & LIC; MO `$4,500` WFTC cap, `$6,718` RRTA Tier II, `$40,400/$505,000` SALT triggers; NJ `$50`-bin tax table, pension exclusion, `$1,250..$250` CTC; HI/KS/NE 2026 citations), all `form_required -> Some(false)` pending `forms/2026/` maps (`ty2026_forms_audit.rs` passes `42` jurisdictions).
+  - **Deferred TY2026 states (`10` total, re-audited `2026-12-28`):** `ar, dc, id, ma, md, me, mt, nd, or, sc`. *(Follow-up: IRS final 2026 Form 1040/schedules are now live for separate federal intake.)*
 - **AI/PDF Document Ingestion, UX Guardrails & Batch TY2026 Migration (`t4a-agent`, `t4a-import`, `app/`, `t4a-session`, `xtask`):**
   - `t4a-agent` & `t4a-import` support `W-2`, `1099-INT/DIV/R/B/NEC/MISC/OID/G/K/SA`, `5498-SA`,
     `1098`, `1098-E`, `1098-T`, `SSA-1099`, `W-2G`, repeat-group auto-expansion (`add_group_instance`),
@@ -37,9 +33,9 @@ activity in [`docs/activity_history.md`](docs/activity_history.md) and replace s
     items vs 196× duplicates), and `PersonalWizard.svelte` / `guided.ts` gate death-date inputs behind
     an opt-in toggle (`#toggle-deceased-events`), suppress duplicate spouse death dates, and place
     MFS-only spouse questions on Step 4 (`4. Filing Status`) only when `mfs` is chosen (`98/98` Vitest).
-  - `cargo xtask pdf-migrate` + `pdf-migrate-batch` audited all `114` TY2025 maps against cached
-    TY2026 drafts in [`docs/TY2026_PDF_MIGRATION.md`](docs/TY2026_PDF_MIGRATION.md) (`1` exact, `5`
-    shifted_only, `17` needs_mapping_review, `91` missing_draft_pdf, `0` parse_error).
+  - `cargo xtask pdf-migrate` + `pdf-migrate-batch` audited all `117` TY2025 maps against cached
+    TY2026 PDFs (`2026-12-28`) in [`docs/TY2026_PDF_MIGRATION.md`](docs/TY2026_PDF_MIGRATION.md) (`1` exact, `8`
+    shifted_only, `19` needs_mapping_review, `89` missing_draft_pdf, `0` parse_error).
 - **Automated `/uxaudit` & Dual-Model Fix Run (`UX-101`–`UX-113`, `2026-12-06`):**
   - Dual-model independent audit (`gemini-4-neon` high + `claude-opus-5-5` medium) resolved in a separate Fix Run without modifying immutable TY2025 math crates: opaque `AdvancedFieldsDrawer`, Form 2210 bools + `us.estimated_payments_made` / `us.payment_with_extension`, up-front TY2026 Export draft gate, dynamic outcome-aware Export forms/mailing + native Save-As pickers (zero `AlexParker` / refund `FTB 3582`), `FormsView` collision/sorting/count/CA 540 descriptions + collapsible worksheets, single unified `ca.residency.status`, responsive mobile `ReviewView`, single-`$` `MoneyInput`, normalized `guided.ts` topics (`Person 1+` + collapsible custody/8332/2120 rules, Schedule A/D/E, Education, HSA, Foreign Tax, NY, IL), auto-selected W-2 in `DocumentsView`, suppressed premature MFS eligibility mismatch when `us.filing_status` is absent, and automatic stale-build detection in `uxaudit_driver.mjs`.
   - Post-fix verification: `37/37` `/uxaudit` screens `[clean]` (`0` auto-flags, `0` clipped elements desktop & mobile + visual PNG review), `09 #1` (CA MFS community-property reminder in `PersonalWizard` & `ReviewView`) & `29 #5` (secondary `Proceed to Export PDF →` CTA + inline warning note) implemented.
@@ -194,4 +190,4 @@ activity in [`docs/activity_history.md`](docs/activity_history.md) and replace s
   packet through local BYOA ingestion & desktop app against prior-year commercial-software output (kept strictly outside repo).
 - **Android CI / code signing / iOS & final TY2026 releases:** Push to GitHub remote for
   `.github/workflows/android.yml`, configure Windows/Android signing if publishing, run `tauri ios init`
-  on macOS, and re-audit the `11` deferred states + final 2026 IRS/FTB/NYS tables/PDFs when published.
+  on macOS, and re-audit the `10` deferred states + final 2026 IRS/FTB/NYS tables/PDFs when published.

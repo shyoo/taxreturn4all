@@ -50,19 +50,17 @@ pub const PARAMS_TOML: &str = include_str!("../params/ok.toml");
 
 const TAX_YEAR: i32 = 2026;
 const RATIO_DECIMAL_PLACES: u32 = 4;
-const CITE_F511: &str =
-    "ok-otc.whtables.2026; ok-otc.ow8es.2026; ok-otc.f511-pkt.2025 pp.3, 8-15, 42-44 baseline";
-const CITE_F511NR: &str =
-    "ok-otc.f511nr-pkt.2025 pp.3-6, 10-18, 28, 45-52 baseline; ok-leg.hb2764.2025";
-const CITE_F511TX: &str =
-    "ok-otc.f511tx.2025 pp.1-2 baseline; ok-otc.f511nr-pkt.2025 p.14 Line 19 baseline";
-const CITE_SCH511A: &str = "ok-otc.f511-pkt.2025 pp.16-19, 45 (Schedule 511-A) baseline";
-const CITE_SCH511B: &str = "ok-otc.f511-pkt.2025 p.20 (Schedule 511-B) baseline";
-const CITE_TAX: &str = "ok-leg.hb2764.2025 (68 O.S. § 2355(D)); ok-otc.whtables.2026 (Packet OW-2); ok-otc.f511-pkt.2025 pp.27-38 baseline";
-const CITE_SCH511F: &str = "ok-otc.f511-pkt.2025 pp.11, 47 (Schedule 511-F) baseline; ok-otc.f511nr-pkt.2025 pp.13, 51 (Schedule 511-NR-E) baseline";
-const CITE_F538S: &str =
-    "ok-otc.f511-pkt.2025 pp.15, 50-52 baseline; ok-f538-s.2025 pp.1-3 baseline";
-const CITE_F511EIC: &str = "ok-otc.f511-pkt.2025 p.15 baseline; ok-otc.f511-eic.2025 pp.1-2 baseline; ok-otc.f511nr-pkt.2025 pp.18, 52 (Schedule 511-NR-F) baseline";
+const CITE_F511: &str = "ok-otc.whtables.2026; ok-otc.f511.2026; ok-otc.f511-pkt.2026";
+const CITE_F511NR: &str = "ok-otc.f511nr.2026; ok-otc.f511nr-pkt.2026; ok-leg.hb2764.2025";
+const CITE_F511TX: &str = "ok-otc.f511tx.2026; ok-otc.f511nr-pkt.2026";
+const CITE_SCH511A: &str = "ok-otc.f511-pkt.2026 (Schedule 511-A)";
+const CITE_SCH511B: &str = "ok-otc.f511-pkt.2026 (Schedule 511-B)";
+const CITE_TAX: &str = "ok-leg.hb2764.2025 (68 O.S. § 2355(D)); ok-otc.whtables.2026 (Packet OW-2); ok-otc.f511-pkt.2026 pp.25-35";
+const CITE_SCH511F: &str =
+    "ok-otc.f511-pkt.2026 pp.10, 23 (Schedule 511-F); ok-otc.f511nr-pkt.2026 (Schedule 511-NR-E)";
+const CITE_F538S: &str = "ok-otc.f511-pkt.2026; ok-otc.f538-s.2026";
+const CITE_F511EIC: &str =
+    "ok-otc.f511-pkt.2026; ok-otc.f511-eic.2026; ok-otc.f511nr-pkt.2026 (Schedule 511-NR-F)";
 
 const TREASURY_INT_DEPS: &[&str] = &[
     "us.1099-int.*.box3",
@@ -170,8 +168,8 @@ pub struct TaxTableParams {
     pub source: String,
     pub note: String,
     pub table_ceiling: Money,
-    pub over_100k_base_single_mfs: Money,
-    pub over_100k_base_mfj_hoh_qss: Money,
+    pub over_ceiling_base_single_mfs: Money,
+    pub over_ceiling_base_mfj_hoh_qss: Money,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -523,7 +521,7 @@ fn compute_retirement_exclusions(ctx: &EvalContext, params: &Params) -> (Money, 
 }
 
 /// Computes Form 511 Line 14a using the HB 2764 TY2026 4-bracket schedule (`68 O.S. § 2355(D)`):
-/// `$50`-band midpoint `< $100,000` and exact `$100,000+` formula (`$4,285.25`/`$4,070.50 + 4.5%`).
+/// `$50`-band midpoint `< $95,000` and `$95,000+` worksheet (`$4,060`/`$3,845 + 4.5%` per 2026 511-Pkt p.35).
 fn compute_ok_tax(params: &Params, status: FilingStatus, taxable_income: Money) -> Money {
     let ti = taxable_income.non_negative().round_dollars();
     if ti <= Money::ZERO {
@@ -539,13 +537,13 @@ fn compute_ok_tax(params: &Params, status: FilingStatus, taxable_income: Money) 
         let midpoint = Money::from_dollars(bucket_lo + 25);
         eval_brackets(midpoint, brackets).round_dollars()
     } else {
-        let base_100k = if status.is_single_or_mfs() {
-            params.tax_table.over_100k_base_single_mfs
+        let base_ceiling = if status.is_single_or_mfs() {
+            params.tax_table.over_ceiling_base_single_mfs
         } else {
-            params.tax_table.over_100k_base_mfj_hoh_qss
+            params.tax_table.over_ceiling_base_mfj_hoh_qss
         };
         let top_rate = brackets.last().expect("non-empty OK brackets").rate;
-        (base_100k + (ti - table_limit).mul_rate(top_rate)).round_dollars()
+        (base_ceiling + (ti - table_limit).mul_rate(top_rate)).round_dollars()
     }
 }
 
@@ -959,7 +957,7 @@ impl StateModule for Oklahoma2026 {
     }
 
     fn form_required(&self, _form: &str, _graph: &Graph) -> Option<bool> {
-        // Paper PDF export is disabled for TY2026 pending 2026 511-Pkt release.
+        // TY2026 paper PDF export is disabled pending 2026 AcroForm field-map verification.
         Some(false)
     }
 
@@ -972,7 +970,7 @@ impl StateModule for Oklahoma2026 {
             "Oklahoma City, OK 73126-0800".to_string(),
         ];
         let mut attachments = vec![
-            "TY2026 paper Form 511 PDF export is disabled pending final 2026 Oklahoma Tax Commission packet.".to_string(),
+            "TY2026 paper Form 511 PDF export is disabled pending 2026 AcroForm field-map verification.".to_string(),
             "Enclose all W-2s, 1099s, and other Oklahoma withholding statements.".to_string(),
         ];
         if m("ok.f511.l7") != m("ok.f511.l1") {
@@ -1453,7 +1451,7 @@ impl StateModule for Oklahoma2026 {
                 g,
                 "ok.f511.l14a",
                 "Oklahoma income tax (Table / Worksheet)",
-                "HB 2764 4-bracket schedule (0%/2.5%/3.5%/4.5%): $50-band midpoint (< $100k) or $4,285.25/$4,070.50 + 4.5% (>= $100k)",
+                "HB 2764 4-bracket schedule (0%/2.5%/3.5%/4.5%): $50-band midpoint (< $95k) or $4,060/$3,845 + 4.5% (>= $95k)",
                 CITE_TAX,
                 &["us.filing_status", "ok.f511.l13"],
                 |ctx| {
@@ -2343,13 +2341,14 @@ mod tests {
         assert_eq!(p.tax_brackets.single[3].over, Money::from_dollars(7_200));
         assert_eq!(p.tax_brackets.single[3].rate, Rate::percent("4.5").unwrap());
         assert_eq!(p.tax_brackets.mfj[1].over, Money::from_dollars(7_500));
+        assert_eq!(p.tax_table.table_ceiling, Money::from_dollars(95_000));
         assert_eq!(
-            p.tax_table.over_100k_base_single_mfs,
-            Money::from_cents(428_525)
+            p.tax_table.over_ceiling_base_single_mfs,
+            Money::from_dollars(4_060)
         );
         assert_eq!(
-            p.tax_table.over_100k_base_mfj_hoh_qss,
-            Money::from_cents(407_050)
+            p.tax_table.over_ceiling_base_mfj_hoh_qss,
+            Money::from_dollars(3_845)
         );
         assert_eq!(p.exemptions.age_65_born_on_or_before, "1962-01-01");
 
@@ -2377,6 +2376,26 @@ mod tests {
             Money::from_dollars(1_931)
         );
         assert_eq!(
+            compute_ok_tax(p, FilingStatus::Mfj, Money::from_dollars(14_775)),
+            Money::from_dollars(235)
+        );
+        assert_eq!(
+            compute_ok_tax(p, FilingStatus::Single, Money::from_dollars(91_025)),
+            Money::from_dollars(3_881)
+        );
+        assert_eq!(
+            compute_ok_tax(p, FilingStatus::Mfj, Money::from_dollars(91_025)),
+            Money::from_dollars(3_667)
+        );
+        assert_eq!(
+            compute_ok_tax(p, FilingStatus::Single, Money::from_dollars(94_999)),
+            Money::from_dollars(4_059)
+        );
+        assert_eq!(
+            compute_ok_tax(p, FilingStatus::Single, Money::from_dollars(95_000)),
+            Money::from_dollars(4_060)
+        );
+        assert_eq!(
             compute_ok_tax(p, FilingStatus::Single, Money::from_dollars(100_000)),
             Money::from_dollars(4_285)
         );
@@ -2385,8 +2404,16 @@ mod tests {
             Money::ZERO
         );
         assert_eq!(
+            compute_ok_tax(p, FilingStatus::Mfj, Money::from_dollars(94_999)),
+            Money::from_dollars(3_844)
+        );
+        assert_eq!(
+            compute_ok_tax(p, FilingStatus::Mfj, Money::from_dollars(95_000)),
+            Money::from_dollars(3_845)
+        );
+        assert_eq!(
             compute_ok_tax(p, FilingStatus::Mfj, Money::from_dollars(100_000)),
-            Money::from_dollars(4_071)
+            Money::from_dollars(4_070)
         );
         assert_eq!(
             compute_ok_tax(p, FilingStatus::Mfj, Money::from_dollars(135_300)),

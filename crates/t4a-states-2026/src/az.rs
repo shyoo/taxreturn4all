@@ -6,9 +6,8 @@
 //! `crates/t4a-states-2026/params/az.toml`:
 //! - Indexed TY2026 standard deduction (`$16,100` Single/MFS, `$24,150` HOH/QSS, `$32,200` MFJ)
 //!   — unprorated on Form 140PY, prorated by `Line 27` on Form 140NR
-//! - H.B. 4168 § 16 charitable standard deduction increase (`100%` up to `$1,000` Single/MFS
-//!   or `$2,000` MFJ; unprorated on Form 140PY, prorated by `Line 27` on Form 140NR; `hoh`/`qss`
-//!   guarded `Unsupported` as `az.hoh_charitable_std_ded_2026`)
+//! - H.B. 4168 § 16 charitable standard deduction increase (`100%` up to `$1,000` Single/HOH/MFS
+//!   or `$2,000` MFJ; QSS maps to `$1,000`; unprorated on Form 140PY, prorated by `Line 27` on Form 140NR)
 //! - H.B. 4168 § 18 Dependent Tax Credit (`$125` under age 17, `$25` age `17+`, prorated by
 //!   `Line 27` for PY/NR before `$200k/$400k` 5%-per-`$1,000` phaseout)
 //! - Age 65+ exemption (`$2,100` for `dob <= 1962-01-01`), blind (`$1,500`), prorated by
@@ -17,8 +16,8 @@
 //! - Form 309 Credit for Taxes Paid to Another State or Country (4-decimal Lines 10 & 15 capped
 //!   at `1.0000`, applied after all other credits, with reverse-credit rules for `CA/IN/OR/VA`)
 //! - Explicit `Unsupported` boundaries for `az.itemized_salt_cap_2026` (`us.scha.l5d > $10,000`),
-//!   `az.sch1a_subtractions_2026` (`A.R.S. § 43-1022(31)-(35)` tips/overtime/senior deduction),
-//!   `az.hoh_charitable_std_ded_2026`, `az.sbi_elected`, and `az.unsupported.*`.
+//!   `az.sch1a_subtractions_2026` (`A.R.S. § 43-1022(31)-(35)` tips/overtime/senior deduction, Form 140 p.20 Lines T-V),
+//!   `az.sbi_elected`, and `az.unsupported.*`.
 
 use std::sync::{Arc, OnceLock};
 
@@ -38,17 +37,15 @@ use t4a_states_common::{
 /// Verbatim Arizona TY2026 parameter file.
 pub const PARAMS_TOML: &str = include_str!("../params/az.toml");
 
-const C_FORM140: &str =
-    "AZ H.B. 4168 (Laws 2026, Ch. 140, azleg.hb4168.2026); AZ Form 140 (2025) pp.1-3 baseline";
-const C_FORM140NR: &str = "AZ H.B. 4168 (Laws 2026, Ch. 140, azleg.hb4168.2026); AZ Form 140PY / 140NR / i140py / i140nr (2025) baseline";
+const C_FORM140: &str = "AZ H.B. 4168 (Laws 2026, Ch. 140, azleg.hb4168.2026); AZ Form 140 / i140 (2026) (azdor.f140.2026, azdor.i140.2026)";
+const C_FORM140NR: &str = "AZ H.B. 4168 (Laws 2026, Ch. 140, azleg.hb4168.2026); AZ Form 140PY / 140NR (2026) (azdor.f140py.2026, azdor.f140nr.2026)";
 const C_FORM309: &str = "A.R.S. §§ 43-1071, 43-1096; AZ Form 309 / i309 (2025) baseline";
 const C_TAX_RATE: &str =
     "AZ Form 140ES (2026) (azdor.f140es.2026); A.R.S. § 43-1011 (azleg.ars43_1011.2026)";
-const C_SUBTRACTIONS: &str = "A.R.S. § 43-1022 (azleg.ars43_1022.2026); H.B. 4168 § 15; AZ Form 140 Instructions (2025) pp.13-16 baseline";
+const C_SUBTRACTIONS: &str = "A.R.S. § 43-1022 (azleg.ars43_1022.2026); H.B. 4168 § 15; AZ Form 140 Instructions (2026) (azdor.i140.2026)";
 const C_EXEMPTIONS: &str =
-    "A.R.S. § 43-1023 (azleg.ars43_1023.2026); AZ Form 140 Instructions (2025) pp.6, 20-21 (+1 yr)";
-const C_DEDUCTION: &str =
-    "A.R.S. §§ 43-1041, 43-1042 (azleg.ars43_1041.2026, azleg.ars43_1042.2026); H.B. 4168 §§ 16-17";
+    "A.R.S. § 43-1023 (azleg.ars43_1023.2026); AZ Form 140 Instructions (2026) (azdor.i140.2026)";
+const C_DEDUCTION: &str = "A.R.S. §§ 43-1041, 43-1042 (azleg.ars43_1041.2026, azleg.ars43_1042.2026); H.B. 4168 §§ 16-17; AZ Form 140 Instructions (2026) p.21 (azdor.i140.2026)";
 const C_CREDITS: &str =
     "A.R.S. §§ 43-1073, 43-1073.01, 43-1072.01; H.B. 4168 § 18 (azleg.hb4168.2026)";
 
@@ -295,7 +292,7 @@ impl StateModule for Arizona2026 {
     }
 
     fn form_required(&self, _form: &str, _graph: &Graph) -> Option<bool> {
-        // Paper PDF export is disabled for TY2026 pending 2026 Form 140 release.
+        // TY2026 paper PDF export is disabled pending 2026 AcroForm field-map verification.
         Some(false)
     }
 
@@ -318,10 +315,10 @@ impl StateModule for Arizona2026 {
             ]
         };
         let mut attachments = vec![
-            "TY2026 paper Form 140 PDF export is disabled pending 2026 AZDOR Form 140 release."
+            "TY2026 paper Form 140 PDF export is disabled pending 2026 AcroForm field-map verification."
                 .into(),
             "Attach Forms W-2, W-2G, and 1099 showing Arizona income tax withheld.".into(),
-            "Mailing addresses carried from azdor.i140.2025 pp.30, 33 pending 2026 Form 140."
+            "Mailing addresses verified against 2026 Form 140 Instructions p.30 (azdor.i140.2026)."
                 .into(),
         ];
         if due > Money::ZERO {
@@ -1825,18 +1822,13 @@ fn register_az_rules(g: &mut Graph) -> Result<(), GraphError> {
                 return Money::ZERO;
             }
             let base_bump = match parse_status(ctx) {
-                FilingStatus::Single | FilingStatus::Mfs => eligible
+                FilingStatus::Single
+                | FilingStatus::Mfs
+                | FilingStatus::Hoh
+                | FilingStatus::Qss => eligible
                     .mul_rate_dollars(charity_rate)
                     .min(charity_cap_single),
                 FilingStatus::Mfj => eligible.mul_rate_dollars(charity_rate).min(charity_cap_mfj),
-                FilingStatus::Hoh | FilingStatus::Qss => {
-                    ctx.emit_unsupported(
-                        "Arizona A.R.S. § 43-1041(I)(2) omits an explicit head of household cap for the TY2026 charitable standard deduction increase pending 2026 Form 140 instructions",
-                        vec!["az.hoh_charitable_std_ded_2026".into()],
-                        Some(C_DEDUCTION.into()),
-                    );
-                    return Money::ZERO;
-                }
             };
             if parse_residency(ctx) == Residency::Nonresident {
                 let ratio = ctx.get_rate("az.nr.l27").unwrap_or(Rate::ZERO);
@@ -2594,14 +2586,21 @@ mod tests {
         g.set_value("us.taxpayer.dob", Value::Date(Date::new(1962, 1, 2)));
         assert_eq!(g.get_value("az.f140.box8").as_integer(), Some(0));
 
-        // HOH with charitable > $0 triggers az.hoh_charitable_std_ded_2026
+        // HOH with charitable > $0 receives 100% up to $1,000 cap (2026 Form 140 Instructions p.21 Line 44)
         g.set_value("us.filing_status", Value::Enum("hoh".into()));
-        assert!(g.get_diagnostics().iter().any(|d| {
-            d.severity == Severity::Unsupported
-                && d.ids
-                    .iter()
-                    .any(|id| id == "az.hoh_charitable_std_ded_2026")
-        }));
+        g.set_value(
+            "az.f140.charitable_cash",
+            Value::Money(Money::from_dollars(1_250)),
+        );
+        assert_eq!(
+            g.get_value("az.f140.l44").as_money(),
+            Some(Money::from_dollars(1_000))
+        );
+        assert!(
+            !g.get_diagnostics()
+                .iter()
+                .any(|d| d.severity == Severity::Unsupported)
+        );
 
         // us.sch1a.l30 (vehicle loan interest) expired Dec 31, 2025 -> NO az.sch1a_subtractions_2026
         let mut g2 = Graph::new();
@@ -2657,7 +2656,7 @@ mod tests {
             ),
             (
                 include_str!("../../../fixtures/states/2026/az/az-hoh-charity-boundary.toml"),
-                vec!["az.hoh_charitable_std_ded_2026".to_string()],
+                vec![],
             ),
             (
                 include_str!(

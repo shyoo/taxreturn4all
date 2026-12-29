@@ -312,10 +312,10 @@ fn list_jurisdictions_and_list_forms_reflect_active_return() {
             .any(|j| j.code == "ny" && j.display_name == "New York")
     );
     let jurs_2026 = list_jurisdictions(state(), Some(2026)).unwrap();
-    assert_eq!(jurs_2026.len(), 41);
+    assert_eq!(jurs_2026.len(), 42);
     for code in [
-        "ca", "ny", "ga", "il", "nj", "wa", "oh", "mi", "ia", "ky", "al", "ct", "wi", "ne", "mn",
-        "pr", "ri", "vt",
+        "ca", "ny", "ga", "il", "nj", "nm", "wa", "oh", "mi", "ia", "ky", "al", "ct", "wi", "ne",
+        "mn", "pr", "ri", "vt",
     ] {
         assert!(jurs_2026.iter().any(|j| j.code == code), "missing {code}");
     }

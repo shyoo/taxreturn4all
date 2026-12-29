@@ -6,7 +6,7 @@
 | Form | Arizona Form 140 (Resident Personal Income Tax Return) |
 | Tax year | 2026 |
 | Author | Antigravity |
-| Verifier | verified (independent review, 2026-11-26) |
+| Verifier | verified (independent review, 2026-11-26; updated 2026-12-28 for published 2026 Form 140 — verified by independent TY2026 Spec Verifier, 2026-12-28) |
 
 ## Primary sources
 
@@ -25,7 +25,7 @@
 | 2026 Primary | `azleg.ars43_1073.2026` | `A.R.S. § 43-1073` | Family Income Tax Credit (`$40`/person, `$120`/`$240` cap) |
 | 2026 Primary | `azleg.ars43_1073_01.2026` | `A.R.S. § 43-1073.01` | Dependent Tax Credit (`$125` age `< 17`, `$25` age `17+`, `$200k`/`$400k` phaseout) |
 | 2026 Primary | `azleg.ars43_1072_01.2026` | `A.R.S. § 43-1072.01` | Increased Excise Tax Credit (`$25`/person, `$100` cap, FAGI `<= $12,500` / `$25,000`) |
-| Baseline Structural Reference | `azdor.b140.2025`, `f140.2025`, `i140.2025` | 2025 Arizona Form 140 Booklet, Form, and Instructions | Baseline Form 140 line numbers and Table V phaseout mechanics (`2026 Form 140` PDF not yet released) |
+| Baseline Structural Reference | `azdor.b140.2025`, `f140.2025`, `i140.2025` | 2025 Arizona Form 140 Booklet, Form, and Instructions | Superseded by pinned 2026 forms `azdor.f140.2026`, `azdor.i140.2026`, `azdor.f140py.2026`, `azdor.f140nr.2026` (2026 Form 140 Instructions p. 21 Line 44 confirms `$1,000` HOH/Single/MFS charitable std-ded cap) |
 
 ## Scope
 
@@ -36,7 +36,7 @@ Covers **Tier 1** calculation of Arizona **Form 140** for **full-year Arizona re
   - Core Form 140 additions (`l15` non-AZ muni interest) and subtractions (`l24` 25% post-2011 LTCG, `l28` U.S. govt interest, `l29a` public pension up to `$2,500`/person, `l29b` 100% military retirement, `l30` Social Security).
   - Exemptions (`l38` age 65+ `$2,100` for `dob <= 1962-01-01` / `dob < 1962-01-02`, `l39` blind `$1,500`, `l41` qualifying parents/grandparents `$10,000` if applicable).
   - **TY2026 Standard Deduction (`l43`, `A.R.S. § 43-1041(A),(H)`):** Adjusted for inflation under `IRC § 63(c)` (`irs.rp-25-32.2025 § 4.14`): **`$16,100`** (`single`/`mfs`), **`$24,150`** (`hoh`/`qss`), **`$32,200`** (`mfj`).
-  - **TY2026 Charitable Standard Deduction Increase (`l44`, `A.R.S. § 43-1041(I)(2)`, H.B. 4168 § 16):** **`100%`** of `IRC § 170(c)` charitable contributions, capped at **`$1,000`** (`single`/`mfs`) or **`$2,000`** (`mfj`) — **`hoh` guarded** pending AZDOR `2026 Form 140` clarification because enacted `§ 43-1041(I)(2)` omits an explicit `head of household` clause!
+  - **TY2026 Charitable Standard Deduction Increase (`l44`, `A.R.S. § 43-1041(I)(2)`, H.B. 4168 § 16, `azdor.i140.2026` p. 21 Line 44):** **`100%`** of `IRC § 170(c)` charitable contributions, capped at **`$1,000`** (`single`/`hoh`/`mfs`; `qss` maps to `$1,000`) or **`$2,000`** (`mfj`) — HOH unblocked 2026-12-28 per published 2026 Form 140 Instructions p. 21!
   - **`2.5%`** flat rate (`l46`, `azdor.f140es.2026`).
   - **TY2026 Dependent Tax Credit (`l49`, `A.R.S. § 43-1073.01`, H.B. 4168 § 18):** **`$125`** per dependent under age 17 (up from `$100`), `$25` per dependent age `17+`, phased out by 5% per `$1,000` (or fraction) above `$200,000` (`single`/`hoh`/`mfs`) or `$400,000` (`mfj`).
   - Family Income Tax Credit (`l50`, `A.R.S. § 43-1073`) and Increased Excise Tax Credit (`l56`, `A.R.S. § 43-1072.01`).
@@ -93,7 +93,7 @@ Covers **Tier 1** calculation of Arizona **Form 140** for **full-year Arizona re
 | `az.f140.l40`..`l41` | Other / Qualifying parent exemptions | `$0` in Tier 1 (`Unsupported` if `box40E > 0` or `l41 > 0`) | whole dollars | `azleg.ars43_1023.2026` |
 | `az.f140.l42` | Arizona Adjusted Gross Income | `max(0, l37 - (l38 + l39 + l40 + l41))` | whole dollars | `azdor.i140.2025` line 42 |
 | `az.f140.l43` | Standard or itemized deduction | Larger of Standard Deduction (**`$16,100`** single/mfs; **`$32,200`** mfj; **`$24,150`** hoh/qss; `$0` if MFS spouse itemizes) or AZ Itemized Deductions (guarded `Unsupported` if `us.scha.l5d > $10,000` per H.B. 4168 `$10,000` SALT cap or medical/credit adj.) | whole dollars | `azleg.ars43_1041.2026` `(A),(H)`; `azleg.hb4168.2026` § 16–17; `irs.rp-25-32.2025` § 4.14 |
-| `az.f140.l44` | Increased std deduction for charitable gifts | If Standard Deduction (`43S`) and eligible `IRC § 170(c)` gifts (net of gifts claimed for AZ tax credits) `> 0`: for `single`/`mfs`: `min($1,000, gifts)`; for `mfj`: `min($2,000, gifts)`; for `hoh`/`qss`: **`Unsupported` (`az.hoh_charitable_std_ded_2026`)** pending AZDOR form guidance (`§ 43-1041(I)(2)` omits HOH). Else `$0`. | whole dollars | `azleg.ars43_1041.2026` `(I)(2)`; `azleg.hb4168.2026` § 16 p. 30 |
+| `az.f140.l44` | Increased std deduction for charitable gifts | If Standard Deduction (`43S`) and eligible `IRC § 170(c)` gifts (net of gifts claimed for AZ tax credits) `> 0`: for `single`/`hoh`/`mfs`/`qss`: `min($1,000, gifts)`; for `mfj`: `min($2,000, gifts)`. Else `$0`. | whole dollars | `azleg.ars43_1041.2026` `(I)(2)`; `azleg.hb4168.2026` § 16 p. 30; `azdor.i140.2026` p. 21 Line 44 |
 | `az.f140.l45` | Arizona Taxable Income | `max(0, l42 - l43 - l44)` | whole dollars | `azdor.i140.2025` line 45 |
 | `az.f140.l46` | Tax (`2.5%` flat rate) | `round_dollars(l45 * 2.5%)` | whole dollars | `azdor.f140es.2026`; `azleg.ars43_1011.2026` |
 | `az.f140.l47`..`l48` | Recapture / Subtotal of tax | `l46` (`l47 = $0` in Tier 1) | whole dollars | `azdor.i140.2025` lines 47–48 |

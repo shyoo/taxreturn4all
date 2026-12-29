@@ -1,12 +1,12 @@
 # Hawaii parameters for tax year 2026 (returns filed in 2027).
 #
 # Every group carries `source`: citations into documents registered in
-# research/sources/hi-2026.toml (and baseline 2025 Form N-11 structural references).
+# research/sources/hi-2026.toml.
 # Amounts are dollar strings (parsed into Money); rates are percent strings ("1.4" = 1.4%).
 # Filing-status keys: single | mfj | mfs | hoh | qss.
 
 [tax_brackets]
-source = "hileg.hrs235_51.2026 (HRS § 235-51; Act 46, SLH 2024); hidotax.ann2026_06.2026 pp.1-2; hidotax.n11ins.2025 p.48 baseline"
+source = "hileg.hrs235_51.2026 (HRS § 235-51; Act 46, SLH 2024); hidotax.ann2026_06.2026 pp.1-2; hidotax.n11ins.2026 p.48"
 note = "HRS § 235-51 widened 12-bracket progressive rate schedules for taxable years beginning after Dec. 31, 2024 (applying through TY2026; Act 24 SLH 2026 changes apply beginning TY2027). Continuous eval_brackets matches hi-2025; taxable income under $100,000 uses the $50-band Tax Table."
 single = [
     { over = "0", rate = "1.4" },
@@ -80,19 +80,19 @@ qss = [
 ]
 
 [tax_table]
-source = "hileg.hrs235_51.2026; hidotax.n11ins.2025 p.21, pp.36-47 baseline (Hawaii Tax Table)"
+source = "hileg.hrs235_51.2026; hidotax.n11ins.2026 (Hawaii Tax Table)"
 note = "Taxable income less than $100,000 uses $50-wide bands [lo, lo+50) evaluated at midpoint lo+25 and rounded to nearest dollar."
 use_table_below = "100000"
 band_width = "50"
 
 [capital_gains]
-source = "hileg.hrs235_51.2026 (HRS § 235-51(f)); hidotax.n11ins.2025 p.21, p.33 baseline"
+source = "hileg.hrs235_51.2026 (HRS § 235-51(f)); hidotax.n11ins.2026"
 note = "Alternative maximum 7.25% tax rate on Hawaii net capital gain above the ordinary-income floor (7.2% bracket top: $24k Single/MFS, $36k HoH, $48k MFJ/QSS)."
 alt_rate = "7.25"
 ordinary_floor = { single = "24000", mfs = "24000", hoh = "36000", mfj = "48000", qss = "48000" }
 
 [standard_deduction]
-source = "hileg.hrs235_2_4.2026 (HRS § 235-2.4(a)(2)(F), (a)(3)); hidotax.n11.2025 p.2 Line 23 baseline"
+source = "hileg.hrs235_2_4.2026 (HRS § 235-2.4(a)(2)(F), (a)(3)); hidotax.n11.2026; hidotax.n11ins.2026 p.2"
 note = "TY2026 statutory standard deduction step-up under HRS § 235-2.4(a)(2)(F): $8,000 Single/MFS, $12,000 HoH, $16,000 MFJ/QSS. Dependent filers remain limited to min(status_std, max($500, earned_income))."
 single = "8000"
 mfj = "16000"
@@ -102,7 +102,7 @@ qss = "16000"
 dependent_min = "500"
 
 [exemptions]
-source = "hileg.hrs235_54.2026 (HRS § 235-54); hidotax.n11.2025 p.1 Lines 6a-6e, p.3 Line 25 baseline"
+source = "hileg.hrs235_54.2026 (HRS § 235-54); hidotax.n11.2026"
 note = "$1,144 per personal/spouse/dependent exemption plus extra $1,144 for taxpayer or spouse age 65+ as of Jan. 1, 2027 (dob < 1962-01-02). Certified disability exemption is $7,000 per qualifying taxpayer/spouse in lieu of regular and dependent/age exemptions."
 personal = "1144"
 age_65_plus = "1144"
@@ -117,7 +117,7 @@ social_security_exempt_rate = "100"
 us_obligations_exempt_rate = "100"
 
 [filing_requirements]
-source = "hileg.hrs235_2_4.2026; hileg.hrs235_54.2026; hidotax.n11ins.2025 p.4 baseline"
+source = "hileg.hrs235_2_4.2026; hileg.hrs235_54.2026; hidotax.n11ins.2026 p.5"
 single_under_65 = "9144"
 single_65_plus = "10288"
 mfs_under_65 = "9144"

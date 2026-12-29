@@ -1,0 +1,15 @@
+# New Mexico Taxation and Revenue Department sources, tax year 2026.
+# Statutory brackets (2024 HB 252), exemptions, medical care credit, capital gains deduction,
+# Social Security exemption (2022 HB 163), Working Families Tax Credit, and baseline PIT-1 /
+# PIT-ADJ / PIT-RC form structures remain registered in research/sources/nm-2025.toml.
+
+[[source]]
+id = "nm-trd.child-tax-credit.2026"
+title = "New Mexico Personal Income Tax — Child Tax Credit (2026 Table)"
+publisher = "NM-TRD"
+url = "https://www.tax.newmexico.gov/new-mexico-child-tax-credit/"
+format = "html"
+revision = "2026-12-21"
+retrieved = "2026-12-28"
+sha256 = "93063020aa0f36b22275bcf96b880ae2a388caf83fe6b2d506a3fe7e3e9ff140"
+notes = "Official NM-TRD page publishing the CPI-adjusted TY2026 refundable Child Income Tax Credit amounts per qualifying child ($656 / $437 / $218 / $109 / $82 / $54 / $27; NMSA § 7-2-18.34)."

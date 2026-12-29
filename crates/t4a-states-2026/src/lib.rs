@@ -28,6 +28,7 @@ pub mod nc;
 pub mod ne;
 pub mod nh;
 pub mod nj;
+pub mod nm;
 pub mod nv;
 pub mod oh;
 pub mod ok;
@@ -70,6 +71,7 @@ pub fn register_all(registry: &mut StateRegistry) {
     registry.register(ne::module());
     registry.register(nh::module());
     registry.register(nj::module());
+    registry.register(nm::module());
     registry.register(nv::module());
     registry.register(oh::module());
     registry.register(ok::module());
@@ -127,15 +129,15 @@ mod tests {
     use super::*;
 
     #[test]
-    fn register_all_registers_all_39_ty2026_states() {
+    fn register_all_registers_all_40_ty2026_states() {
         let mut registry = StateRegistry::new();
         register_all(&mut registry);
         assert_eq!(
             registry.available_states(2026),
             vec![
                 "ak", "al", "az", "co", "ct", "de", "fl", "ga", "hi", "ia", "il", "in", "ks", "ky",
-                "la", "mi", "mn", "mo", "ms", "nc", "ne", "nh", "nj", "nv", "oh", "ok", "pa", "pr",
-                "ri", "sd", "tn", "tx", "ut", "va", "vt", "wa", "wi", "wv", "wy"
+                "la", "mi", "mn", "mo", "ms", "nc", "ne", "nh", "nj", "nm", "nv", "oh", "ok", "pa",
+                "pr", "ri", "sd", "tn", "tx", "ut", "va", "vt", "wa", "wi", "wv", "wy"
             ]
         );
     }

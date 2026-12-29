@@ -2,9 +2,9 @@
 //! Part-Year NJ-1040 & Schedule NJ-COJ + Worksheet I).
 //!
 //! Implements Tier 1 & Tier 2 rules for New Jersey (`StateTaxRegime::Progressive`, Table A &
-//! Table B progressive brackets + non-blocking `Info` diagnostic when `$0 < taxable < $100,000`
-//! pending printed 2026 `$50`-bin Tax Table) per `research/specs/2026/nj/resident.md`,
-//! `research/specs/2026/nj/phase2.md`, and `params/nj.toml`:
+//! Table B progressive brackets + `$50`-bin Tax Table `< $100,000` per `nj-dot.nj1040i.2026`
+//! pp.54–62) per `research/specs/2026/nj/resident.md`, `research/specs/2026/nj/phase2.md`,
+//! and `params/nj.toml`:
 //! - Regular, Senior (65+), Blind/Disabled, Veteran, Dependent, and College exemptions (Lines 6–13,
 //!   prorated by `months_resident / 12` for part-year residents)
 //! - W-2 wages, taxable interest (excluding U.S. Treasury/Savings Bonds), non-NJ municipal bonds,
@@ -43,18 +43,17 @@ use t4a_states_common::{
 /// Verbatim New Jersey TY2026 parameter file.
 pub const PARAMS_TOML: &str = include_str!("../params/nj.toml");
 
-const C_NJ1040: &str =
-    "nj-dot.nj1040es.2026; nj-dot.nj1040esi.2026 pp.1-4; nj-dot.nj1040.2025/nj1040i.2025 baseline";
-const C_EXEMPTIONS: &str = "nj-dot.nj1040esi.2026 pp.2, 4 Line 4; nj-dot.nj1040.2025 baseline";
-const C_INCOME: &str = "nj-dot.nj1040esi.2026 p.4 Line 1; nj-dot.nj1040i.2025 pp.8-15 baseline";
-const C_PENSION: &str = "nj-dot.nj1040esi.2026 p.2, p.4 Lines 2-3; nj-dot.nj1040i.2025 baseline";
-const C_MEDICAL: &str = "nj-dot.nj1040esi.2026 p.2, p.4 Line 6";
-const C_PROPTAX: &str = "nj-dot.njit35.2026; nj-dot.nj1040esi.2026 pp.1, 4 Line 14";
-const C_TAX: &str = "nj-dot.nj1040esi.2026 p.3 Table A & Table B, p.4 Line 16";
-const C_PAYMENTS: &str = "nj-dot.nj1040es.2026; nj-dot.nj1040esi.2026 pp.1-2, 4";
-const C_PARTYEAR: &str = "nj-dot.nj1040i.2025 pp.7, 28-30, 35, 41 baseline; nj-dot.njit35.2026";
-const C_NR: &str = "nj-dot.nj1040nr.2025; nj-dot.nj1040nri.2025 pp.3, 23, 25, 33; nj-dot.njwt.2026";
-const C_COJ: &str = "nj-dot.schedulenjcoj.2025; nj-dot.nj1040i.2025 pp.31-34 (Worksheet I)";
+const C_NJ1040: &str = "nj-dot.nj1040.2026; nj-dot.nj1040i.2026";
+const C_EXEMPTIONS: &str = "nj-dot.nj1040i.2026; nj-dot.nj1040.2026";
+const C_INCOME: &str = "nj-dot.nj1040i.2026; nj-dot.nj1040.2026";
+const C_PENSION: &str = "nj-dot.nj1040i.2026 pp.20-21 (Lines 28a-28b, Worksheet D)";
+const C_MEDICAL: &str = "nj-dot.nj1040i.2026; nj-dot.nj1040.2026";
+const C_PROPTAX: &str = "nj-dot.njit35.2026; nj-dot.nj1040i.2026";
+const C_TAX: &str = "nj-dot.nj1040i.2026 pp.54-63 (Tax Table & Rate Schedules)";
+const C_PAYMENTS: &str = "nj-dot.nj1040.2026; nj-dot.nj1040i.2026";
+const C_PARTYEAR: &str = "nj-dot.nj1040i.2026; nj-dot.njit35.2026";
+const C_NR: &str = "nj-dot.nj1040nr.2026; nj-dot.nj1040nri.2026; nj-dot.njwt.2026";
+const C_COJ: &str = "nj-dot.nj1040i.2026; nj-dot.schedulenjcoj.2025 baseline";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum ResidencyMode {
@@ -186,12 +185,68 @@ pub struct PropertyTaxParams {
 
 #[derive(Debug, Clone, Deserialize)]
 #[serde(deny_unknown_fields)]
+pub struct StatusMoneyMap {
+    pub single: Money,
+    pub mfs: Money,
+    pub mfj: Money,
+    pub hoh: Money,
+    pub qss: Money,
+}
+
+impl StatusMoneyMap {
+    fn for_status(&self, status: FilingStatus) -> Money {
+        match status {
+            FilingStatus::Single => self.single,
+            FilingStatus::Mfs => self.mfs,
+            FilingStatus::Mfj => self.mfj,
+            FilingStatus::Hoh => self.hoh,
+            FilingStatus::Qss => self.qss,
+        }
+    }
+}
+
+#[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct StatusRateMap {
+    #[serde(deserialize_with = "deserialize_percent_rate")]
+    pub single: Rate,
+    #[serde(deserialize_with = "deserialize_percent_rate")]
+    pub mfs: Rate,
+    #[serde(deserialize_with = "deserialize_percent_rate")]
+    pub mfj: Rate,
+    #[serde(deserialize_with = "deserialize_percent_rate")]
+    pub hoh: Rate,
+    #[serde(deserialize_with = "deserialize_percent_rate")]
+    pub qss: Rate,
+}
+
+impl StatusRateMap {
+    fn for_status(&self, status: FilingStatus) -> Rate {
+        match status {
+            FilingStatus::Single => self.single,
+            FilingStatus::Mfs => self.mfs,
+            FilingStatus::Mfj => self.mfj,
+            FilingStatus::Hoh => self.hoh,
+            FilingStatus::Qss => self.qss,
+        }
+    }
+}
+
+#[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct PensionExclusionParams {
     pub source: String,
-    pub tier1_supported: bool,
     pub min_age: i32,
     pub income_cliff: Money,
+    pub tier1_max_income: Money,
+    pub tier2_max_income: Money,
+    pub tier3_max_income: Money,
+    pub tier1_cap: StatusMoneyMap,
+    pub tier2_rate: StatusRateMap,
+    pub tier3_rate: StatusRateMap,
     pub other_retirement_earned_income_limit: Money,
+    pub special_exclusion_mfj_hoh_qss: Money,
+    pub special_exclusion_single_mfs: Money,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -401,11 +456,112 @@ fn count_dependent_children_and_other(ctx: &EvalContext) -> (i64, i64) {
     (dep_children, other_deps)
 }
 
+fn pension_chart_max(
+    ctx: &EvalContext,
+    p: &Params,
+    status: FilingStatus,
+    l27: Money,
+    pct_base: Money,
+) -> Money {
+    let pe = &p.pension_exclusion;
+    if l27 > pe.income_cliff {
+        return Money::ZERO;
+    }
+    if l27 <= pe.tier1_max_income {
+        let cap = pe.tier1_cap.for_status(status);
+        if ResidencyMode::from_ctx(ctx) == ResidencyMode::PartYearResident {
+            prorate_by_months(cap, part_year_months(ctx, p), true)
+        } else {
+            cap
+        }
+    } else if l27 <= pe.tier2_max_income {
+        pct_base.mul_rate_dollars(pe.tier2_rate.for_status(status))
+    } else {
+        pct_base.mul_rate_dollars(pe.tier3_rate.for_status(status))
+    }
+}
+
+fn compute_pension_exclusion_l28a(ctx: &EvalContext, p: &Params) -> Money {
+    let pe = &p.pension_exclusion;
+    let l27 = ctx.get_money("nj.nj1040.l27");
+    if l27 > pe.income_cliff {
+        return Money::ZERO;
+    }
+    let status = FilingStatus::from_ctx(ctx);
+    let tp_ok = is_age_62_or_disabled(ctx, "taxpayer", pe.min_age);
+    let sp_ok = status == FilingStatus::Mfj && is_age_62_or_disabled(ctx, "spouse", pe.min_age);
+    if !tp_ok && !sp_ok {
+        return Money::ZERO;
+    }
+
+    let l20a = ctx.get_money("nj.nj1040.l20a");
+    let eligible_l20a = if tp_ok && (status != FilingStatus::Mfj || sp_ok) {
+        l20a
+    } else {
+        let mut owned_pension = Money::ZERO;
+        for base in doc_bases(ctx, "1099-r") {
+            let owner = ctx.get_str(&format!("{base}.owner")).unwrap_or("taxpayer");
+            let matches_eligible = (owner != "spouse" && tp_ok) || (owner == "spouse" && sp_ok);
+            if matches_eligible {
+                let box2a_id = format!("{base}.box2a");
+                let amt = if !ctx.get(&box2a_id).is_absent() {
+                    ctx.get_money(&box2a_id)
+                } else {
+                    ctx.get_money(&format!("{base}.box1"))
+                };
+                owned_pension += amt.non_negative();
+            }
+        }
+        owned_pension.min(l20a).round_dollars()
+    };
+
+    let cap = pension_chart_max(ctx, p, status, l27, eligible_l20a);
+    eligible_l20a.min(cap).non_negative().round_dollars()
+}
+
+fn compute_other_retirement_l28b(ctx: &EvalContext, p: &Params) -> Money {
+    let pe = &p.pension_exclusion;
+    let l27 = ctx.get_money("nj.nj1040.l27");
+    if l27 > pe.income_cliff {
+        return Money::ZERO;
+    }
+    let status = FilingStatus::from_ctx(ctx);
+    let tp_age62 = age_on_dec31_2026(ctx, "taxpayer").is_some_and(|a| a >= pe.min_age);
+    let sp_age62 = status == FilingStatus::Mfj
+        && age_on_dec31_2026(ctx, "spouse").is_some_and(|a| a >= pe.min_age);
+    if !tp_age62 && !sp_age62 {
+        return Money::ZERO;
+    }
+    let earned_business = ctx.get_money("nj.nj1040.l15")
+        + ctx.get_money("nj.nj1040.l18")
+        + ctx.get_money("nj.nj1040.l21")
+        + ctx.get_money("nj.nj1040.l22");
+    if earned_business > pe.other_retirement_earned_income_limit {
+        return Money::ZERO;
+    }
+    let l28a = ctx.get_money("nj.nj1040.l28a");
+    let max_excl = pension_chart_max(ctx, p, status, l27, l27);
+    (max_excl - l28a).non_negative().round_dollars()
+}
+
 fn compute_nj_tax(p: &Params, status: FilingStatus, taxable_income: Money) -> Money {
     if taxable_income <= Money::ZERO {
         return Money::ZERO;
     }
-    eval_brackets(taxable_income, p.tax_brackets.for_status(status)).round_dollars()
+    let brackets = p.tax_brackets.for_status(status);
+    if taxable_income < p.tax_table.use_table_below {
+        let bin = p.tax_table.bin_size;
+        if taxable_income < bin {
+            return Money::ZERO;
+        }
+        let bin_cents = bin.cents();
+        let half_bin_cents = bin_cents / 2;
+        let bin_floor = (taxable_income.cents() / bin_cents) * bin_cents;
+        let midpoint = Money::from_cents(bin_floor + half_bin_cents);
+        eval_brackets(midpoint, brackets).round_dollars()
+    } else {
+        eval_brackets(taxable_income, brackets).round_dollars()
+    }
 }
 
 fn raw_property_tax_paid(ctx: &EvalContext, p: &PropertyTaxParams) -> (bool, Money) {
@@ -807,7 +963,7 @@ fn register_nj_exemptions(g: &mut Graph, p: &Params) -> Result<(), GraphError> {
     )
 }
 
-fn register_nj_income_and_exclusions(g: &mut Graph) -> Result<(), GraphError> {
+fn register_nj_income_and_exclusions(g: &mut Graph, p: &Params) -> Result<(), GraphError> {
     money_node(
         g,
         "nj.nj1040.l15",
@@ -1010,24 +1166,49 @@ fn register_nj_income_and_exclusions(g: &mut Graph) -> Result<(), GraphError> {
         },
     )?;
 
+    let pe_a = p.clone();
     money_node(
         g,
         "nj.nj1040.l28a",
         "Pension / retirement exclusion",
-        "$0 when ineligible (l27 > $150,000 or age < 62); guarded Unsupported in nj.scope when eligible pending NJ-1040I (2026)",
+        "If l27 <= $150,000 and age >= 62 or disabled: min(eligible_l20a, chart_max(status, l27, pct_base = eligible_l20a; PY prorated <= $100k))",
         C_PENSION,
-        &[],
-        |_ctx| Money::ZERO,
+        &[
+            "us.filing_status",
+            "us.taxpayer.dob",
+            "us.spouse.dob",
+            "nj.taxpayer.is_disabled",
+            "nj.spouse.is_disabled",
+            "nj.nj1040.l20a",
+            "nj.nj1040.l27",
+            "nj.residency",
+            "nj.py.months_resident",
+            "us.1099-r.*.**",
+        ],
+        move |ctx| compute_pension_exclusion_l28a(ctx, &pe_a),
     )?;
 
+    let pe_b = p.clone();
     money_node(
         g,
         "nj.nj1040.l28b",
-        "Other retirement income exclusion (Worksheet D)",
-        "$0 when ineligible; guarded Unsupported in nj.scope when eligible pending NJ-1040I (2026)",
+        "Other retirement income exclusion (Worksheet D / E)",
+        "If l27 <= $150,000, age >= 62, and earned/business income <= $3,000: max(0, chart_max(status, l27, pct_base = l27; PY prorated <= $100k) - l28a)",
         C_PENSION,
-        &[],
-        |_ctx| Money::ZERO,
+        &[
+            "us.filing_status",
+            "us.taxpayer.dob",
+            "us.spouse.dob",
+            "nj.nj1040.l15",
+            "nj.nj1040.l18",
+            "nj.nj1040.l21",
+            "nj.nj1040.l22",
+            "nj.nj1040.l27",
+            "nj.nj1040.l28a",
+            "nj.residency",
+            "nj.py.months_resident",
+        ],
+        move |ctx| compute_other_retirement_l28b(ctx, &pe_b),
     )?;
 
     money_node(
@@ -1209,13 +1390,6 @@ fn register_nj_nonresident(g: &mut Graph, p: &Params) -> Result<(), GraphError> 
                 return Money::ZERO;
             }
             let ti = ctx.get_money("nj.nj1040nr.l39");
-            if ti > Money::ZERO && ti < p_nr40.tax_table.use_table_below {
-                ctx.emit_info(
-                    "New Jersey nonresident taxable income is below $100,000; TY2026 evaluates exact Table A/B rate schedules pending publication of the 2026 $50-bin Tax Table (NJ-1040NR-I).",
-                    vec!["nj.nj1040nr.l40".into()],
-                    Some(C_NR.into()),
-                );
-            }
             compute_nj_tax(&p_nr40, status, ti)
         },
     )?;
@@ -1418,18 +1592,11 @@ fn register_nj_deductions_tax_and_summary(g: &mut Graph, p: &Params) -> Result<(
         g,
         "nj.nj1040.l43",
         "Tax on New Jersey taxable income",
-        "Table A / Table B progressive brackets (Info emitted if $0 < l42 < $100,000 pending 2026 $50-bin Tax Table)",
+        "2026 NJ Tax Table ($50-bin midpoint below $100,000) or Table A/B Rate Schedules ($100,000+)",
         C_TAX,
         &["us.filing_status", "nj.nj1040.l42"],
         move |ctx| {
             let ti = ctx.get_money("nj.nj1040.l42");
-            if ti > Money::ZERO && ti < p_43.tax_table.use_table_below {
-                ctx.emit_info(
-                    "New Jersey taxable income is below $100,000; TY2026 Tier 1 evaluates exact Table A/B rate schedules pending publication of the 2026 $50-bin Tax Table (NJ-1040I (2026)).",
-                    vec!["nj.nj1040.l43".into()],
-                    Some(C_TAX.into()),
-                );
-            }
             compute_nj_tax(&p_43, FilingStatus::from_ctx(ctx), ti)
         },
     )?;
@@ -1677,16 +1844,12 @@ fn register_nj_scope(g: &mut Graph, p: &Params) -> Result<(), GraphError> {
     let ctc_cite = p.nj_child_tax_credit.source.clone();
     let ctc_max_ti = p.nj_child_tax_credit.max_taxable_income;
     let ctc_max_age = p.nj_child_tax_credit.max_child_age_dec31;
-    let pe_min_age = p.pension_exclusion.min_age;
-    let pe_cliff = p.pension_exclusion.income_cliff;
-    let pe_earned_lim = p.pension_exclusion.other_retirement_earned_income_limit;
-    let pe_cite = p.pension_exclusion.source.clone();
 
     node(
         g,
         "nj.scope",
         "New Jersey Tier 1 & Tier 2 scope gate",
-        "Validates residency mode, dual-status part-year guard, pension exclusion boundary (<= $150k, age 62+), NJEITC, NJ CTC, Child & Dependent Care Credit, business income, health coverage, and unsupported flags",
+        "Validates residency mode, dual-status part-year guard, NJEITC, NJ CTC, Child & Dependent Care Credit, business income, health coverage, and unsupported flags",
         C_NJ1040,
         &[
             "nj.residency",
@@ -1755,32 +1918,6 @@ fn register_nj_scope(g: &mut Graph, p: &Params) -> Result<(), GraphError> {
             }
 
             let status = FilingStatus::from_ctx(ctx);
-            let l27 = ctx.get_money("nj.nj1040.l27");
-            let l20a = ctx.get_money("nj.nj1040.l20a");
-            let earned_business = ctx.get_money("nj.nj1040.l15")
-                + ctx.get_money("nj.nj1040.l18")
-                + ctx.get_money("nj.nj1040.l21")
-                + ctx.get_money("nj.nj1040.l22");
-            let eligible_age_or_dis = is_age_62_or_disabled(ctx, "taxpayer", pe_min_age)
-                || (status == FilingStatus::Mfj
-                    && is_age_62_or_disabled(ctx, "spouse", pe_min_age));
-            let eligible_age_only = age_on_dec31_2026(ctx, "taxpayer")
-                .is_some_and(|a| a >= pe_min_age)
-                || (status == FilingStatus::Mfj
-                    && age_on_dec31_2026(ctx, "spouse").is_some_and(|a| a >= pe_min_age));
-            if l27 > Money::ZERO
-                && l27 <= pe_cliff
-                && ((eligible_age_or_dis && l20a > Money::ZERO)
-                    || (eligible_age_only && earned_business <= pe_earned_lim))
-            {
-                in_scope = false;
-                emitted.insert("nj.pension_exclusion".into());
-                ctx.emit_unsupported(
-                    "New Jersey Pension & Other Retirement Income Exclusions (Lines 28a-28b, age 62+ and income <= $150,000) are outside TY2026 Tier 1 scope pending NJ-1040I (2026) tier tables",
-                    vec!["nj.pension_exclusion".into()],
-                    Some(pe_cite.clone()),
-                );
-            }
 
             if res_mode != ResidencyMode::Nonresident
                 && ctx.get_money("us.f1040.l27a") > Money::ZERO
@@ -1923,12 +2060,12 @@ impl StateModule for NewJersey2026 {
     }
 
     fn form_required(&self, _form: &str, _graph: &Graph) -> Option<bool> {
-        // Paper PDF export is disabled for TY2026 pending 2026 Form NJ-1040 / NJ-1040I release.
+        // TY2026 paper PDF export is disabled pending 2026 AcroForm field-map verification.
         Some(false)
     }
 
     fn export_cover(&self, graph: &Graph) -> Option<StateCover> {
-        // nj-dot.nj1040i.2025 pp.46-47 mailing addresses carried for TY2026 pre-filing.
+        // Mailing addresses verified against nj-dot.nj1040i.2026 pp.49, 53.
         let m = |id: &str| graph.get_value(id).as_money().unwrap_or(Money::ZERO);
         let balance_due = m("nj.nj1040.l79") > Money::ZERO || m("nj.nj1040.l67") > Money::ZERO;
         let mailing_address = if balance_due {
@@ -1949,9 +2086,9 @@ impl StateModule for NewJersey2026 {
             ]
         };
         let mut attachments = vec![
-            "TY2026 paper Form NJ-1040 PDF export is disabled pending 2026 Form NJ-1040 / NJ-1040I release.".to_string(),
+            "TY2026 paper Form NJ-1040 PDF export is disabled pending 2026 AcroForm field-map verification.".to_string(),
             "Enclose W-2, W-2G, and 1099 forms showing New Jersey income tax withheld.".to_string(),
-            "Mailing addresses carried from nj-dot.nj1040i.2025 pp.46-47 pending 2026 NJ-1040I.".to_string(),
+            "Mailing addresses verified against 2026 Form NJ-1040 Instructions pp.49, 53 (nj-dot.nj1040i.2026).".to_string(),
         ];
         if balance_due {
             attachments.push(
@@ -1969,7 +2106,7 @@ impl StateModule for NewJersey2026 {
         let p = Params::load();
         graph.register_batch(|g| {
             register_nj_exemptions(g, p)?;
-            register_nj_income_and_exclusions(g)?;
+            register_nj_income_and_exclusions(g, p)?;
             register_nj_nonresident(g, p)?;
             register_nj_deductions_tax_and_summary(g, p)?;
             register_nj_scope(g, p)
@@ -2189,7 +2326,15 @@ mod tests {
             p.pension_exclusion.income_cliff,
             Money::from_dollars(150_000)
         );
-        assert!(!p.pension_exclusion.tier1_supported);
+        assert_eq!(
+            p.pension_exclusion.tier1_cap.mfj,
+            Money::from_dollars(100_000)
+        );
+        assert_eq!(
+            p.nj_child_tax_credit.tier1_amount,
+            Money::from_dollars(1_250)
+        );
+        assert_eq!(p.nj_child_tax_credit.tier5_amount, Money::from_dollars(250));
         assert_eq!(p.nonresident.nr_ratio_decimal_places, 4);
         assert!(!p.nonresident.nr_ratio_cap_at_one);
         assert_eq!(p.part_year.months_in_year, 12);
@@ -2232,13 +2377,35 @@ mod tests {
     }
 
     #[test]
-    fn under_100k_emits_info_and_pension_exclusion_boundary_fires() {
+    fn tax_table_under_100k_and_pension_exclusion_work() {
         let m = module();
         assert_eq!(m.tax_year(), 2026);
         assert_eq!(m.form_required("nj.nj1040", &Graph::new()), Some(false));
 
-        let mut g = setup_nj_graph();
+        let p = Params::load();
+        // Verify printed 2026 NJ Tax Table rows (nj-dot.nj1040i.2026 pp.54, 59, 62)
+        assert_eq!(
+            compute_nj_tax(p, FilingStatus::Single, Money::from_dollars(39_875)),
+            Money::from_dollars(713)
+        );
+        assert_eq!(
+            compute_nj_tax(p, FilingStatus::Mfj, Money::from_dollars(39_875)),
+            Money::from_dollars(628)
+        );
+        assert_eq!(
+            compute_nj_tax(p, FilingStatus::Single, Money::from_dollars(53_500)),
+            Money::from_dollars(1_465)
+        );
+        assert_eq!(
+            compute_nj_tax(p, FilingStatus::Single, Money::from_dollars(59_680)),
+            Money::from_dollars(1_805)
+        );
+        assert_eq!(
+            compute_nj_tax(p, FilingStatus::Single, Money::from_dollars(99_000)),
+            Money::from_dollars(4_182)
+        );
 
+        let mut g = setup_nj_graph();
         g.set_value("nj.residency", Value::Enum("full_year_resident".into()));
         g.set_value("us.filing_status", Value::Enum("single".into()));
         g.set_value("us.taxpayer.dob", Value::Date(Date::new(1988, 5, 1)));
@@ -2246,36 +2413,127 @@ mod tests {
         g.set_value("us.w2.0.box15", Value::Text("NJ".into()));
         g.set_value("us.w2.0.box16", Value::Money(Money::from_dollars(65_000)));
 
-        // Taxable income = $64,000 (< $100,000) -> non-blocking Info diagnostic, no Unsupported
-        assert!(
-            g.get_diagnostics()
-                .iter()
-                .any(|d| d.severity == Severity::Info
-                    && d.ids.iter().any(|id| id == "nj.nj1040.l43"))
-        );
+        // No Info or Unsupported diagnostic below $100k now that 2026 Tax Table is verified
         assert!(
             !g.get_diagnostics()
                 .iter()
-                .any(|d| d.severity == Severity::Unsupported)
+                .any(|d| matches!(d.severity, Severity::Info | Severity::Unsupported))
         );
 
-        // Age 62+ with pension/IRA income and l27 <= $150,000 triggers nj.pension_exclusion Unsupported
+        // Age 62+ with $10,000 pension/IRA income and l27 = $75,000 <= $100,000 -> full $10,000 l28a exclusion
         g.set_value("us.taxpayer.dob", Value::Date(Date::new(1960, 5, 1)));
         g.set_value(
             "us.1099-r.0.box2a",
             Value::Money(Money::from_dollars(10_000)),
         );
-        assert!(g.get_diagnostics().iter().any(|d| {
-            d.severity == Severity::Unsupported
-                && d.ids.iter().any(|id| id == "nj.pension_exclusion")
-        }));
-
-        // Above $150,000 cliff -> nj.pension_exclusion no longer applies
-        g.set_value("us.w2.0.box16", Value::Money(Money::from_dollars(160_000)));
+        assert_eq!(
+            g.get_value("nj.nj1040.l28a").as_money(),
+            Some(Money::from_dollars(10_000))
+        );
         assert!(
             !g.get_diagnostics()
                 .iter()
                 .any(|d| d.severity == Severity::Unsupported)
+        );
+
+        // Above $150,000 cliff -> $0 pension exclusion
+        g.set_value("us.w2.0.box16", Value::Money(Money::from_dollars(160_000)));
+        assert_eq!(g.get_value("nj.nj1040.l28a").as_money(), Some(Money::ZERO));
+    }
+
+    #[test]
+    fn pension_exclusion_uses_l20a_for_l28a_l27_for_l28b_and_prorates_part_year() {
+        // 1. MFJ age 65, l27 = $110,000 ($90k wages + $20k 1099-R l20a) -> l28a = $10,000 (50% * $20k), l28b = $0
+        let mut g1 = setup_nj_graph();
+        g1.set_value("nj.residency", Value::Enum("full_year_resident".into()));
+        g1.set_value("us.filing_status", Value::Enum("mfj".into()));
+        g1.set_value("us.taxpayer.dob", Value::Date(Date::new(1961, 6, 1)));
+        g1.set_value("us.spouse.dob", Value::Date(Date::new(1961, 8, 1)));
+        g1.set_value("us.w2.0.box1", Value::Money(Money::from_dollars(90_000)));
+        g1.set_value("us.w2.0.box15", Value::Text("NJ".into()));
+        g1.set_value("us.w2.0.box16", Value::Money(Money::from_dollars(90_000)));
+        g1.set_value(
+            "us.1099-r.0.box2a",
+            Value::Money(Money::from_dollars(20_000)),
+        );
+        assert_eq!(
+            g1.get_value("nj.nj1040.l27").as_money(),
+            Some(Money::from_dollars(110_000))
+        );
+        assert_eq!(
+            g1.get_value("nj.nj1040.l28a").as_money(),
+            Some(Money::from_dollars(10_000))
+        );
+        assert_eq!(g1.get_value("nj.nj1040.l28b").as_money(), Some(Money::ZERO));
+
+        // 2. MFJ age 65, l27 = $110,000 ($0 wages + $20k 1099-R l20a + $90k interest)
+        //    -> l28a = $10,000 (50% * $20k), l28b = $45,000 (50% * $110k - $10k), l28c = $55,000
+        let mut g2 = setup_nj_graph();
+        g2.set_value("nj.residency", Value::Enum("full_year_resident".into()));
+        g2.set_value("us.filing_status", Value::Enum("mfj".into()));
+        g2.set_value("us.taxpayer.dob", Value::Date(Date::new(1961, 6, 1)));
+        g2.set_value("us.spouse.dob", Value::Date(Date::new(1961, 8, 1)));
+        g2.set_value(
+            "us.1099-r.0.box2a",
+            Value::Money(Money::from_dollars(20_000)),
+        );
+        g2.set_value(
+            "us.1099-int.0.box1",
+            Value::Money(Money::from_dollars(90_000)),
+        );
+        assert_eq!(
+            g2.get_value("nj.nj1040.l27").as_money(),
+            Some(Money::from_dollars(110_000))
+        );
+        assert_eq!(
+            g2.get_value("nj.nj1040.l28a").as_money(),
+            Some(Money::from_dollars(10_000))
+        );
+        assert_eq!(
+            g2.get_value("nj.nj1040.l28b").as_money(),
+            Some(Money::from_dollars(45_000))
+        );
+        assert_eq!(
+            g2.get_value("nj.nj1040.l28c").as_money(),
+            Some(Money::from_dollars(55_000))
+        );
+
+        // 3. Single age 65, l27 = $130,000 ($100k wages + $30k 1099-R l20a) -> l28a = $5,625 (18.75% * $30k)
+        let mut g3 = setup_nj_graph();
+        g3.set_value("nj.residency", Value::Enum("full_year_resident".into()));
+        g3.set_value("us.filing_status", Value::Enum("single".into()));
+        g3.set_value("us.taxpayer.dob", Value::Date(Date::new(1961, 6, 1)));
+        g3.set_value("us.w2.0.box1", Value::Money(Money::from_dollars(100_000)));
+        g3.set_value("us.w2.0.box15", Value::Text("NJ".into()));
+        g3.set_value("us.w2.0.box16", Value::Money(Money::from_dollars(100_000)));
+        g3.set_value(
+            "us.1099-r.0.box2a",
+            Value::Money(Money::from_dollars(30_000)),
+        );
+        assert_eq!(
+            g3.get_value("nj.nj1040.l27").as_money(),
+            Some(Money::from_dollars(130_000))
+        );
+        assert_eq!(
+            g3.get_value("nj.nj1040.l28a").as_money(),
+            Some(Money::from_dollars(5_625))
+        );
+
+        // 4. Part-year resident (6 months), MFJ age 65, l27 = $80,000 ($80k 1099-R)
+        //    -> l28a = $50,000 (6/12 * $100k)
+        let mut g4 = setup_nj_graph();
+        g4.set_value("nj.residency", Value::Enum("part_year_resident".into()));
+        g4.set_value("nj.py.months_resident", Value::Integer(6));
+        g4.set_value("us.filing_status", Value::Enum("mfj".into()));
+        g4.set_value("us.taxpayer.dob", Value::Date(Date::new(1961, 6, 1)));
+        g4.set_value("us.spouse.dob", Value::Date(Date::new(1961, 8, 1)));
+        g4.set_value(
+            "us.1099-r.0.box2a",
+            Value::Money(Money::from_dollars(80_000)),
+        );
+        assert_eq!(
+            g4.get_value("nj.nj1040.l28a").as_money(),
+            Some(Money::from_dollars(50_000))
         );
     }
 
@@ -2334,7 +2592,7 @@ mod tests {
         );
         assert_eq!(
             g.get_value("nj.nj1040nr.l40").as_money(),
-            Some(Money::from_dollars(4_180))
+            Some(Money::from_dollars(4_182))
         );
         assert_eq!(
             g.get_value("nj.nj1040nr.l41").as_rate(),
@@ -2342,21 +2600,21 @@ mod tests {
         );
         assert_eq!(
             g.get_value("nj.nj1040nr.l42").as_money(),
-            Some(Money::from_dollars(2_508))
+            Some(Money::from_dollars(2_509))
         );
         assert_eq!(
             g.get_value("nj.nj1040.l54").as_money(),
-            Some(Money::from_dollars(2_508))
+            Some(Money::from_dollars(2_509))
         );
         assert_eq!(
             g.get_value("nj.summary.total_tax").as_money(),
-            Some(Money::from_dollars(2_508))
+            Some(Money::from_dollars(2_509))
         );
-        // Nonresidents get no resident property tax deduction/credit, and <$100k Info remains intact
+        // Nonresidents get no resident property tax deduction/credit, and <$100k now uses the 2026 NJ Tax Table (no Info fallback)
         assert_eq!(g.get_value("nj.nj1040.l41").as_money(), Some(Money::ZERO));
         assert_eq!(g.get_value("nj.nj1040.l56").as_money(), Some(Money::ZERO));
         assert!(
-            g.get_diagnostics()
+            !g.get_diagnostics()
                 .iter()
                 .any(|d| d.severity == Severity::Info
                     && d.ids.iter().any(|id| id == "nj.nj1040.l43"))
@@ -2461,7 +2719,7 @@ mod tests {
         );
         assert_eq!(
             g.get_value("nj.nj1040.l54").as_money(),
-            Some(Money::from_dollars(1_463))
+            Some(Money::from_dollars(1_465))
         );
         assert_eq!(g.get_value("nj.nj1040.l56").as_money(), Some(Money::ZERO));
         assert!(

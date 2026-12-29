@@ -1,10 +1,10 @@
 # South Carolina (SC) TY2026 Individual Income Tax — DEFERRED
 
 - **Status:** DEFERRED
-- **Date Checked:** 2026-12-02
-- **Reason:** While **SC Information Letter #26-23** (`2026-10-01`, Act No. 110 / HB 4216) enacts a structural TY2026 overhaul (switching SC's starting point from federal taxable income to federal AGI, replacing standard/itemized deductions with SCIAD, adopting 2 brackets, and capping SC EITC), SCDOR has not yet published TY2026 `Form SC1040`, `Instructions`, `Tax Tables`, or updated SCIAD/dependent-deduction rules.
+- **Date Checked:** 2026-12-28
+- **Reason:** SCDOR explicitly states on `dor.sc.gov/iit` and `dor.sc.gov/find-a-form`: *"Individual Income Tax forms for the 2026 tax year will be available after January 1, 2027."* While **SC Information Letter #26-23** (`2026-10-01`, Act No. 110 / HB 4216), the Nov 2026 *2026 State Tax Guide to OBBBA's Impact on South Carolina*, and the `$5,040` TY2026 dependent exemption (`dor.sc.gov/iit`) are live, `SC1040_2026.pdf`, `SC1040Instr_2026.pdf`, `SC1040TT_2026.pdf`, and the SCIAD worksheet remain unpublished until after Jan. 1, 2027.
 
-## Official URLs Checked (2026-12-02, `User-Agent: taxreturn4all/0.1`)
+## Official URLs Checked (2026-12-28, `User-Agent: taxreturn4all/0.1`)
 
 | Resource | URL | HTTP | Publication State |
 | --- | --- | --- | --- |

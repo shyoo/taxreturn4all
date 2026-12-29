@@ -1,10 +1,10 @@
 # Massachusetts (MA) TY2026 Individual Income Tax — DEFERRED
 
 - **Status:** DEFERRED
-- **Date Checked:** 2026-12-02
-- **Reason:** Official Massachusetts DOR endpoints (`www.mass.gov`) reject `taxreturn4all/*` with `HTTP 403 Forbidden`, preventing reproducible `cargo xtask fetch-sources` verification, and TY2026 CPI-indexed thresholds / `Form 1` packet are unpublished.
+- **Date Checked:** 2026-12-28
+- **Reason:** Official Massachusetts DOR endpoints (`www.mass.gov`) reject `taxreturn4all/*` with `HTTP 403 Forbidden`, preventing reproducible `cargo xtask fetch-sources` verification, and only early-release `DRAFT 2026` forms (`CAUTION: DRAFT – DO NOT FILE`) are posted (`4%` Surtax threshold announced at `$1,107,750`).
 
-## Official URLs Checked (2026-12-02, `User-Agent: taxreturn4all/0.1` and `taxreturn4all/0.1.0`)
+## Official URLs Checked (2026-12-28, `User-Agent: taxreturn4all/0.1` and `taxreturn4all/0.1.0`)
 
 | Resource | URL | HTTP | Publication State |
 | --- | --- | --- | --- |

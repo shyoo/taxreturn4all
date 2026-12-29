@@ -6,8 +6,10 @@
 //!   every citation into it needs re-checking before the new hash is recorded.
 //! - `--update` records the hash of entries registered with `sha256 = ""` (new entries). It never
 //!   overwrites a hash that is already recorded.
-//! - HTML pages are hashed with their `<script>` elements removed: ftb.ca.gov injects a fresh CDN
-//!   beacon token into every response, so the raw bytes never repeat. The cache keeps the raw file.
+//! - HTML pages are hashed with their `<script>` elements removed and volatile WordPress
+//!   GTranslate wrapper ids (`gt-wrapper-<digits>`) normalized: ftb.ca.gov injects a fresh CDN
+//!   beacon token into every response, and tax.newmexico.gov assigns random `gt-wrapper-*` ids,
+//!   so the raw bytes never repeat. The cache keeps the raw file.
 
 use std::collections::HashMap;
 use std::fs;
@@ -453,15 +455,50 @@ fn download(agent: &ureq::Agent, url: &str, dest: &Path) -> Result<(), String> {
     file.flush().map_err(|e| e.to_string())
 }
 
-/// The registry hash of a cached file: raw bytes, except HTML without its `<script>` elements.
+/// The registry hash of a cached file: raw bytes, except HTML normalized for hashing.
 fn hash_file(path: &Path, extension: &str) -> Result<String, String> {
     let bytes = fs::read(path).map_err(|e| e.to_string())?;
     let content = if matches!(extension, "html" | "htm") {
-        strip_scripts(&bytes)
+        normalize_html(&bytes)
     } else {
         bytes
     };
     Ok(hex(&Sha256::digest(&content)))
+}
+
+/// Normalizes HTML bytes before hashing: removes `<script>` elements and replaces random
+/// WordPress GTranslate wrapper ids (`gt-wrapper-<digits>`) with `gt-wrapper-0`.
+fn normalize_html(html: &[u8]) -> Vec<u8> {
+    let stripped = strip_scripts(html);
+    normalize_gtranslate_ids(&stripped)
+}
+
+/// Replaces ASCII `gt-wrapper-<digits>` (one or more ASCII digits) with `gt-wrapper-0`.
+fn normalize_gtranslate_ids(html: &[u8]) -> Vec<u8> {
+    const PREFIX: &[u8] = b"gt-wrapper-";
+    let mut out = Vec::with_capacity(html.len());
+    let mut at = 0;
+    while at < html.len() {
+        if let Some(rel) = html[at..].windows(PREFIX.len()).position(|w| w == PREFIX) {
+            let start = at + rel;
+            let digits_start = start + PREFIX.len();
+            let mut digits_end = digits_start;
+            while digits_end < html.len() && html[digits_end].is_ascii_digit() {
+                digits_end += 1;
+            }
+            out.extend_from_slice(&html[at..digits_start]);
+            if digits_end > digits_start {
+                out.push(b'0');
+                at = digits_end;
+            } else {
+                at = digits_start;
+            }
+        } else {
+            out.extend_from_slice(&html[at..]);
+            break;
+        }
+    }
+    out
 }
 
 /// Removes every `<script ...>...</script>` element (tag names matched case-insensitively). An
@@ -592,6 +629,20 @@ mod tests {
         assert_eq!(strip_scripts(a), strip_scripts(b));
         assert_ne!(strip_scripts(a), strip_scripts(changed));
         assert_eq!(strip_scripts(b"<p>x</p><script>never closed"), b"<p>x</p>");
+    }
+
+    #[test]
+    fn html_hash_ignores_random_gtranslate_wrapper_ids() {
+        let a = b"<div class=\"gtranslate_wrapper\" id=\"gt-wrapper-69571635\"></div><p>$656</p>";
+        let b = b"<div class=\"gtranslate_wrapper\" id=\"gt-wrapper-77325820\"></div><p>$656</p>";
+        let changed =
+            b"<div class=\"gtranslate_wrapper\" id=\"gt-wrapper-77325820\"></div><p>$657</p>";
+        assert_eq!(normalize_html(a), normalize_html(b));
+        assert_ne!(normalize_html(a), normalize_html(changed));
+        assert_eq!(
+            normalize_gtranslate_ids(b"gt-wrapper-abc"),
+            b"gt-wrapper-abc"
+        );
     }
 
     #[test]

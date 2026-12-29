@@ -3,8 +3,8 @@ id = "nj-single-w2-renter"
 tax_year = 2026
 jurisdictions = ["us", "nj"]
 provenance = "synthetic"
-source = "nj-dot.nj1040i.2025; research/specs/2026/nj/resident.md"
-notes = "Single NJ full-year resident (age 38), W-2 $65,000 ($2,500 NJ withheld), rent $24,000 (18% = $4,320). Regular exemption $1,000 -> Line 39 = $64,000 -> Line 42 = $59,680 (< $100,000 -> rate-schedule $1,804 + non-blocking Info diagnostic). Verify refund_or_owed cleanly."
+source = "nj-dot.nj1040i.2026 p.59; research/specs/2026/nj/resident.md"
+notes = "Single NJ full-year resident (age 38), W-2 $65,000 ($2,500 NJ withheld), rent $24,000 (18% = $4,320). Regular exemption $1,000 -> Line 39 = $64,000 -> Line 42 = $59,680 (2026 NJ Tax Table = $1,805; refund $695)."
 
 [facts]
 "us.filing_status" = "single"

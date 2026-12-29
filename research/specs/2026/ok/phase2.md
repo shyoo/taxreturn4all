@@ -3,9 +3,9 @@
 | | |
 |---|---|
 | Form | `ok.f511nr` (`Form 511-NR` Nonresident / Part-Year Income Tax Return & `Schedule 511-NR-1`), `ok.f511tx` (`Form 511-TX` Credit for Tax Paid to Another State) |
-| Sources | **2026 Primary:** `ok-leg.hb2764.2025` (`68 O.S. § 2355(D)` 0%/2.5%/3.5%/4.5% TY2026 brackets), `ok-otc.whtables.2026`, `ok-otc.ow8es.2026`<br>**Baseline Structural Reference:** `ok-otc.f511-pkt.2025`, `ok-otc.f511nr-pkt.2025`, `ok-otc.f511tx.2025`, `ok-otc.f511-eic.2025` |
+| Sources | **2026 Primary:** `ok-leg.hb2764.2025` (`68 O.S. § 2355(D)` 0%/2.5%/3.5%/4.5% TY2026 brackets), `ok-otc.whtables.2026`, `ok-otc.f511.2026`, `ok-otc.f511-pkt.2026`, `ok-otc.f511nr.2026`, `ok-otc.f511nr-pkt.2026`, `ok-otc.f511tx.2026`, `ok-otc.f511-eic.2026`, `ok-otc.f538-s.2026` |
 | Author | Antigravity, 2026-11-30 |
-| Verifier | verified (independent review, 2026-11-30) |
+| Verifier | verified (independent review, 2026-11-30; updated 2026-12-28 for published 2026 Form 511 / 511-NR / 511-TX — verified by independent TY2026 Spec Verifier, 2026-12-28) |
 | Scope | Tier 2 expansion of [`research/specs/2026/ok/resident.md`](resident.md): **Form 511-NR** (`Part-Year Resident` & `Nonresident` computation calculating HB 2764 TY2026 Base Tax on all-source Taxable Income and multiplying by `Line 17 = OK AGI / All-Source AGI` capped at `100%`) and **Form 511-TX** (Personal-service other-state tax credit for Full-Year Residents and Part-Year Residents with Oklahoma-included personal service income; Nonresidents barred; non-personal-service investment/rental/royalty income excluded). Preserves Tier 1 `ok.scope` gates (`ok.out_of_state_income` for Form 511 Line 4 / Sch 511-E property/business exclusion, `ok.non_ok_muni_interest` when `us.f1040.l2a > 0`, `ok.eic.2020_fed_eic`, `ok.f511.l17` Form 511-CR, and `ok.unsupported.*`). |
 
 ## Inputs
@@ -36,7 +36,7 @@ All dollar inputs round to whole dollars (`ROUND_HALF_UP`).
 | `ok.f511nr.l17` | Oklahoma Tax Percentage (`511-NR Line 17`) | For PY/NR: `0.0000` if `l6 <= 0`, `1.0000` if `l6 >= l7` (including `l7 <= 0 < l6`), else `clamp_unit(round_4(l6 / l7))`. `1.0000` for FY. | 4 dec (`0.0000`–`1.0000`) | `ok-otc.f511nr-pkt.2025` p. 14 Line 17, p. 46 |
 | `ok.f511nr.l18` | Prorated Oklahoma Income Tax (`511-NR Line 18`) | `round_dollars(ok.f511nr.l16 * ok.f511nr.l17)` for PY/NR (`$0` for FY) | dollars | `ok-otc.f511nr-pkt.2025` p. 14 Line 18 |
 | `ok.f511.l7` | Oklahoma Adjusted Gross Income | FY: `ok.f511.l5 + ok.f511.l6` (`Fed AGI - Sch 511-A - Line 4 + Sch 511-B`). PY/NR: `ok.f511nr.l6`. | dollars | `ok-otc.f511-pkt.2025`; `ok-otc.f511nr-pkt.2025` |
-| `ok.f511.l14` | Oklahoma Income Tax (all-source table / pre-511-NR proration) | HB 2764 TY2026 4-bracket evaluation on `ok.f511.l13` (`$50`-band midpoint `< $100k`; `$4,285.25/$4,070.50 + 4.5%` `>= $100k`) | dollars | `ok-leg.hb2764.2025`; `ok-otc.whtables.2026` |
+| `ok.f511.l14` | Oklahoma Income Tax (all-source table / pre-511-NR proration) | HB 2764 TY2026 4-bracket evaluation on `ok.f511.l13` (`$50`-band midpoint `< $95k`; `$4,060/$3,845 + 4.5%` `>= $95k`) | dollars | `ok-leg.hb2764.2025`; `ok-otc.f511-pkt.2026` pp. 25, 35 |
 
 ### 2. Form 511-TX Credit for Tax Paid to Another State
 

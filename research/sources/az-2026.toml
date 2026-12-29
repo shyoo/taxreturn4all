@@ -139,3 +139,43 @@ revision = "2026"
 retrieved = "2026-11-26"
 sha256 = "82fe109cbbf8718c5d886ebee5985aa58aeca700edb69fbd2bf51ecbdccc8560"
 notes = "Statutory $25 per-person ($100 household cap) Increased Excise Tax Credit."
+
+[[source]]
+id = "azdor.f140.2026"
+title = "2026 Arizona Resident Personal Income Tax Return (Form 140)"
+publisher = "AZ-DOR"
+url = "https://azdor.gov/sites/default/files/document/FORMS_INDIVIDUAL_2026_140_f.pdf"
+revision = "2026"
+retrieved = "2026-12-28"
+sha256 = "a3b2f4d65000028cefca4d29a86c169dd5d2e7e874dda1e47c6e0ab1963c02fe"
+notes = "Official TY2026 Arizona Form 140 fillable resident return (ADOR 10413 (26))."
+
+[[source]]
+id = "azdor.i140.2026"
+title = "2026 Arizona Resident Personal Income Tax Booklet (Form 140 Instructions)"
+publisher = "AZ-DOR"
+url = "https://azdor.gov/sites/default/files/document/FORMS_INDIVIDUAL_2026_140_i.pdf"
+revision = "2026"
+retrieved = "2026-12-28"
+sha256 = "147f97617caf3a5e8b7c68efdba7f9a64489ba365af89562d11cadf6dbb953bd"
+notes = "Official TY2026 Arizona Form 140 instructions booklet."
+
+[[source]]
+id = "azdor.f140py.2026"
+title = "2026 Arizona Part-Year Resident Personal Income Tax Return (Form 140PY)"
+publisher = "AZ-DOR"
+url = "https://azdor.gov/sites/default/files/document/FORMS_INDIVIDUAL_2026_140PY_f.pdf"
+revision = "2026"
+retrieved = "2026-12-28"
+sha256 = "8035b694ba92cadad5b1ee025c02ccb48ffb7bff1ea3b9e41906e70a7446156e"
+notes = "Official TY2026 Arizona Form 140PY fillable part-year resident return (ADOR 10149 (26))."
+
+[[source]]
+id = "azdor.f140nr.2026"
+title = "2026 Arizona Nonresident Personal Income Tax Return (Form 140NR)"
+publisher = "AZ-DOR"
+url = "https://azdor.gov/sites/default/files/document/FORMS_INDIVIDUAL_2026_140NR_f.pdf"
+revision = "2026"
+retrieved = "2026-12-28"
+sha256 = "208837fb8b4c15d34cc27d77bbe0f384d6da42928e64f52bfe9fa18f28dd88e7"
+notes = "Official TY2026 Arizona Form 140NR fillable nonresident return (ADOR 10177 (26))."

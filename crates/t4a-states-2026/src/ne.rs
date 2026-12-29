@@ -47,14 +47,12 @@ pub const PARAMS_TOML: &str = include_str!("../params/ne.toml");
 const RATIO_DECIMAL_PLACES: u32 = 5;
 
 const CITE_F1040N: &str =
-    "nedor.f1040n.2026 pp.1-3; nedor.f1040nes.2026 pp.4-6; nedor.booklet.2025 baseline";
-const CITE_SCH1: &str =
-    "nedor.schs.2026 pp.1-2; ne-leg.nrs77-2716.2026; nedor.booklet.2025 pp.24-27 baseline";
-const CITE_SCH2: &str =
-    "nedor.schs.2026 p.3; nedor.f1040n.2026 p.2 Line 19; nedor.booklet.2025 pp.14, 29 baseline";
-const CITE_SCH3: &str = "nedor.schs.2026 p.4; nedor.f1040n.2026 pp.1-2 Lines 15, 18, 44; nedor.booklet.2025 pp.12-15, 18, 30-32 baseline";
-const CITE_SCOPE: &str =
-    "nedor.f1040n.2026 pp.1-3; nedor.schs.2026 pp.1-4; nedor.booklet.2025 pp.6-22, 29-32 baseline";
+    "nedor.f1040n.2026 pp.1-3; nedor.f1040nes.2026 pp.4-6; nedor.booklet.2026";
+const CITE_SCH1: &str = "nedor.schs.2026 pp.1-2; ne-leg.nrs77-2716.2026; nedor.booklet.2026";
+const CITE_SCH2: &str = "nedor.schs.2026 p.3; nedor.f1040n.2026 p.2 Line 19; nedor.booklet.2026";
+const CITE_SCH3: &str =
+    "nedor.schs.2026 p.4; nedor.f1040n.2026 pp.1-2 Lines 15, 18, 44; nedor.booklet.2026";
+const CITE_SCOPE: &str = "nedor.f1040n.2026 pp.1-3; nedor.schs.2026 pp.1-4; nedor.booklet.2026";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum FilingStatus {
@@ -486,7 +484,7 @@ impl StateModule for Nebraska2026 {
     }
 
     fn form_required(&self, _form: &str, _graph: &Graph) -> Option<bool> {
-        // Paper PDF export is disabled for TY2026 pending 2026 Form 1040N template wiring.
+        // TY2026 paper PDF export is disabled pending 2026 AcroForm field-map verification.
         Some(false)
     }
 
@@ -499,7 +497,7 @@ impl StateModule for Nebraska2026 {
             .get_value("ne.f1040n.l60")
             .as_money()
             .unwrap_or(Money::ZERO);
-        // Mailing addresses carried from nedor.booklet.2025 PDF p.36 pending 2026 Booklet release.
+        // Mailing addresses verified against nedor.booklet.2026 p.34.
         let mailing_address = if refund > Money::ZERO {
             vec![
                 "Nebraska Department of Revenue".into(),
@@ -514,7 +512,7 @@ impl StateModule for Nebraska2026 {
             ]
         };
         let mut attachments = vec![
-            "TY2026 paper Form 1040N PDF export is disabled pending 2026 NE-DOR Booklet release.".into(),
+            "TY2026 paper Form 1040N PDF export is disabled pending 2026 AcroForm field-map verification.".into(),
             "Attach a copy of your federal Form 1040 and supporting schedules as filed with the IRS.".into(),
             "Attach Nebraska Schedule I (or II/III if applicable) and copies of Forms W-2, W-2G, 1099-R, 1099-MISC, and 1099-NEC showing Nebraska withholding.".into(),
             "Sign and date Form 1040N page 3 in ink (both spouses if filing jointly).".into(),

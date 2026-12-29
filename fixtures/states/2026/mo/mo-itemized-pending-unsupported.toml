@@ -3,8 +3,8 @@ id = "mo-itemized-pending-unsupported"
 tax_year = 2026
 jurisdictions = ["us", "mo"]
 provenance = "synthetic"
-source = "research/specs/2026/mo/resident.md"
-notes = "Federal itemized deductions with SALT > $40,000 triggers mo.itemized_2026_pending unsupported diagnostic."
+source = "modor.moa.2026 p.2; modor.i1040.2026 p.16; research/specs/2026/mo/resident.md"
+notes = "Federal itemized deductions with SALT > $40,400 triggers mo.itemized_2026_pending unsupported diagnostic for unmodeled proportional SALT worksheet."
 expected_unsupported = ["mo.itemized_2026_pending"]
 
 [facts]

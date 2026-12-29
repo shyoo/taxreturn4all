@@ -1,7 +1,7 @@
 # Arizona parameters for tax year 2026 (returns filed in 2027).
 #
 # Every group carries `source`: citations into documents registered in
-# research/sources/az-2026.toml (and baseline 2025 Form 140 structural references).
+# research/sources/az-2026.toml.
 # Amounts are dollar strings (parsed into Money); rates are percent strings ("2.5" = 2.5%).
 # Filing-status keys: single | mfj | mfs | hoh | qss.
 
@@ -16,8 +16,8 @@ rate = "2.5"
 over = "0"
 
 [standard_deduction]
-source = "A.R.S. § 43-1041(A),(H),(I)(2) (azleg.ars43_1041.2026); H.B. 4168 § 16 (azleg.hb4168.2026); Rev. Proc. 2025-32 § 4.14 (irs.rp-25-32.2025)"
-note = "TY2026 standard deduction indexed under IRC § 63 ($16,100 / $24,150 / $32,200). Charitable increase under A.R.S. § 43-1041(I)(2) is 100% capped at $1,000 (Single/MFS) or $2,000 (MFJ); HOH/QSS with charitable gifts > $0 is guarded Unsupported pending 2026 Form 140."
+source = "A.R.S. § 43-1041(A),(H),(I)(2) (azleg.ars43_1041.2026); H.B. 4168 § 16 (azleg.hb4168.2026); AZ Form 140 Instructions (2026) p.21 Line 44 (azdor.i140.2026); Rev. Proc. 2025-32 § 4.14 (irs.rp-25-32.2025)"
+note = "TY2026 standard deduction indexed under IRC § 63 ($16,100 / $24,150 / $32,200). Charitable increase under A.R.S. § 43-1041(I)(2) and 2026 Form 140 Instructions p.21 Line 44 is 100% capped at $1,000 (Single/HOH/MFS; QSS maps to $1,000) or $2,000 (MFJ)."
 single = "16100"
 mfj = "32200"
 mfs = "16100"
@@ -33,7 +33,7 @@ note = "H.B. 4168 caps AZ itemized SALT deduction at $10,000 for TY2026+, diverg
 salt_cap = "10000"
 
 [exemptions]
-source = "A.R.S. § 43-1023 (azleg.ars43_1023.2026); AZ Form 140 Instructions (2025) pp.6, 20-21 (+1 yr)"
+source = "A.R.S. § 43-1023 (azleg.ars43_1023.2026); AZ Form 140 Instructions (2026) (azdor.i140.2026)"
 note = "Age 65+ (dob <= 1962-01-01, i.e., born before 1962-01-02) and Blind exemptions apply per qualifying individual; Other and Parent/Grandparent exemptions are outside Tier 1."
 age_65_born_before = "1962-01-02"
 age_65 = "2100"
@@ -42,8 +42,8 @@ other = "2300"
 parent_grandparent = "10000"
 
 [subtractions]
-source = "A.R.S. § 43-1022 (azleg.ars43_1022.2026); AZ Form 140 Instructions (2025) pp.13-16 baseline"
-note = "25% post-2011 LTCG subtraction, $2,500 per taxpayer public pension exclusion, 529/ABLE per-beneficiary caps. New A.R.S. § 43-1022(31)-(35) subtractions (tips, overtime, senior deduction, etc.) are guarded Unsupported pending 2026 Form 140."
+source = "A.R.S. § 43-1022 (azleg.ars43_1022.2026); AZ Form 140 Instructions (2026) p.20 Lines T-V (azdor.i140.2026)"
+note = "25% post-2011 LTCG subtraction, $2,500 per taxpayer public pension exclusion, 529/ABLE per-beneficiary caps. New A.R.S. § 43-1022(31)-(35) subtractions (tips, overtime, senior deduction, etc.; 2026 Form 140 Instructions p.20 Lines T-V) remain guarded Unsupported."
 post_2011_ltcg_rate = "25"
 public_pension_max_per_taxpayer = "2500"
 college_529_limit_single = "2000"
@@ -62,7 +62,7 @@ phaseout_max_excess = "19000"
 phaseout_reduction_rate_per_step = "5"
 
 [family_income_tax_credit]
-source = "A.R.S. § 43-1073 (azleg.ars43_1073.2026); AZ Form 140 Instructions (2025) pp.22-23 baseline"
+source = "A.R.S. § 43-1073 (azleg.ars43_1073.2026); AZ Form 140 Instructions (2026) (azdor.i140.2026)"
 note = "Nonrefundable credit of $40 per household member (taxpayer + spouse if MFJ + dependents), capped at $240 (MFJ/HOH) or $120 (Single/MFS) if AZ AGI + exemptions + SBI <= threshold."
 per_person = "40"
 max_credit = { single = "120", mfs = "120", mfj = "240", hoh = "240", qss = "240" }
@@ -82,7 +82,7 @@ hoh_max_income_by_dependents = [
 ]
 
 [increased_excise_tax_credit]
-source = "A.R.S. § 43-1072.01 (azleg.ars43_1072_01.2026); AZ Form 140 Instructions (2025) pp.25-26 baseline"
+source = "A.R.S. § 43-1072.01 (azleg.ars43_1072_01.2026); AZ Form 140 Instructions (2026) (azdor.i140.2026)"
 note = "Refundable $25 per person (max $100 per household) if Federal AGI <= $25,000 (MFJ/HOH) or <= $12,500 (Single/MFS), valid employment SSN, not claimed as dependent, and not incarcerated >= 60 days."
 per_person = "25"
 max_credit = "100"

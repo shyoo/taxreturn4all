@@ -3,7 +3,7 @@ id = "nj-resident-ny-coj-homeowner"
 tax_year = 2026
 jurisdictions = ["us", "nj"]
 provenance = "synthetic"
-source = "nj-dot.schedulenjcoj.2025; nj-dot.nj1040i.2025; research/specs/2026/nj/phase2.md"
+source = "nj-dot.nj1040i.2026; nj-dot.schedulenjcoj.2025; research/specs/2026/nj/phase2.md"
 notes = "Single full-year NJ resident homeowner with $40,000 NJ W-2 ($1,500 NJ withheld), $80,000 NY W-2 ($4,500 NY withheld), $12,000 property taxes, and Schedule NJ-COJ credit for NY ($80,000 qualifying, $4,500 tax paid). COJ ratio = 0.666667; Col A (tax=$4,690, coj=$3,127, net=$1,563) vs Col B (tax=$5,454, coj=$3,636, net=$1,818); Worksheet I L4 = $255 >= $50 -> deduction $12,000 elected, l44 = $3,127, l54 = $1,563, tax owed $63."
 
 [facts]

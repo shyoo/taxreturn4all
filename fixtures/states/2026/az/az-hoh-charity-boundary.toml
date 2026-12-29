@@ -3,9 +3,8 @@ id = "az-hoh-charity-boundary"
 tax_year = 2026
 jurisdictions = ["us", "az"]
 provenance = "synthetic"
-source = "A.R.S. § 43-1041(I)(2); H.B. 4168 § 16; research/specs/2026/az/resident.md"
-notes = "Boundary check: Head of household taking standard deduction with charitable contributions > $0 emits Unsupported('az.hoh_charitable_std_ded_2026')."
-expected_unsupported = ["az.hoh_charitable_std_ded_2026"]
+source = "A.R.S. § 43-1041(I)(2); H.B. 4168 § 16; AZ Form 140 Instructions (2026) p.21 Line 44 (azdor.i140.2026); research/specs/2026/az/resident.md"
+notes = "Head of household taking standard deduction with $500 charitable contributions receives $500 increased standard deduction on Line 44 (capped at $1,000 per 2026 Form 140 Instructions p.21)."
 
 [facts]
 "us.filing_status" = "hoh"
@@ -29,4 +28,4 @@ boxes = { "1" = "50000.00", "15" = "AZ", "16" = "50000.00", "17" = "800.00" }
 
 [expected]
 "az.f140.l43" = "24150"
-"az.f140.l44" = "0"
+"az.f140.l44" = "500"

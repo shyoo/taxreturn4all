@@ -3,9 +3,8 @@ id = "va-low-income-credit-boundary"
 tax_year = 2026
 jurisdictions = ["us", "va"]
 provenance = "synthetic"
-source = "va-tax.i760.2025; va-leg.vacode-58-1-339-8.2025; research/specs/2026/va/resident.md"
-notes = "Boundary check: Single full-year VA resident with $15,000 W-2 wages (below conservative 100% HHS poverty bound of $16,500) triggers Unsupported('va.low_income_credit') pending 2026 HHS Federal Poverty Guidelines."
-expected_unsupported = ["va.low_income_credit"]
+source = "va-tax.i760.2026 PDF p.32; va-leg.vacode-58-1-339-8.2026; research/specs/2026/va/resident.md"
+notes = "Single full-year VA resident with $15,000 W-2 wages (<= $15,960 TY2026 HHS poverty guideline) receives $300 Low-Income Individuals Credit on Schedule ADJ Line 13 (capped at Form 760 Line 18 tax)."
 
 [facts]
 "us.filing_status" = "single"
@@ -22,3 +21,4 @@ boxes = { "1" = "15000.00", "15" = "VA", "16" = "15000.00", "17" = "120.00" }
 
 [expected]
 "va.f760.l9" = "15000"
+"va.sch_adj.l13" = "300"

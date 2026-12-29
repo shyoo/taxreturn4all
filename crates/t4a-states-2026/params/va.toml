@@ -1,7 +1,7 @@
 # Virginia parameters for tax year 2026 (returns filed in 2027).
 #
 # Every group carries `source`: citations into documents registered in
-# research/sources/va-2026.toml (and baseline 2025 Form 760 / i760 structural references).
+# research/sources/va-2026.toml.
 # Amounts are dollar strings (parsed into Money); rates are percent strings ("5.75" = 5.75%).
 
 [regime]
@@ -71,7 +71,7 @@ blind = "800"
 age_65_born_on_or_before = "1962-01-01"
 
 [age_deduction]
-source = "Va. Code § 58.1-322.03(5) (va-leg.vacode-58-1-322-03.2026); va-tax.i760.2025 pp.9-11 baseline"
+source = "Va. Code § 58.1-322.03(5) (va-leg.vacode-58-1-322-03.2026); 2026 VA Form 760 Instructions (va-tax.i760.2026)"
 note = "Born on or before 1939-01-01: unconditional $12,000 each. Born 1939-01-02 through 1962-01-01: $12,000 each reduced $1 per $1 of AFAGI above $50,000 (Single) or $75,000 (married combined AFAGI)."
 max_per_spouse = "12000"
 unconditional_born_on_or_before = "1939-01-01"
@@ -80,18 +80,25 @@ afagi_threshold_single = "50000"
 afagi_threshold_married = "75000"
 
 [spouse_tax_adjustment]
-source = "2026 Virginia Form 760ES p.2 (va-tax.f760es.2026); va-tax.i760.2025 pp.12-13 baseline"
+source = "2026 Virginia Form 760ES p.2 (va-tax.f760es.2026); 2026 VA Form 760 Instructions (va-tax.i760.2026)"
 note = "Filing Status 2 (MFJ) only, when both spouses have positive separate taxable income and combined Form 760 Line 15 > $3,000. Capped at $259."
 max_credit = "259"
 min_combined_taxable_income = "3000"
 
 [low_income_and_eic]
-source = "2026 VA Tax Legislative Summary p.9 (va-tax.leg-summary.2026); Va. Code § 58.1-339.8 (va-leg.vacode-58-1-339-8.2026)"
-note = "20% refundable VA EIC extended through TY2029. Low-Income Individuals Credit guarded Unsupported in Tier 1 pending 2026 HHS poverty guidelines in i760 (2026) using conservative upper bound $16,500 + (size - 1) * $6,000."
+source = "2026 VA Form 760 Instructions PDF p.32 / printed p.26 (va-tax.i760.2026); 2026 VA Schedule ADJ (va-tax.sch_adj.2026); 2026 VA Tax Legislative Summary p.9 (va-tax.leg-summary.2026); Va. Code § 58.1-339.8 (va-leg.vacode-58-1-339-8.2026)"
+note = "20% refundable VA EIC extended through TY2029. Taxpayer chooses larger of nonrefundable Credit for Low-Income Individuals ($300 per personal/dependent exemption if family VAGI <= 2026 HHS poverty guideline) or 20% refundable VA EIC; both disallow Age Deduction and Section B ($800) exemptions."
 low_income_credit_per_exemption = "300"
 refundable_eic_rate = "20"
-conservative_poverty_base_1 = "16500"
-conservative_poverty_per_additional = "6000"
+poverty_guideline_1 = "15960"
+poverty_guideline_2 = "21640"
+poverty_guideline_3 = "27320"
+poverty_guideline_4 = "33000"
+poverty_guideline_5 = "38680"
+poverty_guideline_6 = "44360"
+poverty_guideline_7 = "50040"
+poverty_guideline_8 = "55720"
+poverty_guideline_per_additional = "5680"
 
 [schedule_a]
 source = "va-tax.sch_a.2025; va-tax.i_sch_a.2025 pp.1-2; va-tax.leg-summary.2026 p.8"
@@ -104,12 +111,12 @@ pease_floor_hoh = "365950"
 pease_floor_qss = "399200"
 
 [apportionment]
-source = "va-tax.f760py.2025; va-tax.i760py.2025 pp.13-14, 19, 33-34, 39; va-tax.f763.2025; va-tax.i763.2025 p.14"
+source = "va-tax.f760py.2026; va-tax.i760py.2026; va-tax.f763.2026; va-tax.i763.2026"
 note = "Form 760PY and Form 763 round proration/allocation ratios to 3 decimal places clamped to [0, 1]; Form 760PY day proration uses 365 days."
 ratio_decimal_places = 3
 days_in_year = 365
 
 [ostc]
-source = "va-tax.sch_osc.2025; va-tax.i760.2025 pp.32-33; va-tax.i763.2025 pp.14, 34-35"
+source = "va-tax.sch_osc.2026; va-tax.i760.2026; va-tax.i763.2026"
 note = "Schedule OSC rounds ratios to 3 decimal places (0.001 minimum when qualifying income > 0 for residents/PY); Form 763 reverse credit applies only for AZ, CA, DC, and OR."
 ratio_decimal_places = 3

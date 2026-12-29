@@ -8,7 +8,7 @@
 | Form | Oklahoma Form 511 (`ok.f511`), Schedules 511-A..511-F (`ok.sch511*`), Form 538-S (`ok.f538s`), Form 511-EIC (`ok.f511eic`) |
 | Tax year | 2026 |
 | Author | Wave 3A Sources & Specs Author, 2026-11-26 |
-| Verifier | Independent Wave 3A Specs Verifier, 2026-11-26 |
+| Verifier | Independent Wave 3A Specs Verifier, 2026-11-26; updated 2026-12-28 for published 2026 Form 511 / `$95k` table ceiling — verified by independent TY2026 Spec Verifier, 2026-12-28 |
 
 ## Primary sources
 
@@ -16,8 +16,7 @@
 |---|---|---|---|
 | 2026 Primary | `ok-leg.hb2764.2025` | Enrolled House Bill No. 2764 (`68 O.S. § 2355(D)`) | Enacts TY2026+ **4-bracket** schedule (`0% / 2.5% / 3.5% / 4.5%`) and consolidates prior 6-bracket schedule (`0.25%–4.75%`) |
 | 2026 Primary | `ok-otc.whtables.2026` | 2026 Oklahoma Income Tax Withholding Tables (Packet OW-2, Rev. 11-2025) | Independently corroborates TY2026 `0%/2.5%/3.5%/4.5%` brackets, exact cumulative base taxes (`$28.75/$109.25` Single; `$57.50/$218.50` Married), `$6,350/$12,700` standard deduction, and `$1,000` allowance |
-| 2026 Primary | `ok-otc.ow8es.2026` | 2026 Form OW-8-ES — Individual Estimated Tax Worksheet (Rev. 6-2025) | Confirms `$1,000` per exemption and estimated tax safe-harbor rules (`$500` threshold) |
-| Baseline Structural Reference | `ok-otc.f511-pkt.2025`, `ok-otc.f511-eic.2025`, `ok-otc.f538-s.2025`, `ok-otc.f511nr-pkt.2025` | 2025 Form 511 Packet, Form 511-EIC, Form 538-S, and Form 511-NR Packet | Baseline Form 511 / Schedule 511-A..F line numbers, standard deduction (`$6,350/$12,700/$9,350`), `$17,000` Schedule 511-D cap, `$10,000` retirement cap, Form 538-S `$40` credit, and Form 511-EIC `5%` 2020-rule EIC pending `2026 511-Pkt` release |
+| 2026 Primary | `ok-otc.f511.2026`, `ok-otc.f511-pkt.2026`, `ok-otc.f511nr.2026`, `ok-otc.f511nr-pkt.2026`, `ok-otc.f511tx.2026`, `ok-otc.f511-eic.2026`, `ok-otc.f538-s.2026` | 2026 Form 511, 511-Pkt, 511-NR, 511-NR-Pkt, 511-TX, 511-EIC, and 538-S | Final TY2026 forms & booklets; **tax table ceiling lowered to `$95,000`** (`$4,060` Single/MFS, `$3,845` MFJ/HOH/QSS + `4.5%` over `$95,000`, `511-Pkt` pp. 25, 35) |
 
 ## Scope
 
@@ -28,11 +27,11 @@ Covers **Tier 1** calculation of Oklahoma **Form 511** for **full-year Oklahoma 
   - Federal AGI starting point (`ok.f511.l1 = us.f1040.l11b`, fallback `us.f1040.l11a`).
   - Schedule 511-B additions (`l1` non-OK municipal interest) and Schedule 511-A subtractions: U.S. government obligations (`l1`), Social Security (`l2`, `100%`), CSRS in lieu of SS (`l3`, `100%`), military retirement (`l4`, `100%`), OK govt / CSRS retirement (`l5`, up to `$10,000`/person), other retirement exclusion (`l6`, up to `$10,000 - l5`/person), railroad retirement (`l7`, `100%`), and taxable state income tax refund (`l13`).
   - Oklahoma Standard Deduction (`$6,350` Single/MFS, `$12,700` MFJ/QSS, `$9,350` HOH — non-indexed, `68 O.S. § 2358`, confirmed by `ok-otc.whtables.2026`) when claiming the federal standard deduction, OR Schedule 511-D itemized deductions (`us.scha.l17 - salt_tax` with `$17,000` cap on non-medical/non-charitable deductions) when itemizing federally.
-  - Exemptions (`ok.f511.l11`): **`$1,000`** per regular, special (age `65+` by `2026-12-31`, i.e., `dob <= 1962-01-01`, with Federal AGI ex-Roth cap `<= $15k/$25k/$12.5k/$19k`), blind, and dependent exemption (`ok-otc.ow8es.2026`).
+  - Exemptions (`ok.f511.l11`): **`$1,000`** per regular, special (age `65+` by `2026-12-31`, i.e., `dob <= 1962-01-01`, with Federal AGI ex-Roth cap `<= $15k/$25k/$12.5k/$19k`), blind, and dependent exemption (`ok-otc.f511-pkt.2026`).
   - **TY2026 4-Bracket Schedule (`ok.f511.l14`, `68 O.S. § 2355(D)`):**
     - `single` / `mfs`: **`0%`** `$0–$3,750`, **`2.5%`** `$3,750–$4,900`, **`3.5%`** `$4,900–$7,200`, **`4.5%`** over `$7,200`.
     - `mfj` / `hoh` / `qss`: **`0%`** `$0–$7,500`, **`2.5%`** `$7,500–$9,800`, **`3.5%`** `$9,800–$14,400`, **`4.5%`** over `$14,400`.
-    - Below `$100,000`: evaluated at `$50`-band midpoint (`floor(l13/50)*50 + 25`) and rounded (`ROUND_HALF_UP`), matching `ok-otc.f511-pkt.2025` Tax Table convention; at/above `$100,000`: `round_dollars($4,285.25 + 4.5% * (l13 - $100,000))` Single/MFS or `round_dollars($4,070.50 + 4.5% * (l13 - $100,000))` MFJ/HOH/QSS (note: verify whether `2026 511-Pkt` rounds `$100,000` worksheet base to `$4,285` / `$4,071` upon packet release).
+    - Below **`$95,000`**: evaluated at `$50`-band midpoint (`floor(l13/50)*50 + 25`) and rounded (`ROUND_HALF_UP`), matching `ok-otc.f511-pkt.2026` pp. 25–35 Tax Table; at/above **`$95,000`**: `round_dollars($4,060 + 4.5% * (l13 - $95,000))` Single/MFS or `round_dollars($3,845 + 4.5% * (l13 - $95,000))` MFJ/HOH/QSS (`ok-otc.f511-pkt.2026` p. 35).
   - Schedule 511-F Child Care / Child Tax Credit (`max(20% fed child care, 5% fed CTC+ACTC)` if FAGI `<= $100,000`, prorated by `OK AGI / Fed AGI`).
   - Form 538-S Sales Tax Relief Credit (`$40`/exemption if `household_gross_income <= $20,000`, or `<= $50,000` with dependent/age 65+/physical disability; refundable).
   - Form 511-EIC (`5%` refundable EIC computed under TY2020 federal EIC rules via `ok.eic.2020_fed_eic`).
@@ -53,7 +52,7 @@ Covers **Tier 1** calculation of Oklahoma **Form 511** for **full-year Oklahoma 
 | `us.f1040.l11b` / `l11a` | Money | Federal Adjusted Gross Income (`l11b` preferred, fallback `l11a`) | `ok-otc.f511-pkt.2025` Line 1 |
 | `us.f1040.itemizes`, `us.scha.l17`, `us.scha.l5a` | Bool / Money | Selects OK standard deduction (`!itemizes`) vs Schedule 511-D (`itemizes`) | `ok-otc.f511-pkt.2025` pp. 10, 25 |
 | `ok.household_gross_income`, `ok.eic.2020_fed_eic` | Money | Form 538-S household income and TY2020-rule federal EIC input | `ok-otc.f538-s.2025`; `ok-otc.f511-eic.2025` |
-| `ok.estimated_payments`, `ok.unsupported.*` | Money / Any | Estimated payments and explicit `Unsupported` scope gates | `ok-otc.ow8es.2026` |
+| `ok.estimated_payments`, `ok.unsupported.*` | Money / Any | Estimated payments and explicit `Unsupported` scope gates | `ok-otc.f511-pkt.2026` |
 
 ## TY2026 vs TY2025 Changes
 
@@ -61,7 +60,7 @@ Covers **Tier 1** calculation of Oklahoma **Form 511** for **full-year Oklahoma 
 |---|---|---|---|
 | Tax Brackets (`single`/`mfs`) | 6 brackets (`0.25%..4.75%` from `$0` to `>$7,200`) | **4 brackets:** `0%` (`$0–$3,750`), `2.5%` (`$3,750–$4,900`), `3.5%` (`$4,900–$7,200`), `4.5%` (`>$7,200`) | `ok-leg.hb2764.2025` (`68 O.S. § 2355(D)`); `ok-otc.whtables.2026` |
 | Tax Brackets (`mfj`/`hoh`/`qss`) | 6 brackets (`0.25%..4.75%` from `$0` to `>$14,400`) | **4 brackets:** `0%` (`$0–$7,500`), `2.5%` (`$7,500–$9,800`), `3.5%` (`$9,800–$14,400`), `4.5%` (`>$14,400`) | `ok-leg.hb2764.2025`; `ok-otc.whtables.2026` |
-| Standard Deduction & Exemptions | `$6,350/$12,700/$9,350`; `$1,000`/exemption | Unchanged (`$6,350/$12,700/$9,350`; `$1,000`) | `ok-otc.whtables.2026`; `ok-otc.ow8es.2026` |
+| Standard Deduction & Exemptions | `$6,350/$12,700/$9,350`; `$1,000`/exemption | Unchanged (`$6,350/$12,700/$9,350`; `$1,000`) | `ok-otc.whtables.2026`; `ok-otc.f511-pkt.2026` |
 | Age 65+ DOB cutoff | `dob <= 1961-01-01` | `dob <= 1962-01-01` (+1 year) | `ok-otc.f511-pkt.2025` p. 9 |
 
 ## Statutory Cliff Notes (`known_cliffs.toml`)

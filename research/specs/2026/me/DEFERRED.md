@@ -1,12 +1,12 @@
 # Maine (ME) TY2026 Individual Income Tax — DEFERRED
 
 - **Status:** DEFERRED
-- **Date Checked:** 2026-12-02
+- **Date Checked:** 2026-12-28
 - **Reason:**
   1. Official Maine Revenue Services (MRS) domain (`https://www.maine.gov/revenue/...`) blocks automated `cargo xtask fetch-sources` requests (`User-Agent: taxreturn4all/0.1` and `taxreturn4all/0.1.0`) with `HTTP 403 Forbidden`, preventing reproducible SHA-256 verification and caching under `research/sources/me-2026.toml`.
-  2. Official TY2026 `Form 1040ME`, `Form 1040ME Instructions`, `Schedule 1A`, `Schedule 1S`, `Schedule 2`, `Schedule A`, and the CPI-adjusted `2026 Dependent Exemption Tax Credit Worksheet` (`36 M.R.S. §§ 5219-SS, 5403(9)-(10)`) are not yet published.
+  2. Official TY2026 `Form 1040ME`, `Form 1040ME Instructions`, `Schedule 1A`, `Schedule 1S`, `Schedule 2`, `Schedule A`, and the CPI-adjusted `2026 Dependent Exemption Tax Credit Worksheet` (`36 M.R.S. §§ 5219-SS, 5403(9)-(10)`) remain unfetchable / unpublished.
 
-## Official URLs Checked (2026-12-02)
+## Official URLs Checked (2026-12-28)
 
 | Resource | URL | Automated Fetch (`taxreturn4all/0.1`) | Publication State |
 | --- | --- | --- | --- |

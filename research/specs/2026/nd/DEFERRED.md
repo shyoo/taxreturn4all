@@ -1,10 +1,10 @@
 # North Dakota (ND) TY2026 Individual Income Tax — DEFERRED
 
 - **Status:** DEFERRED
-- **Date Checked:** 2026-12-02
-- **Reason:** ND Office of State Tax Commissioner has not yet published TY2026 `Form ND-1`, `Booklet`, `Schedule ND-1SA`, `Schedule ND-1TC`, `tax-tables-2026.pdf`, or CPI-indexed TY2026 Marriage Penalty Credit thresholds.
+- **Date Checked:** 2026-12-28
+- **Reason:** ND Office of State Tax Commissioner has not yet published TY2026 `Form ND-1`, `Booklet`, `Schedule ND-1SA`, `Schedule ND-1TC`, `Schedule ND-1NR`, `tax-tables-2026.pdf`, or CPI-indexed TY2026 Marriage Penalty Credit thresholds (`tax.nd.gov/forms` stops at `2025-iit` for annual returns; `2026` has only `ND-1ES` and withholding booklet).
 
-## Official URLs Checked (2026-12-02, `User-Agent: taxreturn4all/0.1`)
+## Official URLs Checked (2026-12-28, `User-Agent: taxreturn4all/0.1`)
 
 | Resource | URL | HTTP | Publication State |
 | --- | --- | --- | --- |

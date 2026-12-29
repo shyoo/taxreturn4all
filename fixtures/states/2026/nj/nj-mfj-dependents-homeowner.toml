@@ -3,7 +3,7 @@ id = "nj-mfj-dependents-homeowner"
 tax_year = 2026
 jurisdictions = ["us", "nj"]
 provenance = "synthetic"
-source = "nj-dot.nj1040i.2025; research/specs/2026/nj/resident.md"
+source = "nj-dot.nj1040i.2026; research/specs/2026/nj/resident.md"
 notes = "MFJ NJ full-year residents with 2 dependent children ages 10 and 12 (born 2016 and 2014, > 5 so NJ CTC does not apply). W-2 $120,000, NJ withholding $4,000, NJ property taxes $12,000. Exemptions $5,000 -> Line 39 = $115,000 -> Line 42 = $103,000 -> Table B tax $2,916; refund $1,084."
 
 [facts]

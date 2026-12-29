@@ -11,8 +11,8 @@ use t4a_state::{StateModule, StateRegistry};
 
 const ALL_2026_STATES: &[&str] = &[
     "ak", "al", "az", "co", "ct", "de", "fl", "ga", "hi", "ia", "il", "in", "ks", "ky", "la", "mi",
-    "mn", "mo", "ms", "nc", "ne", "nh", "nj", "nv", "oh", "ok", "pa", "pr", "ri", "sd", "tn", "tx",
-    "ut", "va", "vt", "wa", "wi", "wv", "wy",
+    "mn", "mo", "ms", "nc", "ne", "nh", "nj", "nm", "nv", "oh", "ok", "pa", "pr", "ri", "sd", "tn",
+    "tx", "ut", "va", "vt", "wa", "wi", "wv", "wy",
 ];
 
 fn fed_2026_baseline() -> &'static (Graph, InterviewRegistry) {
@@ -225,11 +225,11 @@ fn all_2026_state_fixtures_match_expected_outputs_and_boundaries() {
                             }
                             if file_name == "nj-single-w2-renter.toml" {
                                 assert!(
-                                    diags.iter().any(|d| {
+                                    !diags.iter().any(|d| {
                                         d.severity == Severity::Info
                                             && d.ids.iter().any(|id| id == "nj.nj1040.l43")
                                     }),
-                                    "{}: expected non-blocking Info diagnostic on nj.nj1040.l43 (< $100k)",
+                                    "{}: < $100k now uses the 2026 NJ Tax Table (no Info fallback expected on nj.nj1040.l43)",
                                     path.display()
                                 );
                             }

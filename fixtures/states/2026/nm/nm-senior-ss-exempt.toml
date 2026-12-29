@@ -1,0 +1,42 @@
+[meta]
+id = "nm-senior-ss-exempt"
+tax_year = 2026
+jurisdictions = ["us", "nm"]
+provenance = "synthetic"
+source = "nm-leg.hb163.2022 §7; nm-trd.pit-adj.2025 & pit-rc.2025 baselines; research/specs/2026/nm/resident.md"
+expected_unsupported = ["nm.obbba_2026_pending"]
+notes = "Single age 67 NM senior (DOB 1959-05-15) with $18,000 pension ($400 NM wh), $2,000 bank interest, $18,000 Social Security ($2,000 taxable), and $29,000 medical care expenses (>= $28,000). Exempt SS + $3,000 medical exemption + $2,800 refundable medical credit; age 67 also triggers federal Schedule 1-A Enhanced Senior Deduction (us.f1040.l13b), so nm.obbba_2026_pending fires pending 2026 Form PIT-1 / PIT-ADJ conformity instructions."
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "never_married"
+"us.taxpayer.dob" = "1959-05-15"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"nm.residency" = "full_year_resident"
+"nm.medical_expenses_65_plus" = "29000.00"
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "18000.00", "2a" = "18000.00", "7" = "7", "14" = "400.00", "15" = "NM" }
+
+[[documents]]
+kind = "1099-int"
+owner = "taxpayer"
+boxes = { "1" = "2000.00" }
+
+[[documents]]
+kind = "ssa-1099"
+owner = "taxpayer"
+boxes = { "5" = "18000.00" }
+
+[expected]
+"nm.pit1.l9" = "22000"
+"nm.pitadj.l18" = "3000"
+"nm.pitadj.l25" = "2000"
+"nm.pit1.l17" = "0"
+"nm.pit1.l18" = "0"
+"nm.pitrc.l23" = "2800"
+"nm.pit1.l39" = "3200"
+"nm.summary.refund_or_owed" = "3200"

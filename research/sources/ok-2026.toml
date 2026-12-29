@@ -1,6 +1,5 @@
-# Oklahoma TY2026 official sources (2026 Withholding Tables Packet OW-2 and TY2026 Form OW-8-ES).
-# Enacted HB 2764 (68 O.S. § 2355(D) TY2026 4-bracket rate schedule) and baseline Form 511 Packet
-# (511-Pkt, 511-EIC, 538-S) remain registered in research/sources/ok-2025.toml.
+# Oklahoma TY2026 official sources (2026 Withholding Tables Packet OW-2 and TY2026 Form 511 / 511-NR packets).
+# Enacted HB 2764 (68 O.S. § 2355(D) TY2026 4-bracket rate schedule) remains registered in research/sources/ok-2025.toml.
 
 [[source]]
 id = "ok-otc.whtables.2026"
@@ -13,11 +12,71 @@ sha256 = "6accb881c35c7dedc0abf6ef23064e0e02de1f3a3ebebc614370c853ecec95ad"
 notes = "Corroborates HB 2764 TY2026 4-bracket rate schedule (0% / 2.5% / 3.5% / 4.5%) and exact annual bracket offsets ($28.75/$109.25 Single; $57.50/$218.50 Married) alongside $6,350/$12,700 standard deduction and $1,000 allowances."
 
 [[source]]
-id = "ok-otc.ow8es.2026"
-title = "2026 Oklahoma Individual Estimated Tax Declaration and Worksheet (Form OW-8-ES)"
+id = "ok-otc.f511.2026"
+title = "2026 Oklahoma Resident Income Tax Return (Form 511)"
 publisher = "OK-OTC"
-url = "https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/individuals/current/OW-8-ES.pdf"
-revision = "Rev. 6-2025"
-retrieved = "2026-11-26"
-sha256 = "27fbbbfca6443a238732c459f95c47b73e171ee094622a700ac9e2a60331ae1a"
-notes = "Tax Year 2026 individual estimated tax worksheet confirming $1,000 per exemption and estimated tax safe-harbor rules ($500 threshold, 70% / 100% prior year)."
+url = "https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/individuals/current/511.pdf"
+revision = "2026"
+retrieved = "2026-12-28"
+sha256 = "97ac4b9fbcc6834081105c9318f11c49325752b6948f977f2c07a8810a4be1ab"
+notes = "Official TY2026 Oklahoma Form 511 fillable resident individual income tax return."
+
+[[source]]
+id = "ok-otc.f511-pkt.2026"
+title = "2026 Oklahoma Resident Income Tax Packet (511 Packet)"
+publisher = "OK-OTC"
+url = "https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/individuals/current/511-Pkt.pdf"
+revision = "2026"
+retrieved = "2026-12-28"
+sha256 = "bb72d165c5781db1118a027978c214a22426abd2551901fe3154a50422764f23"
+notes = "Official TY2026 Oklahoma Form 511 instruction packet and tax tables."
+
+[[source]]
+id = "ok-otc.f511nr.2026"
+title = "2026 Oklahoma Nonresident/Part-Year Income Tax Return (Form 511-NR)"
+publisher = "OK-OTC"
+url = "https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/individuals/current/511-NR.pdf"
+revision = "2026"
+retrieved = "2026-12-28"
+sha256 = "f2a6b445a4899340bfd50c136c23d89ea811c67abd9becd970d1262a41bc8326"
+notes = "Official TY2026 Oklahoma Form 511-NR fillable nonresident/part-year return."
+
+[[source]]
+id = "ok-otc.f511nr-pkt.2026"
+title = "2026 Oklahoma Nonresident/Part-Year Income Tax Packet (511-NR Packet)"
+publisher = "OK-OTC"
+url = "https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/individuals/current/511-NR-Pkt.pdf"
+revision = "2026"
+retrieved = "2026-12-28"
+sha256 = "20a5442b17c532c139ee8f13ec2c5ccd57ec762dba1971e81ec5543452aa58a9"
+notes = "Official TY2026 Oklahoma Form 511-NR instruction packet."
+
+[[source]]
+id = "ok-otc.f511tx.2026"
+title = "2026 Oklahoma Credit for Tax Paid to Another State (Form 511-TX)"
+publisher = "OK-OTC"
+url = "https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/individuals/current/511-TX.pdf"
+revision = "2026"
+retrieved = "2026-12-28"
+sha256 = "897fb13b77d052e811f3da7123b164282c52744ce2ebff397975df956cbb6ec3"
+notes = "Official TY2026 Oklahoma Form 511-TX credit for taxes paid to another state."
+
+[[source]]
+id = "ok-otc.f511-eic.2026"
+title = "2026 Oklahoma Earned Income Credit (Form 511-EIC)"
+publisher = "OK-OTC"
+url = "https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/individuals/current/511-EIC.pdf"
+revision = "2026"
+retrieved = "2026-12-28"
+sha256 = "5dff38988a0225813a64314d9905125a196a4d9057416c522dcf6701b5ab9f6e"
+notes = "Official TY2026 Oklahoma Form 511-EIC."
+
+[[source]]
+id = "ok-otc.f538-s.2026"
+title = "2026 Oklahoma Claim for Credit/Refund of Sales Tax (Form 538-S)"
+publisher = "OK-OTC"
+url = "https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/individuals/current/538-S.pdf"
+revision = "2026"
+retrieved = "2026-12-28"
+sha256 = "267e5d88978c2b304e6fc4a44c50d48670f80f18de70e88f80ddcf1287ec5dda"
+notes = "Official TY2026 Oklahoma Form 538-S sales tax relief credit form."

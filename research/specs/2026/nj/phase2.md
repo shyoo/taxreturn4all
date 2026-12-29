@@ -3,9 +3,9 @@
 | | |
 |---|---|
 | Form | `nj.nj1040nr` (`Form NJ-1040NR`), Part-Year `Form NJ-1040`, and `nj.coj` (`Schedule NJ-COJ` + `Worksheet I`) |
-| Sources | **2026 Primary:** `nj-dot.nj1040es.2026`, `nj-dot.nj1040esi.2026`, `nj-dot.njit35.2026`, `nj-dot.njwt.2026`<br>**Baseline Structural Reference (pending 2026 NJ-1040 / NJ-1040NR release):** `nj-dot.nj1040.2025`, `nj-dot.nj1040i.2025`, `nj-dot.nj1040nr.2025`, `nj-dot.nj1040nri.2025`, `nj-dot.schedulenjcoj.2025` |
+| Sources | **2026 Primary:** `nj-dot.nj1040.2026`, `nj-dot.nj1040i.2026`, `nj-dot.nj1040nr.2026`, `nj-dot.nj1040nri.2026`, `nj-dot.njit35.2026`, `nj-dot.njwt.2026`<br>**Baseline Structural Reference:** `nj-dot.schedulenjcoj.2025` |
 | Author | Antigravity, 2026-11-28 |
-| Verifier | verified (independent review, 2026-11-28) |
+| Verifier | verified (independent review, 2026-11-28; updated 2026-12-28 for published 2026 NJ-1040NR / NJ-1040I — verified by independent TY2026 Spec Verifier, 2026-12-28) |
 | Scope | Tier 2 expansion of [`research/specs/2026/nj/resident.md`](resident.md): **Form NJ-1040NR** (Column A everywhere / Column B NJ-source, Line 41 **4-decimal uncapped** Income Percentage allowing `> 100%`, Line 42 `round_dollars(l40 * l41)`, PA reciprocity on NJ wages), **Part-Year NJ-1040** (`months_resident / 12` exemption & property-tax credit proration; property-tax deduction uses NJ-resident-period taxes paid up to `$15,000` / `$7,500`; dual-status NJ-source nonresident-period income guarded `Unsupported`), and **Schedule NJ-COJ + Worksheet I** (`Line 3` **6-decimal** ratio capped at `1.000000`, Column A Property Tax Deduction vs Column B `$50`/`$25` Property Tax Credit comparison on Worksheet I, PA state wage tax disallowance with Philadelphia Wage Tax exception). Existing boundaries (`nj.pension_exclusion`, `nj.eitc`, `nj.child_tax_credit`, `nj.child_dependent_care_credit`, `nj.business_income`, `nj.shared_responsibility_payment`, `nj.excess_ui_di_fli`, `nj.unsupported.*`) remain guarded `Unsupported`. |
 
 ## Inputs

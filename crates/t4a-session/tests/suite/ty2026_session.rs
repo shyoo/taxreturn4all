@@ -23,7 +23,7 @@ fn ty2026_new_return_jurisdictions_forms_and_pdf_gate() {
     assert_eq!(handle.tax_year, 2026);
     assert!(handle.states.is_empty());
 
-    // All 41 Wave-1..4 + pilot 2026 states are registered; unrolled states like `ma` are rejected cleanly.
+    // All 42 Wave-1..4 + pilot + NM 2026 states are registered; unrolled states like `ma` are rejected cleanly.
     let jurs_2026: Vec<String> = s2026
         .list_jurisdictions(2026)
         .into_iter()
@@ -33,8 +33,8 @@ fn ty2026_new_return_jurisdictions_forms_and_pdf_gate() {
         jurs_2026,
         vec![
             "al", "ak", "az", "ca", "co", "ct", "de", "fl", "ga", "hi", "il", "in", "ia", "ks",
-            "ky", "la", "mi", "mn", "ms", "mo", "ne", "nv", "nh", "nj", "ny", "nc", "oh", "ok",
-            "pa", "pr", "ri", "sd", "tn", "tx", "ut", "vt", "va", "wa", "wv", "wi", "wy",
+            "ky", "la", "mi", "mn", "ms", "mo", "ne", "nv", "nh", "nj", "nm", "ny", "nc", "oh",
+            "ok", "pa", "pr", "ri", "sd", "tn", "tx", "ut", "vt", "va", "wa", "wv", "wi", "wy",
         ]
         .into_iter()
         .map(str::to_string)

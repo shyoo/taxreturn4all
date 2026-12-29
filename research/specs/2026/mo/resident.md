@@ -8,7 +8,7 @@
 | Form | Missouri Form MO-1040 (`mo.f1040`), Form MO-A (`mo.moa`), Form MO-WFTC (`mo.mowftc`) |
 | Tax year | 2026 |
 | Author | Wave 3A Sources & Specs Author, 2026-11-26 |
-| Verifier | Independent Wave 3A Specs Verifier, 2026-11-26 |
+| Verifier | Independent Wave 3A Specs Verifier, 2026-11-26; updated 2026-12-28 for published 2026 MO-1040 / MO-A / MO-WFTC — verified by independent TY2026 Spec Verifier, 2026-12-28 |
 
 ## Primary sources
 
@@ -19,13 +19,14 @@
 | 2026 Primary | `modor.f4282.2026` | 2026 Missouri Employer's Tax Guide (Form 4282, Rev. 03-2026) | Corroborates TY2026 `$16,100 / $24,150 / $32,200` standard deductions |
 | 2026 Primary | `modor.pension_faq.2026` | Missouri DOR — Individual Pension and Social Security FAQs | Establishes official TY2026 maximum Social Security benefit cap (**`$48,967`**) for Form MO-A Part 3 public pension exemption |
 | 2026 Primary | `modor.leg_changes.2026` | Missouri DOR — 2026 Tax Legislative Changes | Documents HB 754 specie capital gains subtraction (`RSMo § 143.121`, eff. Jan. 1, 2026) and PTC updates; confirms no TY2026 rate or WFTC cap change |
-| 2026 Primary | `moleg.rsmo143_177.2026` | `RSMo § 143.177` — Working Family Tax Credit Act | Statutory `20%` nonrefundable WFTC (2026 investment income cap pending Form MO-WFTC release) |
+| 2026 Primary | `moleg.rsmo143_177.2026` | `RSMo § 143.177` — Working Family Tax Credit Act | Statutory `20%` nonrefundable WFTC (2026 investment income limit finalized at **`$4,500`** on `modor.mowftc.2026` pp.1–2) |
+| 2026 Primary | `modor.f1040.2026`, `modor.i1040.2026`, `modor.moa.2026`, `modor.mowftc.2026`, `modor.mocr.2026`, `modor.monri.2026` | 2026 Form MO-1040, Instructions, MO-A, MO-WFTC, MO-CR, and MO-NRI | Official TY2026 returns/instructions: **`$4,500`** WFTC cap (`MO-WFTC` p.2), **`$6,718`** RRTA Tier II cap (`$18,157` combined, `i1040` p.16), **`$40,400/$20,200`** SALT & **`$505,000/$252,500`** AGI worksheet triggers (`MO-A` p.2, `i1040` p.16) |
 | 2026 Federal Reference | `irs.rp-25-32.2025`, `irs.dft.f2210.2026` | IRS Rev. Proc. 2025-32 & 2026 Draft Form 2210 | Federal age 65+/blind additional standard deduction (`$2,050` / `$1,650`) and dependent std ded (`$1,350` / `+$450`); `$184,500` OASDI wage base (`6.2% = $11,439`) |
-| Baseline Structural Reference | `modor.f1040.2025`, `modor.i1040.2025`, `modor.moa.2025`, `moleg.rsmo143_011.2025`, `moleg.rsmo143_121.2025`, `moleg.rsmo143_124.2025`, `moleg.rsmo143_131.2025`, `moleg.rsmo143_171.2025` | 2025 MO-1040, Instructions, MO-A, and RSMo Ch. 143 | Baseline MO-1040 / MO-A line numbers and Married Filing Combined (`Y`/`S`) income split mechanics pending 2026 MO-1040 PDF release (`2026 Tax Chart_2026.pdf` and `MO-1040 Instructions_2026.pdf` return HTTP 403; `MO-1040_2026.pdf`, `MO-A_2026.pdf`, and `MO-WFTC_2026.pdf` return HTTP 404) |
+| Baseline Structural Reference | `modor.f1040.2025`, `modor.i1040.2025`, `modor.moa.2025`, `moleg.rsmo143_011.2025`, `moleg.rsmo143_121.2025`, `moleg.rsmo143_124.2025`, `moleg.rsmo143_131.2025`, `moleg.rsmo143_171.2025` | 2025 MO-1040, Instructions, MO-A, and RSMo Ch. 143 | Structural & statutory baseline references retained alongside published 2026 `MO-1040`, `MO-1040 Instructions`, `MO-A`, `MO-WFTC`, `MO-CR`, and `MO-NRI` PDFs (pinned `2026-12-28`) |
 
 ## Scope
 
-Covers **Tier 1** calculation of Missouri **Form MO-1040** (`StateTaxRegime::Progressive`) for **full-year Missouri residents** for **tax year 2026**. Note that while `2026 Tax Chart_2026.pdf` and `MO-1040 Instructions_2026.pdf` return HTTP 403 and `MO-WFTC_2026.pdf` returns HTTP 404, all core TY2026 Missouri brackets, standard deductions, exemptions, and public pension caps are published in accessible `200 OK` DOR sources (`MO-1040ES_2026.pdf`, `Withholding Formula_2026.pdf`, `pension.html`); unpublished 2026 items (`MO-WFTC` investment income cap when `> $0` and `MO-A Part 2` itemized deductions) are conservatively guarded `Unsupported`.
+Covers **Tier 1** calculation of Missouri **Form MO-1040** (`StateTaxRegime::Progressive`) for **full-year Missouri residents** for **tax year 2026**. All core TY2026 Missouri brackets, standard deductions, exemptions, public pension caps, `MO-WFTC` investment income limit (`$4,500`), `RRTA Tier II` cap (`$6,718`/spouse), and `MO-A` SALT worksheet triggers (`$40,400/$20,200` and `$505,000/$252,500`) are verified against the published 2026 MO-DOR forms and booklets.
 
 - **In scope (Tier 1):**
   - Filing statuses: `single`, `mfj` (Married Filing Combined with `Y`/`S` income split & percentage proration `l7y`/`l7s`), `mfs`, `hoh`, `qss`.
@@ -42,8 +43,8 @@ Covers **Tier 1** calculation of Missouri **Form MO-1040** (`StateTaxRegime::Pro
 - **Out of scope / guarded pending 2026 Missouri forms (`Unsupported`):**
   - Nonresidents and part-year residents (`mo.residency != "full_year_resident"` -> `MO-NRI`).
   - Credit for taxes paid to another state (`MO-CR`), Missouri Property Tax Credit (`MO-PTC`, substantially amended for TY2026 by HB 594/508 per `modor.leg_changes.2026`), and miscellaneous credits (`MO-TC`).
-  - **Working Family Tax Credit (`mo.mowftc` / `mo.mowftc_2026_cap_pending`):** `MO-WFTC_2026.pdf` returns HTTP 404 and MO-DOR has not yet published the TY2026 indexed investment income disqualification limit (`$4,400` in 2025 under `RSMo § 143.177`, tied to `26 U.S.C. § 32` as of Jan. 1, 2021 + CPI-U). If `us.f1040.l27a > $0 && us.eic.investment_income > $0` (or if `us.f4797`, `us.sche`, or `us.f8814` is active), emit `Diagnostic::unsupported` (`mo.mowftc_2026_cap_pending`).
-  - **Missouri Itemized Deductions (`MO-A Part 2`, `mo.itemized_2026_pending`):** Guard `mo.itemizes_deductions == true` (when `us.f1040.itemizes` is true) with `Diagnostic::unsupported` when `mo.moa.p2.rr_tier2 > $0` (TY2026 Railroad Tier II wage base not yet published in `us-2026-params.toml`), `us.scha.l5d > $40,000` (`$20,000` MFS) or `us.scha.l5e < us.scha.l5d` (federal SALT worksheet / OBBBA `$40,400/$20,200` cap pending 2026 `MO-A` Part 2 Worksheet), or `us.f1040.l11a > $500,000` (`$250,000` MFS, pending 2026 `MO-A` SALT phaseout / IRC `§ 68` 2/37 worksheet); for non-RRTA itemizers below worksheet triggers, FICA Social Security / RRTA Tier I cap increases to **`$11,439`** (`6.2% × $184,500` per `irs.dft.f2210.2026`).
+  - **Working Family Tax Credit (`mo.mowftc`):** Unblocked `2026-12-28` with the finalized **`$4,500`** TY2026 investment income limit (`modor.mowftc.2026` pp. 1–2); keeps `mo.mowftc.pub596_worksheet1` `Unsupported` only when `us.f4797`, `us.sche`, or `us.f8814` is active.
+  - **Missouri Itemized Deductions (`MO-A Part 2`, `mo.itemized_2026_pending`):** `RRTA Tier II` cap finalized at **`$6,718`/spouse** (`$18,157` combined with Tier I `$11,439`, `modor.i1040.2026` p. 16) and unblocked. Guard `mo.itemizes_deductions == true` with `Diagnostic::unsupported` when `us.scha.l5d > $40,400` (`$20,200` MFS) or `us.scha.l5e < us.scha.l5d`, or `us.f1040.l11a > $505,000` (`$252,500` MFS, `modor.moa.2026` p. 2, `modor.i1040.2026` p. 16).
   - Long-term care deduction (`MO-1040 Line 16`) and `mo.unsupported.*`.
 
 ## Inputs
@@ -87,7 +88,7 @@ Applied separately to `mo.f1040.l29y` and `mo.f1040.l29s`:
 | Age 65+/blind std ded addition | `$2,000` / `$1,600` (`born < 1961-01-02`) | **`$2,050` / `$1,650`** (`born < 1962-01-02`) | `irs.rp-25-32.2025`; `RSMo § 143.131` |
 | Public Pension Max SS Benefit Cap | `$47,633` | **`$48,967`** | `modor.pension_faq.2026` |
 | MO-A Part 2 FICA SS / RRTA Tier I cap | `$10,918` (`6.2% × $176,100`) | **`$11,439`** (`6.2% × $184,500`) | `irs.dft.f2210.2026` |
-| MO-WFTC investment income cap | `$4,400` | Unpublished (404) -> guarded `Unsupported` if `us.f1040.l27a > $0 && us.eic.investment_income > $0` | `moleg.rsmo143_177.2026` |
+| MO-WFTC investment income cap | `$4,400` | **`$4,500`** (unblocked `2026-12-28`; `mo.mowftc.pub596_worksheet1` remains guarded for `f4797`/`sche`/`f8814`) | `modor.mowftc.2026` pp.1–2; `moleg.rsmo143_177.2026` |
 
 ## Worked Examples (Verified in Python `Decimal`, `ROUND_HALF_UP`)
 
@@ -95,4 +96,4 @@ Applied separately to `mo.f1040.l29y` and `mo.f1040.l29s`:
 |---|---|---|
 | Single Resident (`mo-single-w2`) | `single`, FAGI `$60,000`, fed tax `$5,000`, MO WH `$2,000` | `l6 = $60,000`, `l12 = 15%`, `l13 = $750`, `l14 = $16,100`, `l29y = $43,150`, `l30y = $1,847` (`$262.86 + 4.7% × $33,714`), `refund = $153` |
 | MFC Two-Earner Senior + Capital Gain (`mo-mfc-senior-cg`) | `mfj`, Y `dob = 1963-05-01` (W-2 `$50k` + public pension `$30k` + LTCG `$10k`), S `dob = 1962-08-01` (W-2 `$30k` + SS `$20k`), FAGI `$140,000` | `MO-A CG sub = $10,000`, `l6 = $130,000`, `l7y = 62%` (`$80k/$130k`), `l7s = 38%`, `Fed Tax Ded = $0` (`>$125k`), `Part 3 = $30k + $20k = $50,000` (`$30k <= $48,967` cap), `l14 = $32,200`, `l26 = $47,800`, `l29y = $29,636` -> `$1,212`, `l29s = $18,164` -> `$673`, `total_tax = $1,885` |
-| MO-WFTC Pending Cap Boundary (`mo-wftc-pending`) | `hoh`, `us.f1040.l27a = $3,000`, `us.eic.investment_income = $1,000` | Emits `Diagnostic::unsupported` (`mo.mowftc_2026_cap_pending`) |
+| MO-WFTC Final Cap (`mo-wftc-pending-unsupported`) | `hoh`, `us.f1040.l27a = $3,000`, `us.eic.investment_income = $1,000` | Unblocked (`$1,000 <= $4,500` finalized TY2026 limit) |

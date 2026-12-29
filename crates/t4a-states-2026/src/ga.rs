@@ -26,12 +26,13 @@ use t4a_states_common::{
 /// Verbatim Georgia TY2026 parameter file.
 pub const PARAMS_TOML: &str = include_str!("../params/ga.toml");
 
-const C_F500: &str = "HB 463 (ga-leg.hb463.2026); 2026 GA Employer's Tax Guide (ga-dor.emp-guide.2026); GA Form 500/IT-511 (2025) baseline";
-const C_TAX_RATE: &str = "O.C.G.A. § 48-7-20(a.1)(1) (ga-leg.hb463.2026 § 2-1); ga-dor.emp-guide.2026 p.3; ga-dor.tax-updates.2026";
-const C_SCH1: &str =
-    "O.C.G.A. § 48-7-27(a) (ga-leg.hb463.2026 §§ 2-3, 2-4); GA Form 500 Schedule 1 (2025) baseline";
-const C_SCH3: &str = "O.C.G.A. § 48-7-30; GA IT-511 Booklet (2025) pp.26-28 baseline (gador.it511.2025); ga-leg.hb463.2026";
-const C_CREDITS: &str = "GA IT-511 Booklet (2025) pp.9, 17-18, 34-35 baseline (gador.it511.2025)";
+const C_F500: &str =
+    "HB 463 (ga-leg.hb463.2026); 2026 GA Form 500 & IT-511 (gador.f500.2026, gador.it511.2026)";
+const C_TAX_RATE: &str = "O.C.G.A. § 48-7-20(a.1)(1) (ga-leg.hb463.2026 § 2-1); ga-dor.emp-guide.2026 p.3; ga-dor.tax-updates.2026; gador.it511.2026 p.9";
+const C_SCH1: &str = "O.C.G.A. § 48-7-27(a) (ga-leg.hb463.2026 §§ 2-3, 2-4); 2026 GA IT-511 Booklet (gador.it511.2026)";
+const C_SCH3: &str =
+    "O.C.G.A. § 48-7-30; 2026 GA IT-511 Booklet (gador.it511.2026); ga-leg.hb463.2026";
+const C_CREDITS: &str = "2026 GA IT-511 Booklet pp.9, 18, 69-70 (gador.it511.2026); O.C.G.A. § 48-7-29.27 (Form IND-CR 215)";
 const C_OVERTIME_TIPS: &str =
     "O.C.G.A. § 48-7-27(a)(16)-(17) (ga-leg.hb463.2026 § 2-4); ga-dor.tax-updates.2026";
 
@@ -126,6 +127,8 @@ pub struct CreditsParams {
     pub note: String,
     pub low_income_credit_agi_limit: Money,
     pub eligible_itemizer_credit_max_per_taxpayer: Money,
+    pub child_tax_credit_per_child_under_6: Money,
+    pub child_tax_credit_born_on_or_after: String,
 }
 
 /// Verified TY2026 Georgia tax parameters from `params/ga.toml`.
@@ -208,7 +211,7 @@ impl StateModule for Georgia2026 {
     }
 
     fn form_required(&self, _form: &str, _graph: &Graph) -> Option<bool> {
-        // Paper PDF export is disabled for TY2026 pending 2026 Form 500 / IT-511 release.
+        // TY2026 paper PDF export is disabled pending 2026 AcroForm field-map verification.
         Some(false)
     }
 
@@ -217,7 +220,7 @@ impl StateModule for Georgia2026 {
             .get_value("ga.f500.l45")
             .as_money()
             .unwrap_or(Money::ZERO);
-        // gador.it511.2025 p.45 Form 500 ("Where to Mail") carried for TY2026 pre-filing.
+        // Mailing addresses verified against gador.it511.2026 p.7 Form 500 ("Where to Mail").
         let mailing_address = if due > Money::ZERO {
             vec![
                 "Georgia Department of Revenue Processing Center".into(),
@@ -232,11 +235,11 @@ impl StateModule for Georgia2026 {
             ]
         };
         let mut attachments = vec![
-            "TY2026 paper Form 500 PDF export is disabled pending final 2026 Georgia DOR forms."
+            "TY2026 paper Form 500 PDF export is disabled pending 2026 AcroForm field-map verification."
                 .into(),
             "Attach copies of all W-2 and 1099 statements showing Georgia income tax withheld."
                 .into(),
-            "Mailing addresses carried from gador.it511.2025 pending 2026 Form 500 / IT-511."
+            "Mailing addresses verified against 2026 IT-511 Booklet p.7 (gador.it511.2026)."
                 .into(),
         ];
         if due > Money::ZERO {
@@ -1467,13 +1470,108 @@ fn register_ga_rules(g: &mut Graph) -> Result<(), GraphError> {
         },
     )?;
 
-    boundary_money(
+    let ctc_per_child = p.credits.child_tax_credit_per_child_under_6;
+    let ctc_born_min: Date = p
+        .credits
+        .child_tax_credit_born_on_or_after
+        .parse()
+        .expect("valid IND-CR 215 cutoff");
+    node(
+        g,
+        "ga.ind_cr_215.qualifying_children",
+        "Qualifying children under age 6 (Form IND-CR 215 Line 1)",
+        "Count of dependent children born 2021-01-01 through 2026-12-31 (capped at ga.f500.l7a)",
+        C_CREDITS,
+        &[
+            "ga.f500.l7a",
+            "us.person.*.dob",
+            "us.person.*.is_dependent",
+            "us.person.*.child_for_care_or_hoh_only",
+        ],
+        move |ctx| {
+            let max_deps = ctx.get_integer("ga.f500.l7a").max(0);
+            if max_deps == 0 {
+                return Value::Integer(0);
+            }
+            let max_dob = Date::new(2026, 12, 31);
+            let young_count = ctx
+                .query("us.person.*.dob")
+                .into_iter()
+                .filter(|(id, v)| {
+                    if let Some(prefix) = id.strip_suffix(".dob") {
+                        if ctx.get(&format!("{prefix}.is_dependent")).as_bool() == Some(false)
+                            || ctx.get_bool(&format!("{prefix}.child_for_care_or_hoh_only"))
+                        {
+                            return false;
+                        }
+                    }
+                    v.as_date()
+                        .is_some_and(|dob| dob >= ctc_born_min && dob <= max_dob)
+                })
+                .count() as i64;
+            Value::Integer(young_count.min(max_deps))
+        },
+    )?;
+
+    money_line(
+        g,
+        "ga.ind_cr_215.credit",
+        "Georgia Child Tax Credit (Form IND-CR 215 Line 6)",
+        "min(round($250 * qualifying_children * ga_ratio), max(0, l16 - l17 - l18 - l19))",
+        C_CREDITS,
+        &[
+            "ga.residency",
+            "ga.ind_cr_215.qualifying_children",
+            "ga.sch3.l9",
+            "ga.f500.l16",
+            "ga.f500.l17",
+            "ga.f500.l18",
+            "ga.f500.l19",
+        ],
+        move |ctx| {
+            let count = ctx.get_integer("ga.ind_cr_215.qualifying_children").max(0);
+            if count == 0 {
+                return Money::ZERO;
+            }
+            let base = ctc_per_child.mul_rate(Rate::new(i128::from(count), 1));
+            let prorated = match parse_residency(ctx) {
+                Residency::FullYear => base,
+                Residency::PartYear | Residency::Nonresident => {
+                    let ratio = ctx
+                        .get_rate("ga.sch3.l9")
+                        .unwrap_or(Rate::ZERO)
+                        .clamp_unit();
+                    prorate_by_ratio(base, ratio, true)
+                }
+                Residency::Unrecognized => Money::ZERO,
+            };
+            let remaining = (ctx.get_money("ga.f500.l16")
+                - ctx.get_money("ga.f500.l17")
+                - ctx.get_money("ga.f500.l18")
+                - ctx.get_money("ga.f500.l19"))
+            .non_negative();
+            prorated.min(remaining)
+        },
+    )?;
+
+    money_line(
         g,
         "ga.f500.l20",
-        "Other Nonrefundable Credits (IND-CR / Schedule 2)",
-        "ga.f500.l20.other_credits",
+        "Credits used from IND-CR Summary Worksheet",
+        "ga.ind_cr_215.credit + ga.f500.l20.other_credits (other IND-CR credits guarded Unsupported)",
         C_CREDITS,
-        "Georgia Form 500 Line 20 other nonrefundable credits (IND-CR, Schedule 2) are outside supported scope",
+        &["ga.ind_cr_215.credit", "ga.f500.l20.other_credits"],
+        |ctx| {
+            let other = ctx.get_money("ga.f500.l20.other_credits");
+            if other > Money::ZERO {
+                ctx.emit_unsupported(
+                    "Georgia Form 500 Line 20 other nonrefundable credits (IND-CR, Schedule 2) are outside supported scope",
+                    vec!["ga.f500.l20.other_credits".into()],
+                    Some(C_CREDITS.into()),
+                );
+            }
+            ctx.get_money("ga.ind_cr_215.credit") + other.non_negative()
+        },
     )?;
 
     money_line(
@@ -1943,5 +2041,76 @@ mod tests {
         assert!(g_py.get_diagnostics().iter().any(|diag| {
             diag.severity == Severity::Error && diag.ids.iter().any(|id| id == "ga.f500.l18")
         }));
+    }
+
+    #[test]
+    fn ind_cr_215_child_tax_credit_age_cutoff_proration_and_cap() {
+        let mut g = setup_ga_graph();
+        g.set_value("us.filing_status", Value::Enum("mfj".into()));
+        g.set_value("ga.residency", Value::Enum("full_year_resident".into()));
+        g.set_value("us.f1040.l11a", Value::Money(d(100_000)));
+        g.set_value("us.dependents.total", Value::Integer(2));
+        // Age 6 boundary: 2020-12-31 ineligible, 2021-01-01 eligible (under age 6 on 2026-12-31)
+        g.set_value("us.person.0.dob", Value::Date(Date::new(2020, 12, 31)));
+        g.set_value("us.person.1.dob", Value::Date(Date::new(2021, 1, 1)));
+        assert_eq!(
+            g.get_value("ga.ind_cr_215.qualifying_children")
+                .as_integer(),
+            Some(1)
+        );
+        assert_eq!(g.get_value("ga.ind_cr_215.credit").as_money(), Some(d(250)));
+        assert_eq!(g.get_value("ga.f500.l20").as_money(), Some(d(250)));
+        assert_eq!(
+            g.get_value("ga.f500.l23").as_money(),
+            Some(g.get_value("ga.f500.l16").as_money().unwrap() - d(250))
+        );
+
+        // Nonresident 50% GA Ratio prorates $250 -> $125
+        g.set_value("ga.residency", Value::Enum("nonresident".into()));
+        g.set_value("ga.sch3.ga_agi", Value::Money(d(50_000)));
+        assert_eq!(g.get_value("ga.ind_cr_215.credit").as_money(), Some(d(125)));
+
+        // Tax-liability cap: $0 remaining tax -> $0 credit
+        g.set_value("ga.residency", Value::Enum("full_year_resident".into()));
+        g.set_value("us.f1040.l11a", Value::Money(d(35_000)));
+        assert_eq!(g.get_value("ga.f500.l16").as_money(), Some(Money::ZERO));
+        assert_eq!(
+            g.get_value("ga.ind_cr_215.credit").as_money(),
+            Some(Money::ZERO)
+        );
+
+        // Non-dependent young household member alongside an older dependent -> 0 qualifying children, $0 credit
+        let mut g_nondep = setup_ga_graph();
+        g_nondep.set_value("us.filing_status", Value::Enum("mfj".into()));
+        g_nondep.set_value("ga.residency", Value::Enum("full_year_resident".into()));
+        g_nondep.set_value("us.f1040.l11a", Value::Money(d(100_000)));
+        g_nondep.set_value("us.dependents.total", Value::Integer(1));
+        g_nondep.set_value("us.person.0.dob", Value::Date(Date::new(2015, 1, 1)));
+        g_nondep.set_value("us.person.1.dob", Value::Date(Date::new(2023, 6, 1)));
+        g_nondep.set_value("us.person.1.is_dependent", Value::Bool(false));
+        assert_eq!(
+            g_nondep
+                .get_value("ga.ind_cr_215.qualifying_children")
+                .as_integer(),
+            Some(0)
+        );
+        assert_eq!(
+            g_nondep.get_value("ga.ind_cr_215.credit").as_money(),
+            Some(Money::ZERO)
+        );
+
+        // Same check with child_for_care_or_hoh_only = true
+        g_nondep.set_value("us.person.1.is_dependent", Value::Absent);
+        g_nondep.set_value("us.person.1.child_for_care_or_hoh_only", Value::Bool(true));
+        assert_eq!(
+            g_nondep
+                .get_value("ga.ind_cr_215.qualifying_children")
+                .as_integer(),
+            Some(0)
+        );
+        assert_eq!(
+            g_nondep.get_value("ga.ind_cr_215.credit").as_money(),
+            Some(Money::ZERO)
+        );
     }
 }

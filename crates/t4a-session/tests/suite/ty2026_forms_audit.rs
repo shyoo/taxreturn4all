@@ -40,7 +40,7 @@ fn parse_form_tab_labels() -> BTreeSet<String> {
 }
 
 #[test]
-fn all_41_ty2026_jurisdictions_and_k1_render_in_forms_view_and_have_tab_labels() {
+fn all_42_ty2026_jurisdictions_and_k1_render_in_forms_view_and_have_tab_labels() {
     let form_tab_labels = parse_form_tab_labels();
 
     // Verify TY2026 Federal-only forms include Schedule K-1 with lines and a FORM_TAB_LABELS entry.
@@ -48,8 +48,8 @@ fn all_41_ty2026_jurisdictions_and_k1_render_in_forms_view_and_have_tab_labels()
     let jurs = fed_session.list_jurisdictions(2026);
     assert_eq!(
         jurs.len(),
-        41,
-        "expected 41 active TY2026 sub-federal jurisdictions"
+        42,
+        "expected 42 active TY2026 sub-federal jurisdictions"
     );
 
     fed_session
@@ -177,13 +177,13 @@ fn all_41_ty2026_jurisdictions_and_k1_render_in_forms_view_and_have_tab_labels()
 
     assert!(
         failures.is_empty(),
-        "TY2026 41-state forms audit found {} issue(s):\n{}",
+        "TY2026 42-state forms audit found {} issue(s):\n{}",
         failures.len(),
         failures.join("\n")
     );
 
     assert!(
         checked_state_forms >= 150,
-        "expected >= 150 active TY2026 state forms across 41 jurisdictions, got {checked_state_forms}"
+        "expected >= 150 active TY2026 state forms across 42 jurisdictions, got {checked_state_forms}"
     );
 }

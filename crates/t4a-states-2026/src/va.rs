@@ -27,23 +27,23 @@ use t4a_states_common::{
 pub const PARAMS_TOML: &str = include_str!("../params/va.toml");
 
 const C_F760: &str =
-    "va-tax.f760es.2026; va-tax.leg-summary.2026; va-tax.f760.2025/i760.2025 baseline";
-const C_SCH_ADJ: &str = "va-leg.vacode-58-1-322-02.2026; va-tax.sch_adj.2025/i760.2025 baseline";
+    "va-tax.f760.2026; va-tax.i760.2026; va-tax.f760es.2026; va-tax.leg-summary.2026";
+const C_SCH_ADJ: &str = "va-leg.vacode-58-1-322-02.2026; va-tax.sch_adj.2026; va-tax.i760.2026";
 const C_TAX: &str = "va-tax.f760es.2026 p.1; va-leg.vacode-58-1-320.2026 (Va. Code § 58.1-320)";
 const C_EXEMPTIONS: &str =
     "va-tax.f760es.2026 p.3; va-leg.vacode-58-1-322-03.2026 (Va. Code § 58.1-322.03(2))";
 const C_AGE_DED: &str =
-    "va-leg.vacode-58-1-322-03.2026 (Va. Code § 58.1-322.03(5)); va-tax.i760.2025 pp.9-11 baseline";
-const C_STA: &str = "va-tax.f760es.2026 p.2; va-tax.i760.2025 pp.12-13 baseline";
-const C_EIC: &str =
-    "va-tax.leg-summary.2026 p.9; va-leg.vacode-58-1-339-8.2026 (Va. Code § 58.1-339.8)";
-const C_PAYMENTS: &str = "va-tax.f760es.2026; va-tax.f760.2025/i760.2025 baseline";
+    "va-leg.vacode-58-1-322-03.2026 (Va. Code § 58.1-322.03(5)); va-tax.i760.2026";
+const C_STA: &str = "va-tax.f760es.2026 p.2; va-tax.i760.2026";
+const C_EIC: &str = "va-tax.i760.2026 PDF p.32 (2026 Poverty Guidelines); va-tax.sch_adj.2026; va-tax.leg-summary.2026 p.9; va-leg.vacode-58-1-339-8.2026 (Va. Code § 58.1-339.8)";
+const C_PAYMENTS: &str = "va-tax.f760.2026; va-tax.i760.2026; va-tax.f760es.2026";
 const C_SCH_A: &str =
     "va-tax.sch_a.2025; va-tax.i_sch_a.2025 pp.1-2; va-tax.leg-summary.2026 p.8 baseline";
-const C_F760PY: &str = "va-tax.f760py.2025; va-tax.i760py.2025 pp.13-14, 19, 33-34, 39 baseline";
-const C_F763: &str = "va-tax.f763.2025; va-tax.i763.2025 pp.13-14, 20, 22 baseline";
-const C_SCH_OSC: &str = "va-tax.sch_osc.2025; va-tax.i760.2025 pp.32-33; va-tax.i760py.2025 pp.35-36; va-tax.i763.2025 pp.14, 34-35 baseline";
-const C_SCOPE: &str = "va-tax.f760es.2026; va-tax.leg-summary.2026; va-tax.deductions.2026; va-tax.f760py.2025/f763.2025/sch_osc.2025 baseline";
+const C_F760PY: &str = "va-tax.f760py.2026; va-tax.i760py.2026";
+const C_F763: &str = "va-tax.f763.2026; va-tax.i763.2026";
+const C_SCH_OSC: &str =
+    "va-tax.sch_osc.2026; va-tax.i760.2026; va-tax.i760py.2026; va-tax.i763.2026";
+const C_SCOPE: &str = "va-tax.f760.2026; va-tax.i760.2026; va-tax.leg-summary.2026; va-tax.deductions.2026; va-tax.f760py.2026/f763.2026/sch_osc.2026";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum FilingStatus {
@@ -148,19 +148,38 @@ pub struct LowIncomeAndEicParams {
     pub low_income_credit_per_exemption: Money,
     #[serde(deserialize_with = "t4a_states_common::deserialize_percent_rate")]
     pub refundable_eic_rate: Rate,
-    pub conservative_poverty_base_1: Money,
-    pub conservative_poverty_per_additional: Money,
+    pub poverty_guideline_1: Money,
+    pub poverty_guideline_2: Money,
+    pub poverty_guideline_3: Money,
+    pub poverty_guideline_4: Money,
+    pub poverty_guideline_5: Money,
+    pub poverty_guideline_6: Money,
+    pub poverty_guideline_7: Money,
+    pub poverty_guideline_8: Money,
+    pub poverty_guideline_per_additional: Money,
 }
 
 impl LowIncomeAndEicParams {
-    fn conservative_poverty_bound(&self, household_size: i64) -> Money {
-        let extra = (household_size - 1).max(0);
-        self.conservative_poverty_base_1
-            + Money::from_cents(
-                self.conservative_poverty_per_additional
-                    .cents()
-                    .saturating_mul(extra),
-            )
+    fn poverty_guideline(&self, household_size: i64) -> Money {
+        match household_size {
+            ..=1 => self.poverty_guideline_1,
+            2 => self.poverty_guideline_2,
+            3 => self.poverty_guideline_3,
+            4 => self.poverty_guideline_4,
+            5 => self.poverty_guideline_5,
+            6 => self.poverty_guideline_6,
+            7 => self.poverty_guideline_7,
+            8 => self.poverty_guideline_8,
+            n => {
+                let extra = n - 8;
+                self.poverty_guideline_8
+                    + Money::from_cents(
+                        self.poverty_guideline_per_additional
+                            .cents()
+                            .saturating_mul(extra),
+                    )
+            }
+        }
     }
 }
 
@@ -303,12 +322,12 @@ impl StateModule for Virginia2026 {
     }
 
     fn form_required(&self, _form: &str, _graph: &Graph) -> Option<bool> {
-        // Paper PDF export is disabled for TY2026 pending 2026 Form 760 / i760 release.
+        // TY2026 paper PDF export is disabled pending 2026 AcroForm field-map verification.
         Some(false)
     }
 
     fn export_cover(&self, graph: &Graph) -> Option<StateCover> {
-        // va-tax.i760.2025 PDF p. 44 mailing addresses carried for TY2026 pre-filing.
+        // Mailing addresses verified against va-tax.i760.2026 PDF p.43.
         let due = graph
             .get_value("va.f760.l35")
             .as_money()
@@ -329,9 +348,9 @@ impl StateModule for Virginia2026 {
         Some(StateCover {
             mailing_address,
             attachments: vec![
-                "TY2026 paper Form 760 PDF export is disabled pending 2026 Form 760 / i760 release.".into(),
+                "TY2026 paper Form 760 PDF export is disabled pending 2026 AcroForm field-map verification.".into(),
                 "Enclose copies of Form(s) W-2, W-2G, 1099, and VK-1 showing Virginia income tax withheld.".into(),
-                "Mailing addresses carried from va-tax.i760.2025 p. 44 pending 2026 i760.".into(),
+                "Mailing addresses verified against 2026 Form 760 Instructions p.43 (va-tax.i760.2026).".into(),
             ],
         })
     }
@@ -1101,22 +1120,15 @@ fn compute_vagi_without_age_ded(ctx: &EvalContext) -> Money {
 }
 
 /// Evaluates whether the return should forego Age Deduction and Section B ($800) exemptions in
-/// favor of 20% Refundable VA EIC (`Va. Code § 58.1-339.8(D)`).
-/// Low-Income Individuals Credit is guarded `Unsupported` (`va.low_income_credit`) in `va.scope`
-/// pending 2026 HHS Federal Poverty Guidelines in `i760 (2026)`.
-fn evaluate_credit_election(ctx: &EvalContext, p: &Params) -> (bool, Money) {
+/// favor of Low-Income Individuals Credit / 20% Refundable VA EIC (`Va. Code § 58.1-339.8(D)`).
+/// Returns `(elect_credit, raw_low_income_credit, raw_refundable_va_eic)`.
+fn evaluate_credit_election(ctx: &EvalContext, p: &Params) -> (bool, Money, Money) {
     let status = FilingStatus::from_ctx(ctx);
-    if ctx.get_bool("us.taxpayer.can_be_claimed_as_dependent") || status == FilingStatus::Mfs {
-        return (false, Money::ZERO);
+    if ctx.get_bool("us.taxpayer.can_be_claimed_as_dependent") {
+        return (false, Money::ZERO, Money::ZERO);
     }
     if residency(ctx) == Residency::Nonresident && compute_nr_va_source_income(ctx).is_zero() {
-        return (false, Money::ZERO);
-    }
-
-    let fed_eic = ctx.get_money("us.f1040.l27a").non_negative();
-    let raw_va_eic = fed_eic.mul_rate_dollars(p.low_income_and_eic.refundable_eic_rate);
-    if raw_va_eic.is_zero() {
-        return (false, Money::ZERO);
+        return (false, Money::ZERO, Money::ZERO);
     }
 
     let vagi_without_age_ded = compute_vagi_without_age_ded(ctx);
@@ -1126,6 +1138,34 @@ fn evaluate_credit_election(ctx: &EvalContext, p: &Params) -> (bool, Money) {
     let std_ded = compute_std_deduction(ctx, p);
     let threshold = *p.filing_thresholds.get(status);
     let brackets = p.tax_brackets.get(status);
+
+    // Candidate B: claim Line 23 credit (foregoing Line 4 Age Deduction and Section B exemptions).
+    let guideline = p.low_income_and_eic.poverty_guideline(sec_a_count);
+    let family_vagi = if status == FilingStatus::Mfs {
+        vagi_without_age_ded + ctx.get_money("va.spouse_vagi").round_dollars()
+    } else {
+        vagi_without_age_ded
+    };
+    let raw_lic = if family_vagi <= guideline {
+        Money::from_cents(
+            p.low_income_and_eic
+                .low_income_credit_per_exemption
+                .cents()
+                .saturating_mul(sec_a_count),
+        )
+    } else {
+        Money::ZERO
+    };
+    let fed_eic = ctx.get_money("us.f1040.l27a").non_negative();
+    let raw_va_eic = if status == FilingStatus::Mfs {
+        Money::ZERO
+    } else {
+        fed_eic.mul_rate_dollars(p.low_income_and_eic.refundable_eic_rate)
+    };
+
+    if raw_lic.is_zero() && raw_va_eic.is_zero() {
+        return (false, Money::ZERO, Money::ZERO);
+    }
 
     let (raw_tp_age, raw_sp_age) = compute_raw_age_deductions(ctx, p);
     let (raw_tp_b, raw_sp_b) = compute_raw_sec_b_counts(ctx, p);
@@ -1137,10 +1177,6 @@ fn evaluate_credit_election(ctx: &EvalContext, p: &Params) -> (bool, Money) {
             .saturating_mul(raw_tp_b + raw_sp_b),
     );
 
-    if raw_age_total.is_zero() && raw_sec_b_amt.is_zero() {
-        return (true, raw_va_eic);
-    }
-
     let ti_b = (vagi_without_age_ded - std_ded - sec_a_amt).non_negative();
     let l16_b = if vagi_without_age_ded < threshold {
         Money::ZERO
@@ -1149,6 +1185,13 @@ fn evaluate_credit_election(ctx: &EvalContext, p: &Params) -> (bool, Money) {
     };
     let sta_b = compute_sta(ctx, p, vagi_without_age_ded, ti_b, l16_b, Money::ZERO, 0);
     let l18_b = (l16_b - sta_b).non_negative();
+
+    let nonref_lic_b = raw_lic.min(l18_b);
+    let credit_b = nonref_lic_b.max(raw_va_eic);
+
+    if raw_age_total.is_zero() && raw_sec_b_amt.is_zero() {
+        return (true, raw_lic, raw_va_eic);
+    }
 
     let vagi_a = vagi_without_age_ded - raw_age_total;
     let ti_a = (vagi_a - std_ded - sec_a_amt - raw_sec_b_amt).non_negative();
@@ -1160,10 +1203,10 @@ fn evaluate_credit_election(ctx: &EvalContext, p: &Params) -> (bool, Money) {
     let sta_a = compute_sta(ctx, p, vagi_a, ti_a, l16_a, raw_sp_age, raw_sp_b);
     let l18_a = (l16_a - sta_a).non_negative();
 
-    if (l18_b - raw_va_eic) < l18_a {
-        (true, raw_va_eic)
+    if (l18_b - credit_b) < l18_a {
+        (true, raw_lic, raw_va_eic)
     } else {
-        (false, Money::ZERO)
+        (false, Money::ZERO, Money::ZERO)
     }
 }
 
@@ -1279,8 +1322,8 @@ fn register_va_rules(g: &mut Graph) -> Result<(), GraphError> {
     node(
         g,
         "va.internal.elect_low_income_credit",
-        "Virginia § 58.1-339.8(D) VA EIC election",
-        "True when Line 23 20% VA EIC yields strictly lower net tax than Age Deduction + Section B exemptions",
+        "Virginia § 58.1-339.8(D) Low-Income / VA EIC election",
+        "True when Line 23 Low-Income Individuals Credit or 20% VA EIC yields strictly lower net tax than Age Deduction + Section B exemptions",
         C_EIC,
         election_deps,
         move |ctx| Value::Bool(evaluate_credit_election(ctx, p).0),
@@ -1977,10 +2020,10 @@ fn register_va_rules(g: &mut Graph) -> Result<(), GraphError> {
         g,
         "va.sch_adj.l13",
         "Nonrefundable Low-Income Individuals Credit",
-        "$0 in TY2026 Tier 1 (guarded Unsupported by va.low_income_credit pending 2026 HHS poverty guidelines)",
+        "$300 per personal/dependent exemption if family VAGI <= 2026 HHS poverty guideline (va-tax.i760.2026 PDF p.32)",
         C_EIC,
-        &[],
-        |_ctx| Money::ZERO,
+        election_deps,
+        move |ctx| evaluate_credit_election(ctx, p).1,
     )?;
 
     money_node(
@@ -1990,21 +2033,30 @@ fn register_va_rules(g: &mut Graph) -> Result<(), GraphError> {
         "20% of federal EIC (us.f1040.l27a), rounded to whole dollars, if elected under § 58.1-339.8(D)",
         C_EIC,
         election_deps,
-        move |ctx| evaluate_credit_election(ctx, p).1,
+        move |ctx| evaluate_credit_election(ctx, p).2,
     )?;
 
     money_node(
         g,
         "va.sch_adj.l17",
         "Low-Income / VA EIC Credit elected",
-        "va.sch_adj.l16b when elected under § 58.1-339.8(D)",
+        "max(min(va.sch_adj.l13, va.f760.l18), va.sch_adj.l16b) when elected under § 58.1-339.8(D)",
         C_EIC,
-        &["va.internal.elect_low_income_credit", "va.sch_adj.l16b"],
+        &[
+            "va.internal.elect_low_income_credit",
+            "va.sch_adj.l13",
+            "va.sch_adj.l16b",
+            "va.f760.l18",
+        ],
         |ctx| {
             if !ctx.get_bool("va.internal.elect_low_income_credit") {
                 Money::ZERO
             } else {
-                ctx.get_money("va.sch_adj.l16b")
+                let nonref_lic = ctx
+                    .get_money("va.sch_adj.l13")
+                    .min(ctx.get_money("va.f760.l18"));
+                let va_eic = ctx.get_money("va.sch_adj.l16b");
+                nonref_lic.max(va_eic)
             }
         },
     )?;
@@ -2376,36 +2428,13 @@ fn register_va_rules(g: &mut Graph) -> Result<(), GraphError> {
                 || ctx.get_money("us.spouse.educator_expenses") > Money::ZERO
             {
                 ctx.emit_unsupported(
-                    "Reinstated TY2026 Virginia Eligible Educator Expenses Deduction (up to $500) is outside supported Virginia scope pending 2026 Schedule ADJ line placement",
+                    "Reinstated TY2026 Virginia Eligible Educator Expenses Deduction (up to $500, Schedule ADJ Code 118) is outside supported Virginia scope",
                     vec!["va.educator_expenses".into()],
-                    Some("va-tax.leg-summary.2026 p.10".into()),
+                    Some("va-tax.i760.2026 p.7; va-tax.leg-summary.2026 p.10".into()),
                 );
             }
 
             let is_supported_residency = res != Residency::Unrecognized;
-            let l18 = ctx.get_money("va.f760.l18");
-            if is_supported_residency
-                && l18 > Money::ZERO
-                && !ctx.get_bool("us.taxpayer.can_be_claimed_as_dependent")
-                && ctx.get_money("va.f760.l4").is_zero()
-                && ctx.get_money("va.f760.l12.sec_b").is_zero()
-            {
-                let sec_a_count = 1 + i64::from(status == FilingStatus::Mfj) + dependent_count(ctx);
-                let bound = p.low_income_and_eic.conservative_poverty_bound(sec_a_count);
-                let vagi_without_age = compute_vagi_without_age_ded(ctx);
-                let family_vagi = if status == FilingStatus::Mfs {
-                    vagi_without_age + ctx.get_money("va.spouse_vagi").round_dollars()
-                } else {
-                    vagi_without_age
-                };
-                if family_vagi <= bound {
-                    ctx.emit_unsupported(
-                        "Virginia Credit for Low-Income Individuals (Va. Code § 58.1-339.8(B)(1)) is outside supported Virginia scope pending 2026 HHS Federal Poverty Guidelines in i760 (2026)",
-                        vec!["va.low_income_credit".into()],
-                        Some(C_EIC.into()),
-                    );
-                }
-            }
 
             if ctx.sum_money("us.1099-int.*.box8") > Money::ZERO
                 && ctx.get("va.adj.out_of_state_muni_interest").is_absent()
@@ -2618,13 +2647,19 @@ mod tests {
                 && diag.ids.iter().any(|id| id == "va.educator_expenses")
         }));
 
-        // Clear educator expenses and test low-income credit boundary at $15,000 VAGI (l18 > 0)
+        // Clear educator expenses and verify Low-Income Individuals Credit at $15,000 VAGI (<= $15,960 2026 poverty guideline)
         g.set_value("us.taxpayer.educator_expenses", Value::Money(Money::ZERO));
         g.set_value("us.f1040.l11b", Value::Money(d(15_000)));
-        assert!(g.get_diagnostics().iter().any(|diag| {
-            diag.severity == Severity::Unsupported
-                && diag.ids.iter().any(|id| id == "va.low_income_credit")
-        }));
+        assert_eq!(g.get_value("va.sch_adj.l13").as_money(), Some(d(300)));
+        assert!(g.get_value("va.f760.l23").as_money().unwrap_or(Money::ZERO) > Money::ZERO);
+        assert!(
+            !g.get_diagnostics()
+                .iter()
+                .any(|diag| diag.severity == Severity::Unsupported)
+        );
+        // Above $15,960 poverty guideline -> $0 Low-Income Credit
+        g.set_value("us.f1040.l11b", Value::Money(d(15_961)));
+        assert_eq!(g.get_value("va.sch_adj.l13").as_money(), Some(Money::ZERO));
 
         // Unrecognized residency emits Unsupported("va.residency")
         g.set_value("us.f1040.l11b", Value::Money(d(50_000)));
@@ -2888,6 +2923,7 @@ mod tests {
             include_str!("../../../fixtures/states/2026/va/va-schedule-a-single.toml"),
             include_str!("../../../fixtures/states/2026/va/va-760py-part-year.toml"),
             include_str!("../../../fixtures/states/2026/va/va-763-nonresident-reverse-osc-ca.toml"),
+            include_str!("../../../fixtures/states/2026/va/va-low-income-credit-boundary.toml"),
         ] {
             let (scenario, graph, diags) = run_fixture(toml_src);
             assert!(
@@ -2898,34 +2934,27 @@ mod tests {
             assert_expected_lines(&scenario, &graph);
         }
 
-        for (toml_src, expected_id) in [
-            (
-                include_str!("../../../fixtures/states/2026/va/va-educator-boundary.toml"),
-                "va.educator_expenses",
-            ),
-            (
-                include_str!("../../../fixtures/states/2026/va/va-low-income-credit-boundary.toml"),
-                "va.low_income_credit",
-            ),
-        ] {
-            let (scenario, graph, diags) = run_fixture(toml_src);
-            assert!(
-                !diags.iter().any(|diag| diag.severity == Severity::Error),
-                "unexpected error diagnostics in {}: {diags:?}",
-                scenario.meta.id
-            );
-            let unsupported: Vec<_> = diags
-                .iter()
-                .filter(|diag| diag.severity == Severity::Unsupported)
-                .collect();
-            assert_eq!(
-                unsupported.len(),
-                1,
-                "expected 1 unsupported in {}: {diags:?}",
-                scenario.meta.id
-            );
-            assert_eq!(unsupported[0].ids, vec![expected_id.to_string()]);
-            assert_expected_lines(&scenario, &graph);
-        }
+        let (toml_src, expected_id) = (
+            include_str!("../../../fixtures/states/2026/va/va-educator-boundary.toml"),
+            "va.educator_expenses",
+        );
+        let (scenario, graph, diags) = run_fixture(toml_src);
+        assert!(
+            !diags.iter().any(|diag| diag.severity == Severity::Error),
+            "unexpected error diagnostics in {}: {diags:?}",
+            scenario.meta.id
+        );
+        let unsupported: Vec<_> = diags
+            .iter()
+            .filter(|diag| diag.severity == Severity::Unsupported)
+            .collect();
+        assert_eq!(
+            unsupported.len(),
+            1,
+            "expected 1 unsupported in {}: {diags:?}",
+            scenario.meta.id
+        );
+        assert_eq!(unsupported[0].ids, vec![expected_id.to_string()]);
+        assert_expected_lines(&scenario, &graph);
     }
 }

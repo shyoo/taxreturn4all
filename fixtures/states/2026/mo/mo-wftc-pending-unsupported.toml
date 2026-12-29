@@ -3,9 +3,8 @@ id = "mo-wftc-pending-unsupported"
 tax_year = 2026
 jurisdictions = ["us", "mo"]
 provenance = "synthetic"
-source = "research/specs/2026/mo/resident.md"
-notes = "Boundary check: single MO resident eligible for federal EITC (us.f1040.l27a > 0) emits Unsupported('mo.mowftc_2026_cap_pending') pending 2026 OBBBA investment cap."
-expected_unsupported = ["mo.mowftc_2026_cap_pending"]
+source = "modor.mowftc.2026 pp.1-2; research/specs/2026/mo/resident.md"
+notes = "Single MO resident eligible for federal EITC with $1,000 investment income (<= $4,500 finalized TY2026 Form MO-WFTC limit) computes WFTC cleanly without Unsupported."
 
 [facts]
 "us.filing_status" = "single"

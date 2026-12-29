@@ -104,3 +104,13 @@ retrieved = "2026-11-26"
 sha256 = "05ff6edfd9c64b14806f9d383283a27565c7dbddfc91be5cb9c95df63417f79b"
 format = "html"
 notes = "Nebraska Revised Statutes § 77-2716.01 governing indexed personal exemption credit, standard deduction (capped at federal standard deduction allowed), and max(NE std, NE itemized excl. SALT)."
+
+[[source]]
+id = "nedor.booklet.2026"
+title = "2026 Nebraska Individual Income Tax and Amended Return Booklet"
+publisher = "NE-DOR"
+url = "https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2026/f_Individual_Income_Tax_Booklet.pdf"
+revision = "2026 (8-307-2026)"
+retrieved = "2026-12-28"
+sha256 = "958dd56ee618591a9409e2a715a52acf57700b03f06ae26a69b0f1f7ae126645"
+notes = "Official TY2026 Nebraska Form 1040N instruction booklet, forms, schedules, and mailing addresses."

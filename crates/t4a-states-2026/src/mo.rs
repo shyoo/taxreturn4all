@@ -10,9 +10,10 @@
 //! - Form MO-A Part 1 additions (non-MO municipal bond interest `l1`) and subtractions (U.S. govt
 //!   obligations `l8`, state tax refund `l9`, military retirement `l10`, railroad retirement `l11`,
 //!   MOST 529 `l12`, ABLE `l15`, and 100% Capital Gain subtraction `l18`)
-//! - Form MO-A Part 2 Missouri itemized deductions (TY2026 FICA SS / RRTA Tier I cap `$11,439`
-//!   per `irs.dft.f2210.2026`, Medicare/SE taxes added, net state/local income taxes subtracted;
-//!   SALT/AGI worksheet triggers and RRTA Tier II guarded `Unsupported` `mo.itemized_2026_pending`)
+//! - Form MO-A Part 2 Missouri itemized deductions (TY2026 FICA SS / RRTA Tier I cap `$11,439`,
+//!   RRTA Tier II cap `$6,718` per spouse, Medicare/SE taxes added, net state/local income taxes
+//!   subtracted; SALT worksheet triggers `$40,400/$20,200` and `$505,000/$252,500` AGI guarded
+//!   `Unsupported` `mo.itemized_2026_pending`)
 //! - Form MO-A Part 3 pension and Social Security exemptions (100% Social Security age `62+`
 //!   `dob <= 1964-12-31` or SSDI, **`$48,967`** public pension cap per `modor.pension_faq.2026`
 //!   minus SS exemption, `$6,000` private pension phased out above `$25k/$32k/$16k` MAGI)
@@ -28,8 +29,8 @@
 //!   (including other-state political subdivisions, excluding nonresidents and foreign taxes),
 //!   enforcing per-column `MO-NRI` / `MO-CR` mutual exclusivity on `Line 33Y/33S`
 //! - Form MO-WFTC Missouri Working Family Tax Credit (`20%` of federal EIC, nonrefundable;
-//!   guarded `Unsupported` `mo.mowftc_2026_cap_pending` when `us.f1040.l27a > $0` and
-//!   investment income > `$0` or `f4797`/`sche`/`f8814` active pending `MO-WFTC_2026.pdf`)
+//!   disallowed if investment income `> $4,500` per `modor.mowftc.2026 p.2`; guarded `Unsupported`
+//!   `mo.mowftc.pub596_worksheet1` when `f4797`/`sche`/`f8814` active)
 //! - Explicit `Unsupported` scope gates (`mo.scope`).
 
 use std::collections::BTreeSet;
@@ -50,19 +51,17 @@ use t4a_states_common::{
 pub const PARAMS_TOML: &str = include_str!("../params/mo.toml");
 
 const TAX_YEAR: i32 = 2026;
-const C_MO1040: &str = "modor.mo1040es.2026; modor.f1040.2025 & modor.i1040.2025 pp.3-11 baseline";
-const C_MOA: &str = "modor.pension_faq.2026; modor.leg_changes.2026; irs.dft.f2210.2026; modor.moa.2025 & modor.i1040.2025 pp.12-17 baseline";
-const C_FED_DED: &str = "modor.f1040.2025 p.2 Lines 9-13 & modor.i1040.2025 pp.7-8 baseline; moleg.rsmo143_171.2025 (RSMo § 143.171)";
+const C_MO1040: &str = "modor.mo1040es.2026; modor.f1040.2026; modor.i1040.2026";
+const C_MOA: &str = "modor.moa.2026; modor.i1040.2026 p.16; modor.pension_faq.2026; modor.leg_changes.2026; irs.dft.f2210.2026";
+const C_FED_DED: &str =
+    "modor.f1040.2026; modor.i1040.2026; moleg.rsmo143_171.2025 (RSMo § 143.171)";
 const C_TAX: &str =
     "modor.mo1040es.2026; modor.whformula.2026; moleg.rsmo143_011.2025 (RSMo § 143.011)";
-const C_MONRI: &str =
-    "modor.monri.2025; modor.f1040.2025 Line 32 & modor.i1040.2025 pp.5, 9 baseline";
-const C_MOCR: &str =
-    "modor.mocr.2025; modor.f1040.2025 Line 31 & modor.i1040.2025 pp.5, 9 baseline";
+const C_MONRI: &str = "modor.monri.2026; modor.f1040.2026 Line 32; modor.i1040.2026";
+const C_MOCR: &str = "modor.mocr.2026; modor.f1040.2026 Line 31; modor.i1040.2026";
 const C_WFTC: &str =
-    "moleg.rsmo143_177.2026 (RSMo § 143.177); modor.i1040.2025 p.10 Line 44 baseline";
-const C_PAYMENTS: &str =
-    "modor.mo1040es.2026; modor.f1040.2025 pp.3-5 Lines 37-56 & modor.i1040.2025 pp.10-11 baseline";
+    "modor.mowftc.2026 pp.1-2; moleg.rsmo143_177.2026 (RSMo § 143.177); modor.i1040.2026";
+const C_PAYMENTS: &str = "modor.mo1040es.2026; modor.f1040.2026; modor.i1040.2026";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum Residency {
@@ -721,13 +720,9 @@ fn has_active_wftc_sched_e_4797_8814(ctx: &EvalContext) -> bool {
             .any(|(_, val)| is_active_unsupported_value(val))
 }
 
-fn is_wftc_cap_pending_triggered(ctx: &EvalContext) -> bool {
+fn is_wftc_pub596_triggered(ctx: &EvalContext) -> bool {
     let eic = ctx.get_money("us.f1040.l27a").non_negative();
-    if eic.is_zero() {
-        return false;
-    }
-    ctx.get_money("us.eic.investment_income") > Money::ZERO
-        || has_active_wftc_sched_e_4797_8814(ctx)
+    !eic.is_zero() && has_active_wftc_sched_e_4797_8814(ctx)
 }
 
 fn is_mo_itemized_2026_pending(ctx: &EvalContext, p: &ItemizedDeductionParams) -> bool {
@@ -740,10 +735,7 @@ fn is_mo_itemized_2026_pending(ctx: &EvalContext, p: &ItemizedDeductionParams) -
     let agi_trigger = *p.salt_agi_worksheet_trigger.get(status);
     let l5d = ctx.get_money("us.scha.l5d").non_negative();
     let l5e = ctx.get_money("us.scha.l5e").non_negative();
-    ctx.get_money("mo.moa.p2.rr_tier2") > Money::ZERO
-        || l5d > salt_trigger
-        || l5e < l5d
-        || fed_agi(ctx) > agi_trigger
+    l5d > salt_trigger || l5e < l5d || fed_agi(ctx) > agi_trigger
 }
 
 fn register_mo_moa_part1(g: &mut Graph, p: &Params) -> Result<(), GraphError> {
@@ -2288,7 +2280,7 @@ fn register_mo_tax_payments_and_summary(g: &mut Graph, p: &Params) -> Result<(),
         g,
         "mo.f1040.l44",
         "Missouri Working Family Tax Credit (Form MO-WFTC)",
-        "min(round(20% * us.f1040.l27a), max(0, l36 - l42 - l43)) if eligible and $0 investment income ($0 when mo.mowftc_2026_cap_pending triggered)",
+        "min(round(20% * us.f1040.l27a), max(0, l36 - l42 - l43)) if eligible and investment income <= $4,500",
         wftc_cite,
         &[
             "us.filing_status",
@@ -2323,7 +2315,10 @@ fn register_mo_tax_payments_and_summary(g: &mut Graph, p: &Params) -> Result<(),
             {
                 return Money::ZERO;
             }
-            if is_wftc_cap_pending_triggered(ctx) {
+            if is_wftc_pub596_triggered(ctx) {
+                return Money::ZERO;
+            }
+            if ctx.get_money("us.eic.investment_income") > wftc_cfg.investment_income_limit {
                 return Money::ZERO;
             }
             let fed_eic = ctx
@@ -2766,12 +2761,12 @@ fn register_mo_scope(g: &mut Graph, p: &Params) -> Result<(), GraphError> {
                 );
             }
 
-            if is_wftc_cap_pending_triggered(ctx) {
+            if is_wftc_pub596_triggered(ctx) {
                 in_scope = false;
-                emitted.insert("mo.mowftc_2026_cap_pending".into());
+                emitted.insert("mo.mowftc.pub596_worksheet1".into());
                 ctx.emit_unsupported(
-                    "Missouri TY2026 Working Family Tax Credit (Form MO-WFTC) indexed investment income disqualification limit is pending 2026 Form MO-WFTC release",
-                    vec!["mo.mowftc_2026_cap_pending".into()],
+                    "Missouri Working Family Tax Credit (Form MO-WFTC) with Form 4797, Schedule E, or Form 8814 requires IRS Pub 596 Worksheet 1 (outside supported scope)",
+                    vec!["mo.mowftc.pub596_worksheet1".into()],
                     Some(C_WFTC.into()),
                 );
             }
@@ -2780,7 +2775,7 @@ fn register_mo_scope(g: &mut Graph, p: &Params) -> Result<(), GraphError> {
                 in_scope = false;
                 emitted.insert("mo.itemized_2026_pending".into());
                 ctx.emit_unsupported(
-                    "Missouri TY2026 Form MO-A Part 2 itemized deductions involving Railroad Tier II, OBBBA SALT cap ($40,000/$20,000 MFS), or high-AGI SALT/IRC § 68 phaseout are pending 2026 Form MO-A release",
+                    "Missouri TY2026 Form MO-A Part 2 itemized deductions exceeding SALT ($40,400/$20,200 MFS) or high-AGI ($505,000/$252,500 MFS) worksheet triggers are outside supported scope",
                     vec!["mo.itemized_2026_pending".into()],
                     Some(C_MOA.into()),
                 );
@@ -2919,7 +2914,7 @@ impl StateModule for Missouri2026 {
     }
 
     fn form_required(&self, _form: &str, _graph: &Graph) -> Option<bool> {
-        // Paper PDF export is disabled for TY2026 pending 2026 Form MO-1040 release.
+        // TY2026 paper PDF export is disabled pending 2026 AcroForm field-map verification.
         Some(false)
     }
 
@@ -2928,7 +2923,7 @@ impl StateModule for Missouri2026 {
             .get_value("mo.f1040.l56")
             .as_money()
             .unwrap_or(Money::ZERO);
-        // Mailing addresses carried from modor.i1040.2025 pp.4, 10, 12 pending 2026 MO-1040 release.
+        // Mailing addresses verified against modor.i1040.2026 p.4.
         let mailing_address = if due > Money::ZERO {
             vec![
                 "Missouri Department of Revenue".into(),
@@ -2943,7 +2938,7 @@ impl StateModule for Missouri2026 {
             ]
         };
         let mut attachments = vec![
-            "TY2026 paper Form MO-1040 PDF export is disabled pending final 2026 Missouri DOR forms.".into(),
+            "TY2026 paper Form MO-1040 PDF export is disabled pending 2026 AcroForm field-map verification.".into(),
             "Attach copies of Forms W-2, 1099, and 1099-R showing Missouri income tax withheld; do not staple.".into(),
             "Attach Form MO-A if required and Form MO-WFTC plus your federal return if claiming the Missouri Working Family Tax Credit.".into(),
         ];
@@ -3355,26 +3350,60 @@ mod tests {
             Some(Money::ZERO)
         );
 
-        // MO-WFTC pending cap boundary
+        // MO-WFTC $4,500 investment income cap (finalized on 2026 Form MO-WFTC pp.1-2)
         let mut g3 = Graph::new();
         m.register_rules(&mut g3).unwrap();
         g3.recompute_all();
         g3.set_value("mo.residency", Value::Enum("full_year_resident".into()));
         g3.set_value("us.filing_status", Value::Enum("hoh".into()));
         g3.set_value("us.f1040.l27a", Value::Money(Money::from_dollars(3_000)));
+        g3.set_value("mo.f1040.l36", Value::Money(Money::from_dollars(1_000)));
         g3.set_value(
             "us.eic.investment_income",
-            Value::Money(Money::from_dollars(1_000)),
+            Value::Money(Money::from_dollars(4_500)),
         );
-        assert!(g3.get_diagnostics().iter().any(|d| {
-            d.severity == Severity::Unsupported
-                && d.ids.iter().any(|id| id == "mo.mowftc_2026_cap_pending")
-        }));
+        assert_eq!(
+            g3.get_value("mo.f1040.l44").as_money(),
+            Some(Money::from_dollars(600))
+        );
+        assert!(
+            !g3.get_diagnostics()
+                .iter()
+                .any(|d| d.severity == Severity::Unsupported)
+        );
+        // Over $4,500 disallows MO-WFTC ($0) without Unsupported
+        g3.set_value(
+            "us.eic.investment_income",
+            Value::Money(Money::from_dollars(4_501)),
+        );
+        assert_eq!(g3.get_value("mo.f1040.l44").as_money(), Some(Money::ZERO));
+        assert!(
+            !g3.get_diagnostics()
+                .iter()
+                .any(|d| d.severity == Severity::Unsupported)
+        );
 
-        // MO-A Part 2 itemized_2026_pending boundary (SALT > $40,000)
+        // MO-A Part 2 Railroad Tier II ($6,718 cap per spouse per 2026 MO-1040 Instructions p.16) computes without Unsupported
         g3.set_value("us.f1040.l27a", Value::Money(Money::ZERO));
         g3.set_value("us.eic.investment_income", Value::Money(Money::ZERO));
         g3.set_value("us.f1040.itemizes", Value::Bool(true));
+        g3.set_value("us.scha.l18", Value::Money(Money::from_dollars(25_000)));
+        g3.set_value(
+            "mo.moa.p2.rr_tier2",
+            Value::Money(Money::from_dollars(8_000)),
+        );
+        assert_eq!(
+            g3.get_value("mo.moa.p2.total").as_money(),
+            Some(Money::from_dollars(31_718))
+        );
+        assert!(
+            !g3.get_diagnostics()
+                .iter()
+                .any(|d| d.severity == Severity::Unsupported)
+        );
+
+        // MO-A Part 2 itemized_2026_pending boundary (SALT > $40,400)
+        g3.set_value("mo.moa.p2.rr_tier2", Value::Money(Money::ZERO));
         g3.set_value("us.scha.l5d", Value::Money(Money::from_dollars(45_000)));
         g3.set_value("us.scha.l5e", Value::Money(Money::from_dollars(40_400)));
         assert!(g3.get_diagnostics().iter().any(|d| {

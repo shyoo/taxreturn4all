@@ -1,10 +1,10 @@
 # Oregon (OR) TY2026 Individual Income Tax — DEFERRED
 
 - **Status:** DEFERRED
-- **Date Checked:** 2026-12-02
-- **Reason:** The Oregon Department of Revenue (OR-DOR) has not yet published the final TY2026 `Form OR-40`, `Form OR-40 Instructions`, `Publication OR-17`, or `Schedule OR-ASC`. Available 2026 documents (`Publication OR-ESTIMATE` Rev. `10-07-25` and `Withholding Tax Formulas` Rev. `12-31-25`) omit key individual return parameters and show that preliminary estimates were subsequently superseded.
+- **Date Checked:** 2026-12-28
+- **Reason:** The Oregon Department of Revenue (OR-DOR) has not yet published the final TY2026 `Form OR-40`, `Form OR-40 Instructions`, `Publication OR-17`, or `Schedule OR-ASC`. SharePoint `FormsPubs` feed audited through `2026-12-28` shows corporate/fiduciary 2026 forms (Dec 11–15) and 2027 withholding (Dec 28), but no 2026 individual return packet.
 
-## Official URLs Checked (2026-12-02, `User-Agent: taxreturn4all/0.1`)
+## Official URLs Checked (2026-12-28, `User-Agent: taxreturn4all/0.1`)
 
 | Resource | URL | Status Observed |
 | --- | --- | --- |

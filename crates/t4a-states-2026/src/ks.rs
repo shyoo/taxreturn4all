@@ -48,21 +48,19 @@ pub const PARAMS_TOML: &str = include_str!("../params/ks.toml");
 const AGED_BORN_BEFORE: &str = "1962-01-02";
 const RATIO_DECIMAL_PLACES: u32 = 6;
 
-const CITE_K40: &str =
-    "ksdor.k40es.2026 p.2; ksdor.k40.2025 pp.1-2 baseline; ksdor.ip25.2025 pp.6-9";
-const CITE_SCHS: &str =
-    "ksleg.ksa79_32_117.2026; ksdor.schs.2025 p.1 Lines A1-A27 baseline; ksdor.ip25.2025 pp.11-12";
-const CITE_PART_B: &str = "ksleg.ksa79_32_110.2026 (b); ksdor.schs.2025 p.2 Lines B1-B23 baseline; ksdor.k40.2025 pp.1-2 Lines 9-12; ksdor.ip25.2025 pp.3, 6-7, 13-14";
-const CITE_OSTC: &str = "ksdor.k40.2025 p.2 Line 13 baseline; ksdor.ip25.2025 pp.7-8 Worksheets";
-const CITE_STD_DED: &str =
-    "ksdor.k40es.2026 p.2; ksleg.ksa79_32_119.2026; ksdor.k40.2025 p.2 Line 4 baseline";
-const CITE_EXEMPTIONS: &str =
-    "ksleg.ksa79_32_121.2026; ksdor.k40.2025 pp.1-2 Line 5 baseline; ksdor.ip25.2025 p.6";
-const CITE_TAX: &str = "ksdor.notice26_11.2026; ksdor.k40es.2026 p.2; ksleg.ksa79_32_110.2026; ksdor.ip25.2025 pp.7, 27-34";
-const CITE_CREDITS: &str = "ksleg.ksa79_32_205.2026; ksdor.notice26_06.2026; ksdor.k40.2025 p.2 Lines 14, 17, 22 baseline; ksdor.ip25.2025 p.8";
-const CITE_PAYMENTS: &str = "ksdor.k40.2025 p.2 Lines 19-43 baseline; ksdor.ip25.2025 pp.8-9";
-const CITE_SCOPE: &str =
-    "ksdor.notice26_06.2026; ksdor.k40.2025 baseline; ksdor.schs.2025; ksdor.ip25.2025 pp.3, 6-14";
+const CITE_K40: &str = "ksdor.k40es.2026 p.2; ksdor.k40.2026; ksdor.ip26.2026";
+const CITE_SCHS: &str = "ksleg.ksa79_32_117.2026; ksdor.schs.2026; ksdor.ip26.2026";
+const CITE_PART_B: &str =
+    "ksleg.ksa79_32_110.2026 (b); ksdor.schs.2026; ksdor.k40.2026; ksdor.ip26.2026";
+const CITE_OSTC: &str = "ksdor.k40.2026 Line 13; ksdor.ip26.2026";
+const CITE_STD_DED: &str = "ksdor.k40es.2026 p.2; ksleg.ksa79_32_119.2026; ksdor.k40.2026 Line 4";
+const CITE_EXEMPTIONS: &str = "ksleg.ksa79_32_121.2026; ksdor.k40.2026 Line 5; ksdor.ip26.2026";
+const CITE_TAX: &str =
+    "ksdor.notice26_11.2026; ksdor.k40es.2026 p.2; ksleg.ksa79_32_110.2026; ksdor.ip26.2026";
+const CITE_CREDITS: &str =
+    "ksleg.ksa79_32_205.2026; ksdor.notice26_06.2026; ksdor.k40.2026; ksdor.ip26.2026";
+const CITE_PAYMENTS: &str = "ksdor.k40.2026; ksdor.ip26.2026";
+const CITE_SCOPE: &str = "ksdor.notice26_06.2026; ksdor.k40.2026; ksdor.schs.2026; ksdor.ip26.2026";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum FilingStatus {
@@ -559,7 +557,7 @@ impl StateModule for Kansas2026 {
     }
 
     fn form_required(&self, _form: &str, _graph: &Graph) -> Option<bool> {
-        // Paper PDF export is disabled for TY2026 pending 2026 Form K-40 release.
+        // TY2026 paper PDF export is disabled pending 2026 AcroForm field-map verification.
         Some(false)
     }
 
@@ -568,7 +566,7 @@ impl StateModule for Kansas2026 {
             .get_value("ks.k40.l32")
             .as_money()
             .unwrap_or(Money::ZERO);
-        // Mailing address carried from ksdor.ip25.2025 p.4 pending 2026 Form K-40 release.
+        // Mailing address verified against ksdor.ip26.2026 p.4.
         let mailing_address = vec![
             "Individual Income Tax".into(),
             "Kansas Department of Revenue".into(),
@@ -576,7 +574,7 @@ impl StateModule for Kansas2026 {
             "Topeka, KS 66699-0260".into(),
         ];
         let mut attachments = vec![
-            "TY2026 paper Form K-40 PDF export is disabled pending 2026 KS-DOR forms release.".into(),
+            "TY2026 paper Form K-40 PDF export is disabled pending 2026 AcroForm field-map verification.".into(),
             "If your Form K-40 address is outside Kansas, enclose a copy of your federal Form 1040 and schedules.".into(),
             "With a Kansas address, keep your federal return, W-2s, and 1099s for your records.".into(),
             "Enclose Schedule S if you have a modification on Line 2 (or Schedule A if itemizing deductions).".into(),

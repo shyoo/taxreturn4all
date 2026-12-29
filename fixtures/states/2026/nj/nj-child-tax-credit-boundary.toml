@@ -3,7 +3,7 @@ id = "nj-child-tax-credit-boundary"
 tax_year = 2026
 jurisdictions = ["us", "nj"]
 provenance = "synthetic"
-source = "nj-dot.nj1040i.2025; research/specs/2026/nj/resident.md"
+source = "nj-dot.nj1040i.2026 p.44; research/specs/2026/nj/resident.md"
 notes = "Boundary check: MFJ NJ full-year residents with taxable income <= $80,000 and qualifying child age <= 5 (born 2023-06-01, age 3 on 2026-12-31) trigger Unsupported('nj.child_tax_credit')."
 expected_unsupported = ["nj.child_tax_credit"]
 

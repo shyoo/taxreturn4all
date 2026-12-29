@@ -42,18 +42,19 @@ use t4a_states_common::{
 /// The Hawaii TY2026 parameter file, verbatim.
 pub const PARAMS_TOML: &str = include_str!("../params/hi.toml");
 
-const CITE_N11: &str = "hidotax.ann2026_06.2026; hidotax.n11.2025 pp.1-4 baseline; hidotax.n11ins.2025 pp.2-23 baseline";
-const CITE_N15: &str = "hidotax.ann2026_06.2026; hileg.hrs235_2_4.2026; hidotax.n15.2025 pp.1-4 baseline; hidotax.n15ins.2025 pp.5-34 baseline";
-const CITE_SCHCR: &str = "hidotax.schcr.2025 pp.1,3 Line 12 baseline; hidotax.schcrins.2025 pp.1-4 baseline; hidotax.n11ins.2025 p.33 baseline; hidotax.n15ins.2025 p.41 baseline";
-const CITE_SCHX: &str = "hidotax.schx.2025 baseline; hidotax.n15ins.2025 pp.28-29, 33-34 baseline";
-const CITE_EXEMPTIONS: &str = "hileg.hrs235_54.2026; hidotax.n11.2025 p.1 Lines 6a-6e, p.3 Line 25 baseline; hidotax.n11ins.2025 pp.9, 20";
+const CITE_N11: &str = "hidotax.ann2026_06.2026; hidotax.n11.2026; hidotax.n11ins.2026";
+const CITE_N15: &str =
+    "hidotax.ann2026_06.2026; hileg.hrs235_2_4.2026; hidotax.n15.2026; hidotax.n15ins.2026";
+const CITE_SCHCR: &str = "hidotax.schcr.2025 pp.1,3 Line 12 baseline; hidotax.schcrins.2025 pp.1-4 baseline; hidotax.n11ins.2026; hidotax.n15ins.2026";
+const CITE_SCHX: &str = "hidotax.schx.2025 baseline; hidotax.n15ins.2026";
+const CITE_EXEMPTIONS: &str = "hileg.hrs235_54.2026; hidotax.n11.2026; hidotax.n11ins.2026";
 const CITE_EXCLUSIONS: &str = "hileg.hrs235_7.2026; hileg.hrs235_2_3.2026; treasury.eo14368.2026 Sch. 8; hidotax.ann2026_06.2026 pp.2-3";
 const CITE_STD_DED: &str =
-    "hileg.hrs235_2_4.2026 (a)(2)(F), (a)(3); hidotax.n11.2025 p.2 Line 23 baseline";
-const CITE_TAX: &str = "hileg.hrs235_51.2026; hidotax.ann2026_06.2026 pp.1-2; hidotax.n11ins.2025 pp.21, 33, 36-48 baseline";
-const CITE_PAYMENTS: &str =
-    "hidotax.n11.2025 pp.3-4 Lines 37-49 baseline; hidotax.n11ins.2025 pp.21-23 baseline";
-const CITE_SCOPE: &str = "hidotax.ann2026_06.2026 pp.2-3; hileg.hb2329.2026; hidotax.n11ins.2025 pp.5, 11-22 baseline; hidotax.n15ins.2025 pp.8-9, 27-34 baseline";
+    "hileg.hrs235_2_4.2026 (a)(2)(F), (a)(3); hidotax.n11.2026; hidotax.n11ins.2026 p.2";
+const CITE_TAX: &str = "hileg.hrs235_51.2026; hidotax.ann2026_06.2026 pp.1-2; hidotax.n11ins.2026";
+const CITE_PAYMENTS: &str = "hidotax.n11.2026; hidotax.n11ins.2026";
+const CITE_SCOPE: &str =
+    "hidotax.ann2026_06.2026 pp.2-3; hileg.hb2329.2026; hidotax.n11ins.2026; hidotax.n15ins.2026";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum FilingStatus {
@@ -569,7 +570,7 @@ impl StateModule for Hawaii2026 {
     }
 
     fn form_required(&self, _form: &str, _graph: &Graph) -> Option<bool> {
-        // Paper PDF export is disabled for TY2026 pending 2026 Form N-11 / N-15 release.
+        // TY2026 paper PDF export is disabled pending 2026 AcroForm field-map verification.
         Some(false)
     }
 
@@ -581,7 +582,7 @@ impl StateModule for Hawaii2026 {
         let due_line = if is_pynr { "hi.n15.l65" } else { "hi.n11.l48" };
         let form_name = if is_pynr { "Form N-15" } else { "Form N-11" };
         let due = graph.get_value(due_line).as_money().unwrap_or(Money::ZERO);
-        // Mailing addresses carried from hidotax.n11ins.2025 pp.6, 23-25 pending 2026 release.
+        // Mailing addresses verified against hidotax.n11ins.2026 p.1.
         let mailing_address = if due > Money::ZERO {
             vec![
                 "Hawaii Department of Taxation".into(),
@@ -598,7 +599,7 @@ impl StateModule for Hawaii2026 {
         };
         let mut attachments = vec![
             format!(
-                "TY2026 paper {form_name} PDF export is disabled pending 2026 HI-DOTAX forms release."
+                "TY2026 paper {form_name} PDF export is disabled pending 2026 AcroForm field-map verification."
             ),
             format!(
                 "Assemble {form_name} (pp.1-4) and any required Hawaii schedules/statements behind {form_name} (federal Schedules C, E, F are not required)."
