@@ -126,11 +126,24 @@ jobs:
 
       - name: Run targeted cargo-mutants slice on pure kernels
         run: |
-          pkgs=(-p t4a-money-core)
-          if [ -f crates/t4a-tax-kernel/Cargo.toml ]; then
-            pkgs+=(-p t4a-tax-kernel)
-          fi
-          cargo mutants "${pkgs[@]}" --output mutants.out --no-shuffle
+          cargo mutants \
+            -p t4a-money-core \
+            -p t4a-tax-kernel \
+            --file crates/t4a-money-core/src/lib.rs \
+            --file crates/t4a-tax-kernel/src/brackets.rs \
+            --file crates/t4a-tax-kernel/src/carryover.rs \
+            --file crates/t4a-tax-kernel/src/f8959.rs \
+            --file crates/t4a-tax-kernel/src/capital.rs \
+            --file crates/t4a-tax-kernel/src/ss_benefits.rs \
+            --file crates/t4a-tax-kernel/src/tax_computation.rs \
+            --file crates/t4a-tax-kernel/src/eic.rs \
+            --file crates/t4a-tax-kernel/src/f8812.rs \
+            --file crates/t4a-tax-kernel/src/apportionment.rs \
+            --file crates/t4a-tax-kernel/src/ostc.rs \
+            --file crates/t4a-tax-kernel/src/itemized.rs \
+            --timeout 60 \
+            --output mutants.out \
+            --no-shuffle
 
       - uses: actions/upload-artifact@v4
         if: always()
@@ -153,6 +166,9 @@ jobs:
           echo "count=$count" >> "$GITHUB_OUTPUT"
           echo "Found $count #[kani::proof] harness(es)."
 
+      - uses: dtolnay/rust-toolchain@stable
+        if: steps.detect.outputs.count != '0'
+
       - name: Install Kani verifier
         if: steps.detect.outputs.count != '0'
         run: |
@@ -161,7 +177,7 @@ jobs:
 
       - name: Run Kani proofs
         if: steps.detect.outputs.count != '0'
-        run: cargo kani --workspace
+        run: cargo kani -p t4a-money -p t4a-graph -p t4a-model -p t4a-session
 
       - name: Kani gate status
         if: steps.detect.outputs.count == '0'

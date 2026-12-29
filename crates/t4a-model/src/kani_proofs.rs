@@ -9,7 +9,7 @@ use crate::interview::InterviewRegistry;
 use crate::repeat::{GroupCounts, RepeatError, RepeatGroupDef};
 
 #[kani::proof]
-#[kani::unwind(8)]
+#[kani::unwind(24)]
 fn repeat_group_add_remove_respects_max_and_leaves_no_orphans() {
     let max: usize = kani::any();
     kani::assume((1..=3).contains(&max));

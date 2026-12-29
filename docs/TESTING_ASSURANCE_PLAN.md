@@ -15,8 +15,8 @@ Tax Return 4 All already has a strong foundation, with **662 TOML fixture files*
 | `fixtures/parity/2025/` | `10` synthetic parity scenarios (`P01`–`P10`) round-tripped through our own PDF export/extract | `P07`–`P10` lack external oracle PDF runs; **0 TY2026 parity scenarios** |
 | `fixtures/synthetic/` | `47` TY2025 + `31` TY2026 hand-derived scenarios | Needs broader multi-form interaction coverage (e.g. AMT + QDCGT + FTC, multi-state PY/NR) |
 | `fixtures/states/` | `271` TY2025 + `295` TY2026 scenarios (`52` TY2025 / `42` active TY2026 jurisdictions) | TY2026 PDF export remains gated pending final agency blanks; 10 states deferred |
-| Formal & Conformance | Z3 (`verify_money`, `verify_brackets`, `verify_phaseouts`, `verify_invariants`), TLA+/TLC (`FactGraph`, `SessionSafety`), zero-`sorry` Lean 4 (`69` golden vectors), `formal_drift_conformance.rs` (`200` seeded graph sequences + `24` metamorphic returns) | **Zero code-to-proof link** until Aeneas Phase 1B lands (CI workflow fixed in task `t1792`) |
-| Property / Fuzz / Mutation / Coverage | Deterministic seeded suite `crates/t4a-testkit/tests/tax_invariants_proptest.rs` (zero external deps, `<10s`) + TY2026 node-expectation audit `crates/t4a-fed-2026/tests/suite/node_expectation_audit.rs` + `.github/workflows/nightly-assurance.yml` (`cargo-llvm-cov`, `cargo-mutants`, armed Kani gate, formal scorecard) | Expand nightly `cargo-mutants` slices beyond pure kernels and add `#[kani::proof]` harnesses (Phase 3) |
+| Formal & Conformance | Z3 (`5` scripts, `130/130` param files), TLA+/TLC (`FactGraph`, `SessionSafety`, `13` invariants), zero-`sorry` Lean 4 (`16` files / `11` IRS specs / `174` theorems / `242` golden vectors cross-wired to `t4a-tax-kernel`), `50/50` TY2026 kernel-backed rule modules, `18` Kani harnesses, `formal_drift_conformance.rs` | **Zero code-to-proof link** until Aeneas Phase 1B commits `formal/aeneas/generated/` via `cargo xtask import-aeneas` after pushing |
+| Property / Fuzz / Mutation / Coverage | Deterministic seeded suite `crates/t4a-testkit/tests/tax_invariants_proptest.rs` (zero external deps, `<5s`) + TY2026 node-expectation audit `crates/t4a-fed-2026/tests/suite/node_expectation_audit.rs` + `.github/workflows/nightly-assurance.yml` (`cargo-llvm-cov`, scoped `cargo-mutants` slice, scoped `kani` job for `18` harnesses, formal scorecard) | Expand nightly `cargo-mutants` slices beyond core kernels after first nightly baseline |
 | MeF Business Rules | None | ~1,000+ IRS cross-field rejection rules (`F1040-*`, `F8812-*`, `IND-*`, `R0000-*`) are not checked offline |
 | UI & PDF End-to-End | Vitest, Playwright E2E, `t4a-extract` round-trip, `/uxaudit` | Expand synthetic ingestion corpus (scanned/text PDFs) and keep PR gate under the 120s `verify-landing` budget |
 
@@ -113,10 +113,10 @@ Implemented with zero external dependencies (deterministic SplitMix64 PRNG, `<10
 #### Pillar 5 — Code-Linked Formal Verification
 Execute the roadmap in [`docs/FORMAL_VERIFICATION_PLAN.md`](FORMAL_VERIFICATION_PLAN.md):
 - Unblock `.github/workflows/aeneas.yml` (fixed in task `t1792`: `charon version`, `miri` component, `charon toolchain-version`, aligned freshness diff, and removing unused `Hash` derive on `ExactRate`).
-- **Phase 1B:** Commit `formal/aeneas/generated/` and prove `Money` properties + overflow-freedom directly on extracted `t4a-money-core` Rust code.
-- **Phase 2:** Extract `t4a-tax-kernel` (brackets, FIFO, apportionment, OSTC, QDCGT, Sch D WS, SS benefits, Cap Loss Carryover, QBI, EIC/CTC/ACTC, 8962, 8606, 8889, 1040-X).
-- **Phase 3:** Add Kani bounded model checking harnesses (`ubuntu-latest` CI) for `t4a-money`, `t4a-graph`, `t4a-model`, and `t4a-session`.
-- **L3 Z3 expansion:** Extend `formal/z3/verify_phaseouts.py` across additional state credit phase-outs and TY2026 enacted limits.
+- **Phase 1B:** Push to trigger `aeneas.yml`, run `cargo xtask import-aeneas` to commit `formal/aeneas/generated/`, and prove `Money` / tax-kernel properties + overflow-freedom directly on extracted Rust code.
+- **Phase 2 *(Complete)*:** Extracted `t4a-tax-kernel` (Waves 2A–2D, **`50/50` TY2026 federal rule modules** + `t4a-states-common` + `amend.rs`) and `11` spec-first Lean 4 IRS modules (`242` golden vectors).
+- **Phase 3 *(Complete)*:** Added `18` Kani bounded model checking harnesses (`t4a-money`: 6, `t4a-graph`: 4, `t4a-model`: 4, `t4a-session`: 4; scoped in `nightly-assurance.yml`).
+- **L3 Z3 expansion *(Complete)*:** `130/130` (`100.0%`) parameter TOMLs & inline Rust `PARAMS_TOML` verified via `formal/z3/verify_all_params.py`.
 
 #### Pillar 6 — E2E PDF, Document Ingestion & CI Tiering
 - **PDF & ingestion regression:** Expand synthetic PDF/CSV ingestion fixtures in `t4a-import` and `t4a-agent` (multi-page consolidated 1099s, multi-employer W-2s with Box 12/14, Form 1098 transfers, 1099-R Code G/H/Q/B) and assert `$0` export→extract drift across every supported form map.

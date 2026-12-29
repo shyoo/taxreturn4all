@@ -65,12 +65,12 @@ fn parse_jobs_arg(args: &[String]) -> Result<Option<usize>, String> {
 
 pub(crate) fn binary_priority_rank(crate_name: &str, target_name: &str) -> u8 {
     match (crate_name, target_name) {
-        (_, "all_states_conformance") => 0,
-        ("t4a-cli", "integration") => 1,
-        ("t4a-session", "integration") => 2,
-        (_, "t4a_states_2025") => 3,
-        ("t4a-fed-2025", "itemized") => 4,
-        ("t4a-pdf", "official") => 5,
+        (_, "t4a_states_2025") => 0,
+        (_, "all_states_conformance") => 1,
+        ("t4a-pdf", "official") => 2,
+        ("t4a-cli", "integration") => 3,
+        ("t4a-session", "integration") => 4,
+        ("t4a-fed-2025", "itemized") => 5,
         (_, "tax_invariants_proptest") => 6,
         ("t4a-fed-2025", "capital") => 7,
         ("t4a-fed-2025", "federal") => 8,
@@ -193,10 +193,10 @@ fn execute_binaries_parallel(
     let (concurrency, per_bin_threads, default_inner_threads, heavy_inner_threads) =
         if parallel_with_e2e {
             (
-                jobs.unwrap_or_else(|| (cpus / 6).clamp(2, 3))
+                jobs.unwrap_or_else(|| (cpus / 4).clamp(2, 5))
                     .min(binaries.len()),
-                (cpus / 3).clamp(4, 6),
-                (cpus / 5).clamp(2, 4),
+                (cpus / 4).clamp(4, 6),
+                (cpus / 6).clamp(2, 4),
                 (cpus / 3).clamp(4, 8),
             )
         } else {

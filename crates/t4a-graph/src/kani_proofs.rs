@@ -40,7 +40,7 @@ fn build_three_node_dag() -> Graph {
 }
 
 #[kani::proof]
-#[kani::unwind(8)]
+#[kani::unwind(24)]
 fn three_node_dag_set_value_matches_recompute_all() {
     let a1: i64 = kani::any();
     let b1: i64 = kani::any();
@@ -71,7 +71,7 @@ fn three_node_dag_set_value_matches_recompute_all() {
 }
 
 #[kani::proof]
-#[kani::unwind(8)]
+#[kani::unwind(24)]
 fn deferred_inputs_plus_propagate_matches_recompute_all() {
     let a: i64 = kani::any();
     let b: i64 = kani::any();
@@ -100,7 +100,7 @@ fn deferred_inputs_plus_propagate_matches_recompute_all() {
 }
 
 #[kani::proof]
-#[kani::unwind(8)]
+#[kani::unwind(24)]
 fn reads_self_explicit_override_and_mask_self_soundness() {
     let v1: i64 = kani::any();
     let v2: i64 = kani::any();
@@ -152,7 +152,7 @@ fn reads_self_explicit_override_and_mask_self_soundness() {
 }
 
 #[kani::proof]
-#[kani::unwind(8)]
+#[kani::unwind(24)]
 fn direct_two_node_cycle_refused_by_register_batch() {
     let a_first: bool = kani::any();
     let mut g = Graph::new();

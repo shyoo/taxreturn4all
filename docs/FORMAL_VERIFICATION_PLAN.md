@@ -67,30 +67,31 @@ Roadmap for turning Tax Return 4 All's formal verification suite from a small se
 - [x] Add `scripts/extract-aeneas.sh` (portable across macOS and headless Linux CI, supporting `--check`/`--out`/`--fetch-prebuilt` with pinned SHA-256 prebuilt release `nightly-2026.12.26-b8ec57b` or `PATH`/`nix run` fallback).
 - [x] Add `.github/workflows/aeneas.yml` (`ubuntu-latest` headless extraction runner using the pinned prebuilt Aeneas+Charon bundle + host-only `nightly-2026-11-25` Rust toolchain — replacing the Nix cross-target build that ran out of disk in run `#51488743030` — uploading `aeneas-lean-generated` incl. `lean-toolchain` and gating freshness once `formal/aeneas/generated/` is committed). Hardened (`2026-12-28`, `t1792`): switched `charon --version` → `charon version` (fixing run `#52018456429` exit code 2), discovered channel via `charon toolchain-version`, added `miri` component for Charon's full-MIR sysroot, aligned freshness `diff` against `aeneas-out`, added `DYLD_LIBRARY_PATH` on macOS, and removed unused `Hash` derive on `ExactRate` in `t4a-money-core`.
 - [x] Expand `cargo xtask formal-coverage [--json]` into a backwards-compatible trust scorecard (`lean.spec_files`, `aeneas.kernel_backed_fed_2026_modules`, `z3.param_files_total`, `z3.param_files_verified`), add `find_java()` preferring `$JAVA_HOME` JDK 21 in `run_tla()`, auto-invoke `formal/z3/verify_all_params.py` when present, and add `.github/workflows/nightly-assurance.yml`.
-- [ ] Reach 100% target across spec-based IRS definitions under `formal/lean/T4A/Spec/`, Z3 `130/130` parameter files (`formal/z3/verify_all_params.py` + `formal/z3/param_coverage.json`), and full `Graph`/`Session` TLA+ protocols.
+- [x] Reach 100% target across spec-based IRS definitions under `formal/lean/T4A/Spec/` (`11` spec files, `174` theorems/lemmas, `242` golden vectors), Z3 `130/130` parameter files (`formal/z3/verify_all_params.py` + `formal/z3/param_coverage.json`), and full `Graph`/`Session` TLA+ protocols (`13` invariants, `0` errors).
 - [x] Track `ready_kernel_crates` in `cargo xtask formal-coverage [--json]`.
 
-### Phase 1B — Commit Extracted Lean 4 Code & Proofs (`formal/aeneas/`) *(Next)*
-1. Download the `aeneas-lean-generated` artifact from `.github/workflows/aeneas.yml` (or run `./scripts/extract-aeneas.sh` on macOS) and commit under `formal/aeneas/generated/`.
-2. Create `formal/aeneas/` (separate Lake project pinned to Aeneas's `backends/lean/lean-toolchain` + Aeneas Lean stdlib) and verify `lake build` with zero `sorry`.
+### Phase 1B — Commit Extracted Lean 4 Code & Proofs (`formal/aeneas/`) *(Next — after push)*
+1. Push to GitHub to run `.github/workflows/aeneas.yml`, then run `cargo xtask import-aeneas` (downloads `aeneas-lean-generated` via `gh`, imports into `formal/aeneas/generated/`, copies `lean-toolchain`, scaffolds `lakefile.toml` / `T4AAeneas.lean`, and auto-builds).
+2. `cargo xtask verify-formal --lean` automatically runs `lake build` in `formal/aeneas/` once `formal/aeneas/lakefile.toml` exists; verify zero `sorry`.
 3. Prove all `Money.lean` properties plus panic/overflow-freedom directly on the Aeneas-extracted Rust definitions, then retire the hand-transcribed `Money.lean` shadow model.
 
-### Phase 2 — Pure Tax Kernel Crate (`t4a-tax-kernel`) + Aeneas/Lean 4 Expansion *(Planned)*
-Create `crates/t4a-tax-kernel` (pure structs/slices/fixed arrays, no `HashMap`/`OnceLock`/`serde`, consumed by `t4a-states-common` and TY2026+ crates while leaving TY2025 untouched):
-- **Wave 2A (Shared primitives):** `eval_brackets_sorted`, `eval_flat_tax`, `apply_fifo_carryover`, `apportionment`, `ostc`, `itemized` (Pease, medical 7.5% floor) — retiring `Brackets.lean` & `Carryover.lean` shadow models.
-- **Wave 2B (Core Federal TY2026 worksheets):** `qdcgt_worksheet`, `schedule_d_tax_worksheet` (preferential dominance `l25 <= regular_tax(l1)` / `l47 <= l46`, zero-gain collapse, bucket conservation), `ss_benefits_worksheet` (`0 <= taxable <= 85% * benefits`, monotonicity, MFS-together tier-2), Capital Loss Carryover Worksheet (`$3,000`/`$1,500` cap, ST/LT conservation), and EIC/CTC/ACTC credit ordering & caps.
-- **Wave 2C (High-complexity TY2026 forms):** `f8995`/`f8995a` QBI, `f8962` PTC, `f8606` pro-rata basis conservation, `f8889` HSA family split & excess conservation, `f6251` AMT, `f1116` FTC limitation, `f1040x` (`amend.rs`) Column C = B − A & balance conservation.
+### Phase 2 — Pure Tax Kernel Crate (`t4a-tax-kernel`) + Aeneas/Lean 4 Expansion *(Implemented)*
+Created `crates/t4a-tax-kernel` (pure structs/slices/fixed arrays, no `HashMap`/`OnceLock`/`serde`/`Hash`, consumed by `t4a-states-common`, `t4a-fed-2026`, and `amend.rs` while leaving TY2025 untouched) — **`50/50` (`100%`) `t4a-fed-2026` rule modules delegated**:
+- [x] **Wave 2A (Shared primitives):** `brackets`, `carryover`, `apportionment`, `ostc`, `itemized`.
+- [x] **Wave 2B (Core Federal TY2026 worksheets):** `f8959`, `tax_computation`, `ss_benefits`, `capital`, `f8812`, `eic`.
+- [x] **Wave 2C (Core forms, credits & schedules):** `core_forms` (10 modules + Form 1040-X `amend.rs`), `credits_retirement` (`f8995`, `f8995a`, `f8962`, `f6251`, `f8889`, `f8880`, `retirement`, `f5329`), `schedules_ace` (`scha`, `schc`, `sche`), plus Lean 4 specs (`CoreForms`, `QbiAmtHsa`, `SchedulesAce`).
+- [x] **Wave 2D (Remaining 24 TY2026 federal modules → `50/50`):** `international_credits` (`f1116`, `foreign_tax_credit`, `f2555`, `fbar`, `f8839`, `f5695`), `business_assets` (`f4562`, `f4797`, `f8829`, `f461`, `f8582`, `k1`), `family_education` (`f2441`, `f8863`, `f8615`, `f8814`, `f8283`, `schh`), `penalties_and_intake` (`f2210`, `schai`, `filing_status`, `boundaries`, `documents`, `document_fields`), plus Lean 4 specs (`InternationalBusiness`, `FamilyEducationPenalties`) and direct `t4a_tax_kernel` parity in `lean_vectors.rs`.
 
-### Phase 3 — Kani Bounded Model Checking *(Planned, Linux CI)*
-Add `#[cfg(kani)]` harnesses (zero runtime cost):
-- `t4a-money`: exhaustive `i64`/`i128` panic/overflow-freedom on `Money`/`Rate` ops and `parse_scaled` on bounded slices.
-- `t4a-graph`: bounded 3–4 node DAGs proving incremental `set_value`/`propagate_inputs`/`remove_input_deferred` == cold `recompute_all`, `mask_self`/overrides soundness, and cycle rejection.
-- `t4a-model`: repeat-group `add`/`remove`/renumbering leaves zero orphans; `parse_doc_box_value` never panics.
-- `t4a-session`: `validate_filing_export` cannot return `Ok` with any `Error`/`Unsupported` diagnostic; `T4A_ENC_02`/`T4A_ENC_01` header parsers never panic on arbitrary bytes.
+### Phase 3 — Kani Bounded Model Checking *(Implemented — runs on `ubuntu-latest` nightly CI)*
+Added `18` `#[cfg(kani)]` harnesses (zero runtime cost; scoped in `.github/workflows/nightly-assurance.yml` to `-p t4a-money -p t4a-graph -p t4a-model -p t4a-session`):
+- [x] `t4a-money` (`6` harnesses): `round_dollars`, `mul_rate`, `div_round_half_away`, `rate_new`, `clamp_unit_rate`, `from_str`/`parse_scaled` panic-freedom.
+- [x] `t4a-graph` (`4` harnesses): 3-node DAG `set_value` & `propagate_inputs` == `recompute_all`, `reads_self`/`mask_self`/override soundness, cycle rejection.
+- [x] `t4a-model` (`4` harnesses): repeat-group `add`/`remove`/renumbering bounds & zero orphans; `parse_doc_box_value` (`w2`, `1099-r`, `1099-b`) panic-freedom.
+- [x] `t4a-session` (`4` harnesses): `validate_filing_diagnostics` refusal gate (extracted from `validate_filing_export`, avoiding `OnceLock`/`getrandom`), `T4A_ENC_02`/`T4A_ENC_01` header framing & `MODE_PASSPHRASE` enforcement.
 
-### Phase 4 — Updated TLA+ Specs & Selective Deepening *(Planned)*
-- Upgrade `FactGraph.tla` (`mask_self`, `explicit_derived_overrides`, batch updates, deferred removal) and `SessionSafety.tla` (`HistoryStore`, `update_document_with_owner`, Form 1040-X `amend`, carryover roll-forward).
-- Extend `t4a-tax-kernel` to CA Schedule P AMT, NY IT-201 recapture worksheets, `f8582` PAL, `f461` EBL, `f8829`, and `f8839`.
+### Phase 4 — Updated TLA+ Specs & Selective Deepening *(TLA+ Complete; State Kernels Optional)*
+- [x] Upgraded `FactGraph.tla` (`mask_self`, `explicit_derived_overrides`, batch updates, deferred removal) and `SessionSafety.tla` (`HistoryStore`, `update_document_with_owner`, Form 1040-X `amend`, carryover roll-forward) — `13` unique invariants verified exhaustively by TLC (`0` errors).
+- [ ] Optional future expansion: extend `t4a-tax-kernel` to CA Schedule P AMT and NY IT-201 recapture worksheets.
 - Re-evaluate **Verus** only if unbounded deductive verification of `t4a-graph`'s CSR topo-sort/propagation is desired beyond Kani + TLA+.
 
 ## 5. Key Risks & Mitigations

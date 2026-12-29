@@ -50,7 +50,8 @@ function currentSourceState() {
 	}
 	return {
 		maxMtime,
-		appVersion: resolveVersion({ cwd: repoRoot }),
+		// Strip +build.<sha> metadata so Rust/docs-only commits don't trigger a redundant vite build.
+		appVersion: resolveVersion({ cwd: repoRoot }).split('+')[0],
 		e2eBuild: true
 	};
 }

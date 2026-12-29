@@ -3959,12 +3959,12 @@ fn credit_pdf_value(session: &Session, id: &str) -> Option<t4a_pdf::Value> {
     None
 }
 
-/// Filing readiness is stricter than exploratory calculation. Check the same diagnostics
-/// exposed to the UI, including unread saved facts, before opening any PDF resources.
-fn validate_filing_export(session: &Session) -> Result<(), SessionError> {
-    let blockers: Vec<_> = session
-        .get_diagnostics()?
-        .into_iter()
+/// Validates a diagnostic slice for filing readiness, refusing any `Error` or `Unsupported` item.
+pub(crate) fn validate_filing_diagnostics(
+    diagnostics: &[t4a_graph::Diagnostic],
+) -> Result<(), SessionError> {
+    let blockers: Vec<_> = diagnostics
+        .iter()
         .filter(|d| {
             matches!(
                 d.severity,
@@ -3976,7 +3976,7 @@ fn validate_filing_export(session: &Session) -> Result<(), SessionError> {
             if !d.ids.is_empty() {
                 detail.push_str(&format!(" [{}]", d.ids.join(", ")));
             }
-            if let Some(citation) = d.citation {
+            if let Some(ref citation) = d.citation {
                 detail.push_str(&format!(" ({citation})"));
             }
             detail
@@ -3990,6 +3990,12 @@ fn validate_filing_export(session: &Session) -> Result<(), SessionError> {
             blockers.join("\n")
         )))
     }
+}
+
+/// Filing readiness is stricter than exploratory calculation. Check the same diagnostics
+/// exposed to the UI, including unread saved facts, before opening any PDF resources.
+fn validate_filing_export(session: &Session) -> Result<(), SessionError> {
+    validate_filing_diagnostics(&session.get_diagnostics()?)
 }
 
 fn validate_credit_export(session: &Session) -> Result<(), SessionError> {
@@ -6024,6 +6030,35 @@ mod export_bytes_tests {
                 "540NR dd line:\n{nr_cover_text}"
             );
         }
+    }
+
+    #[test]
+    fn validate_filing_diagnostics_allows_non_blockers_and_refuses_blockers() {
+        use t4a_graph::Diagnostic;
+
+        assert!(validate_filing_diagnostics(&[]).is_ok());
+        assert!(
+            validate_filing_diagnostics(&[
+                Diagnostic::warning("advisory", vec!["us.w2.0.box1".into()], None),
+                Diagnostic::info("note", vec![], None),
+            ])
+            .is_ok()
+        );
+
+        let err = validate_filing_diagnostics(&[Diagnostic::error(
+            "bad value",
+            vec!["us.f1040.l1a".into()],
+            Some("cite".into()),
+        )])
+        .expect_err("Error diagnostic must block filing export");
+        assert!(err.to_string().contains("Filing export refused"));
+
+        let unsup = validate_filing_diagnostics(&[
+            Diagnostic::warning("advisory", vec![], None),
+            Diagnostic::unsupported("outside scope", vec!["us.f8995a".into()], None),
+        ])
+        .expect_err("Unsupported diagnostic must block filing export");
+        assert!(unsup.to_string().contains("Filing export refused"));
     }
 
     #[test]
