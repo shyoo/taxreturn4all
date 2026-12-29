@@ -18,3 +18,5 @@ mod fed_2026_phase7_scenarios;
 mod fed_2026_scenarios;
 #[path = "suite/k1_2026.rs"]
 mod k1_2026;
+#[path = "suite/node_expectation_audit.rs"]
+mod node_expectation_audit;

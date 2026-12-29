@@ -1,0 +1,199 @@
+name: Nightly Assurance
+
+# Deep verification suite decoupled from the <120s PR `verify-landing` budget.
+# Runs formal verification + trust scorecard, line coverage, targeted mutation
+# testing, Kani bounded model checking (when harnesses are present), and the
+# clean-room PSL Tax-Calculator harness self-test.
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  formal-and-scorecard:
+    name: nightly · formal & scorecard
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          cache-all-crates: true
+          workspaces: |
+            . -> target
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Z3 Python bindings
+        run: pip install --no-cache-dir z3-solver
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Cache elan, Lean build, and tla2tools.jar
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.elan
+            formal/lean/.lake
+            formal/.cache/tla2tools.jar
+          key: formal-${{ runner.os }}-${{ hashFiles('formal/lean/lean-toolchain', 'formal/lean/lakefile.toml') }}
+          restore-keys: |
+            formal-${{ runner.os }}-
+
+      - name: Install elan if not cached
+        run: |
+          if [ ! -x "$HOME/.elan/bin/lake" ]; then
+            curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          fi
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - run: cargo xtask verify-formal --all
+      - run: cargo xtask formal-coverage
+      - name: Save formal coverage JSON scorecard
+        run: cargo xtask formal-coverage --json > formal-coverage.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: formal-coverage-scorecard
+          path: formal-coverage.json
+          retention-days: 30
+
+  llvm-cov:
+    name: nightly · coverage (llvm-cov)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: llvm-tools-preview
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          cache-all-crates: true
+          workspaces: |
+            . -> target
+
+      - uses: taiki-e/install-action@cargo-llvm-cov
+
+      - name: Run line coverage report
+        run: |
+          pkgs=(-p t4a-money-core -p t4a-fed-2026)
+          if [ -f crates/t4a-tax-kernel/Cargo.toml ]; then
+            pkgs+=(-p t4a-tax-kernel)
+          fi
+          cargo llvm-cov "${pkgs[@]}" --summary-only --lcov --output-path lcov.info
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: llvm-cov-report
+          path: lcov.info
+          retention-days: 30
+
+  mutants:
+    name: nightly · mutation testing
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          cache-all-crates: true
+          workspaces: |
+            . -> target
+
+      - uses: taiki-e/install-action@cargo-mutants
+
+      - name: Run targeted cargo-mutants slice on pure kernels
+        run: |
+          pkgs=(-p t4a-money-core)
+          if [ -f crates/t4a-tax-kernel/Cargo.toml ]; then
+            pkgs+=(-p t4a-tax-kernel)
+          fi
+          cargo mutants "${pkgs[@]}" --output mutants.out --no-shuffle
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cargo-mutants-report
+          path: mutants.out/
+          retention-days: 30
+
+  kani:
+    name: nightly · kani bounded model checking
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Detect Kani proof harnesses
+        id: detect
+        run: |
+          count=$(grep -rn '#\[kani::proof\]' crates/ | wc -l || true)
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+          echo "Found $count #[kani::proof] harness(es)."
+
+      - name: Install Kani verifier
+        if: steps.detect.outputs.count != '0'
+        run: |
+          cargo install --locked kani-verifier
+          cargo kani setup
+
+      - name: Run Kani proofs
+        if: steps.detect.outputs.count != '0'
+        run: cargo kani --workspace
+
+      - name: Kani gate status
+        if: steps.detect.outputs.count == '0'
+        run: echo "No #[kani::proof] harnesses yet — gate is armed and ready for Phase 3."
+
+  diff-taxcalc-selftest:
+    name: nightly · diff_taxcalc self-test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - run: python3 scripts/diff_taxcalc.py --self-test
+
+  invariants-and-audit:
+    name: nightly · invariants & node expectation audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          cache-all-crates: true
+          workspaces: |
+            . -> target
+
+      - run: cargo test -p t4a-fed-2026 --test integration node_expectation_audit
+      - run: cargo test -p t4a-testkit --test tax_invariants_proptest

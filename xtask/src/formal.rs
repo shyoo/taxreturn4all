@@ -4,7 +4,7 @@
 //! golden-vector parity checks.
 
 use std::collections::BTreeSet;
-use std::ffi::OsString;
+use std::ffi::{OsStr, OsString};
 use std::fs;
 use std::io::Read;
 use std::path::{Path, PathBuf};
@@ -101,7 +101,36 @@ fn run_z3(root: &Path) -> Result<(), String> {
             return Err(format!("{script} exited with {status}"));
         }
     }
+    let all_params = "formal/z3/verify_all_params.py";
+    if root.join(all_params).is_file() {
+        println!("==> Running {all_params}...");
+        let status = Command::new(&python)
+            .arg(all_params)
+            .current_dir(root)
+            .status()
+            .map_err(|e| format!("failed to execute {python} {all_params}: {e}"))?;
+        if !status.success() {
+            return Err(format!("{all_params} exited with {status}"));
+        }
+    }
     Ok(())
+}
+
+fn find_java_from_home(java_home: Option<&OsStr>) -> PathBuf {
+    let exe = if cfg!(windows) { "java.exe" } else { "java" };
+    if let Some(home) = java_home
+        && !home.is_empty()
+    {
+        let candidate = PathBuf::from(home).join("bin").join(exe);
+        if candidate.is_file() {
+            return candidate;
+        }
+    }
+    PathBuf::from("java")
+}
+
+fn find_java() -> PathBuf {
+    find_java_from_home(std::env::var_os("JAVA_HOME").as_deref())
 }
 
 fn find_python() -> Result<String, String> {
@@ -117,6 +146,7 @@ fn find_python() -> Result<String, String> {
 
 fn run_tla(root: &Path) -> Result<(), String> {
     let jar = ensure_tla2tools_jar(root)?;
+    let java = find_java();
     let tla_dir = root.join("formal/tla");
     let specs = [
         ("FactGraph.cfg", "FactGraph.tla"),
@@ -124,7 +154,7 @@ fn run_tla(root: &Path) -> Result<(), String> {
     ];
     for (cfg, spec) in specs {
         println!("==> Running TLC on {spec} ({cfg})...");
-        let status = Command::new("java")
+        let status = Command::new(&java)
             .arg("-cp")
             .arg(&jar)
             .args([
@@ -133,7 +163,7 @@ fn run_tla(root: &Path) -> Result<(), String> {
             ])
             .current_dir(&tla_dir)
             .status()
-            .map_err(|e| format!("failed to run java TLC on {spec}: {e}"))?;
+            .map_err(|e| format!("failed to run {} TLC on {spec}: {e}", java.display()))?;
         if !status.success() {
             return Err(format!("TLC failed on {spec} with {status}"));
         }
@@ -426,6 +456,7 @@ struct FormalCoverageReport {
 #[derive(Debug, Serialize)]
 struct LeanCoverage {
     files: usize,
+    spec_files: usize,
     theorems_and_lemmas: usize,
     forbidden_tokens: usize,
     golden_vectors: usize,
@@ -436,6 +467,7 @@ struct AeneasCoverage {
     ready_kernel_crates: Vec<String>,
     extracted_crates: usize,
     lean_files: usize,
+    kernel_backed_fed_2026_modules: usize,
 }
 
 #[derive(Debug, Serialize)]
@@ -448,6 +480,8 @@ struct Z3Coverage {
     scripts: usize,
     bracket_tables: usize,
     documented_cliffs: usize,
+    param_files_total: usize,
+    param_files_verified: usize,
 }
 
 #[derive(Debug, Serialize)]
@@ -544,6 +578,11 @@ pub fn run_formal_coverage(args: &[String]) -> ExitCode {
 
     let mut lean_files = Vec::new();
     collect_files_with_ext(&root.join("formal/lean"), "lean", ".lake", &mut lean_files);
+    let mut lean_spec_files = Vec::new();
+    let lean_spec_dir = root.join("formal/lean/T4A/Spec");
+    if lean_spec_dir.is_dir() {
+        collect_files_with_ext(&lean_spec_dir, "lean", ".lake", &mut lean_spec_files);
+    }
     let mut lean_theorems = 0usize;
     let mut lean_forbidden = 0usize;
     for f in &lean_files {
@@ -616,6 +655,29 @@ pub fn run_formal_coverage(args: &[String]) -> ExitCode {
         })
         .unwrap_or(0);
 
+    let (z3_param_files_total, z3_param_files_verified) =
+        fs::read_to_string(root.join("formal/z3/param_coverage.json"))
+            .ok()
+            .and_then(|s| serde_json::from_str::<serde_json::Value>(&s).ok())
+            .map(|v| {
+                let total = v
+                    .get("param_files_total")
+                    .or_else(|| v.get("total_files"))
+                    .or_else(|| v.get("total"))
+                    .and_then(serde_json::Value::as_u64)
+                    .and_then(|n| usize::try_from(n).ok())
+                    .unwrap_or(0);
+                let verified = v
+                    .get("param_files_verified")
+                    .or_else(|| v.get("verified_files"))
+                    .or_else(|| v.get("verified"))
+                    .and_then(serde_json::Value::as_u64)
+                    .and_then(|n| usize::try_from(n).ok())
+                    .unwrap_or(0);
+                (total, verified)
+            })
+            .unwrap_or((0, 0));
+
     let tla_dir = root.join("formal/tla");
     let mut tla_specs = Vec::new();
     collect_files_with_ext(&tla_dir, "tla", "states", &mut tla_specs);
@@ -632,6 +694,14 @@ pub fn run_formal_coverage(args: &[String]) -> ExitCode {
         let name = p.file_name().and_then(|n| n.to_str()).unwrap_or("");
         name != "mod.rs" && name != "interview_catalog.rs"
     });
+    let kernel_backed_fed_2026_modules = rule_files
+        .iter()
+        .filter(|p| {
+            fs::read_to_string(p)
+                .map(|src| src.contains("t4a_tax_kernel"))
+                .unwrap_or(false)
+        })
+        .count();
 
     let mut tcb = vec![
         "rustc (stable) & LLVM codegen".to_string(),
@@ -649,6 +719,7 @@ pub fn run_formal_coverage(args: &[String]) -> ExitCode {
     let report = FormalCoverageReport {
         lean: LeanCoverage {
             files: lean_files.len(),
+            spec_files: lean_spec_files.len(),
             theorems_and_lemmas: lean_theorems,
             forbidden_tokens: lean_forbidden,
             golden_vectors,
@@ -657,6 +728,7 @@ pub fn run_formal_coverage(args: &[String]) -> ExitCode {
             ready_kernel_crates,
             extracted_crates: aeneas_crates,
             lean_files: aeneas_files.len(),
+            kernel_backed_fed_2026_modules,
         },
         kani: KaniCoverage {
             proof_harnesses: kani_harnesses,
@@ -665,6 +737,8 @@ pub fn run_formal_coverage(args: &[String]) -> ExitCode {
             scripts: z3_scripts.len(),
             bracket_tables,
             documented_cliffs,
+            param_files_total: z3_param_files_total,
+            param_files_verified: z3_param_files_verified,
         },
         tla: TlaCoverage {
             specs: tla_specs.len(),
@@ -686,14 +760,15 @@ pub fn run_formal_coverage(args: &[String]) -> ExitCode {
         println!("Formal Verification Coverage");
         println!("----------------------------");
         println!(
-            "Lean 4:      {} files, {} theorems/lemmas, {} sorry/admit/axiom, {} golden vectors",
+            "Lean 4:      {} files ({} spec files), {} theorems/lemmas, {} sorry/admit/axiom, {} golden vectors",
             report.lean.files,
+            report.lean.spec_files,
             report.lean.theorems_and_lemmas,
             report.lean.forbidden_tokens,
             report.lean.golden_vectors
         );
         println!(
-            "Aeneas:      {} kernel crate(s) ready ({}), {} extracted crates, {} generated Lean files",
+            "Aeneas:      {} kernel crate(s) ready ({}), {} extracted crates, {} generated Lean files, {} TY2026 kernel-backed rule module(s)",
             report.aeneas.ready_kernel_crates.len(),
             if report.aeneas.ready_kernel_crates.is_empty() {
                 "none".to_string()
@@ -701,15 +776,20 @@ pub fn run_formal_coverage(args: &[String]) -> ExitCode {
                 report.aeneas.ready_kernel_crates.join(", ")
             },
             report.aeneas.extracted_crates,
-            report.aeneas.lean_files
+            report.aeneas.lean_files,
+            report.aeneas.kernel_backed_fed_2026_modules
         );
         println!(
             "Kani:        {} #[kani::proof] harnesses",
             report.kani.proof_harnesses
         );
         println!(
-            "Z3 SMT:      {} scripts, {} bracket vector tables, {} cited cliffs/roundings",
-            report.z3.scripts, report.z3.bracket_tables, report.z3.documented_cliffs
+            "Z3 SMT:      {} scripts, {} bracket vector tables, {} cited cliffs/roundings, {}/{} param files verified",
+            report.z3.scripts,
+            report.z3.bracket_tables,
+            report.z3.documented_cliffs,
+            report.z3.param_files_verified,
+            report.z3.param_files_total
         );
         println!(
             "TLA+ / TLC:  {} specs, {} invariants ({})",
@@ -740,7 +820,39 @@ pub fn run_formal_coverage(args: &[String]) -> ExitCode {
 
 #[cfg(test)]
 mod tests {
-    use super::find_forbidden_lean_tokens;
+    use std::ffi::OsStr;
+    use std::fs;
+    use std::path::PathBuf;
+    use std::time::{SystemTime, UNIX_EPOCH};
+
+    use super::{find_forbidden_lean_tokens, find_java_from_home};
+
+    #[test]
+    fn find_java_prefers_existing_java_home_binary_and_falls_back() {
+        assert_eq!(find_java_from_home(None), PathBuf::from("java"));
+        assert_eq!(
+            find_java_from_home(Some(OsStr::new(""))),
+            PathBuf::from("java")
+        );
+
+        let nonce = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .expect("clock")
+            .as_nanos();
+        let temp_home = std::env::temp_dir().join(format!("t4a_java_home_{nonce}"));
+        let bin_dir = temp_home.join("bin");
+        fs::create_dir_all(&bin_dir).expect("create temp java bin");
+        let exe_name = if cfg!(windows) { "java.exe" } else { "java" };
+        let fake_java = bin_dir.join(exe_name);
+        // Without the executable file, fall back to PATH `java`.
+        assert_eq!(
+            find_java_from_home(Some(temp_home.as_os_str())),
+            PathBuf::from("java")
+        );
+        fs::write(&fake_java, b"").expect("write fake java");
+        assert_eq!(find_java_from_home(Some(temp_home.as_os_str())), fake_java);
+        let _ = fs::remove_dir_all(&temp_home);
+    }
 
     #[test]
     fn lean_scanner_ignores_comments_strings_and_substrings() {

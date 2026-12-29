@@ -16,7 +16,7 @@ Tax Return 4 All already has a strong foundation, with **662 TOML fixture files*
 | `fixtures/synthetic/` | `47` TY2025 + `31` TY2026 hand-derived scenarios | Needs broader multi-form interaction coverage (e.g. AMT + QDCGT + FTC, multi-state PY/NR) |
 | `fixtures/states/` | `271` TY2025 + `295` TY2026 scenarios (`52` TY2025 / `42` active TY2026 jurisdictions) | TY2026 PDF export remains gated pending final agency blanks; 10 states deferred |
 | Formal & Conformance | Z3 (`verify_money`, `verify_brackets`, `verify_phaseouts`, `verify_invariants`), TLA+/TLC (`FactGraph`, `SessionSafety`), zero-`sorry` Lean 4 (`69` golden vectors), `formal_drift_conformance.rs` (`200` seeded graph sequences + `24` metamorphic returns) | **Zero code-to-proof link** until Aeneas Phase 1B lands (CI workflow fixed in task `t1792`) |
-| Property / Fuzz / Mutation / Coverage | None in workspace (`proptest`, `cargo-mutants`, `cargo-llvm-cov` not yet configured) | Weak assertions and subtle off-by-one threshold bugs are not systematically measured |
+| Property / Fuzz / Mutation / Coverage | Deterministic seeded suite `crates/t4a-testkit/tests/tax_invariants_proptest.rs` (zero external deps, `<10s`) + TY2026 node-expectation audit `crates/t4a-fed-2026/tests/suite/node_expectation_audit.rs` + `.github/workflows/nightly-assurance.yml` (`cargo-llvm-cov`, `cargo-mutants`, armed Kani gate, formal scorecard) | Expand nightly `cargo-mutants` slices beyond pure kernels and add `#[kani::proof]` harnesses (Phase 3) |
 | MeF Business Rules | None | ~1,000+ IRS cross-field rejection rules (`F1040-*`, `F8812-*`, `IND-*`, `R0000-*`) are not checked offline |
 | UI & PDF End-to-End | Vitest, Playwright E2E, `t4a-extract` round-trip, `/uxaudit` | Expand synthetic ingestion corpus (scanned/text PDFs) and keep PR gate under the 120s `verify-landing` budget |
 
@@ -97,14 +97,14 @@ California FTB PATS (Pub 1345 / 1436X), New York NYS-DTF MeF ATS, and the FTA St
   - Explicitly **exclude** AGPL/GPL projects (**PolicyEngine US** AGPL-3.0, **OpenTaxSolver** GPLv2) from code/fixture reuse under [`docs/CLEANROOM.md`](CLEANROOM.md).
 - **Independent worksheet reference checkers:** For high-error-rate worksheets (QDCGT, Schedule D Tax Worksheet, Social Security benefits, Form 8962 PTC, Form 6251 AMT), keep minimal citation-derived reference implementations in test code and assert `$0` divergence against graph rules.
 
-#### Pillar 3 — Property-Based, Metamorphic & Fuzz Testing (`proptest`)
-Add a dev-dependency `proptest` suite (starting in `crates/t4a-testkit/tests/` and `t4a-money-core`) verifying:
-1. **Accounting conservation laws:** `refund - owed == total_payments - total_tax`; nonrefundable credits `<=` tax before credits; Form `1040-X` `Column C == Column B - Column A` on every line.
-2. **Marginal-rate monotonicity:** Increasing gross income by `Δ > 0` produces `Δtax` bounded in `[0, top_rate * Δ]` except at explicitly cited cliffs in `formal/z3/known_cliffs.toml`.
-3. **Preferential-rate dominance:** `QDCGT` / Schedule D Tax Worksheet tax `<=` regular tax on identical taxable income.
-4. **State isolation & multi-state invariants:** Changing non-resident state W-2 Box 15/16/17 never alters unrelated state taxes; PY/NR apportionment ratio stays in `[0, 1]`; OSTC never exceeds either state's tax on doubly taxed income.
-5. **Determinism & equivalence:** Incremental graph edits == cold `recompute_all`; `.t4a` save/reopen (encrypted & plain) produces identical graph values and diagnostics; PDF export → `t4a-extract` round-trips with `$0` delta on mapped lines.
-6. **Parser & framing fuzzing:** No panics on arbitrary inputs in `t4a-import` (CSV/PDF text), `t4a-agent` (`staged.rs` normalization), `t4a-model` (`parse_doc_box_value`), and `t4a-session` (`T4A_ENC_01`/`T4A_ENC_02` headers).
+#### Pillar 3 — Property-Based, Metamorphic & Fuzz Testing
+Implemented with zero external dependencies (deterministic SplitMix64 PRNG, `<10s` fast gate runtime) in `crates/t4a-testkit/tests/tax_invariants_proptest.rs`, alongside TY2026 derived-node expectation auditing in `crates/t4a-fed-2026/tests/suite/node_expectation_audit.rs`:
+1. **Accounting conservation & credit caps:** 100 randomized TY2025/TY2026 returns asserting `l34 - l37 == l33 - l24` (when `l38 == 0`), mutual exclusion `l34 == 0 || l37 == 0`, `l21 <= l18`, `l22 >= 0`, withholding linearity, and Form `1040-X` `col_b == col_c - col_a` & mutual exclusion of `amount_you_owe` / `overpayment`.
+2. **Form 8959 rounding-tie & split invariance:** 200+ randomized single W-2s (incl. odd-thousand `$0.50` ties such as `$1,000`, `$3,000`, `$35,000`, `$199,000`) asserting `us.f8959.l24 == $0` and `l25d == Box 2`, 50 blank-Box-5 checks, and 50 multi-W-2 split-invariance pairs.
+3. **Preferential-rate dominance & zero-gain collapse:** 200 randomized QDCGT & 47-line Schedule D Tax Worksheet inputs on TY2026 asserting `qdcgt.l25 <= regular_tax(l1)`, `schd_ws.lines[47] <= regular_tax(l1)`, non-negativity, and zero-gain collapse `== regular_tax(l1)`.
+4. **TY2025 vs TY2026 structural differential:** Curated edge-case suite across all 5 filing statuses asserting zero unexpected blockers/panics and expected statutory relationships (higher TY2026 standard deduction, matching wages/AGI, zero ordinary `f8959.l24`).
+5. **Parser & crypto header fuzzing:** 500 seeded mutated inputs to `t4a_model::document::parse_doc_box_value` and `Session::open_return_bytes` (corrupted `T4A_ENC_01`/`T4A_ENC_02` and random bytes) verifying clean `Err`/typed values with zero panics.
+6. **Node-expectation audit:** `node_expectation_audit.rs` enumerates all registered TY2026 derived nodes, scans `crates/t4a-fed-2026/tests/`, `fixtures/ats/2026/`, and `fixtures/synthetic/2026/`, executes direct assertions in `critical_blind_spot_expectations()` for previously unreferenced critical lines (while verifying TY2026 Reserved `us.f8962.l29` stays absent), and enforces a regression floor.
 
 #### Pillar 4 — Mutation Testing & Branch Coverage (`cargo-mutants` + `cargo-llvm-cov`)
 - **Mutation testing (`cargo-mutants`):** Run targeted slices nightly (or per-PR on touched math files) against `t4a-money-core`, `t4a-fed-2026`, `t4a-ca-2026`, `t4a-ny-2026`, and `t4a-states-common`. Track surviving mutants in boundary comparisons (`<` vs `<=`), rounding signs, phase-out floors, and `non_negative()` clamps.
@@ -121,8 +121,8 @@ Execute the roadmap in [`docs/FORMAL_VERIFICATION_PLAN.md`](FORMAL_VERIFICATION_
 #### Pillar 6 — E2E PDF, Document Ingestion & CI Tiering
 - **PDF & ingestion regression:** Expand synthetic PDF/CSV ingestion fixtures in `t4a-import` and `t4a-agent` (multi-page consolidated 1099s, multi-employer W-2s with Box 12/14, Form 1098 transfers, 1099-R Code G/H/Q/B) and assert `$0` export→extract drift across every supported form map.
 - **Two-tier CI budget:**
-  - **Fast PR Gate (`cargo xtask verify-landing`, `<120s` budget):** `fmt`, `pii-scan`, `clippy -D warnings`, parallel Rust unit/fixture tests (incl. `ats/2025` + `ats/2026` and small-case `proptest` smoke), fast formal check, and Playwright E2E.
-  - **Nightly Deep Assurance CI (`.github/workflows/nightly-assurance.yml`):** `proptest` 10,000+ cases per invariant, `cargo-mutants` rotating crate slices, Kani proofs, `cargo-llvm-cov` coverage report artifact, and offline MeF business-rule sweep (once Tier B is enabled).
+  - **Fast PR Gate (`cargo xtask verify-landing`, `<120s` budget):** `fmt`, `pii-scan`, `clippy -D warnings`, parallel Rust unit/fixture tests (incl. `ats/2025` + `ats/2026`, `node_expectation_audit`, and deterministic `tax_invariants_proptest`), fast formal check, and Playwright E2E.
+  - **Nightly Deep Assurance CI (`.github/workflows/nightly-assurance.yml`, `cron: '0 6 * * *'` + `workflow_dispatch`):** `cargo xtask verify-formal --all` + expanded `cargo xtask formal-coverage --json` trust scorecard artifact (tracking `lean.spec_files`, `aeneas.kernel_backed_fed_2026_modules`, Z3 `130/130` parameter files, and full `Graph`/`Session` TLA+ protocols), `cargo-llvm-cov` coverage report (`t4a-money-core`, `t4a-tax-kernel` if present, `t4a-fed-2026`), targeted `cargo-mutants` slice on pure kernels, armed Kani gate (ready for `#[kani::proof]` harnesses), `python3 scripts/diff_taxcalc.py --self-test`, `node_expectation_audit`, and `tax_invariants_proptest`.
 
 ## 4. Phased Roadmap (T0–T4)
 
