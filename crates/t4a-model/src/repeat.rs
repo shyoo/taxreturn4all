@@ -169,12 +169,24 @@ struct Match {
     len: usize,
 }
 
-fn parse_index(segment: &str) -> Option<usize> {
+pub(crate) fn parse_index(segment: &str) -> Option<usize> {
     let canonical = segment == "0" || (!segment.starts_with('0') && !segment.is_empty());
     if canonical && segment.bytes().all(|b| b.is_ascii_digit()) {
         segment.parse().ok()
     } else {
         None
+    }
+}
+
+/// Maps an instance index after removing `removed`: returns `None` for the removed entry,
+/// shifts later indices down by 1, and leaves earlier indices unchanged.
+pub(crate) const fn shift_instance_index(index: usize, removed: usize) -> Option<usize> {
+    if index == removed {
+        None
+    } else if index > removed {
+        Some(index - 1)
+    } else {
+        Some(index)
     }
 }
 
@@ -244,15 +256,19 @@ fn shift_ids<V>(
     entries
         .into_iter()
         .filter_map(|(id, value)| match match_template(template, &id) {
-            Some(m) if m.parent == parent && m.index == removed => None,
-            Some(m) if m.parent == parent && m.index > removed => Some((
-                format!(
-                    "{}{}",
-                    render(template, parent, Some(m.index - 1)),
-                    &id[m.len..]
-                ),
-                value,
-            )),
+            Some(m) if m.parent == parent => {
+                let new_idx = shift_instance_index(m.index, removed)?;
+                let new_id = if new_idx == m.index {
+                    id
+                } else {
+                    format!(
+                        "{}{}",
+                        render(template, parent, Some(new_idx)),
+                        &id[m.len..]
+                    )
+                };
+                Some((new_id, value))
+            }
             _ => Some((id, value)),
         })
         .collect()

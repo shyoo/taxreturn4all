@@ -24,23 +24,27 @@ pub enum DateParseError {
     OutOfRange(String),
 }
 
+/// Returns the number of days in `month` for Gregorian `year`, or `None` outside `1..=12`.
+pub(crate) const fn days_in_month(year: i32, month: u8) -> Option<u8> {
+    match month {
+        1 | 3 | 5 | 7 | 8 | 10 | 12 => Some(31),
+        4 | 6 | 9 | 11 => Some(30),
+        2 => {
+            let leap = (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
+            Some(if leap { 29 } else { 28 })
+        }
+        _ => None,
+    }
+}
+
 impl Date {
     pub const fn new(year: i32, month: u8, day: u8) -> Self {
         Self { year, month, day }
     }
 
     pub fn from_ymd(year: i32, month: u8, day: u8) -> Result<Self, DateParseError> {
-        if !(1..=12).contains(&month) {
+        let Some(max_days) = days_in_month(year, month) else {
             return Err(DateParseError::OutOfRange(format!("{year}-{month}-{day}")));
-        }
-        let max_days = match month {
-            1 | 3 | 5 | 7 | 8 | 10 | 12 => 31,
-            4 | 6 | 9 | 11 => 30,
-            2 => {
-                let leap = (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
-                if leap { 29 } else { 28 }
-            }
-            _ => unreachable!(),
         };
         if day < 1 || day > max_days {
             return Err(DateParseError::OutOfRange(format!("{year}-{month}-{day}")));

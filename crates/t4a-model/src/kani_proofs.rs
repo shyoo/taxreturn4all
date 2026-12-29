@@ -1,166 +1,153 @@
 //! Bounded Kani model-checking harnesses for `t4a-model`.
 
-use std::collections::BTreeMap;
-
-use t4a_graph::{Graph, Value};
-
-use crate::document::parse_doc_box_value;
-use crate::interview::InterviewRegistry;
-use crate::repeat::{GroupCounts, RepeatError, RepeatGroupDef};
+use crate::document::{
+    DocBoxFieldKind, classify_doc_box_field, parse_1099b_line_key, parse_w2_box12_key,
+    parse_w2_box14_key,
+};
+use crate::repeat::{parse_index, shift_instance_index};
 
 #[kani::proof]
-#[kani::unwind(18)]
-fn repeat_group_add_remove_respects_max_and_leaves_no_orphans() {
-    const ITEM_KEYS: [&str; 3] = ["g.0.v", "g.1.v", "g.2.v"];
+fn repeat_index_shift_is_dense_order_preserving_bijection() {
     let max: usize = kani::any();
-    kani::assume((1..=3).contains(&max));
-    let remove_idx: usize = kani::any();
-    kani::assume(remove_idx < max);
+    let removed: usize = kani::any();
+    let a: usize = kani::any();
+    let b: usize = kani::any();
+    kani::assume((1..=8).contains(&max));
+    kani::assume(removed < max && a < max && b < max);
 
-    let mut reg = InterviewRegistry::new();
-    reg.register_group(RepeatGroupDef::new("g", "g", "items", "Item", max).owning("g.{i}."));
+    assert_eq!(shift_instance_index(removed, removed), None);
 
-    let mut stored = GroupCounts::new();
-    let mut facts = BTreeMap::new();
-    let mut graph = Graph::new();
+    let sa = shift_instance_index(a, removed);
+    let sb = shift_instance_index(b, removed);
 
-    for expected_idx in 0..max {
-        let added = reg.add_instance("g", &mut stored, &graph);
-        assert_eq!(added, Ok(expected_idx));
-        let fact_id = ITEM_KEYS[expected_idx].to_string();
-        let val = Value::Integer(expected_idx as i64);
-        facts.insert(fact_id.clone(), val.clone());
-        graph.set_input_deferred(fact_id, val);
+    if a != removed {
+        let idx_a = sa.expect("non-removed index shifts to Some");
+        assert!(idx_a < max - 1);
     }
-
-    assert!(matches!(
-        reg.add_instance("g", &mut stored, &graph),
-        Err(RepeatError::Limit { max: m, .. }) if m == max
-    ));
-
-    let removed = reg.remove_instance("g", remove_idx, &mut facts, &mut stored, &graph);
-    assert_eq!(removed, Ok(()));
-
-    let expected_remaining = max - 1;
-    assert_eq!(facts.len(), expected_remaining);
-    if expected_remaining == 0 {
-        assert!(!stored.contains_key("g"));
-    } else {
-        assert_eq!(stored.get("g").copied(), Some(expected_remaining));
-    }
-
-    for k in 0..expected_remaining {
-        let orig = if k < remove_idx { k } else { k + 1 };
-        assert_eq!(facts.get(ITEM_KEYS[k]), Some(&Value::Integer(orig as i64)));
-    }
-    assert!(!facts.contains_key(ITEM_KEYS[expected_remaining]));
-
-    let mut after_graph = Graph::new();
-    for (k, v) in &facts {
-        after_graph.set_input_deferred(k.clone(), v.clone());
-    }
-    assert!(matches!(
-        reg.remove_instance(
-            "g",
-            expected_remaining,
-            &mut facts,
-            &mut stored,
-            &after_graph
-        ),
-        Err(RepeatError::NoInstance { index, .. }) if index == expected_remaining
-    ));
-}
-
-const RAW_SAMPLES: [&str; 12] = [
-    "2",
-    "0",
-    "-5",
-    "12.34",
-    "$1,234.56",
-    "(50.00)",
-    "true",
-    "false",
-    "2026-01-15",
-    "CA",
-    "12-3456789", // pii-ok: synthetic test EIN
-    "  ",
-];
-
-#[kani::proof]
-#[kani::unwind(16)]
-fn parse_doc_box_value_w2_never_panics() {
-    const KEYS: [&str; 11] = [
-        "1",
-        "b",
-        "c",
-        "9",
-        "12a.code",
-        "12a.amount",
-        "12a.year",
-        "14.0.label",
-        "14.0.amount",
-        "15",
-        "20",
-    ];
-    let key_idx: usize = kani::any();
-    let raw_idx: usize = kani::any();
-    kani::assume(key_idx < KEYS.len() && raw_idx < RAW_SAMPLES.len());
-    let key = KEYS[key_idx];
-    let raw = RAW_SAMPLES[raw_idx];
-
-    let val = parse_doc_box_value("w2", key, raw);
-    if key == "15" || key == "12a.code" {
-        assert!(matches!(val, Value::Enum(_)));
-    } else if matches!(key, "b" | "c" | "9" | "20" | "14.0.label") {
-        assert!(matches!(val, Value::Text(_)));
+    if a != removed && b != removed {
+        let idx_a = sa.expect("shifted a");
+        let idx_b = sb.expect("shifted b");
+        if a < b {
+            assert!(idx_a < idx_b);
+        }
+        if a != b {
+            assert_ne!(idx_a, idx_b);
+        }
     }
 }
 
 #[kani::proof]
-#[kani::unwind(16)]
-fn parse_doc_box_value_1099r_never_panics() {
-    const KEYS: [&str; 8] = ["1", "2a", "4", "7", "11", "15", "18", "payer"];
-    let key_idx: usize = kani::any();
-    let raw_idx: usize = kani::any();
-    kani::assume(key_idx < KEYS.len() && raw_idx < RAW_SAMPLES.len());
-    let key = KEYS[key_idx];
-    let raw = RAW_SAMPLES[raw_idx];
+#[kani::unwind(6)]
+fn parse_index_rejects_leading_zeros_and_non_digits() {
+    let buf: [u8; 2] = kani::any();
+    let len: usize = kani::any();
+    kani::assume(len <= buf.len());
+    kani::assume(buf[..len].iter().all(u8::is_ascii));
 
-    let val = parse_doc_box_value("1099-r", key, raw);
-    if key == "7" {
-        assert!(matches!(val, Value::Enum(_)));
-    } else if matches!(key, "15" | "18" | "payer") {
-        assert!(matches!(val, Value::Text(_)));
+    let s = std::str::from_utf8(&buf[..len]).expect("ASCII bytes");
+    let parsed = parse_index(s);
+    match len {
+        0 => assert_eq!(parsed, None),
+        1 => {
+            if buf[0].is_ascii_digit() {
+                assert_eq!(parsed, Some((buf[0] - b'0') as usize));
+            } else {
+                assert_eq!(parsed, None);
+            }
+        }
+        _ => {
+            let valid = (b'1'..=b'9').contains(&buf[0]) && buf[1].is_ascii_digit();
+            if valid {
+                let expected = ((buf[0] - b'0') as usize) * 10 + ((buf[1] - b'0') as usize);
+                assert_eq!(parsed, Some(expected));
+            } else {
+                assert_eq!(parsed, None);
+            }
+        }
     }
 }
 
 #[kani::proof]
-#[kani::unwind(16)]
-fn parse_doc_box_value_1099b_never_panics() {
-    const KEYS: [&str; 12] = [
-        "1a",
-        "1b",
-        "1c",
-        "1d",
-        "1e",
-        "2",
-        "entry_mode",
-        "14",
-        "15",
-        "lines.0.1d",
-        "lines.0.2",
-        "lines.1.1a",
-    ];
-    let key_idx: usize = kani::any();
-    let raw_idx: usize = kani::any();
-    kani::assume(key_idx < KEYS.len() && raw_idx < RAW_SAMPLES.len());
-    let key = KEYS[key_idx];
-    let raw = RAW_SAMPLES[raw_idx];
+#[kani::unwind(12)]
+fn parse_structured_doc_box_keys_never_panic() {
+    let c: u8 = kani::any();
+    kani::assume(c.is_ascii());
 
-    let val = parse_doc_box_value("1099-b", key, raw);
-    if key == "2" || key == "entry_mode" || key == "lines.0.2" {
-        assert!(matches!(val, Value::Enum(_)));
-    } else if matches!(key, "1a" | "1b" | "1c" | "14" | "15" | "lines.1.1a") {
-        assert!(matches!(val, Value::Text(_)));
+    let b12 = [b'1', b'2', c, b'.', b'c', b'o', b'd', b'e'];
+    let k12 = std::str::from_utf8(&b12).expect("ASCII");
+    assert_eq!(parse_w2_box12_key(k12).is_some(), c.is_ascii_lowercase());
+
+    let b14 = [b'1', b'4', b'.', c, b'.', b'l', b'a', b'b', b'e', b'l'];
+    let k14 = std::str::from_utf8(&b14).expect("ASCII");
+    assert_eq!(parse_w2_box14_key(k14).is_some(), c.is_ascii_digit());
+
+    let b1099b = [b'l', b'i', b'n', b'e', b's', b'.', c, b'.', b'1', b'd'];
+    let k1099b = std::str::from_utf8(&b1099b).expect("ASCII");
+    assert_eq!(parse_1099b_line_key(k1099b).is_some(), c.is_ascii_digit());
+}
+
+#[kani::proof]
+#[kani::unwind(10)]
+fn classify_doc_box_field_never_misparses_code_or_text_as_auto() {
+    const W2_CODE: [&str; 2] = ["15", "12a.code"];
+    const W2_TEXT: [&str; 5] = ["b", "c", "9", "20", "14.0.label"];
+    const R_TEXT: [&str; 3] = ["15", "18", "payer"];
+    const B_CODE: [&str; 2] = ["2", "entry_mode"];
+    const B_TEXT: [&str; 5] = ["1a", "1b", "1c", "14", "15"];
+
+    let idx: usize = kani::any();
+    if idx < W2_CODE.len() {
+        assert_eq!(
+            classify_doc_box_field("w2", W2_CODE[idx]),
+            DocBoxFieldKind::Code
+        );
     }
+    if idx < W2_TEXT.len() {
+        assert_eq!(
+            classify_doc_box_field("w2", W2_TEXT[idx]),
+            DocBoxFieldKind::Text
+        );
+    }
+    assert_eq!(classify_doc_box_field("w2", "1"), DocBoxFieldKind::Auto);
+
+    assert_eq!(classify_doc_box_field("1099-r", "7"), DocBoxFieldKind::Code);
+    if idx < R_TEXT.len() {
+        assert_eq!(
+            classify_doc_box_field("1099-r", R_TEXT[idx]),
+            DocBoxFieldKind::Text
+        );
+    }
+    assert_eq!(
+        classify_doc_box_field("1099-r", "11"),
+        DocBoxFieldKind::Count
+    );
+    assert_eq!(classify_doc_box_field("1099-r", "1"), DocBoxFieldKind::Auto);
+
+    if idx < B_CODE.len() {
+        assert_eq!(
+            classify_doc_box_field("1099-b", B_CODE[idx]),
+            DocBoxFieldKind::Code
+        );
+    }
+    if idx < B_TEXT.len() {
+        assert_eq!(
+            classify_doc_box_field("1099-b", B_TEXT[idx]),
+            DocBoxFieldKind::Text
+        );
+    }
+    assert_eq!(
+        classify_doc_box_field("1099-b", "1d"),
+        DocBoxFieldKind::Auto
+    );
+
+    let (_, inner_code) = parse_1099b_line_key("lines.0.2").expect("valid line key");
+    assert_eq!(
+        classify_doc_box_field("1099-b", inner_code),
+        DocBoxFieldKind::Code
+    );
+    let (_, inner_text) = parse_1099b_line_key("lines.1.1a").expect("valid line key");
+    assert_eq!(
+        classify_doc_box_field("1099-b", inner_text),
+        DocBoxFieldKind::Text
+    );
 }

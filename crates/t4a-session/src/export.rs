@@ -3959,10 +3959,23 @@ fn credit_pdf_value(session: &Session, id: &str) -> Option<t4a_pdf::Value> {
     None
 }
 
+/// Returns `true` when any diagnostic in `diagnostics` blocks filing (`Error` or `Unsupported`).
+pub(crate) fn has_blocking_diagnostic(diagnostics: &[t4a_graph::Diagnostic]) -> bool {
+    diagnostics.iter().any(|d| {
+        matches!(
+            d.severity,
+            t4a_graph::Severity::Error | t4a_graph::Severity::Unsupported
+        )
+    })
+}
+
 /// Validates a diagnostic slice for filing readiness, refusing any `Error` or `Unsupported` item.
 pub(crate) fn validate_filing_diagnostics(
     diagnostics: &[t4a_graph::Diagnostic],
 ) -> Result<(), SessionError> {
+    if !has_blocking_diagnostic(diagnostics) {
+        return Ok(());
+    }
     let blockers: Vec<_> = diagnostics
         .iter()
         .filter(|d| {

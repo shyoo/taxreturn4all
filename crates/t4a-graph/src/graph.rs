@@ -84,6 +84,56 @@ use crate::diagnostic::{Diagnostic, Explanation, ExplanationInput};
 use crate::node::{DerivedNodeDef, RuleFn, matches_pattern, pattern_literal_prefix};
 use crate::value::Value;
 
+/// Iterative topological sort over dense node indices `0..node_count`.
+/// Returns `Ok(postorder)` when acyclic, or `Err(cycle)` ending with the repeated entry node.
+pub(crate) fn topo_sort_dense(
+    node_count: usize,
+    adj: &[Vec<usize>],
+) -> Result<Vec<usize>, Vec<usize>> {
+    // 0 = unvisited, 1 = visiting, 2 = visited
+    let mut marks: Vec<u8> = vec![0; node_count];
+    let mut order_raw: Vec<usize> = Vec::with_capacity(node_count);
+    let mut path: Vec<usize> = Vec::new();
+    let mut stack: Vec<(usize, usize)> = Vec::new();
+
+    for raw_idx in 0..node_count {
+        if marks[raw_idx] != 0 {
+            continue;
+        }
+        marks[raw_idx] = 1;
+        path.push(raw_idx);
+        stack.push((raw_idx, 0));
+
+        while let Some((u, next_i)) = stack.last_mut() {
+            let u = *u;
+            if *next_i < adj[u].len() {
+                let v = adj[u][*next_i];
+                *next_i += 1;
+                match marks[v] {
+                    1 => {
+                        let start_idx = path.iter().position(|&x| x == v).unwrap_or(0);
+                        let mut cycle = path[start_idx..].to_vec();
+                        cycle.push(v);
+                        return Err(cycle);
+                    }
+                    2 => {}
+                    _ => {
+                        marks[v] = 1;
+                        path.push(v);
+                        stack.push((v, 0));
+                    }
+                }
+            } else {
+                stack.pop();
+                path.pop();
+                marks[u] = 2;
+                order_raw.push(u);
+            }
+        }
+    }
+    Ok(order_raw)
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 pub enum GraphError {
     #[error("cycle detected in fact graph: {0}")]
@@ -275,51 +325,14 @@ impl Graph {
             adj.push(deps);
         }
 
-        // 0 = unvisited, 1 = visiting, 2 = visited
-        let mut marks: Vec<u8> = vec![0; node_count];
-        let mut order_raw: Vec<usize> = Vec::with_capacity(node_count);
-        let mut path: Vec<usize> = Vec::new();
-        let mut stack: Vec<(usize, usize)> = Vec::new();
-
-        for raw_idx in 0..node_count {
-            if marks[raw_idx] != 0 {
-                continue;
-            }
-            marks[raw_idx] = 1;
-            path.push(raw_idx);
-            stack.push((raw_idx, 0));
-
-            while let Some((u, next_i)) = stack.last_mut() {
-                let u = *u;
-                if *next_i < adj[u].len() {
-                    let v = adj[u][*next_i];
-                    *next_i += 1;
-                    match marks[v] {
-                        1 => {
-                            let mut cycle_str = String::new();
-                            let start_idx = path.iter().position(|&x| x == v).unwrap_or(0);
-                            for &node in &path[start_idx..] {
-                                cycle_str.push_str(node_ids[node]);
-                                cycle_str.push_str(" -> ");
-                            }
-                            cycle_str.push_str(node_ids[v]);
-                            return Err(GraphError::CycleDetected(cycle_str));
-                        }
-                        2 => {}
-                        _ => {
-                            marks[v] = 1;
-                            path.push(v);
-                            stack.push((v, 0));
-                        }
-                    }
-                } else {
-                    stack.pop();
-                    path.pop();
-                    marks[u] = 2;
-                    order_raw.push(u);
-                }
-            }
-        }
+        let order_raw = topo_sort_dense(node_count, &adj).map_err(|cycle| {
+            let cycle_str = cycle
+                .iter()
+                .map(|&n| node_ids[n])
+                .collect::<Vec<_>>()
+                .join(" -> ");
+            GraphError::CycleDetected(cycle_str)
+        })?;
 
         let derived_defs = &topo.derived_defs;
         let reverse_idx = &mut topo.reverse_idx;

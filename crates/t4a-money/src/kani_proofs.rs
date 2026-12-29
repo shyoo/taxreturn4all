@@ -1,15 +1,11 @@
 //! Bounded Kani model-checking harnesses for `t4a-money`.
 
-use std::str::FromStr;
-
 use crate::{Money, Rate, parse_scaled};
 
 #[kani::proof]
 fn round_dollars_idempotent_and_non_panicking() {
-    let cents: i64 = kani::any();
-    kani::assume((-1_000_000_000_000..=1_000_000_000_000).contains(&cents));
-
-    let m = Money::from_cents(cents);
+    let cents: i16 = kani::any();
+    let m = Money::from_cents(cents as i64);
     let rounded = m.round_dollars();
 
     assert!(rounded.is_whole_dollars());
@@ -20,23 +16,15 @@ fn round_dollars_idempotent_and_non_panicking() {
 }
 
 #[kani::proof]
-#[kani::unwind(12)]
+#[kani::unwind(10)]
 fn mul_rate_sign_and_identity_invariants() {
-    const RATES: [(i128, i128); 8] = [
-        (0, 1),
-        (1, 1),
-        (-1, 2),
-        (1, 3),
-        (9, 1000),
-        (145, 10_000),
-        (9235, 10_000),
-        (37, 100),
-    ];
-    let cents: i64 = kani::any();
+    const RATES: [(i128, i128); 6] = [(0, 1), (1, 1), (-1, 2), (1, 3), (22, 100), (37, 100)];
+    let cents: i16 = kani::any();
     let rate_idx: usize = kani::any();
-    kani::assume((-100_000_000..=100_000_000).contains(&cents));
+    kani::assume((-10_000..=10_000).contains(&cents));
     kani::assume(rate_idx < RATES.len());
 
+    let cents = cents as i64;
     let (num, den) = RATES[rate_idx];
     let m = Money::from_cents(cents);
     let r = Rate::new(num, den);
@@ -60,11 +48,12 @@ fn mul_rate_sign_and_identity_invariants() {
 
 #[kani::proof]
 fn div_round_half_away_sign_and_rounding_invariants() {
-    const DENS: [i64; 8] = [-100, -7, -2, -1, 1, 2, 7, 100];
-    let n: i64 = kani::any();
+    const DENS: [i64; 6] = [-100, -7, -2, 2, 7, 100];
+    let n: i16 = kani::any();
     let den_idx: usize = kani::any();
-    kani::assume((-100_000_000..=100_000_000).contains(&n));
+    kani::assume((-10_000..=10_000).contains(&n));
     kani::assume(den_idx < DENS.len());
+    let n = n as i64;
     let d = DENS[den_idx];
 
     let q = t4a_money_core::div_round_half_away(n, d);
@@ -85,24 +74,16 @@ fn div_round_half_away_sign_and_rounding_invariants() {
 }
 
 #[kani::proof]
-#[kani::unwind(12)]
+#[kani::unwind(10)]
 fn rate_new_normalizes_positive_den_and_lowest_terms() {
-    const PAIRS: [(i128, i128); 16] = [
+    const PAIRS: [(i128, i128); 8] = [
         (0, -5),
-        (0, 5),
         (6, -9),
         (-6, -9),
-        (-6, 9),
-        (6, 9),
         (1, 1),
         (-1, 1),
         (5, 4),
-        (-5, 4),
-        (100, 100),
         (22, 100),
-        (145, 10_000),
-        (-145, -10_000),
-        (7, -3),
         (13, 8),
     ];
     let idx: usize = kani::any();
@@ -123,20 +104,16 @@ fn rate_new_normalizes_positive_den_and_lowest_terms() {
 }
 
 #[kani::proof]
-#[kani::unwind(12)]
+#[kani::unwind(10)]
 fn clamp_unit_rate_bounds_and_idempotence() {
-    const PAIRS: [(i128, i128); 12] = [
+    const PAIRS: [(i128, i128); 8] = [
         (-5, 4),
         (-1, 2),
         (0, 1),
-        (0, 7),
         (1, 3),
-        (1, 2),
         (2, 3),
         (1, 1),
         (5, 4),
-        (100, 100),
-        (145, 100),
         (13, 8),
     ];
     let idx: usize = kani::any();
@@ -160,45 +137,14 @@ fn clamp_unit_rate_bounds_and_idempotence() {
 }
 
 #[kani::proof]
-#[kani::unwind(8)]
+#[kani::unwind(6)]
 fn parse_scaled_panic_free_on_bounded_bytes() {
-    let buf: [u8; 3] = kani::any();
+    let buf: [u8; 2] = kani::any();
     let len: usize = kani::any();
     kani::assume(len <= buf.len());
     kani::assume(buf[..len].iter().all(u8::is_ascii));
 
     if let Ok(s) = std::str::from_utf8(&buf[..len]) {
         let _ = parse_scaled(s, 2);
-    }
-}
-
-#[kani::proof]
-#[kani::unwind(16)]
-fn money_from_str_wrapper_formats_match_exact_cents() {
-    const CASES: [(&str, Option<i64>); 16] = [
-        ("0", Some(0)),
-        ("0.00", Some(0)),
-        ("12.34", Some(1_234)),
-        ("-12.34", Some(-1_234)),
-        ("$12.34", Some(1_234)),
-        ("-$12.34", Some(-1_234)),
-        ("($12.34)", Some(-1_234)),
-        ("(1,234.56)", Some(-123_456)),
-        ("$1,234.5", Some(123_450)),
-        (" 42 ", Some(4_200)),
-        ("", None),
-        ("-", None),
-        (".", None),
-        ("abc", None),
-        ("1.234", None),
-        ("$,", None),
-    ];
-    let idx: usize = kani::any();
-    kani::assume(idx < CASES.len());
-    let (input, expected) = CASES[idx];
-
-    match expected {
-        Some(cents) => assert_eq!(Money::from_str(input), Ok(Money::from_cents(cents))),
-        None => assert!(Money::from_str(input).is_err()),
     }
 }

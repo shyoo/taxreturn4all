@@ -37,7 +37,7 @@ fn normalize_ein_value(val: &Value) -> Option<String> {
     }
 }
 
-fn parse_w2_box12_key(box_key: &str) -> Option<(usize, &str)> {
+pub(crate) fn parse_w2_box12_key(box_key: &str) -> Option<(usize, &str)> {
     const VALID_FIELDS: [&str; 4] = ["code", "amount", "year", "saver_eligible_amount"];
     if let Some(rest) = box_key.strip_prefix("12.") {
         let (idx_str, field) = rest.split_once('.')?;
@@ -357,21 +357,20 @@ pub fn normalize_doc_box_value(kind: &str, box_key: &str, val: &Value) -> Value 
 /// Parses a string box value into a typed [`Value`] using the document kind and box key so
 /// code, text, and integer-count boxes (e.g. Form 1099-R Box 7 `"2"`, Form 1099-SA Box 3 `"1"`,
 /// W-2 Box `b` EIN) are never misparsed as [`Value::Money`].
-pub fn parse_doc_box_value(kind: &str, box_key: &str, raw: &str) -> Value {
-    let kind_lower = kind.trim().to_ascii_lowercase();
-    let key = box_key.trim();
-    let trimmed = raw.trim();
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum DocBoxFieldKind {
+    Code,
+    Text,
+    Count,
+    Date1098,
+    Auto,
+}
 
-    let key = if kind_lower == "1099-b"
-        && let Some((_, inner)) = parse_1099b_line_key(key)
-    {
-        inner.trim()
-    } else {
-        key
-    };
-
+/// Classifies a normalized `(kind_lower, key)` document box so code/text/count boxes are never
+/// misparsed as `Value::Money`.
+pub(crate) fn classify_doc_box_field(kind_lower: &str, key: &str) -> DocBoxFieldKind {
     let is_code = matches!(
-        (kind_lower.as_str(), key),
+        (kind_lower, key),
         ("1099-b", "2" | "entry_mode")
             | ("capital-sale", "term" | "asset_class")
             | ("1099-r", "7")
@@ -382,12 +381,12 @@ pub fn parse_doc_box_value(kind: &str, box_key: &str, raw: &str) -> Value {
             | ("w2", "15" | "15.state")
     ) || (kind_lower == "w2" && key.starts_with("12") && key.ends_with(".code"));
     if is_code {
-        return Value::Enum(trimmed.to_string());
+        return DocBoxFieldKind::Code;
     }
 
     let is_text = key == "payer"
         || matches!(
-            (kind_lower.as_str(), key),
+            (kind_lower, key),
             ("w2", "b" | "c" | "9" | "20")
                 | ("1099-b", "1a" | "1b" | "1c" | "14" | "15")
                 | (
@@ -407,22 +406,51 @@ pub fn parse_doc_box_value(kind: &str, box_key: &str, raw: &str) -> Value {
         || (kind_lower == "w2"
             && parse_w2_box14_key(key).is_some_and(|(_, field)| matches!(field, "label" | "code")));
     if is_text {
-        return Value::Text(trimmed.to_string());
+        return DocBoxFieldKind::Text;
     }
 
     let is_count = matches!(
-        (kind_lower.as_str(), key),
+        (kind_lower, key),
         ("1099-r", "11") | ("1099-g", "3") | ("1099-k", "3") | ("1098", "9") | ("5498", "13b")
     ) || (kind_lower == "w2" && key.starts_with("12") && key.ends_with(".year"));
-    if is_count && let Ok(n) = trimmed.parse::<i64>() {
-        return Value::Integer(n);
+    if is_count {
+        return DocBoxFieldKind::Count;
     }
 
-    if kind_lower == "1098"
-        && matches!(key, "3" | "11")
-        && let Some(d) = parse_us_or_iso_date(trimmed)
+    if kind_lower == "1098" && matches!(key, "3" | "11") {
+        return DocBoxFieldKind::Date1098;
+    }
+
+    DocBoxFieldKind::Auto
+}
+
+pub fn parse_doc_box_value(kind: &str, box_key: &str, raw: &str) -> Value {
+    let kind_lower = kind.trim().to_ascii_lowercase();
+    let key = box_key.trim();
+    let trimmed = raw.trim();
+
+    let key = if kind_lower == "1099-b"
+        && let Some((_, inner)) = parse_1099b_line_key(key)
     {
-        return Value::Date(d);
+        inner.trim()
+    } else {
+        key
+    };
+
+    match classify_doc_box_field(&kind_lower, key) {
+        DocBoxFieldKind::Code => return Value::Enum(trimmed.to_string()),
+        DocBoxFieldKind::Text => return Value::Text(trimmed.to_string()),
+        DocBoxFieldKind::Count => {
+            if let Ok(n) = trimmed.parse::<i64>() {
+                return Value::Integer(n);
+            }
+        }
+        DocBoxFieldKind::Date1098 => {
+            if let Some(d) = parse_us_or_iso_date(trimmed) {
+                return Value::Date(d);
+            }
+        }
+        DocBoxFieldKind::Auto => {}
     }
 
     if trimmed.len() == 10

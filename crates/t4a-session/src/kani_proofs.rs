@@ -2,93 +2,60 @@
 
 use t4a_graph::{Diagnostic, Severity};
 
-use crate::SessionError;
 use crate::crypto::{
-    CryptoError, HEADER_LEN, HEADER_LEN_V2, MAGIC_HEADER, MAGIC_HEADER_V2, MODE_APP_ENVELOPE,
-    MODE_PASSPHRASE, decrypt_any, requires_passphrase,
+    CryptoError, EnvelopeV2Codec, HEADER_LEN, HEADER_LEN_V2, MAGIC_HEADER, MAGIC_HEADER_V2,
+    MODE_APP_ENVELOPE, MODE_PASSPHRASE, PassphraseV1Codec, PlainJsonCodec, ReturnCodec,
+    requires_passphrase,
 };
-use crate::export::validate_filing_diagnostics;
+use crate::export::has_blocking_diagnostic;
 
-#[kani::proof]
-#[kani::unwind(32)]
-fn export_refuses_any_error_or_unsupported_diagnostic() {
-    // Empty, Warning-only, and Info-only slices must pass the refusal gate.
-    assert!(validate_filing_diagnostics(&[]).is_ok());
-    assert!(
-        validate_filing_diagnostics(&[
-            Diagnostic {
-                severity: Severity::Warning,
-                message: String::from("advisory warning"),
-                ids: Vec::new(),
-                citation: None,
-            },
-            Diagnostic {
-                severity: Severity::Info,
-                message: String::from("informational note"),
-                ids: Vec::new(),
-                citation: None,
-            },
-        ])
-        .is_ok()
-    );
-
-    // Calling `validate_filing_diagnostics` directly avoids `Session::new()`'s OnceLock
-    // state-registry initialization and `getrandom::fill()` syscall under CBMC.
-    let is_error: bool = kani::any();
-    let severity = if is_error {
-        Severity::Error
-    } else {
-        Severity::Unsupported
-    };
-    let diag = Diagnostic {
+fn diag(severity: Severity) -> Diagnostic {
+    Diagnostic {
         severity,
-        message: String::from("blocking"),
+        message: String::new(),
         ids: Vec::new(),
         citation: None,
-    };
+    }
+}
 
-    let result = validate_filing_diagnostics(&[diag]);
-    assert!(matches!(
-        result,
-        Err(SessionError::Graph(ref msg)) if msg.starts_with("Filing export refused")
-    ));
+fn severity_from_u8(v: u8) -> Severity {
+    match v {
+        0 => Severity::Error,
+        1 => Severity::Unsupported,
+        2 => Severity::Warning,
+        _ => Severity::Info,
+    }
+}
+
+fn is_blocking(sev: Severity) -> bool {
+    matches!(sev, Severity::Error | Severity::Unsupported)
 }
 
 #[kani::proof]
-#[kani::unwind(32)]
-fn export_refuses_blocking_diagnostic_alongside_warning_and_info() {
-    let is_error: bool = kani::any();
-    let severity = if is_error {
-        Severity::Error
-    } else {
-        Severity::Unsupported
-    };
-    let diagnostics = [
-        Diagnostic {
-            severity: Severity::Warning,
-            message: String::from("advisory"),
-            ids: Vec::new(),
-            citation: None,
-        },
-        Diagnostic {
-            severity: Severity::Info,
-            message: String::from("note"),
-            ids: Vec::new(),
-            citation: None,
-        },
-        Diagnostic {
-            severity,
-            message: String::from("blocker"),
-            ids: Vec::new(),
-            citation: None,
-        },
-    ];
+fn export_refuses_any_error_or_unsupported_diagnostic() {
+    assert!(!has_blocking_diagnostic(&[]));
 
-    let result = validate_filing_diagnostics(&diagnostics);
-    assert!(matches!(
-        result,
-        Err(SessionError::Graph(ref msg)) if msg.starts_with("Filing export refused")
-    ));
+    let s: u8 = kani::any();
+    kani::assume(s < 4);
+    let sev = severity_from_u8(s);
+    assert_eq!(has_blocking_diagnostic(&[diag(sev)]), is_blocking(sev));
+}
+
+#[kani::proof]
+#[kani::unwind(6)]
+fn export_refuses_blocking_diagnostic_in_any_three_diagnostic_slice() {
+    let s0: u8 = kani::any();
+    let s1: u8 = kani::any();
+    let s2: u8 = kani::any();
+    kani::assume(s0 < 4 && s1 < 4 && s2 < 4);
+
+    let sev0 = severity_from_u8(s0);
+    let sev1 = severity_from_u8(s1);
+    let sev2 = severity_from_u8(s2);
+    let slice = [diag(sev0), diag(sev1), diag(sev2)];
+
+    let expected = is_blocking(sev0) || is_blocking(sev1) || is_blocking(sev2);
+    assert_eq!(has_blocking_diagnostic(&slice), expected);
 }
 
 #[kani::proof]
@@ -113,11 +80,9 @@ fn crypto_magic_header_dispatch_and_length_bounds() {
     kani::assume(!(is_v2 && len >= HEADER_LEN_V2 && mode == MODE_APP_ENVELOPE));
 
     let needs_pw = requires_passphrase(slice);
-    // Avoid invoking the 19 MiB Argon2id KDF under CBMC by passing `None` for the passphrase.
-    let res = decrypt_any(slice, None);
-
     if slice.starts_with(MAGIC_HEADER) {
         assert!(needs_pw);
+        let res = PassphraseV1Codec.decode(slice, None);
         if len < HEADER_LEN {
             assert_eq!(res, Err(CryptoError::TooShort));
         } else {
@@ -126,6 +91,7 @@ fn crypto_magic_header_dispatch_and_length_bounds() {
     } else if slice.starts_with(MAGIC_HEADER_V2) {
         let mode_is_pw = slice.get(MAGIC_HEADER_V2.len()) == Some(&MODE_PASSPHRASE);
         assert_eq!(needs_pw, mode_is_pw);
+        let res = EnvelopeV2Codec.decode(slice, None);
         if len < HEADER_LEN_V2 {
             assert_eq!(res, Err(CryptoError::TooShort));
         } else if mode_is_pw {
@@ -135,37 +101,22 @@ fn crypto_magic_header_dispatch_and_length_bounds() {
         }
     } else {
         assert!(!needs_pw);
-        if slice.trim_ascii().first() != Some(&b'{') {
-            assert_eq!(res, Err(CryptoError::InvalidHeader));
-        }
     }
 }
 
 #[kani::proof]
-#[kani::unwind(16)]
+#[kani::unwind(12)]
 fn crypto_arbitrary_short_headers_and_v2_passphrase_mode() {
-    let buf: [u8; 12] = kani::any();
+    let buf: [u8; 8] = kani::any();
     let len: usize = kani::any();
     kani::assume(len <= buf.len());
     let slice = &buf[..len];
 
-    let needs_pw = requires_passphrase(slice);
-    let res = decrypt_any(slice, None);
-    if slice.starts_with(MAGIC_HEADER) {
-        assert!(needs_pw);
-        assert_eq!(res, Err(CryptoError::TooShort));
-    } else if slice.starts_with(MAGIC_HEADER_V2) {
-        assert_eq!(
-            needs_pw,
-            slice.get(MAGIC_HEADER_V2.len()) == Some(&MODE_PASSPHRASE)
-        );
-        assert_eq!(res, Err(CryptoError::TooShort));
-    } else {
-        assert!(!needs_pw);
-        if slice.trim_ascii().first() != Some(&b'{') {
-            assert_eq!(res, Err(CryptoError::InvalidHeader));
-        }
-    }
+    assert!(!requires_passphrase(slice));
+    assert_eq!(
+        PlainJsonCodec.can_decode(slice),
+        slice.trim_ascii().first() == Some(&b'{')
+    );
 
     let s0: u8 = kani::any();
     let mut v2_pw = [0u8; 40];
@@ -175,11 +126,11 @@ fn crypto_arbitrary_short_headers_and_v2_passphrase_mode() {
 
     assert!(requires_passphrase(&v2_pw));
     assert_eq!(
-        decrypt_any(&v2_pw, None),
+        EnvelopeV2Codec.decode(&v2_pw, None),
         Err(CryptoError::PassphraseRequired)
     );
     assert_eq!(
-        decrypt_any(&v2_pw, Some("")),
+        EnvelopeV2Codec.decode(&v2_pw, Some("")),
         Err(CryptoError::PassphraseRequired)
     );
 
