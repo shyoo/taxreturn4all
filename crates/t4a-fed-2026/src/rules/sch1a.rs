@@ -1,37 +1,23 @@
 //! Schedule 1-A — Additional Deductions (`P.L. 119-21 §§ 70103, 70201-70203`):
 //! Part II Qualified Tips, Part III Qualified Overtime, Part IV Car Loan Interest, Part V Enhanced Senior Deduction.
 
-use super::{money, status, sum, unsupported};
+use super::{money, status, unsupported};
 use crate::Params;
 use t4a_graph::{EvalContext, Graph, GraphError};
 use t4a_model::FilingStatus;
-use t4a_money::Money;
+use t4a_money::{ExactRate, Money};
+use t4a_tax_kernel::core_forms::{
+    StepPhaseoutParams, compute_sch1a_car_loan_interest, compute_sch1a_qualified_overtime,
+    compute_sch1a_qualified_tips, compute_sch1a_senior_excess_magi,
+    compute_sch1a_senior_individual, compute_sch1a_senior_per_person,
+    compute_sch1a_senior_phaseout, compute_sch1a_tips_total, compute_sch1a_total, sum_cents,
+};
 
 const CITE: &str = "congress.pl119-21.2025 §§ 70103, 70201-70203, pp. 89-90, 100-109; irs.f1040s1a.2025; irs.f1040es.2026, pp. 3-4";
 
 fn valid_joint_or_taxpayer_ssn(c: &EvalContext) -> bool {
     c.get_bool("us.taxpayer.ssn_valid_for_employment")
         || (status(c) == FilingStatus::Mfj && c.get_bool("us.spouse.ssn_valid_for_employment"))
-}
-
-fn step_phaseout(
-    magi: Money,
-    threshold: Money,
-    step: Money,
-    reduction_per_step: Money,
-    ceil: bool,
-) -> Money {
-    let excess = (magi - threshold).non_negative();
-    if excess <= Money::ZERO {
-        return Money::ZERO;
-    }
-    let step_c = step.cents();
-    let steps = if ceil {
-        (excess.cents() + step_c - 1) / step_c
-    } else {
-        excess.cents() / step_c
-    };
-    Money::from_cents(reduction_per_step.cents() * steps)
 }
 
 /// Registers Schedule 1-A lines (`l3`, `l13`, `l21`, `l30`, `l33..l38`).
@@ -158,16 +144,17 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         |c| {
             let p = Params::load();
             let fs = status(c);
-            let emp_tips = c.get_money("us.sch1a.l4c").non_negative();
-            let tb_raw = (c.get_money("us.documents.other_qualified_tips")
-                + c.get_money("us.tips.trade_or_business"))
-            .non_negative();
-            let tb_net = c
-                .get("us.tips.trade_or_business_net_income")
-                .as_money()
-                .map_or(tb_raw, |net| tb_raw.min(net.non_negative()));
-            let total = emp_tips + tb_net;
-            if total.is_zero() || fs == FilingStatus::Mfs {
+            let emp_tips = c.get_money("us.sch1a.l4c");
+            let tb_raw = c.get_money("us.documents.other_qualified_tips")
+                + c.get_money("us.tips.trade_or_business");
+            let tb_net_opt = c.get("us.tips.trade_or_business_net_income").as_money();
+            let total_cents = compute_sch1a_tips_total(
+                emp_tips.cents(),
+                tb_raw.cents(),
+                tb_net_opt.is_some(),
+                tb_net_opt.unwrap_or(Money::ZERO).cents(),
+            );
+            if total_cents == 0 || fs == FilingStatus::Mfs {
                 return Money::ZERO;
             }
             let manual_only = (c.sum_money("us.tips.employee.*.reported")
@@ -189,23 +176,24 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
                 }
                 _ => {}
             }
-            if !valid_joint_or_taxpayer_ssn(c) {
-                return Money::ZERO;
-            }
-            let capped = total.min(p.qualified_tips.max_deduction);
             let thr = if fs == FilingStatus::Mfj {
                 p.qualified_tips.phaseout_mfj
             } else {
                 p.qualified_tips.phaseout_single
             };
-            let red = step_phaseout(
-                c.get_money("us.sch1a.l3"),
-                thr,
-                p.qualified_tips.step,
-                p.qualified_tips.reduction_per_thousand,
-                false,
-            );
-            (capped - red).non_negative()
+            Money::from_cents(compute_sch1a_qualified_tips(
+                total_cents,
+                c.get_money("us.sch1a.l3").cents(),
+                fs == FilingStatus::Mfs,
+                valid_joint_or_taxpayer_ssn(c),
+                StepPhaseoutParams {
+                    max_deduction_cents: p.qualified_tips.max_deduction.cents(),
+                    phaseout_threshold_cents: thr.cents(),
+                    step_cents: p.qualified_tips.step.cents(),
+                    reduction_per_step_cents: p.qualified_tips.reduction_per_thousand.cents(),
+                    round_up_fraction: false,
+                },
+            ))
         },
     )?;
 
@@ -253,28 +241,29 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
                 }
                 _ => {}
             }
-            if !valid_joint_or_taxpayer_ssn(c) {
-                return Money::ZERO;
-            }
             let cap = if fs == FilingStatus::Mfj {
                 p.qualified_overtime.max_mfj
             } else {
                 p.qualified_overtime.max_single
             };
-            let capped = total.min(cap);
             let thr = if fs == FilingStatus::Mfj {
                 p.qualified_overtime.phaseout_mfj
             } else {
                 p.qualified_overtime.phaseout_single
             };
-            let red = step_phaseout(
-                c.get_money("us.sch1a.l3"),
-                thr,
-                p.qualified_overtime.step,
-                p.qualified_overtime.reduction_per_thousand,
-                false,
-            );
-            (capped - red).non_negative()
+            Money::from_cents(compute_sch1a_qualified_overtime(
+                total.cents(),
+                c.get_money("us.sch1a.l3").cents(),
+                fs == FilingStatus::Mfs,
+                valid_joint_or_taxpayer_ssn(c),
+                StepPhaseoutParams {
+                    max_deduction_cents: cap.cents(),
+                    phaseout_threshold_cents: thr.cents(),
+                    step_cents: p.qualified_overtime.step.cents(),
+                    reduction_per_step_cents: p.qualified_overtime.reduction_per_thousand.cents(),
+                    round_up_fraction: false,
+                },
+            ))
         },
     )?;
 
@@ -331,20 +320,22 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
                 );
                 return Money::ZERO;
             }
-            let capped = total.min(p.car_loan_interest.max_deduction);
             let thr = if status(c) == FilingStatus::Mfj {
                 p.car_loan_interest.phaseout_mfj
             } else {
                 p.car_loan_interest.phaseout_single
             };
-            let red = step_phaseout(
-                c.get_money("us.sch1a.l3"),
-                thr,
-                p.car_loan_interest.step,
-                p.car_loan_interest.reduction_per_thousand,
-                true,
-            );
-            (capped - red).non_negative()
+            Money::from_cents(compute_sch1a_car_loan_interest(
+                total.cents(),
+                c.get_money("us.sch1a.l3").cents(),
+                StepPhaseoutParams {
+                    max_deduction_cents: p.car_loan_interest.max_deduction.cents(),
+                    phaseout_threshold_cents: thr.cents(),
+                    step_cents: p.car_loan_interest.step.cents(),
+                    reduction_per_step_cents: p.car_loan_interest.reduction_per_thousand.cents(),
+                    round_up_fraction: true,
+                },
+            ))
         },
     )?;
 
@@ -363,7 +354,10 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
             } else {
                 p.senior_deduction.phaseout_single
             };
-            (c.get_money("us.sch1a.l3") - thr).non_negative()
+            Money::from_cents(compute_sch1a_senior_excess_magi(
+                c.get_money("us.sch1a.l3").cents(),
+                thr.cents(),
+            ))
         },
     )?;
 
@@ -375,8 +369,14 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         CITE,
         &["us.sch1a.l33"],
         |c| {
-            c.get_money("us.sch1a.l33")
-                .mul_rate(Params::load().senior_deduction.phaseout_rate)
+            let rate = Params::load().senior_deduction.phaseout_rate;
+            Money::from_cents(compute_sch1a_senior_phaseout(
+                c.get_money("us.sch1a.l33").cents(),
+                ExactRate {
+                    num: rate.numerator(),
+                    den: rate.denominator(),
+                },
+            ))
         },
     )?;
 
@@ -387,7 +387,12 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         "max(0, $6,000 - line 34)",
         CITE,
         &["us.sch1a.l34"],
-        |c| (Params::load().senior_deduction.amount - c.get_money("us.sch1a.l34")).non_negative(),
+        |c| {
+            Money::from_cents(compute_sch1a_senior_per_person(
+                Params::load().senior_deduction.amount.cents(),
+                c.get_money("us.sch1a.l34").cents(),
+            ))
+        },
     )?;
 
     for (line, person) in [("36a", "taxpayer"), ("36b", "spouse")] {
@@ -409,29 +414,33 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
             ],
             move |c| {
                 let fs = status(c);
-                if fs != FilingStatus::Mfs
-                    && (is_tp || fs == FilingStatus::Mfj)
-                    && c.get_bool(&a_c)
-                    && c.get_bool(&s_c)
-                {
-                    c.get_money("us.sch1a.l35")
-                } else {
-                    Money::ZERO
-                }
+                Money::from_cents(compute_sch1a_senior_individual(
+                    c.get_money("us.sch1a.l35").cents(),
+                    fs == FilingStatus::Mfs,
+                    is_tp || fs == FilingStatus::Mfj,
+                    c.get_bool(&a_c),
+                    c.get_bool(&s_c),
+                ))
             },
         )?;
     }
 
-    sum(
+    money(
         g,
         "us.sch1a.l37",
         "Total enhanced deduction for seniors",
         "Schedule 1-A line 36a + line 36b (added back in Form 6251 AMT)",
         CITE,
         &["us.sch1a.l36a", "us.sch1a.l36b"],
+        |c| {
+            Money::from_cents(sum_cents(&[
+                c.get_money("us.sch1a.l36a").cents(),
+                c.get_money("us.sch1a.l36b").cents(),
+            ]))
+        },
     )?;
 
-    sum(
+    money(
         g,
         "us.sch1a.l38",
         "Total Schedule 1-A additional deductions",
@@ -443,6 +452,14 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
             "us.sch1a.l30",
             "us.sch1a.l37",
         ],
+        |c| {
+            Money::from_cents(compute_sch1a_total(
+                c.get_money("us.sch1a.l13").cents(),
+                c.get_money("us.sch1a.l21").cents(),
+                c.get_money("us.sch1a.l30").cents(),
+                c.get_money("us.sch1a.l37").cents(),
+            ))
+        },
     )?;
 
     Ok(())

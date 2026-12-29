@@ -11,6 +11,9 @@ use serde::{Deserialize, Serialize};
 use t4a_graph::{Diagnostic, Severity, Value};
 use t4a_money::Money;
 use t4a_pdf::{Cover, FieldMap, assemble, fill};
+use t4a_tax_kernel::core_forms::{
+    compute_amendment_line, compute_amendment_settlement, compute_f1040_nonrefundable_credit_cap,
+};
 
 use crate::export::{
     active_states_for_session, find_repo_root, resolve_form_pdf_path, resolve_identity_field,
@@ -261,7 +264,10 @@ fn col_line(line: &str, label: &str, col_a: Money, col_c: Money, citation: &str)
         line: line.into(),
         label: label.into(),
         col_a: Some(col_a),
-        col_b: Some(col_c - col_a),
+        col_b: Some(Money::from_cents(compute_amendment_line(
+            col_a.cents(),
+            col_c.cents(),
+        ))),
         col_c,
         citation: citation.into(),
     }
@@ -502,8 +508,14 @@ impl Session {
         let l7_c = graph_money(self, "us.f1040.l21");
         lines.push(col_line("7", "Nonrefundable credits", l7_a, l7_c, cite));
 
-        let l8_a = (l6_a - l7_a).non_negative();
-        let l8_c = (l6_c - l7_c).non_negative();
+        let l8_a = Money::from_cents(
+            compute_f1040_nonrefundable_credit_cap(l6_a.cents(), l7_a.cents())
+                .tax_after_credits_cents,
+        );
+        let l8_c = Money::from_cents(
+            compute_f1040_nonrefundable_credit_cap(l6_c.cents(), l7_c.cents())
+                .tax_after_credits_cents,
+        );
         lines.push(col_line(
             "8",
             "Subtract line 7 from line 6",
@@ -618,7 +630,13 @@ impl Session {
             cite,
         ));
 
-        let l19 = total_payments - l18;
+        let settlement = compute_amendment_settlement(
+            total_tax_c.cents(),
+            total_payments.cents(),
+            l18.cents(),
+            inputs.apply_to_next_year_est.cents(),
+        );
+        let l19 = Money::from_cents(settlement.line19_available_cents);
         lines.push(single_line(
             "19",
             "Amount available to pay additional tax",
@@ -626,10 +644,10 @@ impl Session {
             cite,
         ));
 
-        let amount_you_owe = (total_tax_c - l19).non_negative();
+        let amount_you_owe = Money::from_cents(settlement.amount_you_owe_cents);
         lines.push(single_line("20", "Amount you owe", amount_you_owe, cite));
 
-        let overpayment = (l19 - total_tax_c).non_negative();
+        let overpayment = Money::from_cents(settlement.overpayment_cents);
         lines.push(single_line("21", "Overpayment", overpayment, cite));
 
         if inputs.apply_to_next_year_est.is_negative()
@@ -645,11 +663,8 @@ impl Session {
             ));
         }
 
-        let applied_to_estimated_tax = inputs
-            .apply_to_next_year_est
-            .non_negative()
-            .min(overpayment);
-        let refund = (overpayment - applied_to_estimated_tax).non_negative();
+        let applied_to_estimated_tax = Money::from_cents(settlement.applied_to_estimated_tax_cents);
+        let refund = Money::from_cents(settlement.refund_cents);
         lines.push(single_line("22", "Refund", refund, cite));
         lines.push(single_line(
             "23",
@@ -660,8 +675,16 @@ impl Session {
 
         let (dep_child_a, dep_other_a) = dependent_counts(original);
         let (dep_child_c, dep_other_c) = dependent_counts(self);
-        let dependents_children_counts = [dep_child_a, dep_child_c - dep_child_a, dep_child_c];
-        let dependents_other_counts = [dep_other_a, dep_other_c - dep_other_a, dep_other_c];
+        let dependents_children_counts = [
+            dep_child_a,
+            compute_amendment_line(dep_child_a, dep_child_c),
+            dep_child_c,
+        ];
+        let dependents_other_counts = [
+            dep_other_a,
+            compute_amendment_line(dep_other_a, dep_other_c),
+            dep_other_c,
+        ];
 
         if inputs.explanation.trim().is_empty() {
             diagnostics.push(Diagnostic::warning(

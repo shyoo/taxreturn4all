@@ -3,7 +3,8 @@
 use super::{money, status};
 use crate::Params;
 use t4a_graph::{Graph, GraphError};
-use t4a_money::Money;
+use t4a_money::{ExactRate, Money};
+use t4a_tax_kernel::core_forms::{compute_f8960_nii, compute_f8960_niit};
 
 const CITE: &str = "irs.p505.2026, p. 34; irs.f8960.2025; irs.i8960.2025";
 
@@ -31,13 +32,17 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
             "us.f8960.investment_expenses",
         ],
         |c| {
-            let gross_nii = c.get_money("us.f1040.l2b")
-                + c.get_money("us.f1040.l3b")
-                + c.get_money("us.f1040.l7a")
-                + c.get_money("us.f8814.total_l12_nii")
-                + c.get_money("us.k1.nii")
-                + c.get_money("us.f8960.other_nii");
-            (gross_nii - c.get_money("us.f8960.investment_expenses").non_negative()).non_negative()
+            Money::from_cents(compute_f8960_nii(
+                &[
+                    c.get_money("us.f1040.l2b").cents(),
+                    c.get_money("us.f1040.l3b").cents(),
+                    c.get_money("us.f1040.l7a").cents(),
+                    c.get_money("us.f8814.total_l12_nii").cents(),
+                    c.get_money("us.k1.nii").cents(),
+                    c.get_money("us.f8960.other_nii").cents(),
+                ],
+                c.get_money("us.f8960.investment_expenses").cents(),
+            ))
         },
     )?;
 
@@ -50,14 +55,17 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         &["us.filing_status", "us.f8960.l12", "us.f1040.l11b"],
         |c| {
             let p = Params::load();
-            let nii = c.get_money("us.f8960.l12");
-            if nii <= Money::ZERO {
-                return Money::ZERO;
-            }
             let thr = p.medicare_niit.niit_threshold(status(c));
-            let magi_excess = (c.get_money("us.f1040.l11b") - thr).non_negative();
-            let base = nii.min(magi_excess);
-            base.mul_rate(p.medicare_niit.niit_rate).round_dollars()
+            let rate = ExactRate {
+                num: p.medicare_niit.niit_rate.numerator(),
+                den: p.medicare_niit.niit_rate.denominator(),
+            };
+            Money::from_cents(compute_f8960_niit(
+                c.get_money("us.f8960.l12").cents(),
+                c.get_money("us.f1040.l11b").cents(),
+                thr.cents(),
+                rate,
+            ))
         },
     )?;
 

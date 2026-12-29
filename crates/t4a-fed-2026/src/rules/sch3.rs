@@ -1,10 +1,13 @@
 //! Schedule 3 — Additional Credits and Payments (`irs.f1040s3.2025`,
 //! `P.L. 119-21 §§ 70501-70506`, `IRC §§ 3101(a), 6413(c)`).
 
-use super::{copy, money, sum};
+use super::{copy, money};
 use crate::Params;
 use t4a_graph::{Graph, GraphError};
 use t4a_money::Money;
+use t4a_tax_kernel::core_forms::{
+    compute_sch3_excess_ss_withheld, compute_sch3_part1_total, compute_sch3_part2_total,
+};
 
 const CITE: &str = "irs.f1040s3.2025, pp. 1-2; congress.pl119-21.2025 §§ 70501-70506, pp. 180-181; irs.f1040es.2026, p. 2";
 
@@ -119,7 +122,7 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         },
     )?;
 
-    sum(
+    money(
         g,
         "us.sch3.l8",
         "Total nonrefundable credits (Schedule 3 line 8)",
@@ -136,6 +139,19 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
             "us.sch3.l6l",
             "us.sch3.clean_energy_check",
         ],
+        |c| {
+            Money::from_cents(compute_sch3_part1_total(&[
+                c.get_money("us.sch3.l1").cents(),
+                c.get_money("us.sch3.l2").cents(),
+                c.get_money("us.sch3.l3").cents(),
+                c.get_money("us.sch3.l4").cents(),
+                c.get_money("us.sch3.l5a").cents(),
+                c.get_money("us.sch3.l6c").cents(),
+                c.get_money("us.sch3.l6d").cents(),
+                c.get_money("us.sch3.l6l").cents(),
+                c.get_money("us.sch3.clean_energy_check").cents(),
+            ]))
+        },
     )?;
 
     copy(g, "us.sch3.l9", "us.f8962.l26", CITE)?;
@@ -153,19 +169,28 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         ],
         |c| {
             let max_tax = Params::load().se_tax.max_employee_ss_tax;
-            let tp = (c.get_money("us.documents.w2_ss_tax.taxpayer") - max_tax).non_negative();
-            let sp = (c.get_money("us.documents.w2_ss_tax.spouse") - max_tax).non_negative();
-            tp + sp
+            Money::from_cents(compute_sch3_excess_ss_withheld(
+                c.get_money("us.documents.w2_ss_tax.taxpayer").cents(),
+                c.get_money("us.documents.w2_ss_tax.spouse").cents(),
+                max_tax.cents(),
+            ))
         },
     )?;
 
-    sum(
+    money(
         g,
         "us.sch3.l15",
         "Total other payments and refundable credits (Schedule 3 line 15)",
         "Net PTC (line 9) + amount paid with extension (line 10) + excess Social Security tax withheld (line 11) (-> Form 1040 line 31)",
         CITE,
         &["us.sch3.l9", "us.sch3.l10", "us.sch3.l11"],
+        |c| {
+            Money::from_cents(compute_sch3_part2_total(&[
+                c.get_money("us.sch3.l9").cents(),
+                c.get_money("us.sch3.l10").cents(),
+                c.get_money("us.sch3.l11").cents(),
+            ]))
+        },
     )?;
 
     Ok(())

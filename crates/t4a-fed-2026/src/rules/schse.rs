@@ -3,7 +3,29 @@
 use super::money;
 use crate::Params;
 use t4a_graph::{Graph, GraphError};
-use t4a_money::Money;
+use t4a_money::{ExactRate, Money, Rate};
+use t4a_tax_kernel::core_forms::{
+    SeTaxParams, compute_schse_deductible_half, compute_schse_medicare_tax,
+    compute_schse_net_earnings, compute_schse_ss_tax,
+};
+
+fn to_exact(r: Rate) -> ExactRate {
+    ExactRate {
+        num: r.numerator(),
+        den: r.denominator(),
+    }
+}
+
+fn se_params(p: &Params) -> SeTaxParams {
+    SeTaxParams {
+        net_earnings_factor: to_exact(p.se_tax.net_earnings_factor),
+        min_net_earnings_cents: p.se_tax.min_net_earnings.cents(),
+        ss_wage_base_cents: p.se_tax.ss_wage_base.cents(),
+        ss_rate: to_exact(p.se_tax.ss_rate),
+        medicare_rate: to_exact(p.se_tax.medicare_rate),
+        deductible_fraction: to_exact(p.se_tax.deductible_fraction),
+    }
+}
 
 const CITE: &str =
     "irs.f1040es.2026, pp. 2, 9; irs.p505.2026, pp. 2, 23-24; irs.f1040sse.2025; irs.i1040sse.2025";
@@ -39,15 +61,9 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
             CITE,
             &[np_id.as_str(), k1_se_id.as_str(), church_id.as_str()],
             move |c| {
-                let p = Params::load();
-                let np =
-                    (c.get_money(&np_c) + c.get_money(&k1_c) + c.get_money(&ch_c)).non_negative();
-                let ne = np.mul_rate(p.se_tax.net_earnings_factor).round_dollars();
-                if ne < p.se_tax.min_net_earnings {
-                    Money::ZERO
-                } else {
-                    ne
-                }
+                let p = se_params(Params::load());
+                let gross = c.get_money(&np_c) + c.get_money(&k1_c) + c.get_money(&ch_c);
+                Money::from_cents(compute_schse_net_earnings(gross.cents(), p))
             },
         )?;
 
@@ -61,14 +77,12 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
             CITE,
             &[l4a_id.as_str(), w2_ss_id.as_str()],
             move |c| {
-                let p = Params::load();
-                let l4a = c.get_money(&l4a_c);
-                if l4a.is_zero() {
-                    return Money::ZERO;
-                }
-                let room = (p.se_tax.ss_wage_base - c.get_money(&w2_c)).non_negative();
-                let taxable = l4a.min(room);
-                taxable.mul_rate(p.se_tax.ss_rate).round_dollars()
+                let p = se_params(Params::load());
+                Money::from_cents(compute_schse_ss_tax(
+                    c.get_money(&l4a_c).cents(),
+                    c.get_money(&w2_c).cents(),
+                    p,
+                ))
             },
         )?;
 
@@ -81,10 +95,8 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
             CITE,
             &[l4a_id.as_str()],
             move |c| {
-                let p = Params::load();
-                c.get_money(&l4a_c)
-                    .mul_rate(p.se_tax.medicare_rate)
-                    .round_dollars()
+                let p = se_params(Params::load());
+                Money::from_cents(compute_schse_medicare_tax(c.get_money(&l4a_c).cents(), p))
             },
         )?;
 
@@ -131,9 +143,10 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         &["us.schse.l12"],
         |c| {
             let p = Params::load();
-            c.get_money("us.schse.l12")
-                .mul_rate(p.se_tax.deductible_fraction)
-                .round_dollars()
+            Money::from_cents(compute_schse_deductible_half(
+                c.get_money("us.schse.l12").cents(),
+                to_exact(p.se_tax.deductible_fraction),
+            ))
         },
     )?;
 

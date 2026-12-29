@@ -4,6 +4,7 @@ use super::{anniversary_age_at_year_end, money, person_death_date};
 use crate::Params;
 use t4a_graph::{Graph, GraphError};
 use t4a_money::Money;
+use t4a_tax_kernel::core_forms::{compute_f7206_ltc_deductible, compute_f7206_sehi_deduction};
 
 const CITE: &str = "irs.i7206.2025; irs.rp-25-32.2025 § 4.27, p. 22";
 
@@ -52,7 +53,7 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         ],
         |c| {
             let p = Params::load();
-            let tp_ltc = c.get_money("us.f7206.ltc_premiums").non_negative();
+            let tp_ltc = c.get_money("us.f7206.ltc_premiums");
             let tp_cap = c
                 .get_date("us.taxpayer.dob")
                 .map_or(p.ltc.age_40_or_less, |dob| {
@@ -61,7 +62,7 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
                         person_death_date(c, "taxpayer"),
                     ))
                 });
-            let sp_ltc = c.get_money("us.f7206.ltc_spouse_premiums").non_negative();
+            let sp_ltc = c.get_money("us.f7206.ltc_spouse_premiums");
             let sp_cap = c
                 .get_date("us.spouse.dob")
                 .map_or(p.ltc.age_40_or_less, |dob| {
@@ -70,7 +71,12 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
                         person_death_date(c, "spouse"),
                     ))
                 });
-            tp_ltc.min(tp_cap) + sp_ltc.min(sp_cap)
+            Money::from_cents(compute_f7206_ltc_deductible(
+                tp_ltc.cents(),
+                tp_cap.cents(),
+                sp_ltc.cents(),
+                sp_cap.cents(),
+            ))
         },
     )?;
 
@@ -88,20 +94,13 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
             "us.schse.l13",
         ],
         |c| {
-            if c.get_bool("us.f7206.eligible_for_employer_plan") {
-                return Money::ZERO;
-            }
-            let total_prem = c
-                .get_money("us.f7206.health_insurance_premiums")
-                .non_negative()
-                + c.get_money("us.f7206.l2");
-            if total_prem.is_zero() {
-                return Money::ZERO;
-            }
-            let net_earned = (c.get_money("us.schc.total_net_profit")
-                - c.get_money("us.schse.l13"))
-            .non_negative();
-            total_prem.min(net_earned)
+            Money::from_cents(compute_f7206_sehi_deduction(
+                c.get_bool("us.f7206.eligible_for_employer_plan"),
+                c.get_money("us.f7206.health_insurance_premiums").cents(),
+                c.get_money("us.f7206.l2").cents(),
+                c.get_money("us.schc.total_net_profit").cents(),
+                c.get_money("us.schse.l13").cents(),
+            ))
         },
     )?;
 

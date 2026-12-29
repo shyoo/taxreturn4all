@@ -1,11 +1,15 @@
 //! Schedule 1 — Additional Income and Adjustments to Income (`irs.f1040s1.2025`,
 //! `irs.rp-25-32.2025 §§ 4.12, 4.29`, `irs.p970.2025`).
 
-use super::{money, status, sum};
+use super::{money, status};
 use crate::Params;
 use t4a_graph::{Graph, GraphError};
 use t4a_model::FilingStatus;
 use t4a_money::Money;
+use t4a_tax_kernel::core_forms::{
+    StudentLoanInterestParams, compute_sch1_additional_income, compute_sch1_educator_expenses,
+    compute_sch1_student_loan_interest, compute_sch1_total_adjustments,
+};
 
 const CITE: &str = "irs.f1040s1.2025, pp. 1-2; irs.rp-25-32.2025 §§ 4.12, 4.29, pp. 17, 23; irs.p970.2025, pp. 30-33";
 
@@ -115,7 +119,7 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         "irs.dft.f1040s1.2026, Line 8p; irs.dft.f461.2026, Line 16",
     )?;
 
-    sum(
+    money(
         g,
         "us.sch1.l10",
         "Total additional income",
@@ -133,6 +137,20 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
             "us.sch1.l8p",
             "us.sch1.l8z",
         ],
+        |c| {
+            Money::from_cents(compute_sch1_additional_income(&[
+                c.get_money("us.sch1.l1").cents(),
+                c.get_money("us.sch1.l2a").cents(),
+                c.get_money("us.sch1.l3").cents(),
+                c.get_money("us.sch1.l4").cents(),
+                c.get_money("us.sch1.l5").cents(),
+                c.get_money("us.sch1.l7").cents(),
+                c.get_money("us.sch1.l8d").cents(),
+                c.get_money("us.sch1.l8o").cents(),
+                c.get_money("us.sch1.l8p").cents(),
+                c.get_money("us.sch1.l8z").cents(),
+            ]))
+        },
     )?;
 
     // Part II — Adjustments to Income
@@ -151,23 +169,22 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         ],
         |c| {
             let cap = Params::load().adjustments.educator_expense_max;
-            let tp_raw = c.get_money("us.taxpayer.educator_expenses").non_negative();
             let tp_ok = c
                 .get("us.taxpayer.is_eligible_educator")
                 .as_bool()
                 .unwrap_or(true);
-            let tp = if tp_ok { tp_raw.min(cap) } else { Money::ZERO };
-            let sp = if status(c) == FilingStatus::Mfj {
-                let sp_raw = c.get_money("us.spouse.educator_expenses").non_negative();
-                let sp_ok = c
-                    .get("us.spouse.is_eligible_educator")
-                    .as_bool()
-                    .unwrap_or(true);
-                if sp_ok { sp_raw.min(cap) } else { Money::ZERO }
-            } else {
-                Money::ZERO
-            };
-            tp + sp
+            let sp_ok = c
+                .get("us.spouse.is_eligible_educator")
+                .as_bool()
+                .unwrap_or(true);
+            Money::from_cents(compute_sch1_educator_expenses(
+                c.get_money("us.taxpayer.educator_expenses").cents(),
+                tp_ok,
+                status(c) == FilingStatus::Mfj,
+                c.get_money("us.spouse.educator_expenses").cents(),
+                sp_ok,
+                cap.cents(),
+            ))
         },
     )?;
 
@@ -227,13 +244,8 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
                 return Money::ZERO;
             }
             let p = Params::load();
-            let paid = (c.sum_money("us.1098-e.*.box1")
-                + c.get_money("us.sch1.student_loan_interest_paid"))
-            .non_negative();
-            if paid.is_zero() {
-                return Money::ZERO;
-            }
-            let capped = paid.min(p.adjustments.student_loan_interest_max);
+            let paid =
+                c.sum_money("us.1098-e.*.box1") + c.get_money("us.sch1.student_loan_interest_paid");
             let total_inc = c.get_money("us.documents.wages")
                 + c.get_money("us.schb.l4")
                 + c.get_money("us.schb.l6")
@@ -258,19 +270,16 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
             } else {
                 p.adjustments.sli_phaseout_single
             };
-            if magi <= low {
-                return capped;
-            }
-            if magi >= high {
-                return Money::ZERO;
-            }
-            let excess = magi - low;
-            let span = high - low;
-            let disallowed = Money::from_cents(
-                (capped.cents() * excess.cents() + span.cents() / 2) / span.cents(),
-            )
-            .round_dollars();
-            (capped - disallowed).non_negative()
+            Money::from_cents(compute_sch1_student_loan_interest(
+                fs == FilingStatus::Mfs,
+                paid.cents(),
+                magi.cents(),
+                StudentLoanInterestParams {
+                    max_deduction_cents: p.adjustments.student_loan_interest_max.cents(),
+                    phaseout_low_cents: low.cents(),
+                    phaseout_high_cents: high.cents(),
+                },
+            ))
         },
     )?;
 
@@ -281,7 +290,7 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         "irs.dft.f1040s1.2026, Line 24j; irs.dft.f2555.2026, Line 50",
     )?;
 
-    sum(
+    money(
         g,
         "us.sch1.l26",
         "Total adjustments to income",
@@ -299,6 +308,20 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
             "us.sch1.l24j",
             "us.sch1.l24z",
         ],
+        |c| {
+            Money::from_cents(compute_sch1_total_adjustments(&[
+                c.get_money("us.sch1.l11").cents(),
+                c.get_money("us.sch1.l13").cents(),
+                c.get_money("us.sch1.l15").cents(),
+                c.get_money("us.sch1.l17").cents(),
+                c.get_money("us.sch1.l18").cents(),
+                c.get_money("us.sch1.l19a").cents(),
+                c.get_money("us.sch1.l20").cents(),
+                c.get_money("us.sch1.l21").cents(),
+                c.get_money("us.sch1.l24j").cents(),
+                c.get_money("us.sch1.l24z").cents(),
+            ]))
+        },
     )?;
 
     Ok(())
