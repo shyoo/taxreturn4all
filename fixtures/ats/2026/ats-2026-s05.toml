@@ -1,0 +1,51 @@
+[meta]
+id = "ats-2026-s05"
+tax_year = 2026
+jurisdictions = ["us"]
+provenance = "irs-ats"
+source = "irs.ats-ty2026-1040.s05"
+notes = """
+TY2026 IRS MeF ATS Scenario 5 (Single, W-2, Form 8888 split refund).
+Page numbers count the cover (5 PDF pages total). No identity or bank routing/account
+numbers transcribed.
+W-2 p.4: wages 50510, withheld 10268.
+TY2026 standard deduction (Single): 16100 (irs.rp-25-32.2025 §4.14).
+Taxable income: 50510 - 16100 = 34410.
+TY2026 Single brackets (irs.rp-25-32.2025 §4.01):
+  12400 * 0.10 = 1240.00
+  (34410 - 12400) * 0.12 = 22010 * 0.12 = 2641.20
+  Total regular tax: 3881.20 -> 3881 (whole-dollar rounding).
+Overpayment: 10268 - 3881 = 6387 (allocated via Form 8888: 1000 savings, 5387 checking).
+"""
+required_forms = ["us.f8888"]
+expected_unsupported = ["us.f8888"]
+recorded_only = ["us.f8888.input.savings_amount"]
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.dob" = "1986-02-07"
+"us.taxpayer.marital_status_dec31" = "unmarried"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.eic.opt_out" = true
+"us.f8888.input.savings_amount" = "1000"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "50510.00", "2" = "10268.00", "3" = "50510.00", "4" = "3132.00", "5" = "50510.00", "6" = "732.00" }
+
+[expected]
+"us.f1040.l1a" = "50510"
+"us.f1040.l1z" = "50510"
+"us.f1040.l9" = "50510"
+"us.f1040.l11a" = "50510"
+"us.f1040.l11b" = "50510"
+"us.f1040.l12e" = "16100"
+"us.f1040.l14" = "16100"
+"us.f1040.l15" = "34410"
+"us.f1040.l16" = "3881"
+"us.f1040.l24" = "3881"
+"us.f1040.l25a" = "10268"
+"us.f1040.l25d" = "10268"
+"us.f1040.l33" = "10268"
+"us.f1040.l34" = "6387"

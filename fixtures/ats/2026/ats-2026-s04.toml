@@ -1,0 +1,40 @@
+[meta]
+id = "ats-2026-s04"
+tax_year = 2026
+jurisdictions = ["us"]
+provenance = "irs-ats"
+source = "irs.ats-ty2026-1040.s04"
+notes = """
+TY2026 IRS MeF ATS Scenario 4 (HOH, legally blind, 2 children ages 8 & 6, W-2,
+Sch 1/3/3-A/EIC/8812, Forms 2441/8862/8863).
+Page numbers count the cover (18 PDF pages total). No identity fields transcribed.
+W-2 p.4: wages 35545, withheld 3459.
+TY2026 HOH blind standard deduction: 24150 + 2050 = 26200 (irs.rp-25-32.2025 §4.14).
+Form 2441 p.9: care expenses 1600 + 700 = 2300.
+Cover p.1: full-time student, AQEE 890 on Form 8863, moving expenses 1325 (Form 3903),
+not bona fide PR resident. Form 8862 (EIC recertification), Schedule 3-A (Federal Public
+Benefit verification), and Form 3903 (moving expenses) remain unsupported boundaries.
+"""
+required_forms = ["us.f8862", "us.f3903"]
+expected_unsupported = ["us.f8862", "us.f3903"]
+recorded_only = ["us.f3903.input.moving_expenses", "us.sch3a.input.public_benefit_verified"]
+
+[facts]
+"us.filing_status" = "hoh"
+"us.taxpayer.dob" = "1997-02-05"
+"us.taxpayer.is_blind" = true
+"us.taxpayer.marital_status_dec31" = "unmarried"
+"us.f3903.input.moving_expenses" = "1325"
+"us.sch3a.input.public_benefit_verified" = true
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "35545.00", "2" = "3459.00", "3" = "35545.00", "4" = "2204.00", "5" = "35545.00", "6" = "515.00" }
+
+[expected]
+"us.f1040.l1a" = "35545"
+"us.f1040.l1z" = "35545"
+"us.f1040.l12e" = "26200"
+"us.f1040.l25a" = "3459"
+"us.f1040.l25d" = "3459"

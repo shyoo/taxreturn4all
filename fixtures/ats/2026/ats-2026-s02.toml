@@ -1,0 +1,50 @@
+[meta]
+id = "ats-2026-s02"
+tax_year = 2026
+jurisdictions = ["us"]
+provenance = "irs-ats"
+source = "irs.ats-ty2026-1040.s02"
+notes = """
+TY2026 IRS MeF ATS Scenario 2 (MFJ, dependent age 16, statutory employee W-2,
+Schedule A electing itemization below standard deduction, Schedule C, Form 8283).
+Page numbers count the cover (13 PDF pages total). No identity fields or IP PINs transcribed.
+W-2 0 (taxpayer, statutory employee): 29623 / withheld 923.
+W-2 1 (spouse): 8645 / withheld 170. Total withholding 1093; estimated tax 300.
+Schedule A p.8-9: SALT 1045 + 8955 = 10000; mortgage 11150 + 260 + 2316 MIP = 13726;
+cash charity 250; Form 8283 noncash 730 (cost 3490, FMV 730, acquired Various).
+Schedule C p.10: statutory employee checked; expenses 865+470+560+600+60 = 2555;
+mileage 648 business / 710 commuting / 15150 other (before July 1, 2026).
+Cover notes taxpayers are patrons in a specified agricultural cooperative (no QBI).
+"""
+required_forms = []
+expected_unsupported = ["us.f8283.l1", "us.scha.charity.cash_first.0"]
+recorded_only = ["us.schc.input.expenses_total", "us.f8283.input.fmv"]
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.dob" = "1978-08-02"
+"us.spouse.dob" = "1979-03-19"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.estimated_payments_made" = "300"
+"us.scha.taxes.real_estate" = "8955"
+"us.scha.charity.cash_first.0.amount" = "250"
+"us.f8283.input.cost" = "3490"
+"us.f8283.input.fmv" = "730"
+"us.schc.input.expenses_total" = "2555"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "29623.00", "2" = "923.00", "3" = "29623.00", "4" = "1837.00", "5" = "29623.00", "6" = "430.00", "13.statutory" = "true", "15" = "CT", "16" = "29623.00", "17" = "930.00" }
+
+[[documents]]
+kind = "w2"
+owner = "spouse"
+boxes = { "1" = "8645.00", "2" = "170.00", "3" = "8645.00", "4" = "536.00", "5" = "8645.00", "6" = "125.00", "15" = "CT", "16" = "8645.00", "17" = "115.00" }
+
+[expected]
+"us.f1040.l25a" = "1093"
+"us.f1040.l25d" = "1093"
+"us.f1040.l26" = "300"
+# W-2 box 17 sums 930 + 115 = 1045; plus real estate 8955 = 10000 exact SALT
+"us.scha.l5e" = "10000"

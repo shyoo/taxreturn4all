@@ -1,0 +1,51 @@
+[meta]
+id = "ats-2026-s03"
+tax_year = 2026
+jurisdictions = ["us"]
+provenance = "irs-ats"
+source = "irs.ats-ty2026-1040.s03"
+notes = """
+TY2026 IRS MeF ATS Scenario 3 (Single, 1099-R, Sch 1/2/D/E/F/SE, Form 4835).
+Page numbers count the cover (18 PDF pages total). No identity fields or IP PINs transcribed.
+1099-R p.4: gross 57766, taxable 49568, withheld 4980, code 7, IRA unchecked.
+Schedule D p.9: ST 15234 - 12768 = 2466; LT 16321 - 4900 = 11421; net 13887.
+Schedule F p.14: gross 9233, expenses 876+675+1488+1222+765 = 5026, profit 4207.
+Form 4835 p.18: gross 19233, expenses 900+3222+2038+465+700 = 7325, net 11908.
+Cover p.1: taxable refund 4089, elects Farm Optional Method on Sch SE, agricultural coop patron.
+"""
+required_forms = ["us.schf", "us.f4835"]
+expected_unsupported = ["us.schf", "us.f4835"]
+recorded_only = ["us.schf.input.gross", "us.schf.input.expenses", "us.f4835.input.gross", "us.f4835.input.expenses", "us.sch1.input.taxable_refund", "us.schse.input.farm_optional_method"]
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.dob" = "1968-10-02"
+"us.taxpayer.marital_status_dec31" = "unmarried"
+"us.schse.input.farm_optional_method" = true
+"us.schf.input.gross" = "9233"
+"us.schf.input.expenses" = "5026"
+"us.f4835.input.gross" = "19233"
+"us.f4835.input.expenses" = "7325"
+"us.sch1.input.taxable_refund" = "4089"
+
+[[documents]]
+kind = "1099-r"
+owner = "taxpayer"
+boxes = { "1" = "57766.00", "2a" = "49568.00", "4" = "4980.00", "7" = "7", "7.ira_sep_simple" = "false" }
+
+[[documents]]
+kind = "1099-b"
+owner = "taxpayer"
+boxes = { "2" = "short", "1d" = "15234.00", "1e" = "12768.00", "12" = "true" }
+
+[[documents]]
+kind = "1099-b"
+owner = "taxpayer"
+boxes = { "2" = "long", "1d" = "16321.00", "1e" = "4900.00", "12" = "true" }
+
+[expected]
+"us.f1040.l5a" = "57766"
+"us.f1040.l5b" = "49568"
+"us.f1040.l7a" = "13887"
+"us.f1040.l25b" = "4980"
+"us.f1040.l25d" = "4980"

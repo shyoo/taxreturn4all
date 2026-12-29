@@ -65,13 +65,57 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         ],
         |c| {
             let wages = c.get_money("us.documents.medicare_wages").non_negative();
+            if wages.is_zero() {
+                return Money::ZERO;
+            }
             let withheld = c
                 .get_money("us.documents.medicare_tax_withheld")
                 .non_negative();
-            let regular = wages.mul_rate(Rate::new(145, 10_000));
+            // Round regular 1.45% Medicare tax to whole dollars before subtracting (irs.i8959.2025 p. 4)
+            // so a $0.50 W-2 Box 6 rounding tie (e.g., $35,000 * 1.45% = $507.50 vs $508) never
+            // produces a phantom $1 Additional Medicare Tax withholding credit on Form 1040 line 25c.
+            let regular = wages.mul_rate(Rate::new(145, 10_000)).round_dollars();
             (withheld - regular).non_negative().round_dollars()
         },
     )?;
 
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use t4a_graph::{Graph, Value};
+
+    fn eval_l24(wages: i64, withheld: i64) -> Money {
+        let mut g = Graph::new();
+        g.register_input("us.filing_status", "filing status");
+        g.register_input("us.documents.medicare_wages", "medicare wages");
+        g.register_input("us.documents.medicare_tax_withheld", "medicare withheld");
+        g.register_input("us.schse.l4a", "se");
+        register(&mut g).unwrap();
+        g.set_value("us.filing_status", Value::Text("single".into()));
+        g.set_value(
+            "us.documents.medicare_wages",
+            Value::Money(Money::from_dollars(wages)),
+        );
+        g.set_value(
+            "us.documents.medicare_tax_withheld",
+            Value::Money(Money::from_dollars(withheld)),
+        );
+        g.recompute_all();
+        g.get_value("us.f8959.l24")
+            .as_money()
+            .unwrap_or(Money::ZERO)
+    }
+
+    #[test]
+    fn f8959_l24_ignores_blank_box5_and_half_dollar_rounding_ties() {
+        // ATS 2026 S06: blank W-2 Box 5 with Box 6 = $33 must not produce $33 credit.
+        assert_eq!(eval_l24(0, 33), Money::ZERO);
+        // ATS 2026 S14: $35,000 * 1.45% = $507.50 -> $508 regular Medicare, zero excess.
+        assert_eq!(eval_l24(35_000, 508), Money::ZERO);
+        // High earner: $300,000 * 1.45% = $4,350; $5,250 withheld -> $900 credit.
+        assert_eq!(eval_l24(300_000, 5_250), Money::from_dollars(900));
+    }
 }

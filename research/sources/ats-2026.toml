@@ -1,0 +1,132 @@
+# IRS ATS (Assurance Testing System) sources for Tax Year 2026
+# Retrieved 2026-12-28 from the IRS Modernized e-File ATS information page.
+# Source URL for the index page:
+#   https://www.irs.gov/e-file-providers/tax-year-2026-form-1040-series-and-extensions-modernized-e-file-mef-assurance-testing-system-ats-information
+
+[[source]]
+id = "irs.mef-ats-ty2026-1040.info"
+title = "Tax Year 2026 Form 1040 Series and Extensions MeF ATS Information page"
+publisher = "IRS"
+url = "https://www.irs.gov/e-file-providers/tax-year-2026-form-1040-series-and-extensions-modernized-e-file-mef-assurance-testing-system-ats-information"
+format = "html"
+revision = "2026"
+retrieved = "2026-12-28"
+sha256 = "18f6a7907a404854a99e2b9b1ef54a17db334acde530f0bb421452121f370f6d"
+notes = "TY2026 ATS opened October 13, 2026. Individual scenario PDF hashes are pinned separately below."
+
+[[source]]
+id = "irs.p3112.2026"
+title = "Publication 3112 (Rev. 11-2026), IRS e-file Application and Participation"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-pdf/p3112.pdf"
+revision = "11-2026"
+retrieved = "2026-12-28"
+sha256 = "32f7dc5857bacddfb3a5874a258ff4d06ff9cab5997f2ca0866291a825d3d7c0"
+
+[[source]]
+id = "irs.ats-ty2026-1040.s01"
+title = "TY2026 1040 MeF ATS Scenario 1 (Form 1040) — W-2 x2, Sch 2/3/H, Form 5695"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-efile/1040-mef-ats-scenario-1-09222026.pdf"
+revision = "2026-09-22"
+retrieved = "2026-12-28"
+sha256 = "9c50096468515ff0e46698cf24c342cf68acdf59dca6cb884e01dfa1603cf5c4"
+
+[[source]]
+id = "irs.ats-ty2026-1040.s02"
+title = "TY2026 1040 MeF ATS Scenario 2 (Form 1040) — MFJ, W-2, Sch 1/A/C, Form 8283"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-efile/1040-mef-ats-%20scenario-2-09222026.pdf"
+revision = "2026-09-22"
+retrieved = "2026-12-28"
+sha256 = "b2d58c490b489294cb80137c5755e28f2bba806aa9329248311b81e58d932915"
+
+[[source]]
+id = "irs.ats-ty2026-1040.s03"
+title = "TY2026 1040 MeF ATS Scenario 3 (Form 1040) — 1099-R, Sch 1/2/D/E/F/SE, Form 4835"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-efile/1040-mef-ats-scenario-3-09222026.pdf"
+revision = "2026-09-22"
+retrieved = "2026-12-28"
+sha256 = "c52160656064f83aed27b72683d3247b654f3c81b30f02a4c50ac76041c1bc79"
+
+[[source]]
+id = "irs.ats-ty2026-1040.s04"
+title = "TY2026 1040 MeF ATS Scenario 4 (Form 1040) — HOH, Sch 1/3/3-A/EIC/8812, Forms 2441/8862/8863"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-efile/1040-mef-ats-scenario-4-09222026.pdf"
+revision = "2026-09-22"
+retrieved = "2026-12-28"
+sha256 = "ae8c0996690b9dc0430f2ecb86a6cf6d5f907be18a80a4c17719ee597bb1599f"
+
+[[source]]
+id = "irs.ats-ty2026-1040.s05"
+title = "TY2026 1040 MeF ATS Scenario 5 (Form 1040) — W-2, Form 8888 split refund"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-efile/1040-mef-ats-scenario-5-09222026.pdf"
+revision = "2026-09-22"
+retrieved = "2026-12-28"
+sha256 = "fb94f6a34c6419243e2ca55a94e060a6664bc2730ebfc20cbaef1a893031b30b"
+
+[[source]]
+id = "irs.ats-ty2026-1040.s06"
+title = "TY2026 1040 MeF ATS Scenario 6 (Form 1040) — Dependent filer, W-2, W-2G, Sch 1/E"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-efile/1040-mef-ats-scenario-6-09222026.pdf"
+revision = "2026-09-22"
+retrieved = "2026-12-28"
+sha256 = "43e5eeb8eb511cab7eda09148c57df9cdc962b0dcdb88365236536a408ba01fa"
+
+[[source]]
+id = "irs.ats-ty2026-4868.s07"
+title = "TY2026 1040 MeF ATS Scenario 7 (Form 4868 Extension)"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-efile/1040-mef-ats-scenario-7.pdf"
+revision = "2026"
+retrieved = "2026-12-28"
+sha256 = "24ee0f0fc7819a3c215a1a5e943201c60401803acf2a0ef7f5d65bc0160e64eb"
+
+[[source]]
+id = "irs.ats-ty2026-1040ss.s08"
+title = "TY2026 1040 MeF ATS Scenario 8 (Form 1040-SS)"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-efile/1040-ss-mef-ats-scenario-8-09222026.pdf"
+revision = "2026-09-22"
+retrieved = "2026-12-28"
+sha256 = "4b323c169739825e47eccfc5b8813fd0cbf4f161bfa25ea53eb2f02d44596f20"
+
+[[source]]
+id = "irs.ats-ty2026-1040ss.s09"
+title = "TY2026 1040 MeF ATS Scenario 9 (Form 1040-SS)"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-efile/1040-ss-mef-ats-scenario-9-09022026.pdf"
+revision = "2026-09-02"
+retrieved = "2026-12-28"
+sha256 = "2c0691d0c3718d375bbf53ed57f057b75e1719cc5777ff49b34d111da6d337ef"
+
+[[source]]
+id = "irs.ats-ty2026-1040.s12"
+title = "TY2026 1040 MeF ATS Scenario 12 (Form 1040) — Sch 1/2/3/C/SE, Forms 3800/4562-B/7205/7207/7220, W-2"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-efile/ty26-1040-ats-scenario-12.pdf"
+revision = "2026"
+retrieved = "2026-12-28"
+sha256 = "0b4c3dae37bf029850b507e78b785fa690ad83833ebdfe144a058d4d96bcb497"
+
+[[source]]
+id = "irs.ats-ty2026-1040.s13"
+title = "TY2026 1040 MeF ATS Scenario 13 (Form 1040) — Sch 1/1-A/2/3/D/F/SE, Forms 4136/1062, W-2"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-efile/ty26-1040-ats-scenario-13.pdf"
+revision = "2026"
+retrieved = "2026-12-28"
+sha256 = "4274f336f4b41cf5cafad810da10e857c1d9532134b5453a044d1775ed9461df"
+
+[[source]]
+id = "irs.ats-ty2026-1040.s14"
+title = "TY2026 1040 MeF ATS Scenario 14 (Form 1040) — Sch 3-A/EIC/8812, W-2"
+publisher = "IRS"
+url = "https://www.irs.gov/pub/irs-efile/ty26-1040-ats-scenario-14.pdf"
+revision = "2026"
+retrieved = "2026-12-28"
+sha256 = "538334418a21508b9a5c22d44883c0001563f2895542194e0a5c960a4d163482"

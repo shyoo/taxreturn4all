@@ -1,0 +1,60 @@
+[meta]
+id = "ats-2026-s12"
+tax_year = 2026
+jurisdictions = ["us"]
+provenance = "irs-ats"
+source = "irs.ats-ty2026-1040.s12"
+notes = """
+TY2026 IRS MeF ATS Scenario 12 (Single, W-2, Sch 1/2/3/C/SE, Forms 3800/4562-B/7205/7207/7220).
+Page numbers count the cover (37 PDF pages total). No identity fields transcribed.
+W-2 p.37: wages 100836, withheld 14444, SS/Med wages 105878, Box 12a DD 10315.
+Schedule C p.9-10: gross 25235; expenses 550+125+1000+2500+6532+200+5000(l27a)+667(l27b)
+= 16574; net profit 8661.
+Schedule SE p.11 (TY2026 SS wage base 184500):
+  8661 * 0.9235 = 7998.43 -> 7998
+  184500 - 105878 = 78622 wage-base remainder
+  SS: 7998 * 0.124 = 991.75 -> 992; Med: 7998 * 0.029 = 231.94 -> 232
+  Total SE tax: 1224; half: 612.
+AGI: 100836 + 8661 - 612 = 108885.
+Form 1040 p.3 draft omits QBI (Form 8995) and claims 10000 GBC (Form 3800) on Sch 3.
+Keep Forms 3800/4562-B/7205/7207/7220 as explicit unsupported boundaries.
+"""
+required_forms = ["us.f3800", "us.f4562b", "us.f7205", "us.f7207", "us.f7220"]
+expected_unsupported = ["us.f3800", "us.f4562b", "us.f7205", "us.f7207", "us.f7220"]
+recorded_only = ["us.f3800.input.credit"]
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "unmarried"
+"us.schc.0.materially_participated" = true
+"us.schc.0.gross_receipts" = "25235"
+"us.schc.0.exp.insurance" = "550"
+"us.schc.0.exp.legal_and_professional" = "125"
+"us.schc.0.exp.office_expense" = "1000"
+"us.schc.0.exp.rent_lease_other" = "2500"
+"us.schc.0.exp.supplies" = "6532"
+"us.schc.0.exp.taxes_and_licenses" = "200"
+"us.schc.0.exp.other_expenses" = "5667"
+"us.f3800.input.credit" = "10000"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "100836.00", "2" = "14444.00", "3" = "105878.00", "4" = "6564.00", "5" = "105878.00", "6" = "1535.00", "12a.code" = "DD", "12a.amount" = "10315.00", "13.retirement" = "true", "15" = "KY", "16" = "100836.00", "17" = "3420.00" }
+
+[expected]
+"us.schc.0.l28" = "16574"
+"us.schc.0.l31" = "8661"
+"us.schse.taxpayer.l4a" = "7998"
+"us.schse.taxpayer.l10" = "992"
+"us.schse.taxpayer.l11" = "232"
+"us.schse.taxpayer.l12" = "1224"
+"us.f1040.l1a" = "100836"
+"us.f1040.l8" = "8661"
+"us.f1040.l9" = "109497"
+"us.f1040.l10" = "612"
+"us.f1040.l11a" = "108885"
+"us.f1040.l11b" = "108885"
+"us.f1040.l12e" = "16100"
+"us.f1040.l25a" = "14444"
+"us.f1040.l25d" = "14444"

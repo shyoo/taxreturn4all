@@ -1,0 +1,52 @@
+[meta]
+id = "ats-2026-s01"
+tax_year = 2026
+jurisdictions = ["us"]
+provenance = "irs-ats"
+source = "irs.ats-ty2026-1040.s01"
+notes = """
+TY2026 IRS MeF ATS Scenario 1 (draft forms printed blank on Form 1040).
+Page numbers count the cover (11 PDF pages total). No identity fields transcribed.
+ATS s01 pp.4-5: W-2 wages 30000 + 18100 = 48100; withholding 1650 + 2400 = 4050.
+TY2026 standard deduction (Single): 16100 (irs.rp-25-32.2025 §4.14).
+Taxable income: 48100 - 16100 = 32000.
+Cover p.1 states: 'Assume Form 1062 and Form 1062 Schedule A are attached' and
+'Taxpayer's Tax Year 2025 carryforward credit on Form 5695 line 1 is $200.'
+Schedule H p.9: cash wages 4100 (Line A Yes, Line 9 No); Part I SS/Med taxes
+apply (4100 * 0.124 = 508.40 -> 508; 4100 * 0.029 = 118.90 -> 119; total 627).
+Form 1062 attachment is unimplemented in TY2026, and Form 5695/Schedule H inputs
+are recorded as partial boundaries until the full 2026 Form 5695 carryforward-only
+worksheet is wired.
+"""
+required_forms = ["us.f1062"]
+expected_unsupported = ["us.f1062"]
+recorded_only = ["us.schh.input.cash_wages_ss", "us.schh.input.cash_wages_medicare", "us.f5695.input.carryforward_2025"]
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "unmarried"
+"us.schh.input.cash_wages_ss" = "4100"
+"us.schh.input.cash_wages_medicare" = "4100"
+"us.f5695.input.carryforward_2025" = "200"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "30000.00", "2" = "1650.00", "3" = "30000.00", "4" = "1860.00", "5" = "30000.00", "6" = "435.00", "15" = "VT", "16" = "30000.00", "17" = "450.00" }
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "18100.00", "2" = "2400.00", "3" = "18100.00", "4" = "1122.00", "5" = "18100.00", "6" = "262.00", "15" = "VT", "16" = "18100.00", "17" = "305.00" }
+
+[expected]
+"us.f1040.l1a" = "48100"
+"us.f1040.l1z" = "48100"
+"us.f1040.l9" = "48100"
+"us.f1040.l11a" = "48100"
+"us.f1040.l11b" = "48100"
+"us.f1040.l12e" = "16100"
+"us.f1040.l14" = "16100"
+"us.f1040.l15" = "32000"
+"us.f1040.l25a" = "4050"
+"us.f1040.l25d" = "4050"

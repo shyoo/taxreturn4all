@@ -29,6 +29,7 @@ fn every_2025_public_fixture_passes_cli_check() {
     let mut all_paths = Vec::new();
     for (corpus, dir) in [
         ("ats", root().join("fixtures/ats/2025")),
+        ("ats-2026", root().join("fixtures/ats/2026")),
         ("synthetic", root().join("fixtures/synthetic/2025")),
         ("synthetic-2026", root().join("fixtures/synthetic/2026")),
     ] {
@@ -42,6 +43,11 @@ fn every_2025_public_fixture_passes_cli_check() {
         if corpus == "ats" {
             for number in ["01", "02", "03", "04", "05", "08", "12", "13"] {
                 assert!(paths.contains(&dir.join(format!("ats-2025-s{number}.toml"))));
+            }
+        }
+        if corpus == "ats-2026" {
+            for number in ["01", "02", "03", "04", "05", "06", "12", "13", "14"] {
+                assert!(paths.contains(&dir.join(format!("ats-2026-s{number}.toml"))));
             }
         }
         all_paths.extend(paths);

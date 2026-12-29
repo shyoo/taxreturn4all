@@ -1,0 +1,39 @@
+[meta]
+id = "ats-2026-s06"
+tax_year = 2026
+jurisdictions = ["us"]
+provenance = "irs-ats"
+source = "irs.ats-ty2026-1040.s06"
+notes = """
+TY2026 IRS MeF ATS Scenario 6 (Single dependent filer, W-2 with Box 12a TT 200,
+Form W-2G 2200, Schedule E Part II K-1 gambling partnership).
+Page numbers count the cover (10 PDF pages total). No identity fields transcribed.
+W-2 p.4: wages 2300, withheld 985, Box 12a code TT 200 (qualified overtime).
+W-2G p.5: reportable gambling winnings 2200, federal withholding 0.
+Schedule E Part II p.9: partnership K-1 nonpassive income 2200, nonpassive loss 1000
+(net 1200). Dependent status checked on Form 1040.
+"""
+required_forms = []
+expected_unsupported = []
+recorded_only = ["us.sche.input.k1_nonpassive_income", "us.sche.input.k1_nonpassive_loss", "us.w2g.input.winnings", "us.w2g.input.withheld"]
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.dob" = "2008-01-20"
+"us.taxpayer.marital_status_dec31" = "unmarried"
+"us.taxpayer.can_be_claimed_as_dependent" = true
+"us.sche.input.k1_nonpassive_income" = "2200"
+"us.sche.input.k1_nonpassive_loss" = "1000"
+"us.w2g.input.winnings" = "2200"
+"us.w2g.input.withheld" = "0"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "2300.00", "2" = "985.00", "4" = "143.00", "6" = "33.00", "12a.code" = "TT", "12a.amount" = "200.00" }
+
+[expected]
+"us.f1040.l1a" = "2300"
+"us.f1040.l1z" = "2300"
+"us.f1040.l25a" = "985"
+"us.f1040.l25d" = "985"

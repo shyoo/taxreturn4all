@@ -1,0 +1,58 @@
+[meta]
+id = "ats-2026-s13"
+tax_year = 2026
+jurisdictions = ["us"]
+provenance = "irs-ats"
+source = "irs.ats-ty2026-1040.s13"
+notes = """
+TY2026 IRS MeF ATS Scenario 13 (MFJ, spouse 65+, W-2 Box 12a TT 5000, ord div 1000,
+Schedule D LT gain 56516, Schedule F 10000, Schedule 1-A 13491, Forms 4136 & 1062).
+Page numbers count the cover (32 PDF pages total). No identity or VIN transcribed.
+W-2 p.32: wages 125000, withheld 20000, Box 12a code TT 5000 (overtime).
+Schedule D p.12: LT gain 56516. Schedule F p.14: net profit 10000.
+Schedule SE p.16 (TY2026 wage base 184500): 10000*0.9235=9235; SS 1145 + Med 268 = 1413; half 707.
+AGI: 125000 + 1000 + 56516 + 10000 - 707 = 191809.
+Standard deduction (MFJ + 1 age 65+): 32200 + 1650 = 33850.
+Schedule 1-A p.6-8: Overtime 5000 + Car loan interest 5000 + Senior 3491
+  (6000 - (191809 - 150000)*0.06 = 6000 - 2508.54 -> 3491) = 13491.
+Taxable income: 191809 - 33850 - 13491 = 144468.
+Forms 4136, Schedule F, and Form 1062 (farmland installment deferral) remain
+explicit unsupported boundaries.
+"""
+required_forms = ["us.schf", "us.f4136", "us.f1062"]
+expected_unsupported = ["us.schf", "us.f4136", "us.f1062"]
+recorded_only = ["us.schf.input.net_profit", "us.f4136.input.credit", "us.f1062.input.deferred_tax"]
+
+[facts]
+"us.filing_status" = "mfj"
+"us.taxpayer.marital_status_dec31" = "married"
+"us.taxpayer.dob" = "1975-01-01"
+"us.spouse.dob" = "1960-01-01"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.spouse.ssn_valid_for_employment" = true
+"us.schf.input.net_profit" = "10000"
+"us.f4136.input.credit" = "14628"
+"us.f1062.input.deferred_tax" = "3405"
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "125000.00", "2" = "20000.00", "3" = "125000.00", "4" = "7738.00", "5" = "125000.00", "6" = "1810.00", "12a.code" = "TT", "12a.amount" = "5000.00" }
+
+[[documents]]
+kind = "1099-div"
+owner = "taxpayer"
+boxes = { "1a" = "1000.00" }
+
+[[documents]]
+kind = "1099-b"
+owner = "taxpayer"
+boxes = { "2" = "long", "1d" = "56516.00", "1e" = "0.00", "12" = "true" }
+
+[expected]
+"us.f1040.l1a" = "125000"
+"us.f1040.l3b" = "1000"
+"us.f1040.l7a" = "56516"
+"us.f1040.l12e" = "33850"
+"us.f1040.l25a" = "20000"
+"us.f1040.l25d" = "20000"

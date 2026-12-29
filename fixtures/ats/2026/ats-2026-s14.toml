@@ -1,0 +1,59 @@
+[meta]
+id = "ats-2026-s14"
+tax_year = 2026
+jurisdictions = ["us"]
+provenance = "irs-ats"
+source = "irs.ats-ty2026-1040.s14"
+notes = """
+TY2026 IRS MeF ATS Scenario 14 (Single, 2 children born 2016 and 2017, W-2,
+Schedule 3-A, Schedule EIC, Schedule 8812).
+Page numbers count the cover (8 PDF pages total). No identity fields transcribed.
+W-2 p.8: wages 35000, withheld 2000.
+TY2026 Single standard deduction: 16100 (irs.rp-25-32.2025 §4.14).
+Taxable income: 35000 - 16100 = 18900.
+Regular tax: 12400 * 0.10 + (18900 - 12400) * 0.12 = 1240 + 780 = 2020.
+Schedule 8812: 2 qualifying children under age 17 -> 2 * 2200 = 4400 tentative CTC;
+nonrefundable CTC capped at regular tax 2020; ACTC = min(4400 - 2020 = 2380,
+2 * 1700 = 3400, 0.15 * (35000 - 2500) = 4875) = 2380.
+Schedule 3-A (Federal Public Benefit verification) stays an explicit unsupported boundary.
+"""
+required_forms = []
+expected_unsupported = []
+recorded_only = ["us.sch3a.input.public_benefit_verified"]
+
+[facts]
+"us.filing_status" = "single"
+"us.taxpayer.marital_status_dec31" = "unmarried"
+"us.taxpayer.ssn_valid_for_employment" = true
+"us.sch3a.input.public_benefit_verified" = true
+"us.person.0.dob" = "2016-01-01"
+"us.person.0.relationship" = "son"
+"us.person.0.months_lived_with_taxpayer" = 12
+"us.person.0.ssn_valid_for_employment" = true
+"us.person.0.is_us_citizen" = true
+"us.person.0.is_resident" = true
+"us.person.1.dob" = "2017-01-01"
+"us.person.1.relationship" = "daughter"
+"us.person.1.months_lived_with_taxpayer" = 12
+"us.person.1.ssn_valid_for_employment" = true
+"us.person.1.is_us_citizen" = true
+"us.person.1.is_resident" = true
+
+[[documents]]
+kind = "w2"
+owner = "taxpayer"
+boxes = { "1" = "35000.00", "2" = "2000.00", "3" = "35000.00", "4" = "2170.00", "5" = "35000.00", "6" = "508.00" }
+
+[expected]
+"us.f1040.l1a" = "35000"
+"us.f1040.l1z" = "35000"
+"us.f1040.l9" = "35000"
+"us.f1040.l11a" = "35000"
+"us.f1040.l11b" = "35000"
+"us.f1040.l12e" = "16100"
+"us.f1040.l14" = "16100"
+"us.f1040.l15" = "18900"
+"us.f1040.l16" = "2020"
+"us.f1040.l25a" = "2000"
+"us.f1040.l25d" = "2000"
+"us.sch8812.l12" = "4400"
