@@ -175,25 +175,38 @@ jobs:
           cargo install --locked kani-verifier
           cargo kani setup
 
-      - name: Run Kani proofs (t4a-money)
+      - name: Run Kani proofs (per-harness with memory/time guards)
         if: steps.detect.outputs.count != '0'
-        timeout-minutes: 10
-        run: cargo kani -p t4a-money
-
-      - name: Run Kani proofs (t4a-graph)
-        if: steps.detect.outputs.count != '0'
-        timeout-minutes: 10
-        run: cargo kani -p t4a-graph
-
-      - name: Run Kani proofs (t4a-model)
-        if: steps.detect.outputs.count != '0'
-        timeout-minutes: 10
-        run: cargo kani -p t4a-model
-
-      - name: Run Kani proofs (t4a-session)
-        if: steps.detect.outputs.count != '0'
-        timeout-minutes: 10
-        run: cargo kani -p t4a-session
+        timeout-minutes: 25
+        env:
+          CARGO_BUILD_JOBS: '2'
+        run: |
+          set -uo pipefail
+          failed=0
+          for pkg in t4a-money t4a-graph t4a-model t4a-session; do
+            file="crates/$pkg/src/kani_proofs.rs"
+            harnesses=$(awk '/#\[kani::proof\]/{flag=1; next} flag && /^fn /{sub(/^fn /,""); sub(/\(.*/,""); print; flag=0}' "$file")
+            echo "=== Kani package: $pkg ==="
+            if ! cargo kani -p "$pkg" --only-codegen; then
+              echo "::error::[FAIL] codegen failed for $pkg"
+              failed=1
+              continue
+            fi
+            for h in $harnesses; do
+              echo "--- [$pkg] $h ---"
+              t0=$(date +%s)
+              if ( ulimit -v 8388608; timeout 120 cargo kani -p "$pkg" --harness "$h" ); then
+                dt=$(( $(date +%s) - t0 ))
+                echo "[PASS] $pkg::$h (${dt}s)"
+              else
+                rc=$?
+                dt=$(( $(date +%s) - t0 ))
+                echo "::error::[FAIL rc=$rc] $pkg::$h (${dt}s)"
+                failed=1
+              fi
+            done
+          done
+          exit "$failed"
 
       - name: Kani gate status
         if: steps.detect.outputs.count == '0'
