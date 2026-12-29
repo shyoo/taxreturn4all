@@ -8,6 +8,7 @@ use crate::CapitalParams;
 use std::collections::BTreeSet;
 use t4a_graph::{EvalContext, Graph, GraphError};
 use t4a_money::Money;
+use t4a_tax_kernel::capital::{compute_capital_loss_carryover, compute_capital_loss_deduction};
 
 const CITE: &str =
     "irs.i1040sd.2025, pp. 10-16; irs.p505.2026, pp. 38-39; irs.rp-25-32.2025 § 4.03";
@@ -32,36 +33,16 @@ fn calc_carryover_ws(
     prior_l16: Money,
     prior_l21: Money,
 ) -> CarryoverOut {
-    if prior_l21 >= Money::ZERO || (prior_l21.abs() >= prior_l16.abs() && prior_ti >= Money::ZERO) {
-        return CarryoverOut::default();
-    }
-    let l1 = prior_ti;
-    let l2 = (-prior_l21).non_negative();
-    let l3 = (l1 + l2).non_negative();
-    let l4 = l2.min(l3);
-
-    let (l5, st_carryover) = if prior_l7 < Money::ZERO {
-        let l5 = -prior_l7;
-        let l6 = prior_l15.non_negative();
-        let l7 = l4 + l6;
-        (l5, (l5 - l7).non_negative())
-    } else {
-        (Money::ZERO, Money::ZERO)
-    };
-
-    let lt_carryover = if prior_l15 < Money::ZERO {
-        let l9 = -prior_l15;
-        let l10 = prior_l7.non_negative();
-        let l11 = (l4 - l5).non_negative();
-        let l12 = l10 + l11;
-        (l9 - l12).non_negative()
-    } else {
-        Money::ZERO
-    };
-
+    let out = compute_capital_loss_carryover(
+        prior_ti.cents(),
+        prior_l7.cents(),
+        prior_l15.cents(),
+        prior_l16.cents(),
+        prior_l21.cents(),
+    );
     CarryoverOut {
-        st_carryover,
-        lt_carryover,
+        st_carryover: Money::from_cents(out.st_carryover_cents),
+        lt_carryover: Money::from_cents(out.lt_carryover_cents),
     }
 }
 
@@ -78,28 +59,6 @@ fn aggregate_capital_lots(c: &EvalContext, want_long: bool) -> (LotAgg, Money) {
         }
         for idx in indices {
             let p = format!("{root}.{idx}");
-            let term = c
-                .get_str(&format!("{p}.correct_term"))
-                .or_else(|| c.get_str(&format!("{p}.term")))
-                .or_else(|| c.get_str(&format!("{p}.box2")))
-                .unwrap_or("long")
-                .trim()
-                .to_ascii_lowercase();
-            let is_long = term != "short";
-            if is_long != want_long {
-                continue;
-            }
-            if c.get_bool(&format!("{p}.qof"))
-                || c.get_bool(&format!("{p}.section1202"))
-                || c.get_bool(&format!("{p}.straddle"))
-            {
-                c.emit_unsupported(
-                    "Specialty capital transaction (QOF / § 1202 / straddle) is outside TY2026 core scope",
-                    vec![p.clone()],
-                    Some(CITE.into()),
-                );
-                continue;
-            }
             let proceeds =
                 c.get_money(&format!("{p}.proceeds")) + c.get_money(&format!("{p}.box1d"));
             let reported_basis =
@@ -118,6 +77,55 @@ fn aggregate_capital_lots(c: &EvalContext, want_long: bool) -> (LotAgg, Money) {
                 + c.get_money(&format!("{p}.box1g"))
                 + c.get_money(&format!("{p}.wash_disallowed"))
                 - c.get_money(&format!("{p}.selling_expenses"));
+            if proceeds == Money::ZERO && basis == Money::ZERO && adj == Money::ZERO {
+                continue;
+            }
+            let raw_term = c
+                .get_str(&format!("{p}.correct_term"))
+                .map(str::trim)
+                .filter(|s| !s.is_empty())
+                .or_else(|| {
+                    c.get_str(&format!("{p}.term"))
+                        .map(str::trim)
+                        .filter(|s| !s.is_empty())
+                })
+                .or_else(|| {
+                    c.get_str(&format!("{p}.box2"))
+                        .map(str::trim)
+                        .filter(|s| !s.is_empty())
+                })
+                .map(|s| s.to_ascii_lowercase());
+            let is_long = match raw_term.as_deref() {
+                Some("long") => true,
+                Some("short") => false,
+                other => {
+                    if !want_long {
+                        let shown = other.unwrap_or("missing");
+                        c.emit_error(
+                            format!(
+                                "Capital sale {p} has missing or unrecognized holding period ({shown}); classifying fail-closed as short-term. Specify 'short' or 'long'."
+                            ),
+                            vec![format!("{p}.term")],
+                            Some("irs.i1040sd.2025, pp. 10-16".into()),
+                        );
+                    }
+                    false
+                }
+            };
+            if is_long != want_long {
+                continue;
+            }
+            if c.get_bool(&format!("{p}.qof"))
+                || c.get_bool(&format!("{p}.section1202"))
+                || c.get_bool(&format!("{p}.straddle"))
+            {
+                c.emit_unsupported(
+                    "Specialty capital transaction (QOF / § 1202 / straddle) is outside TY2026 core scope",
+                    vec![p.clone()],
+                    Some(CITE.into()),
+                );
+                continue;
+            }
             agg.proceeds += proceeds;
             agg.basis += basis;
             agg.adjustment += adj;
@@ -656,12 +664,8 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         &["us.schd.l16", "us.filing_status"],
         |c| {
             let l16 = c.get_money("us.schd.l16");
-            if l16 < Money::ZERO {
-                let cap = CapitalParams::load().loss_limit(status(c));
-                -((-l16).min(cap))
-            } else {
-                Money::ZERO
-            }
+            let cap = CapitalParams::load().loss_limit(status(c));
+            Money::from_cents(compute_capital_loss_deduction(l16.cents(), cap.cents()))
         },
     )?;
 
@@ -704,4 +708,126 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
     )?;
 
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use t4a_graph::{Graph, Severity, Value};
+
+    fn make_capital_graph() -> Graph {
+        let mut g = Graph::new();
+        for id in [
+            "us.filing_status",
+            "us.f4797.schd_l11_gain",
+            "us.k1.total_st_cap_gain",
+            "us.k1.total_lt_cap_gain",
+            "us.documents.capital_gain_distributions",
+            "us.f8814.total_l10",
+            "us.1099-div.*.box2a",
+            "us.1099-div.*.box2b",
+            "us.1099-div.*.box2c",
+            "us.1099-div.*.box2d",
+            "us.schd.ws.unrecaptured1250.l9",
+            "us.f1040.l11b",
+            "us.f1040.l14",
+        ] {
+            g.register_input(id, id);
+        }
+        register(&mut g).unwrap();
+        g.set_value("us.filing_status", Value::Text("single".into()));
+        g
+    }
+
+    #[test]
+    fn missing_or_invalid_term_fails_closed_as_short_term_with_error() {
+        let mut g = make_capital_graph();
+        g.set_value(
+            "us.capital_sales.0.proceeds",
+            Value::Money(Money::from_dollars(10_000)),
+        );
+        g.set_value(
+            "us.capital_sales.0.basis",
+            Value::Money(Money::from_dollars(4_000)),
+        );
+        g.recompute_all();
+        assert_eq!(
+            g.get_value("us.schd.l7").as_money(),
+            Some(Money::from_dollars(6_000))
+        );
+        assert_eq!(g.get_value("us.schd.l15").as_money(), Some(Money::ZERO));
+        let err = g
+            .get_diagnostics()
+            .into_iter()
+            .find(|d| d.severity == Severity::Error)
+            .expect("expected Error diagnostic for missing term");
+        assert!(err.ids.contains(&"us.capital_sales.0.term".to_string()));
+        assert_eq!(err.citation.as_deref(), Some("irs.i1040sd.2025, pp. 10-16"));
+
+        let mut g2 = make_capital_graph();
+        g2.set_value(
+            "us.1099-b.0.box1d",
+            Value::Money(Money::from_dollars(8_000)),
+        );
+        g2.set_value(
+            "us.1099-b.0.box1e",
+            Value::Money(Money::from_dollars(5_000)),
+        );
+        g2.set_value("us.1099-b.0.term", Value::Text("unknown".into()));
+        g2.recompute_all();
+        assert_eq!(
+            g2.get_value("us.schd.l7").as_money(),
+            Some(Money::from_dollars(3_000))
+        );
+        assert_eq!(g2.get_value("us.schd.l15").as_money(), Some(Money::ZERO));
+        let err2 = g2
+            .get_diagnostics()
+            .into_iter()
+            .find(|d| d.severity == Severity::Error)
+            .expect("expected Error diagnostic for invalid term");
+        assert!(err2.ids.contains(&"us.1099-b.0.term".to_string()));
+    }
+
+    #[test]
+    fn valid_terms_and_empty_lots_emit_no_error() {
+        let mut g = make_capital_graph();
+        // Valid short-term lot
+        g.set_value(
+            "us.capital_sales.0.proceeds",
+            Value::Money(Money::from_dollars(5_000)),
+        );
+        g.set_value(
+            "us.capital_sales.0.basis",
+            Value::Money(Money::from_dollars(3_000)),
+        );
+        g.set_value("us.capital_sales.0.term", Value::Text("short".into()));
+        // Valid long-term lot
+        g.set_value(
+            "us.1099-b.0.box1d",
+            Value::Money(Money::from_dollars(12_000)),
+        );
+        g.set_value(
+            "us.1099-b.0.box1e",
+            Value::Money(Money::from_dollars(7_000)),
+        );
+        g.set_value("us.1099-b.0.box2", Value::Text("long".into()));
+        // Completely empty/all-zero lot with no term
+        g.set_value("us.capital_sales.1.proceeds", Value::Money(Money::ZERO));
+        g.set_value("us.capital_sales.1.basis", Value::Money(Money::ZERO));
+        g.recompute_all();
+
+        assert_eq!(
+            g.get_value("us.schd.l7").as_money(),
+            Some(Money::from_dollars(2_000))
+        );
+        assert_eq!(
+            g.get_value("us.schd.l15").as_money(),
+            Some(Money::from_dollars(5_000))
+        );
+        assert!(
+            g.get_diagnostics()
+                .iter()
+                .all(|d| d.severity != Severity::Error)
+        );
+    }
 }

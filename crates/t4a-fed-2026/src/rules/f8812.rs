@@ -5,7 +5,31 @@ use super::{money, status};
 use crate::Params;
 use t4a_graph::{EvalContext, Graph, GraphError};
 use t4a_model::FilingStatus;
-use t4a_money::Money;
+use t4a_money::{ExactRate, Money};
+use t4a_tax_kernel::f8812::{
+    CtcParams, compute_actc_refundable, compute_ctc_nonrefundable, compute_ctc_phaseout_reduction,
+};
+
+fn ctc_params(p: &Params, fs: FilingStatus) -> CtcParams {
+    let thr = if fs == FilingStatus::Mfj {
+        p.child_tax_credit.phaseout_threshold_mfj
+    } else {
+        p.child_tax_credit.phaseout_threshold_other
+    };
+    CtcParams {
+        amount_per_child_cents: p.child_tax_credit.amount_per_child.cents(),
+        other_dependent_amount_cents: p.child_tax_credit.other_dependent_amount.cents(),
+        actc_max_per_child_cents: p.child_tax_credit.actc_max_per_child.cents(),
+        actc_earned_income_floor_cents: p.child_tax_credit.actc_earned_income_floor.cents(),
+        actc_earned_income_rate: ExactRate {
+            num: p.child_tax_credit.actc_earned_income_rate.numerator(),
+            den: p.child_tax_credit.actc_earned_income_rate.denominator(),
+        },
+        phaseout_threshold_cents: thr.cents(),
+        phaseout_step_cents: p.child_tax_credit.phaseout_step.cents(),
+        phaseout_reduction_cents: p.child_tax_credit.phaseout_reduction.cents(),
+    }
+}
 
 const CITE: &str = "irs.rp-25-32.2025 § 4.05, p. 14; congress.pl119-21.2025 § 70104, pp. 90-91; congress.usc26.2026 § 24(c)(1); irs.f1040s8.2025; irs.i1040s8.2025";
 
@@ -84,18 +108,10 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         &["us.filing_status", "us.f1040.l11b"],
         |c| {
             let p = Params::load();
-            let thr = if status(c) == FilingStatus::Mfj {
-                p.child_tax_credit.phaseout_threshold_mfj
-            } else {
-                p.child_tax_credit.phaseout_threshold_other
-            };
-            let excess = (c.get_money("us.f1040.l11b") - thr).non_negative();
-            if excess <= Money::ZERO {
-                return Money::ZERO;
-            }
-            let step_c = p.child_tax_credit.phaseout_step.cents();
-            let steps = (excess.cents() + step_c - 1) / step_c;
-            Money::from_cents(p.child_tax_credit.phaseout_reduction.cents() * steps)
+            Money::from_cents(compute_ctc_phaseout_reduction(
+                c.get_money("us.f1040.l11b").cents(),
+                ctc_params(p, status(c)),
+            ))
         },
     )?;
 
@@ -143,8 +159,11 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         CITE,
         &["us.sch8812.l12", "us.sch8812.l13"],
         |c| {
-            c.get_money("us.sch8812.l12")
-                .min(c.get_money("us.sch8812.l13"))
+            Money::from_cents(compute_ctc_nonrefundable(
+                c.get_money("us.sch8812.l12").cents(),
+                0,
+                c.get_money("us.sch8812.l13").cents(),
+            ))
         },
     )?;
 
@@ -186,15 +205,6 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
                 return Money::ZERO;
             }
             let p = Params::load();
-            let remaining =
-                (c.get_money("us.sch8812.l12") - c.get_money("us.sch8812.l14")).non_negative();
-            let unused_ctc = remaining.min(c.get_money("us.sch8812.l5"));
-            if unused_ctc <= Money::ZERO {
-                return Money::ZERO;
-            }
-            let max_actc = Money::from_cents(p.child_tax_credit.actc_max_per_child.cents() * ctc_n);
-            let cap1 = unused_ctc.min(max_actc);
-
             let se_earned = (c.get_money("us.schc.total_net_profit") - c.get_money("us.schse.l13"))
                 .max(Money::ZERO);
             let combat = if c.get_bool("us.sch8812.include_combat_pay") {
@@ -203,25 +213,27 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
                 Money::ZERO
             };
             let earned = (c.get_money("us.f1040.l1z") + se_earned + combat).non_negative();
-            let pct15 = (earned - p.child_tax_credit.actc_earned_income_floor)
-                .non_negative()
-                .mul_rate(p.child_tax_credit.actc_earned_income_rate)
-                .round_dollars();
-
-            if ctc_n >= 3 {
+            let alt_tax = if ctc_n >= 3 {
                 // Part II-B alternative for 3+ qualifying children: SS/Med tax paid minus EIC/excess SS
                 let ss_tax = c.get_money("us.documents.w2_ss_tax.taxpayer")
                     + c.get_money("us.documents.w2_ss_tax.spouse");
                 let med_tax = (c.get_money("us.documents.medicare_tax_withheld")
                     - c.get_money("us.f8959.l24"))
                 .non_negative();
-                let alt_tax = (ss_tax + med_tax + c.get_money("us.schse.l13")
-                    - c.get_money("us.sch3.l11"))
-                .non_negative();
-                cap1.min(pct15.max(alt_tax))
+                (ss_tax + med_tax + c.get_money("us.schse.l13") - c.get_money("us.sch3.l11"))
+                    .non_negative()
             } else {
-                cap1.min(pct15)
-            }
+                Money::ZERO
+            };
+            Money::from_cents(compute_actc_refundable(
+                ctc_n,
+                c.get_money("us.sch8812.l5").cents(),
+                c.get_money("us.sch8812.l12").cents(),
+                c.get_money("us.sch8812.l14").cents(),
+                earned.cents(),
+                alt_tax.cents(),
+                ctc_params(p, status(c)),
+            ))
         },
     )?;
 

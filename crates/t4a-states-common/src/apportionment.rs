@@ -3,7 +3,19 @@
 //! Zero floating-point arithmetic: all ratios use exact [`Rate`] rationals rounded to the
 //! statutorily specified number of decimal places via [`Rate::round_places`].
 
-use t4a_money::{Money, Rate};
+use t4a_money::{ExactRate, Money, Rate};
+use t4a_tax_kernel::apportionment as kernel;
+
+fn to_exact(r: Rate) -> ExactRate {
+    ExactRate {
+        num: r.numerator(),
+        den: r.denominator(),
+    }
+}
+
+fn from_exact(e: ExactRate) -> Rate {
+    Rate::new(e.num, e.den)
+}
 
 /// Configuration for computing a state PY/NR apportionment ratio (`state_income / total_income`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -16,6 +28,15 @@ pub struct ApportionmentRatioConfig {
     pub cap_at_one: bool,
 }
 
+impl ApportionmentRatioConfig {
+    fn to_kernel(self) -> kernel::ApportionmentConfigKernel {
+        kernel::ApportionmentConfigKernel {
+            decimal_places: self.decimal_places,
+            cap_at_one: self.cap_at_one,
+        }
+    }
+}
+
 /// Computes `state_income / total_income` as an exact [`Rate`] rounded to `cfg.decimal_places`.
 ///
 /// Returns [`Rate::ZERO`] when either `state_income <= 0` or `total_income <= 0`. When
@@ -25,20 +46,11 @@ pub fn compute_apportionment_ratio(
     total_income: Money,
     cfg: ApportionmentRatioConfig,
 ) -> Rate {
-    if state_income <= Money::ZERO || total_income <= Money::ZERO {
-        return Rate::ZERO;
-    }
-    let raw = state_income
-        .ratio(total_income)
-        .expect("positive denominator guarded above");
-    let rounded = raw.round_places(cfg.decimal_places);
-    if cfg.cap_at_one {
-        rounded.clamp_unit()
-    } else if rounded < Rate::ZERO {
-        Rate::ZERO
-    } else {
-        rounded
-    }
+    from_exact(kernel::compute_apportionment_ratio(
+        state_income.cents(),
+        total_income.cents(),
+        cfg.to_kernel(),
+    ))
 }
 
 /// Computes `state_income / total_income` as an exact [`Rate`] **truncated** (rounded toward
@@ -52,38 +64,30 @@ pub fn compute_apportionment_ratio_truncated(
     total_income: Money,
     cfg: ApportionmentRatioConfig,
 ) -> Rate {
-    if state_income <= Money::ZERO || total_income <= Money::ZERO {
-        return Rate::ZERO;
-    }
-    let raw = state_income
-        .ratio(total_income)
-        .expect("positive denominator guarded above");
-    let scale = 10i128.pow(cfg.decimal_places);
-    let truncated = Rate::new((raw.numerator() * scale) / raw.denominator(), scale);
-    if cfg.cap_at_one {
-        truncated.clamp_unit()
-    } else if truncated < Rate::ZERO {
-        Rate::ZERO
-    } else {
-        truncated
-    }
+    from_exact(kernel::compute_apportionment_ratio_truncated(
+        state_income.cents(),
+        total_income.cents(),
+        cfg.to_kernel(),
+    ))
 }
 
 /// Multiplies `amount` by `ratio`, rounding either to whole dollars or exact cents (half away from zero).
 pub fn prorate_by_ratio(amount: Money, ratio: Rate, round_dollars: bool) -> Money {
-    let base = amount.non_negative();
-    if round_dollars {
-        base.mul_rate_dollars(ratio).non_negative()
-    } else {
-        base.mul_rate(ratio).non_negative()
-    }
+    Money::from_cents(kernel::prorate_by_ratio(
+        amount.cents(),
+        to_exact(ratio),
+        round_dollars,
+    ))
 }
 
 /// Prorates `amount` by `months_resident / 12` (clamped to `0..=12`), e.g. New Jersey part-year
 /// exemptions and property-tax limits (`15+ days = 1 month`).
 pub fn prorate_by_months(amount: Money, months_resident: u32, round_dollars: bool) -> Money {
-    let ratio = Rate::new(i128::from(months_resident.min(12)), 12);
-    prorate_by_ratio(amount, ratio, round_dollars)
+    Money::from_cents(kernel::prorate_by_months(
+        amount.cents(),
+        months_resident,
+        round_dollars,
+    ))
 }
 
 /// Prorates `amount` by `days_in_state / days_in_year` (`days_in_state` clamped to `days_in_year`),
@@ -96,21 +100,23 @@ pub fn prorate_by_days(
     ratio_decimal_places: Option<u32>,
     round_dollars: bool,
 ) -> Money {
-    if days_in_year == 0 {
-        return Money::ZERO;
-    }
-    let clamped = days_in_state.min(days_in_year);
-    let mut ratio = Rate::new(i128::from(clamped), i128::from(days_in_year));
-    if let Some(places) = ratio_decimal_places {
-        ratio = ratio.round_places(places).clamp_unit();
-    }
-    prorate_by_ratio(amount, ratio, round_dollars)
+    Money::from_cents(kernel::prorate_by_days(
+        amount.cents(),
+        days_in_state,
+        days_in_year,
+        ratio_decimal_places,
+        round_dollars,
+    ))
 }
 
 /// "Tax base then prorate" method (e.g. New Jersey `Form NJ-1040NR` Line 42):
 /// computes tax on everywhere taxable income and multiplies by the income percentage.
 pub fn tax_base_then_prorate(full_year_tax: Money, ratio: Rate, round_dollars: bool) -> Money {
-    prorate_by_ratio(full_year_tax, ratio, round_dollars)
+    Money::from_cents(kernel::tax_base_then_prorate(
+        full_year_tax.cents(),
+        to_exact(ratio),
+        round_dollars,
+    ))
 }
 
 /// "Direct allocation with prorated deductions/exemptions" method (e.g. Illinois `Schedule NR`
@@ -122,9 +128,12 @@ pub fn direct_allocation_with_prorated_deductions(
     ratio: Rate,
     round_dollars: bool,
 ) -> Money {
-    let prorated_deductions =
-        prorate_by_ratio(full_deductions_and_exemptions, ratio, round_dollars);
-    (state_agi - prorated_deductions).non_negative()
+    Money::from_cents(kernel::direct_allocation_with_prorated_deductions(
+        state_agi.cents(),
+        full_deductions_and_exemptions.cents(),
+        to_exact(ratio),
+        round_dollars,
+    ))
 }
 
 #[cfg(test)]

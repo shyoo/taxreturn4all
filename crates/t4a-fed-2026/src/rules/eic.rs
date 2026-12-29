@@ -8,7 +8,8 @@ use super::{anniversary_age_at_year_end, money, person_death_date, status};
 use crate::Params;
 use t4a_graph::{EvalContext, Graph, GraphError};
 use t4a_model::FilingStatus;
-use t4a_money::Money;
+use t4a_money::{ExactRate, Money};
+use t4a_tax_kernel::eic::{EitcRowKernel, compute_statutory_eitc};
 
 const CITE: &str =
     "irs.rp-25-32.2025 § 4.06(1)-(2), pp. 14-15; congress.usc26.2026 § 32; irs.p596.2025, p. 17";
@@ -16,25 +17,27 @@ const CITE: &str =
 fn statutory_eitc(fs: FilingStatus, children: usize, earned: Money, agi: Money) -> Money {
     let p = Params::load();
     let row = p.eitc_row(children);
-    let earned_pos = earned.non_negative();
-    if earned_pos.is_zero() {
-        return Money::ZERO;
-    }
-    let phase_in = earned_pos
-        .mul_rate(row.credit_rate)
-        .round_dollars()
-        .min(row.max_credit);
     let start = if fs == FilingStatus::Mfj {
         row.phaseout_start_mfj
     } else {
         row.phaseout_start_other
     };
-    let phaseout_base = agi.max(earned_pos);
-    let reduction = (phaseout_base - start)
-        .non_negative()
-        .mul_rate(row.phaseout_rate)
-        .round_dollars();
-    (phase_in - reduction).non_negative()
+    Money::from_cents(compute_statutory_eitc(
+        earned.cents(),
+        agi.cents(),
+        start.cents(),
+        EitcRowKernel {
+            credit_rate: ExactRate {
+                num: row.credit_rate.numerator(),
+                den: row.credit_rate.denominator(),
+            },
+            max_credit_cents: row.max_credit.cents(),
+            phaseout_rate: ExactRate {
+                num: row.phaseout_rate.numerator(),
+                den: row.phaseout_rate.denominator(),
+            },
+        },
+    ))
 }
 
 fn ssn_ok(c: &EvalContext, person: &str) -> bool {

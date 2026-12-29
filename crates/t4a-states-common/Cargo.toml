@@ -12,6 +12,7 @@ t4a-graph = { path = "../t4a-graph" }
 t4a-model = { path = "../t4a-model" }
 t4a-money = { path = "../t4a-money" }
 t4a-state = { path = "../t4a-state" }
+t4a-tax-kernel = { path = "../t4a-tax-kernel" }
 serde.workspace = true
 
 [lints]

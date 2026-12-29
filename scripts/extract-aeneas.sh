@@ -196,6 +196,19 @@ MONEY_OUT="${DEST_DIR}/t4a_money_core"
 mkdir -p "${MONEY_OUT}"
 run_aeneas -backend lean -dest "${MONEY_OUT}" "${LLBC_FILE}"
 
+echo "==> Extracting crates/t4a-tax-kernel via Charon..."
+TAX_LLBC_FILE="${TMP_DIR}/t4a_tax_kernel.llbc"
+run_charon cargo \
+  --preset=aeneas \
+  --dest-file "${TAX_LLBC_FILE}" \
+  -- \
+  --manifest-path "${REPO_ROOT}/crates/t4a-tax-kernel/Cargo.toml"
+
+echo "==> Translating t4a_tax_kernel.llbc to Lean 4 via Aeneas..."
+TAX_OUT="${DEST_DIR}/t4a_tax_kernel"
+mkdir -p "${TAX_OUT}"
+run_aeneas -backend lean -dest "${TAX_OUT}" "${TAX_LLBC_FILE}"
+
 echo "==> Generated Lean 4 files:"
 find "${DEST_DIR}" -type f -name '*.lean' | sort
 

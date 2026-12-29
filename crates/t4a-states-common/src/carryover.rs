@@ -1,6 +1,7 @@
 //! Strict FIFO carryover allocation across ordered vintage buckets.
 
 use t4a_money::Money;
+use t4a_tax_kernel::carryover::apply_fifo_carryover_slices;
 
 /// Allocates up to `cap.non_negative()` strictly from the oldest bucket (`buckets[0]`) to the
 /// newest (`buckets[n - 1]`).
@@ -9,19 +10,14 @@ use t4a_money::Money;
 /// - `used[i]` is the amount consumed from bucket `i`
 /// - `remaining[i]` is the unused portion of `buckets[i].non_negative()`
 pub fn apply_fifo_carryover(buckets: &[Money], cap: Money) -> (Vec<Money>, Vec<Money>) {
-    let mut remaining_cap = cap.non_negative();
-    let mut used = Vec::with_capacity(buckets.len());
-    let mut remaining = Vec::with_capacity(buckets.len());
-
-    for &bucket in buckets {
-        let available = bucket.non_negative();
-        let take = available.min(remaining_cap);
-        used.push(take);
-        remaining.push(available - take);
-        remaining_cap -= take;
-    }
-
-    (used, remaining)
+    let raw: Vec<i64> = buckets.iter().map(|m| m.cents()).collect();
+    let mut used_cents = vec![0i64; raw.len()];
+    let mut rem_cents = vec![0i64; raw.len()];
+    apply_fifo_carryover_slices(&raw, cap.cents(), &mut used_cents, &mut rem_cents);
+    (
+        used_cents.into_iter().map(Money::from_cents).collect(),
+        rem_cents.into_iter().map(Money::from_cents).collect(),
+    )
 }
 
 #[cfg(test)]

@@ -1084,6 +1084,7 @@ dependencies = [
  "t4a-graph",
  "t4a-model",
  "t4a-money",
+ "t4a-tax-kernel",
  "toml",
 ]
 
@@ -1262,6 +1263,14 @@ dependencies = [
  "t4a-model",
  "t4a-money",
  "t4a-state",
+ "t4a-tax-kernel",
+]
+
+[[package]]
+name = "t4a-tax-kernel"
+version = "0.1.0"
+dependencies = [
+ "t4a-money-core",
 ]
 
 [[package]]

@@ -2,12 +2,16 @@
 //!
 //! Zero floating-point arithmetic: uses exact [`Money`] and [`Rate`].
 
-use t4a_money::{Money, Rate};
+use t4a_money::{ExactRate, Money, Rate};
+use t4a_tax_kernel::ostc as kernel;
 
-use crate::apportionment::{
-    ApportionmentRatioConfig, compute_apportionment_ratio, compute_apportionment_ratio_truncated,
-    prorate_by_ratio,
-};
+fn to_ostc_result(r: kernel::OstcKernelResult) -> OstcResult {
+    OstcResult {
+        ratio: Rate::new(r.ratio.num, r.ratio.den),
+        home_tax_limit: Money::from_cents(r.home_tax_limit_cents),
+        credit: Money::from_cents(r.credit_cents),
+    }
+}
 
 /// Configuration for proportional Other-State Tax Credit calculation.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -41,14 +45,14 @@ pub fn eval_proportional_ostc(
     other_state_tax_paid: Money,
     cfg: OstcRatioConfig,
 ) -> OstcResult {
-    eval_proportional_ostc_inner(
-        other_qualifying_income,
-        home_income_base,
-        home_tax_before_credit,
-        other_state_tax_paid,
-        cfg,
-        false,
-    )
+    to_ostc_result(kernel::eval_proportional_ostc(
+        other_qualifying_income.cents(),
+        home_income_base.cents(),
+        home_tax_before_credit.cents(),
+        other_state_tax_paid.cents(),
+        cfg.decimal_places,
+        cfg.round_credit_to_dollars,
+    ))
 }
 
 /// Evaluates proportional Other-State Tax Credit using **truncated** (floor toward zero) ratio
@@ -60,52 +64,14 @@ pub fn eval_proportional_ostc_truncated(
     other_state_tax_paid: Money,
     cfg: OstcRatioConfig,
 ) -> OstcResult {
-    eval_proportional_ostc_inner(
-        other_qualifying_income,
-        home_income_base,
-        home_tax_before_credit,
-        other_state_tax_paid,
-        cfg,
-        true,
-    )
-}
-
-fn eval_proportional_ostc_inner(
-    other_qualifying_income: Money,
-    home_income_base: Money,
-    home_tax_before_credit: Money,
-    other_state_tax_paid: Money,
-    cfg: OstcRatioConfig,
-    truncate: bool,
-) -> OstcResult {
-    let base = home_income_base.non_negative();
-    let home_tax = home_tax_before_credit.non_negative();
-    let other_tax = other_state_tax_paid.non_negative();
-    let qual = other_qualifying_income.non_negative().min(base);
-    if qual.is_zero() || base.is_zero() || home_tax.is_zero() || other_tax.is_zero() {
-        return OstcResult {
-            ratio: Rate::ZERO,
-            home_tax_limit: Money::ZERO,
-            credit: Money::ZERO,
-        };
-    }
-
-    let ratio_cfg = ApportionmentRatioConfig {
-        decimal_places: cfg.decimal_places,
-        cap_at_one: true,
-    };
-    let ratio = if truncate {
-        compute_apportionment_ratio_truncated(qual, base, ratio_cfg)
-    } else {
-        compute_apportionment_ratio(qual, base, ratio_cfg)
-    };
-    let home_tax_limit = prorate_by_ratio(home_tax, ratio, cfg.round_credit_to_dollars);
-    let credit = other_tax.min(home_tax_limit).min(home_tax).non_negative();
-    OstcResult {
-        ratio,
-        home_tax_limit,
-        credit,
-    }
+    to_ostc_result(kernel::eval_proportional_ostc_truncated(
+        other_qualifying_income.cents(),
+        home_income_base.cents(),
+        home_tax_before_credit.cents(),
+        other_state_tax_paid.cents(),
+        cfg.decimal_places,
+        cfg.round_credit_to_dollars,
+    ))
 }
 
 /// Evaluates a flat-rate Other-State Tax Credit (e.g. Pennsylvania `Schedule G-L`):
@@ -118,24 +84,16 @@ pub fn eval_flat_rate_ostc(
     other_state_tax_paid: Money,
     round_credit_to_dollars: bool,
 ) -> OstcResult {
-    let home_tax = home_tax_before_credit.non_negative();
-    let other_tax = other_state_tax_paid.non_negative();
-    let qual = other_qualifying_income.non_negative();
-    if qual.is_zero() || home_tax.is_zero() || other_tax.is_zero() || home_flat_rate <= Rate::ZERO {
-        return OstcResult {
-            ratio: Rate::ZERO,
-            home_tax_limit: Money::ZERO,
-            credit: Money::ZERO,
-        };
-    }
-
-    let home_tax_limit = prorate_by_ratio(qual, home_flat_rate, round_credit_to_dollars);
-    let credit = other_tax.min(home_tax_limit).min(home_tax).non_negative();
-    OstcResult {
-        ratio: home_flat_rate,
-        home_tax_limit,
-        credit,
-    }
+    to_ostc_result(kernel::eval_flat_rate_ostc(
+        other_qualifying_income.cents(),
+        ExactRate {
+            num: home_flat_rate.numerator(),
+            den: home_flat_rate.denominator(),
+        },
+        home_tax_before_credit.cents(),
+        other_state_tax_paid.cents(),
+        round_credit_to_dollars,
+    ))
 }
 
 /// Evaluates a nonresident "reverse credit" (e.g. Virginia `Form 763` Schedule OSC for residents
@@ -150,33 +108,14 @@ pub fn eval_reverse_ostc(
     other_state_tax_paid: Money,
     cfg: OstcRatioConfig,
 ) -> OstcResult {
-    let va_tax = home_tax.non_negative();
-    let other_tax = other_state_tax_paid.non_negative();
-    let va_inc = home_taxable.non_negative();
-    let other_inc = other_qualifying_taxable.non_negative();
-    if va_tax.is_zero() || other_tax.is_zero() || va_inc.is_zero() || other_inc.is_zero() {
-        return OstcResult {
-            ratio: Rate::ZERO,
-            home_tax_limit: Money::ZERO,
-            credit: Money::ZERO,
-        };
-    }
-
-    let ratio = compute_apportionment_ratio(
-        va_inc,
-        other_inc,
-        ApportionmentRatioConfig {
-            decimal_places: cfg.decimal_places,
-            cap_at_one: true,
-        },
-    );
-    let scaled_other_tax = prorate_by_ratio(other_tax, ratio, cfg.round_credit_to_dollars);
-    let credit = va_tax.min(scaled_other_tax).non_negative();
-    OstcResult {
-        ratio,
-        home_tax_limit: scaled_other_tax,
-        credit,
-    }
+    to_ostc_result(kernel::eval_reverse_ostc(
+        home_taxable.cents(),
+        other_qualifying_taxable.cents(),
+        home_tax.cents(),
+        other_state_tax_paid.cents(),
+        cfg.decimal_places,
+        cfg.round_credit_to_dollars,
+    ))
 }
 
 /// Citation-backed wage reciprocity entry for a jurisdiction.

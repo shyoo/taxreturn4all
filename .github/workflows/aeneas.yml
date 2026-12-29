@@ -14,12 +14,14 @@ on:
     branches: [main]
     paths:
       - 'crates/t4a-money-core/**'
+      - 'crates/t4a-tax-kernel/**'
       - 'formal/aeneas/**'
       - 'scripts/extract-aeneas.sh'
       - '.github/workflows/aeneas.yml'
   pull_request:
     paths:
       - 'crates/t4a-money-core/**'
+      - 'crates/t4a-tax-kernel/**'
       - 'formal/aeneas/**'
       - 'scripts/extract-aeneas.sh'
       - '.github/workflows/aeneas.yml'

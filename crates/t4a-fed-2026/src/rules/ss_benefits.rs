@@ -4,7 +4,15 @@ use super::{money, status};
 use crate::Params;
 use t4a_graph::{Graph, GraphError};
 use t4a_model::FilingStatus;
-use t4a_money::{Money, Rate};
+use t4a_money::{ExactRate, Money, Rate};
+use t4a_tax_kernel::ss_benefits::{SsBenefitsParams, compute_ss_benefits_taxable};
+
+fn to_exact(r: Rate) -> ExactRate {
+    ExactRate {
+        num: r.numerator(),
+        den: r.denominator(),
+    }
+}
 
 const CITE: &str =
     "irs.p505.2026, Worksheet 2-2, p. 33; irs.p915.2025, pp. 15-16; congress.usc26.2026 § 86";
@@ -57,7 +65,6 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
                 return Money::ZERO;
             }
             let p = Params::load();
-            let half_ss = l1.mul_rate(Rate::new(1, 2));
             let other_income = c.get_money("us.documents.wages")
                 + c.get_money("us.schb.l4")
                 + c.get_money("us.schb.l6")
@@ -71,8 +78,6 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
                 + c.get_money("us.schse.l13")
                 + c.get_money("us.f7206.l14")
                 + c.get_money("us.documents.early_withdrawal_penalty");
-
-            let combined = (half_ss + other_income + tax_exempt - ws_adjustments).non_negative();
 
             let fs = status(c);
             let mfs_together = fs == FilingStatus::Mfs
@@ -95,31 +100,20 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
                 )
             };
 
-            if combined <= base {
-                return Money::ZERO;
-            }
-            if mfs_together {
-                let tier2 = (combined.mul_rate(p.social_security.tier2_rate)).round_dollars();
-                let cap = l1
-                    .mul_rate(p.social_security.max_taxable_rate)
-                    .round_dollars();
-                return tier2.min(cap);
-            }
-
-            let l9 = (combined - base).non_negative();
-            let tier1_max = (adj_base - base)
-                .non_negative()
-                .mul_rate(p.social_security.tier1_rate);
-            let l12 = (l9.mul_rate(p.social_security.tier1_rate))
-                .min(tier1_max)
-                .min(half_ss);
-            let l13 = (combined - adj_base).non_negative();
-            let l14 = l13.mul_rate(p.social_security.tier2_rate);
-            let l15 = (l12 + l14).round_dollars();
-            let cap = l1
-                .mul_rate(p.social_security.max_taxable_rate)
-                .round_dollars();
-            l15.min(cap)
+            Money::from_cents(compute_ss_benefits_taxable(
+                l1.cents(),
+                other_income.cents(),
+                tax_exempt.cents(),
+                ws_adjustments.cents(),
+                SsBenefitsParams {
+                    base_cents: base.cents(),
+                    adjusted_base_cents: adj_base.cents(),
+                    tier1_rate: to_exact(p.social_security.tier1_rate),
+                    tier2_rate: to_exact(p.social_security.tier2_rate),
+                    max_taxable_rate: to_exact(p.social_security.max_taxable_rate),
+                    mfs_lived_together: mfs_together,
+                },
+            ))
         },
     )?;
 

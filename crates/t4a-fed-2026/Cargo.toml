@@ -10,6 +10,7 @@ serde_json = { workspace = true }
 t4a-graph = { path = "../t4a-graph" }
 t4a-model = { path = "../t4a-model" }
 t4a-money = { path = "../t4a-money" }
+t4a-tax-kernel = { path = "../t4a-tax-kernel" }
 toml = { workspace = true }
 
 [lints]

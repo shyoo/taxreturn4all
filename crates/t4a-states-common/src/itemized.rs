@@ -1,7 +1,15 @@
 //! Shared state itemized-deduction decoupling primitives (medical floors, SALT disallowance,
 //! and state Pease limitations). Zero floating-point arithmetic.
 
-use t4a_money::{Money, Rate};
+use t4a_money::{ExactRate, Money, Rate};
+use t4a_tax_kernel::itemized as kernel;
+
+fn to_exact(r: Rate) -> ExactRate {
+    ExactRate {
+        num: r.numerator(),
+        den: r.denominator(),
+    }
+}
 
 /// How state/local/foreign income taxes included in federal Schedule A are removed on a state return.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -23,14 +31,12 @@ pub fn medical_deduction(
     floor_rate: Rate,
     round_dollars: bool,
 ) -> Money {
-    let expenses = medical_expenses.non_negative();
-    let base_agi = agi.non_negative();
-    let floor = if round_dollars {
-        base_agi.mul_rate_dollars(floor_rate)
-    } else {
-        base_agi.mul_rate(floor_rate)
-    };
-    (expenses - floor).non_negative()
+    Money::from_cents(kernel::medical_deduction(
+        medical_expenses.cents(),
+        agi.cents(),
+        to_exact(floor_rate),
+        round_dollars,
+    ))
 }
 
 /// Computes the disallowed income-tax portion of federal itemized deductions.
@@ -41,30 +47,21 @@ pub fn disallowed_salt_income_tax(
     mode: SaltDisallowanceMode,
     round_dollars: bool,
 ) -> Money {
-    let tax = disallowed_income_tax.non_negative();
-    if tax.is_zero() {
-        return Money::ZERO;
-    }
-    match mode {
-        SaltDisallowanceMode::DirectStateIncomeTax => tax,
+    let kmode = match mode {
         SaltDisallowanceMode::ProportionalToCappedSalt => {
-            let cap = capped_salt.non_negative();
-            let raw_salt = total_salt_before_cap.non_negative();
-            if raw_salt.is_zero() || cap.is_zero() {
-                return Money::ZERO;
-            }
-            if raw_salt <= cap {
-                return tax.min(raw_salt);
-            }
-            let ratio = cap.ratio(raw_salt).expect("positive raw_salt");
-            let scaled = if round_dollars {
-                tax.mul_rate_dollars(ratio)
-            } else {
-                tax.mul_rate(ratio)
-            };
-            scaled.min(cap).non_negative()
+            kernel::SaltDisallowanceModeKernel::ProportionalToCappedSalt
         }
-    }
+        SaltDisallowanceMode::DirectStateIncomeTax => {
+            kernel::SaltDisallowanceModeKernel::DirectStateIncomeTax
+        }
+    };
+    Money::from_cents(kernel::disallowed_salt_income_tax(
+        disallowed_income_tax.cents(),
+        total_salt_before_cap.cents(),
+        capped_salt.cents(),
+        kmode,
+        round_dollars,
+    ))
 }
 
 /// Applies a statutory Pease overall itemized-deduction limitation (`min(phaseout_rate * (agi - threshold),
@@ -78,27 +75,15 @@ pub fn apply_pease_limitation(
     max_reduction_rate: Rate,
     round_dollars: bool,
 ) -> Money {
-    let total = total_itemized.non_negative();
-    if agi <= threshold || total.is_zero() {
-        return total;
-    }
-    let subject = (total - exempt_from_pease.non_negative()).non_negative();
-    if subject.is_zero() {
-        return total;
-    }
-    let excess = (agi - threshold).non_negative();
-    let phaseout = if round_dollars {
-        excess.mul_rate_dollars(phaseout_rate)
-    } else {
-        excess.mul_rate(phaseout_rate)
-    };
-    let cap = if round_dollars {
-        subject.mul_rate_dollars(max_reduction_rate)
-    } else {
-        subject.mul_rate(max_reduction_rate)
-    };
-    let reduction = phaseout.min(cap).non_negative();
-    (total - reduction).non_negative()
+    Money::from_cents(kernel::apply_pease_limitation(
+        total_itemized.cents(),
+        exempt_from_pease.cents(),
+        agi.cents(),
+        threshold.cents(),
+        to_exact(phaseout_rate),
+        to_exact(max_reduction_rate),
+        round_dollars,
+    ))
 }
 
 #[cfg(test)]

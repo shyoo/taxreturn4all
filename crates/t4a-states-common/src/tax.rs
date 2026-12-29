@@ -1,7 +1,10 @@
 //! Exact progressive bracket and flat-rate tax evaluation without floating-point arithmetic.
 
 use serde::{Deserialize, Deserializer};
-use t4a_money::{Money, Rate};
+use t4a_money::{ExactRate, Money, Rate};
+use t4a_tax_kernel::brackets::{
+    BracketRow, eval_brackets_sorted, eval_flat_tax as eval_flat_kernel,
+};
 
 /// Deserializes a percent string (`"4.95"` = 4.95%) into an exact [`Rate`].
 pub fn deserialize_percent_rate<'de, D: Deserializer<'de>>(d: D) -> Result<Rate, D::Error> {
@@ -29,27 +32,29 @@ pub fn eval_brackets(taxable: Money, brackets: &[Bracket]) -> Money {
     if taxable <= Money::ZERO || brackets.is_empty() {
         return Money::ZERO;
     }
-    let mut sorted: Vec<Bracket> = brackets.to_vec();
-    sorted.sort_by_key(|b| b.over);
-
-    let mut total = Money::ZERO;
-    for (idx, bracket) in sorted.iter().enumerate() {
-        if taxable <= bracket.over {
-            break;
-        }
-        let upper = sorted.get(idx + 1).map(|next| next.over);
-        let ceiling = upper.map_or(taxable, |u| taxable.min(u));
-        let slice = (ceiling - bracket.over).non_negative();
-        if !slice.is_zero() {
-            total += slice.mul_rate(bracket.rate);
-        }
-    }
-    total.non_negative()
+    let mut rows: Vec<BracketRow> = brackets
+        .iter()
+        .map(|b| BracketRow {
+            over_cents: b.over.cents(),
+            rate: ExactRate {
+                num: b.rate.numerator(),
+                den: b.rate.denominator(),
+            },
+        })
+        .collect();
+    rows.sort_by_key(|r| r.over_cents);
+    Money::from_cents(eval_brackets_sorted(taxable.cents(), &rows))
 }
 
 /// Evaluates a flat-rate tax on `taxable`, floored at [`Money::ZERO`].
 pub fn eval_flat_tax(taxable: Money, rate: Rate) -> Money {
-    taxable.non_negative().mul_rate(rate).non_negative()
+    Money::from_cents(eval_flat_kernel(
+        taxable.cents(),
+        ExactRate {
+            num: rate.numerator(),
+            den: rate.denominator(),
+        },
+    ))
 }
 
 #[cfg(test)]
