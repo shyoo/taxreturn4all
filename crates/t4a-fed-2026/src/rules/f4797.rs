@@ -12,7 +12,19 @@ use super::{bool_node, copy, money, sum, unsupported};
 use crate::Phase5Params;
 use std::collections::BTreeSet;
 use t4a_graph::{Date, EvalContext, Graph, GraphError, Value};
-use t4a_money::{Money, Rate};
+use t4a_money::{ExactRate, Money, Rate};
+use t4a_tax_kernel::business_assets::{
+    F4797PropertyKind, F4797SaleInputKernel, compute_f4797_ordinary_net,
+    compute_f4797_part3_remaining_1231, compute_f4797_sales_summary,
+    compute_f4797_sec1231_lookback, compute_f4797_unrecap_1250_ws,
+};
+
+fn to_exact(r: Rate) -> ExactRate {
+    ExactRate {
+        num: r.numerator(),
+        den: r.denominator(),
+    }
+}
 
 const CITE: &str = "irs.dft.f4797.2026, pp. 1-2; irs.i4797.2025, pp. 1-12; irs.i1040sd.2025, pp. 12-13; irs.p544.2025; congress.usc26.2026 §§ 1231, 1245, 1250";
 const CITE_QPP: &str =
@@ -88,7 +100,6 @@ fn is_held_over_1_year(c: &EvalContext, prefix: &str) -> bool {
 }
 
 fn analyze_sales(c: &EvalContext, emit_diags: bool) -> Form4797Summary {
-    let mut out = Form4797Summary::default();
     let mut indices = BTreeSet::new();
     for (id, _) in c.query("us.f4797.sale.*.*") {
         if let Some(idx) = id.split('.').nth(3).and_then(|s| s.parse::<usize>().ok()) {
@@ -97,6 +108,7 @@ fn analyze_sales(c: &EvalContext, emit_diags: bool) -> Form4797Summary {
     }
 
     let params = Phase5Params::load();
+    let mut kernel_sales = Vec::with_capacity(indices.len());
     for idx in indices {
         let p = format!("us.f4797.sale.{idx}");
         let gross = c
@@ -127,10 +139,6 @@ fn analyze_sales(c: &EvalContext, emit_diags: bool) -> Form4797Summary {
             }
         }
 
-        let total_cost = cost + impr + exp;
-        let adj_basis = total_cost - depr;
-        let gain = gross - adj_basis;
-
         let held_long = is_held_over_1_year(c, &p);
         let raw_type = c
             .get_str(&format!("{p}.property_type"))
@@ -155,17 +163,6 @@ fn analyze_sales(c: &EvalContext, emit_diags: bool) -> Form4797Summary {
             Some(_) => "unknown",
         };
 
-        if c.get_bool(&format!("{p}.is_1099s_or_1099b")) {
-            out.l1a_from_sales += gross;
-        }
-        if c.get_bool(&format!("{p}.is_partial_macrs_disposition")) {
-            if gain > Money::ZERO {
-                out.l1b_from_sales += gain;
-            } else if gain < Money::ZERO {
-                out.l1c_from_sales += -gain;
-            }
-        }
-
         if emit_diags {
             if matches!(prop_type, "sec1252" | "sec1254" | "sec1255" | "unknown") {
                 unsupported(c, &format!("{p}.property_type"), CITE);
@@ -187,73 +184,84 @@ fn analyze_sales(c: &EvalContext, emit_diags: bool) -> Form4797Summary {
             }
         }
 
-        if !held_long
-            || prop_type == "ordinary"
-            || c.get_bool(&format!("{p}.is_de_minimis_safe_harbor"))
+        let is_de_minimis_safe_harbor = c.get_bool(&format!("{p}.is_de_minimis_safe_harbor"));
+        let l28a = c
+            .get_money(&format!("{p}.additional_depreciation_post1975"))
+            .non_negative();
+        let pct = c
+            .get(&format!("{p}.sec1250_applicable_pct"))
+            .as_rate()
+            .unwrap_or(params.f4797.sec1250_default_applicable_pct);
+        let is_res = c.get_bool(&format!("{p}.is_residential_rental"));
+        let l28d = c
+            .get_money(&format!("{p}.additional_depreciation_1970_1975"))
+            .non_negative();
+        let pre76_pct = c
+            .get(&format!("{p}.sec1250_pre1976_applicable_pct"))
+            .as_rate()
+            .unwrap_or(Rate::ONE);
+        let gain = gross - (cost + impr + exp - depr);
+        if emit_diags
+            && held_long
+            && prop_type == "sec1250"
+            && !is_de_minimis_safe_harbor
+            && gain > Money::ZERO
+            && !is_res
+            && gain > l28a
+            && l28d > Money::ZERO
+            && pre76_pct < Rate::ONE
         {
-            out.part2_l11 += gain;
-        } else if gain > Money::ZERO && matches!(prop_type, "sec1245" | "sec1250") {
-            out.part3_l32 += gain;
-            if prop_type == "sec1245" {
-                let l27a = depr.non_negative();
-                let l27b = gain.min(l27a);
-                out.part3_l27a += l27a;
-                out.part3_l27b += l27b;
-                out.part3_l33 += l27b;
-            } else {
-                let l28a = c
-                    .get_money(&format!("{p}.additional_depreciation_post1975"))
-                    .non_negative();
-                let pct = c
-                    .get(&format!("{p}.sec1250_applicable_pct"))
-                    .as_rate()
-                    .unwrap_or(params.f4797.sec1250_default_applicable_pct);
-                let l28b = gain.min(l28a).mul_rate_dollars(pct);
-                let l28c = (gain - l28a).non_negative();
-                let is_res = c.get_bool(&format!("{p}.is_residential_rental"));
-                let l28d = if is_res || gain <= l28a {
-                    Money::ZERO
-                } else {
-                    c.get_money(&format!("{p}.additional_depreciation_1970_1975"))
-                        .non_negative()
-                };
-                let pre76_pct = c
-                    .get(&format!("{p}.sec1250_pre1976_applicable_pct"))
-                    .as_rate()
-                    .unwrap_or(Rate::ONE);
-                if emit_diags && l28d > Money::ZERO && pre76_pct < Rate::ONE {
-                    unsupported(c, &format!("{p}.sec1250_pre1976_applicable_pct"), CITE);
-                }
-                let l28e = if is_res || gain <= l28a {
-                    Money::ZERO
-                } else {
-                    l28c.min(l28d).mul_rate_dollars(pre76_pct)
-                };
-                let l28f = Money::ZERO;
-                let l28g = l28b + l28e + l28f;
-
-                out.part3_l28a += l28a;
-                out.part3_l28b += l28b;
-                out.part3_l28c += l28c;
-                out.part3_l28d += l28d;
-                out.part3_l28e += l28e;
-                out.part3_l28f += l28f;
-                out.part3_l28g += l28g;
-                out.part3_l33 += l28g;
-
-                if gain - l28g > Money::ZERO {
-                    let ws1 = depr.non_negative().min(gain);
-                    let ws2 = l28g;
-                    out.unrecap_ws_l1 += ws1;
-                    out.unrecap_ws_l2 += ws2;
-                    out.unrecap_ws_l3 += (ws1 - ws2).non_negative();
-                }
-            }
-        } else {
-            out.part1_l2 += gain;
+            unsupported(c, &format!("{p}.sec1250_pre1976_applicable_pct"), CITE);
         }
+
+        let property_kind = match prop_type {
+            "sec1245" => F4797PropertyKind::Sec1245,
+            "sec1250" => F4797PropertyKind::Sec1250,
+            "ordinary" => F4797PropertyKind::Ordinary,
+            _ => F4797PropertyKind::Nondepreciable1231,
+        };
+
+        kernel_sales.push(F4797SaleInputKernel {
+            gross_sales_price_cents: gross.cents(),
+            cost_basis_cents: cost.cents(),
+            improvements_cents: impr.cents(),
+            expense_of_sale_cents: exp.cents(),
+            depreciation_allowed_cents: depr.cents(),
+            held_over_1_year: held_long,
+            property_kind,
+            is_de_minimis_safe_harbor,
+            is_1099s_or_1099b: c.get_bool(&format!("{p}.is_1099s_or_1099b")),
+            is_partial_macrs_disposition: c.get_bool(&format!("{p}.is_partial_macrs_disposition")),
+            additional_depr_post1975_cents: l28a.cents(),
+            sec1250_applicable_pct: to_exact(pct),
+            is_residential_rental: is_res,
+            additional_depr_1970_1975_cents: l28d.cents(),
+            sec1250_pre1976_applicable_pct: to_exact(pre76_pct),
+        });
     }
-    out
+
+    let k = compute_f4797_sales_summary(&kernel_sales);
+    Form4797Summary {
+        l1a_from_sales: Money::from_cents(k.l1a_from_sales_cents),
+        l1b_from_sales: Money::from_cents(k.l1b_from_sales_cents),
+        l1c_from_sales: Money::from_cents(k.l1c_from_sales_cents),
+        part1_l2: Money::from_cents(k.part1_l2_cents),
+        part2_l11: Money::from_cents(k.part2_l11_cents),
+        part3_l27a: Money::from_cents(k.part3_l27a_cents),
+        part3_l27b: Money::from_cents(k.part3_l27b_cents),
+        part3_l28a: Money::from_cents(k.part3_l28a_cents),
+        part3_l28b: Money::from_cents(k.part3_l28b_cents),
+        part3_l28c: Money::from_cents(k.part3_l28c_cents),
+        part3_l28d: Money::from_cents(k.part3_l28d_cents),
+        part3_l28e: Money::from_cents(k.part3_l28e_cents),
+        part3_l28f: Money::from_cents(k.part3_l28f_cents),
+        part3_l28g: Money::from_cents(k.part3_l28g_cents),
+        part3_l32: Money::from_cents(k.part3_l32_cents),
+        part3_l33: Money::from_cents(k.part3_l33_cents),
+        unrecap_ws_l1: Money::from_cents(k.unrecap_ws_l1_cents),
+        unrecap_ws_l2: Money::from_cents(k.unrecap_ws_l2_cents),
+        unrecap_ws_l3: Money::from_cents(k.unrecap_ws_l3_cents),
+    }
 }
 
 /// Registers TY2026 Form 4797 (`l1a..l37`) and Unrecaptured `§ 1250` Gain Worksheet Lines 1–9.
@@ -605,7 +613,12 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         "max(0, Line 32 - Line 33) (-> Line 6)",
         CITE,
         &["us.f4797.l32", "us.f4797.l33"],
-        |c| (c.get_money("us.f4797.l32") - c.get_money("us.f4797.l33")).non_negative(),
+        |c| {
+            Money::from_cents(compute_f4797_part3_remaining_1231(
+                c.get_money("us.f4797.l32").cents(),
+                c.get_money("us.f4797.l33").cents(),
+            ))
+        },
     )?;
 
     // Part I Lines 2–10
@@ -650,12 +663,13 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         CITE,
         &["us.f4797.l8", "us.f4797.nonrecaptured_1231_prior_5yr"],
         |c| {
-            if c.get_money("us.f4797.l8") > Money::ZERO {
-                c.get_money("us.f4797.nonrecaptured_1231_prior_5yr")
-                    .non_negative()
-            } else {
-                Money::ZERO
-            }
+            Money::from_cents(
+                compute_f4797_sec1231_lookback(
+                    c.get_money("us.f4797.l8").cents(),
+                    c.get_money("us.f4797.nonrecaptured_1231_prior_5yr").cents(),
+                )
+                .l9_prior_5yr_applied_cents,
+            )
         },
     )?;
     money(
@@ -666,13 +680,13 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         CITE,
         &["us.f4797.l8", "us.f4797.l9"],
         |c| {
-            let l8 = c.get_money("us.f4797.l8");
-            let l9 = c.get_money("us.f4797.l9");
-            if l8 > Money::ZERO && l9 > Money::ZERO {
-                (l8 - l9).non_negative()
-            } else {
-                Money::ZERO
-            }
+            Money::from_cents(
+                compute_f4797_sec1231_lookback(
+                    c.get_money("us.f4797.l8").cents(),
+                    c.get_money("us.f4797.l9").cents(),
+                )
+                .l10_net_1231_after_lookback_cents,
+            )
         },
     )?;
     money(
@@ -689,14 +703,13 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         ],
         |c| {
             let _ = c.get("us.f4797.supported_scope");
-            let l8 = c.get_money("us.f4797.l8");
-            if l8 <= Money::ZERO {
-                Money::ZERO
-            } else if c.get_money("us.f4797.l9").is_zero() {
-                l8
-            } else {
-                c.get_money("us.f4797.l10")
-            }
+            Money::from_cents(
+                compute_f4797_sec1231_lookback(
+                    c.get_money("us.f4797.l8").cents(),
+                    c.get_money("us.f4797.l9").cents(),
+                )
+                .schd_l11_gain_cents,
+            )
         },
     )?;
 
@@ -718,8 +731,10 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         CITE,
         &["us.f4797.l8"],
         |c| {
-            let l8 = c.get_money("us.f4797.l8");
-            if l8 < Money::ZERO { l8 } else { Money::ZERO }
+            Money::from_cents(
+                compute_f4797_sec1231_lookback(c.get_money("us.f4797.l8").cents(), 0)
+                    .l12_net_1231_loss_cents,
+            )
         },
     )?;
     money(
@@ -730,13 +745,13 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         CITE,
         &["us.f4797.l8", "us.f4797.l9"],
         |c| {
-            let l8 = c.get_money("us.f4797.l8");
-            let l9 = c.get_money("us.f4797.l9");
-            if l8 > Money::ZERO && l9 > Money::ZERO {
-                l8.min(l9)
-            } else {
-                Money::ZERO
-            }
+            Money::from_cents(
+                compute_f4797_sec1231_lookback(
+                    c.get_money("us.f4797.l8").cents(),
+                    c.get_money("us.f4797.l9").cents(),
+                )
+                .l13_recaptured_1231_ordinary_cents,
+            )
         },
     )?;
     copy(g, "us.f4797.l14", "us.f4797.l33", CITE)?;
@@ -775,7 +790,10 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         &["us.f4797.l19", "us.f4797.l20a", "us.f4797.supported_scope"],
         |c| {
             let _ = c.get("us.f4797.supported_scope");
-            c.get_money("us.f4797.l19") - c.get_money("us.f4797.l20a")
+            Money::from_cents(compute_f4797_ordinary_net(
+                c.get_money("us.f4797.l19").cents(),
+                c.get_money("us.f4797.l20a").cents(),
+            ))
         },
     )?;
 
@@ -851,12 +869,14 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         CITE,
         &["us.schd.ws.unrecaptured1250.l6", "us.f4797.l8"],
         |c| {
-            let l8 = c.get_money("us.f4797.l8");
-            if l8 <= Money::ZERO {
-                Money::ZERO
-            } else {
-                c.get_money("us.schd.ws.unrecaptured1250.l6").min(l8)
-            }
+            Money::from_cents(
+                compute_f4797_unrecap_1250_ws(
+                    c.get_money("us.schd.ws.unrecaptured1250.l6").cents(),
+                    c.get_money("us.f4797.l8").cents(),
+                    0,
+                )
+                .l7_cents,
+            )
         },
     )?;
     money(
@@ -867,11 +887,14 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         CITE,
         &["us.f4797.l8", "us.f4797.l9"],
         |c| {
-            if c.get_money("us.f4797.l8") <= Money::ZERO {
-                Money::ZERO
-            } else {
-                c.get_money("us.f4797.l9")
-            }
+            Money::from_cents(
+                compute_f4797_unrecap_1250_ws(
+                    0,
+                    c.get_money("us.f4797.l8").cents(),
+                    c.get_money("us.f4797.l9").cents(),
+                )
+                .l8_cents,
+            )
         },
     )?;
     money(
@@ -886,7 +909,8 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
             "us.schd.ws.unrecaptured1250.l8",
         ],
         |c| {
-            if c.get_money("us.f4797.l8") <= Money::ZERO {
+            let l8 = c.get_money("us.f4797.l8");
+            if l8 <= Money::ZERO {
                 Money::ZERO
             } else {
                 (c.get_money("us.schd.ws.unrecaptured1250.l7")

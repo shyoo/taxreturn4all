@@ -7,11 +7,15 @@
 //! per `i461--dft.pdf` pp. 2-3 (`Part II`), and applies the `$256,000` (`$512,000` MFJ)
 //! limitation (`Part III`), routing disallowed excess losses to `Schedule 1 line 8p`.
 
-use super::{bool_node, copy, difference, money, status, sum};
+use super::{bool_node, copy, money, status, sum};
 use crate::Phase6Params;
 use t4a_graph::{Graph, GraphError};
 use t4a_model::FilingStatus;
 use t4a_money::Money;
+use t4a_tax_kernel::business_assets::{
+    compute_f461_excess_business_loss, compute_f461_nonbusiness_income,
+    compute_f461_nonbusiness_losses, compute_f461_required, compute_f461_threshold,
+};
 
 const CITE: &str = "irs.dft.f461.2026, Lines 1-16; irs.dft.i461.2026, pp. 1-4; irs.rp-25-32.2025 § 4.31, p. 23; congress.pl119-21.2025 § 70601, pp. 213-214; congress.usc26.2026 § 461(l)";
 
@@ -112,10 +116,11 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
             "us.f461.nonbusiness_income",
         ],
         |c| {
-            let cap_gain = c.get_money("us.f461.l3").non_negative();
-            let biz_cap = cap_gain.min(c.get_money("us.f461.business_capital_gain").non_negative());
-            (cap_gain - biz_cap).non_negative()
-                + c.get_money("us.f461.nonbusiness_income").non_negative()
+            Money::from_cents(compute_f461_nonbusiness_income(
+                c.get_money("us.f461.l3").cents(),
+                c.get_money("us.f461.business_capital_gain").cents(),
+                c.get_money("us.f461.nonbusiness_income").cents(),
+            ))
         },
     )?;
 
@@ -127,8 +132,10 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         CITE,
         &["us.f461.l3", "us.f461.nonbusiness_losses"],
         |c| {
-            (-c.get_money("us.f461.l3")).non_negative()
-                + c.get_money("us.f461.nonbusiness_losses").non_negative()
+            Money::from_cents(compute_f461_nonbusiness_losses(
+                c.get_money("us.f461.l3").cents(),
+                c.get_money("us.f461.nonbusiness_losses").cents(),
+            ))
         },
     )?;
 
@@ -171,11 +178,11 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         &["us.filing_status"],
         |c| {
             let p = &Phase6Params::load().f461;
-            if status(c) == FilingStatus::Mfj {
-                p.ebl_threshold_mfj
-            } else {
-                p.ebl_threshold_other
-            }
+            Money::from_cents(compute_f461_threshold(
+                status(c) == FilingStatus::Mfj,
+                p.ebl_threshold_mfj.cents(),
+                p.ebl_threshold_other.cents(),
+            ))
         },
     )?;
 
@@ -197,9 +204,10 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
         CITE,
         &["us.f461.l16", "us.f461.l6", "us.f461.l2"],
         |c| {
-            let l16 = c.get_money("us.f461.l16");
-            if l16 < Money::ZERO {
-                let ebl = -l16;
+            let ebl = Money::from_cents(compute_f461_excess_business_loss(
+                c.get_money("us.f461.l16").cents(),
+            ));
+            if ebl > Money::ZERO {
                 c.emit_info(
                     format!(
                         "IRC § 461(l) disallows {} of excess business loss on Schedule 1 line 8p; retain for Form 172 NOL carryover to TY2027.",
@@ -217,15 +225,10 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
                         Some("irs.dft.i461.2026, p. 3".into()),
                     );
                 }
-                ebl
-            } else {
-                Money::ZERO
             }
+            ebl
         },
     )?;
-
-    // Keep explicit difference check helper unused? Suppress warning by referencing filing indicator:
-    let _ = difference;
 
     bool_node(
         g,
@@ -244,11 +247,20 @@ pub fn register(g: &mut Graph) -> Result<(), GraphError> {
             "us.f461.l15",
         ],
         |c| {
-            let single_trig = -Phase6Params::load().f461.single_line_trigger;
-            let any_single_line = ["l2", "l3", "l4", "l5", "l6", "l8"]
-                .iter()
-                .any(|l| c.get_money(&format!("us.f461.{l}")) < single_trig);
-            any_single_line || c.get_money("us.f461.l14") < -c.get_money("us.f461.l15")
+            let lines = [
+                c.get_money("us.f461.l2").cents(),
+                c.get_money("us.f461.l3").cents(),
+                c.get_money("us.f461.l4").cents(),
+                c.get_money("us.f461.l5").cents(),
+                c.get_money("us.f461.l6").cents(),
+                c.get_money("us.f461.l8").cents(),
+            ];
+            compute_f461_required(
+                &lines,
+                c.get_money("us.f461.l14").cents(),
+                c.get_money("us.f461.l15").cents(),
+                Phase6Params::load().f461.single_line_trigger.cents(),
+            )
         },
     )?;
 

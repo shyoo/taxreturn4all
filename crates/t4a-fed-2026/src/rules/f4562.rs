@@ -5,6 +5,22 @@
 
 use super::*;
 use crate::{Form4562Params, Phase2Params};
+use t4a_money::ExactRate;
+use t4a_tax_kernel::business_assets::{
+    ListedPropertyInputKernel, compute_f4562_amortization_current_year,
+    compute_f4562_bonus_depreciation, compute_f4562_listed_property, compute_f4562_macrs_table_y1,
+    compute_f4562_sec179_biz_income_limit, compute_f4562_sec179_deduction,
+    compute_f4562_sec179_dollar_limit, compute_f4562_sec179_item_elected,
+    compute_f4562_sec179_reduction, compute_f4562_sec179_tentative, compute_f4562_sl_half_year_y1,
+    compute_f4562_sl_mid_month_y1, compute_f4562_sl_mid_quarter_y1, quarter_from_month,
+};
+
+fn to_exact(r: Rate) -> ExactRate {
+    ExactRate {
+        num: r.numerator(),
+        den: r.denominator(),
+    }
+}
 
 const C_F4562: &str = "irs.dft.f4562.2026; irs.p946.2025 Tables A-1..A-18; irs.rp-25-32.2025 § 4.24; congress.pl119-21.2025 §§ 70301, 70306";
 const C_SEC179: &str = "irs.dft.f4562.2026 Part I lines 1-13; irs.rp-25-32.2025 § 4.24; congress.pl119-21.2025 § 70306; congress.usc26.2026 § 179";
@@ -37,13 +53,6 @@ const ADS_LINES: [(&str, &str, i64); 5] = [
 
 fn fp() -> &'static Form4562Params {
     &Phase2Params::load().form_4562
-}
-
-fn mul_rational_dollars(amount: Money, num: i64, den: i64) -> Money {
-    if den <= 0 || amount.is_zero() || num <= 0 {
-        return Money::ZERO;
-    }
-    amount.mul_rate_dollars(Rate::new(i128::from(num), i128::from(den)))
 }
 
 fn get_money_either(c: &EvalContext, p: &str, alt: &str, suffix: &str) -> Money {
@@ -104,13 +113,7 @@ fn get_str_either<'a>(c: &'a EvalContext, p: &str, alt: &str, suffix: &str) -> O
 }
 
 fn quarter_from(quarter_in: i64, month: i64) -> i64 {
-    if (1..=4).contains(&quarter_in) {
-        quarter_in
-    } else if (1..=12).contains(&month) {
-        (month - 1) / 3 + 1
-    } else {
-        1
-    }
+    quarter_from_month(quarter_in, month)
 }
 
 /// Computes Year 1 GDS deduction for a single row (`l19a`..`l19j`).
@@ -200,9 +203,12 @@ fn compute_gds_row(
                 return (basis, Money::ZERO);
             }
             if use_exact_sl {
-                mul_rational_dollars(basis, 2 * (12 - month) + 1, 660)
+                Money::from_cents(compute_f4562_sl_mid_month_y1(basis.cents(), month, 660))
             } else {
-                basis.mul_rate_dollars(params.gds_27_5yr_mm_y1[(month - 1) as usize])
+                Money::from_cents(compute_f4562_macrs_table_y1(
+                    basis.cents(),
+                    to_exact(params.gds_27_5yr_mm_y1[(month - 1) as usize]),
+                ))
             }
         }
         "l19j" => {
@@ -215,23 +221,29 @@ fn compute_gds_row(
                 return (basis, Money::ZERO);
             }
             if use_exact_sl {
-                mul_rational_dollars(basis, 2 * (12 - month) + 1, 936)
+                Money::from_cents(compute_f4562_sl_mid_month_y1(basis.cents(), month, 936))
             } else {
-                basis.mul_rate_dollars(params.gds_39yr_mm_y1[(month - 1) as usize])
+                Money::from_cents(compute_f4562_macrs_table_y1(
+                    basis.cents(),
+                    to_exact(params.gds_39yr_mm_y1[(month - 1) as usize]),
+                ))
             }
         }
         "l19h" => {
             let m = if (1..=12).contains(&month) { month } else { 1 };
-            mul_rational_dollars(basis, 2 * (12 - m) + 1, 1200)
+            Money::from_cents(compute_f4562_sl_mid_month_y1(basis.cents(), m, 1200))
         }
         "l19g" => {
             if convention.eq_ignore_ascii_case("MQ") {
                 let q = quarter_from(quarter_in, month);
-                mul_rational_dollars(basis, 2 * (4 - q) + 1, 200)
+                Money::from_cents(compute_f4562_sl_mid_quarter_y1(basis.cents(), q, 25))
             } else if use_exact_sl {
-                mul_rational_dollars(basis, 1, 50)
+                Money::from_cents(compute_f4562_sl_half_year_y1(basis.cents(), 25))
             } else {
-                basis.mul_rate_dollars(params.sl_hy_y1_25yr)
+                Money::from_cents(compute_f4562_macrs_table_y1(
+                    basis.cents(),
+                    to_exact(params.sl_hy_y1_25yr),
+                ))
             }
         }
         _ => {
@@ -256,7 +268,7 @@ fn compute_gds_row(
                 let q = quarter_from(quarter_in, month);
                 let q_idx = (q - 1) as usize;
                 if is_sl {
-                    mul_rational_dollars(basis, 2 * (4 - q) + 1, 8 * years)
+                    Money::from_cents(compute_f4562_sl_mid_quarter_y1(basis.cents(), q, years))
                 } else if is_150db {
                     // Pub 946 (2025) Tables A-15..A-18 / GDS 150% DB MQ Year 1
                     let rate = match years {
@@ -267,7 +279,7 @@ fn compute_gds_row(
                         15 => params.gds_150db_mq_y1_15yr[q_idx],
                         _ => params.gds_150db_mq_y1_20yr[q_idx],
                     };
-                    basis.mul_rate_dollars(rate)
+                    Money::from_cents(compute_f4562_macrs_table_y1(basis.cents(), to_exact(rate)))
                 } else {
                     let rate = match years {
                         3 => params.gds_200db_mq_y1_3yr[q_idx],
@@ -275,11 +287,11 @@ fn compute_gds_row(
                         7 => params.gds_200db_mq_y1_7yr[q_idx],
                         _ => params.gds_200db_mq_y1_10yr[q_idx],
                     };
-                    basis.mul_rate_dollars(rate)
+                    Money::from_cents(compute_f4562_macrs_table_y1(basis.cents(), to_exact(rate)))
                 }
             } else if is_sl {
                 if use_exact_sl {
-                    mul_rational_dollars(basis, 1, 2 * years)
+                    Money::from_cents(compute_f4562_sl_half_year_y1(basis.cents(), years))
                 } else {
                     let rate = match years {
                         3 => params.sl_hy_y1_3yr,
@@ -289,7 +301,7 @@ fn compute_gds_row(
                         15 => params.sl_hy_y1_15yr,
                         _ => params.sl_hy_y1_20yr,
                     };
-                    basis.mul_rate_dollars(rate)
+                    Money::from_cents(compute_f4562_macrs_table_y1(basis.cents(), to_exact(rate)))
                 }
             } else if is_150db {
                 let rate = match years {
@@ -300,7 +312,7 @@ fn compute_gds_row(
                     15 => params.gds_150db_hy_y1_15yr,
                     _ => params.gds_150db_hy_y1_20yr,
                 };
-                basis.mul_rate_dollars(rate)
+                Money::from_cents(compute_f4562_macrs_table_y1(basis.cents(), to_exact(rate)))
             } else {
                 let rate = match years {
                     3 => params.gds_200db_hy_y1_3yr,
@@ -308,7 +320,7 @@ fn compute_gds_row(
                     7 => params.gds_200db_hy_y1_7yr,
                     _ => params.gds_200db_hy_y1_10yr,
                 };
-                basis.mul_rate_dollars(rate)
+                Money::from_cents(compute_f4562_macrs_table_y1(basis.cents(), to_exact(rate)))
             }
         }
     };
@@ -402,9 +414,12 @@ fn compute_ads_row(
                 return (basis, Money::ZERO);
             }
             if use_exact_sl {
-                mul_rational_dollars(basis, 2 * (12 - month) + 1, 720)
+                Money::from_cents(compute_f4562_sl_mid_month_y1(basis.cents(), month, 720))
             } else {
-                basis.mul_rate_dollars(params.ads_30yr_mm_y1[(month - 1) as usize])
+                Money::from_cents(compute_f4562_macrs_table_y1(
+                    basis.cents(),
+                    to_exact(params.ads_30yr_mm_y1[(month - 1) as usize]),
+                ))
             }
         }
         "l20d" => {
@@ -416,20 +431,23 @@ fn compute_ads_row(
                 );
                 return (basis, Money::ZERO);
             }
-            mul_rational_dollars(basis, 2 * (12 - month) + 1, 960)
+            Money::from_cents(compute_f4562_sl_mid_month_y1(basis.cents(), month, 960))
         }
         "l20e" => {
             let m = if (1..=12).contains(&month) { month } else { 1 };
-            mul_rational_dollars(basis, 2 * (12 - m) + 1, 1200)
+            Money::from_cents(compute_f4562_sl_mid_month_y1(basis.cents(), m, 1200))
         }
         "l20b" => {
             if convention.eq_ignore_ascii_case("MQ") {
                 let q = quarter_from(quarter_in, month);
-                mul_rational_dollars(basis, 2 * (4 - q) + 1, 96)
+                Money::from_cents(compute_f4562_sl_mid_quarter_y1(basis.cents(), q, 12))
             } else if use_exact_sl {
-                mul_rational_dollars(basis, 1, 24)
+                Money::from_cents(compute_f4562_sl_half_year_y1(basis.cents(), 12))
             } else {
-                basis.mul_rate_dollars(params.sl_hy_y1_12yr)
+                Money::from_cents(compute_f4562_macrs_table_y1(
+                    basis.cents(),
+                    to_exact(params.sl_hy_y1_12yr),
+                ))
             }
         }
         _ => {
@@ -437,21 +455,45 @@ fn compute_ads_row(
             let years = if rec > 0 { rec } else { 10 };
             if convention.eq_ignore_ascii_case("MQ") {
                 let q = quarter_from(quarter_in, month);
-                mul_rational_dollars(basis, 2 * (4 - q) + 1, 8 * years)
+                Money::from_cents(compute_f4562_sl_mid_quarter_y1(basis.cents(), q, years))
             } else if !use_exact_sl {
                 match years {
-                    3 => basis.mul_rate_dollars(params.sl_hy_y1_3yr),
-                    5 => basis.mul_rate_dollars(params.sl_hy_y1_5yr),
-                    7 => basis.mul_rate_dollars(params.sl_hy_y1_7yr),
-                    10 => basis.mul_rate_dollars(params.sl_hy_y1_10yr),
-                    12 => basis.mul_rate_dollars(params.sl_hy_y1_12yr),
-                    15 => basis.mul_rate_dollars(params.sl_hy_y1_15yr),
-                    20 => basis.mul_rate_dollars(params.sl_hy_y1_20yr),
-                    25 => basis.mul_rate_dollars(params.sl_hy_y1_25yr),
-                    _ => mul_rational_dollars(basis, 1, 2 * years),
+                    3 => Money::from_cents(compute_f4562_macrs_table_y1(
+                        basis.cents(),
+                        to_exact(params.sl_hy_y1_3yr),
+                    )),
+                    5 => Money::from_cents(compute_f4562_macrs_table_y1(
+                        basis.cents(),
+                        to_exact(params.sl_hy_y1_5yr),
+                    )),
+                    7 => Money::from_cents(compute_f4562_macrs_table_y1(
+                        basis.cents(),
+                        to_exact(params.sl_hy_y1_7yr),
+                    )),
+                    10 => Money::from_cents(compute_f4562_macrs_table_y1(
+                        basis.cents(),
+                        to_exact(params.sl_hy_y1_10yr),
+                    )),
+                    12 => Money::from_cents(compute_f4562_macrs_table_y1(
+                        basis.cents(),
+                        to_exact(params.sl_hy_y1_12yr),
+                    )),
+                    15 => Money::from_cents(compute_f4562_macrs_table_y1(
+                        basis.cents(),
+                        to_exact(params.sl_hy_y1_15yr),
+                    )),
+                    20 => Money::from_cents(compute_f4562_macrs_table_y1(
+                        basis.cents(),
+                        to_exact(params.sl_hy_y1_20yr),
+                    )),
+                    25 => Money::from_cents(compute_f4562_macrs_table_y1(
+                        basis.cents(),
+                        to_exact(params.sl_hy_y1_25yr),
+                    )),
+                    _ => Money::from_cents(compute_f4562_sl_half_year_y1(basis.cents(), years)),
                 }
             } else {
-                mul_rational_dollars(basis, 1, 2 * years)
+                Money::from_cents(compute_f4562_sl_half_year_y1(basis.cents(), years))
             }
         }
     };
@@ -567,38 +609,16 @@ fn eval_listed_item(
     };
     let method_conv = get_s("method_convention").unwrap_or("200DB/HY");
 
-    if !is_gt_50 {
-        let sl_rate = match rec_period {
-            3 => params.sl_hy_y1_3yr,
-            5 => params.sl_hy_y1_5yr,
-            7 => params.sl_hy_y1_7yr,
-            10 => params.sl_hy_y1_10yr,
-            12 => params.sl_hy_y1_12yr,
-            15 => params.sl_hy_y1_15yr,
-            20 => params.sl_hy_y1_20yr,
-            _ => Rate::new(1, i128::from(2 * rec_period)),
-        };
-        let ded = business_basis.mul_rate_dollars(sl_rate);
-        return (false, business_basis, Money::ZERO, ded, Money::ZERO);
-    }
-
-    let raw_elected_179 = get_m("elected_sec179", "sec179_elected").min(business_basis);
-    let sec179_allowed = if is_heavy_suv {
-        raw_elected_179.min(params.sec179_suv_cap)
-    } else {
-        raw_elected_179
+    let sl_rate = match rec_period {
+        3 => params.sl_hy_y1_3yr,
+        5 => params.sl_hy_y1_5yr,
+        7 => params.sl_hy_y1_7yr,
+        10 => params.sl_hy_y1_10yr,
+        12 => params.sl_hy_y1_12yr,
+        15 => params.sl_hy_y1_15yr,
+        20 => params.sl_hy_y1_20yr,
+        _ => Rate::new(1, i128::from(2 * rec_period)),
     };
-
-    let rem_after_179 = (business_basis - sec179_allowed).non_negative();
-
-    let bonus_l25 = if claim_bonus && rec_year == 1 {
-        let rate = get_r("bonus_rate", "bonus_rate").unwrap_or(params.bonus_rate);
-        rem_after_179.mul_rate_dollars(rate)
-    } else {
-        Money::ZERO
-    };
-
-    let rem_for_macrs = (rem_after_179 - bonus_l25).non_negative();
     let is_sl = method_conv.contains("SL") || method_conv.contains("S/L");
     let is_150db = method_conv.contains("150");
     let macrs_rate = if is_sl {
@@ -626,18 +646,32 @@ fn eval_listed_item(
             _ => params.gds_200db_hy_y1_10yr,
         }
     };
-
-    let manual_dep = get_m(
-        "prior_or_manual_depreciation",
-        "prior_or_manual_depreciation",
-    );
-    let macrs_col_h = if !manual_dep.is_zero() {
-        manual_dep
-    } else {
-        rem_for_macrs.mul_rate_dollars(macrs_rate)
-    };
-
-    (true, rem_for_macrs, bonus_l25, macrs_col_h, sec179_allowed)
+    let bonus_rate = get_r("bonus_rate", "bonus_rate").unwrap_or(params.bonus_rate);
+    let out = compute_f4562_listed_property(ListedPropertyInputKernel {
+        cost_cents: cost.cents(),
+        business_use_rate: to_exact(bus_pct),
+        min_business_use_rate: to_exact(params.listed_min_business_use_rate),
+        is_heavy_suv,
+        suv_cap_cents: params.sec179_suv_cap.cents(),
+        elected_sec179_cents: get_m("elected_sec179", "sec179_elected").cents(),
+        claim_bonus,
+        recovery_year: rec_year,
+        bonus_rate: to_exact(bonus_rate),
+        sl_rate: to_exact(sl_rate),
+        macrs_rate: to_exact(macrs_rate),
+        manual_depreciation_cents: get_m(
+            "prior_or_manual_depreciation",
+            "prior_or_manual_depreciation",
+        )
+        .cents(),
+    });
+    (
+        out.is_gt_50,
+        Money::from_cents(out.col_e_basis_cents),
+        Money::from_cents(out.bonus_l25_cents),
+        Money::from_cents(out.macrs_col_h_cents),
+        Money::from_cents(out.sec179_col_i_cents),
+    )
 }
 
 /// Evaluates one amortization row `a` (`0..4`).
@@ -711,7 +745,11 @@ fn eval_amort_item(c: &EvalContext, p: &str, alt: &str, a: usize) -> Money {
         cur_months = 12;
     }
     if months > 0 {
-        mul_rational_dollars(cost, cur_months, months)
+        Money::from_cents(compute_f4562_amortization_current_year(
+            cost.cents(),
+            cur_months,
+            months,
+        ))
     } else if let Some(pct) = get_rate_either(c, p, alt, &format!("{prefix}.percentage"))
         .or_else(|| get_rate_either(c, p, alt, &format!("{item_prefix}.percentage")))
     {
@@ -1360,7 +1398,10 @@ fn register_activity(
         {
             let p = p.to_string();
             move |c| {
-                (c.get_money(&format!("{p}.l2")) - c.get_money(&format!("{p}.l3"))).non_negative()
+                Money::from_cents(compute_f4562_sec179_reduction(
+                    c.get_money(&format!("{p}.l2")).cents(),
+                    c.get_money(&format!("{p}.l3")).cents(),
+                ))
             }
         },
     )?;
@@ -1384,24 +1425,20 @@ fn register_activity(
             let p = p.to_string();
             let alt = alt.to_string();
             move |c| {
-                let base = (c.get_money(&format!("{p}.l1")) - c.get_money(&format!("{p}.l4")))
-                    .non_negative();
-                if base.is_zero() {
-                    return Money::ZERO;
-                }
-                if status(c) == FilingStatus::Mfs {
-                    let pct = get_rate_either(c, &p, &alt, "sec179.mfs_allocation_pct")
-                        .or_else(|| get_rate_either(c, &p, &alt, "sec179.mfs_elected_percentage"))
-                        .or_else(|| c.get("us.f4562.agg.sec179.mfs_allocation_pct").as_rate())
-                        .or_else(|| {
-                            c.get("us.f4562.agg.sec179.mfs_elected_percentage")
-                                .as_rate()
-                        })
-                        .unwrap_or(fp().sec179_mfs_default_rate);
-                    base.mul_rate_dollars(pct)
-                } else {
-                    base
-                }
+                let pct = get_rate_either(c, &p, &alt, "sec179.mfs_allocation_pct")
+                    .or_else(|| get_rate_either(c, &p, &alt, "sec179.mfs_elected_percentage"))
+                    .or_else(|| c.get("us.f4562.agg.sec179.mfs_allocation_pct").as_rate())
+                    .or_else(|| {
+                        c.get("us.f4562.agg.sec179.mfs_elected_percentage")
+                            .as_rate()
+                    })
+                    .unwrap_or(fp().sec179_mfs_default_rate);
+                Money::from_cents(compute_f4562_sec179_dollar_limit(
+                    c.get_money(&format!("{p}.l1")).cents(),
+                    c.get_money(&format!("{p}.l4")).cents(),
+                    status(c) == FilingStatus::Mfs,
+                    to_exact(pct),
+                ))
             }
         },
     )?;
@@ -1417,8 +1454,10 @@ fn register_activity(
         {
             let p = p.to_string();
             move |c| {
-                c.get_money(&format!("{p}.l5"))
-                    .min(c.get_money(&format!("{p}.l8")))
+                Money::from_cents(compute_f4562_sec179_tentative(
+                    c.get_money(&format!("{p}.l5")).cents(),
+                    c.get_money(&format!("{p}.l8")).cents(),
+                ))
             }
         },
     )?;
@@ -1476,7 +1515,10 @@ fn register_activity(
                     c.get_money("us.f4562.return_active_biz_income")
                 };
 
-                biz_inc.non_negative().min(l5)
+                Money::from_cents(compute_f4562_sec179_biz_income_limit(
+                    biz_inc.cents(),
+                    l5.cents(),
+                ))
             }
         },
     )?;
@@ -1492,8 +1534,14 @@ fn register_activity(
         {
             let p = p.to_string();
             move |c| {
-                (c.get_money(&format!("{p}.l9")) + c.get_money(&format!("{p}.l10")))
-                    .min(c.get_money(&format!("{p}.l11")))
+                Money::from_cents(
+                    compute_f4562_sec179_deduction(
+                        c.get_money(&format!("{p}.l9")).cents(),
+                        c.get_money(&format!("{p}.l10")).cents(),
+                        c.get_money(&format!("{p}.l11")).cents(),
+                    )
+                    .l12_deduction_cents,
+                )
             }
         },
     )?;
@@ -1508,9 +1556,14 @@ fn register_activity(
         {
             let p = p.to_string();
             move |c| {
-                ((c.get_money(&format!("{p}.l9")) + c.get_money(&format!("{p}.l10")))
-                    - c.get_money(&format!("{p}.l12")))
-                .non_negative()
+                Money::from_cents(
+                    compute_f4562_sec179_deduction(
+                        c.get_money(&format!("{p}.l9")).cents(),
+                        c.get_money(&format!("{p}.l10")).cents(),
+                        c.get_money(&format!("{p}.l12")).cents(),
+                    )
+                    .l13_carryover_cents,
+                )
             }
         },
     )?;
@@ -1554,19 +1607,20 @@ fn register_activity(
             let p = p.to_string();
             let alt = alt.to_string();
             move |c| {
-                if get_bool_either(c, &p, &alt, "bonus.opt_out_all")
+                let opted_out = get_bool_either(c, &p, &alt, "bonus.opt_out_all")
                     || get_bool_either(c, &p, &alt, "l14.elect_out")
-                    || get_bool_either(c, &p, &alt, "l14a.elect_out")
-                {
-                    return Money::ZERO;
-                }
+                    || get_bool_either(c, &p, &alt, "l14a.elect_out");
                 let qual_basis = get_money_either(c, &p, &alt, "l14a.qualified_property_basis")
                     + get_money_either(c, &p, &alt, "l14.qualified_property_basis")
                     + get_money_either(c, &p, &alt, "bonus.eligible_basis")
                     + get_money_either(c, &p, &alt, "bonus.eligible_basis_post_jan19")
                     + get_money_either(c, &p, &alt, "l14.bonus_acquired_post_jan19_cost");
-                qual_basis.mul_rate_dollars(fp().bonus_rate)
-                    + get_money_either(c, &p, &alt, "l14_user")
+                Money::from_cents(compute_f4562_bonus_depreciation(
+                    qual_basis.cents(),
+                    to_exact(fp().bonus_rate),
+                    opted_out,
+                    get_money_either(c, &p, &alt, "l14_user").cents(),
+                ))
             }
         },
     )?;
@@ -2470,14 +2524,14 @@ fn eval_sec179_item_elected(c: &EvalContext, p: &str, alt: &str, i: usize) -> Mo
             get_money_either(c, p, alt, &format!("sec179.item.{i}.elected_cost"))
         }
     };
-    let bounded = if !cost.is_zero() { raw.min(cost) } else { raw };
-    if get_bool_either(c, p, alt, &format!("sec179.{i}.is_heavy_suv"))
-        || get_bool_either(c, p, alt, &format!("sec179.item.{i}.is_heavy_suv"))
-    {
-        bounded.min(fp().sec179_suv_cap)
-    } else {
-        bounded
-    }
+    let is_heavy_suv = get_bool_either(c, p, alt, &format!("sec179.{i}.is_heavy_suv"))
+        || get_bool_either(c, p, alt, &format!("sec179.item.{i}.is_heavy_suv"));
+    Money::from_cents(compute_f4562_sec179_item_elected(
+        cost.cents(),
+        raw.cents(),
+        is_heavy_suv,
+        fp().sec179_suv_cap.cents(),
+    ))
 }
 
 fn listed_sec179_qualifying_cost(c: &EvalContext, p: &str, alt: &str, v: usize) -> Money {
@@ -2742,7 +2796,12 @@ fn register_return_summary(g: &mut Graph) -> Result<(), GraphError> {
         "max(0, Line 2 - Line 3)",
         C_SEC179,
         &["us.f4562.l2", "us.f4562.l3"],
-        |c| (c.get_money("us.f4562.l2") - c.get_money("us.f4562.l3")).non_negative(),
+        |c| {
+            Money::from_cents(compute_f4562_sec179_reduction(
+                c.get_money("us.f4562.l2").cents(),
+                c.get_money("us.f4562.l3").cents(),
+            ))
+        },
     )?;
 
     money(
@@ -2758,23 +2817,20 @@ fn register_return_summary(g: &mut Graph) -> Result<(), GraphError> {
             "us.f4562.agg.sec179.**",
         ],
         |c| {
-            let base = (c.get_money("us.f4562.l1") - c.get_money("us.f4562.l4")).non_negative();
-            if base.is_zero() {
-                return Money::ZERO;
-            }
-            if status(c) == FilingStatus::Mfs {
-                let pct = c
-                    .get("us.f4562.agg.sec179.mfs_allocation_pct")
-                    .as_rate()
-                    .or_else(|| {
-                        c.get("us.f4562.agg.sec179.mfs_elected_percentage")
-                            .as_rate()
-                    })
-                    .unwrap_or(fp().sec179_mfs_default_rate);
-                base.mul_rate_dollars(pct)
-            } else {
-                base
-            }
+            let pct = c
+                .get("us.f4562.agg.sec179.mfs_allocation_pct")
+                .as_rate()
+                .or_else(|| {
+                    c.get("us.f4562.agg.sec179.mfs_elected_percentage")
+                        .as_rate()
+                })
+                .unwrap_or(fp().sec179_mfs_default_rate);
+            Money::from_cents(compute_f4562_sec179_dollar_limit(
+                c.get_money("us.f4562.l1").cents(),
+                c.get_money("us.f4562.l4").cents(),
+                status(c) == FilingStatus::Mfs,
+                to_exact(pct),
+            ))
         },
     )?;
 
@@ -2785,7 +2841,12 @@ fn register_return_summary(g: &mut Graph) -> Result<(), GraphError> {
         "min(Line 5, Line 8)",
         C_SEC179,
         &["us.f4562.l5", "us.f4562.l8"],
-        |c| c.get_money("us.f4562.l5").min(c.get_money("us.f4562.l8")),
+        |c| {
+            Money::from_cents(compute_f4562_sec179_tentative(
+                c.get_money("us.f4562.l5").cents(),
+                c.get_money("us.f4562.l8").cents(),
+            ))
+        },
     )?;
 
     money(
@@ -2812,7 +2873,10 @@ fn register_return_summary(g: &mut Graph) -> Result<(), GraphError> {
             } else {
                 c.get_money("us.f4562.return_active_biz_income")
             };
-            biz_inc.non_negative().min(l5)
+            Money::from_cents(compute_f4562_sec179_biz_income_limit(
+                biz_inc.cents(),
+                l5.cents(),
+            ))
         },
     )?;
 
@@ -2824,8 +2888,14 @@ fn register_return_summary(g: &mut Graph) -> Result<(), GraphError> {
         C_SEC179,
         &["us.f4562.l9", "us.f4562.l10", "us.f4562.l11"],
         |c| {
-            (c.get_money("us.f4562.l9") + c.get_money("us.f4562.l10"))
-                .min(c.get_money("us.f4562.l11"))
+            Money::from_cents(
+                compute_f4562_sec179_deduction(
+                    c.get_money("us.f4562.l9").cents(),
+                    c.get_money("us.f4562.l10").cents(),
+                    c.get_money("us.f4562.l11").cents(),
+                )
+                .l12_deduction_cents,
+            )
         },
     )?;
 
@@ -2837,9 +2907,14 @@ fn register_return_summary(g: &mut Graph) -> Result<(), GraphError> {
         C_SEC179,
         &["us.f4562.l9", "us.f4562.l10", "us.f4562.l12"],
         |c| {
-            ((c.get_money("us.f4562.l9") + c.get_money("us.f4562.l10"))
-                - c.get_money("us.f4562.l12"))
-            .non_negative()
+            Money::from_cents(
+                compute_f4562_sec179_deduction(
+                    c.get_money("us.f4562.l9").cents(),
+                    c.get_money("us.f4562.l10").cents(),
+                    c.get_money("us.f4562.l12").cents(),
+                )
+                .l13_carryover_cents,
+            )
         },
     )?;
 

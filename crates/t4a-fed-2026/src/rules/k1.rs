@@ -7,6 +7,9 @@
 use super::{bool_node, money};
 use t4a_graph::{EvalContext, Graph, GraphError, Value};
 use t4a_money::Money;
+use t4a_tax_kernel::business_assets::{
+    K1EntityKindKernel, K1SlotInputKernel, compute_k1_aggregate,
+};
 
 pub const MAX_K1_FORMS: usize = 5;
 
@@ -189,9 +192,9 @@ fn eval_k1(c: &EvalContext, emit_diags: bool) -> K1Eval {
         in_scope: true,
         ..K1Eval::default()
     };
-    let mut total_royalties = Money::ZERO;
+    let mut slots = [K1SlotInputKernel::empty(); MAX_K1_FORMS];
 
-    for i in 0..MAX_K1_FORMS {
+    for (i, slot) in slots.iter_mut().enumerate() {
         let p = format!("us.k1.{i}");
         let raw_entity_val = c.get(&format!("{p}.entity_type"));
         let parsed_entity = EntityKind::from_value(raw_entity_val);
@@ -361,77 +364,32 @@ fn eval_k1(c: &EvalContext, emit_diags: bool) -> K1Eval {
             .get(&format!("{p}.is_passive"))
             .as_bool()
             .unwrap_or(!mat_part);
+        let owner = c.get_str(&format!("{p}.owner")).unwrap_or("taxpayer");
 
-        match entity {
-            EntityKind::Partnership1065 | EntityKind::SCorp1120S => {
-                if passive {
-                    if ordinary >= Money::ZERO {
-                        out.part2_passive_income += ordinary;
-                    } else {
-                        out.part2_passive_loss += -ordinary;
-                    }
-                } else if ordinary >= Money::ZERO {
-                    out.part2_nonpassive_income += ordinary;
-                } else {
-                    out.part2_nonpassive_loss += -ordinary;
-                }
-                for rental in [rental_re, other_rental] {
-                    if rental >= Money::ZERO {
-                        out.part2_passive_income += rental;
-                    } else {
-                        out.part2_passive_loss += -rental;
-                    }
-                }
-                if entity == EntityKind::Partnership1065 {
-                    out.part2_nonpassive_income += guaranteed.non_negative();
-                }
-                let roy_pos = royalties.non_negative();
-                out.part1_royalties += roy_pos;
-                total_royalties += roy_pos;
-            }
-            EntityKind::TrustEstate1041 => {
-                if passive {
-                    if ordinary >= Money::ZERO {
-                        out.part3_passive_income += ordinary;
-                    } else {
-                        out.part3_passive_loss += -ordinary;
-                    }
-                } else if ordinary >= Money::ZERO {
-                    out.part3_nonpassive_income += ordinary;
-                } else {
-                    out.part3_nonpassive_loss += -ordinary;
-                }
-                for rental in [rental_re, other_rental] {
-                    if rental >= Money::ZERO {
-                        out.part3_passive_income += rental;
-                    } else {
-                        out.part3_passive_loss += -rental;
-                    }
-                }
-                if royalties >= Money::ZERO {
-                    out.part3_nonpassive_income += royalties;
-                    total_royalties += royalties;
-                } else {
-                    out.part3_nonpassive_loss += -royalties;
-                }
-            }
-        }
-
-        out.total_interest += interest.non_negative();
-        out.total_tax_exempt_interest += tax_exempt.non_negative();
-        out.total_ordinary_dividends += ord_div.non_negative();
-        out.total_qualified_dividends += qual_div.non_negative();
-        out.total_st_cap_gain += st_cg;
-        out.total_lt_cap_gain += lt_cg;
-
-        if entity == EntityKind::Partnership1065 && !se.is_zero() {
-            let owner = c.get_str(&format!("{p}.owner")).unwrap_or("taxpayer");
-            if owner == "spouse" {
-                out.se_spouse += se;
-            } else {
-                out.se_taxpayer += se;
-            }
-        }
+        *slot = K1SlotInputKernel {
+            active: true,
+            entity: match entity {
+                EntityKind::Partnership1065 => K1EntityKindKernel::Partnership1065,
+                EntityKind::SCorp1120S => K1EntityKindKernel::SCorp1120S,
+                EntityKind::TrustEstate1041 => K1EntityKindKernel::TrustEstate1041,
+            },
+            is_passive: passive,
+            owner_is_spouse: owner == "spouse",
+            ordinary_income_cents: ordinary.cents(),
+            net_rental_real_estate_cents: rental_re.cents(),
+            other_rental_income_cents: other_rental.cents(),
+            guaranteed_payments_cents: guaranteed.cents(),
+            royalties_cents: royalties.cents(),
+            interest_cents: interest.cents(),
+            tax_exempt_interest_cents: tax_exempt.cents(),
+            ordinary_dividends_cents: ord_div.cents(),
+            qualified_dividends_cents: qual_div.cents(),
+            st_cap_gain_cents: st_cg.cents(),
+            lt_cap_gain_cents: lt_cg.cents(),
+            se_earnings_cents: se.cents(),
+            sec_179_deduction_cents: sec_179.cents(),
+            reit_dividends_cents: reit.cents(),
+        };
 
         out.qbi[i] = K1QbiSlot {
             income: qbi_inc,
@@ -440,12 +398,30 @@ fn eval_k1(c: &EvalContext, emit_diags: bool) -> K1Eval {
             is_sstb: qbi_sstb,
             is_active: !passive && !qbi_inc.is_zero(),
         };
-        out.total_reit_dividends += reit;
     }
 
-    let total_passive_income = out.part2_passive_income + out.part3_passive_income;
-    let total_passive_loss = out.part2_passive_loss + out.part3_passive_loss;
-    if total_passive_loss > total_passive_income {
+    let agg = compute_k1_aggregate(&slots);
+    out.part1_royalties = Money::from_cents(agg.part1_royalties_cents);
+    out.part2_passive_income = Money::from_cents(agg.part2_passive_income_cents);
+    out.part2_passive_loss = Money::from_cents(agg.part2_passive_loss_cents);
+    out.part2_nonpassive_income = Money::from_cents(agg.part2_nonpassive_income_cents);
+    out.part2_nonpassive_loss = Money::from_cents(agg.part2_nonpassive_loss_cents);
+    out.part3_passive_income = Money::from_cents(agg.part3_passive_income_cents);
+    out.part3_passive_loss = Money::from_cents(agg.part3_passive_loss_cents);
+    out.part3_nonpassive_income = Money::from_cents(agg.part3_nonpassive_income_cents);
+    out.part3_nonpassive_loss = Money::from_cents(agg.part3_nonpassive_loss_cents);
+    out.total_interest = Money::from_cents(agg.total_interest_cents);
+    out.total_tax_exempt_interest = Money::from_cents(agg.total_tax_exempt_interest_cents);
+    out.total_ordinary_dividends = Money::from_cents(agg.total_ordinary_dividends_cents);
+    out.total_qualified_dividends = Money::from_cents(agg.total_qualified_dividends_cents);
+    out.total_st_cap_gain = Money::from_cents(agg.total_st_cap_gain_cents);
+    out.total_lt_cap_gain = Money::from_cents(agg.total_lt_cap_gain_cents);
+    out.se_taxpayer = Money::from_cents(agg.se_taxpayer_cents);
+    out.se_spouse = Money::from_cents(agg.se_spouse_cents);
+    out.total_reit_dividends = Money::from_cents(agg.total_reit_dividends_cents);
+    out.nii = Money::from_cents(agg.nii_cents);
+
+    if agg.net_passive_loss_exceeds_income {
         out.in_scope = false;
         if emit_diags {
             c.emit_unsupported(
@@ -459,7 +435,6 @@ fn eval_k1(c: &EvalContext, emit_diags: bool) -> K1Eval {
         }
     }
 
-    out.nii = (total_passive_income - total_passive_loss).non_negative() + total_royalties;
     out
 }
 

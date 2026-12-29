@@ -11,7 +11,23 @@ use super::{bool_node, doc_owner_matches, money, status, unsupported};
 use crate::{Params, Phase2Params, Phase4Params};
 use t4a_graph::{Date, EvalContext, Graph, GraphError, Value};
 use t4a_model::FilingStatus;
-use t4a_money::{Money, Rate};
+use t4a_money::{ExactRate, Money, Rate};
+use t4a_tax_kernel::business_assets::{
+    F8829TierExpensesInputKernel, compute_f8829_business_use_pct, compute_f8829_expense_tiers,
+    compute_f8829_part3_depreciation, compute_f8829_salt_ws_split,
+    compute_f8829_step1_mip_allowable,
+};
+
+fn to_exact(r: Rate) -> ExactRate {
+    ExactRate {
+        num: r.numerator(),
+        den: r.denominator(),
+    }
+}
+
+fn from_exact(e: ExactRate) -> Rate {
+    Rate::new(e.num, e.den)
+}
 
 const CITE: &str = "irs.f8829.2026, Lines 1-44; irs.dft.i8829.2026, pp. 1-7; congress.pl119-21.2025 §§ 70108, 70120; irs.p946.2025, Table A-7a";
 pub const MAX_HOMES: usize = 4;
@@ -249,9 +265,6 @@ fn estimated_itemizes(c: &EvalContext, agi: Money) -> bool {
 }
 
 fn step1_mip_allowable(c: &EvalContext, raw_mip: Money, step1_agi: Money) -> Money {
-    if raw_mip <= Money::ZERO {
-        return Money::ZERO;
-    }
     let mip = &Phase2Params::load().mip;
     let fs = status(c);
     let (thresh, step) = if fs == FilingStatus::Mfs {
@@ -259,15 +272,12 @@ fn step1_mip_allowable(c: &EvalContext, raw_mip: Money, step1_agi: Money) -> Mon
     } else {
         (mip.threshold_other, mip.step_other)
     };
-    let excess = (step1_agi.non_negative() - thresh).non_negative();
-    if excess.is_zero() {
-        return raw_mip.round_dollars();
-    }
-    let step_c = step.cents();
-    let steps = (excess.cents() + step_c - 1) / step_c;
-    let pct_num = steps.min(10);
-    let disallowed = raw_mip.mul_rate_dollars(Rate::new(i128::from(pct_num), 10));
-    (raw_mip.round_dollars() - disallowed).non_negative()
+    Money::from_cents(compute_f8829_step1_mip_allowable(
+        raw_mip.cents(),
+        step1_agi.cents(),
+        thresh.cents(),
+        step.cents(),
+    ))
 }
 
 #[derive(Debug, Clone)]
@@ -460,47 +470,53 @@ fn eval_part2_to_part4(
     l31: Money,
     l35_override: Money,
 ) -> Part2To4Result {
-    let l12_a = l9_a + l11_a;
-    let l12_b = l9_b + l10_b + l11_b;
-    let l13 = l12_b.mul_rate_dollars(l7);
-    let l14 = l12_a + l13;
-    let l15 = (l8 - l14).non_negative();
-
-    let l23_a = l17_a + l18_a + l19_a + l20_a + l21_a + l22_a;
-    let l23_b = l16_b + l17_b + l18_b + l19_b + l20_b + l21_b + l22_b;
-    let l24 = l23_b.mul_rate_dollars(l7);
-    let l26 = l23_a + l24 + l25;
-    let l27 = l15.min(l26);
-    let l28 = (l15 - l27).non_negative();
-
-    let l32 = l29 + l30 + l31;
-    let l33 = l28.min(l32);
-    let l34 = l14 + l27 + l33;
-    let l35 = l35_override;
-    let l36 = (l34 - l35).non_negative();
-
-    let l43 = (l26 - l27).non_negative();
-    let l44 = (l32 - l33).non_negative();
+    let k = compute_f8829_expense_tiers(F8829TierExpensesInputKernel {
+        l7_business_pct: to_exact(l7),
+        l8_tentative_profit_cents: l8.cents(),
+        l9_a_cents: l9_a.cents(),
+        l9_b_cents: l9_b.cents(),
+        l10_b_cents: l10_b.cents(),
+        l11_a_cents: l11_a.cents(),
+        l11_b_cents: l11_b.cents(),
+        l16_b_cents: l16_b.cents(),
+        l17_a_cents: l17_a.cents(),
+        l17_b_cents: l17_b.cents(),
+        l18_a_cents: l18_a.cents(),
+        l18_b_cents: l18_b.cents(),
+        l19_a_cents: l19_a.cents(),
+        l19_b_cents: l19_b.cents(),
+        l20_a_cents: l20_a.cents(),
+        l20_b_cents: l20_b.cents(),
+        l21_a_cents: l21_a.cents(),
+        l21_b_cents: l21_b.cents(),
+        l22_a_cents: l22_a.cents(),
+        l22_b_cents: l22_b.cents(),
+        l25_prior_op_carryover_cents: l25.cents(),
+        l29_excess_casualty_cents: l29.cents(),
+        l30_depreciation_cents: l30.cents(),
+        l31_prior_depr_carryover_cents: l31.cents(),
+        l35_override_cents: l35_override.cents(),
+    });
 
     Part2To4Result {
-        l12_a,
-        l12_b,
-        l13,
-        l14,
-        l15,
-        l23_a,
-        l23_b,
-        l24,
-        l26,
-        l27,
-        l28,
-        l32,
-        l33,
-        l34,
-        l35,
-        l36,
-        l43,
-        l44,
+        l12_a: Money::from_cents(k.l12_a_cents),
+        l12_b: Money::from_cents(k.l12_b_cents),
+        l13: Money::from_cents(k.l13_cents),
+        l14: Money::from_cents(k.l14_cents),
+        l15: Money::from_cents(k.l15_cents),
+        l23_a: Money::from_cents(k.l23_a_cents),
+        l23_b: Money::from_cents(k.l23_b_cents),
+        l24: Money::from_cents(k.l24_cents),
+        l26: Money::from_cents(k.l26_cents),
+        l27: Money::from_cents(k.l27_cents),
+        l28: Money::from_cents(k.l28_cents),
+        l32: Money::from_cents(k.l32_cents),
+        l33: Money::from_cents(k.l33_cents),
+        l34: Money::from_cents(k.l34_cents),
+        l35: Money::from_cents(k.l35_cents),
+        l36: Money::from_cents(k.l36_cents),
+        l43: Money::from_cents(k.l43_cents),
+        l44: Money::from_cents(k.l44_cents),
     }
 }
 
@@ -543,30 +559,25 @@ fn eval_home(c: &EvalContext, h: usize, emit_diags: bool) -> F8829Eval {
         }
     }
 
-    let l3 = Rate::new(
-        l1.numerator() * l2.denominator(),
-        l1.denominator() * l2.numerator(),
-    );
-
     let is_daycare = c.get_bool(&format!("{hp}.is_daycare_nonexclusive"));
-    let (l4, l5, l6, l7) = if is_daycare {
-        let days = c.get_integer(&format!("{hp}.daycare_days")).max(0);
-        let hours = c.get_integer(&format!("{hp}.daycare_hours_per_day")).max(0);
-        let avail_days = c
-            .get(&format!("{hp}.daycare_days_available"))
+    let bu = compute_f8829_business_use_pct(
+        to_exact(l1),
+        to_exact(l2),
+        is_daycare,
+        c.get_integer(&format!("{hp}.daycare_days")),
+        c.get_integer(&format!("{hp}.daycare_hours_per_day")),
+        c.get(&format!("{hp}.daycare_days_available"))
             .as_integer()
-            .unwrap_or(p.days_in_year)
-            .max(1);
-        let hrs = days * hours;
-        let denom = p.hours_per_day * avail_days;
-        let l4_r = Rate::new(i128::from(hrs), 1);
-        let l5_r = Rate::new(i128::from(denom), 1);
-        let l6_r = Rate::new(i128::from(hrs), i128::from(denom));
-        let l7_r = l3 * l6_r;
-        (l4_r, l5_r, l6_r, l7_r)
-    } else {
-        (Rate::ZERO, Rate::ZERO, Rate::ZERO, l3)
-    };
+            .unwrap_or(p.days_in_year),
+        p.hours_per_day,
+    );
+    let (l3, l4, l5, l6, l7) = (
+        from_exact(bu.l3_area_pct),
+        from_exact(bu.l4_daycare_hours),
+        from_exact(bu.l5_avail_hours),
+        from_exact(bu.l6_time_pct),
+        from_exact(bu.l7_business_pct),
+    );
 
     let l29_schc = if schc_idx < MAX_BUSINESSES {
         c.get_money(&format!("us.schc.{schc_idx}.l29"))
@@ -659,15 +670,21 @@ fn eval_home(c: &EvalContext, h: usize, emit_diags: bool) -> F8829Eval {
     let adj_basis = c
         .get_money(&format!("{hp}.home_adjusted_basis"))
         .non_negative();
-    let l37 = match c.get(&format!("{hp}.home_fmv_at_first_use")).as_money() {
-        Some(fmv) => adj_basis.min(fmv.non_negative()),
-        None => adj_basis,
-    };
+    let fmv_opt = c.get(&format!("{hp}.home_fmv_at_first_use")).as_money();
     let l38 = c
         .get_money(&format!("{hp}.land_value_at_first_use"))
         .non_negative();
-    let l39 = (l37 - l38).non_negative();
-    let l40 = l39.mul_rate_dollars(l7);
+    let pre_depr = compute_f8829_part3_depreciation(
+        adj_basis.cents(),
+        fmv_opt.is_some(),
+        fmv_opt.unwrap_or(Money::ZERO).cents(),
+        l38.cents(),
+        to_exact(l7),
+        ExactRate::ZERO,
+    );
+    let l37 = Money::from_cents(pre_depr.l37_basis_or_fmv_cents);
+    let l39 = Money::from_cents(pre_depr.l39_building_basis_cents);
+    let l40 = Money::from_cents(pre_depr.l40_business_basis_cents);
 
     let is_qpp = c.get_bool(&format!("{hp}.is_qpp_sec168n"));
     let has_imp = c.get_bool(&format!("{hp}.has_post_start_improvements"));
@@ -724,7 +741,17 @@ fn eval_home(c: &EvalContext, h: usize, emit_diags: bool) -> F8829Eval {
     } else {
         Rate::ZERO
     };
-    let l42 = l40.mul_rate_dollars(l41);
+    let l42 = Money::from_cents(
+        compute_f8829_part3_depreciation(
+            adj_basis.cents(),
+            fmv_opt.is_some(),
+            fmv_opt.unwrap_or(Money::ZERO).cents(),
+            l38.cents(),
+            to_exact(l7),
+            to_exact(l41),
+        )
+        .l42_depreciation_cents,
+    );
     let l30 = l42;
 
     // Operating expenses Lines 18–22, 25, 31
@@ -811,9 +838,11 @@ fn eval_home(c: &EvalContext, h: usize, emit_diags: bool) -> F8829Eval {
             let mut final_l17_a = ws_l6;
 
             for iter_idx in 0..p.max_iterations {
-                let l9_cur = (cur_ws_l8 - ws_l7a).non_negative();
-                let l11_a_cur = ws_l6.min(l9_cur);
-                let l17_a_cur = (ws_l6 - l11_a_cur).non_negative();
+                let split =
+                    compute_f8829_salt_ws_split(cur_ws_l8.cents(), ws_l6.cents(), ws_l7a.cents());
+                let l9_cur = Money::from_cents(split.ws_l9_headroom_cents);
+                let l11_a_cur = Money::from_cents(split.l11_a_tier1_cents);
+                let l17_a_cur = Money::from_cents(split.l17_a_tier2_cents);
 
                 let cur = eval_part2_to_part4(
                     l7,
@@ -863,9 +892,14 @@ fn eval_home(c: &EvalContext, h: usize, emit_diags: bool) -> F8829Eval {
                     && (next_ws_l8 - cur_ws_l8).abs() <= p.iteration_tolerance
                 {
                     cur_ws_l8 = next_ws_l8;
-                    final_ws_l9 = (cur_ws_l8 - ws_l7a).non_negative();
-                    final_l11_a = ws_l6.min(final_ws_l9);
-                    final_l17_a = (ws_l6 - final_l11_a).non_negative();
+                    let split = compute_f8829_salt_ws_split(
+                        cur_ws_l8.cents(),
+                        ws_l6.cents(),
+                        ws_l7a.cents(),
+                    );
+                    final_ws_l9 = Money::from_cents(split.ws_l9_headroom_cents);
+                    final_l11_a = Money::from_cents(split.l11_a_tier1_cents);
+                    final_l17_a = Money::from_cents(split.l17_a_tier2_cents);
                     break;
                 }
                 cur_ws_l8 = next_ws_l8.min(salt_max_cap).max(salt_floor);
