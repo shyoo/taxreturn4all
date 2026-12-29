@@ -10,3 +10,5 @@ import T4A.Spec.ApportionmentOstc
 import T4A.Spec.CoreForms
 import T4A.Spec.QbiAmtHsa
 import T4A.Spec.SchedulesAce
+import T4A.Spec.InternationalBusiness
+import T4A.Spec.FamilyEducationPenalties
