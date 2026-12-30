@@ -6,6 +6,13 @@ and keep `HANDOFF.md` under 200 lines for current state and next steps only.
 
 ## History
 
+- **GitHub CI & Test Performance Optimization (`t1792`, `2026-12-29`):**
+  - Measured CI baseline on run `52632020107` / `52632016009`: `rust · tests` `700s` (`build=535.40s`, `exec=162.85s` — 20+ workspace `.rlib`s uncached by `rust-cache` + 4-vCPU `2x4x4=32` thread oversubscription), `e2e · windows-latest` `589s` (`build=7m19s`, `playwright=2.5m` at 2 workers), `e2e · ubuntu-latest` `382s` (`build=4m05s`, `playwright=2.3m`), `desktop · windows-latest` `502s` release build, `nightly · invariants` `274s` (`232s` compile), `nightly · mutants` `331s`, and `nightly · kani` `280s`.
+  - Added `mozilla-actions/sccache-action@v0.0.11` (`v0.23.0`, `SCCACHE_GHA_ENABLED=true`, `CARGO_INCREMENTAL=0`, `RUSTC_WRAPPER=""` on clippy steps) across `ci.yml` (`check`, `formal`, `e2e`, `desktop`) and `nightly-assurance.yml` (`formal-and-scorecard`, `invariants-and-audit`) to cache compiled workspace `.rlib` crates across jobs and runs.
+  - Added a fail-safe `changes` detection job in `ci.yml` gating `check` (`rust_engine`), `formal`, `e2e`, and `desktop` (`app_or_engine`) while keeping `web` running on every push/PR.
+  - Raised CI Playwright workers (`2 -> 4` on 4-vCPU runners via `app/playwright.config.ts` and `PW_WORKERS: "4"` + `T4A_E2E_FAST_REPORTER: "1"` in `ci.yml`) and cached Playwright Chromium binaries on Linux and Windows.
+  - Extracted `compute_parallel_budget` in `xtask/src/landing.rs` (4-vCPU `test-fast` uses `(2, 2, 2, 3)` instead of `2x4x4=32` threads, preserving workstation throughput), printed top-5 slowest binaries from `test-fast`, added `-j 2` to `cargo mutants`, and added `~/.kani` caching + 2× parallel harness execution (`6 GiB` `ulimit -v`) in `nightly-assurance.yml`.
+
 - **Phase 1B Aeneas Code-Linked Lean 4 Proofs for `t4a-money-core` & CI Green Baseline (`t1792`, `2026-12-29`):**
   - Confirmed GitHub Actions all green on `efda7fc6c`: `CI` `7/7`, `Aeneas Extraction` `1/1` (run `52632019850`, artifact `aeneas-lean-generated`), and `Nightly Assurance` `6/6` (run `52632016009`, incl. `18` Kani harnesses and `cargo-mutants`).
   - Added `/formal/aeneas/.lake/` to `.gitignore`; upgraded `xtask/src/formal.rs` with `ensure_aeneas_cache` (`lake exe cache get` Mathlib4 pre-fetch), `--crate` selective import, `*_Template.lean` scanner skipping (preserving strict zero-`sorry`/zero-`admit`/zero-`axiom` enforcement on all real Lean files), accurate `formal-coverage` counts (`extracted_crates`, `lean_files`, `proof_files`, `proof_theorems`, `tcb`), and pinned `DEFAULT_AENEAS_LAKEFILE` (`AeneasVerif/aeneas@b8ec57b5a8512e6d1a9dead60da7dca591be77ab`, `subDir = "backends/lean"`).

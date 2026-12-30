@@ -22,10 +22,18 @@ jobs:
     name: nightly · formal & scorecard
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      SCCACHE_GHA_ENABLED: "true"
+      RUSTC_WRAPPER: "sccache"
+      CARGO_INCREMENTAL: "0"
     steps:
       - uses: actions/checkout@v4
 
       - uses: dtolnay/rust-toolchain@stable
+
+      - uses: mozilla-actions/sccache-action@v0.0.11
+        with:
+          version: "v0.23.0"
 
       - uses: Swatinem/rust-cache@v2
         with:
@@ -128,6 +136,7 @@ jobs:
       - name: Run targeted cargo-mutants slice on pure kernels
         run: |
           cargo mutants \
+            -j 2 \
             -p t4a-money-core \
             -p t4a-tax-kernel \
             --file crates/t4a-money-core/src/lib.rs \
@@ -170,13 +179,23 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         if: steps.detect.outputs.count != '0'
 
-      - name: Install Kani verifier
+      - name: Cache Kani verifier
+        id: kani-cache
         if: steps.detect.outputs.count != '0'
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.kani
+            ~/.cargo/bin/cargo-kani
+          key: kani-${{ runner.os }}-v1
+
+      - name: Install Kani verifier
+        if: steps.detect.outputs.count != '0' && steps.kani-cache.outputs.cache-hit != 'true'
         run: |
           cargo install --locked kani-verifier
           cargo kani setup
 
-      - name: Run Kani proofs (per-harness with memory/time guards)
+      - name: Run Kani proofs (2x parallel per-harness with memory/time guards)
         if: steps.detect.outputs.count != '0'
         timeout-minutes: 25
         env:
@@ -186,23 +205,40 @@ jobs:
           failed=0
           for pkg in t4a-money t4a-graph t4a-model t4a-session; do
             file="crates/$pkg/src/kani_proofs.rs"
-            harnesses=$(awk '/#\[kani::proof\]/{flag=1; next} flag && /^fn /{sub(/^fn /,""); sub(/\(.*/,""); print; flag=0}' "$file")
-            echo "=== Kani package: $pkg ==="
+            mapfile -t harnesses < <(awk '/#\[kani::proof\]/{flag=1; next} flag && /^fn /{sub(/^fn /,""); sub(/\(.*/,""); print; flag=0}' "$file")
+            echo "=== Kani package: $pkg (${#harnesses[@]} harnesses) ==="
             if ! cargo kani -p "$pkg" --only-codegen; then
               echo "::error::[FAIL] codegen failed for $pkg"
               failed=1
               continue
             fi
-            for h in $harnesses; do
-              echo "--- [$pkg] $h ---"
-              t0=$(date +%s)
-              if ( ulimit -v 8388608; timeout 120 cargo kani -p "$pkg" --harness "$h" ); then
-                dt=$(( $(date +%s) - t0 ))
-                echo "[PASS] $pkg::$h (${dt}s)"
-              else
-                rc=$?
-                dt=$(( $(date +%s) - t0 ))
-                echo "::error::[FAIL rc=$rc] $pkg::$h (${dt}s)"
+            pids=()
+            for h in "${harnesses[@]}"; do
+              (
+                echo "--- [$pkg] $h ---"
+                t0=$(date +%s)
+                if ( ulimit -v 6291456; timeout 120 cargo kani -p "$pkg" --harness "$h" ); then
+                  dt=$(( $(date +%s) - t0 ))
+                  echo "[PASS] $pkg::$h (${dt}s)"
+                else
+                  rc=$?
+                  dt=$(( $(date +%s) - t0 ))
+                  echo "::error::[FAIL rc=$rc] $pkg::$h (${dt}s)"
+                  exit "$rc"
+                fi
+              ) &
+              pids+=($!)
+              if [ "${#pids[@]}" -ge 2 ]; then
+                for pid in "${pids[@]}"; do
+                  if ! wait "$pid"; then
+                    failed=1
+                  fi
+                done
+                pids=()
+              fi
+            done
+            for pid in "${pids[@]}"; do
+              if ! wait "$pid"; then
                 failed=1
               fi
             done
@@ -230,10 +266,18 @@ jobs:
     name: nightly · invariants & node expectation audit
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      SCCACHE_GHA_ENABLED: "true"
+      RUSTC_WRAPPER: "sccache"
+      CARGO_INCREMENTAL: "0"
     steps:
       - uses: actions/checkout@v4
 
       - uses: dtolnay/rust-toolchain@stable
+
+      - uses: mozilla-actions/sccache-action@v0.0.11
+        with:
+          version: "v0.23.0"
 
       - uses: Swatinem/rust-cache@v2
         with:

@@ -19,6 +19,76 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  changes:
+    name: changes · detect
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      rust_engine: ${{ steps.filter.outputs.rust_engine }}
+      app_or_engine: ${{ steps.filter.outputs.app_or_engine }}
+      formal: ${{ steps.filter.outputs.formal }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - id: filter
+        shell: bash
+        run: |
+          set -euo pipefail
+          emit_all_true() {
+            {
+              echo "rust_engine=true"
+              echo "app_or_engine=true"
+              echo "formal=true"
+            } >> "$GITHUB_OUTPUT"
+            echo "changes: defaulting all to true ($1)"
+          }
+
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            emit_all_true "workflow_dispatch"
+            exit 0
+          fi
+
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            BASE="${{ github.event.pull_request.base.sha }}"
+          else
+            BEFORE="${{ github.event.before }}"
+            if [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ]; then
+              BASE="$BEFORE"
+            else
+              BASE="HEAD~1"
+            fi
+          fi
+
+          CHANGED="$(git diff --name-only "$BASE" HEAD 2>/dev/null || true)"
+          if [ -z "$CHANGED" ]; then
+            emit_all_true "empty or unavailable diff vs $BASE"
+            exit 0
+          fi
+
+          echo "Changed files vs $BASE:"
+          echo "$CHANGED"
+
+          match() {
+            if printf '%s\n' "$CHANGED" | grep -Eq "$1"; then
+              echo "true"
+            else
+              echo "false"
+            fi
+          }
+
+          RUST_ENGINE="$(match '^(crates/|xtask/|fixtures/|forms/|research/|Cargo\.toml|Cargo\.lock|HANDOFF\.md|\.github/workflows/ci\.yml)')"
+          APP_OR_ENGINE="$(match '^(app/|crates/|forms/|Cargo\.toml|Cargo\.lock|scripts/(version\.mjs|build-macos\.sh)|\.github/workflows/ci\.yml)')"
+          FORMAL="$(match '^(formal/|crates/|xtask/|research/|Cargo\.toml|Cargo\.lock|\.github/workflows/ci\.yml)')"
+
+          {
+            echo "rust_engine=${RUST_ENGINE}"
+            echo "app_or_engine=${APP_OR_ENGINE}"
+            echo "formal=${FORMAL}"
+          } >> "$GITHUB_OUTPUT"
+          echo "Detected: rust_engine=${RUST_ENGINE} app_or_engine=${APP_OR_ENGINE} formal=${FORMAL}"
+
   web:
     name: web · lint
     runs-on: ubuntu-latest
@@ -53,14 +123,24 @@ jobs:
 
   check:
     name: rust · tests
+    needs: [changes]
+    if: needs.changes.outputs.rust_engine == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    env:
+      SCCACHE_GHA_ENABLED: "true"
+      RUSTC_WRAPPER: "sccache"
+      CARGO_INCREMENTAL: "0"
     steps:
       - uses: actions/checkout@v4
 
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: clippy
+
+      - uses: mozilla-actions/sccache-action@v0.0.11
+        with:
+          version: "v0.23.0"
 
       - uses: Swatinem/rust-cache@v2
         with:
@@ -69,16 +149,28 @@ jobs:
             . -> target
 
       - run: cargo clippy --workspace --all-targets -- -D warnings
+        env:
+          RUSTC_WRAPPER: ""
       - run: cargo xtask test-fast
 
   formal:
     name: formal · z3 · tla+ · lean 4
+    needs: [changes]
+    if: needs.changes.outputs.formal == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      SCCACHE_GHA_ENABLED: "true"
+      RUSTC_WRAPPER: "sccache"
+      CARGO_INCREMENTAL: "0"
     steps:
       - uses: actions/checkout@v4
 
       - uses: dtolnay/rust-toolchain@stable
+
+      - uses: mozilla-actions/sccache-action@v0.0.11
+        with:
+          version: "v0.23.0"
 
       - uses: Swatinem/rust-cache@v2
         with:
@@ -123,16 +215,28 @@ jobs:
 
   e2e:
     name: e2e · ${{ matrix.os }}
+    needs: [changes]
+    if: needs.changes.outputs.app_or_engine == 'true'
     timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
+    env:
+      SCCACHE_GHA_ENABLED: "true"
+      RUSTC_WRAPPER: "sccache"
+      CARGO_INCREMENTAL: "0"
+      PW_WORKERS: "4"
+      T4A_E2E_FAST_REPORTER: "1"
     steps:
       - uses: actions/checkout@v4
 
       - uses: dtolnay/rust-toolchain@stable
+
+      - uses: mozilla-actions/sccache-action@v0.0.11
+        with:
+          version: "v0.23.0"
 
       - uses: Swatinem/rust-cache@v2
         with:
@@ -148,13 +252,34 @@ jobs:
 
       - run: npm --prefix app ci
 
-      - name: Install Playwright Chromium (Linux)
+      - name: Cache Playwright Chromium (Linux)
+        id: pw-cache-linux
         if: runner.os == 'Linux'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('app/package-lock.json') }}
+
+      - name: Cache Playwright Chromium (Windows)
+        id: pw-cache-win
+        if: runner.os == 'Windows'
+        uses: actions/cache@v4
+        with:
+          path: ~/AppData/Local/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('app/package-lock.json') }}
+
+      - name: Install Playwright Chromium system deps (Linux cache hit)
+        if: runner.os == 'Linux' && steps.pw-cache-linux.outputs.cache-hit == 'true'
+        working-directory: app
+        run: npx playwright install-deps chromium
+
+      - name: Install Playwright Chromium (Linux cache miss)
+        if: runner.os == 'Linux' && steps.pw-cache-linux.outputs.cache-hit != 'true'
         working-directory: app
         run: npx playwright install --with-deps chromium
 
-      - name: Install Playwright Chromium
-        if: runner.os != 'Linux'
+      - name: Install Playwright Chromium (Windows cache miss)
+        if: runner.os == 'Windows' && steps.pw-cache-win.outputs.cache-hit != 'true'
         working-directory: app
         run: npx playwright install chromium
 
@@ -171,18 +296,28 @@ jobs:
 
   desktop:
     name: desktop · ${{ matrix.os }}
+    needs: [changes]
+    if: needs.changes.outputs.app_or_engine == 'true'
     timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
         os: [windows-latest, macos-latest]
     runs-on: ${{ matrix.os }}
+    env:
+      SCCACHE_GHA_ENABLED: "true"
+      RUSTC_WRAPPER: "sccache"
+      CARGO_INCREMENTAL: "0"
     steps:
       - uses: actions/checkout@v4
 
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: clippy
+
+      - uses: mozilla-actions/sccache-action@v0.0.11
+        with:
+          version: "v0.23.0"
 
       - uses: Swatinem/rust-cache@v2
         with:
@@ -200,6 +335,8 @@ jobs:
       - run: npm --prefix app ci
       - run: npm --prefix app run build
       - run: cargo clippy --manifest-path app/src-tauri/Cargo.toml --all-targets -- -D warnings
+        env:
+          RUSTC_WRAPPER: ""
       - run: cargo test --manifest-path app/src-tauri/Cargo.toml
 
       - name: Build Windows desktop installers

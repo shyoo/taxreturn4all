@@ -181,6 +181,41 @@ fn compile_and_collect_test_binaries(root: &Path) -> Result<Vec<TestBinary>, Str
     Ok(binaries)
 }
 
+pub(crate) fn compute_parallel_budget(
+    cpus: usize,
+    jobs: Option<usize>,
+    bin_count: usize,
+    parallel_with_e2e: bool,
+) -> (usize, usize, usize, usize) {
+    let (concurrency, per_bin_threads, default_inner_threads, heavy_inner_threads) =
+        if parallel_with_e2e {
+            (
+                jobs.unwrap_or_else(|| (cpus / 4).clamp(2, 5))
+                    .min(bin_count),
+                (cpus / 4).clamp(4, 6),
+                (cpus / 6).clamp(2, 4),
+                (cpus / 3).clamp(4, 8),
+            )
+        } else if cpus <= 4 {
+            // Avoid oversubscribing 4-vCPU CI runners (previously 2x4x4 = 32 threads).
+            (jobs.unwrap_or(2).min(bin_count), 2, 2, 3)
+        } else {
+            (
+                jobs.unwrap_or_else(|| (cpus / 4).clamp(2, 4))
+                    .min(bin_count),
+                (cpus / 3).clamp(4, 6),
+                (cpus / 4).clamp(3, 5),
+                (cpus / 2).clamp(4, 8),
+            )
+        };
+    (
+        concurrency,
+        per_bin_threads,
+        default_inner_threads,
+        heavy_inner_threads,
+    )
+}
+
 fn execute_binaries_parallel(
     binaries: &[TestBinary],
     jobs: Option<usize>,
@@ -191,23 +226,7 @@ fn execute_binaries_parallel(
     }
     let cpus = std::thread::available_parallelism().map_or(2, |n| n.get());
     let (concurrency, per_bin_threads, default_inner_threads, heavy_inner_threads) =
-        if parallel_with_e2e {
-            (
-                jobs.unwrap_or_else(|| (cpus / 4).clamp(2, 5))
-                    .min(binaries.len()),
-                (cpus / 4).clamp(4, 6),
-                (cpus / 6).clamp(2, 4),
-                (cpus / 3).clamp(4, 8),
-            )
-        } else {
-            (
-                jobs.unwrap_or_else(|| (cpus / 4).clamp(2, 4))
-                    .min(binaries.len()),
-                (cpus / 3).clamp(4, 6),
-                (cpus / 4).clamp(3, 5),
-                (cpus / 2).clamp(4, 8),
-            )
-        };
+        compute_parallel_budget(cpus, jobs, binaries.len(), parallel_with_e2e);
 
     let next_idx = AtomicUsize::new(0);
     let any_failed = AtomicBool::new(false);
@@ -334,6 +353,15 @@ pub(crate) fn run_test_fast(args: &[String]) -> ExitCode {
         format_secs(exec_ms),
         format_secs(total_ms),
     );
+    if !totals.timings.is_empty() {
+        let top: Vec<String> = totals
+            .timings
+            .iter()
+            .take(5)
+            .map(|(ms, name)| format!("{name}={}", format_secs(*ms)))
+            .collect();
+        println!("test-fast slowest: {}", top.join(", "));
+    }
     if totals.failed > 0 || !totals.failed_outputs.is_empty() {
         ExitCode::FAILURE
     } else {
@@ -632,9 +660,9 @@ pub(crate) fn run_verify_landing(args: &[String]) -> ExitCode {
 #[cfg(test)]
 mod tests {
     use super::{
-        DEFAULT_LANDING_WARN_SECS, TestBinary, binary_priority_rank, format_landing_budget_warning,
-        format_secs, parse_test_result_counts, resolve_warn_threshold_ms,
-        sort_binaries_heaviest_first,
+        DEFAULT_LANDING_WARN_SECS, TestBinary, binary_priority_rank, compute_parallel_budget,
+        format_landing_budget_warning, format_secs, parse_test_result_counts,
+        resolve_warn_threshold_ms, sort_binaries_heaviest_first,
     };
     use std::path::PathBuf;
 
@@ -726,6 +754,18 @@ mod tests {
         assert!(warning.contains("Stage 3 (playwright e2e)=60.00s"));
         assert!(warning.contains("t4a-testkit (all_states_conformance)=18.42s"));
         assert!(warning.contains("t4a-cli (integration)=11.15s"));
+    }
+
+    #[test]
+    fn computes_parallel_budget_for_ci_and_workstation_hosts() {
+        // 4-vCPU CI runner running `test-fast`: avoid 2x4x4 oversubscription.
+        assert_eq!(compute_parallel_budget(4, None, 84, false), (2, 2, 2, 3));
+        // Respect explicit --jobs override and cap at binary count.
+        assert_eq!(compute_parallel_budget(4, Some(1), 84, false), (1, 2, 2, 3));
+        assert_eq!(compute_parallel_budget(4, None, 1, false), (1, 2, 2, 3));
+        // 20-core workstation preserves existing throughput budgets.
+        assert_eq!(compute_parallel_budget(20, None, 84, false), (4, 6, 5, 8));
+        assert_eq!(compute_parallel_budget(20, None, 84, true), (5, 5, 3, 6));
     }
 
     #[test]
