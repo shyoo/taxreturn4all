@@ -11,7 +11,7 @@ function getPort(): number {
 const port = getPort();
 const baseURL = `http://127.0.0.1:${port}`;
 const defaultWorkers = process.env.CI
-	? Math.max(2, Math.min(4, os.cpus().length))
+	? 2
 	: Math.max(2, Math.min(8, Math.floor(os.cpus().length / 2.5)));
 const workers = process.env.PW_WORKERS ? parseInt(process.env.PW_WORKERS, 10) : defaultWorkers;
 

@@ -227,7 +227,7 @@ jobs:
       SCCACHE_GHA_ENABLED: "true"
       RUSTC_WRAPPER: "sccache"
       CARGO_INCREMENTAL: "0"
-      PW_WORKERS: "4"
+      PW_WORKERS: "2"
       T4A_E2E_FAST_REPORTER: "1"
     steps:
       - uses: actions/checkout@v4

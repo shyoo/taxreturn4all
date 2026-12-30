@@ -197,8 +197,8 @@ pub(crate) fn compute_parallel_budget(
                 (cpus / 3).clamp(4, 8),
             )
         } else if cpus <= 4 {
-            // Avoid oversubscribing 4-vCPU CI runners (previously 2x4x4 = 32 threads).
-            (jobs.unwrap_or(2).min(bin_count), 2, 2, 3)
+            // Keep 4-vCPU CI runners saturated (Run 2 measured 191.78s at (2,2,2,3) vs 162.85s baseline).
+            (jobs.unwrap_or(2).min(bin_count), 4, 3, 4)
         } else {
             (
                 jobs.unwrap_or_else(|| (cpus / 4).clamp(2, 4))
@@ -758,11 +758,11 @@ mod tests {
 
     #[test]
     fn computes_parallel_budget_for_ci_and_workstation_hosts() {
-        // 4-vCPU CI runner running `test-fast`: avoid 2x4x4 oversubscription.
-        assert_eq!(compute_parallel_budget(4, None, 84, false), (2, 2, 2, 3));
+        // 4-vCPU CI runner running `test-fast`: keep runner saturated without inner explosion.
+        assert_eq!(compute_parallel_budget(4, None, 84, false), (2, 4, 3, 4));
         // Respect explicit --jobs override and cap at binary count.
-        assert_eq!(compute_parallel_budget(4, Some(1), 84, false), (1, 2, 2, 3));
-        assert_eq!(compute_parallel_budget(4, None, 1, false), (1, 2, 2, 3));
+        assert_eq!(compute_parallel_budget(4, Some(1), 84, false), (1, 4, 3, 4));
+        assert_eq!(compute_parallel_budget(4, None, 1, false), (1, 4, 3, 4));
         // 20-core workstation preserves existing throughput budgets.
         assert_eq!(compute_parallel_budget(20, None, 84, false), (4, 6, 5, 8));
         assert_eq!(compute_parallel_budget(20, None, 84, true), (5, 5, 3, 6));
