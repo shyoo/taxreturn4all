@@ -1,12 +1,7 @@
 <script lang="ts">
 	import { tick } from 'svelte';
 	import { appState, errorMessage } from '../engine/state.svelte';
-	import {
-		detectActiveTopics,
-		filterComputableProgressQuestions,
-		isQuestionAnswered,
-		normalizeInterviewPage
-	} from '../engine/guided';
+	import { detectActiveTopics, normalizeInterviewPage } from '../engine/guided';
 	import type { InterviewPage } from '../engine/types';
 	import RepeatGroupList from '../components/RepeatGroupList.svelte';
 	import QuestionRenderer from '../components/QuestionRenderer.svelte';
@@ -134,14 +129,6 @@
 			}
 		});
 	});
-
-	const guidedVisibleCount = $derived(
-		page ? filterComputableProgressQuestions(page.questions).length : 0
-	);
-
-	const guidedDoneCount = $derived(
-		page ? filterComputableProgressQuestions(page.questions).filter(isQuestionAnswered).length : 0
-	);
 
 	$effect(() => {
 		const currentSec = appState.activeInterviewSection;

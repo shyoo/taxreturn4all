@@ -351,8 +351,8 @@ export function detectDuplicateStagedDocuments(
 			const payerMissing = !stagedPayer || !existingPayer;
 			const payerDistinct = !payerOverlap && !payerMissing;
 
-			let amountsMatch = false;
-			let summaryText = '';
+			let amountsMatch: boolean;
+			let summaryText: string;
 			if (kind === '1099-b') {
 				const existingLots = extract1099BLines(existingBoxes)
 					.map(lotFingerprint)

@@ -44,7 +44,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Download and verify pinned Aeneas + Charon bundle
         run: |
@@ -116,7 +116,7 @@ jobs:
             echo "formal/aeneas/generated not committed yet (Phase 1A); artifact uploaded for Phase 1B."
           fi
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: aeneas-lean-generated
           path: aeneas-out/

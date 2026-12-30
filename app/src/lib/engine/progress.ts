@@ -1,6 +1,5 @@
 import {
 	GUIDED_TOPICS,
-	HEALTH_PERSONAL_STEP_INDEX,
 	HSA_MONTHS,
 	HSA_OWNERS,
 	PERSONAL_STEPS,
@@ -1311,7 +1310,7 @@ function isDiagnosticForTopicBucket(
 	const route = resolveDiagnosticRoute(d, { docs, isMock: false });
 	if (!route) return false;
 
-	let matchesBucket = false;
+	let matchesBucket: boolean;
 	if (route.kind === 'capital_sale') {
 		matchesBucket = stage === 'income' && bucket.meta.id === 'investments';
 	} else if (route.kind === 'topic') {
@@ -1526,7 +1525,7 @@ export function stageAttentionItems(params: {
 				});
 				continue;
 			}
-			let matchesStage = false;
+			let matchesStage: boolean;
 			if (route.kind === 'capital_sale') {
 				matchesStage = stage === 'income';
 			} else if (route.kind === 'topic') {

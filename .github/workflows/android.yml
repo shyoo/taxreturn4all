@@ -18,9 +18,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '21'
@@ -37,7 +37,7 @@ jobs:
         with:
           targets: aarch64-linux-android
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
@@ -48,7 +48,7 @@ jobs:
       - name: Build Android debug APK (aarch64)
         run: npx --prefix app tauri android build --debug --apk --target aarch64
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: taxreturn4all-android-debug-apk
           path: app/src-tauri/gen/android/app/build/outputs/apk/universal/debug/*.apk

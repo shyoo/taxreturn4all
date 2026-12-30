@@ -129,7 +129,8 @@
 
 	const groupedForms = $derived.by(() => {
 		const groups: Array<{ id: string; label: string; forms: StateFormMeta[] }> = [];
-		const byId = new Map<string, { id: string; label: string; forms: StateFormMeta[] }>();
+		const byId: Record<string, { id: string; label: string; forms: StateFormMeta[] }> =
+			Object.create(null);
 		const jurName = (code: string) => {
 			if (code === 'us') return 'Federal';
 			if (code === 'ca') return 'California';
@@ -142,10 +143,10 @@
 		};
 		for (const f of availableForms) {
 			const prefix = (f.id.split('.')[0] ?? 'us').toLowerCase();
-			let g = byId.get(prefix);
+			let g = byId[prefix];
 			if (!g) {
 				g = { id: prefix, label: jurName(prefix), forms: [] };
-				byId.set(prefix, g);
+				byId[prefix] = g;
 				groups.push(g);
 			}
 			g.forms.push(f);
@@ -244,11 +245,12 @@
 									class="form-list-item"
 									class:active={appState.activeForm === f.id}
 									aria-selected={appState.activeForm === f.id}
+									aria-label={f.label}
 									data-form-id={f.id}
 									title={f.label}
 									onclick={() => selectForm(f.id)}
 								>
-									<span class="form-item-name">{parts.primary}</span>{#if parts.secondary}{' '}<span class="form-item-sub">({parts.secondary})</span>{/if}
+									<span class="form-item-name">{parts.primary}</span>{#if parts.secondary}<span class="form-item-sub">({parts.secondary})</span>{/if}
 								</button>
 							{/each}
 						</div>

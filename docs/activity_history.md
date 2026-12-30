@@ -6,6 +6,13 @@ and keep `HANDOFF.md` under 200 lines for current state and next steps only.
 
 ## History
 
+- **Pre-`v0.1.6-rc.1` Cleanup, CI Gating Fix, Actions Node 24 Upgrade & ESLint Remediation (`2026-12-29`):**
+  - Fixed `.github/workflows/ci.yml` so `main` push runs are not cancelled mid-flight (`cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}`), added `actions: read` + previous-`main`-CI check in `changes · detect` (failing safe to all-true if the prior `main` commit's `ci.yml` did not succeed), and wired `npm --prefix app run lint` into `web · lint`.
+  - Upgraded official GitHub Actions across all 5 workflows (`ci.yml`, `release.yml`, `aeneas.yml`, `nightly-assurance.yml`, `android.yml`) to Node 24 major versions (`checkout@v7`, `setup-node@v7`, `cache@v6`, `upload-artifact@v7`, `download-artifact@v8`, `setup-java@v6`, `setup-python@v7`, `attest-build-provenance@v4`).
+  - Synced Beta cross-check filing guidance and Developer ID / notarized macOS release copy across `app/src/lib/views/WelcomeView.svelte`, `README.md`, and `.github/workflows/release.yml`.
+  - Cleared all `43` ESLint errors across `app/` (`eslint.config.js` underscore-ignore, `e2e/driver.ts`, `scripts/uxaudit_*.mjs`, `AiIntakePanel`, `CommandPalette`, `ImportPanels`, `ObbbaTopic`, `DocumentsView`, `ExportView`, `FormsView`, `InterviewView`, `guided`, `hubAmounts`, `progress`, `state.svelte.ts`, `duplicateDocs`) without runtime behavior changes.
+  - Trimmed `HANDOFF.md` (`190` lines / `81.6 KB` -> concise current-state snapshot) and refreshed stale counts/descriptions in `app/README.md` and `SECURITY.md`.
+
 - **Phase 2B Aeneas Code-Linked Lean 4 Proofs for `t4a-tax-kernel` & 4-vCPU CI Tuning (`t1792`, `2026-12-30`):**
   - Measured warm CI run `52680648597` vs cold `52677261477`: `desktop · windows-latest` `13m37s → 7m32s (-45%)`, `e2e · windows-latest` `12m07s → 6m02s (-50%, Rust build 7m19s → 25.3s)`, `e2e · ubuntu-latest` `7m53s → 4m16s (-46%, Rust build 4m05s → 11.2s)`, `rust · tests` `12m34s → 10m11s (-19%, build 535.40s → 358.14s)`. Reverted two small warm-run regressions in `d29202faa` (`PW_WORKERS` `4 → 2` in `playwright.config.ts`/`ci.yml`, 4-vCPU `test-fast` `(2,2,2,3) → (2,4,3,4)` in `xtask/src/landing.rs`).
   - Resolved the 3 Aeneas Lean codegen collisions across all `29,195` lines of `t4a_tax_kernel` in `aa405f4f1` (param `brackets` → `rows` in `brackets.rs` & `tax_computation.rs`, `BoundaryScalar::Bool` → `Flag` in `penalties_and_intake.rs` & `boundaries.rs`, and `is_positive_cents` helper for short-circuit `Bool`s in `credits_retirement.rs`, `family_education.rs`, and `international_credits.rs`; zero tax-math change, TY2025 untouched).

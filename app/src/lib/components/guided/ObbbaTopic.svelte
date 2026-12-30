@@ -152,7 +152,7 @@
 			<h4 class="section-kicker">3. Personal Car Loan Interest Deduction (IRC § 163(h)(4))</h4>
 			<YesNoGate
 				id="obbba-car-loan"
-				question={`Did you pay interest on a loan for a brand-new, U.S.-assembled personal vehicle purchased after Dec 31, 2024?`}
+				question="Did you pay interest on a loan for a brand-new, U.S.-assembled personal vehicle purchased after Dec 31, 2024?"
 				help="Up to $10,000/year deduction (phased out above $100,000 MAGI / $200,000 MFJ). Used cars, leases, and loans originated in 2024 or earlier do not qualify."
 				value={hasCarLoan}
 				yesLabel="Yes — qualifying new U.S.-assembled vehicle loan"

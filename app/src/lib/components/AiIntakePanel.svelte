@@ -258,13 +258,9 @@
 	let duplicateMatches = $state<DuplicateDocumentMatch[]>([]);
 	let skippedDocIndices = $state<Set<number>>(new Set());
 	const effectiveExistingDocs = $derived(existingDocuments ?? appState.progressDocuments);
-	const duplicateByIndex = $derived.by(() => {
-		const map = new Map<number, DuplicateDocumentMatch>();
-		for (const m of duplicateMatches) {
-			map.set(m.staged_index, m);
-		}
-		return map;
-	});
+	const duplicateByIndex = $derived.by(
+		() => new Map(duplicateMatches.map((m) => [m.staged_index, m]))
+	);
 	const exactDuplicateCount = $derived(
 		duplicateMatches.filter((m) => m.confidence === 'exact').length
 	);
@@ -290,11 +286,7 @@
 	);
 	const draftUniqueKindsLabel = $derived.by(() => {
 		if (!stagedDraft || stagedDraft.documents.length === 0) return '';
-		const seen = new Set<string>();
-		for (const d of stagedDraft.documents) {
-			seen.add(d.kind.toUpperCase());
-		}
-		return Array.from(seen).join(', ');
+		return Array.from(new Set(stagedDraft.documents.map((d) => d.kind.toUpperCase()))).join(', ');
 	});
 	const summarizedStaged1099BCount = $derived.by(() => {
 		if (!stagedDraft) return 0;
@@ -718,8 +710,8 @@
 	) {
 		validationIssues = [];
 		let nextDraft: StagedIntakeDraft;
-		let nextIssues: ValidationIssue[] = [];
-		let nextDuplicates: DuplicateDocumentMatch[] = [];
+		let nextIssues: ValidationIssue[];
+		let nextDuplicates: DuplicateDocumentMatch[];
 		if (onValidateStaged) {
 			const report = await onValidateStaged(intake);
 			nextDraft = {
@@ -762,24 +754,18 @@
 		validationIssues = nextIssues;
 		duplicateMatches = nextDuplicates;
 		if (!preserveSkipped) {
-			const autoSkip = new Set<number>();
-			for (const dup of nextDuplicates) {
-				if (dup.confidence === 'exact') {
-					autoSkip.add(dup.staged_index);
-				}
-			}
-			skippedDocIndices = autoSkip;
+			skippedDocIndices = new Set(
+				nextDuplicates.filter((d) => d.confidence === 'exact').map((d) => d.staged_index)
+			);
 		}
 	}
 
 	function toggleSkipDocument(docIndex: number) {
-		const next = new Set(skippedDocIndices);
-		if (next.has(docIndex)) {
-			next.delete(docIndex);
-		} else {
-			next.add(docIndex);
-		}
-		skippedDocIndices = next;
+		skippedDocIndices = new Set(
+			skippedDocIndices.has(docIndex)
+				? [...skippedDocIndices].filter((i) => i !== docIndex)
+				: [...skippedDocIndices, docIndex]
+		);
 	}
 
 	async function removeStaged1099BLine(docIndex: number, lineIndex: number) {
@@ -860,12 +846,11 @@
 	async function removeStagedDocument(docIndex: number) {
 		if (!stagedDraft) return;
 		stagedDraft.documents = stagedDraft.documents.filter((_, idx) => idx !== docIndex);
-		const shifted = new Set<number>();
-		for (const idx of skippedDocIndices) {
-			if (idx < docIndex) shifted.add(idx);
-			else if (idx > docIndex) shifted.add(idx - 1);
-		}
-		skippedDocIndices = shifted;
+		skippedDocIndices = new Set(
+			[...skippedDocIndices]
+				.filter((idx) => idx !== docIndex)
+				.map((idx) => (idx > docIndex ? idx - 1 : idx))
+		);
 		await revalidateStagedDraft();
 	}
 
@@ -1348,6 +1333,7 @@
 							Copy Prompt
 						</button>
 						{#if generatedTargetUrl}
+							<!-- eslint-disable svelte/no-navigation-without-resolve -- external third-party chat URL -->
 							<a
 								href={generatedTargetUrl}
 								target="_blank"
@@ -1356,6 +1342,7 @@
 							>
 								Open Chat
 							</a>
+							<!-- eslint-enable svelte/no-navigation-without-resolve -->
 						{/if}
 					</div>
 				</div>

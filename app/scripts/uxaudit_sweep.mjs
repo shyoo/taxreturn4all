@@ -104,7 +104,7 @@ async function captureScreen(ctx, { id, group, title, persona }) {
 	const errorsBeforeConsole = consoleErrors.splice(0);
 
 	const rawProbe = await page.evaluate(collectDomProbe);
-	let axeSummary = null;
+	let axeSummary;
 	try {
 		const axeRes = await new AxeBuilder({ page })
 			.withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])

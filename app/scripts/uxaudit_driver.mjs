@@ -516,7 +516,7 @@ export class UxAuditDriver {
 		const tempFile = join(this.directory, `staged-${this.validateSeq}.json`);
 		const snapPath = join(this.directory, `snapshot-${this.validateSeq}.t4a`);
 		await writeFile(tempFile, JSON.stringify(intake), 'utf8');
-		let hasSnap = false;
+		let hasSnap;
 		try {
 			await this.call('save_return', { path: snapPath, passphrase: null });
 			hasSnap = true;
@@ -524,7 +524,7 @@ export class UxAuditDriver {
 			hasSnap = false;
 		}
 		const cliArgs = ['intake', 'validate', tempFile, ...(hasSnap ? ['--return', snapPath] : [])];
-		let stdout = '';
+		let stdout;
 		try {
 			const res = await execFileAsync(T4A_CLI_BIN, cliArgs, getHiddenSpawnOptions({ cwd: REPO_ROOT }));
 			stdout = res.stdout;
@@ -533,7 +533,9 @@ export class UxAuditDriver {
 			if (execErr.stdout && execErr.stdout.trim().startsWith('{')) {
 				stdout = execErr.stdout;
 			} else {
-				throw new Error(execErr.stderr || execErr.message || 't4a intake validate failed');
+				throw new Error(execErr.stderr || execErr.message || 't4a intake validate failed', {
+					cause: err
+				});
 			}
 		}
 		return {

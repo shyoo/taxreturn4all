@@ -423,7 +423,8 @@
 				const detail = errorMessage(err);
 				blankError = detail;
 				throw new Error(
-					`Could not download official blank PDF for ${entry.jurisdiction.toUpperCase()} ${entry.form} (${entry.filename}). Check your internet connection or click "Download & Verify" under Official State Blank PDFs below. Details: ${detail}`
+					`Could not download official blank PDF for ${entry.jurisdiction.toUpperCase()} ${entry.form} (${entry.filename}). Check your internet connection or click "Download & Verify" under Official State Blank PDFs below. Details: ${detail}`,
+					{ cause: err }
 				);
 			} finally {
 				const next = { ...downloadingBlankIds };

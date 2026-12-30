@@ -403,12 +403,12 @@
 			})
 		).then((batches) => {
 			if (cancelled) return;
-			const seen = new Set<string>();
+			const seen: Record<string, true> = Object.create(null);
 			const combined: SearchableField[] = [];
 			for (const batch of batches) {
 				for (const item of batch) {
-					if (!seen.has(item.question.fact)) {
-						seen.add(item.question.fact);
+					if (!seen[item.question.fact]) {
+						seen[item.question.fact] = true;
 						combined.push(item);
 					}
 				}

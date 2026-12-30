@@ -383,7 +383,7 @@ async function main() {
 			console.log(`Filled ${selector}`);
 		} else if (verb === 'click') {
 			const target = args.join(' ');
-			if (/^[#.\[]/.test(target)) {
+			if (/^[#.[]/.test(target)) {
 				await page.locator(target).first().click();
 			} else {
 				await page.getByRole('button', { name: target }).first().click();

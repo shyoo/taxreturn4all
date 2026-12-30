@@ -816,17 +816,17 @@ export class TaxAppState {
 		} else {
 			const mockStateSections =
 				states.length > 0 ? states.map((code) => `state_${code.toLowerCase()}`) : ['state_ca'];
-			const validMockSections = new Set([
+			const validMockSections = [
 				'personal',
 				'income',
 				'deductions',
 				'credits',
 				'review',
 				...mockStateSections
-			]);
+			];
 			this.activeInterviewSection =
 				typeof resume.interview_section === 'string' &&
-				validMockSections.has(resume.interview_section)
+				validMockSections.includes(resume.interview_section)
 					? resume.interview_section
 					: 'personal';
 		}
@@ -856,9 +856,11 @@ export class TaxAppState {
 
 		const nextCompleted: Record<string, boolean> = {};
 		if (Array.isArray(resume.completed_sections)) {
-			const validKeys = new Set<string>(COMPLETED_SECTION_KEYS);
 			for (const key of resume.completed_sections) {
-				if (typeof key === 'string' && validKeys.has(key)) {
+				if (
+					typeof key === 'string' &&
+					(COMPLETED_SECTION_KEYS as readonly string[]).includes(key)
+				) {
 					nextCompleted[key] = true;
 				}
 			}
@@ -872,7 +874,6 @@ export class TaxAppState {
 					? states.map((code) => `state_${code.toLowerCase()}`)
 					: ['state_ca']
 				: states.map((code) => stateInterviewSectionId(code));
-			const validStateSet = new Set(stateSections);
 			const activeKey = this.activeTopic
 				? topicSkipKey(this.activeInterviewSection, this.activeTopic)
 				: null;
@@ -886,7 +887,7 @@ export class TaxAppState {
 				if (!meta) continue;
 				const validSection =
 					meta.stage === 'state'
-						? validStateSet.has(section)
+						? stateSections.includes(section)
 						: this.isMock
 							? section === 'income' || section === 'deductions' || section === 'credits'
 							: section === 'federal';

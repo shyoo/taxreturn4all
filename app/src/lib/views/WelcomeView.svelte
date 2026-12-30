@@ -270,7 +270,10 @@
 	>
 		<span class="beta-disclaimer-icon" aria-hidden="true"><Icon name="warning" size={16} /></span>
 		<p class="beta-disclaimer-text">
-			<strong>Beta Software — Use at Your Own Risk (No Warranty):</strong> This is a beta release verified for the author’s scenarios and test suites, but not yet guaranteed for every tax corner case. It is intended primarily for independent verification and issue reporting to improve accuracy over time. Provided <strong>“AS IS” with no warranty</strong> — <strong>use at your own risk</strong>. Not tax or legal advice; always review every line before filing.
+			<strong>Beta software. We do not recommend using this software to file a tax return yet.</strong>
+			Instead, use it only to cross-check your separately prepared return, for now. This software is
+			provided <strong>“AS IS” with no warranty of any kind</strong> —
+			<strong>use at your own risk</strong>. It is not tax or legal advice.
 		</p>
 	</div>
 

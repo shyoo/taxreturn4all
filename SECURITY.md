@@ -7,7 +7,7 @@ Tax Return 4 All handles sensitive personal financial information locally on you
 - **100% local execution:** No account creation, no cloud storage, and no telemetry.
 - **Encrypted saves:** Return files (`.t4a`) and local auto-save snapshots are encrypted at rest with AES-256-GCM (`T4A_ENC_02`).
 - **Optional AI intake (BYOA):** Disabled by default. When enabled, SSNs/EINs and personal identifiers are pseudonymized locally before sending requests to the provider you configure.
-- **Pinned blank PDFs:** On-demand official state blank PDFs are fetched over HTTPS and verified against pinned SHA-256 digests before caching.
+- **Bundled & verified official PDFs:** All `117` official TY2025 federal and state blank PDFs are bundled offline in the app and verified against pinned SHA-256 digests (any non-bundled blank fetched over HTTPS is likewise verified against its pinned SHA-256 before caching).
 
 ## Reporting a Vulnerability
 

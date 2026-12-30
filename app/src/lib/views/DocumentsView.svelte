@@ -433,9 +433,10 @@
 			: []
 	);
 	const editingAttentionBoxes = $derived.by(() => {
-		const keys = new Set(
-			editingDocIssues.map((i) => i.boxKey).filter((k): k is string => Boolean(k))
-		);
+		const baseKeys = editingDocIssues
+			.map((i) => i.boxKey)
+			.filter((k): k is string => Boolean(k));
+		const extraKeys: string[] = [];
 		if (editingDoc?.kind.toLowerCase() === '1099-b') {
 			const proceedsRaw = (editingDoc.data.box1d_proceeds ?? editingDoc.data.box1d ?? '').trim();
 			const hasProceeds = proceedsRaw !== '' && !isBlankOrZeroMoney(proceedsRaw);
@@ -445,10 +446,10 @@
 			const box1eBlank = !(editingDoc.data.box1e_basis ?? editingDoc.data.box1e ?? '').trim();
 			const correctBlank = !(editingDoc.data.correct_basis ?? '').trim();
 			if (hasProceeds && (isNoncovered ? box1eBlank && correctBlank : box1eBlank)) {
-				keys.add('box-1e');
+				extraKeys.push('box-1e');
 			}
 		}
-		return keys;
+		return new Set([...baseKeys, ...extraKeys]);
 	});
 
 	let editorFormRoot = $state<HTMLElement | null>(null);
@@ -792,40 +793,45 @@
 	});
 
 	function extractBox14Entries(data: Record<string, string>): W2Box14Row[] {
-		const byIndex = new Map<number, { label: string; amount: string }>();
+		const byIndex: Record<number, { label: string; amount: string }> = {};
 		for (const [key, value] of Object.entries(data)) {
 			const match = /^14\.(\d+)\.(label|amount)$/.exec(key);
 			if (!match) continue;
 			const idx = Number(match[1]);
 			const part = match[2] as 'label' | 'amount';
-			const entry = byIndex.get(idx) ?? { label: '', amount: '' };
+			const entry = byIndex[idx] ?? { label: '', amount: '' };
 			entry[part] = value;
-			byIndex.set(idx, entry);
+			byIndex[idx] = entry;
 		}
-		if (byIndex.size === 0 && data['14'] && data['14'].trim() !== '') {
-			byIndex.set(0, { label: 'Other', amount: data['14'] });
+		if (Object.keys(byIndex).length === 0 && data['14'] && data['14'].trim() !== '') {
+			byIndex[0] = { label: 'Other', amount: data['14'] };
 		}
-		return [...byIndex.entries()]
-			.sort(([a], [b]) => a - b)
-			.map(([index, entry]) => ({ index, label: entry.label, amount: entry.amount }));
+		return Object.entries(byIndex)
+			.sort(([a], [b]) => Number(a) - Number(b))
+			.map(([idx, entry]) => ({ index: Number(idx), label: entry.label, amount: entry.amount }));
 	}
 
 	const w2Box12Rows = $derived.by((): W2Box12Row[] => {
 		if (!editingDoc || editingDoc.kind !== 'w2') return [];
 		const persisted = extractBox12Entries(editingDoc.data);
-		const byIndex = new Map<number, W2Box12Row>(persisted.map((row) => [row.index, row]));
+		const byIndex: Record<number, W2Box12Row> = {};
+		for (const row of persisted) {
+			byIndex[row.index] = row;
+		}
+		let count = persisted.length;
 		const totalDesired = Math.max(1, minVisibleBox12Rows, persisted.length);
-		for (let idx = 0; byIndex.size < totalDesired; idx += 1) {
-			if (!byIndex.has(idx)) {
-				byIndex.set(idx, {
+		for (let idx = 0; count < totalDesired; idx += 1) {
+			if (!byIndex[idx]) {
+				byIndex[idx] = {
 					index: idx,
 					slotLabel: box12SlotLabel(idx),
 					code: '',
 					amount: ''
-				});
+				};
+				count += 1;
 			}
 		}
-		return [...byIndex.entries()].sort(([a], [b]) => a - b).map(([, row]) => row);
+		return Object.values(byIndex).sort((a, b) => a.index - b.index);
 	});
 
 	const w2Box14Rows = $derived.by((): W2Box14Row[] => {
@@ -977,6 +983,7 @@
 	let f8606ConvTaxable = $state('0.00');
 	let last1099RIraOwner = '';
 	let lastSeen1099RIra: Record<string, unknown> = {};
+	// eslint-disable-next-line svelte/prefer-svelte-reactivity -- intentionally non-reactive internal async write queue
 	const f8606PendingWrites = new Map<string, string | null>();
 	let f8606FlushPromise: Promise<void> | null = null;
 
@@ -4267,7 +4274,7 @@
 												)
 												.join(' · ')}
 										>
-											Needs attention{#if firstIssue.fieldLabel}{' · '}{firstIssue.fieldLabel}{/if}: {sanitizeDiagnosticMessage(firstIssue.diagnostic.message)}
+											Needs attention{#if firstIssue.fieldLabel} · {firstIssue.fieldLabel}{/if}: {sanitizeDiagnosticMessage(firstIssue.diagnostic.message)}
 											{#if docIssues.length > 1}
 												({docIssues.length} issues)
 											{/if}

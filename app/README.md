@@ -1,8 +1,9 @@
 # Tax Return 4 All — Desktop App
 
 A fast, calm, transparent desktop client for US Individual Income Tax preparation: TY2025 Federal
-(Form 1040 family) + all 52 sub-federal jurisdictions, and TY2026 Federal Phase-3 + CA/NY Phase-2 +
-Wave-1 states (`17` TY2026 sub-federal jurisdictions).
+(Form 1040 family, Form 1040-X, and all 52 sub-federal jurisdictions with 117 bundled official PDF
+maps), and TY2026 early preview (Federal `21` forms / `50/50` kernel-backed rule modules, CA/NY
+Phase 3, and `31` active Tier-2 states — `42` active TY2026 sub-federal jurisdictions, `10` deferred).
 
 ## Architecture
 
@@ -12,9 +13,9 @@ Wave-1 states (`17` TY2026 sub-federal jurisdictions).
 - **Engine Client**: Implements [`docs/ENGINE_API.md`](../docs/ENGINE_API.md) (`src/lib/engine/types.ts`):
   - `MockEngine` (`src/lib/engine/mock.ts`): In-memory engine with synthetic responses for standalone
     browser development and Vitest unit tests.
-  - `TauriEngine` (`src/lib/engine/tauri.ts`): Dispatches all 22 IPC commands via Tauri `invoke`.
-  - `src-tauri/src/lib.rs`: Holds `Mutex<t4a_session::Session>` in Tauri managed state and exposes
-    all 22 engine commands wired to `t4a-session` and `t4a-import` across TY2025 and TY2026 crates.
+  - `TauriEngine` (`src/lib/engine/tauri.ts`): Dispatches all `58` IPC commands via Tauri `invoke`.
+  - `src-tauri/src/{lib,updater}.rs`: Holds `Mutex<t4a_session::Session>` in Tauri managed state and exposes
+    all `58` commands wired to `t4a-session`, `t4a-import`, `t4a-agent`, and in-app updates across TY2025 and TY2026 crates.
 
 ## Core Features & Screens
 
@@ -27,15 +28,17 @@ Wave-1 states (`17` TY2026 sub-federal jurisdictions).
      with live `RefundMeter` badges, Undo, and `Ctrl+K`/`Cmd+K` unified Search dialog (screens,
      sections, lines, and all tax fields), and a dockable right Inspector Pane displaying live
      ledger summaries, audit diagnostics, and Explain traces.
-3. **Guided Interview (`PersonalWizard.svelte`, `IncomeHub.svelte`, `TopicHub.svelte`, `InterviewView.svelte`):**
-   - Curated 4-step Personal Wizard (including Pub 501 Filing Status recommendation), Income/Topic hubs,
-     12-column dense ledger sheets, floating `(i)` Explain popovers, WAI-ARIA roving radio groups,
+3. **Guided Interview (`PersonalWizard.svelte`, `HealthCoverageStep.svelte`, `IncomeHub.svelte`, `TopicHub.svelte`, `InterviewView.svelte`):**
+   - Curated 5-step Personal & Family Wizard (including Pub 501 Filing Status recommendation and Step 5 Health Coverage), Income/Topic hubs,
+     guided Tier 1/2 wizards, 12-column dense ledger sheets, floating `(i)` Explain popovers, WAI-ARIA roving radio groups,
      manual `<DateInput>`, repeatable lists (`us.person`, `us.edu.student`, `us.schc`, `vehicle`,
      `us.rental.property`), and `AdvancedFieldsDrawer`.
-4. **Document Entry & Importers (`DocumentsView.svelte`, `ImportPanels.svelte`):**
-   - Box editors for `W-2`, `1099-INT`, `1099-DIV`, `1099-G`, `1099-R`, `SSA-1099`, `1099-NEC`, and `1099-MISC`.
+4. **Document Entry & Importers (`DocumentsView.svelte`, `ImportPanels.svelte`, `AiIntakePanel.svelte`):**
+   - Box editors for all `16` paper forms: `W-2`, `1099-INT`, `1099-DIV`, `1099-B` (multi-line), `1099-NEC`, `1099-MISC`, `1099-K`, `1099-R`, `1099-G`, `SSA-1099`, `W-2G`, `1098`, `1098-E`, `1098-T`, `1099-SA`, and `5498-SA`.
    - 1099-B CSV brokerage importer (`import_1099b_csv`), prior-year `.t4a` carryover importer
-     (`import_prior_return`), and offline W-2/1099 PDF scanner (`preview_pdf_documents`) with review-before-apply.
+     (`import_prior_return`), offline W-2/1099/1098 PDF scanner (`preview_pdf_documents`), optional
+     BYOA AI document intake (off by default, local PII pseudonymization), duplicate detection, and
+     encrypted auto-save version history (`HistoryModal.svelte`).
 5. **Forms View, Review & YoY (`FormsView.svelte`, `ReviewView.svelte`, `ExplainDrawer.svelte`):**
    - Browse computed Federal and state lines with *"Why this number?"* formula/citation drill-down.
    - Audit KPI strip, filterable diagnostics (`error`, `warning`, `info`, `unsupported`) with Jump-to-Fix,

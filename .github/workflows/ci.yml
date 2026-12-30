@@ -12,11 +12,12 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   changes:
@@ -28,12 +29,14 @@ jobs:
       app_or_engine: ${{ steps.filter.outputs.app_or_engine }}
       formal: ${{ steps.filter.outputs.formal }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - id: filter
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           emit_all_true() {
@@ -58,6 +61,15 @@ jobs:
               BASE="$BEFORE"
             else
               BASE="HEAD~1"
+            fi
+          fi
+
+          if [ "${{ github.event_name }}" = "push" ] && [ "${{ github.ref }}" = "refs/heads/main" ] && [ "$BASE" != "HEAD~1" ]; then
+            prev_conclusion="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?head_sha=$BASE&per_page=10" \
+              --jq '[.workflow_runs[] | select(.event == "push")][0].conclusion // "none"' 2>/dev/null || echo "error")"
+            if [ "$prev_conclusion" != "success" ]; then
+              emit_all_true "previous main CI run for ${BASE:0:7} concluded '$prev_conclusion'"
+              exit 0
             fi
           fi
 
@@ -94,7 +106,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: dtolnay/rust-toolchain@stable
         with:
@@ -106,7 +118,7 @@ jobs:
           workspaces: |
             . -> target
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
@@ -116,6 +128,7 @@ jobs:
       - run: cargo xtask pii-scan
       - run: npm --prefix app ci
       - run: npm --prefix app run check
+      - run: npm --prefix app run lint
       - run: npm --prefix app test
       - run: npm --prefix app run build
       - run: npm --prefix app run test:e2e:types
@@ -132,7 +145,7 @@ jobs:
       RUSTC_WRAPPER: "sccache"
       CARGO_INCREMENTAL: "0"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: dtolnay/rust-toolchain@stable
         with:
@@ -164,7 +177,7 @@ jobs:
       RUSTC_WRAPPER: "sccache"
       CARGO_INCREMENTAL: "0"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: dtolnay/rust-toolchain@stable
 
@@ -178,21 +191,21 @@ jobs:
           workspaces: |
             . -> target
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
 
       - name: Install Z3 Python bindings
         run: pip install --no-cache-dir z3-solver
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with:
           distribution: 'temurin'
           java-version: '21'
 
       - name: Cache elan, Lean build, and tla2tools.jar
         id: formal-cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             ~/.elan
@@ -230,7 +243,7 @@ jobs:
       PW_WORKERS: "2"
       T4A_E2E_FAST_REPORTER: "1"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: dtolnay/rust-toolchain@stable
 
@@ -244,7 +257,7 @@ jobs:
           workspaces: |
             . -> target
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
@@ -255,7 +268,7 @@ jobs:
       - name: Cache Playwright Chromium (Linux)
         id: pw-cache-linux
         if: runner.os == 'Linux'
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ hashFiles('app/package-lock.json') }}
@@ -263,7 +276,7 @@ jobs:
       - name: Cache Playwright Chromium (Windows)
         id: pw-cache-win
         if: runner.os == 'Windows'
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/AppData/Local/ms-playwright
           key: playwright-${{ runner.os }}-${{ hashFiles('app/package-lock.json') }}
@@ -285,7 +298,7 @@ jobs:
 
       - run: npm --prefix app run test:e2e
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: synthetic-ui-failure-${{ matrix.os }}
@@ -309,7 +322,7 @@ jobs:
       RUSTC_WRAPPER: "sccache"
       CARGO_INCREMENTAL: "0"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: dtolnay/rust-toolchain@stable
         with:
@@ -326,7 +339,7 @@ jobs:
             . -> target
             app/src-tauri -> target
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
@@ -387,7 +400,7 @@ jobs:
           ./scripts/build-macos.sh --skip-frontend-build --out-dir dist-out
           ls -la dist-out
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: desktop-${{ matrix.os }}
           path: dist-out/*

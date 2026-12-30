@@ -364,11 +364,9 @@
 
 	let pdfDuplicates = $state<DuplicateDocumentMatch[]>([]);
 	let skippedPdfDocIndices = $state<Set<number>>(new Set());
-	const pdfDupByIndex = $derived.by(() => {
-		const map = new Map<number, DuplicateDocumentMatch>();
-		for (const m of pdfDuplicates) map.set(m.staged_index, m);
-		return map;
-	});
+	const pdfDupByIndex = $derived.by(
+		() => new Map(pdfDuplicates.map((m) => [m.staged_index, m]))
+	);
 	const activePdfDocCount = $derived.by(() => {
 		if (!pdfPreview) return 0;
 		return pdfPreview.documents.filter((_, idx) => !skippedPdfDocIndices.has(idx)).length;
@@ -385,19 +383,18 @@
 		);
 		pdfDuplicates = matches;
 		if (resetSkipped) {
-			const autoSkip = new Set<number>();
-			for (const m of matches) {
-				if (m.confidence === 'exact') autoSkip.add(m.staged_index);
-			}
-			skippedPdfDocIndices = autoSkip;
+			skippedPdfDocIndices = new Set(
+				matches.filter((m) => m.confidence === 'exact').map((m) => m.staged_index)
+			);
 		}
 	}
 
 	function toggleSkipPdfDoc(docIndex: number) {
-		const next = new Set(skippedPdfDocIndices);
-		if (next.has(docIndex)) next.delete(docIndex);
-		else next.add(docIndex);
-		skippedPdfDocIndices = next;
+		skippedPdfDocIndices = new Set(
+			skippedPdfDocIndices.has(docIndex)
+				? [...skippedPdfDocIndices].filter((i) => i !== docIndex)
+				: [...skippedPdfDocIndices, docIndex]
+		);
 	}
 
 	async function handleScanPdf() {
@@ -443,12 +440,11 @@
 			...pdfPreview,
 			documents: nextDocs
 		};
-		const shifted = new Set<number>();
-		for (const idx of skippedPdfDocIndices) {
-			if (idx < docIndex) shifted.add(idx);
-			else if (idx > docIndex) shifted.add(idx - 1);
-		}
-		skippedPdfDocIndices = shifted;
+		skippedPdfDocIndices = new Set(
+			[...skippedPdfDocIndices]
+				.filter((idx) => idx !== docIndex)
+				.map((idx) => (idx > docIndex ? idx - 1 : idx))
+		);
 		refreshPdfDuplicates(nextDocs, false);
 	}
 

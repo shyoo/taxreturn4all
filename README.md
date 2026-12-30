@@ -64,7 +64,7 @@ Export filled, flattened official IRS and state PDFs arranged in mailing order w
 Download installers from the [Releases page](https://github.com/shyoo/taxreturn4all/releases) alongside `SHA256SUMS.txt`.
 
 - **Windows:** Download **`-setup.exe` (recommended)** — installs per-user under `%LOCALAPPDATA%` with **no UAC admin prompt** and supports 1-click in-app auto-updates verified against `SHA256SUMS.txt`. A machine-wide `.msi` installer and a `-portable.zip` (also auto-updatable without UAC) are published alongside it. Builds are currently unsigned, so SmartScreen may show a warning on first run — choose *More info* -> *Run anyway*, and verify against `SHA256SUMS.txt`.
-- **macOS:** `.dmg` installers for Apple Silicon (`aarch64`) and Intel (`x64`) Macs (macOS 11+). Writable app bundles support 1-click in-app updates verified against `SHA256SUMS.txt`. Verify early unsigned builds against `SHA256SUMS.txt`.
+- **macOS:** `.dmg` installers for Apple Silicon (`aarch64`) and Intel (`x64`) Macs (macOS 11+). Official GitHub Releases are Developer ID signed and Apple-notarized, and writable app bundles support 1-click in-app updates verified against `SHA256SUMS.txt` (verify any unsigned local build against `SHA256SUMS.txt`).
 
 Default save and data folders use `Tax Return 4 All` in your OS Documents and application data directories.
 

@@ -166,7 +166,7 @@ export function computeIncomeDocCardSummary(
 		return { count: 0, cents: 0n, prefix: null, formatted: null };
 	}
 
-	let cents = 0n;
+	let cents: bigint;
 	let prefix: string | null = null;
 
 	switch (target) {
