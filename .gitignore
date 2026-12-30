@@ -27,6 +27,7 @@ transient_docs/
 # Formal verification caches and build artifacts
 /formal/.cache/
 /formal/lean/.lake/
+/formal/aeneas/.lake/
 formal/tla/states/
 **/__pycache__/
 *.pyc

@@ -207,7 +207,7 @@ run_charon cargo \
 echo "==> Translating t4a_tax_kernel.llbc to Lean 4 via Aeneas..."
 TAX_OUT="${DEST_DIR}/t4a_tax_kernel"
 mkdir -p "${TAX_OUT}"
-run_aeneas -backend lean -dest "${TAX_OUT}" "${TAX_LLBC_FILE}"
+run_aeneas -backend lean -split-files -subdir T4aTaxKernel -dest "${TAX_OUT}" "${TAX_LLBC_FILE}"
 
 echo "==> Generated Lean 4 files:"
 find "${DEST_DIR}" -type f -name '*.lean' | sort
@@ -218,6 +218,14 @@ if [[ "${CHECK_ONLY}" -eq 1 ]]; then
     exit 0
   fi
   echo "==> Checking freshness against ${OUT_DIR}..."
-  diff -ru -x lean-toolchain "${OUT_DIR}" "${DEST_DIR}"
+  for crate_dir in "${OUT_DIR}"/*; do
+    [[ -d "${crate_dir}" ]] || continue
+    crate_name="$(basename "${crate_dir}")"
+    if [[ ! -d "${DEST_DIR}/${crate_name}" ]]; then
+      echo "extract-aeneas: missing generated output for committed crate ${crate_name} in ${DEST_DIR}" >&2
+      exit 1
+    fi
+    diff -ru -x lean-toolchain -x '*_Template.lean' "${crate_dir}" "${DEST_DIR}/${crate_name}"
+  done
   echo "extract-aeneas: generated Lean 4 files are up to date."
 fi

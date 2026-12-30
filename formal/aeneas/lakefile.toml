@@ -1,0 +1,16 @@
+name = "t4a-aeneas"
+version = "0.1.0"
+defaultTargets = ["T4aMoneyCore", "T4AAeneas"]
+
+[[require]]
+name = "aeneas"
+git = "https://github.com/AeneasVerif/aeneas.git"
+rev = "b8ec57b5a8512e6d1a9dead60da7dca591be77ab"
+subDir = "backends/lean"
+
+[[lean_lib]]
+name = "T4aMoneyCore"
+srcDir = "generated/t4a_money_core"
+
+[[lean_lib]]
+name = "T4AAeneas"

@@ -51,8 +51,9 @@ jobs:
           path: |
             ~/.elan
             formal/lean/.lake
+            formal/aeneas/.lake
             formal/.cache/tla2tools.jar
-          key: formal-${{ runner.os }}-${{ hashFiles('formal/lean/lean-toolchain', 'formal/lean/lakefile.toml') }}
+          key: formal-${{ runner.os }}-${{ hashFiles('formal/lean/lean-toolchain', 'formal/lean/lakefile.toml', 'formal/aeneas/lean-toolchain', 'formal/aeneas/lakefile.toml', 'formal/aeneas/lake-manifest.json') }}
           restore-keys: |
             formal-${{ runner.os }}-
 

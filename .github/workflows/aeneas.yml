@@ -103,7 +103,15 @@ jobs:
         run: |
           set -euo pipefail
           if [ -d formal/aeneas/generated ]; then
-            diff -ru -x lean-toolchain formal/aeneas/generated aeneas-out
+            for crate_dir in formal/aeneas/generated/*; do
+              [ -d "${crate_dir}" ] || continue
+              crate_name="$(basename "${crate_dir}")"
+              if [ ! -d "aeneas-out/${crate_name}" ]; then
+                echo "Missing generated output for committed crate ${crate_name} in aeneas-out" >&2
+                exit 1
+              fi
+              diff -ru -x lean-toolchain -x '*_Template.lean' "${crate_dir}" "aeneas-out/${crate_name}"
+            done
           else
             echo "formal/aeneas/generated not committed yet (Phase 1A); artifact uploaded for Phase 1B."
           fi
