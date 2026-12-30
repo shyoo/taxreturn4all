@@ -527,7 +527,8 @@ pub fn compute_f2555(input: F2555Input, p: F2555ParamsKernel) -> F2555Output {
         None => p.tax_year_days,
     };
     let l31 = min_i64(max_i64(raw_days, 0), p.tax_year_days);
-    let claiming_housing = input.claiming_housing || input.l28_cents > 0;
+    let has_l28 = crate::penalties_and_intake::is_positive_cents(input.l28_cents);
+    let claiming_housing = input.claiming_housing || has_l28;
     let l28 = non_negative_cents(input.l28_cents);
 
     let (l29b, l30, l32, l33, l35, l36) = if claiming_housing {

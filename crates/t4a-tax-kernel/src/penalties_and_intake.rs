@@ -1584,7 +1584,7 @@ pub const fn is_decedent_in_tax_year(has_death_date: bool, death_year: i32, tax_
 /// (`research/specs/2026/us/phase2-forms.md, Section 6`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum BoundaryScalar {
-    Bool(bool),
+    Flag(bool),
     MoneyCents(i64),
     Integer(i64),
     NonEmptyText(bool),
@@ -1615,7 +1615,7 @@ pub const fn is_negative_cents(cents: i64) -> bool {
 /// (`research/specs/2026/us/phase2-forms.md, Section 6`).
 pub const fn is_boundary_scalar_triggered(val: BoundaryScalar) -> bool {
     match val {
-        BoundaryScalar::Bool(b) => b,
+        BoundaryScalar::Flag(b) => b,
         BoundaryScalar::MoneyCents(c) => is_nonzero_cents(c),
         BoundaryScalar::Integer(n) => is_nonzero_int(n),
         BoundaryScalar::NonEmptyText(non_empty) => non_empty,
@@ -2126,6 +2126,8 @@ mod tests {
         assert_eq!(count_true_flags(&[true, false, true, true]), 3);
         assert!(is_decedent_in_tax_year(true, 2026, 2026));
 
+        assert!(is_boundary_scalar_triggered(BoundaryScalar::Flag(true)));
+        assert!(!is_boundary_scalar_triggered(BoundaryScalar::Flag(false)));
         assert!(is_boundary_scalar_triggered(BoundaryScalar::MoneyCents(-1)));
         assert!(!is_boundary_scalar_triggered(BoundaryScalar::MoneyCents(0)));
         assert!(is_boundary_scalar_triggered(BoundaryScalar::NonEmptyText(

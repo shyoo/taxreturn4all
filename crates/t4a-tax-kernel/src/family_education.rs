@@ -1075,9 +1075,10 @@ pub const fn compute_f8283_section_a_effective_fmv(
 ) -> i64 {
     let raw_fmv = non_negative_cents(raw_fmv_cents);
     let basis = non_negative_cents(basis_cents);
+    let basis_pos = crate::penalties_and_intake::is_positive_cents(basis);
     let cap_basis =
         (!held_over_12 || is_ordinary_first || (is_capital_gain_first && elects_50pct_basis))
-            && basis > 0;
+            && basis_pos;
     if cap_basis && raw_fmv > basis {
         basis
     } else {

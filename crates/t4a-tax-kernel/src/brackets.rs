@@ -12,26 +12,26 @@ pub struct BracketRow {
     pub rate: ExactRate,
 }
 
-/// Evaluates a piecewise progressive rate schedule on `taxable_cents` assuming `brackets` is
+/// Evaluates a piecewise progressive rate schedule on `taxable_cents` assuming `rows` is
 /// sorted in ascending order of `over_cents`.
 ///
 /// Each slice `(min(taxable_cents, next_over) - over_cents)` (clamped to `>= 0`) is multiplied
 /// by `rate` via [`mul_rate_cents`] (rounded half away from zero to the cent). Stops once
 /// `taxable_cents <= bracket.over_cents` and floors the total at `0`.
-pub fn eval_brackets_sorted(taxable_cents: i64, brackets: &[BracketRow]) -> i64 {
+pub fn eval_brackets_sorted(taxable_cents: i64, rows: &[BracketRow]) -> i64 {
     if taxable_cents <= 0 {
         return 0;
     }
-    let len = brackets.len();
+    let len = rows.len();
     let mut total: i64 = 0;
     let mut i: usize = 0;
     while i < len {
-        let row = brackets[i];
+        let row = rows[i];
         if taxable_cents <= row.over_cents {
             break;
         }
         let ceiling = if i + 1 < len {
-            min_i64(taxable_cents, brackets[i + 1].over_cents)
+            min_i64(taxable_cents, rows[i + 1].over_cents)
         } else {
             taxable_cents
         };

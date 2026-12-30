@@ -13,7 +13,7 @@ const CITE_SPEC: &str = "research/specs/2026/us/phase2-forms.md, Section 6; rese
 
 fn value_triggered(v: &Value) -> bool {
     let scalar = match v {
-        Value::Bool(b) => BoundaryScalar::Bool(*b),
+        Value::Bool(b) => BoundaryScalar::Flag(*b),
         Value::Money(m) => BoundaryScalar::MoneyCents(m.cents()),
         Value::Integer(n) => BoundaryScalar::Integer(*n),
         Value::Enum(s) | Value::Text(s) => BoundaryScalar::NonEmptyText(!s.trim().is_empty()),

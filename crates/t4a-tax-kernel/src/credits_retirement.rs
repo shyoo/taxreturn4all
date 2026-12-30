@@ -657,7 +657,8 @@ pub fn compute_f8962_row(
     let a = round_dollars_cents(raw_a_cents);
     let b = round_dollars_cents(raw_b_cents);
     let f = round_dollars_cents(raw_f_cents);
-    let active = a > 0 || b > 0 || f > 0;
+    let f_pos = crate::penalties_and_intake::is_positive_cents(f);
+    let active = a > 0 || b > 0 || f_pos;
     let (c, d, e) = if active && eligible {
         let col_c = if a == 0 && b == 0 { 0 } else { contrib_cents };
         let col_d = non_negative_cents(b - col_c);

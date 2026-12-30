@@ -50,7 +50,7 @@ pub fn compute_qdcgt_worksheet(
     taxable_cents: i64,
     qual_div_cents: i64,
     net_cap_gain_cents: i64,
-    brackets: &[BracketRow],
+    rows: &[BracketRow],
     p: QdcgtParams,
 ) -> QdcgtOut {
     let l1 = non_negative_cents(taxable_cents);
@@ -74,9 +74,9 @@ pub fn compute_qdcgt_worksheet(
     let l19 = l9 + l17;
     let l20 = non_negative_cents(l10 - l19);
     let l21 = round_dollars_cents(mul_rate_cents(l20, p.rate_twenty));
-    let l22 = round_dollars_cents(eval_brackets_sorted(l5, brackets));
+    let l22 = round_dollars_cents(eval_brackets_sorted(l5, rows));
     let l23 = l18 + l21 + l22;
-    let l24 = round_dollars_cents(eval_brackets_sorted(l1, brackets));
+    let l24 = round_dollars_cents(eval_brackets_sorted(l1, rows));
     let l25 = min_i64(l23, l24);
     QdcgtOut {
         l1,
@@ -137,7 +137,7 @@ pub fn compute_schedule_d_tax_worksheet(
     schd_l16_cents: i64,
     schd_l18_cents: i64,
     schd_l19_cents: i64,
-    brackets: &[BracketRow],
+    rows: &[BracketRow],
     p: SchdTaxWsParams,
 ) -> SchdTaxWsOut {
     let mut l = [0i64; 48];
@@ -198,9 +198,9 @@ pub fn compute_schedule_d_tax_worksheet(
         }
     }
 
-    l[44] = round_dollars_cents(eval_brackets_sorted(l[21], brackets));
+    l[44] = round_dollars_cents(eval_brackets_sorted(l[21], rows));
     l[45] = l[31] + l[34] + l[40] + l[43] + l[44];
-    l[46] = round_dollars_cents(eval_brackets_sorted(l[1], brackets));
+    l[46] = round_dollars_cents(eval_brackets_sorted(l[1], rows));
     l[47] = min_i64(l[45], l[46]);
     SchdTaxWsOut { lines: l }
 }
