@@ -11,6 +11,7 @@
 
 use crate::{
     FilingStatus, Params,
+    amt_kernel::{adjust_mfs_income, phased_exemption, positive_difference},
     rules::{money, status, transfer},
 };
 use t4a_graph::{EvalContext, Graph, GraphError};
@@ -446,14 +447,16 @@ pub(crate) fn register(g: &mut Graph) -> Result<(), GraphError> {
                     );
                 }
             }
-            let mut amti = c.get_money("ca.schp.l19");
             if s == FilingStatus::Mfs {
-                amti += (amti - p.mfs_addback_threshold)
-                    .non_negative()
-                    .mul_rate(p.phaseout_rate)
-                    .min(*p.exemption.get(s));
+                adjust_mfs_income(
+                    pre_l19,
+                    p.mfs_addback_threshold,
+                    pre_exemption,
+                    p.phaseout_rate,
+                )
+            } else {
+                pre_l19
             }
-            amti
         },
     )?;
 
@@ -494,14 +497,13 @@ pub(crate) fn register(g: &mut Graph) -> Result<(), GraphError> {
                     Some(CITE.into()),
                 );
             }
-            if amti >= *p.zero_exemption_at.get(s) {
-                return Money::ZERO;
-            }
-            (*p.exemption.get(s)
-                - (amti - *p.phaseout_start.get(s))
-                    .non_negative()
-                    .mul_rate(p.phaseout_rate))
-            .non_negative()
+            phased_exemption(
+                amti,
+                *p.exemption.get(s),
+                *p.phaseout_start.get(s),
+                *p.zero_exemption_at.get(s),
+                p.phaseout_rate,
+            )
         },
     )?;
 
@@ -512,7 +514,7 @@ pub(crate) fn register(g: &mut Graph) -> Result<(), GraphError> {
         "max(0, line 21 - line 22)",
         CITE,
         &["ca.schp.l21", "ca.schp.l22"],
-        |c| (c.get_money("ca.schp.l21") - c.get_money("ca.schp.l22")).non_negative(),
+        |c| positive_difference(c.get_money("ca.schp.l21"), c.get_money("ca.schp.l22")),
     )?;
 
     money(
@@ -554,14 +556,13 @@ pub(crate) fn register(g: &mut Graph) -> Result<(), GraphError> {
             if c.get_bool("ca.f540nr.required") {
                 return Money::ZERO;
             }
-            let diff = (c.get_money("ca.schp.l24") - c.get_money("ca.schp.l25")).non_negative();
+            let diff = positive_difference(c.get_money("ca.schp.l24"), c.get_money("ca.schp.l25"));
             if diff > Money::ZERO {
                 c.emit_unsupported(
                     "California AMT may be owed under conservative 2025-floor Schedule P thresholds; pending 2026 FTB Schedule P indexed exemption/phaseout amounts",
                     vec!["ca.f540.l61".into()],
                     Some(CITE.into()),
                 );
-                return Money::ZERO;
             }
             Money::ZERO
         },
@@ -582,6 +583,45 @@ pub(crate) fn register(g: &mut Graph) -> Result<(), GraphError> {
 mod tests {
     use super::*;
     use t4a_graph::{Severity, Value};
+
+    #[test]
+    fn schedule_p_mfs_line_rounding_and_regular_tax_boundary() {
+        let mut g = Graph::new();
+        register(&mut g).unwrap();
+        g.set_input_deferred("ca.filing_status", Value::Enum("mfs".into()));
+        g.set_input_deferred("ca.f540.l19", Value::Money(Money::from_dollars(479_190)));
+        let tentative_tax = Money::from_dollars(33_543);
+        g.set_input_deferred("ca.f540.l31", Value::Money(tentative_tax));
+        g.recompute_all();
+
+        for (id, expected) in [
+            ("ca.schp.l21", Money::from_dollars(479_191)),
+            ("ca.schp.l22", Money::ZERO),
+            ("ca.schp.l23", Money::from_dollars(479_191)),
+            ("ca.schp.l24", tentative_tax),
+            ("ca.schp.l26", Money::ZERO),
+            ("ca.f540.l61", Money::ZERO),
+        ] {
+            assert_eq!(g.get_value(id).as_money(), Some(expected), "{id}");
+        }
+        assert!(
+            !g.get_diagnostics()
+                .iter()
+                .any(|d| d.severity == Severity::Unsupported)
+        );
+
+        g.set_input_deferred(
+            "ca.f540.l31",
+            Value::Money(tentative_tax - Money::from_dollars(1)),
+        );
+        g.recompute_all();
+        assert_eq!(g.get_value("ca.f540.l61").as_money(), Some(Money::ZERO));
+        assert!(
+            g.get_diagnostics().iter().any(|d| {
+                d.severity == Severity::Unsupported && d.message.contains("2025-floor")
+            })
+        );
+    }
 
     #[test]
     fn ty2026_schedule_p_floor_clears_zero_amt_and_flags_positive_amt() {

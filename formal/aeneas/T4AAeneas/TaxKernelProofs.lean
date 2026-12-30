@@ -13,9 +13,9 @@ namespace T4AAeneas.TaxKernel
 /-!
 # Code-Linked Phase 2B Proofs for `t4a-tax-kernel`
 
-Every theorem below reasons directly about the **Aeneas-extracted Lean 4 definitions** of
-`crates/t4a-tax-kernel/src/` (zero `sorry`, zero `admit`, zero `axiom`), bridged directly to
-the Phase 1B `MoneyProofs` theorems for `t4a-money-core` via our zero-axiom `FunsExternal.lean`.
+The proofs reason about the **Aeneas-extracted Lean 4 definitions** of `t4a-tax-kernel`
+and the `t4a-money-core` operations it shares with state worksheets. `FunsExternal.lean`
+connects the extracted kernel to the Phase 1B `MoneyProofs` theorems.
 -/
 
 /-! ## 1. `@[step]` Bridge Lemmas (`t4a_tax_kernel.t4a_money_core.*` → `MoneyProofs`) -/
@@ -903,6 +903,17 @@ theorem compute_excess_ss_tax_cents_single_employer
   unfold penalties_and_intake.compute_excess_ss_tax_cents
   simp
 
+/-- Shared zero-floor subtraction, including the CA Schedule P (540) worksheet. -/
+theorem compute_excess_above_cap_cents_spec (amount cap : Std.I64)
+    (hsub_lo : I64.min ≤ amount.val - cap.val)
+    (hsub_hi : amount.val - cap.val ≤ I64.max) :
+    penalties_and_intake.compute_excess_above_cap_cents amount cap ⦃ y =>
+      y.val = max 0 (amount.val - cap.val) ∧ 0 ≤ y.val ⦄ := by
+  unfold penalties_and_intake.compute_excess_above_cap_cents
+  step as ⟨diff, hdiff⟩
+  step as ⟨res, hres, hres_nn⟩
+  exact ⟨by rw [hres, hdiff], hres_nn⟩
+
 /-- Multi-employer excess Social Security tax credit equals `max(0, withheld - max_ss_tax)`. -/
 theorem compute_excess_ss_tax_cents_multi_employer
     (ss_tax_withheld_cents max_ss_tax_cents : Std.I64)
@@ -911,11 +922,104 @@ theorem compute_excess_ss_tax_cents_multi_employer
     penalties_and_intake.compute_excess_ss_tax_cents
       ss_tax_withheld_cents max_ss_tax_cents true ⦃ y =>
         y.val = max 0 (ss_tax_withheld_cents.val - max_ss_tax_cents.val) ∧ 0 ≤ y.val ⦄ := by
-  unfold penalties_and_intake.compute_excess_ss_tax_cents
-    penalties_and_intake.compute_excess_above_cap_cents
-  simp only [↓reduceIte]
-  step as ⟨diff, hdiff⟩
-  step as ⟨res, hres, hres_nn⟩
-  exact ⟨by rw [hres, hdiff], hres_nn⟩
+  simpa [penalties_and_intake.compute_excess_ss_tax_cents] using
+    compute_excess_above_cap_cents_spec ss_tax_withheld_cents max_ss_tax_cents hsub_lo hsub_hi
+
+/-! ## 8. Alternative Minimum Tax (CA Schedule P and federal Form 6251) -/
+
+/-- For nonnegative tax inputs, Schedule P line 26's arithmetic clears exactly when
+    tentative minimum tax is at or below regular tax. The graph handles filing diagnostics. -/
+theorem schedule_p_excess_zero_iff (tentative regular : Std.I64)
+    (ht : 0 ≤ tentative.val) (hr : 0 ≤ regular.val) :
+    penalties_and_intake.compute_excess_above_cap_cents tentative regular ⦃ y =>
+      y.val = 0 ↔ tentative.val ≤ regular.val ⦄ := by
+  have ht_bound : tentative.val ≤ I64.max := by scalar_tac
+  have hr_bound : regular.val ≤ I64.max := by scalar_tac
+  have hmin := I64.min_eq
+  have hmax := I64.max_eq
+  apply spec_mono (compute_excess_above_cap_cents_spec tentative regular (by omega) (by omega))
+  intro y hy
+  omega
+
+/-- The Schedule P line 21 add-back and line 22 phaseout multiply nonnegative cents
+    by 25%, with half-cent ties rounding up (`ftb.ischp.2025`, lines 21 and 22). -/
+theorem schedule_p_quarter_rate (amount : Std.I64) (hn : 0 ≤ amount.val) :
+    _root_.t4a_money_core.mul_rate_cents amount ⟨1#i128, 4#i128⟩ ⦃ y =>
+      y.val = (amount.val + 2) / 4 ⦄ := by
+  have hb := T4AAeneas.divRoundHalfAwaySpec_exact_nonneg hn (by decide : 0 < (4 : Int))
+  have hround : T4AAeneas.divRoundHalfAwaySpec amount.val 4 = (amount.val + 2) / 4 := by
+    omega
+  have ha : amount.val ≤ I64.max := by scalar_tac
+  have hlo := I64.min_eq
+  have hhi := I64.max_eq
+  have hprodlo := I128.min_eq
+  have hprodhi := I128.max_eq
+  have hspec : _root_.t4a_money_core.mul_rate_cents amount ⟨1#i128, 4#i128⟩ ⦃ y =>
+      y.val = T4AAeneas.divRoundHalfAwaySpec (amount.val * 1) 4 ⦄ := by
+    refine T4AAeneas.mul_rate_cents_spec amount ⟨1#i128, 4#i128⟩ ?_ ?_ (by decide) ?_
+      (by change I128.min < (4 : Int); omega)
+      (by change (8 : Int) ≤ I128.max; omega) ?_ ?_
+    · change I128.min ≤ amount.val * 1
+      omega
+    · change amount.val * 1 ≤ I128.max
+      omega
+    · exact fun h => (by decide : (4 : Int) ≠ -1) h.2
+    · change I64.min ≤ T4AAeneas.divRoundHalfAwaySpec (amount.val * 1) 4
+      rw [Int.mul_one, hround]
+      omega
+    · change T4AAeneas.divRoundHalfAwaySpec (amount.val * 1) 4 ≤ I64.max
+      rw [Int.mul_one, hround]
+      omega
+  simpa only [Int.mul_one, hround] using hspec
+
+/-- Schedule P line 24 multiplies nonnegative line 23 by 7%, rounded to cents
+    (`ftb.schp.2025`, line 24). -/
+theorem schedule_p_tentative_tax_rate (amount : Std.I64) (hn : 0 ≤ amount.val) :
+    _root_.t4a_money_core.mul_rate_cents amount ⟨7#i128, 100#i128⟩ ⦃ y =>
+      y.val = (amount.val * 7 + 50) / 100 ⦄ := by
+  have hb := T4AAeneas.divRoundHalfAwaySpec_exact_nonneg
+    (by omega : 0 ≤ amount.val * 7) (by decide : 0 < (100 : Int))
+  have hround : T4AAeneas.divRoundHalfAwaySpec (amount.val * 7) 100 =
+      (amount.val * 7 + 50) / 100 := by omega
+  have ha : amount.val ≤ I64.max := by scalar_tac
+  have hlo := I64.min_eq
+  have hhi := I64.max_eq
+  have hprodlo := I128.min_eq
+  have hprodhi := I128.max_eq
+  rw [← hround]
+  refine T4AAeneas.mul_rate_cents_spec amount ⟨7#i128, 100#i128⟩ ?_ ?_ (by decide) ?_
+    (by change I128.min < (100 : Int); omega)
+    (by change (200 : Int) ≤ I128.max; omega) ?_ ?_
+  · change I128.min ≤ amount.val * 7
+    omega
+  · change amount.val * 7 ≤ I128.max
+    omega
+  · exact fun h => (by decide : (100 : Int) ≠ -1) h.2
+  · change I64.min ≤ T4AAeneas.divRoundHalfAwaySpec (amount.val * 7) 100
+    rw [hround]
+    omega
+  · change T4AAeneas.divRoundHalfAwaySpec (amount.val * 7) 100 ≤ I64.max
+    rw [hround]
+    omega
+
+/-- Form 6251 lines 9 and 11 floor each subtraction independently. On nonnegative
+    tax and credit inputs both differences fit in signed cents. -/
+theorem compute_amt_final_spec (tentative credit regular : Std.I64)
+    (ht : 0 ≤ tentative.val) (hc : 0 ≤ credit.val) (hr : 0 ≤ regular.val) :
+    credits_retirement.compute_amt_final tentative credit regular ⦃ out =>
+      out.1.val = max 0 (tentative.val - credit.val) ∧
+      out.2.val = max 0 (max 0 (tentative.val - credit.val) - regular.val) ⦄ := by
+  unfold credits_retirement.compute_amt_final
+  have ht_bound : tentative.val ≤ I64.max := by scalar_tac
+  have hc_bound : credit.val ≤ I64.max := by scalar_tac
+  have hr_bound : regular.val ≤ I64.max := by scalar_tac
+  have hmin := I64.min_eq
+  have hmax := I64.max_eq
+  step as ⟨net, hnet⟩
+  step as ⟨line9, hline9, hline9_nonneg⟩
+  have hline9_bound : line9.val ≤ I64.max := by scalar_tac
+  step as ⟨excess, hexcess⟩
+  step as ⟨line11, hline11, _⟩
+  exact ⟨by rw [hline9, hnet], by rw [hline11, hexcess, hline9, hnet]⟩
 
 end T4AAeneas.TaxKernel

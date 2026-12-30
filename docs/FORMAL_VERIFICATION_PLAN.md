@@ -92,7 +92,8 @@ Added `18` `#[cfg(kani)]` harnesses (zero runtime cost; scoped in `.github/workf
 
 ### Phase 4 — Updated TLA+ Specs & Selective Deepening *(TLA+ Complete; State Kernels Optional)*
 - [x] Upgraded `FactGraph.tla` (`mask_self`, `explicit_derived_overrides`, batch updates, deferred removal) and `SessionSafety.tla` (`HistoryStore`, `update_document_with_owner`, Form 1040-X `amend`, carryover roll-forward) — `13` unique invariants verified exhaustively by TLC (`0` errors).
-- [ ] Optional future expansion: extend `t4a-tax-kernel` to CA Schedule P AMT and NY IT-201 recapture worksheets.
+- [x] Route TY2026 resident CA Schedule P zero-floor subtraction through the existing extracted tax-kernel helper. Isolate the ordinary MFS add-back and exemption phaseout in pure California worksheet functions. `TaxKernelProofs.lean` verifies the shared subtraction, the line 26 zero boundary, the 25% and 7% cent rounding used by Schedule P, and the two floors in federal Form 6251 lines 9 and 11. California tests cover the worksheet composition and filing diagnostics.
+- [ ] Optional future expansion: directly extract the CA Schedule P worksheet composition and evaluate NY IT-201 recapture arithmetic.
 - Re-evaluate **Verus** only if unbounded deductive verification of `t4a-graph`'s CSR topo-sort/propagation is desired beyond Kani + TLA+.
 
 ## 5. Key Risks & Mitigations

@@ -10,6 +10,7 @@ use serde::{Deserialize, Deserializer};
 use t4a_money::{Money, Rate};
 
 pub mod amt;
+mod amt_kernel;
 pub mod charity;
 pub mod credits;
 pub mod f540nr;

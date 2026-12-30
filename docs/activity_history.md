@@ -6,6 +6,11 @@ and keep `HANDOFF.md` under 200 lines for current state and next steps only.
 
 ## History
 
+- **CA Schedule P AMT kernel and code-linked proofs (`t1876`, `2026-12-30`):**
+  - Isolated TY2026 resident MFS add-back and ordinary exemption arithmetic from graph rules. Reused shared tax-kernel zero-floor subtraction for the add-back, phaseout, taxable base, and tentative-versus-regular-tax comparison. Covered cent rounding within the worksheet, the MFS cap, exemption cutoffs, and the first whole-dollar filing-review boundary.
+  - Expanded Aeneas proofs for shared subtraction, Schedule P's zero-AMT boundary and fixed rates, and federal Form 6251's final tax arithmetic.
+  - Verified the workspace and desktop suites, 74 Playwright tests, the Lean build and golden vectors, and 130 Z3 parameter files.
+
 - **Pre-`v0.1.6-rc.1` Cleanup, CI Gating Fix, Actions Node 24 Upgrade & ESLint Remediation (`2026-12-29`):**
   - Fixed `.github/workflows/ci.yml` so `main` push runs are not cancelled mid-flight (`cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}`), added `actions: read` + previous-`main`-CI check in `changes · detect` (failing safe to all-true if the prior `main` commit's `ci.yml` did not succeed), and wired `npm --prefix app run lint` into `web · lint`.
   - Upgraded official GitHub Actions across all 5 workflows (`ci.yml`, `release.yml`, `aeneas.yml`, `nightly-assurance.yml`, `android.yml`) to Node 24 major versions (`checkout@v7`, `setup-node@v7`, `cache@v6`, `upload-artifact@v7`, `download-artifact@v8`, `setup-java@v6`, `setup-python@v7`, `attest-build-provenance@v4`).

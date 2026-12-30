@@ -3535,6 +3535,7 @@ dependencies = [
  "t4a-model",
  "t4a-money",
  "t4a-state",
+ "t4a-tax-kernel",
  "toml 0.9.12+spec-1.1.0",
 ]
 
