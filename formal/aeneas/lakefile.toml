@@ -1,6 +1,6 @@
 name = "t4a-aeneas"
 version = "0.1.0"
-defaultTargets = ["T4aMoneyCore", "T4AAeneas"]
+defaultTargets = ["T4aMoneyCore", "T4aTaxKernelTypes", "T4aTaxKernelExternal", "T4aTaxKernelFuns", "T4AAeneas"]
 
 [[require]]
 name = "aeneas"
@@ -11,6 +11,21 @@ subDir = "backends/lean"
 [[lean_lib]]
 name = "T4aMoneyCore"
 srcDir = "generated/t4a_money_core"
+
+[[lean_lib]]
+name = "T4aTaxKernelTypes"
+srcDir = "generated/t4a_tax_kernel"
+roots = ["T4aTaxKernel.Types"]
+
+[[lean_lib]]
+name = "T4aTaxKernelExternal"
+srcDir = "external"
+roots = ["T4aTaxKernel.FunsExternal"]
+
+[[lean_lib]]
+name = "T4aTaxKernelFuns"
+srcDir = "generated/t4a_tax_kernel"
+roots = ["T4aTaxKernel.Funs"]
 
 [[lean_lib]]
 name = "T4AAeneas"
