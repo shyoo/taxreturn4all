@@ -216,9 +216,18 @@ describe('scripts/release-promote.mjs', () => {
 			`${h}  Tax-Return-4-All_0.1.4_x64_en-US.msi`,
 			`${h}  Tax-Return-4-All_0.1.4_x64-portable.zip`,
 			`${h}  Tax-Return-4-All_0.1.4_aarch64.dmg`,
-			`${h}  Tax-Return-4-All_0.1.4_x64.dmg`
+			`${h}  Tax-Return-4-All_0.1.4_x64.dmg`,
+			`${h}  Tax-Return-4-All_0.1.4_amd64.deb`
 		].join('\n');
 		expect(validatePromotableAssets(validSums, '0.1.4')).toMatchObject({ ok: true });
+
+		const withoutLinux = validSums.split('\n').slice(0, -1).join('\n');
+		expect(validatePromotableAssets(withoutLinux, '0.1.4')).toMatchObject({
+			ok: false,
+			reason: expect.stringMatching(/linux=false/)
+		});
+		expect(validatePromotableAssets(validSums.replace('_amd64.deb', '_arm64.deb'), '0.1.4'))
+			.toMatchObject({ ok: false, reason: expect.stringMatching(/linux=false/) });
 
 		const legacyRcSums = [
 			`${h}  Tax-Return-4-All_0.1.4-rc.1_x64-setup.exe`,

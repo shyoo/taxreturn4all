@@ -2,8 +2,8 @@
 //
 // When a final release tag (`vX.Y.Z`) points at the exact commit of an existing
 // `vX.Y.Z-rc.N` pre-release whose artifacts were built with the core `X.Y.Z` version
-// (and include both Windows and macOS installers), `release.yml` can skip rebuilding
-// and republish those already-signed/notarized artifacts directly.
+// (and include Windows, macOS, and Linux installers), `release.yml` can skip rebuilding
+// and republish those verified artifacts directly.
 //
 //   node scripts/release-promote.mjs candidates --tag <vX.Y.Z> --commit <sha>
 //   node scripts/release-promote.mjs validate-sums --file <path> --core <X.Y.Z>
@@ -45,7 +45,7 @@ export function findMatchingRcTags({ tags, commit, targetVersion }) {
 /**
  * Validate a `SHA256SUMS.txt` file from a candidate RC release before zero-rebuild promotion.
  * Rejects legacy RCs whose filenames still contain `-rc.` or do not match `_<coreVersion>_`,
- * and requires at least one Windows installer and one macOS `.dmg`.
+ * and requires a Windows installer, a macOS `.dmg`, and a Linux amd64 `.deb`.
  */
 export function validatePromotableAssets(sha256sumsText, coreVersion) {
 	const cleanCore = String(coreVersion ?? '')
@@ -89,11 +89,12 @@ export function validatePromotableAssets(sha256sumsText, coreVersion) {
 
 	const hasWindows = files.some((f) => f.endsWith('-setup.exe') || f.endsWith('.msi'));
 	const hasMacos = files.some((f) => f.endsWith('.dmg'));
-	if (!hasWindows || !hasMacos) {
+	const hasLinux = files.some((f) => f.endsWith('_amd64.deb'));
+	if (!hasWindows || !hasMacos || !hasLinux) {
 		return {
 			ok: false,
 			files,
-			reason: `incomplete platform coverage (windows=${hasWindows}, macos=${hasMacos}).`
+			reason: `incomplete platform coverage (windows=${hasWindows}, macos=${hasMacos}, linux=${hasLinux}).`
 		};
 	}
 

@@ -14,11 +14,13 @@ on:
       platforms:
         description: 'Platforms to build (cost control while iterating)'
         type: choice
-        default: 'windows+macos'
+        default: 'all'
         options:
+          - all
           - windows+macos
           - windows
           - macos
+          - linux
       draft:
         description: 'Publish as a draft release'
         type: boolean
@@ -149,10 +151,11 @@ jobs:
       fail-fast: false
       matrix:
         os: ${{ fromJSON(
-          github.event_name == 'push' && '["windows-latest","macos-latest"]'
-          || inputs.platforms == 'windows' && '["windows-latest"]'
+          inputs.platforms == 'windows' && '["windows-latest"]'
           || inputs.platforms == 'macos' && '["macos-latest"]'
-          || '["windows-latest","macos-latest"]') }}
+          || inputs.platforms == 'linux' && '["ubuntu-24.04"]'
+          || inputs.platforms == 'windows+macos' && '["windows-latest","macos-latest"]'
+          || '["windows-latest","macos-latest","ubuntu-24.04"]') }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -174,6 +177,43 @@ jobs:
           cache-dependency-path: app/package-lock.json
 
       - run: npm --prefix app ci
+
+      - name: Install Linux build dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libxdo-dev libayatana-appindicator3-dev librsvg2-dev
+
+      - name: Build and inspect Linux amd64 Debian package
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="$(node scripts/version.mjs --base)"
+          config="$RUNNER_TEMP/t4a-tauri-linux.json"
+          printf '{"version":"%s"}\n' "$version" > "$config"
+          (cd app && npm exec -- tauri build --config "$config" --bundles deb)
+
+          shopt -s nullglob
+          packages=(app/src-tauri/target/release/bundle/deb/*"_${version}_amd64.deb")
+          if [ "${#packages[@]}" -ne 1 ]; then
+            echo "::error::Expected exactly one Debian package for version $version and architecture amd64."
+            exit 1
+          fi
+          package="${packages[0]}"
+          dpkg-deb --info "$package"
+          test "$(dpkg-deb -f "$package" Version)" = "$version"
+          test "$(dpkg-deb -f "$package" Architecture)" = amd64
+          extracted="$(mktemp -d)"
+          trap 'rm -rf "$extracted"' EXIT
+          dpkg-deb -x "$package" "$extracted"
+          test -x "$extracted/usr/bin/taxreturn4all"
+          resources="$extracted/usr/lib/Tax Return 4 All/forms"
+          test -s "$resources/2025/f1040.fields.toml"
+          test -s "$resources/official/2025/f1040.pdf"
+
+          mkdir -p dist-out
+          cp "$package" "dist-out/Tax-Return-4-All_${version}_amd64.deb"
 
       - name: Build Windows installers and portable zip
         if: runner.os == 'Windows'
@@ -442,6 +482,14 @@ jobs:
           ## macOS
 
           Includes Developer ID signed and Apple-notarized `.dmg` disk images for Apple Silicon (`aarch64`) and Intel (`x64`) Macs (macOS 11+). Writable app bundles support 1-click in-app updates verified against `SHA256SUMS.txt`. *(For unsigned local or fork builds, allow the app in System Settings -> Privacy & Security or run `xattr -dr com.apple.quarantine "/Applications/Tax Return 4 All.app"`.)*
+          NOTES
+          fi
+          if ls staging/*_amd64.deb >/dev/null 2>&1; then
+            cat >> notes.md <<'NOTES'
+
+          ## Linux
+
+          Download the `_amd64.deb` package for 64-bit Intel or AMD systems running Debian 13+ or Ubuntu 24.04+. From the download directory, run `sudo apt install ./Tax-Return-4-All_VERSION_amd64.deb` with the version from the downloaded filename. For updates, download and install the newer package the same way.
           NOTES
           fi
           cat >> notes.md <<'NOTES'

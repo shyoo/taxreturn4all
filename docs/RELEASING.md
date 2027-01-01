@@ -143,6 +143,7 @@ Or simply invoke **`/release rc`** (or `/release rc --bump minor`).
 `release.yml` automatically builds:
 - **Windows (`windows-latest`):** `.msi`, NSIS `-setup.exe`, and `-portable.zip`
 - **macOS (`macos-latest`):** Apple Silicon (`aarch64`) and Intel (`x64`) `.dmg`
+- **Linux (`ubuntu-24.04`):** `Tax-Return-4-All_<version>_amd64.deb` targeting Debian 13+ and Ubuntu 24.04+ on x86-64
 - **Release metadata:** `SHA256SUMS.txt`, optional build attestation (public repos), dynamic notes
   listing only platforms present in the release, and a beta / no-warranty notice
 
@@ -152,6 +153,9 @@ RC tags (`-rc.*`) are always published as **pre-releases**.
 Download and test the RC installers from the GitHub Release page (`SHA256SUMS.txt` check, install,
 launch, create/open encrypted `.t4a` return, export synthetic PDF). If fixes are needed, land them
 on `main` via `/push` and cut the next RC (`0.1.1-rc.2`).
+On Linux, install the downloaded package with `sudo apt install ./Tax-Return-4-All_VERSION_amd64.deb`
+using the version from the filename. Launch Tax Return 4 All from the application menu and export
+a synthetic TY2025 PDF to exercise the installed form resources.
 
 ### Step D — Promote the verified RC to final
 ```bash
@@ -165,8 +169,7 @@ node scripts/release-tag.mjs cut 0.1.1 --commit <rc-commit> --notes /tmp/t4a-not
 Or simply invoke **`/release promote`**. Because RCs bake the final `X.Y.Z` core version into the
 binary, installers, and macOS signatures, `release.yml` skips rebuilding and republishes the
 already-verified RC artifacts directly to `/releases/latest` (falling back to a full rebuild only
-if no matching final-versioned RC release with both Windows and macOS assets exists, e.g., for an
-older RC built with `-rc.` in its artifact names).
+if no matching final-versioned RC release with Windows, macOS, and Linux amd64 assets exists).
 
 ---
 
@@ -176,10 +179,10 @@ When iterating on packaging or CI, trigger `.github/workflows/release.yml` manua
 cutting a tag:
 
 ```bash
-gh workflow run release.yml -f platforms=windows -f draft=true
+gh workflow run release.yml -f platforms=linux -f draft=true
 ```
 
-Available `platforms` values: `windows+macos` (default), `windows`, `macos`. Manual runs
+Available `platforms` values are `all` (default), `windows+macos`, `windows`, `macos`, and `linux`. Manual runs
 default to `draft=true` and `prerelease=true` so they never overwrite `/releases/latest`.
 
 ---

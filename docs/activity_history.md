@@ -6,6 +6,8 @@ and keep `HANDOFF.md` under 200 lines for current state and next steps only.
 
 ## History
 
+- **Linux release packaging (`t1886`, `2026-12-31`):** Added the native amd64 `.deb` to the desktop release matrix and Linux-only draft builds. The package shares the existing checksum and provenance pipeline. Zero-rebuild promotion now requires the Linux package alongside the Windows and macOS installers.
+
 - **CA Schedule P AMT kernel and code-linked proofs (`t1876`, `2026-12-30`):**
   - Isolated TY2026 resident MFS add-back and ordinary exemption arithmetic from graph rules. Reused shared tax-kernel zero-floor subtraction for the add-back, phaseout, taxable base, and tentative-versus-regular-tax comparison. Covered cent rounding within the worksheet, the MFS cap, exemption cutoffs, and the first whole-dollar filing-review boundary.
   - Expanded Aeneas proofs for shared subtraction, Schedule P's zero-AMT boundary and fixed rates, and federal Form 6251's final tax arithmetic.

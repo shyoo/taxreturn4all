@@ -65,6 +65,7 @@ Download installers from the [Releases page](https://github.com/shyoo/taxreturn4
 
 - **Windows:** Download **`-setup.exe` (recommended)** — installs per-user under `%LOCALAPPDATA%` with **no UAC admin prompt** and supports 1-click in-app auto-updates verified against `SHA256SUMS.txt`. A machine-wide `.msi` installer and a `-portable.zip` (also auto-updatable without UAC) are published alongside it. Builds are currently unsigned, so SmartScreen may show a warning on first run — choose *More info* -> *Run anyway*, and verify against `SHA256SUMS.txt`.
 - **macOS:** `.dmg` installers for Apple Silicon (`aarch64`) and Intel (`x64`) Macs (macOS 11+). Official GitHub Releases are Developer ID signed and Apple-notarized, and writable app bundles support 1-click in-app updates verified against `SHA256SUMS.txt` (verify any unsigned local build against `SHA256SUMS.txt`).
+- **Linux:** Download the `_amd64.deb` package for Debian 13+ or Ubuntu 24.04+ on 64-bit Intel or AMD systems. From the download directory, run `sudo apt install ./Tax-Return-4-All_VERSION_amd64.deb` with the version from the downloaded filename. To update, download and install the newer package the same way.
 
 Default save and data folders use `Tax Return 4 All` in your OS Documents and application data directories.
 
@@ -87,7 +88,7 @@ To run the desktop app directly, see [`app/README.md`](app/README.md).
 | Doc | What it covers |
 |---|---|
 | [`app/README.md`](app/README.md) | Running and building the desktop app |
-| [`docs/RELEASING.md`](docs/RELEASING.md) | Tagging, CI, and Windows/macOS release process |
+| [`docs/RELEASING.md`](docs/RELEASING.md) | Tagging, CI, and desktop release process |
 | [`docs/PDF.md`](docs/PDF.md) | Official PDF filling and assembly pipeline |
 | [`docs/PLAN.md`](docs/PLAN.md) | Architecture, roadmap, and design decisions |
 | [`docs/CLEANROOM.md`](docs/CLEANROOM.md) | Primary-source and clean-room rules |
