@@ -1,13 +1,17 @@
 use std::cmp::Ordering;
 use std::collections::HashMap;
 use std::fs::{self, File};
-use std::io::{Read, Write};
+use std::io::Read;
+#[cfg(any(target_os = "windows", target_os = "macos"))]
+use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::time::Duration;
 
 use serde::{Deserialize, Serialize};
+#[cfg(any(test, target_os = "windows", target_os = "macos"))]
 use sha2::{Digest, Sha256};
+#[cfg(any(target_os = "windows", target_os = "macos"))]
 use tauri::Emitter;
 
 use crate::CommandError;
@@ -17,6 +21,7 @@ pub const RELEASES_LATEST_API: &str =
     "https://api.github.com/repos/shyoo/taxreturn4all/releases/latest";
 const ALLOWED_RELEASE_PREFIX: &str = "https://github.com/shyoo/taxreturn4all/releases/";
 const ALLOWED_REPO_PREFIX: &str = "https://github.com/shyoo/taxreturn4all/";
+#[cfg(any(target_os = "windows", target_os = "macos"))]
 const MAX_UPDATE_BYTES: u64 = 250 * 1024 * 1024;
 const MAX_SHA256SUMS_BYTES: u64 = 1024 * 1024;
 const SETTINGS_FILENAME: &str = "updater_settings.json";
@@ -65,6 +70,7 @@ pub struct UpdateCheckResult {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[cfg(any(target_os = "windows", target_os = "macos"))]
 pub struct UpdateInstallProgress {
     pub stage: String,
     pub percent: Option<u8>,
@@ -237,6 +243,7 @@ pub fn validate_repo_url(url: &str) -> bool {
         && !url.chars().any(|c| c.is_whitespace() || c.is_control())
 }
 
+#[cfg(any(target_os = "windows", target_os = "macos"))]
 fn is_valid_sha256_hex(s: &str) -> bool {
     s.len() == 64 && s.chars().all(|c| c.is_ascii_hexdigit())
 }
@@ -363,6 +370,7 @@ fn build_http_agent() -> ureq::Agent {
     ureq::Agent::new_with_config(config)
 }
 
+#[cfg(any(target_os = "windows", target_os = "macos"))]
 fn build_download_agent() -> ureq::Agent {
     let config = ureq::Agent::config_builder()
         .timeout_global(Some(Duration::from_secs(300)))
@@ -377,6 +385,7 @@ fn sha256_hex(bytes: &[u8]) -> String {
     hex_lower(&digest)
 }
 
+#[cfg(any(test, target_os = "windows", target_os = "macos"))]
 fn hex_lower(bytes: &[u8]) -> String {
     let mut out = String::with_capacity(bytes.len() * 2);
     for b in bytes {
@@ -406,6 +415,7 @@ fn fetch_sha256sums(agent: &ureq::Agent, url: &str, user_agent: &str) -> HashMap
     parse_sha256sums(&text)
 }
 
+#[cfg(any(target_os = "windows", target_os = "macos"))]
 fn emit_progress(app: &tauri::AppHandle, stage: &str, percent: Option<u8>, message: &str) {
     let _ = app.emit(
         "t4a://update-progress",
@@ -734,6 +744,28 @@ pub async fn check_for_updates(
 
 #[tauri::command(rename_all = "snake_case")]
 pub async fn install_update(
+    app: tauri::AppHandle,
+    asset_name: String,
+    asset_url: String,
+    expected_sha256: String,
+    install_kind: InstallKind,
+) -> Result<(), CommandError> {
+    #[cfg(any(target_os = "windows", target_os = "macos"))]
+    {
+        install_update_on_desktop(app, asset_name, asset_url, expected_sha256, install_kind).await
+    }
+    #[cfg(not(any(target_os = "windows", target_os = "macos")))]
+    {
+        let _ = (app, asset_name, asset_url, expected_sha256, install_kind);
+        Err(CommandError {
+            code: "unsupported",
+            message: "Automatic installation is not supported on this platform.".to_string(),
+        })
+    }
+}
+
+#[cfg(any(target_os = "windows", target_os = "macos"))]
+async fn install_update_on_desktop(
     app: tauri::AppHandle,
     asset_name: String,
     asset_url: String,
