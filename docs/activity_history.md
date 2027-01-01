@@ -6,6 +6,8 @@ and keep `HANDOFF.md` under 200 lines for current state and next steps only.
 
 ## History
 
+- **Linux desktop CI and Android workflow scope (`2026-12-31`):** Added the native Tauri checks on the Ubuntu release baseline. Made experimental Android debug builds manual-only.
+
 - **Linux release packaging (`t1886`, `2026-12-31`):** Added the native amd64 `.deb` to the desktop release matrix and Linux-only draft builds. The package shares the existing checksum and provenance pipeline. Zero-rebuild promotion now requires the Linux package alongside the Windows and macOS installers.
 
 - **CA Schedule P AMT kernel and code-linked proofs (`t1876`, `2026-12-30`):**

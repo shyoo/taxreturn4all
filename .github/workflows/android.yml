@@ -1,14 +1,7 @@
-name: Android Debug APK
+name: Experimental Android Debug APK
 
 on:
   workflow_dispatch:
-  pull_request:
-    paths:
-      - 'app/**'
-      - 'crates/t4a-session/**'
-      - 'crates/t4a-agent/**'
-      - 'crates/t4a-pdf/**'
-      - '.github/workflows/android.yml'
 
 permissions:
   contents: read

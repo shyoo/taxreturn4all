@@ -33,7 +33,9 @@ Switch `--private` to `--public` when you are ready to make the repository publi
 > - On a **private** repository, GitHub disables build provenance attestations; `release.yml`
 >   detects repository visibility automatically, skips attestation cleanly, and notes in the
 >   release description that `SHA256SUMS.txt` is the verification provided.
-> - `ci.yml` runs desktop checks and builds both Windows and macOS bundles on every push and PR.
+> - `ci.yml` runs native Tauri checks on Windows, macOS, and Ubuntu when desktop inputs change.
+>   CI builds Windows and macOS bundles, and `release.yml` builds the Linux `.deb`.
+> - Android remains experimental. The debug APK workflow runs on manual dispatch only.
 
 ---
 

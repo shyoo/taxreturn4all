@@ -1,8 +1,7 @@
 name: CI
 
-# This workflow uses Ubuntu for headless Rust, web, formal verification, and
-# E2E checks. The desktop jobs cover Windows and macOS. The Linux Debian
-# package is built separately by release.yml.
+# The desktop jobs run native Tauri checks on Windows, macOS, and Ubuntu.
+# The Linux Debian package is built by release.yml.
 
 on:
   push:
@@ -314,7 +313,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, macos-latest]
+        os: [windows-latest, macos-latest, ubuntu-24.04]
     runs-on: ${{ matrix.os }}
     env:
       SCCACHE_GHA_ENABLED: "true"
@@ -346,6 +345,13 @@ jobs:
 
       - run: npm --prefix app ci
       - run: npm --prefix app run build
+
+      - name: Install Linux desktop dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libxdo-dev libayatana-appindicator3-dev librsvg2-dev
+
       - run: cargo clippy --manifest-path app/src-tauri/Cargo.toml --all-targets -- -D warnings
         env:
           RUSTC_WRAPPER: ""
@@ -400,6 +406,7 @@ jobs:
           ls -la dist-out
 
       - uses: actions/upload-artifact@v7
+        if: runner.os != 'Linux'
         with:
           name: desktop-${{ matrix.os }}
           path: dist-out/*
