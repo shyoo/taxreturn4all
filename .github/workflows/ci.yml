@@ -1,9 +1,8 @@
 name: CI
 
-# Tax Return 4 All targets Windows and macOS only (no Linux desktop build).
-# `ubuntu-latest` is used strictly as a headless CI runner for workspace Rust,
-# web, formal verification, and E2E checks. `desktop` checks and builds both
-# Windows and macOS installers on every push and PR.
+# This workflow uses Ubuntu for headless Rust, web, formal verification, and
+# E2E checks. The desktop jobs cover Windows and macOS. The Linux Debian
+# package is built separately by release.yml.
 
 on:
   push:
