@@ -496,7 +496,7 @@ jobs:
 
           ---
 
-          > **Beta software. We do not recommend using this software to file a tax return yet.** Instead, use it only to cross-check your separately prepared return, for now. Tax Return 4 All is provided **"AS IS" WITH NO WARRANTY OF ANY KIND** — **USE AT YOUR OWN RISK.** It is not tax, legal, or financial advice.
+          > **Independent verification & planning tool — not recommended for filing.** Rules are source-cited and automated, but not CPA/EA-reviewed; long-tail edge cases may be unsupported; and e-file is not supported (with no plans to add it). Tax Return 4 All is provided **"AS IS" WITH NO WARRANTY OF ANY KIND** — **USE AT YOUR OWN RISK.** It is not tax, legal, or financial advice.
           NOTES
           cat notes.md
 

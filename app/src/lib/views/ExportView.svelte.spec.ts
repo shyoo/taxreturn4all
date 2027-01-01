@@ -83,7 +83,10 @@ describe('ExportView IRS Exception 2 warning', () => {
 
 		render(ExportView);
 		await waitFor(() =>
-			expect(screen.getByRole('heading', { name: /Export Official Filing Package/i })).toBeTruthy()
+			expect(screen.getByRole('heading', { name: /Export Filled Tax Forms/i })).toBeTruthy()
+		);
+		expect(screen.getByTestId('export-verification-notice').textContent).toMatch(
+			/not recommended for filing/i
 		);
 		expect(screen.queryByTestId('export-1099b-exception2-warning')).toBeNull();
 	});
@@ -127,12 +130,12 @@ describe('ExportView IRS Exception 2 warning', () => {
 	});
 });
 
-describe('ExportView Paper Mailing Checklist', () => {
+describe('ExportView Reference Mailing Checklist', () => {
 	afterEach(() => {
 		cleanup();
 	});
 
-	it('renders interactive checklist with signature, direct deposit, IP PIN / AGI note, and updates counter', async () => {
+	it('starts collapsed and expands to render interactive checklist and update counter', async () => {
 		const engine = new MockEngine();
 		await engine.newReturn({ tax_year: 2025, states: ['ca'] });
 		appState.engine = engine;
@@ -149,6 +152,13 @@ describe('ExportView Paper Mailing Checklist', () => {
 		render(ExportView);
 		const progress = await screen.findByTestId('mailing-checklist-progress');
 		expect(progress.textContent?.trim()).toBe('0 of 6 completed');
+		const details = progress.closest('details') as HTMLDetailsElement;
+		expect(details).toBeTruthy();
+		expect(details.open).toBe(false);
+
+		const summary = details.querySelector('summary')!;
+		await fireEvent.click(summary);
+		await waitFor(() => expect(details.open).toBe(true));
 
 		const signCheckbox = screen.getByRole('checkbox', { name: /Sign and date in ink/i });
 		const ddCheckbox = screen.getByRole('checkbox', {
@@ -193,6 +203,10 @@ describe('ExportView Paper Mailing Checklist', () => {
 		render(ExportView);
 		const progress = await screen.findByTestId('mailing-checklist-progress');
 		expect(progress.textContent?.trim()).toBe('0 of 5 completed');
+		const details = progress.closest('details') as HTMLDetailsElement;
+		expect(details.open).toBe(false);
+		await fireEvent.click(details.querySelector('summary')!);
+		await waitFor(() => expect(details.open).toBe(true));
 		expect(
 			screen.queryByRole('checkbox', { name: /Write bank routing & account numbers/i })
 		).toBeNull();

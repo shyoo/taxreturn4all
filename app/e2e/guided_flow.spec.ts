@@ -118,9 +118,9 @@ test('guided interview replaces raw 1,755-question dump with conversational step
 
 	await page.getByRole('navigation', { name: 'Main Navigation' }).getByRole('button', { name: 'Export PDF', exact: true }).click();
 	const pdf = join(driver.directory, 'guided-single-w2.pdf');
-	await page.getByLabel('Save Package To').fill(pdf);
-	await page.getByRole('button', { name: 'Generate Filing Package (PDF)', exact: true }).click();
-	await expect(page.getByText('Official PDF package generated successfully!')).toBeVisible();
+	await page.getByLabel('Save PDF To').fill(pdf);
+	await page.getByRole('button', { name: 'Generate Filled Tax Forms (PDF)', exact: true }).click();
+	await expect(page.getByText('Filled PDF forms generated successfully!')).toBeVisible();
 	expect((await readFile(pdf)).subarray(0, 5).toString()).toBe('%PDF-');
 });
 

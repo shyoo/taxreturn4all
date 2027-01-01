@@ -29,8 +29,8 @@ async function box(page: Page, number: string, value: string) {
 
 async function exportPackage(page: Page, path: string) {
 	await page.getByRole('navigation', { name: 'Main Navigation' }).getByRole('button', { name: 'Export PDF', exact: true }).click();
-	await page.getByLabel('Save Package To').fill(path);
-	await page.getByRole('button', { name: 'Generate Filing Package (PDF)', exact: true }).click();
+	await page.getByLabel('Save PDF To').fill(path);
+	await page.getByRole('button', { name: 'Generate Filled Tax Forms (PDF)', exact: true }).click();
 }
 
 test('P07 household: UI entry, encrypted fresh-process reopen and mapped official PDF lines', async ({ page, driver, browser, baseURL }) => {
@@ -136,7 +136,7 @@ test('P07 household: UI entry, encrypted fresh-process reopen and mapped officia
 		await expect(question(reopened, 'us.person.0.is_full_time_student').getByRole('radio', { name: 'Yes', exact: true })).toHaveAttribute('aria-checked', 'true');
 		const pdf = join(driver.directory, 'p07-household.pdf');
 		await exportPackage(reopened, pdf);
-		await expect(reopened.getByText('Official PDF package generated successfully!')).toBeVisible();
+		await expect(reopened.getByText('Filled PDF forms generated successfully!')).toBeVisible();
 		const extracted = join(driver.directory, 'p07-extract.json');
 		await promisify(execFile)(resolve('../target/debug/t4a' + (process.platform === 'win32' ? '.exe' : '')), ['extract', pdf, '--out', extracted]);
 		const printed = JSON.parse(await readFile(extracted, 'utf8')) as { values: Record<string, string> };

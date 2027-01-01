@@ -69,7 +69,7 @@
 			id: 'screen-export',
 			title: 'Export PDF',
 			category: 'Screen',
-			detail: 'Generate official PDF package for paper filing',
+			detail: 'Generate filled official PDF forms for verification and reference',
 			action: () => {
 				appState.activeScreen = 'export';
 			}

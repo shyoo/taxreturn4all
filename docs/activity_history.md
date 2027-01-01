@@ -6,6 +6,11 @@ and keep `HANDOFF.md` under 200 lines for current state and next steps only.
 
 ## History
 
+- **Independent verifier & planner reframing (`t1893`, `2027-01-01`):**
+  - Reframed product messaging across `README.md`, `app/src/routes/+page.svelte`, `WelcomeView.svelte`, `ExportView.svelte`, `ReviewView.svelte`, `CommandPalette.svelte`, `.github/workflows/release.yml`, `crates/t4a-pdf/src/package.rs`, `app/README.md`, `CONTRIBUTING.md`, `docs/PLAN.md`, `docs/DESIGN.md`, and `HANDOFF.md` as an **independent tax return verifier & planner** (not recommended for filing; e-file is not supported and there are no plans to add it; best-effort support).
+  - Kept all existing PDF export features while renaming `"Filing Package"` to `"Filled Tax Forms (PDF)"`, adding prominent `"not recommended for filing"` notices in `ExportView.svelte` and the generated PDF cover page, collapsing the optional Reference Mailing Checklist behind `<details>`, retaining planned TY2026 verification-only PDF export messaging, and re-capturing `docs/images/export.png` with matching synthetic data.
+  - Documented Tier 1 (Federal + CA + NY + 9 no-income-tax states) vs. Tier 2 (remaining states best-effort) in `README.md`, `app/README.md`, `docs/PLAN.md`, and `HANDOFF.md`; updated unit/E2E/smoke tests for the revised labels.
+
 - **Linux updater compile fix (`2026-12-31`):** Return an unsupported result before downloading on platforms without an in-app installer. The new Ubuntu job caught compile warnings from installer code that only runs on Windows and macOS.
 
 - **Linux desktop CI and Android workflow scope (`2026-12-31`):** Added the native Tauri checks on the Ubuntu release baseline. Made experimental Android debug builds manual-only.

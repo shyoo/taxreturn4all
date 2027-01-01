@@ -102,6 +102,7 @@
 	let exportDocuments = $state<TaxDocument[]>([]);
 	let engineExportForms = $state<ExportFormPreview[] | null>(null);
 	let checklistChecked = $state<Record<string, boolean>>({});
+	let checklistDetailsOpen = $state(false);
 	let lastChecklistContext = '';
 
 	const isMfj = $derived(filingStatus === 'mfj');
@@ -644,9 +645,24 @@
 
 <div class="export-layout">
 	<div class="export-header">
-		<h1 class="export-title">Export Official Filing Package (TY{appState.taxYear})</h1>
+		<h1 class="export-title">Export Filled Tax Forms (TY{appState.taxYear})</h1>
 		<p class="export-subtitle">
-			Official fillable IRS{stateJurisdictions.length > 0 ? ' and state' : ''} forms filled line-by-line, flattened, and arranged in statutory attachment order for paper filing.
+			Filled, flattened official IRS{stateJurisdictions.length > 0 ? ' and state' : ''} PDFs arranged in attachment order for side-by-side verification and record-keeping.
+		</p>
+	</div>
+
+	<div
+		class="export-verification-notice"
+		role="region"
+		aria-label="Verification and reference notice"
+		data-testid="export-verification-notice"
+	>
+		<span class="verification-notice-icon" aria-hidden="true"><Icon name="warning" size={16} /></span>
+		<p class="verification-notice-text">
+			<strong>For verification and reference only — not recommended for filing.</strong>
+			Rules are not CPA/EA-reviewed, long-tail edge cases may be out of scope, and e-file is not
+			supported (with no plans to add it). Use these filled PDFs to cross-check your separately
+			prepared return — <strong>use at your own risk</strong>.
 		</p>
 	</div>
 
@@ -654,9 +670,9 @@
 		<div class="draft-gate-banner ty2026-draft-gate" role="region" aria-label="TY2026 PDF export locked notice">
 			<div class="banner-icon" aria-hidden="true"><Icon name="info" size={18} /></div>
 			<div class="banner-body">
-				<strong>TY{appState.taxYear} Early Preview — Official PDF Export Locked</strong>
+				<strong>TY{appState.taxYear} Preview — Filled PDF Export Pending Final Forms</strong>
 				<p>
-					All tax calculations, Forms View tracing, Review & Audit checks, encrypted <code>.t4a</code> saves, and Form 1040-X diff computation work now. Fillable paper PDF generation unlocks once final TY{appState.taxYear} IRS and state forms are published.
+					All tax calculations, Forms View tracing, Review & Audit checks, encrypted <code>.t4a</code> saves, and Form 1040-X diff computation work now. Filled TY{appState.taxYear} PDF forms will become available once final IRS and state forms are ready — use generated PDFs for verification only, not real filing.
 				</p>
 			</div>
 		</div>
@@ -664,7 +680,7 @@
 		<div class="pre-export-warn" role="status">
 			<div>
 				<strong>{blockingDiagnostics.length} Review {blockingDiagnostics.length === 1 ? 'item' : 'items'} still open:</strong>
-				Resolve errors or unsupported scope items in Review & Audit before generating a paper filing package.
+				Resolve errors or unsupported scope items in Review & Audit before generating filled PDF forms.
 			</div>
 			<button
 				type="button"
@@ -714,10 +730,10 @@
 
 	<div class="package-grid">
 		<!-- Forms Package Card -->
-		<div class="card package-card">
+		<section class="card package-card" aria-labelledby="included-forms-heading">
 			<div class="card-title-row">
 				<span class="card-icon" aria-hidden="true"><Icon name="document" /></span>
-				<h2 class="card-title">
+				<h2 id="included-forms-heading" class="card-title">
 					Included Official Forms
 					<span class="forms-count tabular-nums" data-testid="included-forms-count">
 						({includedForms.length})
@@ -745,8 +761,8 @@
 			</ul>
 
 			<div class="export-form-group">
-				<label for="export-path-input" class="form-label">Save Package To</label>
-				<div class="path-input-row">
+				<label for="export-path-input" class="form-label">Save PDF To</label>
+				<div class="path-input-row export-path-row">
 					<input
 						id="export-path-input"
 						type="text"
@@ -780,14 +796,14 @@
 					onclick={handleExport}
 				>
 					{#if exporting}
-						Generating Official PDFs...
+						Generating Filled Tax Forms...
 					{:else if isDraftYear}
 						<span class="btn-export-lock">
 							<Icon name="lock" size={14} />
 							<span>PDF Export Locked (TY{appState.taxYear} Preview)</span>
 						</span>
 					{:else}
-						Generate Filing Package (PDF)
+						Generate Filled Tax Forms (PDF)
 					{/if}
 				</button>
 
@@ -801,7 +817,7 @@
 						{#if downloadingPdf}
 							Preparing PDF Download...
 						{:else}
-							Download / Share PDF Package
+							Download / Share PDF
 						{/if}
 					</button>
 				{/if}
@@ -823,9 +839,9 @@
 				<div class="export-success" role="status" aria-live="polite">
 					<div class="success-icon" aria-hidden="true"><Icon name="check" /></div>
 					<div class="success-body">
-						<div class="success-title">Official PDF package generated successfully!</div>
+						<div class="success-title">Filled PDF forms generated successfully!</div>
 						<div class="success-meta">
-							{exportResult.pages} total pages assembled in attachment-sequence order.
+							{exportResult.pages} total pages assembled in attachment-sequence order for review.
 						</div>
 					</div>
 				</div>
@@ -835,33 +851,42 @@
 				<div class="export-success" role="status" aria-live="polite">
 					<div class="success-icon" aria-hidden="true"><Icon name="check" /></div>
 					<div class="success-body">
-						<div class="success-title">Official PDF package downloaded!</div>
+						<div class="success-title">Filled PDF forms downloaded!</div>
 						<div class="success-meta">
 							Saved {downloadedPdfMeta.filename} ({downloadedPdfMeta.pages} pages).
 						</div>
 					</div>
 				</div>
 			{/if}
-		</div>
+		</section>
 
-		<!-- Paper Mailing Checklist Card -->
-		<div class="card instructions-card">
-			<div class="checklist-header">
-				<div class="card-title-row">
-					<span class="card-icon" aria-hidden="true"><Icon name="mail" /></span>
-					<h2 class="card-title">Paper Mailing Checklist</h2>
-				</div>
-				<span
-					class="checklist-progress"
-					class:is-complete={completedChecklistCount === totalChecklistCount}
-					data-testid="mailing-checklist-progress"
-				>
-					{completedChecklistCount} of {totalChecklistCount} completed
-				</span>
-			</div>
-			<p class="checklist-intro">
-				Check off each step before sealing your envelope. These same checkboxes are printed on page 1 of your generated PDF package.
-			</p>
+		<!-- Collapsed Reference Mailing Checklist Card -->
+		<section class="card checklist-card" aria-labelledby="reference-mailing-checklist-title">
+			<details class="checklist-details" bind:open={checklistDetailsOpen}>
+				<summary class="amend-summary-toggle checklist-summary-toggle">
+					<span class="card-title-row">
+						<span class="card-icon" aria-hidden="true"><Icon name="mail" /></span>
+						<span id="reference-mailing-checklist-title" class="card-title">
+							Reference Mailing Checklist
+						</span>
+					</span>
+					<span class="checklist-summary-meta">
+						<span class="checklist-toggle-hint">
+							Optional reference — only if you choose to mail paper forms (not recommended)
+						</span>
+						<span
+							class="checklist-progress"
+							class:is-complete={completedChecklistCount === totalChecklistCount}
+							data-testid="mailing-checklist-progress"
+						>
+							{completedChecklistCount} of {totalChecklistCount} completed
+						</span>
+					</span>
+				</summary>
+				<div class="checklist-body">
+					<p class="checklist-intro">
+						We recommend e-filing through commercial tax software or a qualified tax professional. If you choose to mail paper forms anyway, this optional checklist is also printed on page 1 of your generated PDF.
+					</p>
 
 			<div class="checklist-list">
 				<label class="checklist-row" class:is-checked={Boolean(checklistChecked.sign)}>
@@ -1067,7 +1092,9 @@
 					</div>
 				</label>
 			</div>
-		</div>
+				</div>
+			</details>
+		</section>
 	</div>
 
 	{#if !isDraftYear && stateJurisdictions.length > 0 && appState.engine.listStateFormBlanks}
@@ -1247,7 +1274,7 @@
 		<p class="blanks-desc">
 			Compare the currently open return against your originally filed <code>.t4a</code> archive to compute Form 1040-X Columns A, B, and C, refund or balance due.
 			{#if appState.taxYear !== 2025}
-				TY{appState.taxYear} Form 1040-X calculations are active; official fillable IRS PDF export remains locked until TY{appState.taxYear} Form 1040-X leaves draft status.
+				TY{appState.taxYear} Form 1040-X calculations are active; filled IRS PDF export will become available once final TY{appState.taxYear} Form 1040-X is ready (for verification only).
 			{/if}
 		</p>
 
@@ -1465,14 +1492,37 @@
 
 	.package-grid {
 		display: grid;
-		grid-template-columns: 1fr 1fr;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--space-4);
 	}
 
-	@media (max-width: 800px) {
-		.package-grid {
-			grid-template-columns: 1fr;
-		}
+	.export-verification-notice {
+		display: flex;
+		align-items: flex-start;
+		gap: var(--space-2-5);
+		padding: var(--space-2-5) var(--space-3-5);
+		border-radius: var(--radius-md);
+		background: var(--warning-bg);
+		border: 1px solid var(--warning-border);
+		border-left: 3px solid var(--warning);
+		font-size: var(--text-xs);
+		color: var(--text-primary);
+		line-height: 1.45;
+	}
+
+	.verification-notice-icon {
+		display: inline-flex;
+		color: var(--warning);
+		margin-top: 1px;
+		flex-shrink: 0;
+	}
+
+	.verification-notice-text {
+		margin: 0;
+	}
+
+	.export-path-row {
+		max-width: 30rem;
 	}
 
 	.card {
@@ -1866,12 +1916,30 @@
 		opacity: 0.9;
 	}
 
-	.checklist-header {
+	.checklist-summary-meta {
 		display: flex;
 		align-items: center;
-		justify-content: space-between;
-		gap: var(--space-3);
 		flex-wrap: wrap;
+		gap: var(--space-2-5);
+		margin-left: auto;
+	}
+
+	.checklist-toggle-hint {
+		font-size: var(--text-xs);
+		color: var(--text-muted);
+	}
+
+	.checklist-details[open] .checklist-summary-toggle::before {
+		transform: rotate(90deg);
+	}
+
+	.checklist-body {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-3);
+		margin-top: var(--space-3);
+		padding-top: var(--space-3);
+		border-top: 1px solid var(--border-subtle);
 	}
 
 	.checklist-progress {
@@ -2053,11 +2121,19 @@
 	.amend-summary-toggle {
 		display: flex;
 		align-items: center;
-		justify-content: space-between;
+		justify-content: flex-start;
 		flex-wrap: wrap;
 		gap: var(--space-2);
 		cursor: pointer;
 		list-style: none;
+	}
+
+	@media (max-width: 640px) {
+		.checklist-summary-meta,
+		.amend-toggle-hint {
+			margin-left: 0;
+			flex: 1 1 100%;
+		}
 	}
 
 	.amend-summary-toggle::-webkit-details-marker {

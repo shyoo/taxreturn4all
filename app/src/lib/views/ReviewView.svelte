@@ -97,9 +97,9 @@
 			.filter((j) => j.id !== 'us')
 			.map((j) => j.label);
 		if (states.length === 0) {
-			return `Assemble the official TY${appState.taxYear} IRS Form 1040 PDF in statutory attachment order.`;
+			return `Generate filled TY${appState.taxYear} IRS Form 1040 PDFs in attachment order for verification and record-keeping.`;
 		}
-		return `Assemble the official TY${appState.taxYear} IRS Form 1040 and ${states.join(', ')} PDFs in attachment order.`;
+		return `Generate filled TY${appState.taxYear} IRS Form 1040 and ${states.join(', ')} PDFs in attachment order for verification and record-keeping.`;
 	});
 
 	function getSeverityIcon(sev: DisplayDiagnosticSeverity): IconName {
@@ -197,7 +197,7 @@
 		<div class="title-group">
 			<h1 class="review-title">Return Review & Audit Diagnostics</h1>
 			<p class="review-subtitle">
-				Verification engine checks for missing facts, statutory limitations, and filing completeness.
+				Verification checks for missing facts, statutory limits, and unsupported scope boundaries.
 			</p>
 		</div>
 
@@ -315,7 +315,7 @@
 				<span class="empty-icon" aria-hidden="true"><Icon name="check" /></span>
 				<h3 class="empty-title">No issues found</h3>
 				<p class="empty-desc">
-					All statutory limits and required forms for this category have passed verification.
+					No missing inputs, statutory limit conflicts, or unsupported scope issues detected in this category.
 				</p>
 			</div>
 		{:else}
@@ -510,13 +510,13 @@
 	<!-- Ready to Export Callout -->
 	<div class="ready-card">
 		<div class="ready-info">
-			<h3 class="ready-title">Ready to produce paper filing package?</h3>
+			<h3 class="ready-title">Export filled official tax forms (PDF)?</h3>
 			<p class="ready-desc">
 				{readySummaryText}
 			</p>
 			{#if blockingCount > 0}
 				<p class="ready-warning-note" role="status">
-					Resolve {blockingCount} blocking {blockingCount === 1 ? 'item' : 'items'} above before generating a paper filing package{#if counts.info > 0} (info notes do not block export){/if}.
+					Resolve {blockingCount} blocking {blockingCount === 1 ? 'item' : 'items'} above before generating filled PDF forms{#if counts.info > 0} (info notes do not block export){/if}.
 				</p>
 			{/if}
 		</div>
@@ -526,7 +526,7 @@
 			class:is-secondary={blockingCount > 0}
 			onclick={() => (appState.activeScreen = 'export')}
 		>
-			{blockingCount > 0 ? 'Preview Export & Mailing Checklist →' : 'Proceed to Export PDF →'}
+			{blockingCount > 0 ? 'Preview Export Forms →' : 'Proceed to Export PDF →'}
 		</button>
 	</div>
 </div>

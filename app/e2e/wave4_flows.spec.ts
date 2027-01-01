@@ -173,9 +173,9 @@ test('NY Form IT-201 end-to-end flow: W-2 NY withholding, meter, FormsView, encr
 		if (hasNyCache) {
 			const pdf = join(driver.directory, 'ny-it201-package.pdf');
 			await reopened.getByRole('navigation', { name: 'Main Navigation' }).getByRole('button', { name: 'Export PDF', exact: true }).click();
-			await reopened.getByLabel('Save Package To').fill(pdf);
-			await reopened.getByRole('button', { name: 'Generate Filing Package (PDF)', exact: true }).click();
-			await expect(reopened.getByText('Official PDF package generated successfully!')).toBeVisible();
+			await reopened.getByLabel('Save PDF To').fill(pdf);
+			await reopened.getByRole('button', { name: 'Generate Filled Tax Forms (PDF)', exact: true }).click();
+			await expect(reopened.getByText('Filled PDF forms generated successfully!')).toBeVisible();
 			expect((await readFile(pdf)).subarray(0, 5).toString()).toBe('%PDF-');
 
 			const extracted = join(driver.directory, 'ny-it201-extract.json');
@@ -296,9 +296,9 @@ test('CA Form 540NR nonresident flow: Schedule CA (540NR), Form 540NR, and PDF e
 	if (has540nrCache) {
 		const pdf = join(driver.directory, 'ca-540nr-package.pdf');
 		await page.getByRole('navigation', { name: 'Main Navigation' }).getByRole('button', { name: 'Export PDF', exact: true }).click();
-		await page.getByLabel('Save Package To').fill(pdf);
-		await page.getByRole('button', { name: 'Generate Filing Package (PDF)', exact: true }).click();
-		await expect(page.getByText('Official PDF package generated successfully!')).toBeVisible();
+		await page.getByLabel('Save PDF To').fill(pdf);
+		await page.getByRole('button', { name: 'Generate Filled Tax Forms (PDF)', exact: true }).click();
+		await expect(page.getByText('Filled PDF forms generated successfully!')).toBeVisible();
 		expect((await readFile(pdf)).subarray(0, 5).toString()).toBe('%PDF-');
 
 		const extracted = join(driver.directory, 'ca-540nr-extract.json');

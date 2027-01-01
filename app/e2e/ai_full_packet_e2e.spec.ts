@@ -137,9 +137,9 @@ test.describe('Full Multi-Document AI Intake E2E Parity', () => {
 		// Export official TY2025 US + CA PDF package cleanly.
 		await page.getByRole('navigation', { name: 'Main Navigation' }).getByRole('button', { name: 'Export PDF', exact: true }).click();
 		const outPdf = join(driver.directory, 'e2e-packet-a-2025.pdf');
-		await page.getByLabel('Save Package To').fill(outPdf);
-		await page.getByRole('button', { name: 'Generate Filing Package (PDF)', exact: true }).click();
-		await expect(page.getByRole('status')).toContainText('Official PDF package generated successfully!');
+		await page.getByLabel('Save PDF To').fill(outPdf);
+		await page.getByRole('button', { name: 'Generate Filled Tax Forms (PDF)', exact: true }).click();
+		await expect(page.getByRole('status')).toContainText('Filled PDF forms generated successfully!');
 		const bytes = await readFile(outPdf);
 		expect(bytes.subarray(0, 5).toString('utf8')).toBe('%PDF-');
 	});

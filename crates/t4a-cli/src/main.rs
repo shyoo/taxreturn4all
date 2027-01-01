@@ -89,7 +89,7 @@ enum Commands {
         #[arg(long)]
         identity: Option<PathBuf>,
     },
-    /// Exports complete paper filing PDF package for a scenario.
+    /// Exports filled official tax forms PDF package for a scenario (verification & reference).
     Pdf {
         /// Path to the scenario TOML file.
         scenario: PathBuf,

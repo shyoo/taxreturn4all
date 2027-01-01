@@ -32,6 +32,7 @@ activity in [`docs/activity_history.md`](docs/activity_history.md) and replace s
 
 ## Retained engineering notes & owner decisions
 
+- **Product positioning & jurisdiction tiers (`t1893`, `2027-01-01`):** Positioned as an **independent tax return verifier & planner** (not recommended for filing; rules are not CPA/EA-reviewed; best-effort support). **e-File** is not supported and there are no plans to add it. Existing TY2025 filled PDF export stays enabled and TY2026 filled PDF export remains planned once final IRS/state forms are ready (verification only, not real filing). **Tier 1 (primary focus):** Federal, CA, NY, and the 9 no-income-tax states; **Tier 2 (best-effort):** all remaining state/territory modules (`53` TY2025, `42` active + `10` deferred TY2026).
 - **No inline expansion (owner rule, `UX-117`, `2026-12-19`):** Add/Edit for any record opens a modal or dedicated page, never an editor mid-page (`docs/UI_GUIDELINES.md` Rule 4b; guarded by `ui_guidelines.spec.ts` and `expectOpensSeparateSurface()`).
 - **License & build caps:** Licensed under **Apache-2.0** only (`LICENSE`). `debug = "line-tables-only"`; `scripts/prune-target.mjs` caps `target/` at `18 GiB` (`12 GiB` low-water) and `app/src-tauri/target/` at `8 GiB` (`5 GiB` low-water), with `.warmstart/project.json` setting `workspaces.pruneOnRelease: ["app/src-tauri/target"]`.
 - **Versioning:** Git tags drive versions (`scripts/version.mjs`); never edit `version` in `package.json`, `Cargo.toml`, or `tauri.conf.json` to cut a release.
@@ -39,7 +40,8 @@ activity in [`docs/activity_history.md`](docs/activity_history.md) and replace s
 
 ## Next tasks & human-only gates
 
-- **Next engineering tasks (deferred past `v0.1.6`):** Decide on IRS e-Services Software Developer enrollment, verify TY2026 CA Schedule P parameters against the final FTB edition when available, and evaluate direct extraction of CA Schedule P composition and NY IT-201 recapture arithmetic.
+- **Sync website positioning (`shyoo/taxreturn4all-site`):** Align `taxreturn4all.com` copy with the `2027-01-01` independent tax return verifier & planner positioning, Tier-1/Tier-2 scope, and no-planned-e-file notice.
+- **Next engineering tasks (deferred past `v0.1.6`):** Decide on optional IRS e-Services Software Developer enrollment (offline testing oracle only — not e-file transmission), verify TY2026 CA Schedule P parameters against the final FTB edition when available, and evaluate direct extraction of CA Schedule P composition and NY IT-201 recapture arithmetic.
 - **Verify the next RC and promote:** Install and test the Windows, macOS, and Linux builds, including synthetic TY2025 PDF export from the installed Debian package, then run `/release promote`.
 - **Installed-package clean-VM MSI/NSIS test & screen-reader walkthrough (`docs/DESKTOP_VALIDATION.md`):** Test `.msi` / `-setup.exe` in a clean VM/account with Narrator/NVDA, high contrast, and 200% scaling.
 - **Real-taxpayer commercial-software parity comparison:** Run owner's prior-year packet locally outside the repo; the TY2025 refinance-points PDF discrepancy from `t1571` remains unverified in the comparison software.

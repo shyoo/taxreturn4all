@@ -71,7 +71,7 @@ Always reference CSS custom properties — never scatter raw hex codes in compon
 
 | Tier | Rest State | Hover / Focus | Usage |
 | --- | --- | --- | --- |
-| Primary | `--primary` fill, `--primary-contrast` ink | `--primary-hover` fill | Single primary CTA per panel (`Generate Filing Package (PDF)`, `Done`, `+ Add a Form`) |
+| Primary | `--primary` fill, `--primary-contrast` ink | `--primary-hover` fill | Single primary CTA per panel (`Generate Filled Tax Forms (PDF)`, `Done`, `+ Add a Form`) |
 | Secondary | `--bg-surface`, `1px solid --border-default`, `--text-secondary`/`primary` | `--bg-hover`, `--border-strong` | Alternate actions (`Download / Share`, `Edit`, `Start →`) |
 | Ghost | Transparent fill & border, `--text-muted` | `--bg-hover`, `--border-subtle`, `--text-primary` | Low-priority skip/dismiss actions (`Not needed`) so primary paths stand out |
 | Destructive-hover | Transparent fill & border, `--text-muted` (with `trash` icon) | `--error-bg`, `--error-border`, `--error` | Repeated row-level `Delete` buttons inside multi-row lists (`DocumentsView`) |

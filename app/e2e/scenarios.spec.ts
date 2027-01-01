@@ -37,27 +37,27 @@ test('W-2 entry reaches reviewed 1040 amounts, meter, explanations and actual PD
 	await page.keyboard.press('Escape');
 	await page.getByRole('navigation', { name: 'Main Navigation' }).getByRole('button', { name: 'Export PDF', exact: true }).click();
 	const pdf = join(driver.directory, 'synthetic-package.pdf');
-	await page.getByLabel('Save Package To').fill(pdf);
-	await page.getByRole('button', { name: 'Generate Filing Package (PDF)', exact: true }).click();
+	await page.getByLabel('Save PDF To').fill(pdf);
+	await page.getByRole('button', { name: 'Generate Filled Tax Forms (PDF)', exact: true }).click();
 	// The default UI return includes California. Its missing coverage answer must refuse
 	// filing until this synthetic case explicitly confirms full-year coverage.
 	await expect(page.getByRole('alert').filter({ hasText: 'Filing export refused' }).filter({ hasText: 'ca.health_coverage.full_year' })).toBeVisible();
 	await expect(access(pdf)).rejects.toThrow();
 	await driver.call('set_fact', { id: 'ca.health_coverage.full_year', value: true });
-	await page.getByRole('button', { name: 'Generate Filing Package (PDF)', exact: true }).click();
-	await expect(page.getByText('Official PDF package generated successfully!')).toBeVisible();
+	await page.getByRole('button', { name: 'Generate Filled Tax Forms (PDF)', exact: true }).click();
+	await expect(page.getByText('Filled PDF forms generated successfully!')).toBeVisible();
 	expect((await readFile(pdf)).subarray(0, 5).toString()).toBe('%PDF-');
 	// The EIC is declined. A non-credit form boundary must still refuse the next export,
 	// clear the previous success message and preserve an existing destination.
 	await driver.call('set_fact', { id: 'us.schf.l34', value: '400' });
 	await writeFile(pdf, 'existing destination');
-	await page.getByRole('button', { name: 'Generate Filing Package (PDF)', exact: true }).click();
+	await page.getByRole('button', { name: 'Generate Filled Tax Forms (PDF)', exact: true }).click();
 	await expect(page.getByRole('alert').filter({ hasText: 'Filing export refused' }).filter({ hasText: 'us.schf.l34' })).toBeVisible();
-	await expect(page.getByText('Official PDF package generated successfully!')).toHaveCount(0);
+	await expect(page.getByText('Filled PDF forms generated successfully!')).toHaveCount(0);
 	expect(await readFile(pdf, 'utf8')).toBe('existing destination');
 	await driver.call('set_fact', { id: 'us.schf.l34', value: null });
-	await page.getByRole('button', { name: 'Generate Filing Package (PDF)', exact: true }).click();
-	await expect(page.getByText('Official PDF package generated successfully!')).toBeVisible();
+	await page.getByRole('button', { name: 'Generate Filled Tax Forms (PDF)', exact: true }).click();
+	await expect(page.getByText('Filled PDF forms generated successfully!')).toBeVisible();
 	expect((await readFile(pdf)).subarray(0, 5).toString()).toBe('%PDF-');
 });
 
@@ -385,14 +385,14 @@ async function box(page: Page, number: string, value: string) {
 
 async function exportPackage(page: Page, path: string) {
 	await page.getByRole('navigation', { name: 'Main Navigation' }).getByRole('button', { name: 'Export PDF', exact: true }).click();
-	await page.getByLabel('Save Package To').fill(path);
-	await page.getByRole('button', { name: 'Generate Filing Package (PDF)', exact: true }).click();
+	await page.getByLabel('Save PDF To').fill(path);
+	await page.getByRole('button', { name: 'Generate Filled Tax Forms (PDF)', exact: true }).click();
 }
 
 async function expectRefused(page: Page, path: string, mentions = '') {
 	await exportPackage(page, path);
 	await expect(page.getByRole('alert').filter({ hasText: 'Filing export refused' }).filter({ hasText: mentions })).toBeVisible();
-	await expect(page.getByText('Official PDF package generated successfully!')).toHaveCount(0);
+	await expect(page.getByText('Filled PDF forms generated successfully!')).toHaveCount(0);
 	await expect(access(path)).rejects.toThrow();
 	await page.getByRole('navigation', { name: 'Main Navigation' }).getByRole('button', { name: 'Guided Interview', exact: true }).click();
 }
@@ -441,7 +441,7 @@ test('Direct File EIC pilot: AGI above earned income via UI, refusals, forms and
 	await expect(row('us.sch1.l7')).toContainText('$8,502.00');
 
 	await exportPackage(page, pdf);
-	await expect(page.getByText('Official PDF package generated successfully!')).toBeVisible();
+	await expect(page.getByText('Filled PDF forms generated successfully!')).toBeVisible();
 	await expect(page.getByRole('alert').filter({ hasText: 'Export failed' })).toHaveCount(0);
 	// Read the flattened official pages back by field rectangle with the project's extractor.
 	const extracted = join(driver.directory, 'eic-pilot-extract.json');

@@ -775,7 +775,7 @@ async function main() {
 			await captureScreen(ctx, {
 				id: '30_export_ty2025_and_1040x',
 				group: 'export',
-				title: 'Export Official PDF & Form 1040-X Amended Return (TY2025)',
+				title: 'Export Filled Tax Forms & Form 1040-X Amended Return (TY2025)',
 				persona: 'MFJ W-2 + 1099-INT'
 			});
 
@@ -787,7 +787,7 @@ async function main() {
 			await captureScreen(ctx, {
 				id: '31_export_ty2026_gated',
 				group: 'export',
-				title: 'Export Official PDF Screen on TY2026 Early Preview (Draft Gate)',
+				title: 'Export Filled Tax Forms Screen on TY2026 Preview (Draft Gate)',
 				persona: 'Fresh TY2026 Return'
 			});
 		}

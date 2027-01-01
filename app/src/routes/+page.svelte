@@ -9,8 +9,8 @@
 </script>
 
 <svelte:head>
-	<title>Tax Return 4 All — Free US & California Tax Preparation</title>
-	<meta name="description" content="Free, local-first US individual income tax preparation software." />
+	<title>Tax Return 4 All — Independent US Tax Return Verifier & Planner</title>
+	<meta name="description" content="Free, local-first independent US federal and state tax return verifier and planner with line-by-line citations and filled PDF forms for review." />
 </svelte:head>
 
 <main class="page-container">

@@ -612,7 +612,7 @@ test.describe('BYOA AI Document Intake & Mobile Responsive Shell', () => {
 			await reopened.getByRole('navigation', { name: 'Main Navigation' }).getByRole('button', { name: 'Export PDF', exact: true }).click();
 			const [pdfDownload] = await Promise.all([
 				reopened.waitForEvent('download'),
-				reopened.getByRole('button', { name: 'Download / Share PDF Package', exact: true }).click()
+				reopened.getByRole('button', { name: 'Download / Share PDF', exact: true }).click()
 			]);
 			const pdfPath = join(driver.directory, 'mobile-package.pdf');
 			await pdfDownload.saveAs(pdfPath);

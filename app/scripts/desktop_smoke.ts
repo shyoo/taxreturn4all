@@ -191,7 +191,7 @@ async function main() {
   await page.getByRole('navigation', { name: 'Main Navigation' }).getByRole('button', { name: 'Export PDF', exact: true }).click();
   const pdf = join(testDir, 'synthetic.pdf');
   await page.locator('#export-path-input').fill(pdf);
-  await page.getByRole('button', { name: /Generate Filing Package/ }).click();
+  await page.getByRole('button', { name: /Generate Filled Tax Forms/ }).click();
   await expect(page.locator('[role="alert"]')).toContainText('Filing export refused', { timeout: 15000 });
   for (const [id, value] of Object.entries({
    'us.filing_status': 'single',
@@ -203,7 +203,7 @@ async function main() {
   })) {
    await invoke(page, 'set_fact', { id, value });
   }
-  await page.getByRole('button', { name: /Generate Filing Package/ }).click();
+  await page.getByRole('button', { name: /Generate Filled Tax Forms/ }).click();
   await expect(page.locator('.export-success')).toBeVisible({ timeout: 45000 });
   expect((await readFile(pdf)).subarray(0, 5).toString()).toBe('%PDF-');
   await rename(join(stagedDir, 'forms'), join(stagedDir, 'forms-unavailable'));

@@ -1,4 +1,4 @@
-//! PDF export implementation for filing packages.
+//! PDF export implementation for filled official tax form packages.
 
 use std::collections::{BTreeMap, HashMap};
 use std::path::{Path, PathBuf};
@@ -276,7 +276,7 @@ pub fn export_pdf_impl(
 }
 
 impl Session {
-    /// Assemble and serialize the complete paper filing PDF package to in-memory bytes.
+    /// Assemble and serialize filled official tax forms to in-memory PDF bytes (verification & reference).
     pub fn export_pdf_bytes(&self) -> Result<(Vec<u8>, ExportPdfResponse), SessionError> {
         export_pdf_bytes_impl(self)
     }

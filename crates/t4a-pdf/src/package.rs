@@ -83,13 +83,22 @@ fn cover_page(forms: &[PrintedForm], cover: &Cover, options: &FillOptions<'_>) -
         ));
     }
     let mut rows = vec![
-        CoverRow::Title("Tax Return 4 All - Paper Filing Instructions & Checklist".to_string()),
-        CoverRow::Plain(
-            "Review all pages, check off every box below in ink, and keep a copy for your records."
-                .to_string(),
+        CoverRow::Title(
+            "Tax Return 4 All - Filled Tax Forms Summary & Reference Checklist".to_string(),
         ),
-        CoverRow::Heading("Forms included (in mailing order):".to_string()),
+        CoverRow::Heading(
+            "NOTICE: FOR VERIFICATION & REFERENCE ONLY - NOT RECOMMENDED FOR FILING".to_string(),
+        ),
     ];
+    for wrapped in wrap_cover_line(
+        "Not CPA/EA-reviewed; e-file is not supported; edge cases may be out of scope. Provided AS IS with no warranty. Use to cross-check your separately prepared return.",
+        86,
+    ) {
+        rows.push(CoverRow::Plain(wrapped));
+    }
+    rows.push(CoverRow::Heading(
+        "Forms included (in mailing order):".to_string(),
+    ));
     for form in forms {
         rows.push(CoverRow::FormCode(form.form.clone()));
     }
@@ -100,7 +109,8 @@ fn cover_page(forms: &[PrintedForm], cover: &Cover, options: &FillOptions<'_>) -
         }
     }
     rows.push(CoverRow::Heading(
-        "Before mailing checklist (check off each step):".to_string(),
+        "Reference mailing checklist (optional - only if you choose to mail paper forms):"
+            .to_string(),
     ));
     let has_sign_item = cover
         .attachments
@@ -411,6 +421,8 @@ mod tests {
             .count();
         assert_eq!(stroke_boxes, 2, "expected 2 vector checkbox rectangles");
         let text = doc.extract_text(&[1]).unwrap();
+        assert!(text.contains("NOT RECOMMENDED FOR FILING"), "got:\n{text}");
+        assert!(text.contains("Reference mailing checklist"), "got:\n{text}");
         assert!(text.contains("Sign and date"), "got:\n{text}");
         assert!(text.contains("Lines 35b-35d"), "got:\n{text}");
         assert!(text.contains("Ogden, UT 84201-0002"), "got:\n{text}");

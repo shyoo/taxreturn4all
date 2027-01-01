@@ -4,17 +4,20 @@ Status: **agreed 2026-10-21** — design decisions recorded in §10. **M0–M6 (
 
 ## 1. Goal
 
-A free, local-first individual income tax preparation tool, written in Rust, that:
+A free, local-first independent US individual income tax return verifier and planner, written in Rust, that:
 
-- computes US Federal (Form 1040 family) and California (Form 540 family) returns from rules grounded
-  in IRS / FTB primary sources, with every computed line traceable to its citation;
-- produces print-ready PDFs on the **official** IRS/FTB forms for paper filing (no e-file);
-- is architected so further states plug in without touching federal code;
+- computes US Federal (Form 1040 family, Form 1040-X) and state returns from rules grounded
+  in IRS / FTB / NYS-DTF / state DOR primary sources, with every computed line traceable to its citation;
+- produces filled, flattened official IRS/state PDFs for side-by-side verification and reference
+  (not recommended for filing; e-file is not supported and there are no plans to add it);
+- focuses Tier-1 maintenance on Federal, CA, NY, and the 9 no-income-tax states while keeping
+  remaining states available on a best-effort Tier-2 basis;
 - compares official-form output for synthetic inputs, with differences resolved against primary sources;
 - has a guided UI that is clearly easier than incumbent software.
 
-Non-goals (for now): e-file, business returns (1065/1120/1041), amended-return automation beyond a
-later 1040-X phase, multi-user/cloud hosting, tax advice.
+Non-goals: e-file (not supported and not planned), business returns (1065/1120/1041),
+multi-user/cloud hosting, tax advice, or recommending primary return filing without separate
+preparation/verification.
 
 ## 2. Guiding principles
 
@@ -192,3 +195,4 @@ engine's command API are fixed.
 | 3 | License | **Apache-2.0** (updated from initial `MIT OR Apache-2.0` on 2026-12-23). Consequence: no code copied from GPL/AGPL tax projects (see CLEANROOM.md). |
 | 4 | Seed returns | **Local redacting extractor.** A tool pulls only line ids + amounts from the owner's returns into a private JSON outside the repo, dropping names, SSNs, addresses, account numbers and employer IDs. Delegated agents never touch the source folder. |
 | 5 | Primary public corpus | IRS ATS scenarios (Pub 1436) for TY2025, plus FTB test cases if published. |
+| 6 | Product positioning (`2027-01-01`) | Reframed as an **independent tax return verifier & planner** (not recommended for filing). **e-File** is not supported and there are no plans to support it. Keep existing TY2025 PDF export and planned TY2026 verification-only PDF export once final agency forms are ready. **Tier 1 (primary focus):** Federal + CA + NY + 9 no-income-tax states; **Tier 2 (best-effort):** all remaining state/territory modules. |

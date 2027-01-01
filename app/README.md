@@ -1,9 +1,12 @@
 # Tax Return 4 All — Desktop App
 
-A fast, calm, transparent desktop client for US Individual Income Tax preparation: TY2025 Federal
-(Form 1040 family, Form 1040-X, and all 52 sub-federal jurisdictions with 117 bundled official PDF
-maps), and TY2026 early preview (Federal `21` forms / `50/50` kernel-backed rule modules, CA/NY
-Phase 3, and `31` active Tier-2 states — `42` active TY2026 sub-federal jurisdictions, `10` deferred).
+A fast, calm, transparent desktop client for independent US federal and state tax return
+verification and planning (not recommended for filing; e-file is not supported and there are no
+plans to add it). **Tier 1 (primary focus):** Federal, California, New York, and the 9
+no-income-tax states. **Tier 2 (best-effort):** all remaining state/territory modules (`53` total
+TY2025 jurisdictions with 117 bundled official PDF maps; `42` active and `10` deferred TY2026
+jurisdictions). Filled TY2026 PDF forms will become available once final agency forms are ready
+(for verification only, not real filing).
 
 ## Architecture
 
@@ -43,9 +46,10 @@ Phase 3, and `31` active Tier-2 states — `42` active TY2026 sub-federal jurisd
    - Browse computed Federal and state lines with *"Why this number?"* formula/citation drill-down.
    - Audit KPI strip, filterable diagnostics (`error`, `warning`, `info`, `unsupported`) with Jump-to-Fix,
      and Year-over-Year comparison table (`compare_prior_return`).
-6. **Export Official PDF Package (`ExportView.svelte`):**
-   - Refuses export when any `Error` or `Unsupported` diagnostic (or TY2026 unpublished-form gate)
-     is active; otherwise fills and flattens official AcroForm PDFs in sequence order with DOR covers.
+6. **Export Filled Tax Forms (PDF) (`ExportView.svelte`):**
+   - Refuses export when any `Error` or `Unsupported` diagnostic (or TY2026 pending-forms gate)
+     is active; otherwise fills and flattens official AcroForm PDFs in sequence order with a
+     "not recommended for filing" cover notice and collapsed optional reference mailing checklist.
 
 ## Running the App
 

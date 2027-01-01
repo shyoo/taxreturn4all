@@ -838,7 +838,7 @@ impl Session {
         crate::export::list_export_forms_impl(self)
     }
 
-    /// Export complete paper filing PDF package.
+    /// Export filled official tax forms PDF package (verification & reference).
     pub fn export_pdf(&self, req: ExportPdfRequest) -> Result<ExportPdfResponse, SessionError> {
         crate::export::export_pdf_impl(self, req)
     }

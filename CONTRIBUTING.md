@@ -1,6 +1,6 @@
 # Contributing to Tax Return 4 All
 
-Thank you for your interest in contributing! Tax Return 4 All is an open-source (Apache-2.0), local-first desktop tax preparation app.
+Thank you for your interest in contributing! Tax Return 4 All is an open-source (Apache-2.0), local-first independent tax return verifier and planner desktop app.
 
 ## 1. Strict No-PII Policy
 

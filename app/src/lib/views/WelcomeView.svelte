@@ -254,25 +254,27 @@
 
 <div class="welcome-container">
 	<div class="welcome-hero">
-		<div class="hero-badge">Free & Local-First US Income Tax Preparation</div>
-		<h1 class="hero-title">Prepare your tax return calmly, fast, and transparently.</h1>
+		<div class="hero-badge">Free & Local-First Tax Return Verifier & Planner</div>
+		<h1 class="hero-title">Verify and plan your tax return line by line.</h1>
 		<p class="hero-subtitle">
-			Official IRS and state tax forms computed directly from primary tax-agency sources.
-			No upsells, no cloud accounts, and zero telemetry — your financial data never leaves your machine.
+			Independently compute official IRS and state tax forms directly from primary tax-agency
+			sources, inspect every formula and citation, and export filled reference PDFs. No accounts,
+			no upsells, and zero telemetry — your financial data stays on your machine.
 		</p>
 	</div>
 
 	<div
 		class="beta-disclaimer"
 		role="region"
-		aria-label="Beta software notice"
+		aria-label="Verification tool notice"
 		data-testid="beta-disclaimer"
 	>
 		<span class="beta-disclaimer-icon" aria-hidden="true"><Icon name="warning" size={16} /></span>
 		<p class="beta-disclaimer-text">
-			<strong>Beta software. We do not recommend using this software to file a tax return yet.</strong>
-			Instead, use it only to cross-check your separately prepared return, for now. This software is
-			provided <strong>“AS IS” with no warranty of any kind</strong> —
+			<strong>Not recommended for filing — use for independent verification and planning only.</strong>
+			Rules are source-cited and automated, but have not been audited by a CPA/EA, long-tail edge
+			cases may be unsupported, and e-file is not supported (with no plans to add it). Provided
+			<strong>“AS IS” with no warranty of any kind</strong> —
 			<strong>use at your own risk</strong>. It is not tax or legal advice.
 		</p>
 	</div>
@@ -289,11 +291,11 @@
 				<label for="tax-year-select" class="form-label">Tax Year</label>
 				<select id="tax-year-select" class="form-select" bind:value={selectedYear}>
 					<option value={2025}>2025 (Primary)</option>
-					<option value={2026}>2026 (Early Preview — Draft Locked)</option>
+					<option value={2026}>2026 (Preview — Verification &amp; Planning)</option>
 				</select>
 				{#if selectedYear >= 2026}
 					<p class="year-preview-note">
-						TY2026 Draft Preview: live tax calculations, Forms View, and planning work now; fillable PDF export unlocks after final IRS/state TY2026 forms release.
+						TY2026 Preview: live tax calculations, Forms View tracing, and planning work now. Filled TY2026 PDF forms will become available once final IRS and state forms are ready — use for verification only, not real filing.
 					</p>
 				{/if}
 			</div>

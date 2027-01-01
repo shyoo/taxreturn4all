@@ -174,7 +174,7 @@ test('UXaudit regression guards: opaque Advanced drawer, FormsView alignment & s
 	await expect(exportCta).toBeEnabled();
 	await expect(exportCta).toHaveClass(/is-secondary/);
 	await expect(page.locator('.ready-warning-note')).toContainText(
-		/Resolve \d+ blocking items? above before generating a paper filing package\./i
+		/Resolve \d+ blocking items? above before generating filled PDF forms\./i
 	);
 	const mobileClip = await page.evaluate(() => {
 		const vw = window.innerWidth;
